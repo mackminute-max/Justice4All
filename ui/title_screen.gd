@@ -1,14 +1,14 @@
 extends Control
-## The first page: start the investigation prototype, or go to the earlier version.
+## The first page: start the prototype, or go to the earlier version.
 
 const Inquiry := preload("res://src/inquiry/inquiry.gd")
 const Kit := preload("res://ui/kit.gd")
 
 const HOW := [
-	["Your hand is what you know.", "Every person, place, object and statement you find becomes a card. There are no dice."],
+	["The Case File is what you know.", "Every person, place, object and statement you find becomes a card. There are no dice."],
 	["You make the questions.", "Play a card on someone to ask about it, pin down a detail, or confront them with proof."],
 	["People run out of patience.", "The same question gets the same answer, so think about what to ask and what to show."],
-	["Build your own theory.", "Six shifts, two detectives, one arrest. The game won't tell you if you're right until it's over."],
+	["Then prove it in court.", "Six shifts, two detectives, one arrest. What you found, and how you got it, is all the State has at trial."],
 ]
 
 var _main: Control
@@ -38,7 +38,7 @@ func _build() -> void:
 			parts.append(Kit.wrapped(Inquiry.TECHNIQUES[technique]["text"], 14, Kit.INK_SOFT))
 		var chosen: bool = id in _squad
 		people.add_child(Kit.wide(Kit.card(Kit.column(parts, 3), _toggle.bind(id), Kit.PAPER if chosen else Kit.PAPER_DIM, chosen)))
-	var begin := Kit.button("Open the case", func() -> void: _main.start_inquiry({"case": "blue_marlin", "detectives": _squad.duplicate()}), true, 20)
+	var begin := Kit.button("Open the case", func() -> void: _main.start_inquiry({"case": "blue_marlin", "detectives": _squad.duplicate(), "panel": randi() % 1000}), true, 20)
 	begin.disabled = _squad.size() != 2
 	var footer := Kit.row([Kit.button("Play version 2 instead", _main.show_setup, false, 16), Kit.spacer()])
 	if _main.has_inquiry():
@@ -47,8 +47,8 @@ func _build() -> void:
 	var gap := Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(Kit.page(Kit.column([
-		Kit.row([Kit.label("Crime & Justice", 40, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label("Miami, 1986", 18, Kit.CORAL, Kit.TYPED)]),
-		Kit.wrapped("The Blue Marlin Payroll, investigation prototype. If you've played this case before, don't trust what you remember.", 18, Kit.MUTED),
+		Kit.row([Kit.label("Dade 86", 40, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label("Miami, 1986", 18, Kit.CORAL, Kit.TYPED)]),
+		Kit.wrapped("The Blue Marlin Payroll, from the crime scene to the verdict. If you've played this case before, don't trust what you remember.", 18, Kit.MUTED),
 		rules, Kit.row([Kit.label("Two detectives", 24, Kit.WHITE, Kit.HEAD), Kit.label("%d of 2 chosen" % _squad.size(), 15, Kit.MUTED)]),
 		people, gap, footer], 16)))
 

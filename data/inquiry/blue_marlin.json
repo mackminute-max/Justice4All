@@ -383,8 +383,6 @@
 },
 "debrief": {
 "truth": "Joey Pardo owed a dog track $3,100. At five to three on Tuesday he took a phone message in the valet booth: the Gulfway courier had a flat tire and wouldn't collect the payroll until twenty past. He told nobody.\n\nLeo Marsh had left Dana Reed's sedan with him at 2:40 and gone to sit in the bar. Joey took off his red jacket, put on the cap from the back seat, and whispered at the window so that Rosa wouldn't know his voice. He left the sedan two blocks away, dropped the cap in the dumpster and walked back up the alley. He was in the booth again before half past three.\n\nHe forgot that Leo still had the claim stub.",
-"right_strong": {"title": "The case holds", "text": "Joey Pardo's lawyer reads the file and asks what the State is offering. Nobody else could have had those keys, and you can show it."},
-"right_thin": {"title": "Right man, thin case", "text": "You arrested the man who did it. But the file leaves gaps, and his lawyer points at every one of them. Reyes isn't sure a jury will convict."},
 "leo": {"title": "The wrong man", "text": "Leo Marsh spends eleven days in jail. Then his lawyer puts a valet claim stub on the table. If he collected the car, why does he still have it?"},
 "dana": {"title": "The wrong man", "text": "Dana Reed's lawyer asks for one document: a wage claim, handed in across town and stamped at 3:05. The charge is dropped the same day."},
 "other": {"title": "The wrong person", "text": "The file never tied this person to the window, and the judge says so before lunch. The charge is dropped."},

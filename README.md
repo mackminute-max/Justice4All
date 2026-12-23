@@ -1,14 +1,14 @@
-# Crime & Justice (working title)
+# Dade 86 (working title)
 
-A single-player card game set in 1980s Miami. Investigate a case, make an arrest, then prove it in court.
+A single-player card game set in 1986 Miami. Investigate a case, make an arrest, then prove it in court.
 
 **Engine:** Godot 4.7.2 stable, standard build, Compatibility renderer. Windows is the first target.
 
-**Status:** the page opens on a prototype of a new investigation, without dice, for the Blue Marlin case. It runs from the first visit to the arrest. Version 2 is still there: two cases, a hotel robbery and a motel homicide, are playable from the crime scene to the verdict, with placeholder art.
+**Status:** the page opens on a prototype without dice for the Blue Marlin case. It runs from the first visit to the verdict. The rules are in [docs/inquiry.md](docs/inquiry.md) and [docs/trial.md](docs/trial.md). Version 2 is still there: two cases, a hotel robbery and a motel homicide, are playable from the crime scene to the verdict, with placeholder art.
 
 ## Play it
 
-Build the test page with `tools/build_html.sh`, then open `export/crime-and-justice.html` in a browser. It is one file and works offline. You can also open the project in Godot and press F5.
+Build the test page with `tools/build_html.sh`, then open `export/dade-86.html` in a browser. It is one file and works offline. You can also open the project in Godot and press F5.
 
 ## Run it
 

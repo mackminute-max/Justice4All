@@ -13,6 +13,7 @@ const ReviewScreen := preload("res://ui/review_screen.gd")
 const Run := preload("res://src/run/run.gd")
 const SetupScreen := preload("res://ui/setup_screen.gd")
 const TitleScreen := preload("res://ui/title_screen.gd")
+const TrialScreen := preload("res://ui/inquiry/trial_screen.gd")
 const VisitScreen := preload("res://ui/inquiry/visit_screen.gd")
 
 const SAVE_PATH := "user://run.json"
@@ -72,10 +73,14 @@ func send_inquiry(command: Dictionary, redraw := true) -> bool:
 	if error != "":
 		push_warning(error)
 		return false
-	_write(INQUIRY_PATH, inquiry.to_save())
+	save_inquiry()
 	if redraw:
 		refresh_inquiry()
 	return true
+
+
+func save_inquiry() -> void:
+	_write(INQUIRY_PATH, inquiry.to_save())
 
 
 func refresh_inquiry(fresh := false) -> void:
@@ -86,6 +91,8 @@ func refresh_inquiry(fresh := false) -> void:
 			_show(OfficeScreen.new(self))
 		"visit":
 			_show(VisitScreen.new(self))
+		"court":
+			_show(TrialScreen.new(self))
 		"debrief":
 			_show(EndScreen.new(self))
 

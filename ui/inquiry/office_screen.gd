@@ -186,7 +186,7 @@ func _warrant() -> Control:
 
 func _theory() -> Control:
 	var who: String = _game.board["who"]
-	var parts := [Kit.wrapped("Pick a part of the board, then cards from your hand. Click a pinned card to take it off. Nobody will tell you if you're right.", 15, Kit.MUTED)]
+	var parts := [Kit.wrapped("Pick a part of the board, then cards from the Case File. Click a pinned card to take it off. Nobody will tell you if you're right.", 15, Kit.MUTED)]
 	var name_card := Kit.card(Kit.row([Kit.label("Who did it?", 16, Kit.INK, Kit.BOLD),
 			Kit.label(_game.card(who)["title"] if who != "" else "Pick a person", 17, Kit.INK if who != "" else Kit.INK_SOFT, Kit.TYPED)]),
 			_pick_slot.bind("who"), Kit.PAPER, _desk["slot"] == "who")
@@ -350,7 +350,7 @@ func _confirm() -> Control:
 			text = "%s hasn't been out yet." % names[0] if names.size() == 1 else "Neither detective has been out yet."
 		"arrest":
 			title = "Arrest %s?" % _game.card(_game.board["who"])["title"]
-			text = "The investigation ends here, and your board goes to the prosecutor as it stands."
+			text = "The investigation ends here. Whatever is in the Case File is what the State takes to court."
 			label = "Make the arrest"
 			action = func() -> void: _main.send_inquiry({"type": "arrest"})
 		"close":

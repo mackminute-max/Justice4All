@@ -3,6 +3,7 @@ extends RefCounted
 ## Everything goes through dispatch(), and a save is the setup plus the list of commands.
 
 const Catalog := preload("res://src/io/catalog.gd")
+const Trial := preload("res://src/inquiry/trial.gd")
 
 const REQUESTS_PER_SHIFT := 2
 const BAD_CONFRONT_COST := 2
@@ -30,7 +31,7 @@ const DETECTIVES := {
 var setup: Dictionary
 var data: Dictionary
 var commands: Array[Dictionary] = []
-var phase := "office"  # office, visit, debrief
+var phase := "office"  # office, visit, court, debrief
 var shift := 1
 var hand: Array[String] = []  # card ids, oldest first
 var places: Array[String] = []
@@ -48,6 +49,8 @@ var review: Array[String] = []
 var reviewed_shift := 0
 var warrant_shift := 0
 var searched := {}
+var warrant_grounds := {}  # place -> the cards the judge signed on
+var trial: Trial  # after the right person is arrested
 var used_places := {}  # "technique:place" -> true
 var visited := {}
 var ending := {}
@@ -88,6 +91,11 @@ func dispatch(command: Dictionary) -> String:
 func _apply(command: Dictionary) -> String:
 	if phase == "debrief":
 		return "the case is closed"
+	if phase == "court":
+		var problem := trial.dispatch(command)
+		if trial.stage == "over":
+			_finish("court")
+		return problem
 	match command["type"]:
 		"visit":
 			return _visit(command["detective"], command["place"])
@@ -483,6 +491,7 @@ func _warrant(place: String, cards: Array) -> String:
 		news.append({"title": "Warrant refused", "text": "\"You want me to open somebody's door,\" the judge says. \"Bring me two things that connect that place or the person in it to the robbery.\"", "gives": []})
 	else:
 		searched[place] = true
+		warrant_grounds[place] = cards.duplicate()
 		news.append({"title": "Warrant signed: %s" % info["name"], "text": info["text"], "gives": _gain(info["gives"])})
 	return ""
 
@@ -583,8 +592,8 @@ func _arrest() -> String:
 		return "name someone first"
 	var who: String = board["who"]
 	if who == data["culprit"]:
-		var strong := strength("window") >= STRONG["window"] and strength("car") >= STRONG["car"] and open_rivals().is_empty()
-		_finish("right_strong" if strong else "right_thin")
+		phase = "court"
+		trial = Trial.new({"setup": setup, "cards": data["cards"], "hand": hand.duplicate(), "people": people, "grounds": warrant_grounds})
 	else:
 		_finish(who if data["debrief"].has(who) else "other")
 	return ""

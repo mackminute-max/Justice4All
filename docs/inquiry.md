@@ -18,7 +18,7 @@ Six shifts. Each shift has one visit per detective, two requests to the lab or R
 
 ## Theory board
 
-The prosecutor asks up to three questions about gaps and weak cards. She never says whether the theory is right. An arrest ends the case. It holds if the culprit is right, the board has 4 points for the window and 2 for the car, and it rules out everyone else the file points at. The points are in `support` and `clears`.
+The prosecutor asks up to three questions about gaps and weak cards. She never says whether the theory is right. Arresting the wrong person ends the case with a dropped charge. Arresting the right one starts the trial, described in `trial.md`. She has no questions left when the board has 4 points for the window and 2 for the car, and it rules out everyone else the file points at. The points are in `support` and `clears`.
 
 ## Writing a case
 
