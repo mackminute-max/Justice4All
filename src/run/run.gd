@@ -11,13 +11,13 @@ const RngStream := preload("res://src/core/rng_stream.gd")
 const Scene := preload("res://src/field/scene.gd")
 const Trial := preload("res://src/court/trial.gd")
 
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 const LEVELS := ["fail", "probable", "strong"]
 const SCENE_LIMITS := {"story": 10, "standard": 8, "expert": 7}
 
 var setup: Dictionary
 var commands: Array[Dictionary] = []
-var phase := "scene"  # scene, reward, review, trial, debrief
+var phase := "scene"  # scene, review, trial, debrief
 var case_data: Dictionary
 var actions: Dictionary
 var detectives: Dictionary
@@ -31,7 +31,6 @@ var facts := {}  # flags, kept items, held cards. "id+" marks a strong card.
 var leads := {}  # location id -> {visited, reopened}
 var answers := {}  # question id -> best level reached
 var pending_item := {}  # a collected object waiting for Keep or Leave
-var offers: Array[String] = []
 var outcome := {}  # what the last investigation play produced
 var trial: Trial
 var defendant := ""
@@ -41,25 +40,23 @@ var _rules: Dictionary
 var _department: Dictionary
 var _locations := {}
 var _field_rng: RngStream
-var _reward_rng: RngStream
-var _progress := false
-var _failed_types := {}
 
 
-## setup: {seed, mode, detectives: [2 ids], attorneys: [2 ids]}
+## setup: {case, seed, mode, detectives: [2 ids], attorneys: [2 ids], extras: [career card ids]}
 func _init(run_setup: Dictionary) -> void:
 	setup = run_setup
-	case_data = Catalog.load_json("res://data/cases/blue_marlin.json")
+	case_data = Catalog.load_json("res://data/cases/%s.json" % setup["case"])
 	actions = Catalog.load_json("res://data/actions.json")
 	detectives = Catalog.load_json("res://data/detectives.json")
 	attorneys = Catalog.attorneys()
 	_rules = Catalog.load_json("res://data/field_rules.json")
-	_department = Catalog.load_json("res://data/departments.json")["robbery"]
+	_department = Catalog.load_json("res://data/departments.json")[case_data["department"]]
 	deck = _department["deck"].duplicate()
+	for id: String in setup["extras"]:
+		deck[id] = deck.get(id, 0) + 1
 	for place: Dictionary in case_data["locations"]:
 		_locations[place["id"]] = place
 	_field_rng = RngStream.new(setup["seed"], "field.v1")
-	_reward_rng = RngStream.new(setup["seed"], "rewards.v1")
 	for id: String in case_data["start_leads"]:
 		_open_lead(id)
 	_enter(case_data["start"])
@@ -93,7 +90,6 @@ func _apply(command: Dictionary) -> String:
 		["scene", "act"]: return _act(command)
 		["scene", "keep"]: return _decide_item(command["keep"])
 		["scene", "end_scene"]: return _end_scene()
-		["reward", "reward"]: return _take_reward(command["action"])
 		["review", "follow"]: return _follow(command["location"])
 		["review", "arrest"]: return _arrest(command["suspect"])
 		["review", "suspend"]: return _finish("unresolved")
@@ -155,9 +151,9 @@ func best_play(target: Dictionary, question: Dictionary) -> Dictionary:
 		for actors: Array in teams:
 			if check_act(target, question, action, actors) != "":
 				continue
-			var net := advantage(target, question, action, actors)
-			if best.is_empty() or net > best["advantage"]:
-				best = {"action": action, "actors": actors.duplicate(), "advantage": net}
+			var odds := chances(target, question, action, actors)
+			if best.is_empty() or odds["learn"] + odds["strong"] > best["value"]:
+				best = {"action": action, "actors": actors.duplicate(), "value": odds["learn"] + odds["strong"]}
 	return best
 
 
@@ -168,8 +164,14 @@ func has_play() -> bool:
 			return not best_play(target, question).is_empty()))
 
 
-func advantage(target: Dictionary, question: Dictionary, action: String, actors: Array) -> int:
-	return scene.advantage(action, actors, _contest_target(target, question, action), support_for(question))
+func chances(target: Dictionary, question: Dictionary, action: String, actors: Array) -> Dictionary:
+	return scene.chances(action, actors, _contest_target(target, question, action), support_for(question))
+
+
+## The number this question must reach, or 0 when the target is a person who rolls back.
+func target_number(target: Dictionary, question: Dictionary, action: String) -> int:
+	var goal := _contest_target(target, question, action)
+	return 0 if scene.is_person(goal) else scene.target_number(goal)
 
 
 ## Case File cards that help with a question. The first two are attached for free.
@@ -194,14 +196,11 @@ func _act(command: Dictionary) -> String:
 	var action: String = command["action"]
 	var result := scene.play(action, command["actors"], _contest_target(target, question, action),
 			question["id"], support_for(question))
-	var margin: int = result["margin"]
-	var level := 2 if margin >= 3 else (1 if margin >= 1 else 0)
+	var level: int = {"probable": 1, "strong": 2, "conclusive": 2}.get(result["certainty"], 0)
 	var best: int = answers.get(question["id"], -1)
 	outcome = result
 	outcome.merge({"level": level, "text": question["text"][LEVELS[level]], "title": question["label"],
-			"new_cards": [], "new_leads": [], "revealed": [], "improved": level > best})
-	if level == 0:
-		_failed_types[target["type"]] = true
+			"is_suspect": target["type"] == "Suspect", "new_cards": [], "new_leads": [], "revealed": [], "improved": level > best})
 	var before := visible_targets().map(func(item: Dictionary) -> String: return item["id"])
 	if question.has("item") and not facts.has(question["item"]):
 		pending_item = {"item": question["item"], "name": target["name"], "question": question, "level": level}
@@ -221,7 +220,6 @@ func _decide_item(keep: bool) -> String:
 	var level: int = pending_item["level"]
 	if keep:
 		facts[pending_item["item"]] = true
-		_progress = _progress or level > 0
 	else:
 		answers.erase(question["id"])  # It stays where it is and can be collected later.
 	pending_item = {}
@@ -231,7 +229,9 @@ func _decide_item(keep: bool) -> String:
 
 func _apply_effects(question: Dictionary, level: int) -> void:
 	var effects: Dictionary = question["effects"]
-	for key: String in ["any", "probable", "strong"].slice(0, level + 1):
+	# "fail" holds what a person claims when you don't get past them. It may be a lie.
+	var keys: Array = ["any", "fail"] if level == 0 else ["any", "probable", "strong"].slice(0, level + 1)
+	for key: String in keys:
 		if not effects.has(key):
 			continue
 		var effect: Dictionary = effects[key]
@@ -241,17 +241,13 @@ func _apply_effects(question: Dictionary, level: int) -> void:
 			_gain_card(effect["upgrades"], 2)
 		if effect.has("disputes") and cards.has(effect["disputes"]):
 			cards[effect["disputes"]]["disputed"] = true
-			_progress = true
 		for flag: String in effect.get("flags", []):
-			if not facts.has(flag):
-				facts[flag] = true
-				_progress = true
+			facts[flag] = true
 		for id: String in effect.get("leads", []):
 			_open_lead(id)
 		if effect.has("reopens"):
 			leads[effect["reopens"]]["reopened"] = true
 			outcome["new_leads"].append(effect["reopens"])
-			_progress = true
 
 
 func _gain_card(id: String, level: int) -> void:
@@ -265,14 +261,12 @@ func _gain_card(id: String, level: int) -> void:
 	if level == 2:
 		facts[id + "+"] = true
 	outcome["new_cards"].append(id)
-	_progress = true
 
 
 func _open_lead(id: String) -> void:
 	if leads.has(id):
 		return
 	leads[id] = {"visited": false, "reopened": false}
-	_progress = true
 	if outcome.has("new_leads"):
 		outcome["new_leads"].append(id)
 
@@ -284,8 +278,6 @@ func _enter(id: String) -> void:
 	scene = Scene.new(Scene.build_roster(_department, setup["detectives"], detectives), deck, actions,
 			detectives, _rules, setup["mode"], _field_rng)
 	outcome = {}
-	_progress = false
-	_failed_types = {}
 	phase = "scene"
 
 
@@ -293,37 +285,6 @@ func _end_scene() -> String:
 	if not pending_item.is_empty():
 		return "decide what to do with the object first"
 	outcome = {}
-	phase = "review"
-	if _progress and scene_number < scene_limit():
-		offers = Rewards.offer(deck, case_data["abilities"], actions, _open_questions(), _rules, _reward_rng)
-		phase = "reward"
-	return ""
-
-
-## Tags the player can already see. They steer one reward offer.
-func _open_questions() -> Array:
-	var tags := []
-	if not closed_leads().is_empty():
-		tags.append("dead_lead")
-	if _failed_types.has("Witness") or _failed_types.has("Suspect"):
-		tags.append("reluctant_witness")
-	if _failed_types.has("Area"):
-		tags.append("unsearched_area")
-	if cards.has("dock_id") and not cards["dock_id"]["disputed"]:
-		tags.append("shaky_identification")
-	if facts.has("reed_account") and not facts.has("timecard"):
-		tags.append("untested_alibi")
-	if leads.has("marsh") and not facts.has("warrant"):
-		tags.append("restricted_access")
-	return tags
-
-
-func _take_reward(action: String) -> String:
-	if action != "" and action not in offers:
-		return "not offered"
-	if action != "":
-		deck[action] = deck.get(action, 0) + 1
-	offers = []
 	phase = "review"
 	return ""
 
@@ -396,11 +357,20 @@ func arrest_report(suspect: String) -> Dictionary:
 		observations.append({"origin": card["origin"], "supports": card["supports"],
 				"certainty": "uncertain" if cards[id]["disputed"] else LEVELS[cards[id]["level"]],
 				"indirect": card.get("indirect", false), "links_to_act": card.get("links_to_act", false)})
-	return Arrest.evaluate(observations, offense, alibi, _rules["arrest"])
+	var report := Arrest.evaluate(observations, offense, alibi, _rules["arrest"])
+	# With no scenes left, a weaker file can still go to court. The defense gets more time to prepare.
+	report["thin"] = not report["allowed"] and out_of_scenes() and offense and not alibi and report["net"] > 0
+	report["possible"] = report["allowed"] or report["thin"]
+	return report
+
+
+func out_of_scenes() -> bool:
+	return phase == "review" and scene_number >= scene_limit()
 
 
 func _arrest(suspect: String) -> String:
-	if suspect not in known_suspects() or not arrest_report(suspect)["allowed"]:
+	var report := arrest_report(suspect) if suspect in known_suspects() else {"possible": false}
+	if not report["possible"]:
 		return "not enough support for an arrest"
 	defendant = suspect
 	var opponents: Array = attorneys["defense"].keys()
@@ -408,7 +378,10 @@ func _arrest(suspect: String) -> String:
 	var team := {}
 	for id: String in setup["attorneys"]:
 		team[id] = attorneys["state"][id]
-	trial = Trial.new(court_file(suspect), Catalog.court_rules("tuned"), team,
+	var court_rules := Catalog.court_rules("tuned")
+	if report["thin"]:
+		court_rules["modes"][setup["mode"]]["defense_preparation"] += court_rules["thin_file_preparation"]
+	trial = Trial.new(court_file(suspect), court_rules, team,
 			{opponent: attorneys["defense"][opponent]}, setup["mode"], setup["seed"])
 	phase = "trial"
 	_run_defense()
@@ -502,6 +475,21 @@ func score() -> Dictionary:
 	return {"parts": parts, "total": clampi(total, 0, 100)}
 
 
+## How many cards this result earns for later cases.
+func unlocks_earned() -> int:
+	var total: int = score()["total"]
+	return int(total >= _rules["career"]["first_unlock_score"]) + int(total >= _rules["career"]["second_unlock_score"])
+
+
+## Three career cards to choose from, given what the player already owns. New abilities come first.
+func unlock_offers(extras: Array) -> Array[String]:
+	var owned: Dictionary = _department["deck"].duplicate()
+	for id: String in extras:
+		owned[id] = owned.get(id, 0) + 1
+	return Rewards.offer(owned, _rules["career"]["pool"], actions, [], _rules,
+			RngStream.new(setup["seed"], "unlock.v1.%d" % extras.size()))
+
+
 # --- Helpers ---
 
 
@@ -515,8 +503,17 @@ func _is_unlocked(entry: Dictionary) -> bool:
 
 func _contest_target(target: Dictionary, question: Dictionary, action: String) -> Dictionary:
 	# The question lists its own valid cards, so the target kind always matches.
-	return {"id": target["id"], "kind": actions[action]["targets"][0], "base": target["base"],
-			"conditions": question.get("conditions", 0)}
+	var goal := {"id": target["id"], "kind": actions[action]["targets"][0], "conditions": question.get("conditions", 0)}
+	if target.has("involvement") and action in _rules["people_cards"]:
+		goal["involvement"] = target["involvement"]
+		goal["personality"] = target["personality"]
+	else:
+		goal["base"] = question.get("base", target.get("base", 3))
+	return goal
+
+
+func personality_label(target: Dictionary) -> String:
+	return _rules["personality"][target["personality"]]["label"] if target.has("personality") else ""
 
 
 static func _find(entries: Array, id: String) -> Dictionary:

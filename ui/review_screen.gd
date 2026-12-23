@@ -1,5 +1,5 @@
 extends Control
-## Between scenes: pick a reward card, then follow a lead, arrest someone or close the case.
+## Between scenes: follow a lead, arrest someone or close the case.
 
 const CaseFile := preload("res://ui/case_file.gd")
 const Kit := preload("res://ui/kit.gd")
@@ -22,33 +22,16 @@ func _build() -> void:
 	for child in get_children():
 		child.queue_free()
 	var left: int = _run.scene_limit() - _run.scene_number
-	var remaining := "No scenes left. Make an arrest or close the case." if left == 0 else "%d scene%s left" % [left, "" if left == 1 else "s"]
+	var chargeable: bool = _run.known_suspects().any(func(id: String) -> bool: return _run.arrest_report(id)["possible"])
+	var last_step := "No scenes left. Choose who to arrest, or close the case." if chargeable else "No scenes left, and nobody you can charge."
+	var remaining := last_step if left == 0 else "%d scene%s left" % [left, "" if left == 1 else "s"]
 	var body := Kit.row([_leads(), _suspects(), _file()], 14)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(Kit.page(Kit.column([
 		Kit.row([Kit.label("Case review", 28, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label(remaining, 18, Kit.GOLD, Kit.BOLD)]),
 		body], 12)))
-	if _run.phase == "reward":
-		add_child(Kit.modal(_reward(), 860))
-	elif _confirming != "":
+	if _confirming != "":
 		add_child(Kit.modal(_confirm(), 560))
-
-
-func _reward() -> Control:
-	var choices := Kit.row([], 12)
-	for id: String in _run.offers:
-		var action: Dictionary = _run.actions[id]
-		var owned: int = _run.deck.get(id, 0)
-		var crew := "Two detectives" if action["detectives"] == 2 else "One detective"
-		choices.add_child(Kit.wide(Kit.card(Kit.column([
-			Kit.wrapped(action["name"], 20, Kit.INK, Kit.TYPED), Kit.wrapped(action["text"], 16, Kit.INK),
-			Kit.wrapped("%s, %s. %s" % [crew, action["skill"].capitalize().to_lower(), "You have %d." % owned if owned > 0 else "New."], 15, Kit.INK_SOFT)], 8),
-			func() -> void: _main.send({"type": "reward", "action": id}), Color("fbf5e6")), 240))
-	return Kit.column([
-		Kit.label("Good scene. Add a card.", 30, Kit.INK, Kit.HEAD),
-		Kit.wrapped("It joins your deck from the next scene.", 16, Kit.INK_SOFT), choices,
-		Kit.row([Kit.button("Skip", func() -> void: _main.send({"type": "reward", "action": ""}))]),
-	], 14)
 
 
 func _leads() -> Control:
@@ -73,16 +56,25 @@ func _suspects() -> Control:
 	for id: String in _run.known_suspects():
 		var report: Dictionary = _run.arrest_report(id)
 		var arrest := Kit.button("Arrest", _ask.bind(id), true)
-		arrest.disabled = not report["allowed"]
+		arrest.disabled = not report["possible"]
 		var needs := "Ready to arrest. The trial begins and the investigation ends."
-		if not report["allowed"]:
-			needs = "Still needs " + ", ".join(report["missing"]) + "."
+		if report["thin"]:
+			needs = "Your last chance. The file is thin: it lacks %s. You can still arrest, but the defense gets an extra play before trial." % ", ".join(report["missing"])
+		elif not report["possible"]:
+			needs = "Can't arrest. Still needs " + ", ".join(report["missing"]) + "."
 		list.add_child(Kit.panel(Kit.column([
 			Kit.row([Kit.label(_run.case_data["suspects"][id]["name"], 20, Kit.WHITE, Kit.TYPED), Kit.spacer(), arrest]),
 			Kit.label("Support %d of 4, from %d source%s" % [maxi(report["net"], 0), report["groups"], "" if report["groups"] == 1 else "s"], 16, Kit.AQUA, Kit.BOLD),
 			Kit.wrapped(needs, 15, Kit.MUTED)], 4)))
 	if list.get_child_count() == 0:
 		list.add_child(Kit.wrapped("Nobody yet. Find something that points to a person.", 16, Kit.MUTED))
+	if _run.out_of_scenes() and _run.open_leads().is_empty():
+		var stuck: bool = not _run.known_suspects().any(func(id: String) -> bool: return _run.arrest_report(id)["possible"])
+		if stuck:
+			list.add_child(Kit.panel(Kit.column([
+				Kit.wrapped("The case goes cold", 20, Kit.INK, Kit.TYPED),
+				Kit.wrapped("You need proof that a crime happened and at least one thing tying a suspect to it. Close the case to see what you missed.", 16, Kit.INK),
+				Kit.button("See what happened", func() -> void: _main.send({"type": "suspend"}), true, 18)], 8), Kit.PAPER))
 	var suspend := Kit.button("Close the case without an arrest", _ask.bind("suspend"))
 	return Kit.wide(Kit.column([Kit.label("Suspects", 22, Kit.WHITE, Kit.HEAD), Kit.scroll(list), suspend], 8), 330)
 
@@ -101,7 +93,7 @@ func _confirm() -> Control:
 		go = Kit.button("Close it", func() -> void: _main.send({"type": "suspend"}), true, 18)
 	else:
 		var suspect := _confirming
-		parts = [Kit.label("Arrest %s for robbery?" % _run.case_data["suspects"][suspect]["name"], 28, Kit.INK, Kit.HEAD),
+		parts = [Kit.label("Arrest %s for %s?" % [_run.case_data["suspects"][suspect]["name"], _run.case_data["charge"].to_lower()], 28, Kit.INK, Kit.HEAD),
 				Kit.wrapped("Your file goes to court as it stands. You will have:", 17, Kit.INK)]
 		for source: Dictionary in _run.court_file(suspect)["state_sources"]:
 			var note: String = source["name"] + " (" + source["finding"] + ")"

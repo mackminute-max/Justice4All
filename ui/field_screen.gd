@@ -2,7 +2,6 @@ extends Control
 ## The investigation table: pick someone or something, a question, a card and a detective.
 
 const CaseFile := preload("res://ui/case_file.gd")
-const Contest := preload("res://src/core/contest.gd")
 const Kit := preload("res://ui/kit.gd")
 
 const LEVEL_TITLES := ["No clear answer", "Probable", "Strong"]
@@ -84,6 +83,9 @@ func _target_list(targets: Array) -> Control:
 
 func _sheet(target: Dictionary) -> Control:
 	var list := Kit.column([Kit.wrapped(target["name"], 24, Kit.WHITE, Kit.HEAD), Kit.wrapped(target["text"], 16, Kit.MUTED)], 8)
+	var manner: String = _run.personality_label(target)
+	if manner != "":
+		list.add_child(Kit.wrapped(manner, 16, Kit.AQUA, Kit.BOLD))
 	for question: Dictionary in _run.visible_questions(target):
 		var done: bool = _run.is_answered(question["id"])
 		var usable: Array = _run.usable_actions(question)
@@ -128,12 +130,20 @@ func _play_panel(target: Dictionary, question: Dictionary) -> Control:
 			return _run.case_data["cards"].get(item["id"], {"title": "the item you kept"})["title"]))
 	var odds := Kit.label(problem.left(1).to_upper() + problem.substr(1), 16, Kit.GOLD)
 	if problem == "":
-		var net: int = _run.advantage(target, question, _action, _actors)
-		odds.text = "%s to learn something, %s for a strong answer" % [
-				Kit.percent(Contest.chance_at_least(net, 1)), Kit.percent(Contest.chance_at_least(net, 3))]
+		odds.text = _odds(target, question)
 	var go := Kit.button("Play card", _play, true, 18)
 	go.disabled = problem != ""
 	return Kit.panel(Kit.column([Kit.wrapped(line, 16, Kit.WHITE), people, Kit.row([odds, Kit.spacer(), go])], 8))
+
+
+func _odds(target: Dictionary, question: Dictionary) -> String:
+	var needed: int = _run.target_number(target, question, _action)
+	# Exact odds against a suspect would give away who is guilty.
+	if needed == 0 and target["type"] == "Suspect":
+		return "Suspects may be hiding something. You can't read the odds."
+	var chances: Dictionary = _run.chances(target, question, _action, _actors)
+	var text := "%s to learn something, %s for a strong answer" % [Kit.percent(chances["learn"]), Kit.percent(chances["strong"])]
+	return text if needed == 0 else "Reach %d: %s" % [needed, text]
 
 
 func _file() -> Control:
@@ -169,8 +179,7 @@ func _result() -> Control:
 		Kit.wrapped(result["title"], 16, Kit.INK_SOFT, Kit.BOLD),
 		Kit.label(LEVEL_TITLES[result["level"]], 34, Kit.INK, Kit.HEAD),
 		Kit.wrapped(result["text"], 19, Kit.INK, Kit.TYPED),
-		Kit.wrapped("You rolled %d, %+d for skill against difficulty. The other side rolled %d. Margin %+d." % [
-				result["player_die"], result["advantage"], result["world_die"], result["margin"]], 15, Kit.INK_SOFT),
+		Kit.wrapped(_roll_text(result), 15, Kit.INK_SOFT),
 	], 12)
 	if not _run.pending_item.is_empty():
 		sheet.add_child(Kit.wrapped("Take it into evidence? You can come back for it if you leave it.", 16, Kit.INK))
@@ -188,6 +197,15 @@ func _result() -> Control:
 		sheet.add_child(Kit.wrapped("Nothing you didn't already have.", 15, Kit.INK_SOFT))
 	sheet.add_child(Kit.row([Kit.button("Continue", _close_result, true, 18)]))
 	return sheet
+
+
+func _roll_text(result: Dictionary) -> String:
+	var yours := "You rolled %d, plus %d for skill and support: %d." % [result["player_die"], result["bonus"], result["player_die"] + result["bonus"]]
+	if result.has("target_number"):
+		return "%s You needed %d." % [yours, result["target_number"]]
+	if result["is_suspect"]:
+		return yours + " You can't tell how hard they're holding back."
+	return "%s They rolled %d, %+d for how they feel about talking." % [yours, result["world_die"], result["resistance"]]
 
 
 func _note(kind: String, text: String) -> Control:
@@ -263,7 +281,7 @@ func _play() -> void:
 func _decide(keep: bool) -> void:
 	_main.send({"type": "keep", "keep": keep}, false)
 	var gained: Dictionary = _run.outcome
-	if not keep or (gained["new_cards"].is_empty() and gained["new_leads"].is_empty()):
+	if not keep or (gained["new_cards"].is_empty() and gained["new_leads"].is_empty() and gained["revealed"].is_empty()):
 		_close_result()
 	else:
 		_build()

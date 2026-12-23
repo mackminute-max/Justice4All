@@ -5,19 +5,26 @@ const Player := preload("res://tools/field_player.gd")
 const Policy := preload("res://src/court/policy.gd")
 const Run := preload("res://src/run/run.gd")
 
-const SETUP := {"seed": 5, "mode": "standard", "detectives": ["bell", "cruz"], "attorneys": ["reyes", "cole"]}
+const CASES := ["blue_marlin", "coral_court"]
+const SETUP := {"case": "blue_marlin", "seed": 5, "mode": "standard", "detectives": ["bell", "cruz"], "attorneys": ["reyes", "cole"], "extras": []}
 
 
-func _played(run_seed: int, style: String) -> Run:
+func _played(run_seed: int, style: String, case_id := "blue_marlin") -> Run:
 	var run_setup := SETUP.duplicate()
 	run_setup["seed"] = run_seed
+	run_setup["case"] = case_id
 	var run := Run.new(run_setup)
 	Player.new(run, style).finish()
 	return run
 
 
 func test_case_references_resolve() -> void:
-	var data: Dictionary = Catalog.load_json("res://data/cases/blue_marlin.json")
+	for case_id: String in CASES:
+		_check_case(Catalog.load_json("res://data/cases/%s.json" % case_id))
+
+
+func _check_case(data: Dictionary) -> void:
+	var people: Dictionary = Catalog.load_json("res://data/field_rules.json")
 	var actions: Dictionary = Catalog.load_json("res://data/actions.json")
 	var places: Array = data["locations"].map(func(place: Dictionary) -> String: return place["id"])
 	var known := {}
@@ -27,6 +34,10 @@ func test_case_references_resolve() -> void:
 		known[card] = true
 	for place: Dictionary in data["locations"] + [{"targets": data["shared_targets"]}]:
 		for target: Dictionary in place["targets"]:
+			if target["type"] in ["Witness", "Suspect"]:
+				ok(people["involvement"].has(target["involvement"]) and people["personality"].has(target["personality"]), "%s is a person" % target["id"])
+			else:
+				ok(target.has("base"), "%s has a difficulty" % target["id"])
 			needed.append_array(target.get("requires", []).reduce(func(all: Array, group: Array) -> Array: return all + group, []))
 			for question: Dictionary in target["questions"]:
 				needed.append_array(question.get("requires", []).reduce(func(all: Array, group: Array) -> Array: return all + group, []))
@@ -85,18 +96,49 @@ func test_best_play_is_always_allowed() -> void:
 
 func test_random_runs_finish() -> void:
 	var results := {}
-	for run_seed in 150:
-		var run := _played(run_seed, "random")
+	for run_seed in 160:
+		var run := _played(run_seed, "random", CASES[run_seed % 2])
 		equal(run.phase, "debrief", "seed %d" % run_seed)
 		results[run.disposition] = true
 	ok(results.has("unresolved"), "some investigations stay unresolved")
 
 
-func test_a_good_investigation_can_arrest_marsh() -> void:
-	var arrests := 0
+func test_a_good_investigation_can_reach_the_culprit() -> void:
+	for case_id: String in CASES:
+		var arrests := 0
+		for run_seed in 40:
+			var run := _played(run_seed, "informed", case_id)
+			arrests += int(run.defendant == run.case_data["truth"]["culprit"])
+		ok(arrests >= 30, "%s: %d of 40 arrested the culprit" % [case_id, arrests])
+
+
+func test_last_review_allows_a_thin_arrest() -> void:
+	var run := Run.new(SETUP)
+	run.cards["cashier_handover"] = {"level": 1, "scene": 1, "disputed": false}
+	run.cards["ticket_signature"] = {"level": 1, "scene": 2, "disputed": false}
+	run.phase = "review"
+	ok(not run.arrest_report("marsh")["possible"], "not while scenes remain")
+	run.scene_number = run.scene_limit()
+	ok(run.arrest_report("marsh")["thin"], "allowed once they run out")
+	equal(run.dispatch({"type": "arrest", "suspect": "marsh"}), "", "arrest")
+
+
+func test_the_culprit_leaves_a_false_story() -> void:
 	for run_seed in 60:
-		arrests += int(_played(run_seed, "informed").defendant == "marsh")
-	ok(arrests >= 45, "informed player arrests Marsh %d times in 60" % arrests)
+		var run_setup := SETUP.duplicate()
+		run_setup["seed"] = run_seed
+		var run := Run.new(run_setup)
+		run._open_lead("marsh")
+		run._enter("marsh")
+		run.dispatch({"type": "act", "target": "marsh", "question": "marsh_where", "action": "interview", "actors": ["cruz"]})
+		equal(run.facts.has("marsh_story"), run.outcome["level"] == 0, "a story only when he gets away with it")
+
+
+func test_unlocks_are_new_cards() -> void:
+	var run := Run.new(SETUP)
+	var offers := run.unlock_offers(["team_search"])
+	equal(offers.size(), 3, "three offers")
+	ok(offers.all(func(id: String) -> bool: return id != "team_search" and not run.deck.has(id)), "all new")
 
 
 func test_reed_cannot_be_arrested_over_his_alibi() -> void:

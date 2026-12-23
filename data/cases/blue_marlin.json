@@ -1,5 +1,8 @@
 {
  "id": "blue_marlin",
+ "department": "robbery",
+ "desk": "Robbery desk",
+ "blurb": "Property crimes. Canvass, vehicles and stolen goods.",
  "title": "The Blue Marlin Payroll",
  "date": "Miami, 1986",
  "charge": "Robbery",
@@ -122,8 +125,8 @@
      ]
     }
    ],
-   "base": 3,
-   "everywhere": true
+   "everywhere": true,
+   "base": 3
   }
  ],
  "locations": [
@@ -203,7 +206,8 @@
        ]
       }
      ],
-     "base": 3
+     "involvement": "victim",
+     "personality": "shaken"
     },
     {
      "id": "doorman",
@@ -241,7 +245,8 @@
        }
       }
      ],
-     "base": 2
+     "involvement": "witness",
+     "personality": "proud"
     },
     {
      "id": "ticket",
@@ -442,12 +447,13 @@
        ]
       }
      ],
-     "base": 3,
      "requires": [
       [
        "clerk_found"
       ]
-     ]
+     ],
+     "involvement": "witness",
+     "personality": "honest"
     }
    ]
   },
@@ -517,7 +523,8 @@
        ]
       }
      ],
-     "base": 3
+     "involvement": "witness",
+     "personality": "proud"
     },
     {
      "id": "dumpster",
@@ -642,7 +649,8 @@
        }
       }
      ],
-     "base": 2
+     "involvement": "witness",
+     "personality": "talkative"
     }
    ]
   },
@@ -748,7 +756,8 @@
        ]
       }
      ],
-     "base": 3
+     "involvement": "hiding",
+     "personality": "hostile"
     },
     {
      "id": "complaint",
@@ -837,7 +846,8 @@
        }
       }
      ],
-     "base": 2
+     "involvement": "witness",
+     "personality": "honest"
     }
    ]
   },
@@ -993,12 +1003,13 @@
        ]
       }
      ],
-     "base": 3,
      "requires": [
       [
        "calder_found"
       ]
-     ]
+     ],
+     "involvement": "connected",
+     "personality": "nervous"
     }
    ]
   },
@@ -1037,7 +1048,8 @@
        }
       }
      ],
-     "base": 2
+     "involvement": "witness",
+     "personality": "talkative"
     },
     {
      "id": "negatives",
@@ -1104,6 +1116,9 @@
        "effects": {
         "probable": {
          "card": "marsh_slip"
+        },
+        "fail": {
+         "card": "marsh_story"
         }
        },
        "helped_by": [
@@ -1112,9 +1127,53 @@
         "courier_recognition",
         "film_identity"
        ]
+      },
+      {
+       "id": "marsh_story_q",
+       "label": "Take his story apart",
+       "actions": [
+        "interrogate",
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"You've got the wrong guy.\" He smiles.",
+        "probable": "You lay it out. He says he never touched the payroll. You hadn't said payroll.",
+        "strong": "You lay it out piece by piece. \"I never touched any Gulfway envelope.\" You hadn't mentioned an envelope."
+       },
+       "effects": {
+        "probable": {
+         "card": "marsh_slip"
+        }
+       },
+       "requires": [
+        [
+         "marsh_story",
+         "ticket_signature"
+        ],
+        [
+         "marsh_story",
+         "courier_recognition"
+        ],
+        [
+         "marsh_story",
+         "film_identity"
+        ],
+        [
+         "marsh_story",
+         "roster"
+        ]
+       ],
+       "helped_by": [
+        "ticket_signature",
+        "courier_recognition",
+        "film_identity",
+        "reed_loan"
+       ]
       }
      ],
-     "base": 4
+     "involvement": "culprit",
+     "personality": "composed"
     },
     {
      "id": "warrant",
@@ -1190,12 +1249,12 @@
        }
       }
      ],
-     "base": 3,
      "requires": [
       [
        "warrant"
       ]
-     ]
+     ],
+     "base": 3
     }
    ]
   }
@@ -1339,6 +1398,11 @@
    "subject": "marsh",
    "supports": true,
    "links_to_act": true
+  },
+  "marsh_story": {
+   "title": "Marsh's story",
+   "text": "He says he was in his room all afternoon.",
+   "origin": "marsh"
   },
   "marsh_slip": {
    "title": "Marsh's slip",
@@ -1791,16 +1855,5 @@
     "Search the lobby or ask Walter, before Abrams leaves"
    ]
   ]
- },
- "abilities": [
-  "good_cop_bad_cop",
-  "team_search",
-  "reopen_lead",
-  "photo_lineup",
-  "scene_test",
-  "sworn_statement",
-  "check_alibi",
-  "call_in_favor",
-  "reconstruct"
- ]
+ }
 }

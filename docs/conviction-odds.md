@@ -30,7 +30,14 @@ Changes 1 to 8 are settings in `data/court_rules.json`, which also keeps the ori
 
 ## Whole playthroughs
 
-`tools/simulate_runs.gd` plays the Blue Marlin case from the crime scene onwards. Over 150 Standard games, an automatic player who knows the way to Marsh convicted Marsh in 59%. One who chased Reed convicted Marsh in 6% and convicted Reed in none.
+`tools/simulate_runs.gd` plays a case from the first scene onwards. Each figure is 150 games with no career cards.
+
+| Automatic player | Case | Story | Standard | Expert |
+|---|---|---:|---:|---:|
+| Knows the right leads, convicts the culprit | Blue Marlin | 91% | 83% | 53% |
+| | Coral Court | 88% | 57% | 14% |
+| Chases the wrong suspect, convicts an innocent person | Blue Marlin | 0% | 2% | 1% |
+| | Coral Court | 9% | 4% | 1% |
 
 ## Limits
 

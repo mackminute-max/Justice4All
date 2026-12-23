@@ -13,7 +13,8 @@
     "direct_plays": 2,
     "cross_plays": 2,
     "origins_needed": 2,
-    "weakness_bonus": 1
+    "weakness_bonus": 1,
+    "thin_file_preparation": 1
   },
   "rulesets": {
     "document": {

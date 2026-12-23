@@ -1,5 +1,5 @@
 extends RefCounted
-## Scene rewards. Offers favor abilities the player does not own yet. A duplicate appears only
+## Card offers. They favor abilities the player does not own yet. A duplicate appears only
 ## when there are not enough new abilities left to fill the offer.
 
 const RngStream := preload("res://src/core/rng_stream.gd")

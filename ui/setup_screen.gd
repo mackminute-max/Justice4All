@@ -1,9 +1,11 @@
 extends Control
-## Pick two detectives, two prosecutors and a difficulty before seeing the case.
+## Pick a desk, two detectives, two prosecutors and a difficulty before seeing the case.
 
 const Catalog := preload("res://src/io/catalog.gd")
 const Kit := preload("res://ui/kit.gd")
 
+## Each desk has one case so far, and a pair of detectives that suits it.
+const DESKS := {"blue_marlin": ["bell", "cruz"], "coral_court": ["price", "cruz"]}
 const MODES := {
 	"story": "10 scenes. Rolls lean your way.",
 	"standard": "8 scenes.",
@@ -13,7 +15,9 @@ const MODES := {
 var _main: Control
 var _detectives: Dictionary = Catalog.load_json("res://data/detectives.json")
 var _prosecutors: Dictionary = Catalog.attorneys()["state"]
-var _squad: Array = ["bell", "cruz"]
+var _actions: Dictionary = Catalog.load_json("res://data/actions.json")
+var _case := "blue_marlin"
+var _squad: Array = DESKS["blue_marlin"].duplicate()
 var _team: Array = ["reyes", "cole"]
 var _mode := "standard"
 var _seed := ""
@@ -47,15 +51,40 @@ func _build() -> void:
 		modes.add_child(Kit.wide(Kit.card(Kit.column([Kit.label(id.capitalize(), 20, Kit.INK, Kit.HEAD),
 				Kit.wrapped(MODES[id], 15, Kit.INK_SOFT)], 0), _pick_mode.bind(id), _fill(_mode == id), _mode == id)))
 	add_child(Kit.page(Kit.column([
-		Kit.row([Kit.label("Crime & Justice", 40, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label("Robbery desk, Miami 1986", 18, Kit.CORAL, Kit.TYPED)]),
+		Kit.row([Kit.label("Crime & Justice", 40, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label("Miami, 1986", 18, Kit.CORAL, Kit.TYPED)]),
 		Kit.wrapped("Investigate with four detective assignments per scene. Arrest someone when your file supports it. Then prove it: the jury sees only what you get into evidence.", 17, Kit.MUTED),
 		_heading("Two detectives", _squad.size()),
 		_people(_detectives.keys().filter(func(id: String) -> bool: return not _detectives[id]["sergeant"]), _squad, _detective_card),
 		_heading("Two prosecutors", _team.size()),
 		_people(_prosecutors.keys(), _team, _prosecutor_card),
-		Kit.label("Difficulty", 22, Kit.WHITE, Kit.HEAD),
-		modes, _stretch(), footer,
+		Kit.row([Kit.wide(Kit.column([Kit.label("Desk", 22, Kit.WHITE, Kit.HEAD), _desks()])),
+			Kit.wide(Kit.column([Kit.label("Difficulty", 22, Kit.WHITE, Kit.HEAD), modes]))], 24),
+		_career(), _stretch(), footer,
 	], 10)))
+
+
+func _desks() -> Control:
+	var line := Kit.row([], 10)
+	for id: String in DESKS:
+		var info: Dictionary = Catalog.load_json("res://data/cases/%s.json" % id)
+		line.add_child(Kit.wide(Kit.card(Kit.column([Kit.label(info["desk"], 20, Kit.INK, Kit.HEAD),
+				Kit.wrapped(info["blurb"], 15, Kit.INK_SOFT)], 0), _pick_desk.bind(id), _fill(_case == id), _case == id)))
+	return line
+
+
+## Cards earned in earlier cases. They join the starting deck.
+func _career() -> Control:
+	var cards: Array = _main.career["cards"]
+	if cards.is_empty():
+		return Kit.wrapped("Score 60 or more on a case to earn a permanent card for later ones.", 15, Kit.MUTED)
+	var names := cards.map(func(id: String) -> String: return _actions[id]["name"])
+	return Kit.row([Kit.wrapped("Career cards in your deck: %s" % ", ".join(names), 15, Kit.AQUA), Kit.button("Reset career", _main.reset_career, false, 14)])
+
+
+func _pick_desk(id: String) -> void:
+	_case = id
+	_squad = DESKS[id].duplicate()
+	_build()
 
 
 func _heading(text: String, chosen: int) -> Control:
@@ -110,7 +139,7 @@ func _begin() -> void:
 	var number := absi(_seed.hash()) if _seed != "" and not _seed.is_valid_int() else _seed.to_int()
 	if _seed == "":
 		number = randi_range(1000, 999999)
-	_main.start({"seed": number, "mode": _mode, "detectives": _squad.duplicate(), "attorneys": _team.duplicate()})
+	_main.start({"case": _case, "extras": _main.career["cards"].duplicate(), "seed": number, "mode": _mode, "detectives": _squad.duplicate(), "attorneys": _team.duplicate()})
 
 
 func _fill(selected: bool) -> Color:
