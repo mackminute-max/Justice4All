@@ -16,7 +16,7 @@ Without any defense play, the document's rules give the ideal route 14.0% at a +
 
 ## What changed from the document
 
-All of these are numbers or switches in `data/court_rules.json`. The original set is kept there as `document`.
+Changes 1 to 8 are settings in `data/court_rules.json`, which also keeps the original set as `document`. Change 9 is in the case file, so it applies to both columns.
 
 1. **Two credible, independent sources prove an issue.** The document also asked for 3 points.
 2. **Strong police work carries into court.** Evidence rated strong is always worth at least 1 point when first presented, even on a poor roll.
