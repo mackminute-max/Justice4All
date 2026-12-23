@@ -28,10 +28,14 @@ Changes 1 to 8 are settings in `data/court_rules.json`, which also keeps the ori
 8. **Contrary evidence that survives raises the bar by 2,** on top of its own weight.
 9. **An accused person's own workplace is easy for the defense to locate.**
 
+## Whole playthroughs
+
+`tools/simulate_runs.gd` plays the Blue Marlin case from the crime scene onwards. Over 150 Standard games, an automatic player who knows the way to Marsh convicted Marsh in 59%. One who chased Reed convicted Marsh in 6% and convicted Reed in none.
+
 ## Limits
 
 - These are computer players. A person may do better or worse.
-- The case files are set by hand. They do not show how often an investigation ends with a strong case.
+- The case files in the first table are set by hand.
 - Attorney specialties, expert witnesses, Limit Inference, Establish Alternative, Defend Procedure and Reassess Charge are not built yet.
 - Ana Reyes is on every one of the three best prosecutor pairs, so attorneys need their own balance pass.
 - Story mode convicts an innocent person with an available alibi in about 16% of trials. That is above the document's 5% review line.
