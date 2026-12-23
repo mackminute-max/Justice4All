@@ -1,0 +1,308 @@
+{
+  "interview": {
+    "name": "Interview",
+    "skill": "interview",
+    "targets": [
+      "witness",
+      "suspect"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "interrogate": {
+    "name": "Interrogate",
+    "skill": "interrogation",
+    "targets": [
+      "suspect"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "collect": {
+    "name": "Collect",
+    "skill": "forensics",
+    "targets": [
+      "object"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "search": {
+    "name": "Search",
+    "skill": "observation",
+    "targets": [
+      "zone"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "records_pull": {
+    "name": "Records Pull",
+    "skill": "research",
+    "targets": [
+      "records"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "request_authority": {
+    "name": "Request Authority",
+    "skill": "procedure",
+    "targets": [
+      "restricted"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "forensics": {
+    "name": "Forensics",
+    "skill": "forensics",
+    "targets": [
+      "object"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "reconstruct": {
+    "name": "Reconstruct",
+    "skill": "observation",
+    "targets": [
+      "timeline"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "talk_to_ci": {
+    "name": "Talk to CI",
+    "skill": "street",
+    "targets": [
+      "informant"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "surveillance": {
+    "name": "Surveillance",
+    "skill": "surveillance",
+    "targets": [
+      "zone",
+      "suspect"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "undercover_contact": {
+    "name": "Undercover Contact",
+    "skill": "street",
+    "targets": [
+      "contact"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "canvass": {
+    "name": "Canvass",
+    "skill": "interview",
+    "targets": [
+      "zone"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "trace_property": {
+    "name": "Trace Property",
+    "skill": "research",
+    "targets": [
+      "object"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "vehicle_check": {
+    "name": "Vehicle Check",
+    "skill": "research",
+    "targets": [
+      "vehicle"
+    ],
+    "detectives": 1,
+    "ability": false,
+    "answers": []
+  },
+  "good_cop_bad_cop": {
+    "name": "Good Cop, Bad Cop",
+    "skill": "interrogation",
+    "targets": [
+      "suspect",
+      "witness"
+    ],
+    "detectives": 2,
+    "ability": true,
+    "answers": [
+      "reluctant_witness"
+    ],
+    "text": "Two detectives question one subject. Uses the better skill, with +2.",
+    "bonus": 2,
+    "effect": {}
+  },
+  "team_search": {
+    "name": "Grid Search",
+    "skill": "observation",
+    "targets": [
+      "zone"
+    ],
+    "detectives": 2,
+    "ability": true,
+    "answers": [
+      "unsearched_area"
+    ],
+    "text": "Two detectives sweep one zone. Uses the better skill, with +2.",
+    "bonus": 2,
+    "effect": {}
+  },
+  "reopen_lead": {
+    "name": "Reopen Dead Lead",
+    "skill": "research",
+    "targets": [
+      "dead_lead"
+    ],
+    "detectives": 1,
+    "ability": true,
+    "answers": [
+      "dead_lead"
+    ],
+    "text": "Return to a lead that closed or expired.",
+    "bonus": 0,
+    "effect": {
+      "targets_closed_lead": true
+    }
+  },
+  "photo_lineup": {
+    "name": "Photo Lineup",
+    "skill": "procedure",
+    "targets": [
+      "witness"
+    ],
+    "detectives": 1,
+    "ability": true,
+    "answers": [
+      "shaky_identification"
+    ],
+    "text": "Test an identification. Removes the poor view weakness on a positive result.",
+    "bonus": 0,
+    "effect": {
+      "clears_weakness": "poor view"
+    }
+  },
+  "scene_test": {
+    "name": "Test the Sightline",
+    "skill": "observation",
+    "targets": [
+      "witness"
+    ],
+    "detectives": 1,
+    "ability": true,
+    "answers": [
+      "shaky_identification"
+    ],
+    "text": "Stand where the witness stood. Shows whether they could have seen it.",
+    "bonus": 0,
+    "effect": {
+      "checks_weakness": "poor view"
+    }
+  },
+  "rush_lab": {
+    "name": "Rush the Lab",
+    "skill": "forensics",
+    "targets": [
+      "object"
+    ],
+    "detectives": 1,
+    "ability": true,
+    "answers": [
+      "pending_lab"
+    ],
+    "text": "A lab result comes back this scene.",
+    "bonus": 0,
+    "effect": {
+      "immediate_result": true
+    }
+  },
+  "sworn_statement": {
+    "name": "Sworn Statement",
+    "skill": "procedure",
+    "targets": [
+      "witness"
+    ],
+    "detectives": 1,
+    "ability": true,
+    "answers": [
+      "reluctant_witness"
+    ],
+    "text": "Lock in an account. The witness starts the trial prepared.",
+    "bonus": 0,
+    "effect": {
+      "starts_prepared": true
+    }
+  },
+  "check_alibi": {
+    "name": "Break or Make the Alibi",
+    "skill": "research",
+    "targets": [
+      "suspect"
+    ],
+    "detectives": 1,
+    "ability": true,
+    "answers": [
+      "untested_alibi"
+    ],
+    "text": "Check a suspect's account against its best source.",
+    "bonus": 1,
+    "effect": {}
+  },
+  "call_in_favor": {
+    "name": "Call in a Favor",
+    "skill": "street",
+    "targets": [
+      "records",
+      "restricted"
+    ],
+    "detectives": 1,
+    "ability": true,
+    "answers": [
+      "restricted_access"
+    ],
+    "text": "Use street contacts where procedure is slow.",
+    "bonus": 0,
+    "effect": {}
+  },
+  "shared_brief": {
+    "name": "Shared Briefing",
+    "skill": "procedure",
+    "targets": [
+      "timeline"
+    ],
+    "detectives": 1,
+    "ability": true,
+    "answers": [
+      "conflicting_accounts"
+    ],
+    "text": "The next action this scene counts one extra supporting card.",
+    "bonus": 0,
+    "effect": {
+      "extra_support_next": true
+    }
+  }
+}
