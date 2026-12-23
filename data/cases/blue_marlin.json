@@ -1,0 +1,1806 @@
+{
+ "id": "blue_marlin",
+ "title": "The Blue Marlin Payroll",
+ "date": "Miami, 1986",
+ "charge": "Robbery",
+ "issues": [
+  "taking",
+  "threat",
+  "identity"
+ ],
+ "issue_names": {
+  "taking": "Property was taken",
+  "threat": "A threat was used",
+  "identity": "The defendant did it"
+ },
+ "start": "hotel",
+ "start_leads": [
+  "hotel",
+  "dock"
+ ],
+ "shared_targets": [
+  {
+   "id": "phones",
+   "name": "Squad car radio and phone",
+   "type": "Records",
+   "text": "Dispatch can reach the vehicle desk, the hotel's payroll office and most employers.",
+   "questions": [
+    {
+     "id": "plate",
+     "label": "Run the blue sedan's partial plate",
+     "actions": [
+      "vehicle_check",
+      "records_pull"
+     ],
+     "text": {
+      "fail": "Eleven blue sedans fit. The desk needs a better number.",
+      "probable": "One match with a wage complaint against the hotel: Dana Reed's sedan.",
+      "strong": "Registered to Dana Reed, a former Blue Marlin employee who fought the hotel over lost wages. Owning the car doesn't say who drove it."
+     },
+     "effects": {
+      "probable": {
+       "card": "owner",
+       "leads": [
+        "reed"
+       ]
+      }
+     },
+     "requires": [
+      [
+       "plate"
+      ]
+     ],
+     "helped_by": [
+      "ticket_item"
+     ]
+    },
+    {
+     "id": "schedule",
+     "label": "Ask payroll who knew the envelope schedule",
+     "actions": [
+      "records_pull"
+     ],
+     "text": {
+      "fail": "The payroll office reads out forty names. No pattern yet.",
+      "probable": "Hotel staff, plus the courier firm that carries the envelopes: Gulfway Couriers.",
+      "strong": "Hotel staff and Gulfway Couriers. Gulfway let one courier go two weeks ago and never told the hotel why."
+     },
+     "effects": {
+      "probable": {
+       "card": "schedule",
+       "leads": [
+        "depot"
+       ]
+      }
+     }
+    },
+    {
+     "id": "marks",
+     "label": "Trace the marked payroll envelopes",
+     "actions": [
+      "trace_property"
+     ],
+     "text": {
+      "fail": "The printer has a dozen customers in Miami.",
+      "probable": "The marked envelopes are made for one customer: Gulfway Couriers.",
+      "strong": "Only Gulfway Couriers uses that envelope, and only its drivers are told what the mark means."
+     },
+     "effects": {
+      "probable": {
+       "card": "envelope_marks",
+       "leads": [
+        "depot"
+       ]
+      }
+     },
+     "requires": [
+      [
+       "cashier_handover"
+      ]
+     ]
+    },
+    {
+     "id": "alibi_call",
+     "label": "Check Reed's alibi with the cannery by phone",
+     "actions": [
+      "check_alibi"
+     ],
+     "text": {
+      "fail": "The cannery's line rings out.",
+      "probable": "The office clerk finds Reed's timecard: in at noon, out at eight.",
+      "strong": "Timecard and line sheet agree. Reed never left the cannery floor that afternoon."
+     },
+     "effects": {
+      "probable": {
+       "card": "timecard"
+      }
+     },
+     "requires": [
+      [
+       "reed_account"
+      ]
+     ]
+    }
+   ],
+   "base": 3,
+   "everywhere": true
+  }
+ ],
+ "locations": [
+  {
+   "id": "hotel",
+   "name": "The Blue Marlin Hotel",
+   "text": "Terrazzo, ceiling fans and a cashier's window with its shutter half down. At 3:10 this afternoon someone walked out with the payroll.",
+   "reason": "Return to the lobby. Anyone you haven't finished with is still here.",
+   "targets": [
+    {
+     "id": "cashier",
+     "name": "Rosa Delgado, cashier",
+     "type": "Witness",
+     "text": "Still gripping the counter. She handed over the envelope.",
+     "questions": [
+      {
+       "id": "handover",
+       "label": "Take her through the handover",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "She starts twice and stops. \"He said something. I just gave it to him.\"",
+        "probable": "A man leaned in, said he had a gun, and she passed him the payroll envelope.",
+        "strong": "\"He said, 'The envelope, or I use this.' Hand in his jacket.\" She passed him the marked payroll envelope at 3:10."
+       },
+       "effects": {
+        "probable": {
+         "card": "cashier_handover"
+        }
+       }
+      },
+      {
+       "id": "face",
+       "label": "Ask what the robber looked like",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "A cap, pulled low. She looked at his hands, not his face.",
+        "probable": "Thin, cap, and he asked for \"the Gulfway envelope\". Only the couriers call it that.",
+        "strong": "He used the couriers' name for the envelope and knew which drawer. She thinks he has done the pickup before."
+       },
+       "effects": {
+        "probable": {
+         "card": "courier_talk",
+         "leads": [
+          "depot"
+         ]
+        }
+       }
+      },
+      {
+       "id": "swear_cashier",
+       "label": "Take a sworn statement",
+       "actions": [
+        "sworn_statement"
+       ],
+       "text": {
+        "fail": "She wants to talk to her husband before she signs.",
+        "probable": "Signed and witnessed. She'll be steadier in court.",
+        "strong": "Signed and witnessed, with every detail in her own words."
+       },
+       "effects": {
+        "probable": {
+         "flags": [
+          "sworn_cashier"
+         ]
+        }
+       },
+       "requires": [
+        [
+         "cashier_handover"
+        ]
+       ]
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "doorman",
+     "name": "Otis Greene, doorman",
+     "type": "Witness",
+     "text": "He watched the car leave and is sure he knows whose it was.",
+     "questions": [
+      {
+       "id": "car",
+       "label": "Ask about the getaway car",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "A blue sedan, going fast. He gives you half a plate.",
+        "probable": "Blue sedan, half a plate. \"That's Dana Reed's car. Had to be Reed driving.\"",
+        "strong": "Blue sedan and half a plate. He knows it's Reed's car. Pressed, he admits he never saw the driver's face."
+       },
+       "effects": {
+        "any": {
+         "leads": [
+          "valet"
+         ],
+         "flags": [
+          "plate"
+         ]
+        },
+        "probable": {
+         "card": "doorman_car",
+         "leads": [
+          "reed"
+         ]
+        }
+       }
+      }
+     ],
+     "base": 2
+    },
+    {
+     "id": "ticket",
+     "name": "Torn valet ticket",
+     "type": "Object",
+     "text": "Half a ticket, soaked, by the kerb where the sedan stood.",
+     "questions": [
+      {
+       "id": "collect_ticket",
+       "label": "Bag the ticket",
+       "actions": [
+        "collect"
+       ],
+       "text": {
+        "fail": "The ink has run. Someone may still make sense of it.",
+        "probable": "Three digits survive. The valet office keeps carbon copies.",
+        "strong": "Three digits and part of a signature. The valet office keeps carbon copies."
+       },
+       "effects": {
+        "any": {
+         "leads": [
+          "valet"
+         ]
+        }
+       },
+       "item": "ticket_item",
+       "conditions": 1
+      },
+      {
+       "id": "read_ticket",
+       "label": "Raise the signature",
+       "actions": [
+        "forensics"
+       ],
+       "text": {
+        "fail": "Water got there first.",
+        "probable": "The initials look like L.M.",
+        "strong": "L.M., in a slanted hand. Those are not Dana Reed's initials."
+       },
+       "effects": {
+        "probable": {
+         "card": "ticket_initials",
+         "leads": [
+          "valet"
+         ]
+        }
+       },
+       "requires": [
+        [
+         "ticket_item"
+        ]
+       ],
+       "conditions": 1
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "drawer",
+     "name": "Cash drawer",
+     "type": "Object",
+     "text": "Open, coins untouched. Only the payroll envelope is gone.",
+     "questions": [
+      {
+       "id": "dust",
+       "label": "Dust it for prints",
+       "actions": [
+        "forensics"
+       ],
+       "text": {
+        "fail": "Smudges. No way to tell whose.",
+        "probable": "Only Rosa's prints. The robber probably never touched it.",
+        "strong": "Only Rosa's prints, and none of the cash is missing. This was never about the till, and nothing here points to an inside job."
+       },
+       "effects": {
+        "strong": {
+         "card": "drawer_clear"
+        }
+       }
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "lobby",
+     "name": "The lobby",
+     "type": "Area",
+     "text": "Guests were checking in for a banquet when it happened.",
+     "questions": [
+      {
+       "id": "canvass_lobby",
+       "label": "Find anyone who saw the window",
+       "actions": [
+        "canvass"
+       ],
+       "text": {
+        "fail": "People heard shouting. Nobody will say more.",
+        "probable": "The desk clerk, Walter Nims, was ten feet away.",
+        "strong": "The desk clerk, Walter Nims, was ten feet away and hasn't compared stories with Rosa."
+       },
+       "effects": {
+        "probable": {
+         "flags": [
+          "clerk_found"
+         ]
+        }
+       }
+      },
+      {
+       "id": "search_lobby",
+       "label": "Look over the banquet area",
+       "actions": [
+        "search",
+        "team_search"
+       ],
+       "text": {
+        "fail": "Half-eaten canapés and a lot of name tags.",
+        "probable": "A sign: banquet photographs by Sol Abrams. He was shooting at three o'clock.",
+        "strong": "Abrams' order book. He was shooting towards the cashier's window at 3:10."
+       },
+       "effects": {
+        "probable": {
+         "leads": [
+          "studio"
+         ]
+        }
+       }
+      }
+     ],
+     "base": 2
+    },
+    {
+     "id": "clerk",
+     "name": "Walter Nims, desk clerk",
+     "type": "Witness",
+     "text": "Precise, a little pleased to be asked.",
+     "questions": [
+      {
+       "id": "clerk_handover_q",
+       "label": "Ask what he saw and heard",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Raised voices. I was mid check-in.\"",
+        "probable": "He saw Rosa hand over the envelope and heard \"or I use this\".",
+        "strong": "He saw the envelope change hands and heard the threat, word for word. He gives it without prompting."
+       },
+       "effects": {
+        "probable": {
+         "card": "clerk_handover"
+        }
+       }
+      },
+      {
+       "id": "cameras",
+       "label": "Ask who else had a view",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"The banquet people, I suppose. There was a photographer.\"",
+        "probable": "\"Abrams, the photographer. He was pointing that way.\"",
+        "strong": "\"Sol Abrams. He was photographing the arch right behind the window.\""
+       },
+       "effects": {
+        "any": {
+         "leads": [
+          "studio"
+         ]
+        }
+       }
+      },
+      {
+       "id": "swear_clerk",
+       "label": "Take a sworn statement",
+       "actions": [
+        "sworn_statement"
+       ],
+       "text": {
+        "fail": "He wants the hotel's lawyer to read it first.",
+        "probable": "Signed.",
+        "strong": "Signed, dated, and annotated."
+       },
+       "effects": {
+        "probable": {
+         "flags": [
+          "sworn_clerk"
+         ]
+        }
+       },
+       "requires": [
+        [
+         "clerk_handover"
+        ]
+       ]
+      }
+     ],
+     "base": 3,
+     "requires": [
+      [
+       "clerk_found"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dock",
+   "name": "The Loading Dock",
+   "text": "The alley behind the kitchens, where the blue sedan turned out into traffic. The low sun is straight down it.",
+   "reason": "The sedan left past the loading dock. Someone works back there.",
+   "expires": 4,
+   "expiry_text": "The dock worker's contract ends.",
+   "targets": [
+    {
+     "id": "pruitt",
+     "name": "Hal Pruitt, dock hand",
+     "type": "Witness",
+     "text": "\"I saw him. I told the other cop I saw him.\"",
+     "questions": [
+      {
+       "id": "dock_who",
+       "label": "Ask who he saw",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Guy got in a blue car. I was working.\"",
+        "probable": "\"Reed. Used to work here. Got in the blue car with an envelope.\"",
+        "strong": "\"Dana Reed, no question, with an envelope, getting into his own car.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "dock_id",
+         "leads": [
+          "reed"
+         ]
+        }
+       }
+      },
+      {
+       "id": "dock_view",
+       "label": "Test how well he could see",
+       "actions": [
+        "scene_test",
+        "photo_lineup",
+        "reconstruct",
+        "interview"
+       ],
+       "text": {
+        "fail": "He insists. You can't tell how much is the car talking.",
+        "probable": "Stand where he stood and the sun is in your eyes. He saw the car and filled in Reed.",
+        "strong": "From his spot the driver is a silhouette. He agrees: he knew the car, not the man."
+       },
+       "effects": {
+        "probable": {
+         "card": "dock_doubt",
+         "disputes": "dock_id"
+        }
+       },
+       "requires": [
+        [
+         "dock_id"
+        ]
+       ],
+       "helped_by": [
+        "timecard",
+        "film_identity"
+       ]
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "dumpster",
+     "name": "Dumpster",
+     "type": "Object",
+     "text": "Kitchen waste, and something blue on top.",
+     "questions": [
+      {
+       "id": "cap",
+       "label": "Pull out the blue cap",
+       "actions": [
+        "collect"
+       ],
+       "text": {
+        "fail": "A blue cap, soaked in fryer oil. It could be anyone's.",
+        "probable": "A blue cap with a stitched G. Couriers wear these.",
+        "strong": "A Gulfway Couriers cap, dropped today: it's lying on top of the lunch waste."
+       },
+       "effects": {
+        "probable": {
+         "leads": [
+          "depot"
+         ]
+        }
+       },
+       "item": "cap_item"
+      }
+     ],
+     "base": 2
+    },
+    {
+     "id": "bay",
+     "name": "Loading bay",
+     "type": "Area",
+     "text": "Pallets, oil stains, a floor nobody has swept.",
+     "questions": [
+      {
+       "id": "bay_search",
+       "label": "Search the bay",
+       "actions": [
+        "search",
+        "team_search"
+       ],
+       "text": {
+        "fail": "Oil, pallets, cigarette ends.",
+        "probable": "Nothing here connects to the robbery.",
+        "strong": "You've covered every foot. Nobody from the robbery came through the bay itself."
+       },
+       "effects": {
+        "strong": {
+         "card": "bay_clear"
+        }
+       }
+      }
+     ],
+     "base": 1
+    }
+   ]
+  },
+  {
+   "id": "valet",
+   "name": "The Valet Office",
+   "text": "A booth, a key board and a shoebox of carbon copies.",
+   "reason": "Every parked car leaves a signed carbon copy.",
+   "targets": [
+    {
+     "id": "carbon",
+     "name": "Carbon copies",
+     "type": "Records",
+     "text": "Every ticket from today, in no order at all.",
+     "questions": [
+      {
+       "id": "signature",
+       "label": "Find who signed for the blue sedan",
+       "actions": [
+        "records_pull",
+        "forensics"
+       ],
+       "text": {
+        "fail": "Two copies could match. You can't tell which.",
+        "probable": "The sedan was signed in at 2:40 by an \"L. Marsh\".",
+        "strong": "Signed in at 2:40 by Leo Marsh. The torn edges fit."
+       },
+       "effects": {
+        "probable": {
+         "card": "ticket_signature",
+         "leads": [
+          "marsh"
+         ]
+        }
+       },
+       "helped_by": [
+        "ticket_item",
+        "ticket_initials"
+       ]
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "attendant",
+     "name": "Joey Pardo, valet",
+     "type": "Witness",
+     "text": "He knows cars, and mostly remembers people by them.",
+     "questions": [
+      {
+       "id": "driver",
+       "label": "Ask who dropped the car off",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Some guy. Nice car, bad clutch.\"",
+        "probable": "\"Not Reed. Reed tips. This one threw the keys at me.\"",
+        "strong": "\"I know Dana Reed. It wasn't him. Skinny guy, blue cap.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "valet_driver"
+        }
+       }
+      }
+     ],
+     "base": 2
+    }
+   ]
+  },
+  {
+   "id": "reed",
+   "name": "Dana Reed's Apartment",
+   "text": "Second floor, no elevator. Reed is just home from a shift and does not want visitors.",
+   "reason": "Reed owns the blue sedan and has a grudge against the hotel.",
+   "targets": [
+    {
+     "id": "reed",
+     "name": "Dana Reed",
+     "type": "Suspect",
+     "text": "Arms folded. Tired, angry, and leaving something out.",
+     "questions": [
+      {
+       "id": "where",
+       "label": "Ask where he was at 3:10",
+       "actions": [
+        "interrogate",
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Working. Ask anybody.\" He won't say where.",
+        "probable": "\"Noon to eight at Tully's Cannery. Call them.\"",
+        "strong": "\"Tully's Cannery, noon to eight. I punched a card. Marge Tully was on the floor.\""
+       },
+       "effects": {
+        "any": {
+         "leads": [
+          "cannery"
+         ]
+        },
+        "probable": {
+         "card": "reed_account"
+        }
+       }
+      },
+      {
+       "id": "keys",
+       "label": "Ask who had the car keys",
+       "actions": [
+        "interrogate",
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"It's my car. I have the keys.\" He looks at the empty hook.",
+        "probable": "He had the keys at noon. After that he changes the subject.",
+        "strong": "He had the keys at noon. Then it comes out: he lent the car to Leo Marsh, against his lease agreement."
+       },
+       "effects": {
+        "probable": {
+         "card": "reed_keys"
+        },
+        "strong": {
+         "card": "reed_loan",
+         "leads": [
+          "marsh"
+         ]
+        }
+       },
+       "helped_by": [
+        "doorman_car",
+        "owner",
+        "ticket_initials",
+        "ticket_signature",
+        "valet_driver"
+       ]
+      },
+      {
+       "id": "loan",
+       "label": "Press him about the empty hook",
+       "actions": [
+        "interrogate",
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"I said it's my car.\"",
+        "probable": "\"Leo Marsh. I lent it to Leo. I'm not supposed to.\"",
+        "strong": "\"Leo Marsh, half past twelve. We used to work together. The lease says nobody else drives it. I could lose the car.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "reed_loan",
+         "leads": [
+          "marsh"
+         ]
+        }
+       },
+       "requires": [
+        [
+         "reed_keys"
+        ]
+       ],
+       "helped_by": [
+        "ticket_initials",
+        "ticket_signature",
+        "valet_driver",
+        "timecard"
+       ]
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "complaint",
+     "name": "Wage complaint",
+     "type": "Object",
+     "text": "A typed letter to the hotel, pinned by the phone.",
+     "questions": [
+      {
+       "id": "letter",
+       "label": "Take the letter",
+       "actions": [
+        "collect"
+       ],
+       "text": {
+        "fail": "An angry letter about wages.",
+        "probable": "Reed says the Blue Marlin owes him six weeks' pay.",
+        "strong": "A strong motive on paper. Motive doesn't put anyone at the window."
+       },
+       "effects": {
+        "probable": {
+         "card": "reed_motive"
+        }
+       },
+       "item": "letter_item"
+      }
+     ],
+     "base": 1
+    }
+   ]
+  },
+  {
+   "id": "cannery",
+   "name": "Tully's Cannery",
+   "text": "Across town, loud, and smelling of brine. Everyone punches in at the same clock.",
+   "reason": "Reed says he was on shift here.",
+   "targets": [
+    {
+     "id": "clock",
+     "name": "Time clock and shift cards",
+     "type": "Records",
+     "text": "A rack of cards in alphabetical order.",
+     "questions": [
+      {
+       "id": "card",
+       "label": "Pull Reed's timecard",
+       "actions": [
+        "records_pull",
+        "collect"
+       ],
+       "text": {
+        "fail": "The card is there, but the afternoon stamp is faint.",
+        "probable": "In at noon, out at eight.",
+        "strong": "In at noon, out at eight, and the clock keeps good time. The hotel is forty minutes away."
+       },
+       "effects": {
+        "probable": {
+         "card": "timecard"
+        }
+       }
+      }
+     ],
+     "base": 2
+    },
+    {
+     "id": "tully",
+     "name": "Marge Tully, floor manager",
+     "type": "Witness",
+     "text": "She answers questions the way she runs the line.",
+     "questions": [
+      {
+       "id": "shift",
+       "label": "Ask about Reed's shift",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"I've got sixty people. He was probably here.\"",
+        "probable": "\"He was on line two all afternoon.\"",
+        "strong": "\"Line two, noon to eight. I moved him myself at three.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "timecard"
+        }
+       }
+      }
+     ],
+     "base": 2
+    }
+   ]
+  },
+  {
+   "id": "depot",
+   "name": "Gulfway Couriers",
+   "text": "Bicycles, vans and a dispatcher with two phones. Blue caps hang by the door.",
+   "reason": "The robber knew the couriers' routine.",
+   "targets": [
+    {
+     "id": "roster",
+     "name": "Delivery roster",
+     "type": "Records",
+     "text": "Carbon pages, two weeks deep.",
+     "questions": [
+      {
+       "id": "roster_q",
+       "label": "Check who worked the hotel route",
+       "actions": [
+        "records_pull"
+       ],
+       "text": {
+        "fail": "The hotel route changes hands a lot. No single name stands out.",
+        "probable": "Leo Marsh had it until he was let go. Ines Calder has it now, and she was there today.",
+        "strong": "Leo Marsh had it until he was let go two weeks ago for short envelopes. Ines Calder signed in at the hotel today at 3:05."
+       },
+       "effects": {
+        "probable": {
+         "card": "roster",
+         "leads": [
+          "marsh"
+         ],
+         "flags": [
+          "calder_found"
+         ]
+        }
+       }
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "yard",
+     "name": "The yard",
+     "type": "Area",
+     "text": "Couriers between runs, pretending not to listen.",
+     "questions": [
+      {
+       "id": "yard_q",
+       "label": "Ask who was at the hotel today",
+       "actions": [
+        "canvass"
+       ],
+       "text": {
+        "fail": "Shrugs. Nobody wants to be the one who says it.",
+        "probable": "\"Ines had the Marlin run. Talk to Ines.\"",
+        "strong": "\"Ines had the Marlin run. She came back rattled, talking about Leo.\""
+       },
+       "effects": {
+        "probable": {
+         "leads": [
+          "marsh"
+         ],
+         "flags": [
+          "calder_found"
+         ]
+        }
+       }
+      }
+     ],
+     "base": 2
+    },
+    {
+     "id": "calder",
+     "name": "Ines Calder, courier",
+     "type": "Witness",
+     "text": "She worked alongside Marsh for three years.",
+     "questions": [
+      {
+       "id": "recognise",
+       "label": "Ask who she saw at the hotel",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"I might have seen someone I know. I'm not sure I want to say.\"",
+        "probable": "\"Leo Marsh. Coming away from the cashier. I thought it was odd.\"",
+        "strong": "\"Leo Marsh, coming from the cashier's window with one of our marked envelopes. I said hello. He didn't.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "courier_recognition",
+         "leads": [
+          "marsh"
+         ]
+        }
+       },
+       "helped_by": [
+        "ticket_signature",
+        "reed_loan",
+        "film_identity",
+        "roster"
+       ]
+      },
+      {
+       "id": "lineup",
+       "label": "Show her a photo lineup",
+       "actions": [
+        "photo_lineup"
+       ],
+       "text": {
+        "fail": "She studies them too long to be useful.",
+        "probable": "She picks Marsh straight away.",
+        "strong": "She picks Marsh in two seconds and signs the back of the photograph."
+       },
+       "effects": {
+        "probable": {
+         "flags": [
+          "sworn_calder"
+         ],
+         "upgrades": "courier_recognition"
+        }
+       },
+       "requires": [
+        [
+         "courier_recognition"
+        ]
+       ]
+      },
+      {
+       "id": "swear_calder",
+       "label": "Take a sworn statement",
+       "actions": [
+        "sworn_statement"
+       ],
+       "text": {
+        "fail": "\"Leo will know it was me.\"",
+        "probable": "Signed, unhappily.",
+        "strong": "Signed. She adds that she has nothing against Marsh."
+       },
+       "effects": {
+        "probable": {
+         "flags": [
+          "sworn_calder"
+         ]
+        }
+       },
+       "requires": [
+        [
+         "courier_recognition"
+        ]
+       ]
+      }
+     ],
+     "base": 3,
+     "requires": [
+      [
+       "calder_found"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "studio",
+   "name": "Abrams Photography",
+   "text": "Red light, wet prints on a line, a suitcase by the door.",
+   "reason": "A photographer was working in the lobby at 3:10.",
+   "expires": 5,
+   "expiry_text": "Abrams leaves for Key West with his negatives.",
+   "targets": [
+    {
+     "id": "abrams",
+     "name": "Sol Abrams, photographer",
+     "type": "Witness",
+     "text": "Packing. Happy to talk if you hold this.",
+     "questions": [
+      {
+       "id": "custody",
+       "label": "Record how the film was handled",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"I shot it, I developed it, what else is there?\" He won't slow down for a statement.",
+        "probable": "He shot, developed and stored the roll himself. He'll say so in court.",
+        "strong": "He shot, developed and stored the roll himself, and he'll say so in court. The times are written on the sleeve."
+       },
+       "effects": {
+        "probable": {
+         "flags": [
+          "film_custodian"
+         ]
+        }
+       }
+      }
+     ],
+     "base": 2
+    },
+    {
+     "id": "negatives",
+     "name": "Banquet negatives",
+     "type": "Object",
+     "text": "Four rolls, one marked 3:00 to 3:15.",
+     "questions": [
+      {
+       "id": "frame",
+       "label": "Enlarge the frames by the window",
+       "actions": [
+        "forensics",
+        "collect"
+       ],
+       "text": {
+        "fail": "Grain and glare. Another frame might do better.",
+        "probable": "Frame 22: a man in a blue cap taking an envelope. It looks like Leo Marsh.",
+        "strong": "Frame 22 is sharp: Leo Marsh, hand in jacket, taking the marked envelope."
+       },
+       "effects": {
+        "probable": {
+         "card": "film_identity",
+         "leads": [
+          "marsh"
+         ]
+        }
+       },
+       "helped_by": [
+        "roster",
+        "ticket_signature",
+        "courier_recognition"
+       ]
+      }
+     ],
+     "base": 3
+    }
+   ]
+  },
+  {
+   "id": "marsh",
+   "name": "Leo Marsh's Room",
+   "text": "A weekly-rate motel off the causeway. The curtain moves when you pull in.",
+   "reason": "Leo Marsh is connected to the car, the couriers or both.",
+   "targets": [
+    {
+     "id": "marsh",
+     "name": "Leo Marsh",
+     "type": "Suspect",
+     "text": "Friendly. Too friendly. Standing in the doorway so you can't see past him.",
+     "questions": [
+      {
+       "id": "marsh_where",
+       "label": "Ask where he was at 3:10",
+       "actions": [
+        "interrogate",
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Here. Watching the game.\" You can't shake him.",
+        "probable": "\"Around. I never touched any payroll.\" You hadn't said payroll.",
+        "strong": "\"I never touched any Gulfway envelope.\" You hadn't mentioned an envelope. He stops talking."
+       },
+       "effects": {
+        "probable": {
+         "card": "marsh_slip"
+        }
+       },
+       "helped_by": [
+        "ticket_signature",
+        "reed_loan",
+        "courier_recognition",
+        "film_identity"
+       ]
+      }
+     ],
+     "base": 4
+    },
+    {
+     "id": "warrant",
+     "name": "Permission to search the room",
+     "type": "Restricted",
+     "text": "A judge wants something that ties Marsh to the robbery.",
+     "questions": [
+      {
+       "id": "warrant_q",
+       "label": "Get a warrant",
+       "actions": [
+        "request_authority",
+        "call_in_favor"
+       ],
+       "text": {
+        "fail": "The judge isn't satisfied. \"Bring me more.\"",
+        "probable": "Signed, for the room only.",
+        "strong": "Signed, for the room and anything in it."
+       },
+       "effects": {
+        "probable": {
+         "flags": [
+          "warrant"
+         ]
+        }
+       },
+       "requires": [
+        [
+         "ticket_signature"
+        ],
+        [
+         "courier_recognition"
+        ],
+        [
+         "film_identity"
+        ],
+        [
+         "reed_loan"
+        ]
+       ],
+       "helped_by": [
+        "ticket_signature",
+        "courier_recognition",
+        "film_identity",
+        "reed_loan"
+       ]
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "room",
+     "name": "The motel room",
+     "type": "Area",
+     "text": "One bed, one bag, one loose ceiling tile.",
+     "questions": [
+      {
+       "id": "room_q",
+       "label": "Search the room",
+       "actions": [
+        "search",
+        "team_search"
+       ],
+       "text": {
+        "fail": "Clothes, takeout, a racing form. You're missing something.",
+        "probable": "Behind the ceiling tile: a torn payroll band from the Blue Marlin.",
+        "strong": "Behind the ceiling tile: the marked payroll envelope, with most of the money still in it."
+       },
+       "effects": {
+        "probable": {
+         "card": "envelope"
+        }
+       }
+      }
+     ],
+     "base": 3,
+     "requires": [
+      [
+       "warrant"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "cards": {
+  "cashier_handover": {
+   "title": "Rosa's account",
+   "text": "The cashier handed over the payroll under threat.",
+   "origin": "cashier",
+   "offense": true
+  },
+  "clerk_handover": {
+   "title": "Walter's account",
+   "text": "The desk clerk saw the handover and heard the threat.",
+   "origin": "clerk",
+   "offense": true
+  },
+  "courier_talk": {
+   "title": "Courier slang",
+   "text": "The robber called it \"the Gulfway envelope\".",
+   "origin": "cashier"
+  },
+  "schedule": {
+   "title": "Who knew the schedule",
+   "text": "Hotel staff and Gulfway Couriers.",
+   "origin": "payroll"
+  },
+  "envelope_marks": {
+   "title": "The marked envelopes",
+   "text": "Only Gulfway Couriers uses them.",
+   "origin": "printer"
+  },
+  "owner": {
+   "title": "Registered owner",
+   "text": "The blue sedan belongs to Dana Reed.",
+   "origin": "car"
+  },
+  "doorman_car": {
+   "title": "The doorman's assumption",
+   "text": "It was Reed's car, so he assumed Reed was driving.",
+   "origin": "car",
+   "subject": "reed",
+   "supports": true,
+   "indirect": true
+  },
+  "dock_id": {
+   "title": "Pruitt names Reed",
+   "text": "The dock hand says he saw Reed with an envelope.",
+   "origin": "dock",
+   "subject": "reed",
+   "supports": true,
+   "links_to_act": true
+  },
+  "dock_doubt": {
+   "title": "Bad light at the dock",
+   "text": "Pruitt couldn't have seen the driver's face.",
+   "origin": "dock"
+  },
+  "drawer_clear": {
+   "title": "Clean cash drawer",
+   "text": "Rules out an inside job at the till.",
+   "origin": "drawer"
+  },
+  "bay_clear": {
+   "title": "Empty loading bay",
+   "text": "The bay had nothing to do with it.",
+   "origin": "bay"
+  },
+  "ticket_initials": {
+   "title": "Initials L.M.",
+   "text": "The valet ticket was signed L.M.",
+   "origin": "ticket"
+  },
+  "ticket_signature": {
+   "title": "Marsh signed for the car",
+   "text": "Leo Marsh had the blue sedan at 2:40.",
+   "origin": "ticket",
+   "subject": "marsh",
+   "supports": true,
+   "indirect": true
+  },
+  "valet_driver": {
+   "title": "The valet knows Reed",
+   "text": "The man who dropped the car off was not Reed.",
+   "origin": "valet",
+   "subject": "reed",
+   "supports": false,
+   "indirect": true
+  },
+  "reed_account": {
+   "title": "Reed's alibi",
+   "text": "Reed says he was at Tully's Cannery.",
+   "origin": "reed"
+  },
+  "reed_keys": {
+   "title": "Reed had the keys",
+   "text": "He had the car keys at noon.",
+   "origin": "reed",
+   "subject": "reed",
+   "supports": true,
+   "indirect": true
+  },
+  "reed_loan": {
+   "title": "Reed lent the car",
+   "text": "Reed lent the sedan to Leo Marsh.",
+   "origin": "reed",
+   "subject": "marsh",
+   "supports": true,
+   "indirect": true
+  },
+  "reed_motive": {
+   "title": "Wage dispute",
+   "text": "Reed had a reason to be angry. That isn't proof.",
+   "origin": "letter"
+  },
+  "timecard": {
+   "title": "Reed's timecard",
+   "text": "Reed was at work across town.",
+   "origin": "employer",
+   "subject": "reed",
+   "supports": false,
+   "alibi": true
+  },
+  "roster": {
+   "title": "Marsh knew the route",
+   "text": "He carried the hotel's payroll until he was let go.",
+   "origin": "roster"
+  },
+  "courier_recognition": {
+   "title": "Ines recognized Marsh",
+   "text": "She saw him leave the cashier's window.",
+   "origin": "courier",
+   "subject": "marsh",
+   "supports": true,
+   "links_to_act": true
+  },
+  "film_identity": {
+   "title": "Frame 22",
+   "text": "The photograph shows Marsh taking the envelope.",
+   "origin": "film",
+   "subject": "marsh",
+   "supports": true,
+   "links_to_act": true
+  },
+  "marsh_slip": {
+   "title": "Marsh's slip",
+   "text": "He knew about the envelope before you mentioned it.",
+   "origin": "marsh",
+   "subject": "marsh",
+   "supports": true,
+   "indirect": true
+  },
+  "envelope": {
+   "title": "Hidden payroll",
+   "text": "Blue Marlin payroll wrapping, hidden in Marsh's room.",
+   "origin": "envelope",
+   "subject": "marsh",
+   "supports": true,
+   "links_to_act": true
+  }
+ },
+ "suspects": {
+  "reed": {
+   "name": "Dana Reed",
+   "known_from": [
+    "doorman_car",
+    "owner",
+    "dock_id"
+   ],
+   "lead": "reed"
+  },
+  "marsh": {
+   "name": "Leo Marsh",
+   "known_from": [
+    "ticket_signature",
+    "reed_loan",
+    "roster",
+    "courier_recognition",
+    "film_identity"
+   ],
+   "lead": "marsh"
+  }
+ },
+ "court": {
+  "marsh": {
+   "state": {
+    "cashier": {
+     "name": "Rosa Delgado, cashier",
+     "kind": "witness",
+     "card": "cashier_handover",
+     "origin": "cashier",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "frightened",
+       "preparable": true
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_cashier_handover",
+       "text": "The payroll was taken under threat",
+       "issues": [
+        "taking",
+        "threat"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ],
+     "sworn": "sworn_cashier"
+    },
+    "clerk": {
+     "name": "Walter Nims, desk clerk",
+     "kind": "witness",
+     "card": "clerk_handover",
+     "origin": "clerk",
+     "base": 3,
+     "weaknesses": [],
+     "claims": [
+      {
+       "id": "c_clerk_handover",
+       "text": "He saw the handover and heard the threat",
+       "issues": [
+        "taking",
+        "threat"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ],
+     "sworn": "sworn_clerk"
+    },
+    "courier": {
+     "name": "Ines Calder, courier",
+     "kind": "witness",
+     "card": "courier_recognition",
+     "origin": "courier",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "she knows Marsh personally",
+       "preparable": true
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_courier_recognition",
+       "text": "She saw Marsh leave the cashier's window",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ],
+     "sworn": "sworn_calder"
+    },
+    "film": {
+     "name": "Frame 22, banquet film",
+     "kind": "exhibit",
+     "card": "film_identity",
+     "origin": "film",
+     "base": 3,
+     "weaknesses": [],
+     "claims": [
+      {
+       "id": "c_film_identity",
+       "text": "It shows Marsh taking the envelope",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ],
+     "objection_ground": "foundation",
+     "custodian_fact": "film_custodian"
+    },
+    "ticket": {
+     "name": "Valet ticket and carbon",
+     "kind": "exhibit",
+     "card": "ticket_signature",
+     "origin": "ticket",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "it only proves he had the car",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_ticket_signature",
+       "text": "Marsh signed for the getaway car",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 1
+      }
+     ]
+    },
+    "envelope": {
+     "name": "Hidden payroll wrapping",
+     "kind": "exhibit",
+     "card": "envelope",
+     "origin": "envelope",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "others had used the room",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_envelope",
+       "text": "Payroll from the robbery was in his room",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    },
+    "statement": {
+     "name": "Marsh's own words",
+     "kind": "exhibit",
+     "card": "marsh_slip",
+     "origin": "marsh",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "he may have heard the news",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_marsh_slip",
+       "text": "He knew what was stolen before being told",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 1
+      }
+     ]
+    }
+   },
+   "defense": {
+    "pruitt": {
+     "name": "Hal Pruitt, dock hand",
+     "kind": "witness",
+     "origin": "dock",
+     "base": 4,
+     "locate_base": 5,
+     "routes": 1,
+     "finding": "probable",
+     "unless": "dock_doubt",
+     "weaknesses": [
+      {
+       "text": "the sun was in his eyes",
+       "preparable": false
+      }
+     ],
+     "objection_ground": "speculation",
+     "claims": [
+      {
+       "id": "d_dock",
+       "text": "He says he saw Dana Reed, not Marsh",
+       "issues": [
+        "identity"
+       ],
+       "polarity": -1,
+       "cap": 1
+      }
+     ]
+    }
+   }
+  },
+  "reed": {
+   "state": {
+    "cashier": {
+     "name": "Rosa Delgado, cashier",
+     "kind": "witness",
+     "card": "cashier_handover",
+     "origin": "cashier",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "frightened",
+       "preparable": true
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_cashier_handover",
+       "text": "The payroll was taken under threat",
+       "issues": [
+        "taking",
+        "threat"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ],
+     "sworn": "sworn_cashier"
+    },
+    "clerk": {
+     "name": "Walter Nims, desk clerk",
+     "kind": "witness",
+     "card": "clerk_handover",
+     "origin": "clerk",
+     "base": 3,
+     "weaknesses": [],
+     "claims": [
+      {
+       "id": "c_clerk_handover",
+       "text": "He saw the handover and heard the threat",
+       "issues": [
+        "taking",
+        "threat"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ],
+     "sworn": "sworn_clerk"
+    },
+    "doorman": {
+     "name": "Otis Greene, doorman",
+     "kind": "witness",
+     "card": "doorman_car",
+     "origin": "car",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "he assumed the driver",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_doorman_car",
+       "text": "The getaway car was Reed's",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 1
+      }
+     ],
+     "objection_ground": "speculation"
+    },
+    "dock": {
+     "name": "Hal Pruitt, dock hand",
+     "kind": "witness",
+     "card": "dock_id",
+     "origin": "dock",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "the sun was in his eyes",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_dock_id",
+       "text": "He saw Reed with an envelope",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    },
+    "keys": {
+     "name": "Reed's admission",
+     "kind": "exhibit",
+     "card": "reed_keys",
+     "origin": "reed",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "where the keys went is unexplained",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_reed_keys",
+       "text": "Reed had the car keys that day",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 1
+      }
+     ]
+    }
+   },
+   "defense": {
+    "timecard": {
+     "name": "Marge Tully and the timecard",
+     "kind": "witness",
+     "origin": "employer",
+     "base": 3,
+     "locate_base": 1,
+     "routes": 3,
+     "finding": "strong",
+     "weaknesses": [],
+     "claims": [
+      {
+       "id": "d_time",
+       "text": "Reed was at work across town",
+       "issues": [
+        "identity"
+       ],
+       "polarity": -1,
+       "cap": 2
+      }
+     ]
+    }
+   }
+  }
+ },
+ "truth": {
+  "culprit": "marsh",
+  "timeline": [
+   [
+    "12:00",
+    "Dana Reed punches in at Tully's Cannery."
+   ],
+   [
+    "12:30",
+    "Marsh stops by the cannery gate. Reed lends him the blue sedan. It breaks his lease agreement, so he hides it from you."
+   ],
+   [
+    "2:40",
+    "Marsh leaves the car with the hotel valet and signs his own name."
+   ],
+   [
+    "3:05",
+    "Ines Calder arrives on the courier run Marsh used to have."
+   ],
+   [
+    "3:10",
+    "Marsh threatens Rosa Delgado and takes the payroll envelope. Sol Abrams, shooting the banquet, catches it on frame 22."
+   ],
+   [
+    "3:12",
+    "Hal Pruitt sees Reed's car leave with the sun in his eyes, and believes he saw Reed."
+   ],
+   [
+    "8:00",
+    "Reed punches out and goes home."
+   ]
+  ],
+  "key_findings": [
+   [
+    "cashier_handover",
+    "What happened at the window",
+    "Interview Rosa in the lobby"
+   ],
+   [
+    "clerk_handover",
+    "A second witness to the handover",
+    "Canvass the lobby, then interview Walter"
+   ],
+   [
+    "ticket_signature",
+    "Who signed for the car",
+    "Follow the ticket or the car to the valet office"
+   ],
+   [
+    "timecard",
+    "Whether Reed could have done it",
+    "Ask Reed where he was, then check the cannery"
+   ],
+   [
+    "courier_recognition",
+    "Who saw the robber's face",
+    "Find the courier on the hotel route"
+   ],
+   [
+    "film_identity",
+    "A photograph of the robbery",
+    "Search the lobby or ask Walter, before Abrams leaves"
+   ]
+  ]
+ },
+ "abilities": [
+  "good_cop_bad_cop",
+  "team_search",
+  "reopen_lead",
+  "photo_lineup",
+  "scene_test",
+  "sworn_statement",
+  "check_alibi",
+  "call_in_favor",
+  "reconstruct"
+ ]
+}

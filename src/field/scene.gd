@@ -71,24 +71,33 @@ func play(action_id: String, actors: Array, target: Dictionary, question: String
 	var error := check(action_id, actors, target, question, support)
 	if error != "":
 		return {"error": error}
-	var action: Dictionary = _actions[action_id]
+	var net := advantage(action_id, actors, target, support)
 	ready_copies[action_id] -= 1
-	var skill := 0
 	for actor: String in actors:
 		assignments[actor] -= 1
-		skill = maxi(skill, _detectives[actor]["skills"][action["skill"]])
 	var key := _question_key(target, question)
 	_asked[key] = _asked.get(key, []) + [_approach(action_id, actors, support)]
-	var bonus := Contest.capped(int(action.get("bonus", 0)) + support_bonus(support, _rules["support_cap"]))
-	var resistance := Contest.capped(int(target.get("conditions", 0)))
-	var margin := _rng.d10() + skill + bonus - _rng.d10() - int(target["base"]) - resistance - _difficulty
+	var player_die := _rng.d10()
+	var world_die := _rng.d10()
+	var margin := player_die + net - world_die
 	var result := {
 		"action": action_id, "actors": actors, "target": target["id"], "question": question,
+		"player_die": player_die, "world_die": world_die, "advantage": net,
 		"margin": margin, "certainty": Contest.band(margin),
 		"can_keep": target["kind"] == "object",  # A poor roll never destroys or hides the object.
 	}
 	results.append(result)
 	return result
+
+
+## Net advantage before the dice: skill and bonuses against the target's resistance.
+func advantage(action_id: String, actors: Array, target: Dictionary, support := []) -> int:
+	var action: Dictionary = _actions[action_id]
+	var skill := 0
+	for actor: String in actors:
+		skill = maxi(skill, _detectives[actor]["skills"][action["skill"]])
+	var bonus := Contest.capped(int(action.get("bonus", 0)) + support_bonus(support, _rules["support_cap"]))
+	return skill + bonus - int(target["base"]) - Contest.capped(int(target.get("conditions", 0))) - _difficulty
 
 
 ## Cards that repeat one origin count once, at their best value.
