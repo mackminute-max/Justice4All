@@ -6,7 +6,10 @@ const SUITES := [
 	preload("res://tests/test_core.gd"),
 	preload("res://tests/test_field.gd"),
 	preload("res://tests/test_court.gd"),
+	preload("res://tests/test_run.gd"),
 	preload("res://tests/test_balance.gd"),
+	preload("res://tests/test_inquiry.gd"),
+	preload("res://tests/test_trial.gd"),
 ]
 
 

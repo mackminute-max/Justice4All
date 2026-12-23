@@ -11,7 +11,7 @@ static func load_json(path: String) -> Variant:
 	if json.parse(text) != OK:
 		push_error("%s line %d: %s" % [path, json.get_error_line(), json.get_error_message()])
 		return null
-	return _integers(json.data)
+	return integers(json.data)
 
 
 ## Returns the named court ruleset, "document" or "tuned".
@@ -59,14 +59,15 @@ static func validate_trial_case(data: Dictionary) -> Array[String]:
 	return errors
 
 
-static func _integers(value: Variant) -> Variant:
+## Turns whole floats back into ints, because JSON has only one number type.
+static func integers(value: Variant) -> Variant:
 	if value is float and value == floorf(value):
 		return int(value)
 	if value is Array:
-		return value.map(_integers)
+		return value.map(integers)
 	if value is Dictionary:
 		var out := {}
 		for key: Variant in value:
-			out[key] = _integers(value[key])
+			out[key] = integers(value[key])
 		return out
 	return value

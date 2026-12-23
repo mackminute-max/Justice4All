@@ -1,0 +1,1801 @@
+{
+ "id": "coral_court",
+ "title": "The Coral Court",
+ "department": "homicide",
+ "desk": "Homicide desk",
+ "blurb": "Suspicious deaths. Forensics, reconstruction and an informant.",
+ "date": "Miami, 1986",
+ "charge": "Murder",
+ "issues": [
+  "cause",
+  "identity",
+  "intent"
+ ],
+ "issue_names": {
+  "cause": "It was a killing, not a fall",
+  "identity": "The defendant did it",
+  "intent": "It was deliberate"
+ },
+ "start": "motel",
+ "start_leads": [
+  "motel",
+  "morgue",
+  "bar"
+ ],
+ "shared_targets": [
+  {
+   "id": "phones",
+   "name": "Squad car radio and phone",
+   "type": "Records",
+   "text": "Dispatch, the county license office and most businesses with a listed number.",
+   "questions": [
+    {
+     "id": "cabs",
+     "label": "Ask the cab companies about last night",
+     "actions": [
+      "records_pull"
+     ],
+     "text": {
+      "fail": "Three companies, no time to check their logs tonight.",
+      "probable": "Causeway Cab dropped a fare at the Coral Court last night. The log is at their garage.",
+      "strong": "Causeway Cab dropped one fare at the Coral Court, about twenty past ten. The log is at their garage."
+     },
+     "effects": {
+      "probable": {
+       "card": "cab_tip",
+       "leads": [
+        "cab"
+       ]
+      }
+     }
+    },
+    {
+     "id": "lanes_call",
+     "label": "Check Rusk's alibi with the bowling alley by phone",
+     "actions": [
+      "check_alibi"
+     ],
+     "text": {
+      "fail": "It rings and rings.",
+      "probable": "The night manager says Rusk was there fixing a pinsetter past midnight.",
+      "strong": "The night manager reads you the job sheet: Rusk, nine to half past midnight, signed at both ends."
+     },
+     "effects": {
+      "probable": {
+       "card": "job_sheet"
+      }
+     },
+     "requires": [
+      [
+       "rusk_account"
+      ]
+     ]
+    }
+   ],
+   "everywhere": true,
+   "base": 3
+  }
+ ],
+ "locations": [
+  {
+   "id": "motel",
+   "name": "The Coral Court Motel",
+   "text": "Room 12, ground floor. A jewelry salesman named Ray Dunmore is dead on the bathroom tile. The door was locked. It looks like a fall.",
+   "reason": "Return to Room 12. The motel is keeping it shut for you.",
+   "targets": [
+    {
+     "id": "bathroom",
+     "name": "The bathroom",
+     "type": "Area",
+     "text": "Wet tile, one towel, and blood where you'd expect it. Mostly.",
+     "questions": [
+      {
+       "id": "fall",
+       "label": "Test whether a fall explains it",
+       "actions": [
+        "reconstruct",
+        "forensics"
+       ],
+       "text": {
+        "fail": "It could be a fall. It could be anything.",
+        "probable": "He fell the wrong way for the tile to have done this.",
+        "strong": "He was already down when the bathroom got wet. Somebody arranged this."
+       },
+       "effects": {
+        "any": {
+         "leads": [
+          "morgue"
+         ]
+        },
+        "probable": {
+         "card": "staged",
+         "leads": [
+          "morgue"
+         ]
+        }
+       }
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "room12",
+     "name": "Room 12",
+     "type": "Area",
+     "text": "Two beds, one slept in. Sample cases open and empty.",
+     "questions": [
+      {
+       "id": "search12",
+       "label": "Search the room",
+       "actions": [
+        "search",
+        "team_search"
+       ],
+       "text": {
+        "fail": "A tidy room with a missing guest. Something is off about the nightstands.",
+        "probable": "Two nightstands, one lamp. The other left a clean circle in the dust.",
+        "strong": "One brass lamp is missing. A scrape on the back sill points towards the canal."
+       },
+       "effects": {
+        "probable": {
+         "card": "lamp_missing",
+         "leads": [
+          "canal"
+         ]
+        }
+       }
+      }
+     ],
+     "base": 2
+    },
+    {
+     "id": "glasses",
+     "name": "Two glasses",
+     "type": "Object",
+     "text": "Whiskey, two glasses, one wiped clean.",
+     "questions": [
+      {
+       "id": "bag_glasses",
+       "label": "Bag the glasses",
+       "actions": [
+        "collect"
+       ],
+       "text": {
+        "fail": "Two glasses. That much is certain.",
+        "probable": "He had a guest, and somebody wiped one glass.",
+        "strong": "He had a guest who wiped one glass and forgot the bottle. The label is from a shop on Flagler."
+       },
+       "effects": {
+        "any": {
+         "leads": [
+          "shop"
+         ]
+        }
+       },
+       "item": "glasses_item"
+      }
+     ],
+     "base": 2
+    },
+    {
+     "id": "sill",
+     "name": "Prints on the window frame",
+     "type": "Object",
+     "text": "Clear prints on the inside of the back window.",
+     "questions": [
+      {
+       "id": "prints",
+       "label": "Lift and compare the prints",
+       "actions": [
+        "forensics"
+       ],
+       "text": {
+        "fail": "Good prints, no match yet.",
+        "probable": "Eddie Rusk, a handyman with a record.",
+        "strong": "Eddie Rusk, a handyman with a record. The dust on top of them is a day or two old."
+       },
+       "effects": {
+        "probable": {
+         "card": "rusk_prints",
+         "leads": [
+          "trailer"
+         ]
+        }
+       }
+      }
+     ],
+     "base": 2
+    },
+    {
+     "id": "pike",
+     "name": "Dolores Pike, motel owner",
+     "type": "Witness",
+     "text": "Worried about the word \"murder\" and what it does to bookings.",
+     "questions": [
+      {
+       "id": "comings",
+       "label": "Ask who had been around the room",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"I rent rooms. I don't watch them.\"",
+        "probable": "\"Eddie Rusk was hanging around that window all week. Ask him.\"",
+        "strong": "\"Eddie Rusk was at that window all week. He was fixing the air conditioner, I suppose. I had him in.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "pike_rusk",
+         "leads": [
+          "trailer"
+         ]
+        },
+        "strong": {
+         "card": "work_order"
+        }
+       }
+      }
+     ],
+     "involvement": "witness",
+     "personality": "guarded"
+    },
+    {
+     "id": "register",
+     "name": "Motel register",
+     "type": "Records",
+     "text": "Block capitals, cash, and not many real names.",
+     "questions": [
+      {
+       "id": "rooms",
+       "label": "Check who had the rooms on either side",
+       "actions": [
+        "records_pull"
+       ],
+       "text": {
+        "fail": "Half the names are Smith.",
+        "probable": "Room 11 was booked the day before by a \"P. Stone\". Nobody slept in it.",
+        "strong": "Room 11: \"P. Stone\", cash, the day before. It shares a connecting door with Room 12, and nobody slept there."
+       },
+       "effects": {
+        "probable": {
+         "card": "false_name"
+        }
+       }
+      },
+      {
+       "id": "handwriting",
+       "label": "Compare \"P. Stone\" with Crane's handwriting",
+       "actions": [
+        "forensics"
+       ],
+       "text": {
+        "fail": "The samples are too short to be sure.",
+        "probable": "The same hand wrote both.",
+        "strong": "The same hand wrote both. He makes his P the same way every time."
+       },
+       "effects": {
+        "probable": {
+         "card": "register_match",
+         "leads": [
+          "shop"
+         ]
+        }
+       },
+       "requires": [
+        [
+         "false_name",
+         "crane_sample"
+        ]
+       ]
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "hartley",
+     "name": "June Hartley, Room 14",
+     "type": "Witness",
+     "text": "Awake all night with a sick kid. She keeps looking at the lot.",
+     "questions": [
+      {
+       "id": "lot",
+       "label": "Ask what she saw last night",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Somebody left late. I don't want trouble.\"",
+        "probable": "A man in a light suit came out next to Room 12 around ten to eleven, carrying something wrapped in a towel.",
+        "strong": "Ten to eleven. Light suit, silver hair, something heavy in a towel. He walked round towards the canal."
+       },
+       "effects": {
+        "probable": {
+         "card": "hartley_man",
+         "leads": [
+          "canal"
+         ]
+        }
+       }
+      },
+      {
+       "id": "hartley_id",
+       "label": "Show her a picture of Philip Crane",
+       "actions": [
+        "interview",
+        "photo_lineup",
+        "scene_test",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Maybe. It was dark.\"",
+        "probable": "\"That's him. I think that's him.\"",
+        "strong": "\"That's him. He looked right at me under the light.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "hartley_crane"
+        }
+       },
+       "requires": [
+        [
+         "hartley_man",
+         "crane_known"
+        ]
+       ],
+       "helped_by": [
+        "cab_log",
+        "register_match"
+       ]
+      },
+      {
+       "id": "swear_hartley",
+       "label": "Take a sworn statement",
+       "actions": [
+        "sworn_statement"
+       ],
+       "text": {
+        "fail": "Not while the baby is crying.",
+        "probable": "Signed.",
+        "strong": "Signed, with a sketch of where he stood."
+       },
+       "effects": {
+        "probable": {
+         "flags": [
+          "sworn_hartley"
+         ]
+        }
+       },
+       "requires": [
+        [
+         "hartley_crane"
+        ]
+       ]
+      }
+     ],
+     "involvement": "witness",
+     "personality": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "morgue",
+   "name": "County Morgue",
+   "text": "Cold, bright and quiet. Dr. Miriam Osei has already started.",
+   "reason": "The medical examiner can say whether this was a fall.",
+   "targets": [
+    {
+     "id": "osei",
+     "name": "Dr. Miriam Osei",
+     "type": "Witness",
+     "text": "She answers the question you asked, not the one you wanted.",
+     "questions": [
+      {
+       "id": "wound_q",
+       "label": "Ask what killed him",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Head injury. Don't rush me.\"",
+        "probable": "\"Two blows, from behind. Nobody falls twice.\"",
+        "strong": "\"Two blows from behind, the second while he was down. Something heavy with a square edge.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "wound",
+         "leads": [
+          "canal"
+         ]
+        }
+       },
+       "helped_by": [
+        "staged"
+       ]
+      },
+      {
+       "id": "hold_lamp",
+       "label": "Ask her lab to log the lamp",
+       "actions": [
+        "interview"
+       ],
+       "text": {
+        "fail": "\"Fill in the form.\" There is no form.",
+        "probable": "The lamp is logged, sealed and signed for.",
+        "strong": "The lamp is logged, sealed and signed for. She will say so in court."
+       },
+       "effects": {
+        "probable": {
+         "flags": [
+          "lamp_logged"
+         ]
+        }
+       },
+       "requires": [
+        [
+         "lamp_item"
+        ]
+       ]
+      }
+     ],
+     "involvement": "witness",
+     "personality": "honest"
+    },
+    {
+     "id": "effects",
+     "name": "Dunmore's effects",
+     "type": "Object",
+     "text": "Wallet, watch stand but no watch, a pocket diary.",
+     "questions": [
+      {
+       "id": "diary",
+       "label": "Read the diary",
+       "actions": [
+        "collect"
+       ],
+       "text": {
+        "fail": "His handwriting is a code all its own.",
+        "probable": "Last night's page: \"P.C. 10:15. Bring the real ones.\"",
+        "strong": "Last night: \"P.C. 10:15. Bring the real ones.\" The week before: \"Told Philip I know.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "diary",
+         "leads": [
+          "shop"
+         ]
+        }
+       },
+       "item": "diary_item"
+      }
+     ],
+     "base": 2
+    }
+   ]
+  },
+  {
+   "id": "canal",
+   "name": "The Canal",
+   "text": "Brown water behind the motel, and a county crew with a dredge.",
+   "reason": "Whatever hit Dunmore may have gone in the water.",
+   "expires": 5,
+   "expiry_text": "The county dredges this stretch.",
+   "targets": [
+    {
+     "id": "bank",
+     "name": "The canal bank",
+     "type": "Area",
+     "text": "Mud, reeds and forty years of bottles.",
+     "questions": [
+      {
+       "id": "find_lamp",
+       "label": "Search for the weapon",
+       "actions": [
+        "search",
+        "team_search"
+       ],
+       "text": {
+        "fail": "Bottles, a bicycle, no lamp. It's a long bank.",
+        "probable": "A brass lamp with a square base, wrapped in a motel towel.",
+        "strong": "A brass lamp, wrapped in a motel towel, thrown short. The towel kept most of it dry."
+       },
+       "effects": {
+        "probable": {
+         "card": "lamp_found",
+         "flags": [
+          "lamp_here"
+         ]
+        }
+       },
+       "helped_by": [
+        "lamp_missing",
+        "hartley_man",
+        "wound"
+       ]
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "lamp",
+     "name": "The brass lamp",
+     "type": "Object",
+     "text": "Square base, bent stem, motel towel.",
+     "questions": [
+      {
+       "id": "take_lamp",
+       "label": "Take the lamp",
+       "actions": [
+        "collect"
+       ],
+       "text": {
+        "fail": "Wet, but it's the lamp.",
+        "probable": "It matches the one in Room 12.",
+        "strong": "It matches the one in Room 12, and there is blood under the rim."
+       },
+       "effects": {},
+       "item": "lamp_item"
+      },
+      {
+       "id": "lamp_print_q",
+       "label": "Match the print under the rim",
+       "actions": [
+        "forensics"
+       ],
+       "text": {
+        "fail": "There is a print. It needs more light than you have.",
+        "probable": "A partial thumb. It fits Philip Crane.",
+        "strong": "A clear thumb in blood: Philip Crane."
+       },
+       "effects": {
+        "probable": {
+         "card": "lamp_print"
+        }
+       },
+       "requires": [
+        [
+         "lamp_item",
+         "crane_sample"
+        ]
+       ]
+      }
+     ],
+     "requires": [
+      [
+       "lamp_here"
+      ]
+     ],
+     "base": 2
+    }
+   ]
+  },
+  {
+   "id": "trailer",
+   "name": "Eddie Rusk's Trailer",
+   "text": "Tools on every surface. He doesn't ask you to sit.",
+   "reason": "Rusk's prints were on the window, and he has a record.",
+   "targets": [
+    {
+     "id": "rusk",
+     "name": "Eddie Rusk",
+     "type": "Suspect",
+     "text": "He has been arrested before and expects to be again.",
+     "questions": [
+      {
+       "id": "rusk_where",
+       "label": "Ask where he was last night",
+       "actions": [
+        "interrogate",
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Out.\"",
+        "probable": "\"Working. Palm Lanes. The pinsetter jammed.\"",
+        "strong": "\"Palm Lanes, nine till after midnight. They sign me in and out because of my record.\""
+       },
+       "effects": {
+        "any": {
+         "leads": [
+          "lanes"
+         ]
+        },
+        "probable": {
+         "card": "rusk_account"
+        }
+       }
+      },
+      {
+       "id": "rusk_prints_q",
+       "label": "Ask about his prints on the window",
+       "actions": [
+        "interrogate",
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"I touch a lot of windows.\"",
+        "probable": "\"I fixed the air conditioner. Ask Pike.\"",
+        "strong": "\"Pike hired me Tuesday. There's a work order. I was paid eleven dollars.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "work_order"
+        }
+       },
+       "requires": [
+        [
+         "rusk_prints"
+        ],
+        [
+         "pike_rusk"
+        ]
+       ]
+      },
+      {
+       "id": "rusk_owed",
+       "label": "Ask what Dunmore was to him",
+       "actions": [
+        "interrogate",
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Nobody.\"",
+        "probable": "He had argued with Dunmore over a watch.",
+        "strong": "Dunmore sold him a fake watch. He shouted about it in front of a full bar."
+       },
+       "effects": {
+        "probable": {
+         "card": "rusk_argument",
+         "leads": [
+          "bar"
+         ]
+        }
+       }
+      }
+     ],
+     "involvement": "hiding",
+     "personality": "hostile"
+    },
+    {
+     "id": "watch",
+     "name": "A man's gold watch",
+     "type": "Object",
+     "text": "On the bench, in pieces.",
+     "questions": [
+      {
+       "id": "watch_q",
+       "label": "Take the watch",
+       "actions": [
+        "collect"
+       ],
+       "text": {
+        "fail": "A gold watch. It could be anyone's.",
+        "probable": "It came from Dunmore's sample case.",
+        "strong": "It came from Dunmore's sample case, and it's a fake. The receipt is a week old."
+       },
+       "effects": {
+        "probable": {
+         "card": "rusk_watch"
+        }
+       },
+       "item": "watch_item"
+      }
+     ],
+     "base": 2
+    }
+   ]
+  },
+  {
+   "id": "lanes",
+   "name": "Palm Lanes",
+   "text": "Eleven in the morning and somebody is already bowling.",
+   "reason": "Rusk says he was working here last night.",
+   "targets": [
+    {
+     "id": "sheet",
+     "name": "Job sheets",
+     "type": "Records",
+     "text": "A clipboard by the machine room.",
+     "questions": [
+      {
+       "id": "sheet_q",
+       "label": "Find last night's job sheet",
+       "actions": [
+        "records_pull",
+        "collect"
+       ],
+       "text": {
+        "fail": "Last night's page is stuck to the one before.",
+        "probable": "Rusk, in at nine, out at half past midnight.",
+        "strong": "Rusk, in at nine, out at half past midnight, countersigned both times."
+       },
+       "effects": {
+        "probable": {
+         "card": "job_sheet"
+        }
+       }
+      }
+     ],
+     "base": 1
+    },
+    {
+     "id": "manager",
+     "name": "Walt Pruner, night manager",
+     "type": "Witness",
+     "text": "Delighted that something happened.",
+     "questions": [
+      {
+       "id": "manager_q",
+       "label": "Ask about Rusk",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Eddie? He comes and goes.\"",
+        "probable": "\"He was under lane six till past midnight.\"",
+        "strong": "\"He was under lane six from nine till half past twelve. I held the flashlight.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "job_sheet"
+        }
+       }
+      }
+     ],
+     "involvement": "witness",
+     "personality": "talkative"
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "name": "Dunmore & Crane Jewelers",
+   "text": "Velvet, glass and very soft carpet. Only one of the partners is left.",
+   "reason": "Dunmore's business partner runs the shop on Flagler Street.",
+   "targets": [
+    {
+     "id": "crane",
+     "name": "Philip Crane",
+     "type": "Suspect",
+     "text": "Silver hair, pale suit. He offers coffee and his condolences.",
+     "questions": [
+      {
+       "id": "crane_where",
+       "label": "Ask where he was last night",
+       "actions": [
+        "interrogate",
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"At home, with a book. Poor Ray.\" He says it easily.",
+        "probable": "\"At home. I certainly wasn't at any motel.\" You hadn't said motel.",
+        "strong": "\"At home, nowhere near the Coral Court.\" You hadn't told him where Ray died. The coffee cup rattles."
+       },
+       "effects": {
+        "any": {
+         "flags": [
+          "crane_known"
+         ]
+        },
+        "probable": {
+         "card": "crane_slip"
+        },
+        "fail": {
+         "card": "crane_story"
+        }
+       },
+       "helped_by": [
+        "cab_log",
+        "diary",
+        "hartley_crane",
+        "lamp_print"
+       ]
+      },
+      {
+       "id": "crane_break",
+       "label": "Take his story apart",
+       "actions": [
+        "interrogate",
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"You're tired, detective. Go home.\"",
+        "probable": "You put it to him. \"Any cab could have gone to that motel.\" You hadn't said cab.",
+        "strong": "You put it to him piece by piece. He describes the room before you do, then asks for a lawyer."
+       },
+       "effects": {
+        "probable": {
+         "card": "crane_slip"
+        }
+       },
+       "requires": [
+        [
+         "crane_story",
+         "cab_log"
+        ],
+        [
+         "crane_story",
+         "diary"
+        ],
+        [
+         "crane_story",
+         "hartley_crane"
+        ],
+        [
+         "crane_story",
+         "register_match"
+        ]
+       ],
+       "helped_by": [
+        "cab_log",
+        "diary",
+        "hartley_crane",
+        "register_match"
+       ]
+      }
+     ],
+     "involvement": "culprit",
+     "personality": "composed"
+    },
+    {
+     "id": "desk",
+     "name": "Crane's desk",
+     "type": "Object",
+     "text": "A signed receipt book and a glass paperweight.",
+     "questions": [
+      {
+       "id": "sample",
+       "label": "Collect a sample of his handwriting and prints",
+       "actions": [
+        "collect"
+       ],
+       "text": {
+        "fail": "A smudged receipt. It will do.",
+        "probable": "A signed receipt with a clean thumbprint on the back.",
+        "strong": "A page of signed receipts and a perfect set of prints on the paperweight."
+       },
+       "effects": {
+        "any": {
+         "flags": [
+          "crane_sample",
+          "crane_known"
+         ]
+        }
+       }
+      }
+     ],
+     "base": 1
+    },
+    {
+     "id": "books",
+     "name": "Shop accounts",
+     "type": "Records",
+     "text": "Two sets, one of them under the other.",
+     "questions": [
+      {
+       "id": "policy_q",
+       "label": "Go through the accounts",
+       "actions": [
+        "records_pull",
+        "request_authority",
+        "call_in_favor"
+       ],
+       "text": {
+        "fail": "The columns add up. That's the trouble with them.",
+        "probable": "Nine days ago Crane insured his partner's life.",
+        "strong": "Nine days ago Crane insured Dunmore's life for two hundred thousand. The shop has been broke since spring."
+       },
+       "effects": {
+        "probable": {
+         "card": "policy"
+        }
+       }
+      }
+     ],
+     "base": 3
+    },
+    {
+     "id": "fitch",
+     "name": "Lena Fitch, shop assistant",
+     "type": "Witness",
+     "text": "She waits until Crane is on the phone.",
+     "questions": [
+      {
+       "id": "fitch_q",
+       "label": "Ask about the two partners",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"They were like brothers.\" She looks at the door.",
+        "probable": "\"Mr. Dunmore found out about the fake stones. Mr. Crane said it would be settled by Thursday.\"",
+        "strong": "\"Mr. Dunmore was going to the police. Mr. Crane said, 'After Thursday it won't matter what Ray knows.'\""
+       },
+       "effects": {
+        "probable": {
+         "card": "fitch_threat"
+        }
+       },
+       "helped_by": [
+        "diary",
+        "policy"
+       ]
+      },
+      {
+       "id": "swear_fitch",
+       "label": "Take a sworn statement",
+       "actions": [
+        "sworn_statement"
+       ],
+       "text": {
+        "fail": "\"I need this job.\"",
+        "probable": "Signed in your car.",
+        "strong": "Signed in your car, and she gives you the date."
+       },
+       "effects": {
+        "probable": {
+         "flags": [
+          "sworn_fitch"
+         ]
+        }
+       },
+       "requires": [
+        [
+         "fitch_threat"
+        ]
+       ]
+      }
+     ],
+     "involvement": "connected",
+     "personality": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "cab",
+   "name": "Causeway Cab",
+   "text": "Nine cars, seven of them running. The dispatcher keeps the log on a chain.",
+   "reason": "A cab dropped someone at the motel last night.",
+   "targets": [
+    {
+     "id": "triplog",
+     "name": "Trip log",
+     "type": "Records",
+     "text": "Every fare since 1979.",
+     "questions": [
+      {
+       "id": "trip",
+       "label": "Find the Coral Court fare",
+       "actions": [
+        "records_pull"
+       ],
+       "text": {
+        "fail": "The page is soaked in coffee.",
+        "probable": "10:22, Flagler Street to the Coral Court. Outside Dunmore & Crane.",
+        "strong": "10:22, Dunmore & Crane to the Coral Court. Charged to the shop's account and signed P. Crane."
+       },
+       "effects": {
+        "probable": {
+         "card": "cab_log",
+         "leads": [
+          "shop"
+         ]
+        }
+       }
+      }
+     ],
+     "base": 2
+    },
+    {
+     "id": "driver",
+     "name": "Moe Teller, driver",
+     "type": "Witness",
+     "text": "He remembers everyone who doesn't tip.",
+     "questions": [
+      {
+       "id": "driver_q",
+       "label": "Ask about the passenger",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"Some guy in a suit.\"",
+        "probable": "\"Silver hair, light suit. Got out at the corner, not the door.\"",
+        "strong": "\"Silver hair, light suit. Got out at the corner so nobody would see the cab. No tip.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "cab_log",
+         "leads": [
+          "shop"
+         ]
+        }
+       }
+      }
+     ],
+     "involvement": "witness",
+     "personality": "talkative"
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "name": "The Low Tide",
+   "text": "Dark at noon. The regulars turn to look and then turn back.",
+   "reason": "People here knew Dunmore and Rusk.",
+   "targets": [
+    {
+     "id": "bartender",
+     "name": "Connie Hale, bartender",
+     "type": "Witness",
+     "text": "Drying the same glass since you came in.",
+     "questions": [
+      {
+       "id": "argument_q",
+       "label": "Ask about the argument",
+       "actions": [
+        "interview",
+        "good_cop_bad_cop"
+       ],
+       "text": {
+        "fail": "\"People argue. It's a bar.\"",
+        "probable": "\"Eddie said he'd wring Ray's neck over a watch.\"",
+        "strong": "\"Eddie said he'd wring his neck. Then Ray gave him his money back and they had a drink.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "rusk_argument"
+        },
+        "strong": {
+         "card": "made_up"
+        }
+       }
+      }
+     ],
+     "involvement": "witness",
+     "personality": "guarded"
+    },
+    {
+     "id": "snooks",
+     "name": "Snooks",
+     "type": "Witness",
+     "text": "Your informant. He has a price and a bad memory, in that order.",
+     "questions": [
+      {
+       "id": "snooks_q",
+       "label": "Ask who was selling Dunmore's stones",
+       "actions": [
+        "talk_to_ci"
+       ],
+       "text": {
+        "fail": "\"I heard things. I forget which.\"",
+        "probable": "\"Glass. The partner swapped the real ones months ago.\"",
+        "strong": "\"All glass. Crane sold the real ones to pay the track, and Ray found out.\""
+       },
+       "effects": {
+        "probable": {
+         "card": "swapped_stones",
+         "leads": [
+          "shop"
+         ]
+        }
+       }
+      }
+     ],
+     "involvement": "connected",
+     "personality": "talkative"
+    }
+   ]
+  }
+ ],
+ "cards": {
+  "staged": {
+   "title": "A staged fall",
+   "text": "The body was moved to look like an accident.",
+   "origin": "scene",
+   "offense": true
+  },
+  "lamp_missing": {
+   "title": "The missing lamp",
+   "text": "One of two brass lamps is gone from Room 12.",
+   "origin": "room"
+  },
+  "rusk_prints": {
+   "title": "Rusk's prints",
+   "text": "His prints are on the inside of the window.",
+   "origin": "prints",
+   "subject": "rusk",
+   "supports": true,
+   "indirect": true
+  },
+  "pike_rusk": {
+   "title": "Rusk at the window",
+   "text": "The owner saw him around Room 12 all week.",
+   "origin": "pike",
+   "subject": "rusk",
+   "supports": true,
+   "indirect": true
+  },
+  "work_order": {
+   "title": "The work order",
+   "text": "Rusk was hired to fix the air conditioner on Tuesday.",
+   "origin": "pike",
+   "subject": "rusk",
+   "supports": false,
+   "indirect": true
+  },
+  "false_name": {
+   "title": "The room next door",
+   "text": "Room 11 was booked under a false name.",
+   "origin": "register"
+  },
+  "register_match": {
+   "title": "Crane booked Room 11",
+   "text": "\"P. Stone\" is Philip Crane's handwriting.",
+   "origin": "register",
+   "subject": "crane",
+   "supports": true,
+   "links_to_act": true
+  },
+  "hartley_man": {
+   "title": "The man in the light suit",
+   "text": "He came out next to Room 12 at 10:50 with something in a towel.",
+   "origin": "hartley"
+  },
+  "hartley_crane": {
+   "title": "June picks out Crane",
+   "text": "He is the man she saw leaving.",
+   "origin": "hartley",
+   "subject": "crane",
+   "supports": true,
+   "links_to_act": true
+  },
+  "cab_tip": {
+   "title": "A late cab",
+   "text": "Causeway Cab dropped a fare at the motel.",
+   "origin": "cab"
+  },
+  "cab_log": {
+   "title": "The 10:22 fare",
+   "text": "A cab took Crane's shop fare to the motel.",
+   "origin": "cab",
+   "subject": "crane",
+   "supports": true,
+   "indirect": true
+  },
+  "wound": {
+   "title": "Two blows from behind",
+   "text": "The medical examiner rules out a fall.",
+   "origin": "examiner",
+   "offense": true
+  },
+  "diary": {
+   "title": "Dunmore's diary",
+   "text": "He was meeting \"P.C.\" at 10:15 that night.",
+   "origin": "diary",
+   "subject": "crane",
+   "supports": true,
+   "indirect": true
+  },
+  "lamp_found": {
+   "title": "The lamp from the canal",
+   "text": "The missing lamp, wrapped in a motel towel.",
+   "origin": "lamp"
+  },
+  "lamp_print": {
+   "title": "Crane's thumbprint",
+   "text": "It is on the lamp, in blood.",
+   "origin": "lamp",
+   "subject": "crane",
+   "supports": true,
+   "links_to_act": true
+  },
+  "rusk_account": {
+   "title": "Rusk's alibi",
+   "text": "He says he was working at Palm Lanes.",
+   "origin": "rusk"
+  },
+  "rusk_argument": {
+   "title": "The argument",
+   "text": "Rusk threatened Dunmore over a watch.",
+   "origin": "bar",
+   "subject": "rusk",
+   "supports": true
+  },
+  "made_up": {
+   "title": "They made up",
+   "text": "Dunmore refunded Rusk and they had a drink.",
+   "origin": "bar",
+   "subject": "rusk",
+   "supports": false
+  },
+  "rusk_watch": {
+   "title": "Dunmore's watch",
+   "text": "Rusk had a watch from Dunmore's case.",
+   "origin": "watch",
+   "subject": "rusk",
+   "supports": true,
+   "links_to_act": true
+  },
+  "job_sheet": {
+   "title": "Palm Lanes job sheet",
+   "text": "Rusk was working from nine to half past midnight.",
+   "origin": "lanes",
+   "subject": "rusk",
+   "supports": false,
+   "alibi": true
+  },
+  "crane_story": {
+   "title": "Crane's story",
+   "text": "He says he was at home with a book.",
+   "origin": "crane"
+  },
+  "crane_slip": {
+   "title": "Crane's slip",
+   "text": "He knew about the motel before you mentioned it.",
+   "origin": "crane",
+   "subject": "crane",
+   "supports": true,
+   "indirect": true
+  },
+  "policy": {
+   "title": "The insurance policy",
+   "text": "Crane insured his partner nine days before.",
+   "origin": "policy"
+  },
+  "fitch_threat": {
+   "title": "\"After Thursday\"",
+   "text": "The assistant heard Crane say it would soon be settled.",
+   "origin": "fitch"
+  },
+  "swapped_stones": {
+   "title": "Glass stones",
+   "text": "Crane had been selling the real ones.",
+   "origin": "snooks"
+  }
+ },
+ "suspects": {
+  "rusk": {
+   "name": "Eddie Rusk",
+   "known_from": [
+    "rusk_prints",
+    "pike_rusk",
+    "rusk_argument",
+    "rusk_watch"
+   ]
+  },
+  "crane": {
+   "name": "Philip Crane",
+   "known_from": [
+    "cab_log",
+    "diary",
+    "register_match",
+    "hartley_crane",
+    "lamp_print",
+    "crane_slip",
+    "policy",
+    "fitch_threat",
+    "swapped_stones"
+   ]
+  }
+ },
+ "court": {
+  "crane": {
+   "state": {
+    "osei": {
+     "name": "Dr. Miriam Osei, medical examiner",
+     "kind": "witness",
+     "card": "wound",
+     "origin": "examiner",
+     "base": 3,
+     "weaknesses": [],
+     "claims": [
+      {
+       "id": "c_wound",
+       "text": "He was struck twice from behind",
+       "issues": [
+        "cause",
+        "intent"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    },
+    "staged": {
+     "name": "Scene reconstruction",
+     "kind": "exhibit",
+     "card": "staged",
+     "origin": "scene",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "the scene was wet",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_staged",
+       "text": "The fall was staged",
+       "issues": [
+        "cause"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    },
+    "hartley": {
+     "name": "June Hartley, Room 14",
+     "kind": "witness",
+     "card": "hartley_crane",
+     "origin": "hartley",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "nervous on the stand",
+       "preparable": true
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_hartley_crane",
+       "text": "She saw Crane leave the motel that night",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ],
+     "sworn": "sworn_hartley"
+    },
+    "fitch": {
+     "name": "Lena Fitch, shop assistant",
+     "kind": "witness",
+     "card": "fitch_threat",
+     "origin": "fitch",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "afraid for her job",
+       "preparable": true
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_fitch_threat",
+       "text": "Crane said it would be over by Thursday",
+       "issues": [
+        "intent"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ],
+     "sworn": "sworn_fitch"
+    },
+    "weapon": {
+     "name": "The lamp from the canal",
+     "kind": "exhibit",
+     "card": "lamp_found",
+     "origin": "lamp",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "water damage",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_lamp_found",
+       "text": "The weapon was thrown away in a motel towel",
+       "issues": [
+        "cause"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    },
+    "lamp": {
+     "name": "Thumbprint on the lamp",
+     "kind": "exhibit",
+     "card": "lamp_print",
+     "origin": "lamp",
+     "base": 3,
+     "weaknesses": [],
+     "claims": [
+      {
+       "id": "c_lamp_print",
+       "text": "The weapon carries Crane's print in blood",
+       "issues": [
+        "cause",
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ],
+     "objection_ground": "foundation",
+     "custodian_fact": "lamp_logged"
+    },
+    "register": {
+     "name": "Motel register",
+     "kind": "exhibit",
+     "card": "register_match",
+     "origin": "register",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "handwriting is a matter of opinion",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_register_match",
+       "text": "Crane booked the next room under a false name",
+       "issues": [
+        "identity",
+        "intent"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    },
+    "policy": {
+     "name": "Insurance policy",
+     "kind": "exhibit",
+     "card": "policy",
+     "origin": "policy",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "partners often insure each other",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_policy",
+       "text": "Crane insured Dunmore nine days before",
+       "issues": [
+        "intent"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    },
+    "cablog": {
+     "name": "Cab trip log",
+     "kind": "exhibit",
+     "card": "cab_log",
+     "origin": "cab",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "it only puts him near the motel",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_cab_log",
+       "text": "A cab took Crane to the motel",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 1
+      }
+     ]
+    },
+    "statement": {
+     "name": "Crane's own words",
+     "kind": "exhibit",
+     "card": "crane_slip",
+     "origin": "crane",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "he may have heard the news",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_crane_slip",
+       "text": "He knew where Dunmore died before being told",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 1
+      }
+     ]
+    }
+   },
+   "defense": {
+    "rusk": {
+     "name": "Rusk's prints",
+     "kind": "exhibit",
+     "origin": "prints",
+     "base": 4,
+     "locate_base": 5,
+     "routes": 1,
+     "finding": "probable",
+     "unless": "job_sheet",
+     "weaknesses": [
+      {
+       "text": "he had been hired to work there",
+       "preparable": false
+      }
+     ],
+     "objection_ground": "speculation",
+     "claims": [
+      {
+       "id": "d_rusk",
+       "text": "Someone else's prints were on the window",
+       "issues": [
+        "identity"
+       ],
+       "polarity": -1,
+       "cap": 1
+      }
+     ]
+    }
+   }
+  },
+  "rusk": {
+   "state": {
+    "osei": {
+     "name": "Dr. Miriam Osei, medical examiner",
+     "kind": "witness",
+     "card": "wound",
+     "origin": "examiner",
+     "base": 3,
+     "weaknesses": [],
+     "claims": [
+      {
+       "id": "c_wound",
+       "text": "He was struck twice from behind",
+       "issues": [
+        "cause",
+        "intent"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    },
+    "staged": {
+     "name": "Scene reconstruction",
+     "kind": "exhibit",
+     "card": "staged",
+     "origin": "scene",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "the scene was wet",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_staged",
+       "text": "The fall was staged",
+       "issues": [
+        "cause"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    },
+    "prints": {
+     "name": "Prints on the window",
+     "kind": "exhibit",
+     "card": "rusk_prints",
+     "origin": "prints",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "he had been hired to work there",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_rusk_prints",
+       "text": "Rusk's prints were inside the room",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    },
+    "pike": {
+     "name": "Dolores Pike, motel owner",
+     "kind": "witness",
+     "card": "pike_rusk",
+     "origin": "pike",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "she saw him working",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_pike_rusk",
+       "text": "Rusk was at that window all week",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 1
+      }
+     ],
+     "objection_ground": "speculation"
+    },
+    "watch": {
+     "name": "Dunmore's watch",
+     "kind": "exhibit",
+     "card": "rusk_watch",
+     "origin": "watch",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "he had bought it",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_rusk_watch",
+       "text": "Rusk had the victim's watch",
+       "issues": [
+        "identity"
+       ],
+       "polarity": 1,
+       "cap": 1
+      }
+     ]
+    },
+    "bartender": {
+     "name": "Connie Hale, bartender",
+     "kind": "witness",
+     "card": "rusk_argument",
+     "origin": "bar",
+     "base": 3,
+     "weaknesses": [
+      {
+       "text": "they made up afterwards",
+       "preparable": false
+      }
+     ],
+     "claims": [
+      {
+       "id": "c_rusk_argument",
+       "text": "Rusk threatened to wring his neck",
+       "issues": [
+        "intent"
+       ],
+       "polarity": 1,
+       "cap": 2
+      }
+     ]
+    }
+   },
+   "defense": {
+    "job": {
+     "name": "Walt Pruner and the job sheet",
+     "kind": "witness",
+     "origin": "lanes",
+     "base": 3,
+     "locate_base": 1,
+     "routes": 3,
+     "finding": "strong",
+     "weaknesses": [],
+     "claims": [
+      {
+       "id": "d_job",
+       "text": "Rusk was at work across town",
+       "issues": [
+        "identity"
+       ],
+       "polarity": -1,
+       "cap": 2
+      }
+     ]
+    }
+   }
+  }
+ },
+ "truth": {
+  "culprit": "crane",
+  "timeline": [
+   [
+    "Spring",
+    "Philip Crane starts replacing the shop's stones with glass to pay his racetrack debts."
+   ],
+   [
+    "Nine days before",
+    "Ray Dunmore works it out. Crane insures Dunmore's life."
+   ],
+   [
+    "Tuesday",
+    "Eddie Rusk fixes the air conditioner in Room 12 and leaves his prints on the window."
+   ],
+   [
+    "The day before",
+    "Crane books Room 11 as \"P. Stone\". It has a connecting door."
+   ],
+   [
+    "10:22",
+    "A cab picks Crane up outside the shop."
+   ],
+   [
+    "10:40",
+    "Crane shares a drink with Dunmore, then hits him twice with the brass lamp. He stages a fall, locks Room 12 and leaves through Room 11."
+   ],
+   [
+    "10:50",
+    "June Hartley sees Crane leave with the lamp in a towel. He throws it in the canal."
+   ],
+   [
+    "12:30",
+    "Rusk finishes repairing a pinsetter at Palm Lanes and goes home."
+   ]
+  ],
+  "key_findings": [
+   [
+    "wound",
+    "How Dunmore died",
+    "Ask Dr. Osei at the morgue"
+   ],
+   [
+    "lamp_print",
+    "The weapon and the print on it",
+    "Search the canal early, then compare with a sample from Crane's desk"
+   ],
+   [
+    "register_match",
+    "Who booked the room next door",
+    "Check the motel register, then compare Crane's handwriting"
+   ],
+   [
+    "hartley_crane",
+    "Who June Hartley saw",
+    "Interview June, then show her Crane's picture"
+   ],
+   [
+    "policy",
+    "Why Crane wanted him dead",
+    "Go through the shop accounts"
+   ],
+   [
+    "job_sheet",
+    "Whether Rusk could have done it",
+    "Ask Rusk where he was, then check Palm Lanes"
+   ]
+  ]
+ }
+}
