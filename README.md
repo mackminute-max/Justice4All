@@ -4,7 +4,7 @@ A single-player card game set in 1980s Miami. Investigate a case, make an arrest
 
 **Engine:** Godot 4.7.2 stable, standard build, Compatibility renderer. Windows is the first target.
 
-**Status:** two cases, a hotel robbery and a motel homicide, are playable from the crime scene to the verdict, with placeholder art.
+**Status:** the page opens on a prototype of a new investigation, without dice, for the Blue Marlin case. It runs from the first visit to the arrest. Version 2 is still there: two cases, a hotel robbery and a motel homicide, are playable from the crime scene to the verdict, with placeholder art.
 
 ## Play it
 
@@ -40,6 +40,7 @@ Trial simulator options:
 | `src/core` | Dice contest and seeded random streams |
 | `src/field` | Investigation scene, arrest support, scene rewards |
 | `src/court` | Trial state machine, verdict, computer-controlled lawyer |
+| `src/inquiry`, `data/inquiry`, `ui/inquiry` | The investigation prototype: rules, case and screens |
 | `src/run` | A whole playthrough: case, leads, saves and scoring |
 | `ui` | Screens |
 | `data/cases` | The two cases: places, people, evidence and what really happened |
@@ -47,7 +48,7 @@ Trial simulator options:
 | `data/trials` | Blue Marlin case files of different strength, used by the simulator |
 | `tests`, `tools` | Test runner, simulators and the HTML build |
 
-The investigation rules are in [docs/rules.md](docs/rules.md). The conviction odds and the court rules behind them are in [docs/conviction-odds.md](docs/conviction-odds.md).
+The prototype's rules are in [docs/inquiry.md](docs/inquiry.md). The version 2 investigation rules are in [docs/rules.md](docs/rules.md). The conviction odds and the court rules behind them are in [docs/conviction-odds.md](docs/conviction-odds.md).
 
 ## Not built yet
 

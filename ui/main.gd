@@ -4,16 +4,24 @@ extends Control
 const Catalog := preload("res://src/io/catalog.gd")
 const CourtScreen := preload("res://ui/court_screen.gd")
 const DebriefScreen := preload("res://ui/debrief_screen.gd")
+const EndScreen := preload("res://ui/inquiry/end_screen.gd")
 const FieldScreen := preload("res://ui/field_screen.gd")
+const Inquiry := preload("res://src/inquiry/inquiry.gd")
 const Kit := preload("res://ui/kit.gd")
+const OfficeScreen := preload("res://ui/inquiry/office_screen.gd")
 const ReviewScreen := preload("res://ui/review_screen.gd")
 const Run := preload("res://src/run/run.gd")
 const SetupScreen := preload("res://ui/setup_screen.gd")
+const TitleScreen := preload("res://ui/title_screen.gd")
+const VisitScreen := preload("res://ui/inquiry/visit_screen.gd")
 
 const SAVE_PATH := "user://run.json"
 const CAREER_PATH := "user://career.json"
+const INQUIRY_PATH := "user://inquiry.json"
 
 var run: Run
+var inquiry: Inquiry
+var desk := {}  # what the player has open in the squad room
 var career := {"cards": [], "rewarded": {}}  # rewarded: case key -> cards already taken for it
 var _screen: Control
 
@@ -27,7 +35,62 @@ func _ready() -> void:
 	var saved: Variant = _read(CAREER_PATH)
 	if saved is Dictionary and saved.has("cards") and saved.has("rewarded"):
 		career = Catalog.integers(saved)
-	show_setup()
+	show_title()
+
+
+# --- The investigation prototype ---
+
+
+func show_title() -> void:
+	inquiry = null
+	run = null
+	_show(TitleScreen.new(self))
+
+
+func start_inquiry(setup: Dictionary) -> void:
+	inquiry = Inquiry.new(setup)
+	_write(INQUIRY_PATH, inquiry.to_save())
+	refresh_inquiry(true)
+
+
+func has_inquiry() -> bool:
+	return FileAccess.file_exists(INQUIRY_PATH)
+
+
+func resume_inquiry() -> void:
+	var data: Variant = _read(INQUIRY_PATH)
+	inquiry = Inquiry.restore(Catalog.integers(data)) if data is Dictionary else null
+	if inquiry == null:
+		DirAccess.remove_absolute(INQUIRY_PATH)
+		show_title()
+	else:
+		refresh_inquiry(true)
+
+
+func send_inquiry(command: Dictionary, redraw := true) -> bool:
+	var error := inquiry.dispatch(command)
+	if error != "":
+		push_warning(error)
+		return false
+	_write(INQUIRY_PATH, inquiry.to_save())
+	if redraw:
+		refresh_inquiry()
+	return true
+
+
+func refresh_inquiry(fresh := false) -> void:
+	if fresh:
+		desk = {"tab": "places", "filter": "all", "detective": "", "request": "", "target": "", "grounds": [], "slot": "who", "shift": 0, "news": 0}
+	match inquiry.phase:
+		"office":
+			_show(OfficeScreen.new(self))
+		"visit":
+			_show(VisitScreen.new(self))
+		"debrief":
+			_show(EndScreen.new(self))
+
+
+# --- Version 2: the full game, crime scene to verdict ---
 
 
 func show_setup() -> void:

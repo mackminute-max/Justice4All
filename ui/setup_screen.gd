@@ -42,7 +42,8 @@ func _build() -> void:
 	var begin := Kit.button("Open the case", _begin, true, 20)
 	begin.disabled = _squad.size() != 2 or _team.size() != 2
 	var footer := Kit.row([Kit.label("Case number", 15, Kit.MUTED), seed_field,
-			Kit.label("The same number and choices replay the same dice.", 15, Kit.MUTED), Kit.spacer()])
+			Kit.label("The same number and choices replay the same dice.", 15, Kit.MUTED), Kit.spacer(),
+			Kit.button("Back", _main.show_title)])
 	if _main.has_save():
 		footer.add_child(Kit.button("Continue last case", _main.resume, false, 20))
 	footer.add_child(begin)
