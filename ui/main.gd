@@ -54,6 +54,14 @@ func start_inquiry(setup: Dictionary) -> void:
 	refresh_inquiry(true)
 
 
+## For testing the trial: plays a finished investigation and opens at the charge.
+func start_in_court() -> void:
+	var setup := {"case": "blue_marlin", "detectives": ["cruz", "price"], "panel": randi() % 1000}
+	inquiry = Inquiry.restore({"setup": setup, "commands": Catalog.load_json("res://data/inquiry/blue_marlin_solved.json")})
+	save_inquiry()
+	refresh_inquiry(true)
+
+
 func has_inquiry() -> bool:
 	return FileAccess.file_exists(INQUIRY_PATH)
 

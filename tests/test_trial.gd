@@ -147,6 +147,12 @@ func test_trial_save_replays() -> void:
 	equal(again.trial.votes, game.trial.votes, "same votes")
 
 
+func test_trial_skip_to_court_loads() -> void:
+	var commands: Array = preload("res://src/io/catalog.gd").load_json("res://data/inquiry/blue_marlin_solved.json")
+	var game: Inquiry = Inquiry.restore({"setup": {"case": "blue_marlin", "detectives": ["cruz", "price"]}, "commands": commands})
+	ok(game != null and game.phase == "court", "the finished investigation still plays through to the charge")
+
+
 func test_trial_data_names_real_cards() -> void:
 	var game := _trial()
 	var court: Dictionary = game.trial.data

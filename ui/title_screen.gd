@@ -40,7 +40,7 @@ func _build() -> void:
 		people.add_child(Kit.wide(Kit.card(Kit.column(parts, 3), _toggle.bind(id), Kit.PAPER if chosen else Kit.PAPER_DIM, chosen)))
 	var begin := Kit.button("Open the case", func() -> void: _main.start_inquiry({"case": "blue_marlin", "detectives": _squad.duplicate(), "panel": randi() % 1000}), true, 20)
 	begin.disabled = _squad.size() != 2
-	var footer := Kit.row([Kit.button("Play version 2 instead", _main.show_setup, false, 16), Kit.spacer()])
+	var footer := Kit.row([Kit.button("Play version 2 instead", _main.show_setup, false, 16), Kit.button("Skip to court (shows who did it)", _main.start_in_court, false, 16), Kit.spacer()])
 	if _main.has_inquiry():
 		footer.add_child(Kit.button("Continue", _main.resume_inquiry, false, 20))
 	footer.add_child(begin)
