@@ -1,14 +1,14 @@
-# Dade 86 (working title)
+# Dade 84 (working title)
 
-A single-player card game set in 1986 Miami. Investigate a case, make an arrest, then prove it in court.
+A single-player game set in Miami in 1984. You are a county police district and its prosecutors. Investigate a case, make an arrest, then prove it in court.
 
 **Engine:** Godot 4.7.2 stable, standard build, Compatibility renderer. Windows is the first target.
 
-**Status:** the page opens on a prototype without dice for the Blue Marlin case. It runs from the first visit to the verdict. The rules are in [docs/inquiry.md](docs/inquiry.md) and [docs/trial.md](docs/trial.md). Version 2 is still there: two cases, a hotel robbery and a motel homicide, are playable from the crime scene to the verdict, with placeholder art.
+**Status:** the page opens on the Blue Marlin case in the current structure. It runs from the first visit to the verdict without dice, and any suspect can be tried. The pictures are gray placeholders. [art/README.md](art/README.md) says how to replace them. The rules are in [docs/inquiry.md](docs/inquiry.md) and [docs/trial.md](docs/trial.md). Version 2, the older design with dice, is still there: two cases, a hotel robbery and a motel homicide, are playable from the crime scene to the verdict.
 
 ## Play it
 
-Build the test page with `tools/build_html.sh`, then open `export/dade-86.html` in a browser. It is one file and works offline. You can also open the project in Godot and press F5.
+Build the test page with `tools/build_html.sh`, then open `export/dade-84.html` in a browser. It is one file and works offline. You can also open the project in Godot and press F5.
 
 ## Run it
 
@@ -17,6 +17,13 @@ With `godot` on the PATH, from this folder:
 ```sh
 godot --headless --path . --script res://tests/run_all.gd
 godot --headless --path . --script res://tools/simulate.gd -- --trials 2000 --rules tuned --mode standard
+```
+
+The screens have their own checks. The first presses random buttons through whole cases, and the second uses the mouse, a finger and the keyboard:
+
+```sh
+godot --headless --path . --script res://tests/ui_walk.gd -- 0 3
+godot --headless --path . --script res://tests/ui_input.gd
 ```
 
 Whole-run simulator, from crime scene to verdict:
@@ -40,7 +47,8 @@ Trial simulator options:
 | `src/core` | Dice contest and seeded random streams |
 | `src/field` | Investigation scene, arrest support, scene rewards |
 | `src/court` | Trial state machine, verdict, computer-controlled lawyer |
-| `src/inquiry`, `data/inquiry`, `ui/inquiry` | The investigation prototype: rules, case and screens |
+| `src/inquiry`, `data/inquiry`, `ui/inquiry` | The current structure: rules, case and screens |
+| `art` | Pictures, found by file name |
 | `src/run` | A whole playthrough: case, leads, saves and scoring |
 | `ui` | Screens |
 | `data/cases` | The two cases: places, people, evidence and what really happened |
@@ -48,8 +56,8 @@ Trial simulator options:
 | `data/trials` | Blue Marlin case files of different strength, used by the simulator |
 | `tests`, `tools` | Test runner, simulators and the HTML build |
 
-The prototype's rules are in [docs/inquiry.md](docs/inquiry.md). The version 2 investigation rules are in [docs/rules.md](docs/rules.md). The conviction odds and the court rules behind them are in [docs/conviction-odds.md](docs/conviction-odds.md).
+The current rules are in [docs/inquiry.md](docs/inquiry.md). The version 2 investigation rules are in [docs/rules.md](docs/rules.md). The conviction odds and the court rules behind them are in [docs/conviction-odds.md](docs/conviction-odds.md).
 
 ## Not built yet
 
-Detective and attorney specialties, delayed lab results, sergeants, the Vice department, sound and art.
+The campaign: a year of cases, staff, generated cases and linked cases. Final art and sound.

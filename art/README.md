@@ -1,0 +1,15 @@
+# Art
+
+Put a PNG here with the right name and it replaces the gray placeholder. Nothing in the code changes.
+
+| What | File name | Size |
+|---|---|---|
+| A person | `people/<person>_<expression>.png` | 1024 x 1536, same framing in all six |
+| An empty room | `rooms/<room>.png` | 1920 x 1080 |
+| A thing in a room | `props/<thing>_<state>.png`, or `props/<thing>.png` if it has only one state | Transparent background, trimmed to the object |
+
+Expressions: `calm`, `nervous`, `angry`, `upset`, `guarded`, `broken`. If an expression is missing, the calm picture is used.
+
+`python3 tools/art_list.py` prints every file name the game looks for, and which ones are still missing.
+
+Rooms and the spots where things stand are in `data/inquiry/rooms.json`. What is in each room is under `places` in the case file. Draw rooms without markers or people. The game adds both.

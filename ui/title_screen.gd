@@ -1,15 +1,10 @@
 extends Control
-## The first page: start the prototype, or go to the earlier version.
+## The first page: choose two detectives and open the case, or go to the earlier version.
 
+const Art := preload("res://ui/inquiry/art.gd")
 const Inquiry := preload("res://src/inquiry/inquiry.gd")
 const Kit := preload("res://ui/kit.gd")
-
-const HOW := [
-	["The Case File is what you know.", "Every person, place, object and statement you find becomes a card. There are no dice."],
-	["You make the questions.", "Play a card on someone to ask about it, pin down a detail, or confront them with proof."],
-	["People run out of patience.", "The same question gets the same answer, so think about what to ask and what to show."],
-	["Then prove it in court.", "Six shifts, two detectives, one arrest. What you found, and how you got it, is all the State has at trial."],
-]
+const Signs := preload("res://ui/inquiry/signs.gd")
 
 var _main: Control
 var _squad: Array = ["cruz", "price"]
@@ -25,32 +20,32 @@ func _ready() -> void:
 
 func _build() -> void:
 	for child in get_children():
+		remove_child(child)
 		child.queue_free()
-	var rules := Kit.row([], 12)
-	for rule: Array in HOW:
-		rules.add_child(Kit.wide(Kit.panel(Kit.column([Kit.wrapped(rule[0], 18, Kit.WHITE, Kit.BOLD), Kit.wrapped(rule[1], 16, Kit.MUTED)], 4))))
-	var people := Kit.row([], 10)
+	var people := Kit.row([], 12)
 	for id: String in Inquiry.DETECTIVES:
 		var info: Dictionary = Inquiry.DETECTIVES[id]
-		var parts := [Kit.wrapped(info["name"], 18, Kit.INK, Kit.TYPED), Kit.wrapped(info["eye"], 15, Kit.INK_SOFT)]
+		var parts := [Art.portrait(id, "calm", 190, info["name"]), Kit.wrapped(info["name"], 19, Kit.INK, Kit.BOLD), Kit.wrapped(info["eye"], 15, Kit.INK_SOFT)]
 		for technique: String in info["techniques"]:
-			parts.append(Kit.wrapped(Inquiry.TECHNIQUES[technique]["name"], 15, Kit.INK, Kit.BOLD))
-			parts.append(Kit.wrapped(Inquiry.TECHNIQUES[technique]["text"], 14, Kit.INK_SOFT))
-		var chosen: bool = id in _squad
-		people.add_child(Kit.wide(Kit.card(Kit.column(parts, 3), _toggle.bind(id), Kit.PAPER if chosen else Kit.PAPER_DIM, chosen)))
+			parts.append(Kit.row([Signs.icon("technique", 15, Color("8a5a00")), Kit.wrapped(Inquiry.TECHNIQUES[technique]["name"], 15, Kit.INK, Kit.BOLD)], 6))
+		var tile := Kit.card(Kit.column(parts, 4), _toggle.bind(id), Kit.PAPER if id in _squad else Kit.PAPER_DIM, id in _squad)
+		var hit := tile.get_child(0) as Button
+		hit.accessibility_name = info["name"]
+		hit.tooltip_text = "\n".join(info["techniques"].map(func(t: String) -> String: return "%s: %s" % [Inquiry.TECHNIQUES[t]["name"], Inquiry.TECHNIQUES[t]["text"]]))
+		people.add_child(Kit.wide(tile))
 	var begin := Kit.button("Open the case", func() -> void: _main.start_inquiry({"case": "blue_marlin", "detectives": _squad.duplicate(), "panel": randi() % 1000}), true, 20)
 	begin.disabled = _squad.size() != 2
-	var footer := Kit.row([Kit.button("Play version 2 instead", _main.show_setup, false, 16), Kit.button("Skip to court (shows who did it)", _main.start_in_court, false, 16), Kit.spacer()])
+	var footer := Kit.row([Kit.button("Closed door", _main.show_records, false, 15), Kit.button("Skip to a trial", _main.start_in_court, false, 15), Kit.button("Version 2", _main.show_setup, false, 15), Kit.spacer()])
 	if _main.has_inquiry():
 		footer.add_child(Kit.button("Continue", _main.resume_inquiry, false, 20))
 	footer.add_child(begin)
 	var gap := Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(Kit.page(Kit.column([
-		Kit.row([Kit.label("Dade 86", 40, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label("Miami, 1986", 18, Kit.CORAL, Kit.TYPED)]),
-		Kit.wrapped("The Blue Marlin Payroll, from the crime scene to the verdict. If you've played this case before, don't trust what you remember.", 18, Kit.MUTED),
-		rules, Kit.row([Kit.label("Two detectives", 24, Kit.WHITE, Kit.HEAD), Kit.label("%d of 2 chosen" % _squad.size(), 15, Kit.MUTED)]),
-		people, gap, footer], 16)))
+		Kit.row([Kit.label("Dade 84", 48, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label("Metro-Dade, 1984", 18, Kit.CORAL, Kit.TYPED)]),
+		Kit.wrapped("The Blue Marlin Payroll", 24, Kit.WHITE, Kit.TYPED),
+		Kit.wrapped("Find out who took it, then prove it to six strangers. Choose two detectives.", 17, Kit.MUTED),
+		people, gap, footer], 14)))
 
 
 func _toggle(id: String) -> void:
