@@ -28,7 +28,8 @@ func _build() -> void:
 	var body := Kit.row([_leads(), _suspects(), _file()], 14)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(Kit.page(Kit.column([
-		Kit.row([Kit.label("Case review", 28, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label(remaining, 18, Kit.GOLD, Kit.BOLD)]),
+		Kit.row([Kit.column([Kit.label("Case review", 28, Kit.WHITE, Kit.HEAD),
+				Kit.label("Scene %d of %d finished" % [_run.scene_number, _run.scene_limit()], 15, Kit.MUTED)], 0), Kit.spacer(), Kit.label(remaining, 18, Kit.GOLD, Kit.BOLD)]),
 		body], 12)))
 	if _confirming != "":
 		add_child(Kit.modal(_confirm(), 560))
