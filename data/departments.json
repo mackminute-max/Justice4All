@@ -1,0 +1,59 @@
+{
+  "homicide": {
+    "assignments": [
+      2,
+      2
+    ],
+    "sergeants": 0,
+    "deck": {
+      "interview": 2,
+      "collect": 2,
+      "search": 1,
+      "records_pull": 1,
+      "interrogate": 1,
+      "request_authority": 1,
+      "forensics": 2,
+      "reconstruct": 1,
+      "talk_to_ci": 1
+    }
+  },
+  "vice": {
+    "assignments": [
+      2,
+      1,
+      1
+    ],
+    "sergeants": 1,
+    "deck": {
+      "interview": 2,
+      "collect": 1,
+      "search": 1,
+      "records_pull": 1,
+      "interrogate": 1,
+      "request_authority": 1,
+      "talk_to_ci": 2,
+      "surveillance": 1,
+      "undercover_contact": 1,
+      "forensics": 1
+    }
+  },
+  "robbery": {
+    "assignments": [
+      2,
+      2
+    ],
+    "sergeants": 0,
+    "deck": {
+      "interview": 2,
+      "collect": 1,
+      "search": 1,
+      "records_pull": 1,
+      "interrogate": 1,
+      "request_authority": 1,
+      "canvass": 2,
+      "trace_property": 1,
+      "vehicle_check": 1,
+      "forensics": 1
+    }
+  }
+}

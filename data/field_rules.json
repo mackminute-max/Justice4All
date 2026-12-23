@@ -1,0 +1,14 @@
+{
+  "copies_cap": 3,
+  "support_cap": 2,
+  "offers": 3,
+  "difficulty": {
+    "story": -1,
+    "standard": 0,
+    "expert": 1
+  },
+  "arrest": {
+    "net_needed": 4,
+    "groups_needed": 2
+  }
+}

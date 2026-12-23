@@ -1,0 +1,34 @@
+extends SceneTree
+## Runs every test. Exits with code 1 if anything fails.
+## godot --headless --path . --script res://tests/run_all.gd
+
+const SUITES := [
+	preload("res://tests/test_core.gd"),
+	preload("res://tests/test_field.gd"),
+	preload("res://tests/test_court.gd"),
+	preload("res://tests/test_balance.gd"),
+]
+
+
+func _initialize() -> void:
+	var total := 0
+	var failed := 0
+	for script: GDScript in SUITES:
+		for method in script.get_script_method_list():
+			var test: String = method["name"]
+			if not test.begins_with("test_"):
+				continue
+			var suite: Object = script.new()
+			suite.call(test)
+			total += 1
+			# A script error stops a test early, so a test with no checks also fails.
+			if suite.failures.is_empty() and suite.checks > 0:
+				continue
+			failed += 1
+			print("FAIL %s" % test)
+			for failure: String in suite.failures:
+				print("     %s" % failure)
+			if suite.checks == 0:
+				print("     made no checks")
+	print("%d tests, %d failed" % [total, failed])
+	quit(1 if failed > 0 or total == 0 else 0)

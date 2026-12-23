@@ -1,0 +1,153 @@
+{
+  "id": "wrong_suspect",
+  "description": "Reed is innocent and the defense can look for the timecard",
+  "defendant": "reed",
+  "issues": [
+    "taking",
+    "threat",
+    "identity"
+  ],
+  "state_sources": [
+    {
+      "id": "cashier",
+      "name": "Cashier",
+      "kind": "witness",
+      "origin": "cashier",
+      "base": 3,
+      "finding": "strong",
+      "weaknesses": [
+        {
+          "text": "frightened",
+          "preparable": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "cashier_handover",
+          "issues": [
+            "taking",
+            "threat"
+          ],
+          "polarity": 1,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "id": "clerk",
+      "name": "Desk clerk",
+      "kind": "witness",
+      "origin": "clerk",
+      "base": 3,
+      "finding": "strong",
+      "weaknesses": [],
+      "claims": [
+        {
+          "id": "clerk_handover",
+          "issues": [
+            "taking",
+            "threat"
+          ],
+          "polarity": 1,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "id": "doorman",
+      "name": "Doorman",
+      "kind": "witness",
+      "origin": "doorman",
+      "base": 3,
+      "finding": "probable",
+      "weaknesses": [
+        {
+          "text": "assumed the driver",
+          "preparable": false
+        }
+      ],
+      "claims": [
+        {
+          "id": "doorman_car",
+          "issues": [
+            "identity"
+          ],
+          "polarity": 1,
+          "cap": 1
+        }
+      ],
+      "objection_ground": "speculation"
+    },
+    {
+      "id": "dock",
+      "name": "Loading dock observer",
+      "kind": "witness",
+      "origin": "dock",
+      "base": 3,
+      "finding": "strong",
+      "weaknesses": [
+        {
+          "text": "poor view",
+          "preparable": false
+        }
+      ],
+      "claims": [
+        {
+          "id": "dock_recognition",
+          "issues": [
+            "identity"
+          ],
+          "polarity": 1,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "name": "Reed's admission about the keys",
+      "kind": "exhibit",
+      "origin": "reed",
+      "base": 3,
+      "finding": "probable",
+      "weaknesses": [
+        {
+          "text": "loan unexplained",
+          "preparable": false
+        }
+      ],
+      "claims": [
+        {
+          "id": "reed_keys",
+          "issues": [
+            "identity"
+          ],
+          "polarity": 1,
+          "cap": 1
+        }
+      ]
+    }
+  ],
+  "defense_sources": [
+    {
+      "id": "timecard",
+      "name": "Reed's employer and timecard",
+      "kind": "witness",
+      "origin": "employer",
+      "base": 3,
+      "finding": "strong",
+      "weaknesses": [],
+      "claims": [
+        {
+          "id": "reed_at_work",
+          "issues": [
+            "identity"
+          ],
+          "polarity": -1,
+          "cap": 2
+        }
+      ],
+      "routes": 3,
+      "locate_base": 1
+    }
+  ]
+}

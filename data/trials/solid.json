@@ -1,0 +1,103 @@
+{
+  "id": "solid",
+  "description": "Both handover witnesses, the courier and the film, all strong. This is the document's ideal route",
+  "defendant": "marsh",
+  "issues": [
+    "taking",
+    "threat",
+    "identity"
+  ],
+  "state_sources": [
+    {
+      "id": "cashier",
+      "name": "Cashier",
+      "kind": "witness",
+      "origin": "cashier",
+      "base": 3,
+      "finding": "strong",
+      "weaknesses": [
+        {
+          "text": "frightened",
+          "preparable": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "cashier_handover",
+          "issues": [
+            "taking",
+            "threat"
+          ],
+          "polarity": 1,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "id": "clerk",
+      "name": "Desk clerk",
+      "kind": "witness",
+      "origin": "clerk",
+      "base": 3,
+      "finding": "strong",
+      "weaknesses": [],
+      "claims": [
+        {
+          "id": "clerk_handover",
+          "issues": [
+            "taking",
+            "threat"
+          ],
+          "polarity": 1,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "id": "courier",
+      "name": "Courier who knows Marsh",
+      "kind": "witness",
+      "origin": "courier",
+      "base": 3,
+      "finding": "strong",
+      "weaknesses": [
+        {
+          "text": "prior acquaintance",
+          "preparable": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "courier_recognition",
+          "issues": [
+            "identity"
+          ],
+          "polarity": 1,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "name": "Event photographer's film",
+      "kind": "exhibit",
+      "origin": "film",
+      "base": 3,
+      "finding": "strong",
+      "weaknesses": [],
+      "claims": [
+        {
+          "id": "film_identity",
+          "issues": [
+            "identity"
+          ],
+          "polarity": 1,
+          "cap": 2
+        }
+      ],
+      "objection_ground": "foundation",
+      "custodian": true
+    }
+  ],
+  "defense_sources": []
+}

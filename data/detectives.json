@@ -1,0 +1,100 @@
+{
+  "cruz": {
+    "name": "Elena Cruz",
+    "sergeant": false,
+    "skills": {
+      "observation": 3,
+      "forensics": 2,
+      "interview": 5,
+      "interrogation": 3,
+      "street": 3,
+      "research": 2,
+      "surveillance": 2,
+      "procedure": 3
+    }
+  },
+  "price": {
+    "name": "Martin Price",
+    "sergeant": false,
+    "skills": {
+      "observation": 4,
+      "forensics": 5,
+      "interview": 2,
+      "interrogation": 2,
+      "street": 1,
+      "research": 3,
+      "surveillance": 2,
+      "procedure": 4
+    }
+  },
+  "bell": {
+    "name": "Jo Bell",
+    "sergeant": false,
+    "skills": {
+      "observation": 4,
+      "forensics": 2,
+      "interview": 3,
+      "interrogation": 3,
+      "street": 3,
+      "research": 4,
+      "surveillance": 3,
+      "procedure": 2
+    }
+  },
+  "vega": {
+    "name": "Luis Vega",
+    "sergeant": false,
+    "skills": {
+      "observation": 2,
+      "forensics": 1,
+      "interview": 3,
+      "interrogation": 4,
+      "street": 5,
+      "research": 2,
+      "surveillance": 4,
+      "procedure": 3
+    }
+  },
+  "foster": {
+    "name": "Diane Foster",
+    "sergeant": false,
+    "skills": {
+      "observation": 3,
+      "forensics": 3,
+      "interview": 3,
+      "interrogation": 2,
+      "street": 2,
+      "research": 5,
+      "surveillance": 2,
+      "procedure": 4
+    }
+  },
+  "brooks": {
+    "name": "Sgt. Calvin Brooks",
+    "sergeant": true,
+    "skills": {
+      "observation": 2,
+      "forensics": 2,
+      "interview": 3,
+      "interrogation": 4,
+      "street": 4,
+      "research": 2,
+      "surveillance": 3,
+      "procedure": 4
+    }
+  },
+  "park": {
+    "name": "Sgt. Ruth Park",
+    "sergeant": true,
+    "skills": {
+      "observation": 3,
+      "forensics": 2,
+      "interview": 4,
+      "interrogation": 2,
+      "street": 3,
+      "research": 4,
+      "surveillance": 3,
+      "procedure": 3
+    }
+  }
+}

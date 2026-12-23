@@ -1,0 +1,106 @@
+{
+  "id": "thin",
+  "description": "Handover witnesses, a probable courier and the valet ticket. No film",
+  "defendant": "marsh",
+  "issues": [
+    "taking",
+    "threat",
+    "identity"
+  ],
+  "state_sources": [
+    {
+      "id": "cashier",
+      "name": "Cashier",
+      "kind": "witness",
+      "origin": "cashier",
+      "base": 3,
+      "finding": "strong",
+      "weaknesses": [
+        {
+          "text": "frightened",
+          "preparable": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "cashier_handover",
+          "issues": [
+            "taking",
+            "threat"
+          ],
+          "polarity": 1,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "id": "clerk",
+      "name": "Desk clerk",
+      "kind": "witness",
+      "origin": "clerk",
+      "base": 3,
+      "finding": "probable",
+      "weaknesses": [],
+      "claims": [
+        {
+          "id": "clerk_handover",
+          "issues": [
+            "taking",
+            "threat"
+          ],
+          "polarity": 1,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "id": "courier",
+      "name": "Courier who knows Marsh",
+      "kind": "witness",
+      "origin": "courier",
+      "base": 3,
+      "finding": "probable",
+      "weaknesses": [
+        {
+          "text": "prior acquaintance",
+          "preparable": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "courier_recognition",
+          "issues": [
+            "identity"
+          ],
+          "polarity": 1,
+          "cap": 2
+        }
+      ]
+    },
+    {
+      "id": "ticket",
+      "name": "Valet ticket and carbon",
+      "kind": "exhibit",
+      "origin": "ticket",
+      "base": 3,
+      "finding": "strong",
+      "weaknesses": [
+        {
+          "text": "indirect link",
+          "preparable": false
+        }
+      ],
+      "claims": [
+        {
+          "id": "ticket_signature",
+          "issues": [
+            "identity"
+          ],
+          "polarity": 1,
+          "cap": 1
+        }
+      ]
+    }
+  ],
+  "defense_sources": []
+}

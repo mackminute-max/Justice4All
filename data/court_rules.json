@@ -1,0 +1,44 @@
+{
+  "shared": {
+    "modes": {
+      "story": {"difficulty": -1, "defense_preparation": 2},
+      "standard": {"difficulty": 0, "defense_preparation": 3},
+      "expert": {"difficulty": 1, "defense_preparation": 4}
+    },
+    "state_preparation_per_attorney": 2,
+    "uses_per_attorney": 2,
+    "defense_uses": 4,
+    "state_calls": 3,
+    "defense_calls": 2,
+    "direct_plays": 2,
+    "cross_plays": 2,
+    "origins_needed": 2,
+    "weakness_bonus": 1
+  },
+  "rulesets": {
+    "document": {
+      "weight_one_margin": 1,
+      "clean_break_margin": 1,
+      "preparation_answers_weakness": false,
+      "proof_needed": 3,
+      "contradicted_extra": 0,
+      "follow_up_questions": false,
+      "strong_finding_floor": 0,
+      "tests_per_claim": 2,
+      "clean_claim_test_penalty": 0,
+      "closing_persuasion": false
+    },
+    "tuned": {
+      "weight_one_margin": 0,
+      "clean_break_margin": 3,
+      "preparation_answers_weakness": true,
+      "proof_needed": 2,
+      "contradicted_extra": 2,
+      "follow_up_questions": true,
+      "strong_finding_floor": 1,
+      "tests_per_claim": 1,
+      "clean_claim_test_penalty": -2,
+      "closing_persuasion": true
+    }
+  }
+}

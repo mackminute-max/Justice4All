@@ -1,0 +1,14 @@
+{
+  "state": {
+    "reyes": {"name": "Ana Reyes", "direct": 5, "cross": 2, "evidence": 3, "argument": 3, "preparation": 3},
+    "grant": {"name": "Paul Grant", "direct": 2, "cross": 5, "evidence": 3, "argument": 3, "preparation": 3},
+    "cole": {"name": "Nina Cole", "direct": 3, "cross": 2, "evidence": 5, "argument": 3, "preparation": 3},
+    "blake": {"name": "Theo Blake", "direct": 3, "cross": 3, "evidence": 2, "argument": 5, "preparation": 3}
+  },
+  "defense": {
+    "examiner": {"name": "Rosalind Teague", "direct": 5, "cross": 2, "evidence": 3, "argument": 3, "preparation": 3},
+    "cross_specialist": {"name": "Victor Salas", "direct": 2, "cross": 5, "evidence": 3, "argument": 3, "preparation": 3},
+    "evidence_specialist": {"name": "Harriet Lowe", "direct": 3, "cross": 2, "evidence": 5, "argument": 3, "preparation": 3},
+    "argument_specialist": {"name": "Marcus Finch", "direct": 3, "cross": 3, "evidence": 2, "argument": 5, "preparation": 3}
+  }
+}
