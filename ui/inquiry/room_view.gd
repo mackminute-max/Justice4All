@@ -119,9 +119,14 @@ func _add_person(id: String, spot: Array, on_person: Callable) -> void:
 	var figure := Art.portrait(id, _screen._game.expression(id), 100, title)
 	figure.custom_minimum_size = Vector2.ZERO
 	figure.add_theme_stylebox_override("panel", Kit.box(Art.GRAYS[1].darkened(0.1), 2, 0, Art.GRAYS[3]))
-	_at(figure, spot)
 	if figure.find_children("*", "TextureRect", true, false).is_empty():
+		_at(figure, spot)
 		_at(_block(title, Color.TRANSPARENT, Kit.WHITE, VERTICAL_ALIGNMENT_TOP), spot)
+	else:
+		# The spot is tall enough for a standing figure. A head and shoulders fills the lower part.
+		var tall: float = minf(spot[2] * 16 / 9 * 3 / 2, spot[3])
+		spot = [spot[0], spot[1] + spot[3] - tall, spot[2], tall]
+		_at(figure, spot)
 	_at(_hit("person:" + id, title, false, on_person.bind(id)), spot)
 
 

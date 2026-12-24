@@ -4,7 +4,7 @@ Put a PNG here with the right name and it replaces the gray placeholder. Nothing
 
 | What | File name | Size |
 |---|---|---|
-| A person | `people/<person>_<expression>.png` | 1024 x 1536, same framing in all six |
+| A person | `people/<person>_<expression>.png` | Head and shoulders, about 1024 wide, transparent background, same position in all six. The middle two thirds of the width is always visible |
 | An empty room | `rooms/<room>.png` | 1920 x 1080 |
 | A thing in a room | `props/<thing>_<state>.png`, or `props/<thing>.png` if it has only one state | Transparent background, trimmed to the object |
 

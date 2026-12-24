@@ -37,8 +37,10 @@ static func portrait(id: String, expression: String, height: float, title := "")
 	if picture == null:
 		picture = texture(PEOPLE % [id, "calm"])
 	if picture != null:
+		node.add_theme_stylebox_override("panel", Kit.box(GRAYS[2], 2, 0))
 		var image := TextureRect.new()
 		image.texture = picture
+		image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
