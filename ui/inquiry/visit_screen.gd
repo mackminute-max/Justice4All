@@ -1,250 +1,251 @@
-extends Control
-## Out on a visit: play cards on people. There is no list of questions.
+extends "res://ui/inquiry/screen.gd"
+## Out on a visit. First the room as a picture, then one person at a time.
+## The player chooses a thing they know, and sees what can be done with it here.
 
-const Hand := preload("res://ui/inquiry/hand.gd")
-const Kit := preload("res://ui/kit.gd")
+const RoomView := preload("res://ui/inquiry/room_view.gd")
 
-const VERBS := {
-	"ask": ["Ask about", "Pick any card. Subjects and people give nothing away. Evidence and other people's statements show them what you have."],
-	"pin": ["Pin down", "Pick a subject or person to get one exact detail, or one of their own statements to ask how they know."],
-	"confront": ["Confront", "Pick something they told you, then the card that contradicts it. If it doesn't, you lose patience and they learn what you have."],
-}
-
-var _main: Control
-var _game: RefCounted
-var _person := ""
-var _verb := "ask"
-var _card := ""
-var _statement := ""
-var _filter := "all"
-var _hand_scroll := 0
-var _talk: ScrollContainer
+var _person := ""  # who the detective is talking to, or "" for the room
+var _prop := {}
+var _topic := {"section": "topic", "id": ""}
+var _statement := ""  # something they said, while choosing what contradicts it
+var _from := 0  # first line of the transcript that is still news
+var _earlier := false
 
 
-func _init(main: Control) -> void:
-	_main = main
-	_game = main.inquiry
-
-
-func _ready() -> void:
-	var here: Array = _game.present()
-	_person = here[0] if not here.is_empty() else ""
-	_build()
-
-
-func _build() -> void:
-	var old := find_child("HandScroll", true, false) as ScrollContainer
-	if old != null:
-		_hand_scroll = old.scroll_vertical
-	for child in get_children():
-		remove_child(child)
-		child.queue_free()
+func _page() -> Control:
 	var place: Dictionary = _game.data["places"][_game.visit["place"]]
 	var who: String = _game.DETECTIVES[_game.visit["detective"]]["name"]
-	var header := Kit.row([Kit.column([Kit.label(place["name"], 28, Kit.WHITE, Kit.HEAD),
-			Kit.label("%s, %s" % [_game.shift_name(), who], 15, Kit.MUTED)], 0), Kit.spacer(),
-			Kit.button("Leave", func() -> void: _main.send_inquiry({"type": "leave"}), false, 18)])
-	var body := Kit.row([_left(), _middle(), Hand.build(_game, {
-		"filter": _filter, "picked": [_card, _statement], "note": _note, "usable": _usable,
-		"on_pick": _pick, "on_filter": func(id: String) -> void:
-			_filter = id
-			_hand_scroll = 0
-			_rebuild(true)})], 14)
-	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_child(Kit.page(Kit.column([header, body], 12)))
-	_settle.call_deferred()
-
-
-func _rebuild(top := false) -> void:
-	_build()
-	if top:
-		_hand_scroll = 0
-
-
-## Containers need a frame to lay out before they can scroll.
-func _settle() -> void:
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if not is_inside_tree():
-		return
-	var hand := find_child("HandScroll", true, false) as ScrollContainer
-	if hand != null:
-		hand.scroll_vertical = _hand_scroll
-	if is_instance_valid(_talk):
-		_talk.scroll_vertical = int(_talk.get_v_scroll_bar().max_value)
-
-
-func _left() -> Control:
-	var list := Kit.column([], 8)
-	if _game.present().is_empty():
-		list.add_child(Kit.wrapped("Nobody here to talk to.", 15, Kit.MUTED))
-	for id: String in _game.present():
-		var state: Dictionary = _game.people[id]
-		var parts := [Kit.wrapped(_game.card(id)["title"], 17, Kit.INK, Kit.TYPED), Kit.wrapped(_game.data["people"][id]["look"], 14, Kit.INK_SOFT)]
-		if state["lawyer"]:
-			parts.append(Kit.label("Asked for a lawyer", 14, Color("a33a28"), Kit.BOLD))
-		elif state["patience"] <= 0:
-			parts.append(Kit.label("Done talking for now", 14, Color("a33a28"), Kit.BOLD))
-		else:
-			parts.append(Kit.row([Kit.label("Patience", 14, Kit.INK_SOFT), _pips(state["patience"])], 6))
-		list.add_child(Kit.card(Kit.column(parts, 3), _pick_person.bind(id), Kit.PAPER, id == _person))
-	var detective: String = _game.visit["detective"]
-	list.add_child(Kit.label("Techniques", 20, Kit.WHITE, Kit.HEAD))
-	var usable := 0
-	for id: String in _game.techniques[detective]:
-		var info: Dictionary = _game.TECHNIQUES[id]
-		if info["at"] == "office":
-			continue
-		usable += 1
-		var problem: String = _game.technique_problem(detective, id, _person)
-		list.add_child(Kit.card(Kit.column([Kit.wrapped(info["name"], 16, Kit.INK, Kit.BOLD),
-				Kit.wrapped(info["text"] if problem == "" else _sentence(problem), 14, Kit.INK_SOFT)], 0),
-				func() -> void: _send({"type": "technique", "detective": detective, "technique": id, "person": _person}),
-				Kit.GOLD.lightened(0.35) if problem == "" else Kit.PAPER_DIM.darkened(0.15), false, problem == ""))
-	list.add_child(Kit.wrapped("Each one works once in the case." if usable > 0 else "None left for visits.", 14, Kit.MUTED))
-	var holder := Kit.scroll(list)
-	holder.custom_minimum_size.x = 240
-	holder.size_flags_horizontal = Control.SIZE_FILL
-	return holder
-
-
-func _pips(count: int) -> Control:
-	var line := Kit.row([], 3)
-	for i in count:
-		var dot := Panel.new()
-		dot.add_theme_stylebox_override("panel", Kit.box(Color("a33a28"), 5, 0))
-		dot.custom_minimum_size = Vector2(10, 10)
-		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		line.add_child(dot)
-	return line
-
-
-func _middle() -> Control:
-	var talk := Kit.column([], 14)
-	for entry: Dictionary in _game.transcript:
-		var parts := []
-		if entry["who"] == "":
-			if entry["said"] != "":
-				parts.append(Kit.wrapped(entry["said"], 15, Kit.INK_SOFT, Kit.BOLD))
-		else:
-			parts.append(Kit.wrapped("You: " + entry["said"], 15, Kit.INK_SOFT))
-			parts.append(Kit.label(_game.card(entry["who"])["title"], 15, Kit.INK, Kit.BOLD))
-		parts.append(Kit.wrapped(entry["text"], 17, Kit.INK, Kit.TYPED))
-		if entry["tag"] != "":
-			parts.append(Kit.wrapped(entry["tag"] + ".", 15, Color("a33a28"), Kit.BOLD))
-		if not entry["gives"].is_empty():
-			parts.append(Kit.wrapped("New: " + Hand.gained(_game, entry["gives"]), 14, Color("1f6f66"), Kit.BOLD))
-		talk.add_child(Kit.column(parts, 3))
-	_talk = Kit.scroll(talk)
-	var sheet := Kit.panel(_talk, Kit.PAPER, 16)
-	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var middle := Kit.column([sheet], 10)
+	var extra := []
 	if _person != "":
-		middle.add_child(_compose())
-	return Kit.wide(middle)
+		extra.append(_action("place", "Back to the room", _go_to.bind("")))
+	extra.append(Kit.button("Leave", func() -> void: _main.send_inquiry({"type": "leave"}), false, 17))
+	var body := _room() if _person == "" else _interview()
+	return Kit.column([_header(place["name"], "%s. %s" % [_game.shift_name(), who], extra), _fill(body)], 12)
 
 
-func _compose() -> Control:
-	var verbs := Kit.row([], 8)
-	for id: String in VERBS:
-		var pick := Kit.button(VERBS[id][0], _pick_verb.bind(id), false, 17)
-		if id == _verb:
-			pick.add_theme_stylebox_override("normal", Kit.box(Kit.RAISED, 6, 8, Kit.CORAL))
-		verbs.add_child(pick)
-	var text: String = VERBS[_verb][1]
-	var problem := "choose a card"
+# --- The room ---
+
+
+func _room() -> Control:
+	var picture := RoomView.new(self, _game.visit["place"], _prop.get("id", ""), func(prop: Dictionary) -> void:
+		_prop = prop
+		_build(), _go_to)
+	picture.size_flags_stretch_ratio = 2.3
+	var side := Kit.column([], 12)
+	if _prop.is_empty():
+		for entry: Dictionary in _game.transcript.slice(_from):
+			side.add_child(_entry(entry))
+	else:
+		side.add_child(_closer())
+	var techniques := _techniques("place")
+	if not techniques.is_empty():
+		side.add_child(Kit.column(techniques, 6))
+	var sheet := _kept(side, "side")
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return Kit.row([picture, sheet], 14)
+
+
+## A closer look at one thing, and the choice to mark it. Nothing says whether that's worth doing.
+func _closer() -> Control:
+	var number: int = _entries.number(_prop["card"])
+	var parts := []
+	if number == 0:
+		parts.append(Kit.wrapped(_prop["name"], 20, Kit.INK, Kit.BOLD))
+		parts.append(_text(_entries.card(_prop["card"])["text"]))
+		parts.append(_action("evidence", "Mark it as evidence", func() -> void:
+			_send({"type": "mark", "prop": _prop["id"]}), true))
+		if _game.data["places"][_game.visit["place"]]["room"].has("released") and _prop.get("swept", false):
+			parts.append(Kit.row([Signs.icon("clock", 16, Color("8a5a00")), Kit.wrapped("The scene is released after this shift. What isn't marked may be gone.", 15, Kit.INK_SOFT)], 7))
+	else:
+		parts = Notebook.page(self, _prop["card"])
+		parts.append(Kit.wrapped("Marked, and in the Case File.", 15, Kit.INK_SOFT))
+	return Kit.panel(Kit.column(parts, 8), Kit.PAPER, 16)
+
+
+# --- One person ---
+
+
+func _interview() -> Control:
+	var state: Dictionary = _game.people[_person]
+	var left := Kit.column([Art.portrait(_person, _game.expression(_person), 300, _entries.title(_person)), Kit.wrapped(_entries.title(_person), 20, Kit.WHITE, Kit.BOLD)], 8)
+	if state["lawyer"]:
+		left.add_child(Kit.wrapped("Asked for a lawyer. You won't get another word.", 15, Signs.BAD, Kit.BOLD))
+	elif state["patience"] <= 0:
+		left.add_child(Kit.wrapped("Done talking for now. Come back in a later shift, with something new.", 15, Signs.BAD, Kit.BOLD))
+	else:
+		var dots := _dots(state["patience"])
+		var line := PanelContainer.new()
+		line.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		line.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		line.add_child(dots)
+		_tips.attach(line, "term:patience")
+		left.add_child(line)
+	for technique: Control in _techniques("person"):
+		left.add_child(technique)
+	var side := _kept(left, "person")
+	side.custom_minimum_size.x = 214
+	side.size_flags_horizontal = Control.SIZE_FILL
+	var middle := Kit.column([_answer(), _choice()], 12)
+	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var row := [side, middle]
+	if not _game.is_done(_person):
+		var book := Notebook.build(self, _topic, {"kinds": ["topic", "person", "evidence", "statement"], "usable": _usable, "dark": true, "page": false})
+		book.custom_minimum_size.x = 430
+		row.append(book)
+	return Kit.row(row, 14)
+
+
+## What they just said. Older answers wait behind a button.
+func _answer() -> Control:
+	var words := Kit.column([], 14)
+	var mine: Array = _game.transcript.filter(func(entry: Dictionary) -> bool: return entry["who"] == _person)
+	var latest: Array = _game.transcript.slice(_from)
+	var shown := mine if _earlier else latest.filter(func(entry: Dictionary) -> bool: return entry["who"] in ["", _person])
+	if shown.is_empty():
+		var said: Array = _entries.said_by(_person)
+		words.add_child(_text(_game.data["people"][_person]["look"], 18, Kit.INK, Kit.TYPED, _person))
+		if not said.is_empty():
+			words.add_child(Kit.wrapped("What they've told you so far is under Statements.", 15, Kit.INK_SOFT))
+	for entry: Dictionary in shown:
+		words.add_child(_entry(entry, false))
+	if mine.size() > latest.size() or _earlier:
+		words.add_child(Kit.row([Kit.button("Only the latest" if _earlier else "Earlier answers", func() -> void:
+			_earlier = not _earlier
+			_build(), false, 14)]))
+	var sheet := Kit.panel(_kept(words, "answer"), Kit.PAPER, 18)
+	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	return sheet
+
+
+func _entry(entry: Dictionary, paper := true) -> Control:
+	var parts := []
+	if entry["said"] != "":
+		parts.append(Kit.wrapped(entry["said"], 15, Kit.INK_SOFT, Kit.BODY if entry["who"] != "" else Kit.BOLD))
+	parts.append(_text(entry["text"], 18))
+	if entry["tag"] != "":
+		var bad: bool = entry["tag"] != "Their story breaks"
+		parts.append(Kit.row([Signs.icon("broken" if not bad else "shown", 16, Color("a33a28") if bad else Color("1d6b3c")), Kit.wrapped(entry["tag"] + ".", 15, Color("a33a28") if bad else Color("1d6b3c"), Kit.BOLD)], 7))
+	if not entry["gives"].is_empty():
+		parts.append(Kit.row([Signs.icon("new", 15, Color("c8412b")), LinkText.items(_tips, entry["gives"], 15, Color("1f6f66"))], 7))
+	var body := Kit.column(parts, 6)
+	return Kit.panel(body, Kit.PAPER, 14) if paper else body
+
+
+## The thing the player picked, and everything that can be done with it here.
+func _choice() -> Control:
+	var id: String = _topic["id"]
+	var parts := []
 	if _game.is_done(_person):
-		text = "%s won't say any more. Come back in a later shift with something new." % _game.card(_person)["title"]
-		if _game.people[_person]["lawyer"]:
-			text = "%s has a lawyer now. Work around them." % _game.card(_person)["title"]
-	elif _verb == "confront":
-		if _game.standing_statements(_person).is_empty():
-			text = "They haven't told you anything to challenge yet."
-		elif _statement != "":
-			text = "You told me: %s" % _game.card(_statement)["text"]
-			if _card != "":
-				text += " Then explain this. " + _game.card(_card)["title"] + "."
-				problem = _game.check_confront(_person, _statement, _card)
-			else:
-				text += " Now pick the card that contradicts it."
-	elif _card != "":
-		text = _game.line(_verb, _person, _card)
-		problem = _game.check_talk(_verb, _person, _card)
-		if problem == "" and _verb == "ask" and _game.reveals(_person, _card):
-			text += "  (This shows them what you have.)"
-	var go := Kit.button("Play", _play, true, 18)
-	go.disabled = problem != ""
-	var line := Kit.wrapped(text, 16, Kit.WHITE)
-	line.custom_minimum_size.y = 66
-	return Kit.panel(Kit.column([Kit.row([verbs, Kit.spacer(), go]), line], 8), Kit.PANEL, 12)
+		return Kit.column([], 0)
+	if _statement != "":
+		parts.append(Kit.row([Signs.icon("statement", 17), _text(_entries.card(_statement)["text"], 16, Kit.WHITE, Kit.TYPED, _person)], 8))
+		if id == "" or id == _statement:
+			parts.append(Kit.wrapped("Now choose what contradicts it.", 16, Signs.INVESTIGATION, Kit.BOLD))
+		else:
+			parts.append(Kit.row([Signs.icon(_entries.card(id)["kind"], 17), _text(_entries.card(id)["text"], 16, Kit.WHITE, Kit.BODY, _person)], 8))
+		var line := []
+		if id != "" and id != _statement and _game.check_confront(_person, _statement, id) == "":
+			line.append(_action("broken", "Confront", func() -> void: _send({"type": "confront", "person": _person, "statement": _statement, "card": id}), true, [_dots(_game.BAD_CONFRONT_COST, Color("7a2416"), true)]))
+		line.append(Kit.button("Never mind", func() -> void:
+			_statement = ""
+			_topic["id"] = ""
+			_build(), false, 15))
+		parts.append(Kit.flow(line, 8))
+	elif id == "":
+		parts.append(Kit.wrapped("Choose something to bring up.", 16, Kit.MUTED))
+	else:
+		var info: Dictionary = _entries.card(id)
+		parts.append(Kit.row([Signs.icon(info["kind"], 17), Kit.wrapped(info["title"], 17, Kit.WHITE, Kit.BOLD)], 8))
+		parts.append(_text(info["text"], 15, Kit.WHITE, Kit.BODY, _person))
+		parts.append(Kit.flow(_ways(id, info), 8))
+	return Kit.panel(Kit.column(parts, 8), Kit.PANEL, 14)
 
 
-func _note(id: String) -> String:
-	if _person == "":
-		return ""
-	var played: Array = _game.people[_person]["played"]
-	if _verb == "confront":
-		return "Shown to them" if id in _game.people[_person]["shown"] else ""
-	return "Already played" if "%s:%s" % [_verb, id] in played else ""
+func _ways(id: String, info: Dictionary) -> Array:
+	var ways := []
+	var own: bool = info.get("by", "") == _person
+	var cost := func() -> Array: return [_dots(1)]
+	if _game.check_talk("ask", _person, id) == "":
+		var shows: bool = _game.reveals(_person, id)
+		var label := "Ask about it"
+		match info["kind"]:
+			"person": label = "Ask about them"
+			"evidence": label = "Show it"
+			"statement": label = "Tell them"
+		ways.append(_action("shown" if shows else "talk", label, _talk.bind("ask", id), not own and not shows, cost.call()))
+	if _game.check_talk("pin", _person, id) == "":
+		var label := "Pin down a detail"
+		if own:
+			label = "Ask how they know"
+		elif info["kind"] == "person":
+			label = "Ask when they last met"
+		ways.append(_action("pinned", label, _talk.bind("pin", id), own, cost.call()))
+	if own and id in _game.standing_statements(_person):
+		ways.append(_action("broken", "Challenge it", func() -> void:
+			_statement = id
+			_topic["id"] = ""
+			_topic["section"] = "evidence"
+			_build()))
+	elif _game.reveals(_person, id):
+		var open: Array = _game.standing_statements(_person).filter(func(s: String) -> bool: return _game.check_confront(_person, s, id) == "")
+		if not open.is_empty():
+			ways.append(Kit.label("Use it against", 15, Kit.MUTED))
+			for statement: String in open:
+				ways.append(_action("broken", _entries.title(statement), func() -> void:
+					_statement = statement
+					_build()))
+	return ways
 
 
 func _usable(id: String) -> bool:
-	if _person == "" or _game.is_done(_person):
-		return false
-	if _verb != "confront":
-		return _game.check_talk(_verb, _person, id) == ""
+	if _statement != "":
+		return _game.check_confront(_person, _statement, id) == ""
 	if id in _game.standing_statements(_person):
 		return true
-	return _statement != "" and _game.check_confront(_person, _statement, id) == ""
+	return _game.check_talk("ask", _person, id) == "" or _game.check_talk("pin", _person, id) == "" \
+		or _game.reveals(_person, id) and _game.standing_statements(_person).any(func(s: String) -> bool: return _game.check_confront(_person, s, id) == "")
+
+
+## Only the techniques that would work right now.
+func _techniques(at: String) -> Array:
+	var detective: String = _game.visit["detective"]
+	var out := []
+	for id: String in _game.techniques[detective]:
+		var info: Dictionary = _game.TECHNIQUES[id]
+		if info["at"] != at or _game.technique_problem(detective, id, _person) != "" or (at == "person" and _game.is_done(_person) and id != "calm"):
+			continue
+		var gain := [Kit.label("+", 16, Kit.WHITE, Kit.BOLD), _dots(_game.CALM_PATIENCE, Signs.GOOD)] if id == "calm" else []
+		var act := _action("technique", info["name"], func() -> void:
+			_send({"type": "technique", "detective": detective, "technique": id, "person": _person}), false, gain)
+		(act.get_child(0) as Control).tooltip_text = info["text"]
+		out.append(act)
+	return out
 
 
 # --- Input ---
 
 
-func _pick_person(id: String) -> void:
-	_person = id
-	_card = ""
+func _go_to(person: String) -> void:
+	_person = person
+	_prop = {}
 	_statement = ""
+	_topic = {"section": "topic", "id": ""}
+	_from = _game.transcript.size()
+	_earlier = false
 	_build()
 
 
-func _pick_verb(id: String) -> void:
-	_verb = id
-	_statement = ""
-	if _card != "" and not _usable(_card):
-		_card = ""
-	if id == "confront":
-		_card = ""
-	_build()
-
-
-func _pick(id: String) -> void:
-	if _verb == "confront" and id in _game.standing_statements(_person):
-		_statement = id
-		_card = ""
-	else:
-		_card = id
-	_build()
-
-
-func _play() -> void:
-	if _verb == "confront":
-		_send({"type": "confront", "person": _person, "statement": _statement, "card": _card})
-	else:
-		_send({"type": _verb, "person": _person, "card": _card})
+func _talk(verb: String, id: String) -> void:
+	_send({"type": verb, "person": _person, "card": id})
 
 
 func _send(command: Dictionary) -> void:
-	_main.send_inquiry(command, false)
-	_card = ""
+	_from = _game.transcript.size()
+	if not _main.send_inquiry(command, false):
+		_from = 0
+	_earlier = false
 	_statement = ""
-	_hand_scroll = 0
-	var old := find_child("HandScroll", true, false)
-	if old != null:
-		old.scroll_vertical = 0  # New cards arrive at the top.
+	_topic["id"] = ""
+	if command["type"] == "technique":
+		_prop = {}
 	_build()
-
-
-func _sentence(text: String) -> String:
-	return text.left(1).to_upper() + text.substr(1) + "."

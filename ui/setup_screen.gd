@@ -52,7 +52,7 @@ func _build() -> void:
 		modes.add_child(Kit.wide(Kit.card(Kit.column([Kit.label(id.capitalize(), 20, Kit.INK, Kit.HEAD),
 				Kit.wrapped(MODES[id], 15, Kit.INK_SOFT)], 0), _pick_mode.bind(id), _fill(_mode == id), _mode == id)))
 	add_child(Kit.page(Kit.column([
-		Kit.row([Kit.label("Dade 86", 40, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label("Miami, 1986", 18, Kit.CORAL, Kit.TYPED)]),
+		Kit.row([Kit.label("Dade 84", 40, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label("Miami, 1984", 18, Kit.CORAL, Kit.TYPED)]),
 		Kit.wrapped("Investigate with four detective assignments per scene. Arrest someone when your file supports it. Then prove it: the jury sees only what you get into evidence.", 17, Kit.MUTED),
 		_heading("Two detectives", _squad.size()),
 		_people(_detectives.keys().filter(func(id: String) -> bool: return not _detectives[id]["sergeant"]), _squad, _detective_card),
