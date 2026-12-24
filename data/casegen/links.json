@@ -1,0 +1,136 @@
+{
+	"shops": [
+		{
+			"id": "worked",
+			"text": "used to work the register at {site}",
+			"inside": true
+		},
+		{
+			"id": "delivers",
+			"text": "used to make deliveries to {site}",
+			"inside": true
+		},
+		{
+			"id": "regular",
+			"text": "is in and out of {site} most weeks"
+		},
+		{
+			"id": "fixed",
+			"text": "did some repair work at {site} in the spring",
+			"inside": true
+		},
+		{
+			"id": "near",
+			"text": "lives a few blocks from {site}"
+		},
+		{
+			"id": "credit",
+			"text": "had a tab at {site} until it was cut off"
+		},
+		{
+			"id": "friend",
+			"text": "went to school with somebody who works at {site}"
+		}
+	],
+	"houses": [
+		{
+			"id": "lawn",
+			"text": "used to cut the grass at the house"
+		},
+		{
+			"id": "roof",
+			"text": "patched the roof of the house in the spring",
+			"inside": true
+		},
+		{
+			"id": "movers",
+			"text": "helped the family move in",
+			"inside": true
+		},
+		{
+			"id": "painted",
+			"text": "painted the inside of the house last year",
+			"inside": true
+		},
+		{
+			"id": "near",
+			"text": "lives around the corner from the house"
+		},
+		{
+			"id": "sold",
+			"text": "sold the family a sofa and carried it in",
+			"inside": true
+		},
+		{
+			"id": "dog",
+			"text": "walked the family's dog for a while",
+			"inside": true
+		}
+	],
+	"quarrels": {
+		"shops": [
+			"an argument over wages that were never paid",
+			"an argument over a tab",
+			"an argument over a refund",
+			"an argument over a parked car"
+		],
+		"houses": [
+			"an argument over a bill for yard work",
+			"an argument over a borrowed ladder",
+			"an argument over money for a repair",
+			"an argument over a dented fender"
+		]
+	},
+	"needs": [
+		{
+			"id": "rent",
+			"text": "two months behind on the rent",
+			"record": "County court: an eviction notice filed against {P}, ${sum} owed.",
+			"paid": "The landlord's receipt book: {P} paid ${paid} on the rent, in cash, at {clock} on {weekday}."
+		},
+		{
+			"id": "car",
+			"text": "about to lose a car to the finance company",
+			"record": "Finance company: {P} is three payments behind, ${sum} owed.",
+			"paid": "Finance company: {P} paid ${paid} at the window, in cash, at {clock} on {weekday}."
+		},
+		{
+			"id": "fine",
+			"text": "facing jail over an unpaid fine",
+			"record": "Traffic court: {P} owes ${sum} and had until the end of the week to pay it.",
+			"paid": "Traffic court: {P} paid ${paid} of the fine, in cash, at {clock} on {weekday}."
+		},
+		{
+			"id": "hospital",
+			"text": "being chased for a hospital bill",
+			"record": "Collection agency: a hospital bill of ${sum} in the name of {P}.",
+			"paid": "Collection agency: {P} paid ${paid} in cash at {clock} on {weekday}."
+		},
+		{
+			"id": "bets",
+			"text": "deep in the hole from betting",
+			"record": "The credit union closed {P}'s account last month, overdrawn by ${sum}.",
+			"paid": "The credit union took ${paid} in cash from {P} at {clock} on {weekday}."
+		},
+		{
+			"id": "bail",
+			"text": "trying to raise bail for a relative",
+			"record": "Bail bondsman: {P} signed for a relative's bond and still owed ${sum}.",
+			"paid": "Bail bondsman: {P} paid ${paid} in cash at {clock} on {weekday}."
+		}
+	],
+	"insiders": {
+		"shops": [
+			"works mornings at {site}",
+			"keeps the books for {site}",
+			"restocks {site} twice a week",
+			"covers weekends at {site}"
+		],
+		"houses": [
+			"cleans the house on Thursdays",
+			"has a key and waters the plants",
+			"looks after the youngest after school",
+			"does the family's ironing"
+		]
+	}
+}

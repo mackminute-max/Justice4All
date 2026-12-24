@@ -1,0 +1,99 @@
+{
+	"inside_help": {
+		"name": "Help from the inside",
+		"truth": "{I} told {O} where the money was and when to come, and was paid for it.",
+		"tags": [
+			"inside"
+		],
+		"facts": [
+			{
+				"id": "inside",
+				"name": "{I} helped",
+				"enough": 1,
+				"about": "helper"
+			}
+		],
+		"steps": [
+			{
+				"who": "offender",
+				"act": "meet",
+				"with": "helper",
+				"place": "haunt:offender",
+				"at": {
+					"day": -2,
+					"from": "19:00",
+					"to": "21:00"
+				},
+				"lasts": 40
+			},
+			{
+				"who": "offender",
+				"act": "split",
+				"with": "helper",
+				"place": "haunt:offender",
+				"at": {
+					"day": 1,
+					"from": "08:00",
+					"to": "08:15"
+				},
+				"lasts": 5
+			}
+		],
+		"requires": [
+			"helper"
+		]
+	},
+	"mistaken_witness": {
+		"name": "A sure but mistaken witness",
+		"truth": "{Wt} named {Wr} and meant it. It was {O}, dressed much the same and seen badly.",
+		"requires": [
+			"wrong"
+		],
+		"poor_view": true,
+		"must_look": "witness",
+		"share": {
+			"wrong": [
+				"sex",
+				"build",
+				"clothes"
+			]
+		},
+		"mistake": {
+			"by": "witness",
+			"names": "wrong"
+		},
+		"facts": [
+			{
+				"id": "mistake",
+				"name": "{Wt} was wrong about {Wr}",
+				"enough": 1,
+				"about": "witness",
+				"moot": true
+			}
+		]
+	},
+	"unrelated_lie": {
+		"name": "A lie about something else",
+		"truth": "{Wr} lied about where {Wr_he} was. The reason was {secret}, nothing to do with the crime.",
+		"requires": [
+			"wrong"
+		],
+		"lie": {
+			"by": "wrong",
+			"claims": [
+				"at home, asleep",
+				"at home, like always",
+				"at home with a headache"
+			]
+		},
+		"facts": [
+			{
+				"id": "lie",
+				"name": "What {Wr} was hiding",
+				"enough": 1,
+				"about": "wrong",
+				"moot": true
+			}
+		]
+	}
+}

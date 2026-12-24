@@ -1,0 +1,122 @@
+{
+	"name": "Robbery",
+	"shifts": 2,
+	"actions_per_shift": 6,
+	"people": [3, 5],
+	"anchor": {"from": "18:40", "to": "21:40"},
+	"weekdays": [1, 2, 3, 4],
+	"opens": {"day": 1, "at": "13:00"},
+	"places": {
+		"site": {"from": "shops"},
+		"street": {"beside": "site", "name": "the street outside {site}"},
+		"view": {"from": "shop_views", "beside": "site", "sees": ["street"], "fair": "shop_fair"},
+		"dump": {"from": "dumps"},
+		"pawnshop": {"from": "pawnshops"},
+		"casher": {"from": "cashers"}
+	},
+	"links": "shops",
+	"roles": {
+		"victim": {"job": "site", "at": "site"},
+		"witness": {"at": "view"},
+		"offender": {"link": true, "need": true, "quarrel": true, "known_by": {"victim": 75, "witness": 50}},
+		"wrong": {"chance": 40, "link": true, "need": true, "quarrel": true, "known_by": {"victim": 100, "witness": 30}, "like": {"role": "offender", "share": ["sex", "height", "build"], "maybe": ["clothes", "haunt", "smoke", "vehicle"]}},
+		"associate": {"chance": 45, "tie_to": ["offender", "wrong"]},
+		"helper": {"chance": 20, "insider": true, "known_by": {"victim": 100}}
+	},
+	"kit": {"weapon": "weapons", "demand": "demands", "cover": "covers", "container": "containers"},
+	"hide_from": "victim",
+	"chances": {"item": 65, "bare": 65, "door_print": 25, "covered_for": 50},
+	"cash": [180, 780],
+	"words": {
+		"proof_short": "deposit slip",
+		"container_proof": "A deposit slip from {site} was still inside.",
+		"stash": "${left} in small bills, and a roll of quarters in a wrapper from {site}"
+	},
+	"facts": [
+		{"id": "force", "name": "It was a robbery: money taken by force or threat", "enough": 1},
+		{"id": "there", "name": "The robber was {O}", "enough": 2, "person": true, "grounds": true},
+		{"id": "goods", "name": "{O} ended up with what was taken", "enough": 2, "person": true, "grounds": true},
+		{"id": "reason", "name": "{O} had a reason to do it, or to do it there", "enough": 1, "person": true}
+	],
+	"claims": [
+		"at home all evening", "at home with the television on", "out walking, trying to clear my head",
+		{"text": "at work, on the late shift", "office": "timecard", "check": "{Firm}: no timecard for {P} that evening."},
+		{"text": "at {haunt}", "office": "staff", "check": "{haunt_staff} at {haunt} knows {P} well enough, and says {he} wasn't in that night."},
+		{"text": "at the emergency room with a bad tooth", "office": "hospital", "check": "Emergency room log: nobody named {P} that evening."}
+	],
+	"vague": ["out. I didn't look at a clock", "around. Here and there", "busy with something of my own"],
+	"report": [
+		"{weekday}, {date}, {clock}. {site}, {street_name}. {V}, who {job}, reports a person with {weapon} took ${cash} in cash{and_item}. Nobody was hurt. {Wt} was at {view} and stayed to talk to patrol.",
+		"Robbery at {site}, {street_name}, {weekday}, {date}, at {clock}. One person, armed with {weapon}. Loss: ${cash} in cash{and_item}. {V} was alone in the place. Patrol took the name of a witness, {Wt}, who was at {view}.",
+		"{V} called from a neighbor's phone at {clock_after} on {weekday}, {date}. {site}, {street_name}, had just been held up by one person with {weapon}. Missing: ${cash} in cash{and_item}. {Wt}, at {view}, may have seen something."
+	],
+	"steps": [
+		{"who": "victim", "act": "mind_shop", "place": "site", "at": {"day": 0, "from": "13:30", "to": "13:45"}, "until": {"rel": [45, 60]}},
+		{"who": "offender", "act": "fall_behind", "place": "home:offender", "at": {"day": -6, "from": "10:00", "to": "15:00"}},
+		{"pick": [1, 1], "of": [
+			{"who": "offender", "act": "work", "place": "job:offender", "at": {"day": 0, "from": "07:00", "to": "08:00"}, "until": {"day": 0, "at": "15:30"}},
+			{"who": "offender", "act": "look_over", "with": "victim", "place": "site", "at": {"day": 0, "from": "14:00", "to": "16:30"}},
+			{"who": "offender", "act": "quarrel", "with": "victim", "if": ["victim_knows"], "place": "site", "at": {"day": 0, "from": "14:00", "to": "15:45"}, "lasts": 6}
+		]},
+		{"pick": [1, 1], "of": [
+			{"who": "wrong", "act": "quarrel", "with": "victim", "place": "site", "at": {"day": 0, "from": "14:00", "to": "15:45"}, "lasts": 6},
+			{"who": "wrong", "act": "look_over", "with": "victim", "place": "site", "at": {"day": 0, "from": "14:00", "to": "15:45"}}
+		]},
+		{"who": "wrong", "act": "fall_behind", "place": "home:wrong", "chance": 50, "at": {"day": -7, "from": "10:00", "to": "15:00"}},
+		{"who": "helper", "act": "stay_in", "place": "home:helper", "rel": [-60, -45], "until": {"rel": [60, 90]}},
+		{"who": "wrong", "pick": [1, 1], "alibi": true, "of": [
+			{"pick": [2, 2], "of": [
+				{"who": "wrong", "act": "shift_work", "place": "job:wrong", "rel": [-110, -60], "until": {"rel": [60, 150]}},
+				{"who": "wrong", "act": "return_home", "with": "associate", "place": "home:wrong", "if": ["tie_wrong"], "rel": [200, 220]}
+			]},
+			{"pick": [2, 2], "of": [
+				{"who": "wrong", "act": "stitches", "place": "hospital", "rel": [-60, -35], "until": {"rel": [40, 90]}},
+				{"who": "wrong", "act": "return_home", "with": "associate", "place": "home:wrong", "if": ["tie_wrong"], "rel": [140, 160]}
+			]},
+			{"pick": [2, 2], "of": [
+				{"who": "wrong", "act": "night_out", "place": "haunt:wrong", "rel": [-80, -40], "until": {"rel": [45, 120]}},
+				{"who": "wrong", "act": "return_home", "with": "associate", "place": "home:wrong", "if": ["tie_wrong"], "rel": [170, 190]}
+			]},
+			{"pick": [2, 2], "of": [
+				{"who": "wrong", "act": "class", "place": "school", "rel": [-50, -35], "until": {"rel": [35, 60]}},
+				{"who": "wrong", "act": "return_home", "with": "associate", "place": "home:wrong", "if": ["tie_wrong"], "rel": [120, 140]}
+			]},
+			{"who": "wrong", "act": "long_call", "place": "home:wrong", "rel": [-30, -15], "until": {"rel": [15, 30]}}
+		]},
+		{"who": "witness", "act": "watch", "place": "view", "rel": [-40, -20], "until": {"rel": [15, 30]}},
+		{"who": "associate", "act": "stay_in", "place": "home:associate", "rel": [-120, -100], "until": {"rel": [300, 340]}},
+		{"who": "offender", "act": "set_out", "place": "home:offender", "after": [0, 0]},
+		{"who": "offender", "act": "drive_up", "place": "street", "if": ["vehicle"], "after": [0, 4]},
+		{"who": "offender", "act": "walk_up", "place": "street", "if": ["!vehicle"], "after": [0, 4]},
+		{"who": "offender", "act": "wait_outside", "place": "street", "chance": 45, "after": [1, 4]},
+		{"who": "offender", "act": "walk_in", "place": "site", "after": [1, 3], "masked": true},
+		{"who": "offender", "act": "lean", "place": "site", "chance": 70, "after": [0, 1], "masked": true},
+		{"who": "offender", "act": "threaten", "with": "victim", "place": "site", "after": [0, 1], "masked": true, "anchor": true, "sight": {"notice": 6, "seen": "", "shows": ["there"]}},
+		{"who": "offender", "act": "go_straight", "place": "site", "if": ["inside"], "chance": 60, "after": [0, 1], "masked": true},
+		{"who": "offender", "act": "empty_drawer", "with": "victim", "place": "site", "after": [1, 2], "masked": true},
+		{"who": "offender", "act": "take_item", "place": "site", "if": ["item"], "after": [0, 1], "masked": true},
+		{"pick": [1, 1], "of": [
+			{"who": "offender", "act": "drop_stub", "place": "site", "after": [0, 1], "masked": true},
+			{"who": "offender", "act": "drop_ticket", "place": "site", "after": [0, 1], "masked": true},
+			{"who": "offender", "act": "drop_matches", "place": "site", "after": [0, 1], "masked": true},
+			{"who": "offender", "act": "knock_over", "place": "site", "after": [0, 1], "masked": true},
+			{"who": "offender", "act": "knock_over", "place": "site", "after": [0, 1], "masked": true}
+		]},
+		{"pick": [1, 1], "of": [
+			{"who": "offender", "act": "cut_phone", "place": "site", "after": [0, 1], "masked": true},
+			{"who": "offender", "act": "shut_in", "with": "victim", "place": "site", "after": [0, 1], "masked": true}
+		]},
+		{"who": "offender", "act": "run_out", "place": "street", "after": [1, 1]},
+		{"who": "offender", "act": "drive_off", "place": "street", "if": ["vehicle"], "after": [1, 1]},
+		{"who": "offender", "act": "dump", "place": "dump", "chance": 65, "after": [1, 5]},
+		{"who": "offender", "act": "come_home", "maybe_with": "associate", "place": "home:offender", "after": [1, 20]},
+		{"who": "offender", "act": "stash", "place": "home:offender", "chance": 70, "after": [5, 25]},
+		{"pick": [1, 1], "if": ["item"], "of": [
+			{"who": "offender", "act": "pawn", "place": "pawnshop", "if": ["fate_pawn"], "at": {"day": 1, "from": "09:10", "to": "10:30"}},
+			{"who": "offender", "act": "pass_orders", "place": "casher", "if": ["fate_pass"], "at": {"day": 1, "from": "09:10", "to": "10:30"}},
+			{"who": "offender", "act": "give", "with": "associate", "place": "home:offender", "if": ["wearable", "tie_offender"], "after": [2, 15]},
+			{"who": "offender", "act": "keep_item", "place": "home:offender", "after": [2, 15]}
+		]},
+		{"who": "offender", "act": "pay", "place": "payee", "chance": 70, "at": {"day": 1, "from": "11:10", "to": "12:20"}}
+	]
+}

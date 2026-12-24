@@ -1,0 +1,530 @@
+{
+	"robbed": {
+		"chatty": [
+			"I was thinking about supper, if you want to know, and I look up and there's {weapon}. \"{demand}\" Just like that. So I gave up {loot}. What would you have done?",
+			"Twelve hours I'm on my feet and that's how it ends. {Weapon}, right there. \"{demand}\" I handed over {loot} and I talked the whole time, I couldn't stop.",
+			"First thing I noticed was {weapon}. Second thing was how polite I got. \"{demand}\" Yes, of course, here. {Loot}. All of it."
+		],
+		"scared": [
+			"It was {weapon}. I keep seeing it. \"{demand}\" That's all I heard. I gave up {loot}. I didn't look up much.",
+			"Please, can I sit? There was {weapon}. \"{demand}\" My hands wouldn't work. {Loot}, that's what's gone.",
+			"I thought about my family. That's the truth. {Weapon}, and \"{demand}\" and I just did it. {Loot}."
+		],
+		"proud": [
+			"I've been held up before. You stay calm. {Weapon}, and then \"{demand}\" I put {loot} on the counter and I didn't say one word.",
+			"I want it written down that I didn't beg. \"{demand}\" With {weapon} in my face. I gave up {loot} because it's only money.",
+			"{Weapon}. \"{demand}\" I've run a clean place for years, and I lost {loot} in two minutes."
+		],
+		"hostile": [
+			"I told the patrolman already. {Weapon}. \"{demand}\" {Loot}, gone. Is anybody writing this down?",
+			"Where were you people at the time? That's my question. {Weapon}, \"{demand}\" and out goes {loot}.",
+			"What happened? I got robbed, that's what happened. {Weapon}. \"{demand}\" It cost me {loot}."
+		]
+	},
+	"burgled": {
+		"chatty": [
+			"I left at {left}, same as always, and I locked it, I always go back and check. I'm home by {found} and there's {opening}, all torn up. {Loot}. Gone. And they went through my drawers!",
+			"You know how a house sounds wrong? I had the key in the door at {found} and I knew. They came in by {opening}. They got {loot}. I'd locked up at {left}."
+		],
+		"scared": [
+			"I locked the door. At {left}. I know I did. When I got back at {found}, {opening} was open to the yard. {Loot}, all gone. I slept at my sister's.",
+			"I didn't go in at first. It was {found}. I could see {opening} from outside. They took {loot}. What if I'd come home early?"
+		],
+		"proud": [
+			"I lock my house. I locked it at {left}. At {found} I found {opening} wrecked and {loot} missing. Nobody had my permission to be in there.",
+			"Everything in that house was paid for. I left at {left}, I was back at {found}, and {loot} had gone out through my own door. They got in by {opening}."
+		],
+		"hostile": [
+			"Left at {left}. Locked. Back at {found}. Not locked. {Opening}, smashed in. {Loot}, gone. How many times do I say it?",
+			"Somebody came through {opening} and helped themselves to {loot}. I was out from {left} to {found}, working. What's your excuse?"
+		]
+	},
+	"saw": {
+		"chatty": [
+			"I notice people, I can't help it. I saw {desc} {doing}. That was {around}.",
+			"So I'm {me_doing}, minding my own business, more or less, and I see {desc} {doing}. {Around}, I'd say.",
+			"I said to myself, now that's odd. {Desc}. I saw {him} {doing}, {around}."
+		],
+		"scared": [
+			"I don't want trouble. I saw {desc} {doing}. {Around}. That's all I know.",
+			"I only looked for a second. {Desc}. I saw {him} {doing}. It was {around}, I think.",
+			"Does {he} know I saw? It was {desc}. {He} was there {around}. I saw {him} {doing}."
+		],
+		"proud": [
+			"I have good eyes. I saw {desc} {doing}, {around}. You can write that down.",
+			"I don't guess. {Desc}. I saw {him} {doing}. {Around}.",
+			"I'll tell you what I saw and nothing else. {Desc}, {around}. I saw {him} {doing}."
+		],
+		"hostile": [
+			"Yeah, I saw somebody. {Desc}. Saw {him} {doing}, {around}. Can I go?",
+			"I'm not doing your job for you. {Desc}. {Around}. I saw {him} {doing}. That's it.",
+			"{Desc}, {around}. I saw {him} {doing}. I've said it twice now."
+		]
+	},
+	"saw_close": {
+		"chatty": [
+			"I'll never forget it. {Desc}. I talk to people all day, I look at them. I was looking.",
+			"You want to know what I saw? {Desc}. I could draw you a picture, if I could draw.",
+			"{Desc}. I'd know the way {he} stood. Isn't that funny, what you keep?"
+		],
+		"scared": [
+			"I tried not to stare. {Desc}. I'm sorry. I should have looked better.",
+			"I looked at the hands, mostly. But it was {desc}. I'm sure of that much.",
+			"{Desc}. I keep trying to remember more. That's all there is."
+		],
+		"proud": [
+			"{Desc}. I made a point of looking. Somebody has to.",
+			"I looked {him} over the whole time. {Desc}.",
+			"I can describe {him} exactly. {Desc}."
+		],
+		"hostile": [
+			"{Desc}. You want a photograph? I didn't have a camera handy.",
+			"{Desc}. There. Go and find {him}.",
+			"I looked right at {him}. {Desc}. You're welcome."
+		]
+	},
+	"saw_vehicle": {
+		"chatty": [
+			"And there was a car mixed up in it. {Vehicle}. {Plate}",
+			"I know cars, my uncle sold them. {Vehicle}. {Plate}",
+			"Then there's the car. {Vehicle}, not looked after. {Plate}"
+		],
+		"scared": [
+			"There was {vehicle}. {Plate} I didn't want to be seen looking.",
+			"{Vehicle}. It went right by me. {Plate}",
+			"I remember the car. {Vehicle}. {Plate} That's all."
+		],
+		"proud": [
+			"{Vehicle}. I'd swear to that. {Plate}",
+			"I took note of the car. {Vehicle}. {Plate}",
+			"The car was {vehicle}. {Plate} I'm not mistaken."
+		],
+		"hostile": [
+			"{Vehicle}. {Plate} What else?",
+			"There was {vehicle}, driven badly. {Plate}",
+			"{Vehicle}. {Plate} I don't collect cars."
+		]
+	},
+	"heard": {
+		"chatty": [
+			"Oh, I heard it, all right. {Sound}. {Around}. I thought it was the people who are always fixing something.",
+			"I had the radio on, but I heard {sound}. {Around}. I even turned the radio down.",
+			"{Around} there was {sound}. I said to nobody at all, well, what was that?"
+		],
+		"scared": [
+			"I heard {sound}, {around}. I should have called somebody. I didn't.",
+			"There was {sound}. {Around}. I stayed where I was.",
+			"{Sound}. It was {around}. I stood very still until it stopped."
+		],
+		"proud": [
+			"I heard {sound}, {around}. I remember because I looked at the clock.",
+			"{Sound}, {around}. My hearing is perfect.",
+			"There was {sound} {around}. I noted it."
+		],
+		"hostile": [
+			"I heard {sound}. {Around}. You hear things in this neighborhood. So what?",
+			"{Sound}. {Around}. I figured it was none of my business.",
+			"{Around}. {Sound}. Then nothing. I went back to what I was doing."
+		]
+	},
+	"saw_nothing": {
+		"chatty": [
+			"I wish I had something for you. I was {me_doing} and I missed the whole thing. Isn't that always the way?",
+			"I'd tell you if I'd seen anybody. I tell everybody everything."
+		],
+		"scared": [
+			"I didn't see anybody. I would say so. I think I would.",
+			"I wasn't looking out. I'm glad I wasn't."
+		],
+		"proud": [
+			"I didn't see anyone, and I won't pretend I did.",
+			"If I had seen something, I would have gone over there myself."
+		],
+		"hostile": [
+			"Didn't see a thing. Try somebody with nothing to do.",
+			"I was {me_doing}, not standing guard."
+		]
+	},
+	"earlier": {
+		"chatty": [
+			"There was somebody {earlier_when}, too. {Desc}. I saw {him} {doing}. I remember thinking, what are you after?",
+			"Here's a funny thing. {Earlier_when} I saw {desc} {doing}. I nearly said hello.",
+			"I should mention somebody else. {Earlier_when}, {desc}. I saw {him} {doing}. It stuck with me."
+		],
+		"scared": [
+			"Somebody was here {earlier_when}. {Desc}. I saw {him} {doing}. I should have known.",
+			"{Earlier_when} I saw {desc} {doing}. I didn't like it.",
+			"There was somebody {earlier_when}. I saw {desc} {doing}. I told myself it was nothing."
+		],
+		"proud": [
+			"{Earlier_when}, I saw {desc} {doing}. I noticed it at the time.",
+			"{Desc}. {Earlier_when}. I saw {him} {doing}. That is somebody with a plan, I thought.",
+			"{Earlier_when}, I observed {desc}. I saw {him} {doing}. I don't forget a thing like that."
+		],
+		"hostile": [
+			"You might ask about {earlier_when}. {Desc}. Saw {him} {doing}. Nobody asked me that yet.",
+			"{Earlier_when}, I saw {desc} {doing}. Some people have no manners.",
+			"Somebody was hanging around {earlier_when}. {Desc}. Saw {him} {doing}. Write it down this time."
+		]
+	},
+	"earlier_known": {
+		"chatty": [
+			"{P} was around {earlier_when}. I saw {him} {doing}. I'm not saying anything, I'm just saying.",
+			"Who else came by? Well, {P}, {earlier_when}. I saw {him} {doing}. We talked about the weather."
+		],
+		"scared": [
+			"I don't want to get {P} in trouble. But I saw {him} {doing}, {earlier_when}.",
+			"{P} was here {earlier_when}. I saw {him} {doing}. It's probably nothing."
+		],
+		"proud": [
+			"{P}. {Earlier_when}. I saw {him} {doing}. I give you the fact. You decide what it means.",
+			"I saw {P} {doing}, {earlier_when}. I know {him} well enough to be sure."
+		],
+		"hostile": [
+			"{P} was here {earlier_when}. I saw {him} {doing}. Go bother {him}.",
+			"Ask {P} what {he} wanted {earlier_when}. I saw {him} {doing}."
+		]
+	},
+	"link": {
+		"chatty": [
+			"Who knows the place? Half the county. But you could talk to {P}. {He} {link}.",
+			"There's {P}, now that I think of it. {He} {link}. Nice enough, to talk to.",
+			"Do you know {P}? {He} {link}. I'm not saying a thing against {him}.",
+			"The one who'd know the layout is {P}. {He} {link}. We used to talk baseball."
+		],
+		"scared": [
+			"You didn't get this from me. There's {P}. {He} {link}.",
+			"I don't like giving names. {P}, maybe. {He} {link}.",
+			"{P} knows the place. {He} {link}. Please don't say it was me who told you.",
+			"I keep going over who's been here. {P} has. {He} {link}."
+		],
+		"proud": [
+			"I know who comes and goes. {P}, for one. {He} {link}.",
+			"I accuse nobody. You asked who knows the place. {P} does. {He} {link}.",
+			"If you want a name, there is {P}. {He} {link}. I say it without malice.",
+			"{P} would know the way around. {He} {link}. I keep track of these things."
+		],
+		"hostile": [
+			"You want names? {P}. {He} {link}. Knock yourself out.",
+			"Talk to {P}. {He} {link}. That's more than you had when you walked in.",
+			"{P}. {He} {link}. Do I get a badge now?",
+			"Start with {P}. {He} {link}. Took you long enough to ask."
+		]
+	},
+	"quarrel": {
+		"chatty": [
+			"Oh, and I had words with {P}, {when}. It was {quarrel}, if you can believe it. {He} {link}. The whole street heard us.",
+			"{P} and I had {quarrel}, {when}. It got loud. {He} {link}, so we go back a while.",
+			"I shouldn't say it, but there was {quarrel}, {when}. Me and {P}. {He} {link}. I said things too, I'll be honest."
+		],
+		"scared": [
+			"I had {quarrel} with {P}, {when}. {He} said I'd be sorry. People say that. {He} {link}.",
+			"There was {quarrel}, {when}. With {P}. {He} {link}. I've been thinking about it all night.",
+			"{P} shouted at me, {when}. It was {quarrel}. {He} {link}. I didn't shout back."
+		],
+		"proud": [
+			"{When}, {P} and I had {quarrel}. I was in the right. {He} {link}, so {he} knows how things are done here.",
+			"I had {quarrel} with {P}, {when}. {He} {link}. I don't take that tone from anyone.",
+			"I'll mention {quarrel} with {P}, {when}. {He} {link}. I don't hold it against {him}."
+		],
+		"hostile": [
+			"You want somebody with a grudge? {P}. We had {quarrel}, {when}. {He} {link}.",
+			"{P}. {Quarrel}, {when}. {He} {link}. Do I have to draw you a map?",
+			"Ask {P} about {when}. We had {quarrel}. {He} {link}. Real charmer."
+		]
+	},
+	"only_knew": {
+		"chatty": [
+			"And straight to {hides}! No looking around, nothing. There aren't many people who know about that.",
+			"Here's what gets me. {Hides}. That's where the money was, and that's the first place they went."
+		],
+		"scared": [
+			"They knew about {hides}. How did they know about that?",
+			"The money was in {hides}. They didn't have to search for it. That's what keeps me up."
+		],
+		"proud": [
+			"I kept the money in {hides}. A stranger would never have looked there.",
+			"They went directly to {hides}. I've told very few people about that."
+		],
+		"hostile": [
+			"Somebody's been talking. They knew about {hides}.",
+			"Straight to {hides}. You tell me how a stranger knows that."
+		]
+	},
+	"whereabouts": {
+		"chatty": [
+			"Me? I was {claim}. Nothing exciting, I'm sorry to say.",
+			"That day? Let me think. I was {claim}. I'd have made it more interesting if I'd known you were coming.",
+			"Oh, I was {claim}. I'd tell you all about it, but there's no story in it.",
+			"I was {claim}, and I remember because I was bored to tears."
+		],
+		"scared": [
+			"I was {claim}. Is somebody saying I wasn't?",
+			"I was {claim}. I can't prove it. Do I have to prove it?",
+			"I was {claim}. Did somebody give you my name?",
+			"I was {claim}. That's the truth. I don't know how to make it sound more true."
+		],
+		"proud": [
+			"I was {claim}. I don't see that it's anybody's concern.",
+			"I was {claim}. I've got nothing to be ashamed of.",
+			"I was {claim}. I don't owe anybody a diary.",
+			"You may write that I was {claim}."
+		],
+		"hostile": [
+			"I was {claim}. Write that down and leave.",
+			"Where was I? {Claim}. Where were you?",
+			"I was {claim}. You need it spelled?",
+			"I was {claim}. Next."
+		]
+	},
+	"knows_victim": {
+		"chatty": [
+			"Sure, I know the place. I hope nobody got hurt.",
+			"I heard about it. Everybody heard about it.",
+			"I know the place, sure. My mother always said to stay out of other people's bad luck.",
+			"What a business. I've been in there. Everybody's been in there."
+		],
+		"scared": [
+			"I heard what happened. It's terrible. I don't know anything about it.",
+			"I know the place. I haven't done anything.",
+			"I've been there. A lot of people have been there. Why me?",
+			"Is that why you're here? I thought it might be."
+		],
+		"proud": [
+			"I know the place. That isn't a crime.",
+			"I heard. I'm sorry for {V_him}. That's all I have to say on it.",
+			"I'm acquainted with the place. I'm acquainted with many places.",
+			"It's a shame, what happened. It has nothing to do with me."
+		],
+		"hostile": [
+			"Yeah, I know it. So do a thousand people.",
+			"Somebody gets hit and you come here. Of course you do.",
+			"I've been there. So arrest me for having legs.",
+			"What about it? I know a lot of places."
+		]
+	},
+	"vouch": {
+		"chatty": [
+			"{F}? {He} was here with me. We talked, we ate, {he} went to bed. Like any other day.",
+			"{He} was home. I'd have noticed, believe me, this place is the size of a stamp.",
+			"{F} was home, sure. I remember, because {he} finished the coffee."
+		],
+		"scared": [
+			"{F} was here. The whole time. Please, {he} was here.",
+			"{He} was home. With me. Yes. I'm sure.",
+			"{F} was home. We were both home. That's all."
+		],
+		"proud": [
+			"{F} was at home with me. I don't repeat myself.",
+			"I give you my word. {F} was here.",
+			"{F} was here, under this roof. That's my word."
+		],
+		"hostile": [
+			"{He} was here. Next question.",
+			"{F} was home. You calling me a liar in my own kitchen?",
+			"Home. {F} was home. Go away."
+		]
+	},
+	"came_in": {
+		"chatty": [
+			"{F}? {He} came in {around}. I'd saved a plate. {He} didn't want it, and {he} always wants it.",
+			"{He} went out and {he} got back {around}. I said, where have you been? Out, {he} says.",
+			"{F} was out. {He} got in {around}, because I looked at the clock and I thought, look who it is."
+		],
+		"scared": [
+			"{He} wasn't here. {He} came in {around}. I don't want to say any more than that.",
+			"{F} came home {around}. {He} didn't say where from. I didn't ask.",
+			"{He} was out. It was {around} when I heard the door."
+		],
+		"proud": [
+			"I won't lie for anybody. {F} went out, and came home {around}.",
+			"{He} got in {around}. I told {him} what I thought of the hour.",
+			"{F} was not here. {He} returned {around}."
+		],
+		"hostile": [
+			"{He} came in {around}. What {he} does is {his} business.",
+			"I'm not {his} keeper. {F} got home {around}.",
+			"Out. Then in, {around}. I don't run a hotel."
+		]
+	},
+	"press_cover": {
+		"chatty": [
+			"All right. All right. {He} asked me to say that. {F} got in {around}, and I've never seen {him} so quiet.",
+			"Oh, Lord. No. {He} wasn't here. It was {around} when {he} came in, and I said I'd help."
+		],
+		"scared": [
+			"{He} told me you'd come. {He} got in {around}. I'm sorry. I'm so sorry.",
+			"I can't do this. {F} came home {around}. {He} said it would only be one question."
+		],
+		"proud": [
+			"I gave my word, and it wasn't worth giving. {F} came in {around}.",
+			"I don't like being used. {He} got home {around}. There. That's the truth."
+		],
+		"hostile": [
+			"Fine. {Around}. That's when {he} got in. Happy?",
+			"{He} can hang for all I care. {F} walked in {around} and told me what to say."
+		]
+	},
+	"gift": {
+		"chatty": [
+			"The {item_short}? {F} gave it to me. A friend didn't want it, {he} said. I showed everybody!",
+			"Isn't it nice? {F} brought it home that same day. Why? What's wrong with it?"
+		],
+		"scared": [
+			"{F} gave it to me. Is it somebody's? Oh, no. Take it. Please, take it.",
+			"The {item_short} came from {F}. I didn't ask. I should have asked."
+		],
+		"proud": [
+			"{F} gave me the {item_short}. If it belongs to somebody, it goes back today.",
+			"It was a present, from {F}. I don't keep what isn't mine."
+		],
+		"hostile": [
+			"{F} gave it to me, and now you're going to tell me it's hot. Wonderful.",
+			"The {item_short}? Ask {F}. It was a present. Some present."
+		]
+	},
+	"sure": {
+		"chatty": [
+			"Oh, I know who it was. It was {P}! I've seen {him} around a hundred times. That {garment}. I'd know {him} anywhere. {He} {link}.",
+			"I can do better than describe {him}. It was {P}. {Around}. I nearly waved. {He} {link}."
+		],
+		"scared": [
+			"I don't want to say it. It was {P}. I'm sure. I wish I weren't. {He} {link}.",
+			"It was {P}. I saw {him} come out. Please don't tell {him} it was me. {He} {link}."
+		],
+		"proud": [
+			"It was {P}. I don't make mistakes about people. {He} {link}.",
+			"I'll say it in court. {P}. {Around}. I saw {him} with my own eyes. {He} {link}."
+		],
+		"hostile": [
+			"It was {P}. There, I solved it for you. {He} {link}.",
+			"{P}. {Around}. I've said it, I'll sign it, now let me go home. {He} {link}."
+		]
+	},
+	"press_mistaken": {
+		"chatty": [
+			"Well. When you put it like that. I saw the {garment}, and I thought, that's {P}. I suppose I filled in the rest.",
+			"Now I feel terrible. It was the {garment}. I never got a proper look at the face."
+		],
+		"scared": [
+			"I saw the {garment}. I was so sure. I never saw a face. What have I done?",
+			"Maybe it wasn't {P}. It looked like {him}. It was so quick."
+		],
+		"proud": [
+			"I saw {his} {garment}. I don't say this often. I may have been wrong about who was in it.",
+			"I told you what I believed. The face, no. I can't swear to the face."
+		],
+		"hostile": [
+			"Okay, so I didn't see a face. It was the same {garment}. What do you want from me?",
+			"It looked like {P}. That's what I meant. You people twist everything."
+		]
+	},
+	"press_unrelated": {
+		"chatty": [
+			"You want the truth? It's embarrassing. It was {secret}. That's all it was. I've been telling that story so long I nearly believe it.",
+			"Okay. I wasn't where I said. It was {secret}. Can we keep it between us?"
+		],
+		"scared": [
+			"Please don't tell anybody. It was {secret}. I didn't rob anyone. I just didn't want it known.",
+			"I lied. I'm sorry. It was {secret}. I thought it would look bad."
+		],
+		"proud": [
+			"It was {secret}. I'd rather be suspected than say it out loud. Now I've said it.",
+			"I don't lie as a habit. It was {secret}. You can see why I kept it to myself."
+		],
+		"hostile": [
+			"It was {secret}. Happy now? Go and tell the world.",
+			"None of your business is what it is. It was {secret}. So cross me off."
+		]
+	},
+	"press_insider": {
+		"chatty": [
+			"I talk too much. I've always talked too much. I told {O} where it was kept and when. Then there was money in an envelope, and I took it.",
+			"It was only talk, at first. {O} asked where the money was, and I said. I didn't think anybody would really do it."
+		],
+		"scared": [
+			"{O} said nobody would get hurt. I just had to say where and when. I haven't slept.",
+			"I gave the money to my mother. I only told {O} where to look. Is {V} all right?"
+		],
+		"proud": [
+			"I was owed that money. I told {O} where to find it. I'm not proud of it.",
+			"I made one mistake in my life, and its name is {O}. I told {O_him} where the money was."
+		],
+		"hostile": [
+			"I said a few words to {O} over a beer. Since when is talking a crime?",
+			"Yes, I told {O}. You try living on what they pay me."
+		]
+	},
+	"denies": {
+		"chatty": [
+			"{O}? No, I can't say I know the name, and I know everybody."
+		],
+		"scared": [
+			"I don't know any {O}. Who is that? Did I do something?"
+		],
+		"proud": [
+			"I've never met {O}. I choose my company."
+		],
+		"hostile": [
+			"{O}? Never heard of {O_him}. Are we finished?"
+		]
+	},
+	"press_guilty": {
+		"chatty": [
+			"Okay, I might have been near there. A person can be near a place. As for {proof}, I'd have to think.",
+			"Funny thing about {proof}. There's a story to that. Give me a minute and I'll remember it."
+		],
+		"scared": [
+			"I don't know how you got {proof}. I want to talk to somebody. A lawyer. I want a lawyer.",
+			"I can't explain {proof}. I needed the money. No. I didn't say that."
+		],
+		"proud": [
+			"You have {proof}. I have a lawyer's telephone number. Let's see who does better.",
+			"I've answered enough. If {proof} is what you have, go and see a judge."
+		],
+		"hostile": [
+			"{Proof}? That proves nothing. Lawyer.",
+			"You think you're smart with {proof}. I'm done talking."
+		]
+	},
+	"press_clean": {
+		"chatty": [
+			"I've told you everything I know, and a few things I don't. It's the same story.",
+			"Ask me again tomorrow. You'll get the same answer with more details.",
+			"I could make something up, if that helps. No? Then it's what I said.",
+			"Twice in one week! People will talk. It's still the same answer."
+		],
+		"scared": [
+			"I'm telling the truth. I told it the first time.",
+			"Nothing's changed. I'd say if it had. Please believe me.",
+			"I already said. Did I say it wrong the first time?",
+			"It's the same. I swear it's the same."
+		],
+		"proud": [
+			"My answer is the same as before. It'll be the same next week.",
+			"I said it once, and it was true once.",
+			"You have my answer. I don't sell it twice.",
+			"I stand by what I told you."
+		],
+		"hostile": [
+			"Same as before. You deaf?",
+			"I already told you. Go find whoever did it.",
+			"Read your notes. It's in there.",
+			"You again. Same answer."
+		]
+	},
+	"press_sure": {
+		"chatty": [
+			"Ask me ten times. It was {P}. I saw the face, I saw the walk, I nearly said good evening."
+		],
+		"scared": [
+			"I wish I could take it back. It was {P}. I saw {him} plainly."
+		],
+		"proud": [
+			"I said {P}, and I'll say {P} in front of a judge."
+		],
+		"hostile": [
+			"{P}. Same answer. Do you people write anything down?"
+		]
+	}
+}
