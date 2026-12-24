@@ -7,7 +7,7 @@ Makes a complete case from a crime type, a seed and a choice of complication. Th
 - In the game: "Case generator (development tool)" on the title page. Type a seed and press Enter. "Copy settings" gives a line that brings the same case back.
 - As text, for seeds 1 to 5: `godot --headless --path . --script res://tools/casegen_print.gd -- robbery 1 5`. Add `none` or a complication's id at the end to choose one.
 - A large check, with the reasons for discarded tries and how alike the cases are: `godot --headless --path . --script res://tools/casegen_report.gd -- 2000 random burglary`
-- A review of what the fairness check ignores: how alike the cases are, circumstances a careful reader would question, repeated dialogue, and what there is to go on. `python3 tools/casegen_review.py 1000 --list` takes about half a minute and names seeds for each oddity. It only reports. When you add a kind of oddity to look for, add it to `oddities` in that file.
+- A review of what the fairness check ignores: how alike the cases are, circumstances a careful reader would question, repeated dialogue, and what there is to go on. `python3 tools/casegen_review.py 1000 --list` takes about a minute and names seeds for each oddity. It only reports. When you add a kind of oddity to look for, add it to `oddities` in that file.
 - The sample documents: `godot --headless --path . --script res://tools/casegen_samples.gd -- <folder>`
 
 ## How a case is made
@@ -29,6 +29,7 @@ Evidence is never made up on its own. To get a new clue, add something that some
 - The offender fits the evidence clearly better than anybody else.
 - The checker works the case shift by shift, within the crime's limit of actions, with lab results arriving a shift later. It does this once with everything, and once for each source of evidence taken away. Every key fact must survive each loss, so each has two independent ways to be found.
 - An innocent person the file points at can be cleared in at least two ways.
+- Innocent people leave real evidence behind, usually during an earlier visit, and have an explanation when asked about it. About four cases in five have one such person (`wrong`, with its `chance` in the crime file).
 
 About six tries in ten are thrown out. That is normal. A seed fails outright only after 400 tries, and none did in 2,000 cases of each type.
 
@@ -66,6 +67,7 @@ Add an entry to `actions.json`, then use it as a step in a crime. A small one:
 - `traces` say where it is found (`place`, `records`, `search` or `talk`) and which key facts it `shows`.
 - A trace points at somebody through `fits`, a list of things it shows about them, or through `strength` 1 or 2 if it names them outright. The weights are in `clues.gd` (`WEIGHT`).
 - `lab` adds a result a shift later, `compare` a comparison with each person, and `lookup` a list of names.
+- `sets` turns a tag on once it happens, so that a later step can avoid it. A step can have its own `sets` too. `why` is the innocent reason for doing it, used on the truth page.
 - `puts` makes it an alibi. `breaks_on` makes it something a person only says once shown certain facts.
 
 A new thing for traces to show about a person needs a value for each person in `cast.gd` and a weight in `clues.gd`. A new kind of statement needs lines for every manner in `speech.json`.
@@ -74,7 +76,7 @@ A new thing for traces to show about a person needs a value for each person in `
 
 1. Copy `crimes/burglary.json` to a new file and change it.
 2. Add its id to `CRIMES` in `generator.gd`. The test screen, the tests and the report pick it up from there.
-3. Add its places to `places.json` and its links, quarrels and insiders to `links.json`.
+3. Add its places to `places.json` and its links, quarrels, errands and insiders to `links.json`.
 4. Add actions that are missing.
 5. Run the report with 200 cases. The most common reason for a discard says what is thin. "Only one way to find: goods" means the crime needs another trace that shows `goods`.
 
@@ -83,7 +85,11 @@ The engine expects these:
 - Places `site` (where it happens), `street` (just outside) and `view` (where the witness is).
 - Roles `victim`, `witness` and `offender`. `wrong` (an innocent person who looks guilty), `associate` and `helper` are optional.
 - `facts`: what has to be proven. `enough` is how much support it needs, `person` ties it to the offender, and `grounds` lets it support a search.
-- `steps`: what everybody does. Steps with `after` follow each other, with travel added. Steps with `at` have a fixed day and time, and steps with `rel` are timed from the one marked `anchor`. `pick` and `of` choose among alternatives.
+- `steps`: what everybody does. Steps with `after` follow each other, with travel added. Steps with `at` have a fixed day and time, and steps with `rel` are timed from the one marked `anchor`. A step with `follows` happens during the event with that `id`, such as something dropped during a visit. `pick` and `of` choose among alternatives.
+- `claims`: what the offender says about the time of the crime. Each has a `check`, the record that shows it's false. In one case in four it can't be settled, and a line from `unconfirmed` is used instead. `vague` is for innocent people who won't say.
+- `like`: what the innocent person has in common with the offender. `share` always applies. `maybe` gives the chance of each other thing, in percent.
+- `report`: the ways to open the case. One written as `{"if": [tags], "text": …}` is only used when the tags fit.
+- `households`, for crimes in a home: who else lives there and why they were out.
 - `shifts`, `actions_per_shift` and `people`: the size of the case.
 - `opens`: when the detectives start. Nothing may happen after it.
 

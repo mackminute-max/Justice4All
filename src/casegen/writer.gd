@@ -4,7 +4,7 @@ extends RefCounted
 
 const Generator := preload("res://src/casegen/generator.gd")
 ## The order in which one person tells things.
-const ORDER := ["robbed", "burgled", "only_knew", "whereabouts", "saw_close", "sure", "saw", "saw_vehicle", "heard", "saw_nothing", "earlier", "earlier_known", "link", "quarrel", "knows_victim"]
+const ORDER := ["robbed", "burgled", "only_knew", "whereabouts", "saw_close", "sure", "saw", "saw_vehicle", "familiar", "familiar_no", "heard", "saw_nothing", "earlier", "earlier_same", "earlier_known", "link", "quarrel", "knows_victim", "visited", "visited_lie"]
 const Words := preload("res://src/casegen/words.gd")
 
 
@@ -56,6 +56,9 @@ static func focus(case: Dictionary, role: String) -> Array:
 				lab.append(item["text"])
 			"search":
 				search.append(item["text"])
+	# One home is searched once, whoever is asked about.
+	if person.has("tie_to"):
+		search = [Words.fill("{P} shares the place with %s. It gets searched once, under that name." % case["people"][person["tie_to"]]["name"], slots)]
 	return [
 		{"head": "Questions", "lines": talk},
 		{"head": "Records", "lines": records if not records.is_empty() else [Words.fill("Nothing on file for {P} but an old parking ticket.", slots)]},
@@ -82,7 +85,7 @@ static func truth(case: Dictionary) -> Array:
 			own["W"] = case["people"][event["with"]]["name"]
 		var action: Dictionary = all["actions"][event["act"]]
 		var until := " Until %s" % Words.clock(event["end"]) if event["end"] - event["t"] > 14 else ""
-		lines.append("%s, %s: %s%s" % [Words.short_date(case, event["t"]), Words.clock(event["t"]), Words.fill(action["text"], own), until])
+		lines.append("%s, %s: %s%s%s" % [Words.short_date(case, event["t"]), Words.clock(event["t"]), Words.fill(action["text"], own), _why(case, event), until])
 	out.append({"head": "What happened", "lines": lines})
 	for way: Dictionary in case["ways"]:
 		var labels := {}
@@ -114,7 +117,16 @@ static func profile(case: Dictionary, role: String) -> String:
 		if person["bandage"] or role == "offender" and case["tags"].has("cut"):
 			text += " A fresh bandage on one hand."
 		text += Words.fill(" Spends time at {haunt}.", slots)
+	if role == "victim" and case.has("household"):
+		text += " " + case["household"]
 	return text + " " + person["life"]
+
+
+## Why somebody innocent was there, for the truth page.
+static func _why(case: Dictionary, event: Dictionary) -> String:
+	if event["step"].get("id", "") != "visit" or event["act"] == "quarrel" or event["who"] == "offender":
+		return ""
+	return " (The reason: %s.)" % case["people"][event["who"]]["errand"].replace("I'm", "they're").replace(" I ", " they ").replace(" my ", " their ").replace(" me", " them")
 
 
 static func _order(case: Dictionary) -> Array:

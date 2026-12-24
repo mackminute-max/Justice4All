@@ -24,7 +24,7 @@ func test_casegen_same_seed_same_case() -> void:
 
 ## Written down so that a change to old seeds is noticed. If it is meant, raise Generator.VERSION and update the numbers.
 func test_casegen_known_cases() -> void:
-	var known := {"robbery": "e30f623c8bf5992c", "burglary": "e86fb39681273bce"}
+	var known := {"robbery": "6f19d414b7cd07d1", "burglary": "c0289c2663e891b6"}
 	for crime: String in known:
 		var text := ""
 		for run_seed in range(1, 6):

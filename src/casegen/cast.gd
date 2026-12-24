@@ -73,7 +73,8 @@ func _pick_places() -> void:
 			place["view"] = place["poor"] if poor else Words.fill(pick(_data["places"][spec["fair"]]), {"view": place["name"]})
 		case["places"][id] = place
 	var site: Dictionary = case["places"]["site"]
-	site["address"] = "%d %s" % [between(101, 1399) * 10 + between(1, 9), pick(_data["places"]["streets"])]
+	var street: Dictionary = pick(_data["places"]["streets"])
+	site["address"] = "%d %s" % [between(101, street["to"]) * 10 + between(1, 9), street["name"]]
 	for id: String in ["hospital", "school", "payee"]:
 		case["places"][id] = _put({"name": {"hospital": "the emergency room", "school": "the adult center", "payee": "the payment window"}[id], "sees": []}, id)
 
@@ -114,8 +115,8 @@ func _person(role: String, spec: Dictionary) -> Dictionary:
 	var like: Dictionary = spec.get("like", {})
 	var model: Dictionary = case["people"].get(like.get("role", ""), {})
 	var shared: Array = like.get("share", []) + _crime.get("share", {}).get(role, [])
-	for key: String in like.get("maybe", []):
-		if key not in shared and chance(35):
+	for key: String in like.get("maybe", {}):
+		if key not in shared and chance(like["maybe"][key]):
 			shared.append(key)
 	var person := {"role": role, "sex": pick(["m", "m", "f"]) if model.is_empty() else pick(["m", "f"])}
 	if "sex" in shared:
@@ -124,16 +125,18 @@ func _person(role: String, spec: Dictionary) -> Dictionary:
 	for key: String in ["height", "build", "smokes", "blood"]:
 		person[key.trim_suffix("s")] = pick(lists[key])
 	person["hair"] = pick(lists["hair"][person["sex"]])
-	person["clothes"] = _unused("clothes", lists["clothes"])
+	var month: int = Words.date_of(case)["month"]
+	person["clothes"] = _unused("clothes", lists["clothes"].filter(func(item: String) -> bool: return month < 5 or month > 9 or item not in lists["heavy"]))
 	person["mark"] = _unused("mark", lists["marks"])
 	person["shoe"] = "size %d, with %s" % [between(8, 12) if person["sex"] == "m" else between(5, 9), pick(lists["soles"])]
 	var job: Dictionary = _unused("firm", lists["jobs"], "firm")
 	person.merge({"job": job["does"], "firm": job["firm"], "firm_has": job["has"], "print": role, "hand": role})
 	person["haunt"] = _unused("haunt", _data["places"]["haunts"])
 	person["vehicle"] = {} if chance(25) else {"kind": _unused_kind(), "color": pick(lists["colors"]), "plate": "%s %03d" % [pick(["JRK", "TBN", "LKD", "PWG", "RXC", "BMF", "DHT", "GVS"]), between(100, 999)]}
-	person["bandage"] = chance(12)
+	person["bandage"] = chance(12) and not case["people"].values().any(func(other: Dictionary) -> bool: return other["bandage"])
 	person["life"] = _unused("life", lists["lives"])
-	person["manner"] = pick(lists["manners"])
+	# The two people who tell the most should not sound alike.
+	person["manner"] = pick(lists["manners"].filter(func(manner: String) -> bool: return role != "witness" or manner != case["people"]["victim"]["manner"]))
 	for key: String in shared:
 		if key == "vehicle":
 			if not model["vehicle"].is_empty():
@@ -200,12 +203,16 @@ func _connect(role: String, spec: Dictionary) -> void:
 		person["link"] = {"id": "insider", "text": pick(_data["links"]["insiders"][_crime["links"]])}
 	if person.has("link"):
 		person["link"]["text"] = Words.fill(person["link"]["text"], site)
+		person["errand"] = pick(_data["links"]["errands"][_crime["links"]])
 	if spec.get("need", false):
-		var need: Dictionary = pick(_data["links"]["needs"]).duplicate()
+		var others: Array = case["people"].values().map(func(other: Dictionary) -> String: return other.get("need", {}).get("id", ""))
+		var need: Dictionary = pick(_data["links"]["needs"].filter(func(option: Dictionary) -> bool: return option["id"] not in others and (not option.has("car") or not person["vehicle"].is_empty()))).duplicate()
+		need["text"] = Words.fill(need["text"], {"V": case["people"]["victim"]["name"], "him": "him" if person["sex"] == "m" else "her"})
 		need["sum"] = between(26, 118) * 10
 		person["need"] = need
 	if spec.get("quarrel", false):
-		person["quarrel"] = pick(_data["links"]["quarrels"][_crime["links"]])
+		var had: Array = case["people"].values().map(func(other: Dictionary) -> String: return other.get("quarrel", ""))
+		person["quarrel"] = pick(_data["links"]["quarrels"][_crime["links"]].filter(func(quarrel: String) -> bool: return quarrel not in had))
 	for other: String in spec.get("known_by", {}):
 		if chance(spec["known_by"][other]):
 			person["known_by"].append(other)
@@ -216,9 +223,13 @@ func _connect(role: String, spec: Dictionary) -> void:
 		case["places"]["home:" + role] = case["places"]["home:" + _tie]
 	else:
 		case["places"]["home:" + role] = _put({"name": person["home"]["name"], "sees": []}, "home:" + role)
-		if near:
-			case["places"]["home:" + role]["x"] = 3
+		# Nobody walks across the county.
+		if near or person["vehicle"].is_empty():
+			case["places"]["home:" + role]["x"] = 3 if near else between(3, 6)
 			case["places"]["home:" + role]["y"] = between(0, 2)
+		if role == "offender" and person["vehicle"].is_empty():
+			case["places"]["dump"]["x"] = between(2, 6)
+			case["places"]["dump"]["y"] = between(0, 2)
 	case["places"]["job:" + role] = _put({"name": person["firm"], "sees": []}, "job:" + role)
 	case["places"]["haunt:" + role] = _put({"name": person["haunt"]["name"], "sees": []}, "haunt:" + role)
 
@@ -243,16 +254,18 @@ func _pick_things() -> void:
 		tags["inside"] = true
 	if not tags.has("tie_offender"):
 		tags.erase("covered_for")
+	var goods: String = pick(case["places"]["site"]["goods"])
+	case["item"] = things["goods"][goods].duplicate()
+	case["item"]["kind"] = goods
 	case["kit"] = {}
 	for key: String in _crime["kit"]:
 		var from: Array = things[_crime["kit"][key]]
 		# Somebody the victim knows covers their face, or the victim would simply name them.
 		if from[0] is Dictionary and from[0].has("hides") and _crime.has("hide_from") and _crime["hide_from"] in offender["known_by"]:
 			from = from.filter(func(cover: Dictionary) -> bool: return "face" in cover["hides"])
+		if tags.has("item") and case["item"].has("big"):
+			from = from.filter(func(thing: Variant) -> bool: return thing is String or not thing.has("small"))
 		case["kit"][key] = pick(from)
-	var goods: String = pick(case["places"]["site"]["goods"])
-	case["item"] = things["goods"][goods].duplicate()
-	case["item"]["kind"] = goods
 	if tags.has("item"):
 		tags["fate_" + case["item"]["fate"]] = true
 		for tag: String in case["item"]["tags"]:
@@ -262,6 +275,11 @@ func _pick_things() -> void:
 	case["cash"] = between(_crime["cash"][0], _crime["cash"][1])
 	case["left"] = case["cash"] * between(20, 45) / 100
 	case["paid"] = mini(case["cash"] * between(30, 50) / 100, offender["need"]["sum"])
+	case["hoard"] = case["cash"] * between(50, 75) / 100
+	for person: Dictionary in case["people"].values():
+		person["own_thing"] = pick(things["own_things"])
+		person["own_price"] = between(9, 24) * 10
+		person["paid"] = case["paid"] if person["role"] == "offender" else person["own_price"] - between(1, 5) * 5
 	case["share"] = maxi(15, case["cash"] * between(18, 28) / 100 / 5 * 5)
 	while true:
 		var alias := _name("m" if offender["sex"] == "m" else "f", {}, {})
@@ -274,9 +292,9 @@ func _set_slots() -> void:
 	var site: Dictionary = case["places"]["site"]
 	var slots := {
 		"site": site["name"], "site_first": site["first"], "street_name": site["address"], "view": case["places"]["view"]["name"], "doing": case["places"]["view"]["doing"],
-		"cash": case["cash"], "left": case["left"], "paid": case["paid"], "share": case["share"], "alias": case["alias"],
+		"cash": case["cash"], "left": case["left"], "hoard": case["hoard"], "share": case["share"], "alias": case["alias"],
 		"item": case["item"]["name"], "item_short": case["item"]["short"], "item_is": "are" if case["item"].has("plural") else "is", "item_was": "were" if case["item"].has("plural") else "was", "item_them": "them" if case["item"].has("plural") else "it", "item_id": case["item"]["id_text"],
-		"container": case["kit"]["container"], "the_container": "the " + case["kit"]["container"].trim_prefix("an ").trim_prefix("a "),
+		"the_container": "the " + case["kit"]["container"]["text"].trim_prefix("an ").trim_prefix("a "),
 		"and_item": " and %s" % case["item"]["name"] if case["tags"].has("item") else "",
 		"loot": "$%d in cash%s" % [case["cash"], " and %s" % case["item"]["name"] if case["tags"].has("item") else ""],
 	}
@@ -301,5 +319,8 @@ func _set_slots() -> void:
 			slots[pair[0] + "_first"] = person["first"]
 			if pair[0] == "V":
 				slots["V_job"] = person["job"]
+	slots["freed"] = Words.fill(pick(_data["things"]["freed"]), slots)
 	slots.merge(_crime["words"])
+	if _crime.has("households"):
+		case["household"] = pick(_crime["households"])
 	case["slots"] = slots

@@ -77,6 +77,8 @@ def value(person, key):
         return person["haunt"]["name"]
     if key == "vehicle":
         return f"{car['color']} {car['kind']}" if car else ""
+    if key == "paint":
+        return car.get("color", "")
     if key == "tail":
         return car["plate"][-3:] if car else ""
     return str(person[key])
@@ -160,25 +162,27 @@ def oddities(case):
     month = datetime.datetime.fromtimestamp(case["day"] * DAY * 60, datetime.timezone.utc).month
     seen = says(case, "saw_close", "victim")
     out = {}
+    kinds = {item.get("kind") for item in case["items"]}
+    explained = kinds & {"press_visit", "press_left"}
     if robbery:
         met = event(case, "quarrel", "offender") or event(case, "look_over", "offender")
-        out["The victim knows the robber and saw them that same day, but never says whether it could have been them"] = bool(knows and met)
+        out["The victim knows the robber and saw them that same day, but never says whether it could have been them"] = bool(knows and met) and not kinds & {"familiar", "familiar_no"}
         out["The victim describes something distinctive about a robber they know, but doesn't recognize them"] = bool(knows and any("mark" in item["fits"] for item in seen))
         out["The victim describes the robber and that afternoon's visitor in the same clothes, as if two people"] = bool(
             any("clothes" in item["fits"] for item in seen) and any(item["fits"].get("clothes") == offender["clothes"] for item in says(case, "earlier", "victim")))
         out["The robber doesn't cover up at all"] = not case["kit"]["cover"]["says"]
-        out["The robber goes straight to a hiding place, but the money came from the register"] = bool(event(case, "go_straight"))
+        out["The robber goes straight to a hiding place, but the money came from the register"] = bool(event(case, "go_straight")) and case["slots"].get("drawer", case["cash"]) == case["cash"]
         out["The victim calls from a neighbor's phone although nothing is wrong with theirs"] = "neighbor's phone" in case["report_text"] and not event(case, "cut_phone")
     else:
-        out["The burglar has a job, but nobody asks why they weren't at work"] = not any("called in sick" in item["text"] for item in case["items"])
+        out["The burglar has a job, but nobody asks why they weren't at work"] = not any(item["label"] == "the day off work" or "called in sick" in item["text"] for item in case["items"])
         whereabouts = " ".join(item["text"] for item in says(case, "whereabouts", "offender"))
         out["The burglar says they were looking for work, but has a job"] = "looking for work" in whereabouts
-        out["The report says a house was empty, but nobody says who else lives there"] = "family" in offender["link"]["text"] or "family" in (wrong or {}).get("link", {}).get("text", "")
+        out["The report says a house was empty, but nobody says who else lives there"] = "household" not in case and ("family" in offender["link"]["text"] or "family" in (wrong or {}).get("link", {}).get("text", ""))
     for role, name in (("offender", "The offender"), ("wrong", "The innocent suspect")):
         if role in people:
             need = event(case, "fall_behind", role)
             out[f"{name} is about to lose a car, but has none"] = bool(need and people[role]["need"]["id"] == "car" and not people[role]["vehicle"])
-    out["An innocent person cased the place or walked past twice, and nothing ever says why"] = bool(wrong and (event(case, "look_over", "wrong") or event(case, "drive_past", "wrong")))
+    out["An innocent person cased the place or walked past twice, and nothing ever says why"] = bool(wrong and not explained and (event(case, "look_over", "wrong") or event(case, "drive_past", "wrong")))
     if wrong:
         alike = [key for key in ("clothes", "vehicle", "height", "build", "smoke", "haunt") if value(wrong, key) and value(wrong, key) == value(offender, key) and value(wrong, key) not in ("average", "medium")]
         planned = case["complication"] == "mistaken_witness"
@@ -190,8 +194,8 @@ def oddities(case):
     out["A video recorder, big radio or silver set goes into a paper sack or shopping bag"] = big and case["kit"]["container"] in ("a brown paper sack", "a plastic shopping bag")
     walk = travel(case, "offender", "street", "dump") + travel(case, "offender", "dump", "home:offender") if event(case, "dump") else travel(case, "offender", "street", "home:offender")
     out["The offender walks an hour or more with the loot"] = not offender["vehicle"] and walk >= 60
-    out["Gloves inside, but a perfect print on the paper in the bag"] = not tags.get("bare") and bool(event(case, "dump"))
-    out["The offender drops something that leads back to them"] = bool(event(case, "drop_stub") or event(case, "drop_ticket") or event(case, "drop_matches"))
+    out["Gloves inside, but a perfect print on the paper in the bag"] = not tags.get("bare") and any("took a good print" in item["text"] for item in case["items"])
+    out["The offender drops something that leads back to them"] = any(event(case, act, "offender") for act in ("drop_stub", "drop_ticket", "drop_matches"))
     out["The address would be in Biscayne Bay"] = bool(re.search(r"^\d+ (Northeast|Southeast) .*Street", case["places"]["site"]["address"])) and int(case["places"]["site"]["address"].split()[0]) > 4200
     # Only what the player can see: the victim's own house in a burglary, whether a suspect smokes, and who lives with whom.
     clash = not robbery and ("whole building" in victim["life"] or "fire escape" in victim["life"])
@@ -201,8 +205,8 @@ def oddities(case):
         clash = clash or "quitting cigarettes" in person["life"] and role in suspects(case) and not person["smoke"]
     out["Somebody's line of background clashes with their home or household"] = clash
     out["Two people share a home; searching it finds loot under one name and nothing under the other"] = bool(
-        any(p.get("tie_to") == "offender" for p in people.values()) and any(item["channel"] == "search" for item in case["items"]))
-    out["The victim was shut in the back room, and nobody says how they got out to call"] = bool(event(case, "shut_in"))
+        any("turns up nothing" in case["searches"][role] for role in people if people[role].get("tie_to") == "offender") and "turns up nothing" not in case["searches"]["offender"])
+    out["The victim was shut in the back room, and nobody says how they got out to call"] = bool(event(case, "shut_in")) and not any(item["label"] == "the wedged door" and case["slots"].get("freed", "?") in item["text"] for item in case["items"])
     out["Nobody the detective talks to ever mentions the offender's tie to the place"] = not any(offender["link"]["text"] in item["text"] for item in case["items"])
     said = " ".join(item["text"] for item in case["items"] if item["channel"] == "talk")
     out["An answer runs into its own ending (\"Ask Clarence, and I remember because...\")"] = bool(re.search(r"Ask \S+, and I remember", said))
@@ -236,12 +240,22 @@ def leads(case):
     return rounds
 
 
-def first_page_guess(case):
-    """Picks whoever fits the first page best. True if that is the offender, with nobody level."""
+# What a player can compare at a glance: the rest needs a search, the lab or the records.
+PLAIN = {"sex", "height", "build", "hair", "mark", "vehicle", "paint", "firm", "initials", "haunt", "smoke", "tail"}
+
+
+def at_a_glance(item, person):
+    if any(value(person, key) != str(want) for key, want in item["fits"].items() if key in PLAIN):
+        return 0
+    return strength({**item, "fits": {key: want for key, want in item["fits"].items() if key in PLAIN}}, person)
+
+
+def first_page_guess(case, who="offender"):
+    """Picks whoever fits the first page best. True if that is `who`, with nobody level."""
     first = [item for item in case["items"] if item["view"] == "first" and set(item["shows"]) & {"there", "goods"}]
-    score = {role: sum(strength(item, case["people"][role]) for item in first) for role in suspects(case)}
+    score = {role: sum(at_a_glance(item, case["people"][role]) for item in first) for role in suspects(case)}
     best = max(score.values())
-    return score["offender"] == best and list(score.values()).count(best) == 1
+    return score[who] == best and list(score.values()).count(best) == 1
 
 
 def lie_caught(case):
@@ -250,6 +264,8 @@ def lie_caught(case):
         return "somebody covers, and can be shown to be lying"
     if any(item["label"] == "the claim that didn't check out" for item in case["items"]):
         return "a record says otherwise"
+    if any(item["label"] == "the claim nobody can confirm" and item["view"] == "focus:offender" for item in case["items"]):
+        return "nobody can confirm it"
     return "nothing checks it"
 
 
@@ -332,7 +348,7 @@ def dialogue(cases, sentences):
             for item in case["items"]:
                 if item["channel"] == "talk":
                     whole += 1
-                    empty += item["kind"] in ("knows_victim", "press_clean", "saw_nothing")
+                    empty += item["kind"] in ("knows_victim", "press_clean", "saw_nothing", "familiar_no")
         suspect_lines = [len([i for i in case["items"] if i.get("speaker") == "offender"]) for case in group]
         print(f"  {crime}: victim and witness talk in the same manner in {percent(same, len(group))}; {percent(empty, whole)} of statements hold no information; the offender has {statistics.mean(suspect_lines):.1f} lines")
 
@@ -347,9 +363,11 @@ def hooks(cases):
         print(f"    offender named by the victim or witness in the first round: {percent(sum(any('name:offender' in item['gives'] and item['channel'] == 'talk' for item in r[0]) for r in rounds), len(group))}; anywhere in the first round: {percent(sum(any('name:offender' in item['gives'] for item in r[0]) for r in rounds), len(group))}")
         print(f"    whoever fits the first page best is the offender: {percent(sum(map(first_page_guess, group)), len(group))}")
         print(f"      the same, when there is an innocent suspect: {percent(sum(first_page_guess(c) for c in group if 'wrong' in c['people']), sum('wrong' in c['people'] for c in group))}")
-        points = {role: [sum(strength(i, c["people"][role]) > 0 for i in c["items"] if i["view"] == "first" and set(i["shows"]) & {"there", "goods"}) for c in group if role in c["people"]] for role in ("offender", "wrong")}
+        points = {role: [sum(at_a_glance(i, c["people"][role]) > 0 for i in c["items"] if i["view"] == "first" and set(i["shows"]) & {"there", "goods"}) for c in group if role in c["people"]] for role in ("offender", "wrong")}
+        rivals = [sum(first_page_guess(c, role) for c in group if role in c["people"]) for role in ("wrong", "helper", "associate")]
+        print(f"    the first page points at somebody innocent: {percent(sum(rivals), len(group))}; at nobody in particular: {percent(len(group) - sum(rivals) - sum(map(first_page_guess, group)), len(group))}")
         print(f"    findings on the first page that fit the offender: {statistics.mean(points['offender']):.1f}; that fit the innocent suspect: {statistics.mean(points['wrong']):.1f}")
-        wearing = sum(any(i["channel"] == "search" and re.search("jacket|shirt|gun|revolver|knife|bat|iron|stocking|bandanna", i["text"]) and "exactly as described" not in i["text"] for i in c["items"]) for c in group)
+        wearing = sum(any(i["channel"] == "search" and i["about"] == "offender" and re.search("^the (weapon|flat bar)|on the hook$", i["label"]) for i in c["items"]) for c in group)
         print(f"    a search that turns up the weapon, the mask or the clothes: {percent(wearing, len(group))}")
         print(f"    rounds of following one thing to the next until everything is known: {tally(len(r) for r in rounds)}")
         opening = [sum(bool(item["gives"]) for item in r[0]) for r in rounds]

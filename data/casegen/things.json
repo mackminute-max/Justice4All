@@ -33,7 +33,8 @@
 			"fate": "pawn",
 			"tags": [
 				"wearable"
-			]
+			],
+			"big": true
 		},
 		"camera": {
 			"name": "a 35mm camera",
@@ -49,7 +50,8 @@
 			"short": "video recorder",
 			"id_text": "the empty carton, with the video recorder's serial number",
 			"fate": "pawn",
-			"tags": []
+			"tags": [],
+			"big": true
 		},
 		"reel": {
 			"name": "a gold-plated fishing reel",
@@ -65,7 +67,8 @@
 			"short": "silver",
 			"id_text": "insurance papers with a drawing of the monogram",
 			"fate": "pawn",
-			"tags": []
+			"tags": [],
+			"big": true
 		},
 		"coins": {
 			"name": "an album of silver dollars",
@@ -74,6 +77,32 @@
 			"fate": "pawn",
 			"tags": [],
 			"plural": true
+		},
+		"typewriter": {
+			"name": "an electric typewriter",
+			"short": "typewriter",
+			"id_text": "a service tag with the typewriter's serial number",
+			"fate": "pawn",
+			"tags": [],
+			"big": true
+		},
+		"guitar": {
+			"name": "a twelve-string guitar",
+			"short": "guitar",
+			"id_text": "a photograph of somebody's father playing the guitar",
+			"fate": "pawn",
+			"tags": [
+				"wearable"
+			],
+			"big": true
+		},
+		"motor": {
+			"name": "a small outboard motor",
+			"short": "outboard motor",
+			"id_text": "the registration card for the motor",
+			"fate": "pawn",
+			"tags": [],
+			"big": true
 		}
 	},
 	"weapons": [
@@ -142,10 +171,40 @@
 		}
 	],
 	"containers": [
-		"a canvas bag",
-		"a brown paper sack",
-		"a blue gym bag",
-		"a pillowcase",
-		"a plastic shopping bag"
+		{
+			"text": "a canvas bag"
+		},
+		{
+			"text": "a blue gym bag"
+		},
+		{
+			"text": "a pillowcase"
+		},
+		{
+			"text": "a green trash bag"
+		},
+		{
+			"text": "an army duffel bag"
+		},
+		{
+			"text": "a brown paper sack",
+			"small": true
+		},
+		{
+			"text": "a plastic shopping bag",
+			"small": true
+		}
+	],
+	"own_things": [
+		"guitar",
+		"outboard motor",
+		"set of wrenches",
+		"sewing machine",
+		"wedding ring"
+	],
+	"freed": [
+		"A customer heard the banging and let {V} out.",
+		"{V} got out by putting a shoulder to it until it gave.",
+		"{Wt} heard the banging, came over and let {V} out."
 	]
 }

@@ -10,7 +10,7 @@ const RngStream := preload("res://src/core/rng_stream.gd")
 const Timeline := preload("res://src/casegen/timeline.gd")
 
 ## Raise this whenever a change to the engine or its data gives old seeds new cases.
-const VERSION := 1
+const VERSION := 2
 const FOLDER := "res://data/casegen/"
 const CRIMES := ["robbery", "burglary"]
 const COMPLICATED := 25  # cases in a hundred that get a complication when it is left to chance
@@ -48,7 +48,7 @@ static func generate(crime_id: String, run_seed: int, complication := "random") 
 		Cast.new(rng, all, crime, case)
 		Timeline.new(rng, case, crime, all["actions"])
 		Clues.new(rng, all, crime, case)
-		case["report_text"] = Timeline.Words.fill(crime["report"][rng.below(crime["report"].size())], _report_slots(case))
+		case["report_text"] = Timeline.Words.fill(_report(rng, case, crime), _report_slots(case))
 		var check := Check.new(case, crime)
 		if check.problems.is_empty():
 			case["discarded"] = discarded
@@ -58,6 +58,12 @@ static func generate(crime_id: String, run_seed: int, complication := "random") 
 		discarded.append(check.problems[0])
 	push_error("No fair case for %s seed %d (%s)" % [crime_id, run_seed, chosen])
 	return {"discarded": discarded}
+
+
+static func _report(rng: RefCounted, case: Dictionary, crime: Dictionary) -> String:
+	var fitting: Array = crime["report"].filter(func(option: Variant) -> bool: return option is String or Timeline.tags_match(option["if"], case["tags"]))
+	var chosen: Variant = fitting[rng.below(fitting.size())]
+	return chosen if chosen is String else chosen["text"]
 
 
 static func _with_complication(crime: Dictionary, extra: Dictionary) -> Dictionary:

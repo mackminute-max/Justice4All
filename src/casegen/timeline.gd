@@ -20,8 +20,12 @@ func _init(rng: RefCounted, case: Dictionary, crime: Dictionary, actions: Dictio
 	var anchor := _place_chain(steps, crime, events)
 	case["anchor"] = anchor
 	for step: Dictionary in steps:
-		if not step.has("after"):
+		if not step.has("after") and not step.has("follows"):
 			events.append(_event(step, _start(step, anchor)))
+	# Something done while another event is going on, such as dropping a thing during a visit.
+	for step: Dictionary in steps:
+		for other: Dictionary in events.filter(func(event: Dictionary) -> bool: return step.has("follows") and event["step"].get("id", "") == step["follows"]):
+			events.append(_event(step, other["t"] + 1))
 	for event: Dictionary in events:
 		if event["step"].has("until"):
 			event["end"] = _until(event["step"]["until"], anchor)
@@ -37,6 +41,8 @@ func _expand(step: Dictionary) -> Array[Dictionary]:
 		return out
 	if not step.has("pick"):
 		for tag: String in _actions[step["act"]].get("sets", []):
+			_case["tags"][tag] = true
+		for tag: String in step.get("sets", []):
 			_case["tags"][tag] = true
 		return [step]
 	var options: Array = step["of"].filter(_possible)

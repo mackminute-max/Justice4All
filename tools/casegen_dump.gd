@@ -15,7 +15,9 @@ func _initialize() -> void:
 		if not case.has("items"):
 			continue
 		case["profiles"] = {}
+		case["searches"] = {}
 		for role: String in case["people"]:
 			case["profiles"][role] = Writer.profile(case, role)
+			case["searches"][role] = " ".join(Writer.focus(case, role)[3]["lines"]) if role not in ["victim", "witness"] else ""
 		file.store_line(JSON.stringify(case))
 	quit()

@@ -16,7 +16,8 @@
 			"floor": "a rack of plantain chips",
 			"goods": [
 				"orders",
-				"watch"
+				"watch",
+				"radio"
 			]
 		},
 		{
@@ -35,7 +36,8 @@
 			"floor": "a display of wine coolers",
 			"goods": [
 				"watch",
-				"gun"
+				"gun",
+				"radio"
 			]
 		},
 		{
@@ -54,7 +56,8 @@
 			"floor": "a cart of folded sheets",
 			"goods": [
 				"radio",
-				"watch"
+				"watch",
+				"typewriter"
 			]
 		},
 		{
@@ -73,7 +76,8 @@
 			"floor": "a rack of sunglasses",
 			"goods": [
 				"orders",
-				"camera"
+				"camera",
+				"typewriter"
 			]
 		},
 		{
@@ -111,7 +115,8 @@
 			"floor": "a rack of fishing rods",
 			"goods": [
 				"reel",
-				"watch"
+				"watch",
+				"motor"
 			]
 		},
 		{
@@ -130,7 +135,8 @@
 			"floor": "a stand of tourist brochures",
 			"goods": [
 				"orders",
-				"radio"
+				"radio",
+				"typewriter"
 			]
 		},
 		{
@@ -149,7 +155,8 @@
 			"floor": "a bin of 45s",
 			"goods": [
 				"radio",
-				"camera"
+				"camera",
+				"guitar"
 			]
 		},
 		{
@@ -205,7 +212,8 @@
 				"recorder",
 				"silver",
 				"camera",
-				"coins"
+				"coins",
+				"guitar"
 			],
 			"called": "the house"
 		},
@@ -222,7 +230,8 @@
 				"recorder",
 				"watch",
 				"radio",
-				"camera"
+				"camera",
+				"typewriter"
 			],
 			"called": "the house"
 		},
@@ -256,7 +265,8 @@
 				"reel",
 				"recorder",
 				"gun",
-				"coins"
+				"coins",
+				"motor"
 			],
 			"called": "the house"
 		},
@@ -273,7 +283,8 @@
 				"radio",
 				"gun",
 				"watch",
-				"recorder"
+				"recorder",
+				"guitar"
 			],
 			"called": "the house"
 		},
@@ -410,7 +421,7 @@
 		},
 		{
 			"id": "ramp",
-			"name": "the weeds under an expressway ramp"
+			"name": "a weedy lot under an expressway ramp"
 		}
 	],
 	"pawnshops": [
@@ -490,22 +501,70 @@
 		}
 	],
 	"streets": [
-		"Southwest 72nd Avenue",
-		"Southwest 97th Avenue",
-		"Northwest 27th Avenue",
-		"Southwest 137th Avenue",
-		"Northwest 103rd Street",
-		"Southwest 184th Street",
-		"Northwest 79th Street",
-		"Southwest 107th Avenue",
-		"Northwest 54th Street",
-		"Southwest 56th Street",
-		"Northwest 119th Street",
-		"Southwest 152nd Street",
-		"Northwest 7th Avenue",
-		"Southwest 40th Street",
-		"Northeast 163rd Street",
-		"Southwest 216th Street"
+		{
+			"name": "Southwest 72nd Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 97th Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 27th Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 137th Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 103rd Street",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 184th Street",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 79th Street",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 107th Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 54th Street",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 56th Street",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 119th Street",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 152nd Street",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 7th Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 40th Street",
+			"to": 1399
+		},
+		{
+			"name": "Northeast 163rd Street",
+			"to": 390
+		},
+		{
+			"name": "Southwest 216th Street",
+			"to": 1399
+		}
 	],
 	"shop_fair": [
 		"From {view}, the shop door is thirty paces off under a good streetlight. You can count the people inside.",

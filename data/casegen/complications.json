@@ -80,6 +80,7 @@
 		],
 		"lie": {
 			"by": "wrong",
+			"check": ["The neighbor says {P}'s place was dark and quiet {around}.", "Somebody rang {P}'s bell {around}. Nobody answered."],
 			"claims": [
 				"at home, asleep",
 				"at home, like always",
