@@ -26,6 +26,13 @@ godot --headless --path . --script res://tests/ui_walk.gd -- 0 3
 godot --headless --path . --script res://tests/ui_input.gd
 ```
 
+Generated cases, as text and as a large check:
+
+```sh
+godot --headless --path . --script res://tools/casegen_print.gd -- robbery 1 3
+godot --headless --path . --script res://tools/casegen_report.gd -- 2000 random robbery
+```
+
 Whole-run simulator, from crime scene to verdict:
 
 ```sh
@@ -48,6 +55,7 @@ Trial simulator options:
 | `src/field` | Investigation scene, arrest support, scene rewards |
 | `src/court` | Trial state machine, verdict, computer-controlled lawyer |
 | `src/inquiry`, `data/inquiry`, `ui/inquiry` | The current structure: rules, case and screens |
+| `src/casegen`, `data/casegen`, `ui/casegen` | The case generator and its test screen |
 | `art` | Pictures, found by file name |
 | `src/run` | A whole playthrough: case, leads, saves and scoring |
 | `ui` | Screens |
@@ -56,8 +64,8 @@ Trial simulator options:
 | `data/trials` | Blue Marlin case files of different strength, used by the simulator |
 | `tests`, `tools` | Test runner, simulators and the HTML build |
 
-The current rules are in [docs/inquiry.md](docs/inquiry.md). The version 2 investigation rules are in [docs/rules.md](docs/rules.md). The conviction odds and the court rules behind them are in [docs/conviction-odds.md](docs/conviction-odds.md).
+The current rules are in [docs/inquiry.md](docs/inquiry.md). How cases are generated, and how to add a crime type, is in [docs/casegen.md](docs/casegen.md). The version 2 investigation rules are in [docs/rules.md](docs/rules.md). The conviction odds and the court rules behind them are in [docs/conviction-odds.md](docs/conviction-odds.md).
 
 ## Not built yet
 
-The campaign: a year of cases, staff, generated cases and linked cases. Final art and sound.
+Playing a generated case: the generator makes complete cases as text, but they aren't turned into playable ones yet. The campaign: a year of cases, staff and linked cases. Final art and sound.
