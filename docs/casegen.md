@@ -7,6 +7,7 @@ Makes a complete case from a crime type, a seed and a choice of complication. Th
 - In the game: "Case generator (development tool)" on the title page. Type a seed and press Enter. "Copy settings" gives a line that brings the same case back.
 - As text, for seeds 1 to 5: `godot --headless --path . --script res://tools/casegen_print.gd -- robbery 1 5`. Add `none` or a complication's id at the end to choose one.
 - A large check, with the reasons for discarded tries and how alike the cases are: `godot --headless --path . --script res://tools/casegen_report.gd -- 2000 random burglary`
+- A review of what the fairness check ignores: how alike the cases are, circumstances a careful reader would question, repeated dialogue, and what there is to go on. `python3 tools/casegen_review.py 1000 --list` takes about half a minute and names seeds for each oddity. It only reports. When you add a kind of oddity to look for, add it to `oddities` in that file.
 - The sample documents: `godot --headless --path . --script res://tools/casegen_samples.gd -- <folder>`
 
 ## How a case is made
