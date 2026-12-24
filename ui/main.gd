@@ -8,6 +8,7 @@ const DebriefScreen := preload("res://ui/debrief_screen.gd")
 const EndScreen := preload("res://ui/inquiry/end_screen.gd")
 const FieldScreen := preload("res://ui/field_screen.gd")
 const Inquiry := preload("res://src/inquiry/inquiry.gd")
+const InvestigationHost := preload("res://ui/investigation/host.gd")
 const Kit := preload("res://ui/kit.gd")
 const OfficeScreen := preload("res://ui/inquiry/office_screen.gd")
 const ReviewScreen := preload("res://ui/review_screen.gd")
@@ -142,6 +143,13 @@ func refresh_inquiry(fresh := false) -> void:
 			_show(TrialScreen.new(self))
 		"debrief":
 			_show(EndScreen.new(self))
+
+
+## The test of the new investigation rules. It keeps its own save and its own screens.
+func show_investigation() -> void:
+	inquiry = null
+	run = null
+	_show(InvestigationHost.new(self))
 
 
 func show_casegen() -> void:
