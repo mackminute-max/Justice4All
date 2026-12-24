@@ -1,0 +1,104 @@
+# The investigation test
+
+One small robbery, from the call to an affidavit, played with the newer investigation design. It exists to answer one question: are marking, waiting on the lab and dots that can be misread fun? There is no trial. Blue Marlin and the case generator still use the older rules.
+
+This page has no spoilers. `data/investigation/starlite.json` and `starlite_truth.json` do.
+
+## Play it
+
+Title page, "Play the test". It saves after every choice, and "Continue the last game" brings it back.
+
+## Rules
+
+**Time.** The case has six half-day blocks. The first scene, each trip to talk, each wait and each refused affidavit costs one. Reading and pinning are free.
+
+**The scene.** Each of the two partners is Canvassing Witnesses or Working the Scene. Some things only show up after somebody has mentioned them, and some things found are worth asking about. The player decides what to mark. On release, marked things go to the lab and the rest are gone, except in the photos. Holding the scene costs a block.
+
+**The lab.** Results come back in groups, in an order the player can't choose. More marked things mean a longer wait. A favor brings one thing back at once. Lab and records share the favors, and a flooded lab grants none.
+
+**People.** Everyone has patience and a point where they ask for a lawyer. Each detective sees both as dots, and each misreads them in their own steady way. What the person says and does always follows the true count.
+
+**Six actions, always offered.**
+
+| Action | What it does |
+|---|---|
+| Ask | An open question. Cheap |
+| Pin Down | Exact times and places. This makes a story that can be broken later |
+| Confront | Holds something against a story. The right proof breaks it. The wrong one costs a lot |
+| Bluff | Claims something the player doesn't have. It may be known to be false, and the lab may later prove it wrong |
+| Intimidate | Depends on who is threatening whom. A threat can close off things a person would have said, and too much pressure can bring a false confession |
+| Small Talk | Depends on the pair. It can restore patience |
+
+Nothing says whether a person is honest. The detectives give opinions, with their own bias, and the player marks a statement as believed or doubted.
+
+**The board.** The subject, or John Doe, is at the top. The player pins things and picks the relationship. A string shows its color even if the connection is wrong.
+
+**The affidavit.** It is blank until a board is committed. Lines can be left out. An arrest goes to the DA and a search to a judge. Each needs enough support, and something that ties the person to the scene or the place. Claiming more than a thing shows, or a result the lab hasn't given, counts against it. An approved arrest ends the case, whoever it is.
+
+**No random rolls.** The seed only sets the lab's order. The same choices always give the same case.
+
+## Files
+
+| Part | Where |
+|---|---|
+| Rules engine | `src/investigation/investigation.gd` |
+| Board to affidavit, and the decision | `src/investigation/affidavit.gd` |
+| Numbers, detectives, relationships, wording shared by all cases | `data/investigation/rules.json` |
+| The case | `data/investigation/starlite.json` |
+| What happened, read only by the closed door and the report | `data/investigation/starlite_truth.json` |
+| Screens | `ui/investigation/` |
+
+The engine takes commands through `dispatch()`, which returns an empty string or the reason it refused. A save is the setup and the list of commands. After a rule or case change, an old save may not replay to the same place.
+
+`court` in the record holds what a trial would need: threats, bluffs and whether they were true, lost evidence, the submitted affidavit and what was left out of it.
+
+## Case data
+
+Everything about a case is in its JSON file. The code never names a person or an item.
+
+| Key | Contents |
+|---|---|
+| `report`, `start`, `closed_text` | The first page, the ids known from the start, and the ending if nobody is charged |
+| `places` | `search: true` means a judge can be asked for a warrant |
+| `scene` | `people` who are there and `areas`, each with named `fixtures` as `[name, x, y, width, height]` in parts of the picture |
+| `items` | `area`, `box`, `title`, `text`, the `lab` result and `lab_gives`. `lead` lists what must be known before it shows. `slow` items come back later. `points_to` decides if a bluff was true |
+| `cards` | Topics, people, statements and records. `kind` says which. `ask` and `pin` are the questions |
+| `people` | See below |
+| `records` | What Records returns for a person or statement |
+| `searches`, `finds` | What a search turns up. `finds_warned` is used if the owner saw it coming |
+| `conflicts` | Pairs that don't agree |
+| `support` | For each possible subject, what each card is worth and for which relationships. `lab` is the extra worth of the result, `needs` lists what it depends on, `same` stops two cards from counting twice, `undercut` lowers it |
+| `pairs` | Worth of a string between two things |
+| `nexus`, `place_of` | What ties a search to a place, and whose place it is |
+
+A person has `type`, `patience` and `law` (in half dots), `answers` by card and action, `breaks` (which cards break which statement), `explains`, `bluffs`, `intimidate` and `small` by how it lands, and optionally `false_confession` and `confession`. An answer can be a list, where the first entry whose `when` holds is used.
+
+To add a case, write its two files. The screen that starts the test names the case, in `ui/investigation/start_screen.gd` and `host.gd`.
+
+## Checks
+
+```sh
+godot --headless --path . --script res://tests/run_all.gd -- investigation
+godot --headless --path . --script res://tests/investigation_walk.gd -- 0 3
+godot --headless --path . --script res://tools/investigation_report.gd -- 16
+```
+
+The second presses random buttons on the real screens, and saves and resumes on the way. The third plays the case in different ways. With 16 lab orders and all six pairs of detectives, 96 games each:
+
+| Way of playing | Right person | Wrong person | Nobody | Strong affidavit | Average block of arrest |
+|---|---|---|---|---|---|
+| Careful | 100% | 0% | 0% | 100% | 3.8 |
+| Mark everything | 78% | 22% | 0% | 78% | 4.7 |
+| Mark nothing | 75% | 25% | 0% | 75% | 5.0 |
+| Threaten everyone | 58% | 25% | 17% | 58% | 4.6 |
+| Confront first | 50% | 33% | 17% | 50% | 4.7 |
+| Careful, but never bluff | 100% | 0% | 0% | 100% | 3.8 |
+| Bluff often | 95% | 5% | 0% | 78% | 4.2 |
+| Release the scene before talking | 100% | 0% | 0% | 8% | 5.0 |
+| Random | 0% | 0% | 100% | 0% | 6.0 |
+
+How to read it:
+
+- The player in this report knows which proof breaks which story and what each thing is worth on a board. A person doesn't, so real results will be lower. Use it to compare rows.
+- Results move a lot with the order of questions. Half of the games ask about the night and the door first. With that order alone, marking everything or nothing still finds the right person, only later.
+- **Bluffing doesn't pay in this case.** Never bluffing does as well as careful play, and a clever bluff mostly warns people. This is open, and worth settling before the rules go into bigger cases.
