@@ -39,8 +39,8 @@ func _build() -> void:
 	if _main.has_inquiry():
 		footer.add_child(Kit.button("Continue", _main.resume_inquiry, false, 20))
 	footer.add_child(begin)
-	var test := Kit.panel(Kit.row([Kit.column([Kit.label("New investigation test: The Starlite Rink", 20, Kit.WHITE, Kit.BOLD),
-		Kit.label("One small robbery, from the report to the affidavit.", 15, Kit.MUTED)], 0), Kit.spacer(), Kit.button("Play the test", _main.show_investigation, true, 20)]), Kit.PANEL, 12)
+	var test := Kit.panel(Kit.row([Kit.column([Kit.label("New rules test: The Starlite Rink", 20, Kit.WHITE, Kit.BOLD),
+		Kit.label("One small robbery, from the report to the verdict.", 15, Kit.MUTED)], 0), Kit.spacer(), Kit.button("Play the test", _main.show_investigation, true, 20)]), Kit.PANEL, 12)
 	var gap := Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(Kit.page(Kit.column([

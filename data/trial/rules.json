@@ -1,0 +1,163 @@
+{
+ "prep_blocks": 4,
+ "witnesses": 5,
+ "panel": 10,
+ "interviews": 5,
+ "strikes": 3,
+ "seats": 6,
+ "promises": 3,
+ "closing": 8,
+ "judge": 5,
+ "listed_attacks": 2,
+ "late_attacks": 1,
+ "composure": 12,
+ "prepared": 4,
+ "threatened": 4,
+ "care": 2,
+ "rival_most": 5,
+ "caught": 2,
+ "sway": 2,
+ "proved": 2,
+ "tie": 2,
+ "enough": 5,
+ "franks": 3,
+ "dot": 3,
+ "cost": {"ask": 1, "waste": 2, "pin": 2, "confront": 1, "bad": 3, "bluff": 2, "threat": 3, "backfire": 4, "small": 1, "settle": 4},
+ "calm": {"strong": 4, "fair": 2, "weak": 0},
+ "prosecutors": {
+  "reyes": {
+   "name": "Ana Reyes", "personality": "by the book", "ability": "stipulate", "reads": "high",
+   "profile": "Approved the arrest. Prepares for every way it could go wrong, and expects most of them.",
+   "threat": "I'll remind you that you're under oath, and what that means.",
+   "small": "Take a moment if you need one. Would you like some water?"
+  },
+  "grant": {
+   "name": "Paul Grant", "personality": "hard-nosed", "ability": "box_in", "reads": "low",
+   "profile": "Has never sat down after a closing argument and thought he'd lost.",
+   "threat": "You want to think hard about that answer. People go to prison for what you just did.",
+   "small": "You found the building all right?"
+  },
+  "cole": {
+   "name": "Nina Cole", "personality": "smooth", "ability": "read_room", "reads": "true",
+   "profile": "Watches people the way other lawyers read files.",
+   "threat": "I'd hate for this jury to think you were hiding something.",
+   "small": "You've had a long wait out in that hall. Thank you for your patience."
+  },
+  "blake": {
+   "name": "Theo Blake", "personality": "warm", "ability": "settle", "reads": "late",
+   "profile": "Writes everything down. Looks up when he's finished writing.",
+   "threat": "I don't want to have to press you on this.",
+   "small": "I know this isn't easy. You're doing fine."
+  }
+ },
+ "court_abilities": {
+  "stipulate": {"name": "Agree on it", "text": "Both sides agree on one exhibit, and the jury hears it without a witness. Once in the trial."},
+  "box_in": {"name": "Box them in", "text": "Pins down everything a defense witness has said, all at once. Once in the trial."},
+  "read_room": {"name": "Read the room", "text": "Says what one juror is still waiting for. Once in the trial."},
+  "settle": {"name": "Settle them", "text": "Steadies the witness on the stand. Once in the trial."}
+ },
+ "court_verbs": {
+  "ask": {"name": "Ask", "icon": "talk", "text": "An open question. They tell the jury what they know, even if you didn't expect it."},
+  "pin": {"name": "Pin Down", "icon": "pinned", "text": "Fix the exact detail. The defense can't shake it afterward, and a witness for the defense can't slide away from it."},
+  "confront": {"name": "Confront", "icon": "broken", "text": "Put something in evidence against what they said. If it doesn't contradict them, the jury sees you miss."},
+  "bluff": {"name": "Bluff", "icon": "shown", "text": "Claim something that isn't in evidence. The judge will stop you, and won't like it."},
+  "intimidate": {"name": "Intimidate", "icon": "judge", "text": "Lean on them. Some witnesses give way, and some juries take their side."},
+  "small": {"name": "Small Talk", "icon": "person", "text": "Steady a nervous witness. With a hostile one it wastes the court's time."}
+ },
+ "charges": {
+  "armed": {"name": "Armed robbery", "text": "Up to life in prison.", "parts": ["taking", "fear", "firearm", "identity"], "sentence": "Fifteen years in state prison."},
+  "robbery": {"name": "Robbery", "text": "Up to fifteen years.", "parts": ["taking", "fear", "identity"], "sentence": "Seven years in state prison."},
+  "theft": {"name": "Grand theft", "text": "Up to five years.", "parts": ["taking", "identity"], "sentence": "Eighteen months in state prison."}
+ },
+ "part_names": {
+  "taking": "Money was taken from someone's care",
+  "fear": "It was taken by force or fear",
+  "firearm": "The robber carried a firearm",
+  "identity": "{who} did it"
+ },
+ "objections": {"hearsay": "Hearsay", "argumentative": "Argumentative", "relevance": "Relevance"},
+ "promise_words": {
+  "scene": "You will hear that {who} was there that night.",
+  "motive": "You will hear why {who} needed that money.",
+  "means": "You will hear how {who} could get in and out.",
+  "knowledge": "You will hear what {who} knew, and shouldn't have.",
+  "possession": "You will hear what {who} was found with.",
+  "confessed": "You will hear it in {who}'s own words.",
+  "id": "You will hear somebody point to {who}.",
+  "contradicts": "You will hear {who}'s story, and you will hear it come apart.",
+  "tampered": "You will hear what {who} did to hide it."
+ },
+ "convinced": {
+  "scene": "They put him in that building. After that I was listening for a reason it could be innocent.",
+  "motive": "He needed the money, and he needed it that week.",
+  "means": "Not many people could have done it that way. He could.",
+  "knowledge": "He knew things only one person should have known.",
+  "possession": "They found it with him. I couldn't get around that.",
+  "confessed": "He said it himself. I kept coming back to that.",
+  "id": "Somebody pointed at him, and I believed them.",
+  "contradicts": "His story changed every time somebody checked it.",
+  "tampered": "People who did nothing don't hide things."
+ },
+ "missing": {
+  "scene": "Nobody put him in that building. Not to my satisfaction.",
+  "motive": "I never understood why he'd do it.",
+  "means": "Nobody showed me how he could have done it.",
+  "contradicts": "I was waiting to see him caught in a lie, and it never came.",
+  "knowledge": "What did he know that anybody else there didn't? I never heard.",
+  "possession": "So where's the money? Nobody could say."
+ },
+ "jurors": [
+  {"id": "alma", "name": "Alma Whitfield", "job": "Retired schoolteacher", "bar": 9, "care": {"rel": ["contradicts"]}, "asked": "\"Children tell you one thing at nine and another at ten. I listen for the second one.\"", "yes": "I listened for the second story, and there it was.", "no": "His story held together. Nobody showed me where it didn't."},
+  {"id": "hector", "name": "Hector Ruiz", "job": "Bus mechanic", "bar": 9, "care": {"rel": ["motive"]}, "asked": "\"People do things for a reason. I'd want to know the reason.\"", "yes": "They gave me the reason. It was money, and it was soon.", "no": "Nobody told us why he'd do it."},
+  {"id": "lorraine", "name": "Lorraine Baptiste", "job": "Night nurse", "bar": 9, "care": {"special": "police"}, "asked": "\"I've seen the police be wrong, and I've seen them not say so. I'd be watching how they did this.\"", "yes": "I was looking for the police to cut a corner, and they didn't.", "no": "I didn't like how the police went about this, and I can't get past it."},
+  {"id": "carl", "name": "Carl Dietz", "job": "Insurance adjuster", "bar": 9, "care": {"rel": ["possession"]}, "asked": "\"In my work you ask one thing first. Who's got it now?\"", "yes": "They found it with him. That's most of a claim right there.", "no": "Who's got the money? They never said."},
+  {"id": "nadine", "name": "Nadine Foss", "job": "Hotel housekeeper", "bar": 9, "care": {"special": "manner"}, "asked": "\"I'd watch how people get talked to. You can tell a lot from that.\"", "yes": "The prosecutors were decent to everybody up there. It made me trust the rest.", "no": "I didn't care for how the prosecutors spoke to people."},
+  {"id": "tom", "name": "Tom Birdsong", "job": "Charter boat captain", "bar": 9, "care": {"special": "witness"}, "asked": "\"I'd want to hear from somebody who was there and had their eyes open.\"", "yes": "Somebody was there, and I heard it from them.", "no": "I never heard it from anybody who was there. Not in a way I could use."},
+  {"id": "grace", "name": "Grace Teller", "job": "Bookkeeper", "bar": 10, "care": {"special": "rivals"}, "asked": "\"I'd need every other number crossed off before I circled one.\"", "yes": "They crossed off everyone else.", "no": "They never showed me it couldn't have been somebody else."},
+  {"id": "miguel", "name": "Miguel Santos", "job": "Line cook", "bar": 9, "care": {"special": "promises"}, "asked": "\"If you say you'll do a thing, do it. That's about all I ask.\"", "yes": "They said what they'd prove, and then they proved it.", "no": "I listened for what they promised at the start. I didn't get all of it."},
+  {"id": "edie", "name": "Edie Kaplan", "job": "Retired, plays bridge", "bar": 9, "care": {"special": "caught"}, "asked": "\"I watch faces. When people lie, I like to see it.\"", "yes": "I watched somebody get caught up there. You can't take that back.", "no": "I never saw anybody caught. I was waiting for it."},
+  {"id": "dwight", "name": "Dwight Fenner", "job": "Engineering student", "bar": 12, "care": {}, "asked": "\"Reasonable doubt is a high bar. It should be.\"", "yes": "I kept looking for the hole, and I couldn't find one.", "no": "It isn't enough. Not for prison."},
+  {"id": "vera", "name": "Vera Lindqvist", "job": "Pharmacist", "bar": 9, "care": {"special": "lab"}, "asked": "\"I trust a test tube over a memory.\"", "yes": "The lab pointed the same way as the people.", "no": "It was all people talking. I wanted something tested."},
+  {"id": "ossie", "name": "Ossie Grant", "job": "Barber", "bar": 9, "care": {"rel": ["knowledge"]}, "asked": "\"I hear stories all day. I know when a man knows too much.\"", "yes": "He knew too much. I'd have noticed that from behind the chair.", "no": "What did he know that he shouldn't? Nobody told me."},
+  {"id": "june", "name": "June Halloran", "job": "Airline clerk", "bar": 9, "care": {"rel": ["scene"]}, "asked": "\"Were you on the plane or weren't you? That's how I'd look at it.\"", "yes": "He was there. They showed me he was there.", "no": "Nobody proved to me that he was in that building."},
+  {"id": "sam", "name": "Sam Okun", "job": "Locksmith", "bar": 9, "care": {"rel": ["means"]}, "asked": "\"First thing I ask is how they got in.\"", "yes": "I know how he got in. That was my whole question.", "no": "I still don't know how he'd have got in there."}
+ ],
+ "cues": {
+  "good": ["{name} writes something down and underlines it.", "{name} looks across at {who} and doesn't look away.", "{name} nods, once.", "{name} sits forward.", "{name} stops fidgeting and listens.", "{name} trades a look with the next juror."],
+  "bad": ["{name} folds both arms.", "{name} looks at the ceiling.", "{name} frowns, and stops writing.", "{name} leans away from you.", "{name} shakes their head, very slightly.", "{name} looks at {who} with something like pity."]
+ },
+ "court_terms": {
+  "composure": ["Composure", "How long a witness can go on before the judge lets them step down. This is what the prosecutor asking the questions sees. Prosecutors can be wrong."],
+  "what a juror doubts": ["Doubt", "How far this juror is from a guilty vote, as the prosecutor watching sees it. No dots means they look convinced. Prosecutors can be wrong."],
+  "half days": ["Before the trial", "Each dot is half a day. When they're gone, there's no more time to prepare."],
+  "favors left": ["Favors", "Somebody at Records owes you one. A favor gets an answer without using any time."],
+  "hearsay": ["Hearsay", "Repeating what somebody else said. The jury has to hear it from the person who said it. What the defendant told the police is allowed."],
+  "motion to suppress": ["Motion to suppress", "The defense asks the judge to keep something out because of how the police got it."],
+  "stipulate": ["Stipulate", "Both sides agree on a fact, so nobody has to prove it."],
+  "under oath": ["Under oath", "Sworn to tell the truth. Lying is a crime."],
+  "reasonable doubt": ["Reasonable doubt", "If a juror has one, the vote has to be not guilty."],
+  "deposition": ["Deposition", "The defense questions a witness under oath before the trial. In Florida it can do that with anyone on the State's list."],
+  "directed verdict": ["Directed verdict", "The judge ends the case because the State hasn't proved enough for a jury to consider."],
+  "nolle prosequi": ["Nolle prosequi", "The State drops the charge. The defendant goes home."]
+ },
+ "court_replies": {
+  "nothing": "\"I don't think I can help you with that.\"",
+  "not_theirs": "\"I've never seen that before.\" The judge waits. You put it back on the table.",
+  "hearsay": "\"Objection. Hearsay.\" \"Sustained. If {who} has something to say, counsel, call {who}.\"",
+  "taken_back": "\"I told them that. It wasn't true.\" The witness looks at the floor.",
+  "repeat": "\"Asked and answered,\" says {defense}. \"Move along, counsel,\" says the judge.",
+  "miss": "\"I don't see how that changes anything.\" A juror frowns at you.",
+  "slip": "\"Well, I might not have put that very well. What I meant was...\" It goes on for some time.",
+  "bluff": "\"Objection! There's no such thing in evidence.\" The judge turns all the way around. \"Counsel, you will not do that in my courtroom. The jury will disregard it.\"",
+  "bluff_face": "\"Objection! There's no such thing in evidence.\" \"Sustained. The jury will disregard it.\" They were all looking at the witness.",
+  "soothed": "The witness breathes out and sits back.",
+  "stiff": "\"I'm fine,\" says the witness, not sounding it.",
+  "chat": "\"Is there a question, counsel?\" says the judge.",
+  "strong": "The witness goes pale and grips the rail.",
+  "fair": "The witness thinks about that for a while before looking up.",
+  "weak": "The witness looks at you, and then at the jury. Nothing else happens.",
+  "backfire": "\"Don't you talk to me like that.\" It carries to the back row. \"Counsel,\" says the judge.",
+  "done": "\"That's enough,\" says the judge. \"This witness needs to step down.\"",
+  "judge_done": "\"I've heard all I want to from you with this witness,\" says the judge. \"Sit down.\""
+ }
+}

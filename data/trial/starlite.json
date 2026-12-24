@@ -1,0 +1,105 @@
+{
+ "judge": "Judge Miriam Kessler",
+ "defense": "Victor Salas",
+ "date": "June 1984",
+ "forbidden": ["r_denny_1981"],
+ "forbidden_text": "Victor Salas is on his feet before you finish. The judge sends the jury out. \"What he did three years ago isn't evidence of this. Do that again and we start over.\"",
+ "special": {
+  "lab": {"title": "Dr. Lena Voss", "text": "Runs the county crime lab. She can explain what the lab found.", "type": "steady", "tags": ["professional"]},
+  "steward": {"title": "Ray Tolliver", "text": "Steward at the Tamiami Lodge.", "type": "hothead", "tags": []},
+  "moss": {"title": "Harlan Moss", "text": "Sells skates to half the rinks in the county.", "type": "steady", "tags": []}
+ },
+ "cards": {
+  "x_steward": {"kind": "statement", "by": "steward", "title": "The lodge steward", "text": "Cal plays most Wednesdays. I'd have seen him that week. I'm nearly sure."},
+  "x_moss": {"kind": "statement", "by": "moss", "title": "The special order", "text": "I sent away to Boston for that pair. Thirteen, double wide. He couldn't stand up in a nine."}
+ },
+ "support": {
+  "dutton": [{"card": "x_steward", "rel": ["exculpatory"], "seen": 2, "same": "alibi"}],
+  "denny": [{"card": "x_moss", "rel": ["exculpatory"], "seen": 2, "same": "size"}]
+ },
+ "parts": {
+  "taking": ["s_nora_robbery", "s_nora_money", "i_tray", "w_bag", "s_dutton_admit", "s_denny_confess", "s_dutton_closet"],
+  "fear": ["s_nora_robbery", "s_nora_kneeling", "s_dutton_closet"],
+  "firearm": ["s_nora_robbery", "w_gun", "s_dutton_admit"]
+ },
+ "eyewitness": ["s_nora_robbery", "s_nora_kneeling", "s_nora_tall", "s_nora_straight", "s_denny_van", "s_denny_heard"],
+ "photos": ["i_glove", "i_shoe", "i_tape", "i_bottle"],
+ "plea": {"dutton": {"robbery": 20, "theft": 14}, "denny": {"robbery": 12, "theft": 8}},
+ "testifies": {
+  "dutton": {"always": true, "says": [
+   [{"card": "s_dutton_drive", "if": {"file": ["s_dutton_drive"]}}, {"card": "s_dutton_alone", "if": {"file": ["s_dutton_alone", "r_lodge"]}}, {"card": "s_dutton_lodge", "if": {"file": ["s_dutton_lodge"]}}, {"card": "s_dutton_alone"}],
+   [{"card": "s_dutton_cracked", "if": {"file": ["s_dutton_cracked"]}}, {"card": "s_dutton_excuse", "if": {"file": ["s_dutton_excuse"]}}, {"card": "s_dutton_gone", "if": {"file": ["s_dutton_gone"]}}, {"card": "s_dutton_excuse", "if": {"file": ["i_tape"]}}, {"card": "s_dutton_gone"}],
+   [{"card": "s_dutton_behind", "if": {"file": ["r_dutton_debt", "s_dutton_behind"]}}, {"card": "s_dutton_fine"}],
+   [{"card": "s_dutton_denny"}]
+  ]},
+  "denny": {"always": false, "at": 7, "says": [
+   [{"card": "s_denny_stayed", "if": {"file": ["s_denny_stayed", "i_sleep"]}}, {"card": "s_denny_home"}],
+   [{"card": "s_denny_pay", "if": {"file": ["i_cash"]}}],
+   [{"card": "s_denny_van", "if": {"file": ["s_denny_van", "i_shards"]}}],
+   [{"card": "s_denny_size"}]
+  ]}
+ },
+ "defense_witnesses": {
+  "dutton": [{"id": "steward", "if": {"file": ["s_dutton_lodge"], "lacks": ["s_dutton_drive"]}, "says": ["x_steward"]}],
+  "denny": [{"id": "moss", "if": {"file": ["i_skates", "s_nora_size", "s_denny_size"]}, "says": ["x_moss"]}]
+ },
+ "breaks": {
+  "steward": {"x_steward": {"cards": ["r_lodge"], "text": "He puts his glasses on and reads it. \"The termites. That was that week.\" He turns to the defendant. \"I'm sorry, Cal. We weren't open.\"", "gives": []}},
+  "moss": {}
+ },
+ "draws": {
+  "s_nora_tall": {"ask": "You told the police he was a big man. Six foot, more than that. Is that what you saw?", "answer": "\"That's what I told them. That's what I remember.\"", "repair": ["s_nora_kneeling"], "repaired": "\"I was on my knees,\" she says. \"Anybody's tall from down there.\""},
+  "s_nora_denny": {"ask": "When you think about that night, Mrs. Pell, who do you think of?", "answer": "She doesn't want to say it. \"He was tall. Denny's that tall.\"", "repair": ["s_nora_size", "s_nora_kneeling", "s_nora_pay"], "repaired": "\"I was wrong to even think it,\" she says. \"I've had time since.\""},
+  "s_nora_keys": {"ask": "Who has keys to your building?", "answer": "\"The owner. Me. And Denny.\"", "repair": ["i_tape", "s_nora_untested"], "repaired": "\"Somebody with a key doesn't need to fix the door,\" she says."},
+  "s_nora_size": {"ask": "What size skate does Denny Rusk wear?", "answer": "\"Thirteen. We had to send away for them.\"", "repair": [], "repaired": ""},
+  "s_nora_pay": {"ask": "How do you pay Denny Rusk?", "answer": "\"Cash. In an envelope. Every Friday.\"", "repair": [], "repaired": ""},
+  "s_nora_kneeling": {"ask": "Where were you while all this was happening?", "answer": "\"In my chair. Then on my knees. He was over me the whole time.\"", "repair": [], "repaired": ""},
+  "i_shoe": {"ask": "There was a shoe print in the wet wax. What size was it?", "answer": "\"A nine.\" \"And what size is my client?\" The jury looks under the table.", "repair": [], "repaired": ""},
+  "i_tape": {"ask": "Somebody taped that door open. Was there a fingerprint, and was it my client's?", "answer": "\"There was one print. It wasn't his. It was Calvin Dutton's.\"", "repair": ["s_dutton_excuse"], "repaired": "\"Mr. Dutton tapes that door every week, to carry his cans out. He said so.\""},
+  "i_shards": {"ask": "You found a broken lamp out back. Does my client own a van?", "answer": "\"No. He doesn't own any car.\"", "repair": ["i_tires", "i_paint"], "repaired": "\"A lot of trucks use that lot. It could have been any of them.\""},
+  "i_skates": {"ask": "Would you hold those skates up for the jury? What size are they?", "answer": "\"Thirteen.\" They're as long as a forearm.", "repair": [], "repaired": ""},
+  "s_denny_confess": {"ask": "Another man has already confessed to this robbery, hasn't he?", "answer": "\"Denny Rusk said he did it. Yes.\" It's very quiet.", "repair": ["s_denny_wrong"], "repaired": "\"He had the bag wrong, the door wrong and the room wrong. He wanted us to stop asking.\""},
+  "s_denny_wrong": {"ask": "When my client said he did it, did he get it right?", "answer": "\"No. He said the bag was red. He said he left her in her chair.\"", "repair": [], "repaired": ""},
+  "s_denny_van": {"ask": "What did my client tell you he saw out that window?", "answer": "\"A light-colored van, with its headlights off. It hit the dumpster.\"", "repair": [], "repaired": ""},
+  "s_denny_pay": {"ask": "What did my client tell you about that envelope?", "answer": "\"That it was two weeks' pay.\"", "repair": [], "repaired": ""},
+  "s_denny_size": {"ask": "Did my client tell you his shoe size?", "answer": "\"He said he's a thirteen.\"", "repair": [], "repaired": ""},
+  "s_denny_front": {"ask": "Did my client tell you why he stays off that back hall?", "answer": "\"He said he'd never step on wet wax.\"", "repair": [], "repaired": ""}
+ },
+ "cross": {
+  "dutton": {
+   "nora": [
+    {"id": "face", "text": "He wore a mask the whole time. You never saw his face, did you?", "answer": "\"No. I never did.\"", "why": "She can't say who it was", "hurt": 1, "blunt": ["prep"], "repair": ["s_nora_straight", "s_nora_knew"], "repaired": "\"I didn't need a face. He went to that drawer like he'd been there before.\""},
+    {"id": "nickel", "text": "You'd say anything to get that money back, wouldn't you, Mrs. Pell?", "answer": "\"I would not.\" But her voice shakes.", "why": "It was unfair, and they heard it anyway", "hurt": 2, "objection": "argumentative", "repair": [], "repaired": ""}
+   ],
+   "denny": [
+    {"id": "lied", "if": {"broken": ["s_denny_home", "s_denny_address", "s_denny_notthere"]}, "text": "The first thing you told the police about that night was a lie, wasn't it?", "answer": "\"Yes, sir.\" You can hardly hear him.", "why": "The jury isn't sure what to believe from him now", "shakes": ["s_denny_van", "s_denny_heard", "s_denny_stayed"], "blunt": ["prep"], "repair": ["i_sleep", "r_denny_evict", "s_denny_noplace", "s_denny_stayed"], "repaired": "\"I didn't want Mrs. Pell to know I was sleeping there,\" he says. \"I didn't have anywhere.\""},
+    {"id": "dark", "if": {"heard": ["s_denny_van"]}, "text": "It was dark. You saw a light color. Not a plate, and not a man.", "answer": "\"No, sir. Just the van.\"", "why": "A light van could be anybody's", "hurt": 1, "blunt": ["prep"], "repair": ["i_shards", "i_paint", "w_van", "w_lamp"], "repaired": "\"It hit the dumpster. I heard the lamp go.\" You hold up what was on the ground."},
+    {"id": "loyal", "text": "People tell me you'd do anything Mrs. Pell asked. Isn't that what they say?", "answer": "\"I guess. She's been good to me.\"", "why": "Somebody else's gossip, and it stuck", "hurt": 2, "objection": "hearsay", "repair": [], "repaired": ""}
+   ],
+   "lab": [
+    {"id": "when", "if": {"heard": ["i_tape"]}, "text": "He's in that building every Wednesday. Can your lab say when he touched that tape?", "answer": "\"No. Only that he did.\"", "why": "The print could have an ordinary reason", "hurt": 2, "repair": ["s_dutton_gone", "s_dutton_cracked", "s_denny_door"], "repaired": "You read it to her. Then you ask who else had a reason to fix that latch. \"I found one print,\" she says."},
+    {"id": "nine", "if": {"heard": ["i_shoe"]}, "text": "Size nine. How many men in this county wear a nine?", "answer": "\"A great many.\"", "why": "It's a common size", "hurt": 1, "repair": ["w_boots", "s_dutton_heels"], "repaired": "\"The heel was newer than the sole,\" she says. \"That's less common.\""},
+    {"id": "budget", "text": "This is the same lab the newspapers wrote about last year, isn't it?", "answer": "\"That was a different matter.\"", "why": "The jury wonders what it was", "hurt": 2, "objection": "relevance", "repair": [], "repaired": ""}
+   ],
+   "det": [
+    {"id": "hunch", "text": "You made up your mind the day you met him. You people always do, don't you?", "answer": "\"That's not how it works.\" It comes out sharp.", "why": "The detective sounded rattled", "hurt": 2, "objection": "argumentative", "repair": [], "repaired": ""}
+   ]
+  },
+  "denny": {
+   "nora": [
+    {"id": "face", "text": "He wore a mask. You never saw my client's face in that office, did you?", "answer": "\"No. I never saw a face.\"", "why": "She can't say who it was", "hurt": 1, "blunt": ["prep"], "repair": ["s_nora_tall", "s_nora_denny"], "repaired": "\"I saw how tall he was,\" she says, and stops."},
+    {"id": "gossip", "text": "Doesn't everybody at the rink say it was the game machine man?", "answer": "\"They say all sorts of things.\"", "why": "Gossip, and they heard it anyway", "hurt": 2, "objection": "hearsay", "repair": [], "repaired": ""}
+   ],
+   "dutton": [
+    {"id": "debt", "if": {"known": ["r_dutton_debt"]}, "text": "You were a week from losing every machine you own, weren't you, Mr. Dutton?", "answer": "\"That's got nothing to do with this.\" He looks at you for help.", "why": "The jury starts looking at him instead", "hurt": 2, "blunt": ["prep"], "repair": ["s_dutton_lodge", "s_dutton_alone"], "repaired": "\"I was nowhere near the place,\" he says."},
+    {"id": "deal", "text": "I hear you and the police got along very well. Isn't that right?", "answer": "\"We talked.\"", "why": "It sounded like a favor", "hurt": 2, "objection": "hearsay", "repair": [], "repaired": ""}
+   ],
+   "lab": [
+    {"id": "budget", "text": "This is the same lab the newspapers wrote about last year, isn't it?", "answer": "\"That was a different matter.\"", "why": "The jury wonders what it was", "hurt": 2, "objection": "relevance", "repair": [], "repaired": ""}
+   ],
+   "det": [
+    {"id": "easy", "text": "He was the easy one, wasn't he? You people always take the easy one.", "answer": "\"That's not how it works.\" It comes out sharp.", "why": "The detective sounded rattled", "hurt": 2, "objection": "argumentative", "repair": [], "repaired": ""}
+   ]
+  }
+ }
+}
