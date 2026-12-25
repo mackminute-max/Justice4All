@@ -35,7 +35,7 @@ func _build() -> void:
 	if host.number != host.MINE:
 		# The finished files are for trying the courtroom out, so there's a way past all this.
 		brief.add_child(Look.line())
-		brief.add_child(Look.wrapped("In a hurry? The office can file the charge, lay out the story and prepare the witnesses for you.", 14))
+		brief.add_child(Look.wrapped("In a hurry? Choose two prosecutors, and the office can file the charge, lay out the story and prepare the witnesses for you.", 14))
 		if _team.size() == 2:
 			var skip := Look.button("Straight to court", func() -> void: host.send({"type": "begin", "team": _team}), Look.PAPER, 20)
 			skip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN

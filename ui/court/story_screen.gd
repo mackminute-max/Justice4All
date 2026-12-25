@@ -123,8 +123,8 @@ func _witnesses() -> void:
 		if i < trial.order.size():
 			var id: String = trial.order[i]
 			var count: int = trial.subjects(id).size()
-			var words := Look.column([Look.fitted(trial.title_of(id).to_upper(), 22, Vector2(196, 26), Look.TITLE),
-				Look.fitted("%s %s" % ["Nothing to tell yet." if count == 0 else "%d thing%s to tell." % [count, "" if count == 1 else "s"], "Ready on: %s." % ", ".join(trial.ready[id].map(trial.about)) if trial.ready.has(id) and not trial.ready[id].is_empty() else "Not prepared."], 12.5, Vector2(196, 62))], 4)
+			var words := Look.column([Look.fitted(trial.title_of(id).to_upper(), 22, Vector2(184, 26), Look.TITLE),
+				Look.fitted("%s %s" % ["Nothing to tell yet." if count == 0 else "%d thing%s to tell." % [count, "" if count == 1 else "s"], "Ready on: %s." % ", ".join(trial.ready[id].map(trial.about)) if trial.ready.has(id) and not trial.ready[id].is_empty() else "Not prepared."], 12.5, Vector2(184, 62))], 4)
 			var row := Look.row([], 8)
 			if i > 0:
 				row.add_child(Look.button("Earlier", func() -> void: host.send({"type": "order", "witness": id, "to": i - 1}), Look.PAPER, 15 / Look.text_scale))
