@@ -62,7 +62,7 @@ func _input(event: InputEvent) -> void:
 		by_touch = false
 
 
-## What the keyboard is on turns pink only while the keyboard is in use.
+## What the keyboard is on goes dark only while the keyboard is in use.
 func _keys(on: bool) -> void:
 	if Look.PaperBox.by_keys == on:
 		return

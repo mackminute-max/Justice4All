@@ -65,7 +65,7 @@ func _block(text: String, box: Array, fill: Color, high: bool) -> void:
 	add_child(Look.place(node, where.position.x, where.position.y, where.size.x, where.size.y))
 
 
-## A wash of pink when something is pointed at, teal when it's chosen, and its name if there's a picture instead of a label.
+## A dark wash when something is pointed at, teal when it's chosen, and its name if there's a picture instead of a label.
 func _hit(title: String, box: Array, action: Callable, outlined: bool, named: bool) -> void:
 	var where := _where(box)
 	var hit := Look.hotspot(title, action, outlined)

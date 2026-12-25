@@ -7,8 +7,8 @@ const PaperBox := preload("res://ui/look/paper_box.gd")
 const INK := Color("14111C")
 const PAPER := Color("FFFBF0")
 const TEAL := Color("75C3B3")
-const CORAL := Color("ED8063")
-const PINK := Color("EE82B1")  # whatever is being pointed at, and nothing else
+const CORAL := Color("EE8189")
+const HOVER := Color("206170")  # whatever is being pointed at, and nothing else
 const GOLD := Color("F5B31B")
 const MARKER := Color("FFE814")  # numbered evidence markers, and nothing else
 const GRAY := Color("A9A6A1")  # where a picture is still missing
@@ -103,28 +103,60 @@ static func button(text: String, action: Callable, fill := PAPER, points := 20.0
 	return node
 
 
-## Ink on flat color in every state. Pointing at a button turns it pink, and pressing it moves it into its shadow. The line around it never changes.
+## Ink on flat color in every state. Pointing at a button turns it dark with light lettering, and pressing it moves it into its shadow. The line around it never changes.
 static func dress(node: Button, fill: Color, shadow := 4.0, padding := 11.0) -> void:
-	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color", "icon_normal_color"]:
+	for state: String in ["font_color", "font_focus_color", "icon_normal_color"]:
 		node.add_theme_color_override(state, INK)
+	for state: String in ["font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		node.add_theme_color_override(state, PAPER)
 	node.add_theme_color_override("font_disabled_color", Color("7A7570"))
 	node.add_theme_stylebox_override("normal", PaperBox.make(fill, padding, shadow, 3))
-	node.add_theme_stylebox_override("hover", PaperBox.make(PINK, padding, shadow, 3))
-	node.add_theme_stylebox_override("pressed", PaperBox.make(PINK, padding, shadow, 3, shadow * 0.7))
-	node.add_theme_stylebox_override("hover_pressed", PaperBox.make(PINK, padding, shadow, 3, shadow * 0.7))
+	node.add_theme_stylebox_override("hover", PaperBox.make(HOVER, padding, shadow, 3))
+	node.add_theme_stylebox_override("pressed", PaperBox.make(HOVER, padding, shadow, 3, shadow * 0.7))
+	node.add_theme_stylebox_override("hover_pressed", PaperBox.make(HOVER, padding, shadow, 3, shadow * 0.7))
 	node.add_theme_stylebox_override("disabled", PaperBox.make(Color("DDD8CE"), padding, 0, 3))
-	node.add_theme_stylebox_override("focus", _keys(PaperBox.make(PINK, padding, shadow, 3)))
+	node.add_theme_stylebox_override("focus", _keys(PaperBox.make(HOVER, padding, shadow, 3)))
+	if not node.has_meta("dressed"):
+		node.set_meta("dressed", true)
+		node.set_meta("light", false)
+		node.draw.connect(_letter.bind(node))
 
 
-## Something in a picture that can be pressed. Pointing at it washes it pink, and the picture shows through.
+## Lettering and symbols on a button go light while it's dark. A button is redrawn whenever that changes.
+static func _letter(node: Button) -> void:
+	var by_keys: bool = PaperBox.by_keys and node.has_focus()
+	var light: bool = not node.disabled and (by_keys or node.get_draw_mode() in [BaseButton.DRAW_HOVER, BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED])
+	if light == node.get_meta("light"):
+		return
+	node.set_meta("light", light)
+	node.add_theme_color_override.call_deferred("font_focus_color", PAPER if by_keys else INK)
+	_recolor(node, PAPER if light else INK)
+
+
+## Portraits, pictures, markers and signs are pieces of paper of their own, and keep their ink.
+static func _recolor(under: Node, color: Color) -> void:
+	for child in under.get_children():
+		if child is PanelContainer or child is Control and child.clip_contents and child is not Label:
+			continue
+		if child is Label:
+			child.add_theme_color_override("font_color", color)
+		elif child is ColorRect:
+			child.color = color
+		elif child.has_meta("ink"):
+			child.set_meta("ink", color)
+			child.queue_redraw()
+		_recolor(child, color)
+
+
+## Something in a picture that can be pressed. Pointing at it washes it dark, and the picture shows through.
 static func hotspot(title_: String, action: Callable, chosen := false) -> Button:
 	var node := Button.new()
 	node.accessibility_name = title_
 	var wash := func(color: Color) -> StyleBox: return PaperBox.make(Color(color, 0.5), 0, 0, 0)
 	node.add_theme_stylebox_override("normal", wash.call(TEAL) if chosen else StyleBoxEmpty.new())
 	for state: String in ["hover", "pressed", "hover_pressed"]:
-		node.add_theme_stylebox_override(state, wash.call(PINK))
-	node.add_theme_stylebox_override("focus", _keys(wash.call(PINK)))
+		node.add_theme_stylebox_override(state, wash.call(HOVER))
+	node.add_theme_stylebox_override("focus", _keys(wash.call(HOVER)))
 	node.pressed.connect(action)
 	return node
 
@@ -259,7 +291,8 @@ static func symbol(kind: String, side := 22.0, color := INK) -> Control:
 	node.custom_minimum_size = Vector2(side, side)
 	node.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	node.draw.connect(func() -> void: _ink(node, kind, side / 24.0, color))
+	node.set_meta("ink", color)
+	node.draw.connect(func() -> void: _ink(node, kind, side / 24.0, node.get_meta("ink")))
 	return node
 
 

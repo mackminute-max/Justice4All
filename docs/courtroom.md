@@ -42,6 +42,6 @@ The second checks mouse, touch and keyboard. The third presses random buttons fo
 
 ## Colors and buttons
 
-- Teal is chosen. Pink is pointed at, and nothing else. Coral is the main button. Outlines never change.
-- What the keyboard is on is pink too, but only while the keyboard is in use.
+- Mack's colors: coral #EE8189 is the main button, teal #75C3B3 is chosen, paper #FFFBF0 is everything else, and dark teal #206170 with light lettering is pointed at. Outlines never change.
+- What the keyboard is on has the same dark color, but only while the keyboard is in use.
 - Openings and closings show the courtroom (`COURT` in `ui/court/pages.gd`), never the evidence.
