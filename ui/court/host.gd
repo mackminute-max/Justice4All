@@ -1,0 +1,226 @@
+extends "res://ui/look/table.gd"
+## Runs one trial on the screen: what is showing, the Case File, and the save.
+
+const CaseFile := preload("res://ui/look/case_file.gd")
+const Catalog := preload("res://src/io/catalog.gd")
+const ChargeScreen := preload("res://ui/court/charge_screen.gd")
+const ChambersScreen := preload("res://ui/court/chambers_screen.gd")
+const CourtScreen := preload("res://ui/court/court_screen.gd")
+const EaselScreen := preload("res://ui/court/easel_screen.gd")
+const HearingScreen := preload("res://ui/court/hearing_screen.gd")
+const HubScreen := preload("res://ui/court/hub_screen.gd")
+const OfficeScreen := preload("res://ui/court/office_screen.gd")
+const Pages := preload("res://ui/court/pages.gd")
+const RecessScreen := preload("res://ui/court/recess_screen.gd")
+const SelectionScreen := preload("res://ui/court/selection_screen.gd")
+const SplitScreen := preload("res://ui/court/split_screen.gd")
+const StoryScreen := preload("res://ui/court/story_screen.gd")
+const Trial := preload("res://src/prosecution/trial.gd")
+const WrapScreen := preload("res://ui/court/wrap_screen.gd")
+
+const READY_PATH := "res://data/trial/starlite_ready.json"
+const MINE := -1
+const IN_COURT := ["stand", "cross", "repair", "direct", "theirs"]
+
+var trial: Trial
+var saves := SafeSave.new("court_test")
+## What's open in the office, and how much of the news has been read. It isn't saved.
+var view := {"open": "", "news": 0}
+var number := MINE  # which finished investigation this is, or the player's own
+
+
+func has_save() -> bool:
+	return saves.exists()
+
+
+static func ready_cases() -> Array:
+	return Catalog.load_json(READY_PATH)
+
+
+func start(which: int) -> void:
+	number = which
+	take(Trial.Investigation.restore(ready_cases()[which]))
+
+
+## Tries a case the player has just investigated. The trial keeps its own copy of the file.
+func take(investigation: RefCounted) -> void:
+	trial = Trial.new(investigation)
+	view = {"open": "", "news": 0}
+	save()
+	play(Pages.handoff(trial), "Who tries it?", refresh)
+
+
+func resume() -> bool:
+	var found: Variant = saves.read(func(data: Variant) -> Variant:
+		if data is not Dictionary or not data.has("commands"):
+			return null
+		number = int(data.get("number", MINE))
+		return Trial.restore(Catalog.integers(data)))
+	if found == null:
+		saves.clear()
+		return false
+	trial = found
+	view = {"open": "", "news": trial.pre.news.size()}
+	refresh()
+	return true
+
+
+func save() -> void:
+	saves.write(trial.to_save().merged({"number": number}))
+
+
+## Sends a command and saves. A second click on the same button carries the same count and is refused.
+func send(command: Dictionary, stay := false) -> bool:
+	command["at"] = trial.commands.size()
+	var error := trial.dispatch(command)
+	if error != "":
+		note("Not now", error.left(1).to_upper() + error.substr(1) + ".")
+		return false
+	save()
+	if not stay:
+		refresh()
+	return true
+
+
+func refresh() -> void:
+	match trial.stage:
+		"handoff": show_screen(OfficeScreen.new(self))
+		"charge": show_screen(ChargeScreen.new(self))
+		"office": show_screen(StoryScreen.new(self) if view["open"] == "story" else HubScreen.new(self))
+		"hearing": show_screen(HearingScreen.new(self))
+		"plea": _pages(Pages.plea(trial), "Close the case", {"type": "finish"})
+		"selection": show_screen(SelectionScreen.new(self))
+		"their_opening": _pages(Pages.their_opening(trial), "Back to court", {"type": "their_opening_done"})
+		"openings": _pages(Pages.openings(trial), "Call the first witness", {"type": "openings_done"})
+		"closings": _pages(Pages.closings(trial), "The jury goes out", {"type": "closings_done"})
+		"deliberation": _pages(Pages.deliberation(trial), "They have an answer", {"type": "verdict"})
+		"verdict": _pages(Pages.verdict(trial), "Close the case" if trial.outcome != "hung" else "What happens now?", {"type": "finish"})
+		"split": show_screen(SplitScreen.new(self))
+		"state", "rebuttal", "closing": show_screen(EaselScreen.new(self))
+		"recess": show_screen(RecessScreen.new(self))
+		"chambers": show_screen(ChambersScreen.new(self))
+		"over": show_screen(WrapScreen.new(self))
+		_: show_screen(CourtScreen.new(self))
+
+
+func _pages(pages: Array, last: String, after: Dictionary) -> void:
+	play(pages, last, func() -> void: send(after))
+
+
+func when() -> String:
+	if trial.jury.is_empty():
+		return trial.pre.when()
+	return "%s / %s" % [trial.court["day"], "PM" if trial.recessed else "AM"]
+
+
+func explain(term: String) -> void:
+	var words: Array = trial.rules["terms"][term]
+	note(words[0], words[1])
+
+
+# --- The Case File ---
+
+
+func open_file() -> void:
+	choose("Case File", func(_id: String) -> bool: return true, "", Callable())
+
+
+## Opens the Case File to look, or to choose something: `fits` says what may be chosen, `text` names the button and `picked` gets the card.
+func choose(title: String, fits: Callable, text: String, picked: Callable, extra: Array = [], start_at := "") -> void:
+	var file := CaseFile.new()
+	file.title = title
+	file.lines = ["%s / %s" % [trial.data["number"], trial.court["title"].to_upper()], "STATE V. %s" % trial.title_of(trial.defendant).to_upper(), "Charge: %s" % trial.charge_name()]
+	var groups := {"People": ["person"], "Evidence": ["evidence"], "Statements": ["statement"], "Records": ["record"], "Subjects": ["topic", "personal"], "In court": ["claim"]}
+	var all: Array = trial.case_file + trial.standing.keys()
+	for name_: String in groups:
+		var ids: Array = all.filter(func(id: String) -> bool: return trial.card(id)["kind"] in groups[name_] and fits.call(id))
+		if name_ == "Evidence":
+			ids.sort_custom(func(a: String, b: String) -> bool: return trial.inv.number(a) < trial.inv.number(b))
+		file.tabs.append({"name": name_, "ids": ids})
+		if name_ == "Statements":
+			# By speaker, with whoever is on the stand first.
+			var speakers: Array = [trial.witness]
+			for id: String in ids:
+				if trial.card(id)["by"] not in speakers:
+					speakers.append(trial.card(id)["by"])
+			var by_speaker := []
+			for who: String in speakers:
+				by_speaker.append_array(ids.filter(func(id: String) -> bool: return trial.card(id)["by"] == who))
+			file.tabs.back()["ids"] = by_speaker
+	file.entry = _entry
+	file.mark = func(id: String) -> String: return "no" if trial.broken.has(id) or trial.kept_out.has(id) or trial.taken_back(id) else "check" if trial.heard.has(id) or trial.standing.has(id) else ""
+	file.actions = func(id: String) -> Array:
+		return [{"text": text, "fill": Look.CORAL, "call": func() -> void:
+			close_sheet()
+			picked.call(id)}] if picked.is_valid() else []
+	var before: bool = trial.called.is_empty()
+	file.left_title = "The State's story so far" if before else "What the jury has heard"
+	file.left = _our_story() if before else _both_stories()
+	file.extra = extra.map(func(button: Dictionary) -> Dictionary: return {"text": button["text"], "call": func() -> void:
+		close_sheet()
+		button["call"].call()})
+	if not picked.is_valid() and trial.stage not in trial.pre.STAGES + ["selection", "openings", "plea"] and not trial.jury.is_empty():
+		file.extra.append({"text": "Openings again", "call": _replay})
+	if start_at != "":
+		for i in file.tabs.size():
+			if start_at in file.tabs[i]["ids"]:
+				file.show_tab(i, start_at)
+	else:
+		file.show_tab(2)
+	file.closed.connect(close_sheet)
+	open_sheet(file)
+
+
+func _replay() -> void:
+	replay(Pages.openings(trial) + (Pages.their_opening(trial) if trial.opened_late else []), "Back to court")
+
+
+func _entry(id: String) -> Dictionary:
+	var info: Dictionary = trial.card(id)
+	var notes := [trial.note(id)]
+	var words := trial.text_of(id)
+	if info["kind"] == "statement":
+		words = "\"%s\"" % info["text"]
+		notes.append("Said by %s." % trial.title_of(info["by"]))
+	if trial.is_item(id) and trial.can_bring("lab", id) and not trial.still_out(id):
+		notes.append("Dr. Voss can say what the lab found. A detective can only say where it was.")
+	if info["kind"] == "person":
+		var said: Array = trial.case_file.filter(func(other: String) -> bool: return trial.card(other).get("by", "") == id)
+		if not said.is_empty():
+			notes.append("What they've said: %s." % ", ".join(said.map(func(other: String) -> String: return trial.card(other)["title"])))
+	return {"kicker": {"person": "Person", "evidence": "Evidence", "statement": "Statement", "record": "Record", "claim": "Heard from the defense"}.get(info["kind"], "Subject"),
+		"title": info["title"], "from": trial.title_of(info["by"]) if info["kind"] == "statement" else "", "number": trial.inv.number(id), "panel": Pages.picture(trial, id), "text": words, "notes": notes}
+
+
+## What the player has put on the pad.
+func _our_story() -> Control:
+	var rows := Look.column([], 8)
+	for part: String in trial.rules["order"]:
+		var name_ := Look.label(trial.court["parts"][part]["name"].to_upper(), 19, Look.TITLE)
+		name_.custom_minimum_size.x = 130
+		rows.add_child(Look.row([name_, Look.wrapped("\n".join(trial.plan[part].map(func(piece: Dictionary) -> String:
+			return trial.card(piece["card"])["title"] + (" (%s)" % trial.title_of(piece["witness"]) if piece["witness"] != "" else ""))), 13)], 10))
+		rows.add_child(Look.line())
+	return Look.scroll(rows)
+
+
+## Both sides' stories as the jury has them, one part to a row.
+func _both_stories() -> Control:
+	var rows := Look.column([], 8)
+	var table := func(first: String, one: String, two: String, font: Font) -> HBoxContainer:
+		var name_ := Look.label(first, 19, Look.TITLE)
+		name_.custom_minimum_size.x = 118
+		var row := Look.row([name_], 10)
+		for text: String in [one, two]:
+			var cell := Look.wrapped(text, 13 if font == Look.TYPED else 18, font)
+			cell.size_flags_stretch_ratio = 1
+			row.add_child(cell)
+		return row
+	rows.add_child(table.call("", "THE STATE", "THE DEFENSE", Look.TITLE))
+	for part: String in trial.rules["order"]:
+		rows.add_child(Look.line())
+		var ours: Array = trial.heard.keys().filter(func(id: String) -> bool: return trial.part_of(id) == part and not trial.points_away(id))
+		var theirs: Array = trial.standing.keys().filter(func(id: String) -> bool: return trial.part_of(id) == part)
+		rows.add_child(table.call(trial.court["parts"][part]["name"].to_upper(), "\n".join(ours.map(func(id: String) -> String: return trial.card(id)["title"])),
+			"\n".join(theirs.map(func(id: String) -> String: return trial.card(id)["title"] + (" (fell apart)" if trial.broken.has(id) else ""))), Look.TYPED))
+	return Look.scroll(rows)

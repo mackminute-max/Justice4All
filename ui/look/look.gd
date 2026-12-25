@@ -1,0 +1,481 @@
+extends RefCounted
+## The look of the rebuilt game: colors, lettering and the small paper parts every screen is made of.
+## Every screen is laid out on a stage of 1280 by 720, and the whole stage scales. Text can be made larger from any screen.
+
+const PaperBox := preload("res://ui/look/paper_box.gd")
+
+const INK := Color("14111C")
+const PAPER := Color("FFFBF0")
+const TEAL := Color("75C3B3")
+const CORAL := Color("EE8189")
+const HOVER := Color("206170")  # whatever is being pointed at, and nothing else
+const GOLD := Color("F5B31B")
+const MARKER := Color("FFE814")  # numbered evidence markers, and nothing else
+const GRAY := Color("A9A6A1")  # where a picture is still missing
+
+const TITLE := preload("res://ui/fonts/barlow-condensed-italic.woff2")
+const TYPED := preload("res://ui/fonts/courier-prime-bold.woff2")
+
+const STAGE := Vector2(1280, 720)
+const SIZES := [1.0, 1.15, 1.3]
+
+static var text_scale := 1.0
+
+
+static func size(points: float) -> int:
+	return roundi(points * text_scale)
+
+
+static func theme() -> Theme:
+	var look := Theme.new()
+	look.default_font = TYPED
+	look.default_font_size = 15
+	for part: String in ["scroll", "scroll_focus"]:
+		look.set_stylebox(part, "VScrollBar", PaperBox.make(PAPER, 5, 0, 2))
+	for part: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
+		look.set_stylebox(part, "VScrollBar", PaperBox.make(INK, 5, 0, 0))
+	return look
+
+
+# --- Lettering ---
+
+
+static func label(text: String, points: float, font: Font = TYPED, color := INK) -> Label:
+	var node := Label.new()
+	node.text = text
+	node.add_theme_font_override("font", font)
+	node.add_theme_font_size_override("font_size", size(points))
+	node.add_theme_color_override("font_color", color)
+	node.add_theme_constant_override("line_spacing", 0)
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return node
+
+
+static func title(text: String, points: float, color := INK) -> Label:
+	return label(text.to_upper(), points, TITLE, color)
+
+
+static func wrapped(text: String, points: float, font: Font = TYPED, color := INK) -> Label:
+	var node := label(text, points, font, color)
+	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return node
+
+
+## Text for a box of a fixed size. It starts at the wanted size and shrinks only as far as it has to.
+static func fitted(text: String, points: float, box: Vector2, font: Font = TYPED, color := INK, center := false) -> Label:
+	var node := wrapped(text, points, font, color)
+	var now := size(points)
+	while now > 9 and font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, box.x, now).y > box.y:
+		now -= 1
+	node.add_theme_font_size_override("font_size", now)
+	node.custom_minimum_size = box
+	node.size = box
+	if center:
+		node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return node
+
+
+## How big a block of wrapped text will be, for balloons that grow with their words.
+static func measure(text: String, points: float, width: float, font: Font = TYPED) -> Vector2:
+	return font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, width, size(points))
+
+
+# --- Boxes ---
+
+
+static func box(content: Control, fill := PAPER, padding := 12.0, shadow := 5.0, border := 3.0) -> PanelContainer:
+	var node := PanelContainer.new()
+	node.add_theme_stylebox_override("panel", PaperBox.make(fill, padding, shadow, border))
+	if content != null:
+		node.add_child(content)
+	return node
+
+
+static func button(text: String, action: Callable, fill := PAPER, points := 20.0, font: Font = TITLE) -> Button:
+	var node := Button.new()
+	node.text = text.to_upper() if font == TITLE else text
+	node.add_theme_font_override("font", font)
+	node.add_theme_font_size_override("font_size", size(points))
+	dress(node, fill)
+	node.pressed.connect(action)
+	return node
+
+
+## Ink on flat color in every state. Pointing at a button turns it dark with light lettering, and pressing it moves it into its shadow. The line around it never changes.
+static func dress(node: Button, fill: Color, shadow := 4.0, padding := 11.0) -> void:
+	for state: String in ["font_color", "font_focus_color", "icon_normal_color"]:
+		node.add_theme_color_override(state, INK)
+	for state: String in ["font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		node.add_theme_color_override(state, PAPER)
+	node.add_theme_color_override("font_disabled_color", Color("7A7570"))
+	node.add_theme_stylebox_override("normal", PaperBox.make(fill, padding, shadow, 3))
+	node.add_theme_stylebox_override("hover", PaperBox.make(HOVER, padding, shadow, 3))
+	node.add_theme_stylebox_override("pressed", PaperBox.make(HOVER, padding, shadow, 3, shadow * 0.7))
+	node.add_theme_stylebox_override("hover_pressed", PaperBox.make(HOVER, padding, shadow, 3, shadow * 0.7))
+	node.add_theme_stylebox_override("disabled", PaperBox.make(Color("DDD8CE"), padding, 0, 3))
+	node.add_theme_stylebox_override("focus", _keys(PaperBox.make(HOVER, padding, shadow, 3)))
+	if not node.has_meta("dressed"):
+		node.set_meta("dressed", true)
+		node.set_meta("light", false)
+		node.draw.connect(_letter.bind(node))
+
+
+## Lettering and symbols on a button go light while it's dark. A button is redrawn whenever that changes.
+static func _letter(node: Button) -> void:
+	var by_keys: bool = PaperBox.by_keys and node.has_focus()
+	var light: bool = not node.disabled and (by_keys or node.get_draw_mode() in [BaseButton.DRAW_HOVER, BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED])
+	if light == node.get_meta("light"):
+		return
+	node.set_meta("light", light)
+	node.add_theme_color_override.call_deferred("font_focus_color", PAPER if by_keys else INK)
+	_recolor(node, PAPER if light else INK)
+
+
+## Portraits, pictures, markers and signs are pieces of paper of their own, and keep their ink.
+static func _recolor(under: Node, color: Color) -> void:
+	for child in under.get_children():
+		if child is PanelContainer or child is Control and child.clip_contents and child is not Label:
+			continue
+		if child is Label:
+			child.add_theme_color_override("font_color", color)
+		elif child is ColorRect:
+			child.color = color
+		elif child.has_meta("ink"):
+			child.set_meta("ink", color)
+			child.queue_redraw()
+		_recolor(child, color)
+
+
+## Something in a picture that can be pressed. Pointing at it washes it dark, and the picture shows through.
+static func hotspot(title_: String, action: Callable, chosen := false) -> Button:
+	var node := Button.new()
+	node.accessibility_name = title_
+	var wash := func(color: Color) -> StyleBox: return PaperBox.make(Color(color, 0.5), 0, 0, 0)
+	node.add_theme_stylebox_override("normal", wash.call(TEAL) if chosen else StyleBoxEmpty.new())
+	for state: String in ["hover", "pressed", "hover_pressed"]:
+		node.add_theme_stylebox_override(state, wash.call(HOVER))
+	node.add_theme_stylebox_override("focus", _keys(wash.call(HOVER)))
+	node.pressed.connect(action)
+	return node
+
+
+static func _keys(paper: StyleBox) -> StyleBox:
+	paper.for_keys = true
+	return paper
+
+
+## A whole piece of paper that can be pressed.
+static func card(content: Control, action: Callable, fill := PAPER, padding := 9.0, enabled := true) -> Button:
+	var node := Button.new()
+	dress(node, fill, 3, padding)
+	node.disabled = not enabled
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, int(padding))
+	node.add_child(content)
+	var fit := func() -> void: node.custom_minimum_size.y = maxf(node.get_meta("least", 0.0), content.get_combined_minimum_size().y + padding * 2)
+	content.minimum_size_changed.connect(fit)
+	content.resized.connect(fit)
+	fit.call()
+	if action.is_valid():
+		node.pressed.connect(action)
+	return node
+
+
+static func column(children: Array = [], gap := 8) -> VBoxContainer:
+	var node := VBoxContainer.new()
+	node.add_theme_constant_override("separation", gap)
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child: Control in children:
+		node.add_child(child)
+	return node
+
+
+static func row(children: Array = [], gap := 10) -> HBoxContainer:
+	var node := HBoxContainer.new()
+	node.add_theme_constant_override("separation", gap)
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child: Control in children:
+		node.add_child(child)
+	return node
+
+
+static func scroll(content: Control) -> ScrollContainer:
+	var node := ScrollContainer.new()
+	node.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	node.follow_focus = true
+	node.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var margin := MarginContainer.new()
+	for side: String in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 7)
+	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	margin.mouse_filter = Control.MOUSE_FILTER_PASS
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	margin.add_child(content)
+	node.add_child(margin)
+	return node
+
+
+static func place(node: Control, x: float, y: float, w := -1.0, h := -1.0) -> Control:
+	node.position = Vector2(x, y)
+	if w >= 0:
+		node.custom_minimum_size = Vector2(w, maxf(h, 0))
+		node.size = Vector2(w, maxf(h, 0))
+	return node
+
+
+## Gives something the keyboard once the screen it's on is really showing.
+static func focus(node: Control) -> void:
+	if Engine.get_main_loop() is not SceneTree:
+		return
+	var id := node.get_instance_id()
+	(Engine.get_main_loop() as SceneTree).process_frame.connect(func() -> void:
+		var found := instance_from_id(id) as Control
+		if found != null and found.is_visible_in_tree() and found.get_focus_mode_with_override() != Control.FOCUS_NONE:
+			found.grab_focus(), CONNECT_ONE_SHOT)
+
+
+static func line() -> ColorRect:
+	var node := ColorRect.new()
+	node.color = INK
+	node.custom_minimum_size.y = 2
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return node
+
+
+# --- The paper signs every screen shares ---
+
+
+static func title_card(name_: String, unit: String, when: String, bar := TEAL) -> Control:
+	var node := box(null, PAPER, 0)
+	place(node, 16, 14, 256, 116)
+	var inside := Control.new()
+	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.add_child(inside)
+	inside.add_child(place(_exactly(name_.to_upper(), 36, 224, TITLE), 16, 5))
+	var strip := box(null, bar, 0, 0, 2)
+	inside.add_child(place(strip, 16, 50, 224, 32))
+	inside.add_child(place(_exactly(unit.to_upper(), 24, 212, TITLE), 23, 50))
+	inside.add_child(place(_exactly(when.to_upper(), 15.5, 224, TYPED), 16, 89))
+	return node
+
+
+## Signs keep their size when the text is made larger, and shrink to fit a long name.
+static func _exactly(text: String, points: float, width: float, font: Font) -> Label:
+	var node := label(text, points, font)
+	var now := points
+	while now > 9 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(now)).x > width:
+		now -= 1
+	node.add_theme_font_size_override("font_size", int(now))
+	return node
+
+
+static func sign_button(text: String, icon: String, action: Callable, fill: Color, right: float) -> Button:
+	var node := button("", action, fill, 28)
+	var words := _exactly(text.to_upper(), 28, 300, TITLE)
+	var inside := row([symbol(icon, 24), words], 9)
+	inside.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 12)
+	inside.offset_top = 0
+	inside.offset_bottom = -2
+	node.add_child(inside)
+	var wide := TITLE.get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x + 24 + 9 + 26
+	return place(node, STAGE.x - right - wide, 15, wide, 49) as Button
+
+
+## Small ink drawings for buttons and marks.
+static func symbol(kind: String, side := 22.0, color := INK) -> Control:
+	var node := Control.new()
+	node.custom_minimum_size = Vector2(side, side)
+	node.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.set_meta("ink", color)
+	node.draw.connect(func() -> void: _ink(node, kind, side / 24.0, node.get_meta("ink")))
+	return node
+
+
+static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
+	var stroke := func(points: Array) -> void: on.draw_polyline(PackedVector2Array(points.map(func(p: Array) -> Vector2: return Vector2(p[0], p[1]) * k)), color, 2.6 * k, true)
+	match kind:
+		"file":
+			stroke.call([[2, 21], [2, 4], [9, 4], [12, 8], [22, 8], [22, 21], [2, 21]])
+			stroke.call([[2, 11], [22, 11]])
+		"clock":
+			on.draw_arc(Vector2(12, 12) * k, 9.5 * k, 0, TAU, 32, color, 2.6 * k, true)
+			stroke.call([[12, 6.5], [12, 12], [16, 12]])
+		"done", "check": stroke.call([[3, 13], [9, 19], [21, 5]])
+		"stop", "no":
+			stroke.call([[5, 5], [19, 19]])
+			stroke.call([[19, 5], [5, 19]])
+		"next": stroke.call([[7, 4], [16, 12], [7, 20]])
+		"back": stroke.call([[16, 4], [7, 12], [16, 20]])
+		"up": stroke.call([[4, 15], [12, 7], [20, 15]])
+		"down": stroke.call([[4, 8], [12, 16], [20, 8]])
+		"letters":
+			stroke.call([[2, 20], [8, 4], [14, 20]])
+			stroke.call([[4.5, 14], [11.5, 14]])
+			stroke.call([[15, 20], [18.5, 11], [22, 20]])
+		"talk": stroke.call([[3, 4], [21, 4], [21, 16], [11, 16], [6, 21], [6, 16], [3, 16], [3, 4]])
+		"pin":
+			on.draw_circle(Vector2(12, 8) * k, 5.5 * k, color)
+			stroke.call([[12, 12], [12, 22]])
+		"confront":
+			stroke.call([[3, 3], [16, 3], [21, 8], [21, 21], [3, 21], [3, 3]])
+			stroke.call([[12, 8], [12, 14]])
+			on.draw_circle(Vector2(12, 17.5) * k, 1.6 * k, color)
+		"bluff":
+			stroke.call([[3, 6], [12, 6], [12, 21], [3, 21], [3, 6]])
+			stroke.call([[12, 8], [12, 3], [21, 3], [21, 18], [12, 18]])
+		"intimidate":
+			stroke.call([[12, 3], [22, 21], [2, 21], [12, 3]])
+			stroke.call([[12, 9], [12, 14.5]])
+			on.draw_circle(Vector2(12, 17.8) * k, 1.5 * k, color)
+		"small":
+			stroke.call([[4, 8], [4, 19], [16, 19], [16, 8], [4, 8]])
+			stroke.call([[16, 10], [21, 10], [21, 16], [16, 16]])
+		"star":
+			var points := PackedVector2Array()
+			for i in 10:
+				points.append(Vector2(12, 12.5) * k + Vector2.UP.rotated(i * TAU / 10) * (10.5 if i % 2 == 0 else 4.5) * k)
+			on.draw_colored_polygon(points, color)
+
+
+## The yellow clipboard with a title and something on it. "tall" is how much of the page can be seen.
+static func clipboard(title_: String, content: Control, area: Vector2, tall: float) -> Control:
+	var node := Control.new()
+	node.custom_minimum_size = area
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var back := TextureRect.new()
+	back.texture = texture("res://art/interface/clipboard.png")
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.add_child(place(back, 0, 0, area.x, area.y))
+	var k := area.x / 340.0
+	node.add_child(place(title(title_, 25 / text_scale), 36 * k, 78 * k))
+	node.add_child(place(scroll(content), 24 * k, 78 * k + 32, area.x - 46 * k, tall))
+	return node
+
+
+## A yellow evidence marker with its number.
+static func marker(number: int, side := 26.0) -> Control:
+	var node := box(null, MARKER, 0, 0, 2)
+	node.custom_minimum_size = Vector2(side, side)
+	node.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	node.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var text := label(str(number), side * 0.72 / text_scale, TITLE)
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	node.add_child(text)
+	return node
+
+
+## Six dots, some of them filled.
+static func dots(filled: int, most := 6, side := 15.0) -> Control:
+	var node := Control.new()
+	node.custom_minimum_size = Vector2(most * (side + 4), side)
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.draw.connect(func() -> void:
+		for i in most:
+			var at := Vector2(side / 2 + i * (side + 4), side / 2)
+			node.draw_circle(at, side / 2, INK)
+			if i >= filled:
+				node.draw_circle(at, side / 2 - 2.5, PAPER))
+	return node
+
+
+## What somebody says out loud. The tail points at the speaker.
+static func balloon(text: String, width: float, tail := Vector2(-1, 0), points := 17.0, tallest := 260.0) -> Control:
+	var inner := width - 36
+	var tall := minf(measure(text, points, inner).y + 4, tallest)
+	var node := box(null, PAPER, 0)
+	node.custom_minimum_size = Vector2(width, tall + 28)
+	node.size = node.custom_minimum_size
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var inside := Control.new()
+	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.add_child(inside)
+	inside.add_child(place(fitted(text, points, Vector2(inner, tall)), 18, 14))
+	var point := Control.new()
+	point.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	point.draw.connect(func() -> void:
+		var tip := PackedVector2Array([Vector2(3, 26), Vector2(-26, 48), Vector2(3, 54)])
+		if tail.x > 0:
+			tip = PackedVector2Array([Vector2(width - 3, 26), Vector2(width + 26, 48), Vector2(width - 3, 54)])
+		elif tail.y > 0:
+			tip = PackedVector2Array([Vector2(40, tall + 25), Vector2(54, tall + 54), Vector2(68, tall + 25)])
+		point.draw_colored_polygon(tip, PAPER)
+		point.draw_polyline(tip, INK, 3, true))
+	inside.add_child(point)
+	return node
+
+
+# --- Pictures. A missing one is a gray box that says what belongs there. ---
+
+
+static func texture(path: String) -> Texture2D:
+	return load(path) if ResourceLoader.exists(path) else null
+
+
+static func picture(image: Texture2D, missing: String, area: Vector2, crop := Rect2(0, 0, 1, 1), share := 1.0) -> Control:
+	var node := Control.new()
+	node.custom_minimum_size = area
+	node.size = area
+	node.clip_contents = true
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if image == null:
+		var gray := ColorRect.new()
+		gray.color = GRAY
+		gray.size = area
+		gray.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		node.add_child(gray)
+		var edge := Vector2(10, 8) if area.x >= 64 else Vector2(1, 1)
+		node.add_child(place(fitted(missing, 14, Vector2(area.x, area.y * share) - edge * 2, TYPED, INK, true), edge.x, edge.y))
+		return node
+	var show_ := TextureRect.new()
+	show_.texture = image
+	show_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	show_.stretch_mode = TextureRect.STRETCH_SCALE
+	show_.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	show_.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Cover the area with the crop, keeping its middle in the middle.
+	var from := image.get_size() * crop.size
+	var scale_ := maxf(area.x / from.x, area.y / from.y)
+	show_.size = image.get_size() * scale_
+	show_.position = (area / 2 - image.get_size() * (crop.position + crop.size / 2) * scale_).clamp(area - show_.size, Vector2.ZERO)
+	node.add_child(show_)
+	return node
+
+
+static func portrait(id: String, expression: String, name_: String, area: Vector2) -> Control:
+	var image := texture("res://art/people/%s_%s.png" % [id, expression])
+	if image == null:
+		image = texture("res://art/people/%s_calm.png" % id)
+	var missing := "%s\n%s" % [name_, expression] if area.x >= 110 else name_ if area.x >= 70 else "".join(Array(name_.split(" ")).map(func(part: String) -> String: return part.left(1)))
+	var frame := box(null, PAPER, 0, 4 if area.x >= 70 else 0)
+	frame.custom_minimum_size = area
+	frame.size = area
+	frame.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var inside := Control.new()
+	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.add_child(place(picture(image, missing, area - Vector2(6, 6), Rect2(0, 0, 1, 0.8)), 3, 3))
+	frame.add_child(inside)
+	return frame
+
+
+## A picture that fills the stage behind everything else.
+static func backdrop(path: String, missing: String) -> Control:
+	var image := texture(path)
+	if image != null:
+		return picture(image, "", STAGE)
+	var node := ColorRect.new()
+	node.color = GRAY
+	node.size = STAGE
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.add_child(place(fitted(missing, 13, Vector2(330, 60), TYPED, INK, true), 300, 14))
+	return node

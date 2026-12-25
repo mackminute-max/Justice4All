@@ -1,0 +1,431 @@
+extends "res://ui/look/table.gd"
+## Runs one investigation on the screen, from the crime to the arrest: what is showing, the Case File, and the save.
+
+const Affidavit := preload("res://src/investigation/affidavit.gd")
+const AffidavitSheet := preload("res://ui/case/affidavit_sheet.gd")
+const BoardSide := preload("res://ui/case/board_side.gd")
+const CaseFile := preload("res://ui/look/case_file.gd")
+const Catalog := preload("res://src/io/catalog.gd")
+const EndScreen := preload("res://ui/case/end_screen.gd")
+const HubScreen := preload("res://ui/case/hub_screen.gd")
+const Investigation := preload("res://src/investigation/investigation.gd")
+const Linked := preload("res://ui/look/linked.gd")
+const Pages := preload("res://ui/case/pages.gd")
+const PhotoSheet := preload("res://ui/case/photo_sheet.gd")
+const ReportScreen := preload("res://ui/case/report_screen.gd")
+const SceneScreen := preload("res://ui/case/scene_screen.gd")
+const TalkScreen := preload("res://ui/case/talk_screen.gd")
+
+const CASE := "starlite"
+const TABS := {"People": ["person"], "Places": [], "Evidence": ["evidence"], "Statements": ["statement"], "Records": ["record"], "Subjects": ["topic", "personal"]}
+
+signal to_court(investigation: RefCounted)
+
+var inv: Investigation  # null until two detectives have been chosen
+var data: Dictionary
+var saves := SafeSave.new(CASE)
+## What the player has open and has already seen. Saved with the case, and never read by the rules.
+var view := {}
+var _queue: Array = []  # comic pages still to play, each {pages, last}
+var _tying := {}  # {card, to}: something being pinned to the board
+
+
+func has_save() -> bool:
+	return saves.exists()
+
+
+func start() -> void:
+	data = Investigation.load_case(CASE)
+	inv = null
+	view = _fresh()
+	play(Pages.intro(data), "Read the report", func() -> void: show_screen(ReportScreen.new(self)))
+
+
+static func _fresh() -> Dictionary:
+	return {"who": "", "area": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "leads": {}, "finds": {}}
+
+
+## The case begins when two detectives have been picked.
+func send_out(detectives: Array) -> void:
+	inv = Investigation.new({"case": CASE, "detectives": detectives, "seed": randi() % 100000})
+	view["who"] = detectives[0]
+	view["area"] = data["scene"]["areas"].keys()[0]
+	for id: String in inv.case_file:
+		view["read"][id] = true
+	save()
+	_queue = [{"pages": Pages.arrival(inv), "last": "Go in"}]
+	refresh()
+
+
+func resume() -> bool:
+	var found: Variant = saves.read(func(saved: Variant) -> Variant:
+		if saved is not Dictionary or not saved.has("commands") or not saved.has("setup"):
+			return null
+		var whole: Dictionary = Catalog.integers(saved)
+		var game: Variant = Investigation.restore(whole)
+		if game != null:
+			view = _fresh().merged(whole.get("view", {}), true)
+		return game)
+	if found == null:
+		saves.clear()
+		return false
+	inv = found
+	data = inv.data
+	_queue = []
+	refresh()
+	return true
+
+
+func save() -> void:
+	saves.write(inv.to_save().merged({"view": view}))
+
+
+## Sends a command and saves. A second click on the same button carries the same count and is refused.
+func send(command: Dictionary, stay := false) -> bool:
+	var before := {"phase": inv.phase, "block": inv.block, "commands": inv.commands.size()}
+	command["at"] = inv.commands.size()
+	var error := inv.dispatch(command)
+	if error != "":
+		note("Not now", error.left(1).to_upper() + error.substr(1) + ".")
+		return false
+	_after(command, before)
+	save()
+	if not stay or not _queue.is_empty():
+		refresh()
+	return true
+
+
+## Lines up the comic pages a command has earned.
+func _after(command: Dictionary, before: Dictionary) -> void:
+	match command["type"]:
+		"release": _queue.append({"pages": Pages.release(), "last": "Proceed"})
+		"go":
+			view["who"] = inv.talks.keys()[0]
+			view["topic"] = ""
+			if inv.custody:
+				_queue.append({"pages": Pages.interrogation(inv, inv.talks.values()[0]), "last": "Sit down"})
+		"end_talk": _end_of_talk(command["person"])
+		"submit":
+			var last: Dictionary = inv.submitted.back()
+			if last["approved"]:
+				_queue.append({"pages": Pages.warrant(inv, last["place"]) if last["kind"] == "search" else Pages.arrest(inv), "last": "Go in" if last["kind"] == "search" else "Close the folder"})
+	if inv.phase == "over":
+		if inv.ending["arrested"] == "":
+			_queue.append({"pages": Pages.unsolved(inv), "last": "Proceed"})
+	elif inv.block != before["block"]:
+		view["open"] = ""
+		_queue.append({"pages": Pages.shift(inv), "last": "Proceed"})
+
+
+## What somebody said, drawn. Told again only if a part of it is new.
+func _end_of_talk(person: String) -> void:
+	var state: Dictionary = inv.people[person]
+	var here: Array = state["log"].filter(func(entry: Dictionary) -> bool: return entry["block"] == inv.block)
+	if state["flags"].has("confessed") and not view["versions"].has("tape:" + person):
+		view["versions"]["tape:" + person] = true
+		_queue.append({"pages": Pages.admission(inv, person), "last": "Proceed"})
+	if state["lawyer"] and not here.is_empty():
+		_queue.append({"pages": Pages.wants_lawyer(inv, person), "last": "Proceed"})
+	var seen: Array = view["versions"].get(person, [])
+	var story := Pages.story(inv, person)
+	var fresh: Array = story.filter(func(entry: Array) -> bool: return entry[0] not in seen)
+	if not fresh.is_empty():
+		_queue.append({"pages": Pages.version(inv, fresh if not seen.is_empty() else story, not seen.is_empty()), "last": "Proceed"})
+		view["versions"][person] = seen + fresh.map(func(entry: Array) -> String: return entry[0])
+
+
+func refresh() -> void:
+	if not _queue.is_empty():
+		var next: Dictionary = _queue.pop_front()
+		play(next["pages"], next["last"], refresh)
+		return
+	match inv.phase:
+		"briefing": show_screen(SceneScreen.new(self))
+		"scene":
+			if inv.roles.get(view["who"], "") == "canvass" and inv.talks.has(view["who"]):
+				show_screen(TalkScreen.new(self))
+			else:
+				show_screen(SceneScreen.new(self))
+		"talk":
+			if not inv.talks.has(view["who"]) or inv.talks[view["who"]] in inv.closed:
+				for by: String in inv.talks:
+					if inv.talks[by] not in inv.closed:
+						view["who"] = by
+						view["topic"] = ""
+			show_screen(TalkScreen.new(self))
+		"desk": show_screen(HubScreen.new(self))
+		"over": show_screen(EndScreen.new(self))
+
+
+# --- Names and words ---
+
+
+func when() -> String:
+	var parts := inv.time_name().split(" ")
+	return "%s / %s" % [parts[0], {"morning": "AM", "afternoon": "PM"}.get(parts[1], "Night")]
+
+
+func first_name(by: String) -> String:
+	return str(inv.detective(by)["name"]).get_slice(" ", 0)
+
+
+func title_of(id: String) -> String:
+	if inv.data["places"].has(id):
+		return inv.data["places"][id]["name"]
+	if inv.rules["detectives"].has(id):
+		return inv.detective(id)["name"]
+	return inv.card(id)["title"]
+
+
+func explain(term: String) -> void:
+	var words: Array = _rules()["terms"][term]
+	note(words[0], words[1])
+
+
+func _rules() -> Dictionary:
+	return inv.rules if inv != null else Catalog.load_json("res://data/investigation/rules.json")
+
+
+## Text with its known names and terms underlined. Only names that are already in the file.
+func linked(text: String, points: float, except := "") -> Control:
+	var links := {}
+	for term: String in _rules()["terms"]:
+		links[term] = "term:" + term
+	var known: Array = inv.topics() if inv != null else data["start"]
+	for id: String in known:
+		if data["cards"][id]["kind"] == "person" and id != except:
+			links[str(data["cards"][id]["title"]).to_lower()] = id
+	for id: String in data["places"]:
+		if id != except and (inv != null and id in inv.places or data["places"][id].get("known", false)):
+			links[str(data["places"][id]["name"]).to_lower()] = id
+	return Linked.make(text, points, links, peek)
+
+
+## Explains a name or a term where it stands.
+func peek(id: String) -> void:
+	if id.begins_with("term:"):
+		explain(id.trim_prefix("term:"))
+	elif inv == null:
+		var info: Dictionary = data["places"].get(id, data["cards"].get(id, {}))
+		note(info.get("name", info.get("title", "")), info["text"])
+	else:
+		note(title_of(id), inv.data["places"][id]["text"] if inv.data["places"].has(id) else inv.text_of(id), [{"text": "Open in the Case File", "fill": Look.TEAL, "call": file_at.bind(id)}])
+
+
+# --- The Case File ---
+
+
+func open_file() -> void:
+	if inv == null:
+		note("Case File", "It's empty until somebody goes to the scene.")
+		return
+	file_at(view.get("page", ""))
+
+
+func file_at(id: String) -> void:
+	var file := _file("Case File", func(_id: String) -> bool: return true, id)
+	file.actions = _actions
+	file.left_title = "The board"
+	file.left = BoardSide.new(self, id)
+	if inv.phase == "desk":
+		file.close_text = "Back to work"
+	open_sheet(file)
+
+
+## Opens the Case File to choose something. `fits` says what may be chosen, `text` names the button and `picked` gets the card.
+func choose(title: String, fits: Callable, text: String, picked: Callable, start_at := "") -> void:
+	var file := _file(title, fits, start_at)
+	file.actions = func(id: String) -> Array:
+		return [{"text": text, "fill": Look.CORAL, "call": func() -> void:
+			close_sheet()
+			picked.call(id)}]
+	file.left_title = "The board"
+	file.left = BoardSide.new(self, "")
+	open_sheet(file)
+
+
+func _file(title: String, fits: Callable, start_at: String) -> CaseFile:
+	var file := CaseFile.new()
+	file.title = title
+	file.lines = ["%s / %s" % [inv.data["number"], inv.data["title"].to_upper()], "%s. %s" % [inv.time_name(), _left()], "Detectives %s" % " and ".join(inv.setup["detectives"].map(func(by: String) -> String: return title_of(by).get_slice(" ", 1)))]
+	for name_: String in TABS:
+		var ids: Array = inv.topics().filter(func(id: String) -> bool: return inv.card(id)["kind"] in TABS[name_] and fits.call(id))
+		match name_:
+			"Places": ids = inv.places.filter(fits)
+			"Evidence": ids.sort_custom(func(a: String, b: String) -> bool: return _rank(a) < _rank(b))
+			"Statements": ids = _by_speaker(ids)
+		file.tabs.append({"name": name_, "ids": ids})
+	file.entry = _entry
+	file.words = func(id: String, text: String) -> Control: return linked(text, 15, id)
+	file.opened = func(id: String) -> void:
+		view["page"] = id
+		view["read"][id] = true
+	file.mark = _mark
+	file.show_tab(0)
+	for i in file.tabs.size():
+		if start_at in file.tabs[i]["ids"]:
+			file.show_tab(i, start_at)
+	file.closed.connect(func() -> void:
+		_tying = {}
+		close_sheet()
+		if screen.has_method("_build"):
+			screen._build())
+	return file
+
+
+## Marked things in the order of their numbers, then the rest as they came in.
+func _rank(id: String) -> int:
+	return inv.number(id) if inv.number(id) > 0 else 100 + inv.topics().find(id)
+
+
+func _by_speaker(ids: Array) -> Array:
+	var speakers := []
+	for id: String in ids:
+		if inv.card(id)["by"] not in speakers:
+			speakers.append(inv.card(id)["by"])
+	var out := []
+	for who: String in speakers:
+		out.append_array(ids.filter(func(id: String) -> bool: return inv.card(id)["by"] == who))
+	return out
+
+
+func _left() -> String:
+	var left := inv.blocks_left()
+	return "No time left." if left <= 0 else "%d half day%s left." % [left, "" if left == 1 else "s"]
+
+
+func taken_back(id: String) -> bool:
+	return not inv.data["places"].has(id) and inv.card(id)["kind"] == "statement" and (inv.replaced.has(id) or id in inv.people.get(inv.card(id)["by"], {}).get("broken", []))
+
+
+func _mark(id: String) -> String:
+	if not view["read"].has(id) and not inv.data["places"].has(id):
+		return "star"
+	if taken_back(id):
+		return "no"
+	if id in inv.waiting_at_lab() or inv.requests.any(func(entry: Dictionary) -> bool: return entry["card"] == id):
+		return "clock"
+	return "pin" if inv.on_board(view["board"], id) or inv.boards[view["board"]]["subject"] == id else ""
+
+
+func _entry(id: String) -> Dictionary:
+	if inv.data["places"].has(id):
+		return {"kicker": "Place", "title": title_of(id), "text": inv.data["places"][id]["text"], "notes": ["To ask for a search, tie something on the board to this place."] if inv.data["places"][id]["search"] else []}
+	var info := inv.card(id)
+	var notes := []
+	var words := inv.text_of(id)
+	var from := ""
+	var panel := {}
+	match info["kind"]:
+		"person":
+			panel = {"person": [id, inv.expression(id)], "see": "%s\n%s" % [info["title"], inv.expression(id)]}
+			var said: Array = inv.case_file.filter(func(other: String) -> bool: return inv.card(other).get("by", "") == id)
+			if not said.is_empty():
+				notes.append("What they've said: %s." % ", ".join(said.map(func(other: String) -> String: return inv.card(other)["title"])))
+			if inv.told.has(id):
+				notes.append("What you've shown or told them: %s." % ", ".join(inv.told[id].map(func(entry: Dictionary) -> String: return inv.card(entry["card"])["title"] + (" (a bluff)" if entry["claimed"] else ""))))
+			if id in inv.court["witnesses"]:
+				notes.append("On the witness list.")
+			if inv.people.get(id, {}).get("lawyer", false):
+				notes.append("Has asked for a lawyer. No more questions.")
+		"statement":
+			from = title_of(info["by"])
+			words = "\"%s\"" % info["text"]
+			notes.append_array(_wording(id))
+		"evidence":
+			if inv.is_item(id):
+				panel = {"prop": id.trim_prefix("i_"), "color": "FFFBF0", "see": info["title"]}
+				if id in inv.waiting_at_lab():
+					notes.append("The lab has it.")
+				elif not inv.released:
+					notes.append("It has a marker." if inv.marked.has(id) else "It has no marker. If the scene is released like this, it stays behind.")
+	return {"kicker": {"person": "Person", "evidence": "Evidence", "statement": "Statement", "record": "Record", "personal": "Something personal"}.get(info["kind"], "Subject"),
+		"title": info["title"], "from": from, "number": inv.number(id), "panel": panel, "text": words, "notes": notes}
+
+
+## Who asked, when, what this person had been shown by then, and what became of the statement.
+func _wording(id: String) -> Array:
+	var notes := []
+	var first: Dictionary = inv.first_words.get(id, {})
+	if first.is_empty():
+		notes.append("Said by %s." % title_of(inv.card(id)["by"]))
+	else:
+		notes.append("Said by %s to %s, %s." % [title_of(inv.card(id)["by"]), title_of(first["by"]), inv.data["times"][first["block"]]])
+		if not first["shown"].is_empty():
+			notes.append("Before saying it, they had been shown or told: %s." % ", ".join(first["shown"].map(func(card: String) -> String: return title_of(card))))
+	if inv.replaced.has(id):
+		notes.append("Changed later to: \"%s\" Both stay on file." % inv.card(inv.replaced[id])["text"])
+	elif taken_back(id):
+		notes.append("They've taken this back. It stays on file.")
+	for older: String in inv.replaced:
+		if inv.replaced[older] == id:
+			notes.append("Before that, they said: \"%s\"" % inv.card(older)["text"])
+	return notes
+
+
+## What can be done with a page of the Case File.
+func _actions(id: String) -> Array:
+	var out := []
+	var place: bool = inv.data["places"].has(id)
+	var kind: String = "place" if place else inv.card(id)["kind"]
+	if place and id == inv.data["scene"]["place"]:
+		out.append({"text": "Scene photos", "call": func() -> void: open_sheet(PhotoSheet.new(self, file_at.bind(id)))})
+	if kind == "person" and inv.phase == "desk" and inv.blocks_left() > 0 and id in inv.reachable():
+		out.append({"text": "Go and talk", "fill": Look.PAPER, "call": func() -> void:
+			view["open"] = "go"
+			view["plan"] = {}
+			for by: String in inv.setup["detectives"]:
+				view["plan"][by] = id
+			show_screen(HubScreen.new(self))})
+	if kind == "person" and not Pages.story(inv, id).is_empty():
+		out.append({"text": "See their version", "call": func() -> void: replay(Pages.version(inv, Pages.story(inv, id), false), "Back to the file", file_at.bind(id))})
+	if kind == "statement":
+		var now: String = inv.stances.get(id, "")
+		for value: String in ["believed", "doubted", "contradicted"]:
+			out.append({"text": {"believed": "I believe it", "doubted": "I doubt it", "contradicted": "It's contradicted"}[value], "fill": Look.TEAL if value == now else Look.PAPER,
+				"call": func() -> void: file_send({"type": "stance", "statement": id, "value": "" if value == now else value}, id)})
+	if inv.phase != "desk":
+		return out
+	if kind in ["person", "statement"] and inv.blocks_left() > 0:
+		if inv.requested.has(id):
+			var waiting: bool = inv.requests.any(func(entry: Dictionary) -> bool: return entry["card"] == id)
+			if waiting:
+				out.append_array(favor("records", id, file_at.bind(id)))
+			else:
+				out.append({"text": "Ask Records", "why": "Records has answered."})
+		else:
+			out.append({"text": "Ask Records", "call": func() -> void: file_send({"type": "records", "card": id}, id), "why": "" if inv.requests_left > 0 else "Records takes two requests a day."})
+	if id in inv.waiting_at_lab():
+		out.append_array(favor("lab", id, file_at.bind(id)))
+	if place or kind == "topic":
+		return out
+	var board: Dictionary = inv.boards[view["board"]]
+	if id != board["subject"]:
+		out.append({"text": "Pin to the board", "fill": Look.CORAL, "call": func() -> void:
+			_tying = {"card": id}
+			file_at(id)})
+		if kind == "person" and not inv.on_board(view["board"], id):
+			out.append({"text": "Make them the subject", "call": func() -> void: file_send({"type": "board_subject", "board": view["board"], "subject": id}, id)})
+	for entry: Dictionary in board["pins"]:
+		if entry["card"] == id:
+			out.append({"text": "Take down: %s" % inv.rules["relations"][entry["rel"]]["name"], "fill": Look.PAPER, "call": func() -> void: file_send({"type": "unpin", "board": view["board"], "card": id, "to": entry["to"]}, id)})
+	return out
+
+
+## Sends something from inside the Case File, and opens the same page again.
+func file_send(command: Dictionary, id: String) -> void:
+	if send(command, true):
+		file_at(id)
+
+
+## The button that spends a favor, if one can help.
+func favor(desk: String, id: String, after: Callable) -> Array:
+	for entry: Dictionary in inv.lab + inv.requests:
+		if entry.get("item", entry.get("card")) == id and entry.has("favor"):
+			return [{"text": "Call in a favor", "why": "They've promised it for the next half day."}]
+	var why := inv.favor_problem(desk)
+	return [{"text": "Call in a favor", "why": "" if why == "" else why.left(1).to_upper() + why.substr(1) + ".", "call": func() -> void:
+		note("Use a favor?", "%s comes back in the next half day. The District has %d favor%s left, and the next case may need them more." % [title_of(id), inv.favors, "" if inv.favors == 1 else "s"],
+			[{"text": "Make the call", "call": func() -> void:
+				if send({"type": "favor", "desk": desk, "card": id}, true):
+					after.call()}])}]
