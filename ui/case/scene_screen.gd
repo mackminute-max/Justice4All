@@ -170,7 +170,8 @@ func _choose_person() -> void:
 	host.signs(self, "Release the scene", func() -> void:
 		_leaving = true
 		_build(), "done")
-	add_child(Look.place(Look.box(Look.wrapped("WHO DOES %s TALK TO?" % host.first_name(view["who"]).to_upper(), 24 / Look.text_scale, Look.TITLE), Look.PAPER, 12), 284, 92, 482, 48))
+	var left: bool = inv.data["scene"]["people"].any(func(id: String) -> bool: return id not in inv.closed and not inv.people.get(id, {}).get("lawyer", false))
+	add_child(Look.place(Look.box(Look.wrapped("WHO DOES %s TALK TO?" % host.first_name(view["who"]).to_upper() if left else "THERE'S NOBODY LEFT TO TALK TO", 24 / Look.text_scale, Look.TITLE), Look.PAPER, 12), 284, 92, 482, 48))
 	var x := 284.0
 	for id: String in inv.data["scene"]["people"]:
 		var over: bool = id in inv.closed or inv.people.has(id) and inv.people[id]["lawyer"]

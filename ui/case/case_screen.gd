@@ -28,7 +28,7 @@ func _partners() -> void:
 	for by: String in inv.setup["detectives"]:
 		if inv.phase == "talk" and not inv.talks.has(by):
 			continue
-		var words := Look.column([Look.label(host.title_of(by).to_upper(), 19 / Look.text_scale, Look.TITLE), Look.fitted(_doing(by), 11.5, Vector2(180, 27))], 0)
+		var words := Look.column([Look.label(host.title_of(by).to_upper(), 19 / Look.text_scale, Look.TITLE), Look.fitted(_doing(by), 11.5 / Look.text_scale, Vector2(180, 27))], 0)
 		var card := Look.card(Look.row([Look.portrait(by, "calm", host.title_of(by), Vector2(38, 42)), words], 8), _switch.bind(by), Look.TEAL if by == view["who"] else Look.PAPER, 6)
 		card.accessibility_name = "%s. %s" % [host.title_of(by), _doing(by)]
 		add_child(Look.place(card, x, 14, 236, 62))
@@ -77,7 +77,7 @@ func _clipboard(title: String, list: Control, note := "") -> void:
 	var at := LIFTED if _lifted else LOWERED
 	add_child(Look.place(Look.clipboard(title, list if _lifted else Control.new(), Vector2(340, 486), 372), at.x, at.y))
 	if not _lifted and note != "":
-		add_child(Look.place(Look.label(note, 12.5 / Look.text_scale), at.x + 140, at.y + 85))
+		add_child(Look.place(Look.label(note, 11.5 / Look.text_scale), at.x + 140, at.y + 85))
 	var lift := Look.button("", func() -> void:
 		_lifted = not _lifted
 		_build(), Look.TEAL)

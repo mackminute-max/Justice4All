@@ -8,6 +8,8 @@ const STORY := "story:"  # an action's name, when the player is choosing which s
 var _person := ""
 var _picking := false
 var _earlier := false
+var _scroller: Control  # the list of subjects, and how far down it is
+var _at := 0
 
 
 func _ready() -> void:
@@ -19,6 +21,8 @@ func _ready() -> void:
 
 
 func _build() -> void:
+	if is_instance_valid(_scroller):
+		_at = _scroller.scroll_vertical
 	_clear()
 	if view["topic"] == _person or view["topic"] not in inv.topics():
 		view["topic"] = inv.data["people"][_person].get("first", "t_robbery")
@@ -60,13 +64,15 @@ func _readings() -> void:
 		if inv.talks[by] != _person:
 			continue
 		var read: Dictionary = inv.reading(by, _person)
-		var inside := Look.column([Look.title("What %s sees" % host.first_name(by), 19 / Look.text_scale)], 5)
+		var head := Look.row([Look.title("What %s sees" % host.first_name(by), 19 / Look.text_scale)], 8)
+		var able := _ability(by, _person)
+		if able != null:
+			able.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+			head.add_child(able)
+		var inside := Look.column([head], 5)
 		for key: String in ["patience", "law"]:
 			inside.add_child(Look.row([Look.label("Patience" if key == "patience" else "Lawyer threshold", 12.5 / Look.text_scale), Look.button("?", host.explain.bind("patience" if key == "patience" else "lawyer threshold"), Look.PAPER, 11 / Look.text_scale, Look.TYPED)], 7))
 			inside.add_child(Look.dots(read[key], 7, 15))
-		var able := _ability(by, _person)
-		if able != null:
-			inside.add_child(able)
 		var paper := Look.box(inside, Look.PAPER, 10)
 		paper.custom_minimum_size.x = 256
 		add_child(paper)
@@ -143,9 +149,12 @@ func _subjects() -> void:
 	else:
 		var flagged: Array = inv.flagged.get(_person, [])
 		var ids: Array = flagged.duplicate()
-		for id: String in [view["topic"]] + _fresh() + inv.topics().filter(func(id: String) -> bool: return inv.card(id)["kind"] in ["topic", "person"]):
+		# Choosing a subject must not move the list under the pointer, so the chosen one only goes on top when it isn't here already.
+		for id: String in _fresh() + inv.topics().filter(func(id: String) -> bool: return inv.card(id)["kind"] in ["topic", "person"]):
 			if id not in ids and id != _person:
 				ids.append(id)
+		if view["topic"] not in ids:
+			ids.push_front(view["topic"])
 		for id: String in ids:
 			var words := Look.row([], 8)
 			if inv.number(id) > 0:
@@ -155,12 +164,26 @@ func _subjects() -> void:
 				words.add_child(Look.symbol("star", 16))
 			elif ["ask", "pin"].all(func(verb: String) -> bool: return inv.people[_person]["played"].has("%s:%s:" % [verb, id])):
 				words.add_child(Look.symbol("check", 16))
-			list.add_child(Look.card(words, _take.bind(id), Look.TEAL if id == view["topic"] else Look.PAPER, 9))
+			var card := Look.card(words, _take.bind(id), Look.TEAL if id == view["topic"] else Look.PAPER, 9)
+			list.add_child(card)
+			if id == view["topic"]:
+				_stay(card, _at)
 	add_child(Look.place(Look.clipboard("Which doesn't fit?" if _picking else "Questions", list, Vector2(340, 486), 352 if _picking else 300), 924, 234))
 	if not _picking:
 		var more := Look.button("Something else", func() -> void:
 			host.choose("Ask about", func(id: String) -> bool: return not inv.data["places"].has(id) and id != _person, "Ask about this", _take, view["topic"]), Look.PAPER, 19 / Look.text_scale)
 		add_child(Look.place(more, 960, 652, 200, 42))
+
+
+## Puts the list back where it was, with the chosen subject in sight.
+func _stay(card: Control, at: int) -> void:
+	await get_tree().process_frame
+	if is_instance_valid(card):
+		_scroller = card.get_parent()
+		while _scroller is not ScrollContainer:
+			_scroller = _scroller.get_parent()
+		_scroller.scroll_vertical = at
+		_scroller.ensure_control_visible(card)
 
 
 ## What has come in lately, newest first.
@@ -208,7 +231,10 @@ func _arm(verb: String) -> void:
 	var words: String = inv.line(view["who"], action, view["topic"], verb.trim_prefix(STORY) if verb.begins_with(STORY) else "", _person)
 	if verb == "confront" and not inv.standing(_person).is_empty():
 		words = "Choose which of the things they've said this doesn't fit."
-	_say_caption(host.title_of(view["who"]), words, inv.rules["verbs"][action]["text"])
+	var help: String = inv.rules["verbs"][action]["text"]
+	if inv.people[_person]["played"].has("%s:%s:" % [action, view["topic"]]):
+		help = "You've already said this to them. Saying it again only wears them out."
+	_say_caption(host.title_of(view["who"]), words, help)
 
 
 func _press(verb: String) -> void:

@@ -371,7 +371,7 @@ func _actions(id: String) -> Array:
 	if place and id == inv.data["scene"]["place"]:
 		out.append({"text": "Scene photos", "call": func() -> void: open_sheet(PhotoSheet.new(self, file_at.bind(id)))})
 	if kind == "person" and inv.phase == "desk" and inv.blocks_left() > 0 and id in inv.reachable():
-		out.append({"text": "Go and talk", "fill": Look.CORAL, "call": func() -> void:
+		out.append({"text": "Go and talk", "fill": Look.PAPER, "call": func() -> void:
 			view["open"] = "go"
 			view["plan"] = {}
 			for by: String in inv.setup["detectives"]:

@@ -382,7 +382,8 @@ static func picture(image: Texture2D, missing: String, area: Vector2, crop := Re
 		gray.size = area
 		gray.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		node.add_child(gray)
-		node.add_child(place(fitted(missing, 14, Vector2(area.x - 20, area.y * share - 16), TYPED, INK, true), 10, 8))
+		var edge := Vector2(10, 8) if area.x >= 64 else Vector2(1, 1)
+		node.add_child(place(fitted(missing, 14, Vector2(area.x, area.y * share) - edge * 2, TYPED, INK, true), edge.x, edge.y))
 		return node
 	var show_ := TextureRect.new()
 	show_.texture = image

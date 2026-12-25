@@ -59,7 +59,7 @@ func _build() -> void:
 	_header()
 	if left != null:
 		add_child(Look.place(Look.box(null, Look.PAPER, 0), 14, 102, 616, 604))
-		add_child(Look.place(Look.title(left_title, 26), 32, 108))
+		add_child(Look.place(Look.title(left_title, 26 / Look.text_scale), 32, 108))
 		if left.get_parent() == null:
 			add_child(Look.place(left, 26, 146, 592, 552))
 		move_child(left, -1)
@@ -128,7 +128,7 @@ func _folder() -> void:
 
 func _list(ids: Array) -> void:
 	add_child(Look.place(Look.box(null, Look.PAPER, 0), 1052, 102, 210, 604))
-	add_child(Look.place(Look.title(tabs[_tab]["name"], 26), 1064, 106))
+	add_child(Look.place(Look.title(tabs[_tab]["name"], 26 / Look.text_scale), 1064, 106))
 	var list := Look.column([], 7)
 	var chosen: Button
 	for id: String in ids:

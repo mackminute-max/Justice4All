@@ -6,12 +6,16 @@ const Look := preload("res://ui/look/look.gd")
 
 signal touched
 
+const DOUBLE_CLICK := 250  # milliseconds
+
 static var by_touch := false
 
 var screen: Control
 var sheet: Control
 var _center: Control
 var _note: Control
+var _clicked := Vector2.ZERO
+var _clicked_at := -DOUBLE_CLICK
 
 
 func _init() -> void:
@@ -37,6 +41,15 @@ func _middle() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# The second half of a double click would land on whatever the first one put there, so nothing hears it.
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var now := Time.get_ticks_msec()
+		var again: bool = now - _clicked_at < DOUBLE_CLICK and event.position.distance_to(_clicked) < 12
+		_clicked_at = now
+		_clicked = event.position
+		if again:
+			get_viewport().set_input_as_handled()
+			return
 	# A touch arrives as a mouse press first, and that press is what the buttons see.
 	if event is InputEventMouseButton and event.device == InputEvent.DEVICE_ID_EMULATION and event.pressed:
 		by_touch = true

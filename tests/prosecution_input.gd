@@ -49,9 +49,9 @@ func _run() -> void:
 	# A finger: the first tap shows the words and the second says them.
 	before = trial.commands.size()
 	host.screen._take_subject(trial.subjects("nora")[1])
-	await create_timer(0.1).timeout
+	await create_timer(0.3).timeout
 	_tap(_action(1))
-	await create_timer(0.1).timeout
+	await create_timer(0.3).timeout
 	_check(trial.commands.size() == before and host.screen._verb == "pin", "the first tap only shows the words")
 	_tap(_action(1))
 	await _wait()

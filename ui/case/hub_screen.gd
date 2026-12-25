@@ -106,7 +106,7 @@ func _roll_call() -> void:
 		way.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		list.add_child(way)
 	if view["open"] == "":
-		_clipboard("Roll Call", list, host._left())
+		_clipboard("Roll Call", list, host._left().trim_suffix("."))
 
 
 func _end_shift() -> void:
@@ -198,9 +198,8 @@ func _records(page: VBoxContainer) -> String:
 	page.add_child(Look.wrapped("Records looks up a person, or something somebody said. It comes back the next morning. %s" % ("You can ask for %d more today." % inv.requests_left if inv.requests_left > 0 else "That's all they'll take today."), 14))
 	for entry: Dictionary in inv.requests:
 		page.add_child(_waiting(entry["card"], "records"))
-	for id: String in inv.case_file:
-		if inv.card(id)["kind"] not in ["person", "statement"] or inv.requested.has(id):
-			continue
+	var can_ask := func(kind: String) -> Array: return inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == kind and not inv.requested.has(id))
+	for id: String in can_ask.call("person") + can_ask.call("statement"):
 		var words := Look.column([Look.wrapped(host.title_of(id) if inv.card(id)["kind"] == "person" else "%s: \"%s\"" % [host.title_of(inv.card(id)["by"]), inv.card(id)["text"]], 14)], 0)
 		page.add_child(Look.card(words, func() -> void:
 			host.send({"type": "records", "card": id}, true)
@@ -234,6 +233,7 @@ func _waiting(id: String, desk: String) -> Control:
 		words.add_child(Look.symbol("clock", 22))
 	var info: Dictionary = host.favor(desk, id, _build)[0]
 	var side := Look.column([Look.wrapped(host.title_of(id), 14)], 2)
+	side.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	words.add_child(side)
 	if info.get("why", "") == "":
 		words.add_child(Look.button(info["text"], info["call"], Look.PAPER, 17))

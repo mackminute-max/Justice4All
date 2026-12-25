@@ -12,6 +12,6 @@ Put a PNG here with the right name and it replaces the gray placeholder. Nothing
 
 Expressions: `calm`, `nervous`, `angry`, `upset`, `guarded`, `broken`. If an expression is missing, the calm picture is used. Jurors have three: `calm`, `attentive`, `doubtful`.
 
-`python3 tools/art_list.py` prints every file name the game looks for, and which ones are still missing.
+`python3 tools/art_list.py` prints every file name the game looks for, and which ones are still missing. Add `blue_marlin` for the older case.
 
 Rooms and the spots where things stand are in `data/inquiry/rooms.json`. What is in each room is under `places` in the case file. Draw rooms without markers or people. The game adds both.

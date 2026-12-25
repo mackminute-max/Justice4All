@@ -25,7 +25,7 @@ func _build(from := 0) -> void:
 		child.queue_free()
 	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 and inv.blocks_left() > 0 else "night"), ""))
 	add_child(Look.title_card("Affidavit", "Robbery Division", host.when()))
-	var close := Look.sign_button("Leave it for now", "back", host.close_sheet, Look.CORAL, 19)
+	var close := Look.sign_button("Leave it for now", "back", host.close_sheet, Look.PAPER, 19)
 	add_child(close)
 	Look.focus(close)
 	var form := Look.scroll(_form())
