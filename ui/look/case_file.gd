@@ -2,7 +2,7 @@ extends Control
 ## The Case File, laid out as in the mockup: a big sheet on the left, the open folder in the middle and the list on the right.
 ## It draws whatever it's given, so the investigation and the courtroom share it.
 ##
-## lines: three typed lines for the header. tabs: [{name, ids}]. entry: id -> {kicker, title, number, panel, text, notes: [String], terms: [String]}.
+## lines: three typed lines for the header. tabs: [{name, ids}]. entry: id -> {kicker, title, number, panel, text, notes: [String], from: a few words under its name in the list}.
 ## mark: id -> "" or a symbol's name. actions: id -> [{text, fill, call, why}], where a reason means it can't be used. left: a Control about 600 by 570.
 
 signal closed
@@ -55,12 +55,11 @@ func _build() -> void:
 	add_child(back)
 	move_child(back, 0)
 	_header()
-	if left != null and left.get_parent() == null:
-		var sheet := Look.box(null, Look.PAPER, 0)
-		add_child(Look.place(sheet, 14, 102, 616, 604))
+	if left != null:
+		add_child(Look.place(Look.box(null, Look.PAPER, 0), 14, 102, 616, 604))
 		add_child(Look.place(Look.title(left_title, 26), 32, 108))
-		add_child(Look.place(left, 26, 146, 592, 552))
-	else:
+		if left.get_parent() == null:
+			add_child(Look.place(left, 26, 146, 592, 552))
 		move_child(left, -1)
 	var ids: Array = tabs[_tab]["ids"]
 	if _open not in ids:
@@ -71,7 +70,7 @@ func _build() -> void:
 
 func _header() -> void:
 	add_child(Look.place(Look.box(null, Look.PAPER, 0, 0), 14, 12, 1252, 78))
-	add_child(Look.place(Look.title(title, 34 if title.length() < 12 else 26), 28, 24 if title.length() < 12 else 30))
+	add_child(Look.place(Look.title(title, 34 if title.length() < 12 else 26 if title.length() < 15 else 22), 28, 24 if title.length() < 12 else 32))
 	var typed := Look.fitted("\n".join(lines), 12.5, Vector2(270, 60))
 	add_child(Look.place(typed, 214, 20))
 	var shelf := Look.row([], 7)
@@ -106,7 +105,7 @@ func _folder() -> void:
 		head.add_child(Look.marker(info["number"], 30))
 	page.add_child(head)
 	if not info.get("panel", {}).is_empty():
-		page.add_child(Panel_.make(info["panel"], Vector2(318, 165)))
+		page.add_child(Panel_.make(info["panel"], Vector2(331, 170)))
 	page.add_child(Look.wrapped(info["text"], 15))
 	for note: String in info.get("notes", []):
 		if note != "":
@@ -133,7 +132,10 @@ func _list(ids: Array) -> void:
 		var words := Look.row([], 7)
 		if int(info.get("number", 0)) > 0:
 			words.add_child(Look.marker(info["number"], 24))
-		words.add_child(Look.wrapped(info["title"], 12.5))
+		var name_ := Look.column([Look.wrapped(info["title"], 12.5)], 1)
+		if info.get("from", "") != "":
+			name_.add_child(Look.label(info["from"], 10.5))
+		words.add_child(name_)
 		var sign_: String = mark.call(id)
 		if sign_ != "":
 			words.add_child(Look.symbol(sign_, 15))

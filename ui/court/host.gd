@@ -142,6 +142,16 @@ func choose(title: String, fits: Callable, text: String, picked: Callable, extra
 		if name_ == "Evidence":
 			ids.sort_custom(func(a: String, b: String) -> bool: return trial.inv.number(a) < trial.inv.number(b))
 		file.tabs.append({"name": name_, "ids": ids})
+		if name_ == "Statements":
+			# By speaker, with whoever is on the stand first.
+			var speakers: Array = [trial.witness]
+			for id: String in ids:
+				if trial.card(id)["by"] not in speakers:
+					speakers.append(trial.card(id)["by"])
+			var by_speaker := []
+			for who: String in speakers:
+				by_speaker.append_array(ids.filter(func(id: String) -> bool: return trial.card(id)["by"] == who))
+			file.tabs.back()["ids"] = by_speaker
 	file.entry = _entry
 	file.mark = func(id: String) -> String: return "no" if trial.broken.has(id) or trial.kept_out.has(id) or trial.taken_back(id) else "check" if trial.heard.has(id) or trial.standing.has(id) else ""
 	file.actions = func(id: String) -> Array:
@@ -185,7 +195,7 @@ func _entry(id: String) -> Dictionary:
 		if not said.is_empty():
 			notes.append("What they've said: %s." % ", ".join(said.map(func(other: String) -> String: return trial.card(other)["title"])))
 	return {"kicker": {"person": "Person", "evidence": "Evidence", "statement": "Statement", "record": "Record", "claim": "Heard from the defense"}.get(info["kind"], "Subject"),
-		"title": info["title"], "number": trial.inv.number(id), "panel": Pages.picture(trial, id), "text": words, "notes": notes}
+		"title": info["title"], "from": trial.title_of(info["by"]) if info["kind"] == "statement" else "", "number": trial.inv.number(id), "panel": Pages.picture(trial, id), "text": words, "notes": notes}
 
 
 ## Both sides' stories as the jury has them, one part to a row.

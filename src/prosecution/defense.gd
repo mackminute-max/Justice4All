@@ -111,7 +111,10 @@ func _about_the_police(who: String) -> Array:
 			break
 	if not court["overstated"].is_empty():
 		var over: Dictionary = court["overstated"][0]
-		_police(found, "sworn", 5, {"card": game.title_of(over["card"]).to_lower(), "rel": game.inv.rules["relations"][over["rel"]]["name"].to_lower()})
+		# A line on the board can point at whoever was under the "subject" at the time.
+		var at: String = game.defendant if over["to"] == "subject" else over["to"]
+		var to: String = game.inv.data["places"][at]["name"] if game.inv.data["places"].has(at) else game.title_of(at)
+		_police(found, "sworn", 5, {"card": game.title_of(over["card"]).to_lower(), "rel": game.inv.rules["sentences"][over["rel"]].replace("{it} ", "").format({"who": to, "to": to})})
 	for id: String in court["left_out"]:
 		if game.points_away(id):
 			_police(found, "left_out", 6, {"card": game.title_of(id)})

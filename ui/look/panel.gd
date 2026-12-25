@@ -12,6 +12,7 @@ static func make(spec: Dictionary, area: Vector2) -> Control:
 	var frame := Look.box(null, Look.INK, 0, 0)
 	frame.custom_minimum_size = area
 	frame.size = area
+	frame.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var inside := Control.new()
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -29,14 +30,14 @@ static func make(spec: Dictionary, area: Vector2) -> Control:
 static func _scene(spec: Dictionary, area: Vector2) -> Control:
 	if spec.has("person"):
 		var face: Texture2D = Look.texture("res://art/people/%s_%s.png" % spec["person"])
-		return Look.picture(face, spec.get("see", ""), area, Rect2(0, 0, 1, 0.8))
+		return Look.picture(face, spec.get("see", ""), area, Rect2(0, 0, 1, 0.8), 0.6 if area.y > 200 else 1.0)
 	var folder := "rooms" if spec.has("room") else "panels"
 	var picture := Look.texture("res://art/%s/%s.png" % [folder, spec.get("room", spec.get("mood", spec.get("moment", "")))])
 	var figure := Look.texture("res://art/figures/%s.png" % spec["figure"]) if spec.has("figure") else null
 	var prop := Look.texture("res://art/props/%s.png" % spec["prop"]) if spec.has("prop") else null
 	# A flat color can stand behind a figure or a thing. Otherwise the panel waits for its picture.
 	if picture == null and figure == null and prop == null:
-		return Look.picture(null, spec.get("see", ""), area)
+		return Look.picture(null, spec.get("see", ""), area, Rect2(0, 0, 1, 1), 0.6 if area.y > 200 else 1.0)
 	var node: Control
 	if picture != null:
 		var crop: Array = spec.get("crop", [0, 0, 1, 1])

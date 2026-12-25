@@ -51,6 +51,13 @@ func _send(command: Dictionary) -> void:
 		_after = true
 	if trial.stage != stage:
 		_choose_subject()
+	elif trial.stage in ["stand", "theirs"] and _why_not("ask") != "" and _why_not("pin") != "":
+		# There's nothing plain left to ask about this, so move on to the next thing on the clipboard.
+		for id: String in _clipboard():
+			if id == "basic" or not trial.is_claim(id) and not trial.heard.has(id):
+				if not trial.already("ask", id):
+					_subject = id
+					break
 	_build()
 
 

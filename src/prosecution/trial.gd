@@ -258,7 +258,7 @@ func juror_face(id: String) -> String:
 	if heard.is_empty() and standing.is_empty():
 		return "calm"
 	var value: int = minds.leans()[id]
-	return "attentive" if value > 6 else "doubtful" if value < -14 else "calm"
+	return ("attentive" if attention > 2 else "calm") if value > 6 else "doubtful" if value < -14 else "calm"
 
 
 func expression(person: String) -> String:
@@ -366,7 +366,9 @@ func line(verb: String, id: String, with := "") -> String:
 		"pin":
 			if info["kind"] == "statement" and info["by"] == witness:
 				return "Let's be exact about %s. \"%s\" Is that your testimony?" % [about(id), info["text"]]
-			return "Let's be exact. %s. There's no doubt about that?" % info["title"]
+			if info["kind"] == "statement":
+				return "Those were the exact words? \"%s\"" % info["text"]
+			return "Let's be exact about this one. %s. There's no doubt in your mind?" % info["title"]
 	if with == "":
 		return "Before we go on, there's something this jury should hear."
 	if with == id and ours:
@@ -552,6 +554,11 @@ func _lay_out() -> void:
 	for who: String in order:
 		var best: Array = pieces.filter(func(piece: Dictionary) -> bool: return piece["witness"] == who and piece["card"] not in court["basic_crime"])
 		ready[who] = best.slice(0, int(rules["subjects"])).map(func(piece: Dictionary) -> String: return piece["card"])
+		# Somebody with little to prove is still gone over on what they saw.
+		for part: String in ["crime", "in", "away"]:
+			for id: String in court["fits"][part]:
+				if ready[who].size() < int(rules["subjects"]) and id in case_file and id not in ready[who] and id not in court["basic_crime"] and card(id).get("by", "") == who and can_bring(who, id) and not _helps_them(id):
+					ready[who].append(id)
 	var weights := {}
 	for part: String in rules["order"]:
 		weights[part] = plan[part].reduce(func(sum: int, piece: Dictionary) -> int: return sum + int(piece["value"]), 0)
@@ -559,6 +566,14 @@ func _lay_out() -> void:
 	ranked.sort_custom(func(a: String, b: String) -> bool: return weights[a] > weights[b])
 	ranked = ranked.slice(0, int(rules["promises"]))
 	promises = rules["order"].filter(func(part: String) -> bool: return part in ranked)
+
+
+## Nothing the office would raise by itself: it points somewhere else, it was kept out, or the witness isn't sure of it.
+func _helps_them(id: String) -> bool:
+	for person: String in data["support"]:
+		if person != defendant and data["support"][person].any(func(entry: Dictionary) -> bool: return entry["card"] == id and "exculpatory" not in entry["rel"]):
+			return true
+	return points_away(id) or kept_out.has(id) or court["unsure"].has(id)
 
 
 func _best_for(id: String) -> String:
@@ -711,7 +726,7 @@ func _say(verb: String, id: String, with: String) -> String:
 
 func _key(verb: String, id: String, with: String) -> String:
 	var key := "%s:%s:%s:%s" % [witness, verb, "" if verb == "small" else id, with]
-	return key + str(outs.get(id, 0)) if is_claim(id) and verb == "pin" else key
+	return key + str(maxi(1, int(outs.get(id, 0)))) if is_claim(id) and verb == "pin" else key
 
 
 ## Whether these exact words have been said to this witness.

@@ -33,6 +33,8 @@ func _build() -> void:
 	var hint: String = {"state": "Call your witnesses in any order. You may call %s." % ["none", "one", "two", "three"][trial.rules["witnesses"]],
 		"rebuttal": "One witness may answer something the defense brought up.",
 		"closing": "Choose up to three things to argue. The jury only knows what it has heard."}[trial.stage]
+	if trial.stage == "state" and trial.called.size() >= int(trial.rules["witnesses"]):
+		hint = "You've called all the witnesses you may call."
 	add_child(Look.place(Look.box(Look.fitted(hint, 15, Vector2(560, 36), Look.TYPED, Look.INK, true), Look.PAPER, 8, 0), 290, 88, 580, 48))
 	_pad()
 	match trial.stage:

@@ -456,7 +456,7 @@
    "moment": "A false claim from an interview was read to the jury"
   },
   "sworn": {
-   "text": "Your affidavit told a judge that the {card} showed this: {rel}. It doesn't show that, does it?",
+   "text": "Your affidavit told a judge about the {card}. \"{rel}\" It doesn't show that, does it?",
    "answer": "\"That's how I read it then.\"",
    "moment": "Something overstated in an affidavit came back in court"
   },
@@ -466,7 +466,7 @@
    "moment": "Something left out of an affidavit came back in court"
   },
   "photo": {
-   "text": "This is your own photograph of the scene. What's that? {card}. And where is it now?",
+   "text": "This is your own photograph of the scene. Read the jury the label. {card}. And where is it now?",
    "answer": "\"We didn't collect it.\"",
    "moment": "The defense found something in the scene photos that nobody collected"
   }

@@ -4,9 +4,9 @@ A single-player game set in Miami in 1984. You are a county police district and 
 
 **Engine:** Godot 4.7.2 stable, standard build, Compatibility renderer. Windows is the first target.
 
-**Status:** the page opens on the Blue Marlin case in the current structure. It runs from the first visit to the verdict without dice, and any suspect can be tried. The pictures are gray placeholders. [art/README.md](art/README.md) says how to replace them. The rules are in [docs/inquiry.md](docs/inquiry.md) and [docs/trial.md](docs/trial.md). Version 2, the older design with dice, is still there: two cases, a hotel robbery and a motel homicide, are playable from the crime scene to the verdict.
+**Status:** the whole game is being rebuilt around one robbery at the Starlite roller rink. The rebuilt courtroom is playable from the title page, with six finished case files to try. Its rules are in [docs/courtroom.md](docs/courtroom.md). Most pictures are gray placeholders; [art/README.md](art/README.md) says how to replace them.
 
-**Newest:** a test of the newer design, one small robbery from the report to the verdict. It is the first button on the title page. The rules and the case format are in [docs/investigation.md](docs/investigation.md) and [docs/court.md](docs/court.md).
+**Older parts, still here:** the first test of the Starlite case is also on the title page ([docs/investigation.md](docs/investigation.md), [docs/court.md](docs/court.md)). Blue Marlin ([docs/inquiry.md](docs/inquiry.md), [docs/trial.md](docs/trial.md)) and version 2, the design with dice, are no longer on the title page.
 
 ## Play it
 
@@ -58,6 +58,7 @@ Trial simulator options:
 | `src/court` | Trial state machine, verdict, computer-controlled lawyer |
 | `src/inquiry`, `data/inquiry`, `ui/inquiry` | The current structure: rules, case and screens |
 | `src/investigation`, `data/investigation`, `ui/investigation` | The investigation test: rules, case and screens |
+| `src/prosecution`, `data/prosecution`, `ui/court`, `ui/look` | The rebuilt courtroom, and the look every new screen shares |
 | `src/casegen`, `data/casegen`, `ui/casegen` | The case generator and its test screen |
 | `art` | Pictures, found by file name |
 | `src/run` | A whole playthrough: case, leads, saves and scoring |
