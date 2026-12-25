@@ -82,6 +82,7 @@ Everything about a case is in its JSON file. The code never names a person or an
 | `items` | `area`, `box`, `title`, `text`, the `lab` result and `lab_gives`. `lead` lists what must be known before it shows. `slow` items come back later. `points_to` decides if a bluff was true |
 | `cards` | Topics, people, statements and records. `kind` says which. `ask` and `pin` are the questions |
 | `people` | See below |
+| `words` | How each statement, thing and record is spoken of: `the` in the middle of a sentence, `you` for a statement told back to its speaker, and `press`, the Pin Down question about one detail of it with its answer. A question never reads somebody's words back to them, and never holds the answer |
 | `records` | What Records returns for a person or statement |
 | `searches`, `finds` | What a search turns up. `finds_warned` is used if the owner saw it coming |
 | `conflicts` | Pairs that don't agree |

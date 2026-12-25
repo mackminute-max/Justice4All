@@ -229,6 +229,16 @@ func reading(by: String, person: String) -> Dictionary:
 	return out
 
 
+## How the case's own writing speaks of a card: {the, you: a statement told back in the second person, press: [a question about one detail, its answer]}.
+func words(id: String) -> Dictionary:
+	return data.get("words", {}).get(id, {})
+
+
+## What a detective calls something in the middle of a sentence.
+func about(id: String) -> String:
+	return words(id).get("the", "this: " + str(card(id)["title"]).left(1).to_lower() + str(card(id)["title"]).substr(1))
+
+
 ## The exact words the detective will say.
 func line(by: String, verb: String, id: String, statement := "", to := "") -> String:
 	var info := card(id)
@@ -238,19 +248,22 @@ func line(by: String, verb: String, id: String, statement := "", to := "") -> St
 				return info[verb]
 			if info["kind"] == "statement":
 				if info["by"] == to:
-					return "You said, \"%s\" %s" % [info["text"], "Go on." if verb == "ask" else "How do you know that?"]
-				return "%s told us this: \"%s\" %s" % [card(info["by"])["title"], info["text"], "What do you say to that?" if verb == "ask" else "Which part of that is wrong?"]
-			return "%s. What can you tell me about it?" % info["title"] if verb == "ask" else "%s. When did you last see it, or touch it?" % info["title"]
+					# Nobody wants their own words read back to them. Each statement has a question about one detail of it.
+					return "Let's go back to %s. Is there anything you left out?" % about(id) if verb == "ask" else str(words(id).get("press", ["How do you know that?"])[0])
+				return "%s told us this: \"%s\" %s" % [card(info["by"])["title"], info["text"], "What do you say to that?" if verb == "ask" else "What can you tell me about that, exactly?"]
+			if verb == "ask":
+				return "I'd like to show you something. What can you tell me about %s?" % about(id)
+			return "Take a good look at %s. %s" % [about(id), "Have you ever handled that, or moved it?" if info["kind"] == "evidence" else "Is there anything in there you can explain?"]
 		"confront":
-			var claim := "You're not telling me the truth." if statement == "" else "You said, \"%s\"" % card(statement)["text"]
+			var claim := "You're not telling me the truth." if statement == "" else "You told us %s." % words(statement)["you"] if words(statement).has("you") else "You said, \"%s\"" % card(statement)["text"]
 			match info["kind"]:
 				"topic", "person", "personal":
 					return "%s I don't believe you." % claim if statement != "" else claim
 				"statement":
 					if info["by"] == to:
-						return "%s But you also said, \"%s\"" % [claim, info["text"]]
+						return "%s You also told us %s. Which is it?" % [claim, words(id)["you"]] if words(id).has("you") else "%s But you also said, \"%s\"" % [claim, info["text"]]
 					return "%s %s says, \"%s\"" % [claim, card(info["by"])["title"], info["text"]]
-			return "%s Then explain this. %s." % [claim, info["title"]]
+			return "%s Then explain %s." % [claim, about(id)]
 		"bluff":
 			return data["items"].get(id, {}).get("bluff", "The lab found your prints on the %s." % info["title"].to_lower() if is_item(id) else "We've got somebody who saw you there.")
 		"intimidate":
@@ -551,10 +564,10 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 	var cost: Dictionary = rules["cost"]
 	var said := line(by, verb, id, statement, person)
 	# Threats and small talk are the same whatever the subject, unless something personal is behind them.
-	var about := id
+	var subject := id
 	if verb == "small" or verb == "intimidate" and card(id)["kind"] != "personal":
-		about = ""
-	var key := "%s:%s:%s" % [verb, about if about != "" else by, statement]
+		subject = ""
+	var key := "%s:%s:%s" % [verb, subject if subject != "" else by, statement]
 	var before := {"patience": dots(state["patience"]), "law": dots(state["law"])}
 	state["was"] = before
 	state["last"] = ""
@@ -571,7 +584,7 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 		if verb == "intimidate":
 			answer = {"text": info["misc"]["threat_again"]}
 			state["flags"]["threatened"] = true
-			court["threats"].append({"person": person, "by": by, "block": block, "personal": about != "", "gave": []})
+			court["threats"].append({"person": person, "by": by, "block": block, "personal": subject != "", "gave": []})
 	else:
 		state["played"][key] = true
 		match verb:
@@ -623,7 +636,11 @@ func _answer(person: String, verb: String, id: String) -> Dictionary:
 		return _choose(found, person)
 	var kind: String = card(id)["kind"]
 	if kind == "statement" and card(id)["by"] == person:
-		kind = "own"
+		if id in people[person]["broken"]:
+			return {"text": info["misc"].get("changed", info["misc"]["repeat"]), "waste": true}
+		if verb == "pin" and words(id).has("press"):
+			return {"text": words(id)["press"][1], "gives": []}
+		return {"text": info["misc"].get("more", info["misc"].get("own", "")), "waste": true}
 	elif verb == "pin":
 		kind = "pin"
 	return {"text": info["misc"][kind], "waste": true}

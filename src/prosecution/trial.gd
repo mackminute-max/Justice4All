@@ -1378,7 +1378,7 @@ func _direct_answer() -> void:
 
 
 func _was_pinned(id: String) -> bool:
-	return id in inv.case_file and inv.people.get(card(id).get("by", ""), {"log": []})["log"].any(func(entry: Dictionary) -> bool: return entry["verb"] in ["pin", "confront"] and id in entry["gives"])
+	return id in inv.case_file and inv.people.get(card(id).get("by", ""), {"log": []})["log"].any(func(entry: Dictionary) -> bool: return entry["verb"] in ["pin", "confront"] and id in entry["gives"] or entry["verb"] == "pin" and entry["card"] == id)
 
 
 ## Which prosecutor cross-examines. It can be changed until the first question.
