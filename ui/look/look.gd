@@ -8,6 +8,7 @@ const INK := Color("14111C")
 const PAPER := Color("FFFBF0")
 const TEAL := Color("75C3B3")
 const CORAL := Color("ED8063")
+const PINK := Color("EE82B1")  # whatever is being pointed at, and nothing else
 const GOLD := Color("F5B31B")
 const MARKER := Color("FFE814")  # numbered evidence markers, and nothing else
 const GRAY := Color("A9A6A1")  # where a picture is still missing
@@ -102,19 +103,35 @@ static func button(text: String, action: Callable, fill := PAPER, points := 20.0
 	return node
 
 
-## Ink on flat color in every state. Pointing at a button thickens its line, and pressing it moves it into its shadow.
+## Ink on flat color in every state. Pointing at a button turns it pink, and pressing it moves it into its shadow. The line around it never changes.
 static func dress(node: Button, fill: Color, shadow := 4.0, padding := 11.0) -> void:
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color", "icon_normal_color"]:
 		node.add_theme_color_override(state, INK)
 	node.add_theme_color_override("font_disabled_color", Color("7A7570"))
 	node.add_theme_stylebox_override("normal", PaperBox.make(fill, padding, shadow, 3))
-	node.add_theme_stylebox_override("hover", PaperBox.make(fill, padding, shadow, 5))
-	node.add_theme_stylebox_override("pressed", PaperBox.make(fill, padding, shadow, 3, shadow * 0.7))
-	node.add_theme_stylebox_override("hover_pressed", PaperBox.make(fill, padding, shadow, 5, shadow * 0.7))
+	node.add_theme_stylebox_override("hover", PaperBox.make(PINK, padding, shadow, 3))
+	node.add_theme_stylebox_override("pressed", PaperBox.make(PINK, padding, shadow, 3, shadow * 0.7))
+	node.add_theme_stylebox_override("hover_pressed", PaperBox.make(PINK, padding, shadow, 3, shadow * 0.7))
 	node.add_theme_stylebox_override("disabled", PaperBox.make(Color("DDD8CE"), padding, 0, 3))
-	var focus: StyleBox = PaperBox.make(fill)
-	focus.ring = true
-	node.add_theme_stylebox_override("focus", focus)
+	node.add_theme_stylebox_override("focus", _keys(PaperBox.make(PINK, padding, shadow, 3)))
+
+
+## Something in a picture that can be pressed. Pointing at it washes it pink, and the picture shows through.
+static func hotspot(title_: String, action: Callable, chosen := false) -> Button:
+	var node := Button.new()
+	node.accessibility_name = title_
+	var wash := func(color: Color) -> StyleBox: return PaperBox.make(Color(color, 0.5), 0, 0, 0)
+	node.add_theme_stylebox_override("normal", wash.call(TEAL) if chosen else StyleBoxEmpty.new())
+	for state: String in ["hover", "pressed", "hover_pressed"]:
+		node.add_theme_stylebox_override(state, wash.call(PINK))
+	node.add_theme_stylebox_override("focus", _keys(wash.call(PINK)))
+	node.pressed.connect(action)
+	return node
+
+
+static func _keys(paper: StyleBox) -> StyleBox:
+	paper.for_keys = true
+	return paper
 
 
 ## A whole piece of paper that can be pressed.

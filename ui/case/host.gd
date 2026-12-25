@@ -98,7 +98,7 @@ func send(command: Dictionary, stay := false) -> bool:
 ## Lines up the comic pages a command has earned.
 func _after(command: Dictionary, before: Dictionary) -> void:
 	match command["type"]:
-		"release": _queue.append({"pages": Pages.release(), "last": "Go on"})
+		"release": _queue.append({"pages": Pages.release(), "last": "Proceed"})
 		"go":
 			view["who"] = inv.talks.keys()[0]
 			view["topic"] = ""
@@ -111,10 +111,10 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 				_queue.append({"pages": Pages.warrant(inv, last["place"]) if last["kind"] == "search" else Pages.arrest(inv), "last": "Go in" if last["kind"] == "search" else "Close the folder"})
 	if inv.phase == "over":
 		if inv.ending["arrested"] == "":
-			_queue.append({"pages": Pages.unsolved(inv), "last": "Go on"})
+			_queue.append({"pages": Pages.unsolved(inv), "last": "Proceed"})
 	elif inv.block != before["block"]:
 		view["open"] = ""
-		_queue.append({"pages": Pages.shift(inv), "last": "Go on"})
+		_queue.append({"pages": Pages.shift(inv), "last": "Proceed"})
 
 
 ## What somebody said, drawn. Told again only if a part of it is new.
@@ -123,14 +123,14 @@ func _end_of_talk(person: String) -> void:
 	var here: Array = state["log"].filter(func(entry: Dictionary) -> bool: return entry["block"] == inv.block)
 	if state["flags"].has("confessed") and not view["versions"].has("tape:" + person):
 		view["versions"]["tape:" + person] = true
-		_queue.append({"pages": Pages.admission(inv, person), "last": "Go on"})
+		_queue.append({"pages": Pages.admission(inv, person), "last": "Proceed"})
 	if state["lawyer"] and not here.is_empty():
-		_queue.append({"pages": Pages.wants_lawyer(inv, person), "last": "Go on"})
+		_queue.append({"pages": Pages.wants_lawyer(inv, person), "last": "Proceed"})
 	var seen: Array = view["versions"].get(person, [])
 	var story := Pages.story(inv, person)
 	var fresh: Array = story.filter(func(entry: Array) -> bool: return entry[0] not in seen)
 	if not fresh.is_empty():
-		_queue.append({"pages": Pages.version(inv, fresh if not seen.is_empty() else story, not seen.is_empty()), "last": "Go on"})
+		_queue.append({"pages": Pages.version(inv, fresh if not seen.is_empty() else story, not seen.is_empty()), "last": "Proceed"})
 		view["versions"][person] = seen + fresh.map(func(entry: Array) -> String: return entry[0])
 
 

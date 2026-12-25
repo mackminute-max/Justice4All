@@ -31,3 +31,17 @@ godot --headless --path . --script res://tools/prosecution_report.gd -- 20
 ```
 
 The second checks mouse, touch and keyboard. The third presses random buttons for 30 seconds with seed 1, saving and loading on the way. The last plays every case file well, plainly and at random, and prints how each ended.
+
+## Words
+
+- Every question and answer in court is written, not assembled. `talk` in `data/prosecution/<case>.json` holds them: `own` is what a person says about what they told the detectives, `told` is a detective repeating what the defendant said, and `things` is each exhibit, search find and record, once for the police and once for the laboratory.
+- `ask` and `say` are the question and the testimony. `pin` asks for one detail that hasn't come up, and `firm` gives it. A question never contains its answer. `close` is how the State reminds the jury of it at the end.
+- Pinning down something the jury hasn't heard asks the plain question first, so the words still make sense.
+- An objection is the question, the objection and the ruling, each in its own box. Only a witness gets a balloon. Only the judge excuses a witness.
+- `tests/test_prosecution.gd` checks that everything a witness can tell has all of these.
+
+## Colors and buttons
+
+- Teal is chosen. Pink is pointed at, and nothing else. Coral is the main button. Outlines never change.
+- What the keyboard is on is pink too, but only while the keyboard is in use.
+- Openings and closings show the courtroom (`COURT` in `ui/court/pages.gd`), never the evidence.

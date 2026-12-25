@@ -4,23 +4,55 @@ extends RefCounted
 const Trial := preload("res://src/prosecution/trial.gd")
 
 
+## The courtroom while somebody is speaking to the jury. The words carry the case, so the pictures stay in the room.
+const COURT := {
+	"state": [
+		{"moment": "court-state-stands", "see": "The prosecutor on their feet, one hand on the table"},
+		{"moment": "court-lectern", "see": "The lectern from behind, and the jury past it"},
+		{"moment": "court-jury-front", "see": "The front row of the jury box, listening"},
+	],
+	"defense": [
+		{"moment": "court-defense-stands", "see": "The defense lawyer, on his feet, with no notes"},
+		{"moment": "court-defendant", "see": "The defendant at the table, looking straight ahead"},
+		{"moment": "court-jury-back", "see": "The back row of the jury box, leaning in"},
+	],
+	"state_end": [
+		{"moment": "court-state-close", "see": "The prosecutor, close to the jury rail"},
+		{"moment": "court-exhibits", "see": "The exhibit table, with the clerk's hands folded beside it"},
+		{"moment": "court-gallery", "see": "The public benches, full, and nobody whispering"},
+	],
+	"defense_end": [
+		{"moment": "court-defense-close", "see": "The defense lawyer's back, and six faces past it"},
+		{"moment": "court-witness-chair", "see": "The empty witness chair"},
+		{"moment": "court-bench", "see": "The judge, chin on one hand, watching the jury"},
+	],
+}
+
+
+static func _court(who: String, panels: Array) -> Array:
+	var pages := []
+	for i in panels.size():
+		pages.append(COURT[who][i % 3].merged(panels[i]))
+	return pages
+
+
 static func openings(trial: Trial) -> Array:
 	return [
 		{"title": "The State opens", "note": "%s tells the jury what they're going to hear. Whatever is promised here has to be proved." % trial.title_of(trial.team[0]),
-			"panels": trial.promises.map(func(part: String) -> Dictionary: return _told(trial, _best(trial, part), part).merged({"words": trial.court["parts"][part][trial.defendant], "who": trial.court["parts"][part]["name"]}))},
+			"panels": _court("state", trial.promises.map(func(part: String) -> Dictionary: return {"words": trial.court["parts"][part][trial.defendant], "who": trial.court["parts"][part]["name"]}))},
 		{"title": "The defense opens", "note": "%s: %s" % [trial.lawyer()["name"], trial.defense.version["line"]],
-			"panels": trial.defense.promises().map(func(part: String) -> Dictionary: return _theirs(trial, part))},
+			"panels": _court("defense", trial.defense.promises().map(func(part: String) -> Dictionary: return _theirs(trial, part)))},
 	]
 
 
 ## What the player argued and what the defense argued. Whoever has the right to speak last is on the second page.
 static func closings(trial: Trial) -> Array:
-	var ours := {"title": "The State's closing argument", "note": "", "panels": trial.arguments.map(func(argument: Dictionary) -> Dictionary:
-		return _told(trial, argument["card"], argument["part"]).merged({"words": trial.argument_line(argument), "who": trial.court["parts"][argument["part"]]["name"]}))}
+	var ours := {"title": "The State's closing argument", "note": "", "panels": _court("state_end", trial.arguments.map(func(argument: Dictionary) -> Dictionary:
+		return {"words": trial.argument_line(argument), "who": trial.court["parts"][argument["part"]]["name"]}))}
 	var parts: Array = trial.defense_closing
-	var theirs := {"title": "The defense's closing argument", "note": "%s stands up slowly, and doesn't use notes." % trial.lawyer()["name"], "panels": parts.map(func(part: String) -> Dictionary: return _theirs(trial, part))}
+	var theirs := {"title": "The defense's closing argument", "note": "%s stands up slowly, and doesn't use notes." % trial.lawyer()["name"], "panels": _court("defense_end", parts.map(func(part: String) -> Dictionary: return _theirs(trial, part)))}
 	if parts.is_empty():
-		theirs["panels"] = [{"person": [trial.lawyer()["art"], "calm"], "see": "%s, on his feet" % trial.lawyer()["name"], "words": "\"The State has to prove it. My client doesn't have to prove a thing. Ask yourselves if they did.\""}]
+		theirs["panels"] = [COURT["defense_end"][0].merged({"words": "\"The State has to prove it. My client doesn't have to prove a thing. Ask yourselves if they did.\""})]
 	if trial.state_speaks_last():
 		ours["note"] = "The defense called witnesses, so the State has the last word."
 		return [theirs, ours]
@@ -69,26 +101,17 @@ static func _charged(trial: Trial) -> String:
 	return trial.charge
 
 
-## The thing in the State's story that weighs most in one part.
-static func _best(trial: Trial, part: String) -> String:
-	return trial.plan[part][0]["card"] if not trial.plan[part].is_empty() else ""
-
-
-## The picture for a card, or for the part it belongs to.
-static func _told(trial: Trial, id: String, part: String) -> Dictionary:
-	return picture(trial, id, part).duplicate(true)
-
-
-static func picture(trial: Trial, id: String, part := "") -> Dictionary:
+## The picture for a card in the Case File.
+static func picture(trial: Trial, id: String) -> Dictionary:
 	var panels: Dictionary = trial.court["panels"]
 	if panels.has(id):
 		return panels[id]
-	if id != "" and trial.card(id)["kind"] == "evidence":
+	if trial.card(id)["kind"] == "evidence":
 		return {"prop": id.trim_prefix("i_").trim_prefix("w_"), "color": "FFFBF0", "see": trial.card(id)["title"]}
-	if id != "" and trial.card(id)["kind"] == "person":
+	if trial.card(id)["kind"] == "person":
 		return {"person": [trial.court["special"].get(id, {"art": id})["art"], "calm"], "see": trial.card(id)["title"]}
-	return panels[part] if part != "" else {}
+	return {}
 
 
 static func _theirs(trial: Trial, part: String) -> Dictionary:
-	return _told(trial, "", part).merged({"words": trial.defense.version["parts"][part]["say"], "who": "The defense: %s" % trial.court["parts"][part]["name"]})
+	return {"words": trial.defense.version["parts"][part]["say"], "who": "The defense: %s" % trial.court["parts"][part]["name"]}

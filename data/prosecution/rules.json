@@ -109,28 +109,32 @@
    "personality": "by the book",
    "reads": "high",
    "profile": "Approved the arrest. Prepares for every way it could go wrong, and expects most of them.",
-   "small": "Take a moment if you need one. Would you like some water?"
+   "small": "Would you like some water before we go on?",
+   "small_theirs": "Thank you for coming in today. Are you comfortable?"
   },
   "grant": {
    "name": "Paul Grant",
    "personality": "hard-nosed",
    "reads": "low",
    "profile": "Has never sat down after a closing argument and thought he'd lost.",
-   "small": "You found the building all right?"
+   "small": "You found the building all right?",
+   "small_theirs": "How's the traffic out there this morning?"
   },
   "cole": {
    "name": "Nina Cole",
    "personality": "smooth",
    "reads": "true",
    "profile": "Watches people the way other lawyers read files.",
-   "small": "You've had a long wait out in that hall. Thank you for your patience."
+   "small": "I know they kept you waiting in that hall. Thank you for staying.",
+   "small_theirs": "They keep it cold in here, don't they?"
   },
   "blake": {
    "name": "Theo Blake",
    "personality": "warm",
    "reads": "late",
    "profile": "Writes everything down. Looks up when he's finished writing.",
-   "small": "I know this isn't easy. You're doing fine."
+   "small": "I know this isn't easy. Take all the time you need.",
+   "small_theirs": "Is that chair as bad as it looks?"
   }
  },
  "match": {
@@ -408,66 +412,87 @@
   ]
  },
  "judge": {
-  "sustained": "\"Sustained. Don't answer that.\"",
-  "rephrase": "\"Sustained. Ask it another way, counsel.\"",
+  "sustained": "Sustained. Don't answer that.",
+  "rephrase": "Sustained. Ask it another way, counsel.",
   "overruled": [
-   "\"Overruled. Sit down, counsel.\"",
-   "\"Overruled. Know your grounds before you stand up.\"",
-   "\"Overruled. That's the last one I'll hear from you on this witness.\""
+   "Overruled. Sit down, counsel.",
+   "Overruled. Know your grounds before you stand up.",
+   "Overruled. That's the last one I'll hear from you on this witness."
   ],
-  "hearsay": "\"Objection. Hearsay.\" \"Sustained. If {who} has something to say, call {who}.\"",
-  "asked": "\"Asked and answered,\" says {lawyer}. \"Move along, counsel,\" says the judge.",
+  "hearsay": "Sustained. If {who} has something to say, call {who}.",
+  "asked": "Move along, counsel.",
   "kept_out": "{lawyer} is up before you finish. The judge sends the jury out, and everybody goes into chambers. \"{why} You know better, counsel. Once more and I'll send this jury home.\"",
   "mistrial": "\"I warned you,\" the judge says in chambers. \"You had one chance.\" The jury is thanked and sent home.",
-  "step_down": "\"That's enough,\" the judge says. \"The witness may step down.\""
+  "step_down": "\"That's enough, counsel,\" the judge says. \"Finish up with this witness.\""
  },
  "replies": {
-  "nothing": "\"I don't know anything about that.\" The jury waits with you.",
-  "not_theirs": "\"I've never seen that before.\" You put it back on the table.",
-  "taken_back": "\"I told them that. It wasn't true.\"",
+  "nothing": "\"I don't know anything about that.\"",
+  "not_theirs": "\"I'm sorry. I've never seen that before.\"",
+  "taken_back": "\"I did tell them that. It wasn't true.\"",
   "pinned": [
    "\"Yes. That's my testimony.\"",
    "\"Yes. Exactly that.\"",
    "\"That's right.\""
   ],
   "loose": [
-   "\"I think so. ",
-   "\"As far as I remember. ",
-   "\"I wasn't expecting that one. "
+   "\"Let me think. ",
+   "\"Well. ",
+   "\"I'm trying to remember. "
   ],
-  "miss": "\"I don't see what that has to do with it.\" A juror looks at you, and not at the witness.",
-  "own_miss": "\"I'm not sure what you're asking me.\" Your own witness looks worried.",
+  "miss": "\"I don't see what one has to do with the other.\" A juror looks at you, and not at the witness.",
+  "own_miss": "\"No.\" It comes out like a question.",
   "unseen": "\"Objection. The jury hasn't seen that.\" \"Sustained.\"",
   "soothed": "The witness breathes out. Somebody in the jury box does too.",
-  "stiff": "\"I'm fine,\" the witness says, not sounding it.",
+  "stiff": "\"I'm fine, thank you.\"",
   "guard": "The shoulders come down a little. It takes a while, and the jury shifts in its seats.",
   "guard_weak": "\"Is there a question, counsel?\" asks {lawyer}.",
-  "firm": "\"I've told you,\" the witness says. \"That's how it was.\""
+  "firm": "\"I've answered that as well as I can.\"",
+  "wrote": [
+   [
+    "When did you write that down?",
+    "\"While he was still talking. It's on this page.\""
+   ],
+   [
+    "Could you have misheard him?",
+    "\"No. He said it plainly, and he said it once.\""
+   ],
+   [
+    "Are those your words, Detective, or his?",
+    "\"His. I only wrote them down.\""
+   ]
+  ],
+  "no_answer": "\"I don't know what else to tell you about that.\"",
+  "exact": [
+   "Take your time, and be as exact as you can.",
+   "I'd like the jury to have every detail.",
+   "Start at the beginning, please, and go slowly."
+  ],
+  "excused": "Thank you, {name}. You're excused."
  },
  "police": {
   "threat": {
-   "text": "Did you say this to {person}? \"{said}\"",
-   "answer": "\"I may have. Something like it.\"",
+   "text": "Detective, are these your words to {person}? \"{said}\"",
+   "answer": "\"I may have said something like that.\"",
    "moment": "A threat from the investigation was read to the jury"
   },
   "bluff": {
-   "text": "You told {person}, \"{said}\" That wasn't true, was it?",
-   "answer": "\"No. It wasn't.\"",
+   "text": "You told {person} this. \"{said}\" Was that true?",
+   "answer": "\"No,\" the detective says. \"It wasn't.\"",
    "moment": "A false claim from an interview was read to the jury"
   },
   "sworn": {
-   "text": "Your affidavit told a judge about the {card}. \"{rel}\" It doesn't show that, does it?",
-   "answer": "\"That's how I read it then.\"",
+   "text": "You swore an affidavit about {the}. You wrote, \"{rel}\" Does it show that, Detective?",
+   "answer": "\"That's how I read it at the time.\"",
    "moment": "Something overstated in an affidavit came back in court"
   },
   "left_out": {
-   "text": "You knew this when you swore out your affidavit. \"{card}.\" Where is it in the affidavit?",
+   "text": "When you swore out that affidavit, you already knew about {the}. Where did you tell the judge about it?",
    "answer": "\"It isn't in there.\"",
    "moment": "Something left out of an affidavit came back in court"
   },
   "photo": {
-   "text": "This is your own photograph of the scene. Read the jury the label. {card}. And where is it now?",
-   "answer": "\"We didn't collect it.\"",
+   "text": "This is your own photograph of the scene. Do you see {the}? Where is it now?",
+   "answer": "\"I don't know. We didn't collect it.\"",
    "moment": "The defense found something in the scene photos that nobody collected"
   }
  },

@@ -122,7 +122,8 @@ func _witnesses() -> void:
 		words.add_child(Look.fitted("Has testified." if done else "Ready on: %s." % ", ".join(prepared.map(trial.about)) if not prepared.is_empty() else "Nobody has prepared them.", 12.5, Vector2(188, 66)))
 		if not done:
 			var call_ := Look.button("Call", _ask_who.bind(id), Look.CORAL, 20 / Look.text_scale)
-			words.add_child(Look.row([call_, Look.button("Someone else", _swap.bind(id), Look.PAPER, 18 / Look.text_scale)], 9))
+			call_.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			words.add_child(call_)
 			if focus == null:
 				focus = call_
 		var art: String = trial.court["special"][id]["art"] if trial.court["special"].has(id) else id
@@ -140,18 +141,6 @@ func _ask_who(id: String) -> void:
 	var trial = host.trial
 	host.note("Call %s" % trial.title_of(id), "Who asks the questions? The other one watches the jury.", trial.team.map(func(who: String) -> Dictionary:
 		return {"text": trial.title_of(who), "call": func() -> void: host.send({"type": "call", "witness": id, "by": who})}))
-
-
-func _swap(old: String) -> void:
-	var trial = host.trial
-	var others: Array = trial.could_call().filter(func(id: String) -> bool: return id not in trial.called and id not in trial.order)
-	if others.is_empty():
-		host.note("Someone else", "There's nobody else to call.")
-		return
-	host.note("Instead of %s" % trial.title_of(old), "", others.map(func(id: String) -> Dictionary: return {"text": trial.title_of(id), "fill": Look.TEAL, "call": func() -> void:
-		var at: int = trial.order.find(old)
-		if host.send({"type": "order", "witness": old, "to": -1}, true):
-			host.send({"type": "order", "witness": id, "to": at})}))
 
 
 # --- The rebuttal ---
@@ -174,10 +163,10 @@ func _answer(id: String) -> void:
 	var trial = host.trial
 	var can := func(with: String) -> Array: return trial.could_call().filter(func(who: String) -> bool: return trial.can_bring(who, with))
 	host.choose("Answer it with", func(with: String) -> bool: return not trial.is_claim(with) and not trial.kept_out.has(with) and not can.call(with).is_empty(), "Use this", func(with: String) -> void:
-		host.note("Who tells the jury?", "\"%s\"" % trial.rebuttal_line(id), can.call(with).map(func(who: String) -> Dictionary: return {"text": trial.title_of(who), "call": func() -> void:
+		host.note("Who tells the jury?", "", can.call(with).map(func(who: String) -> Dictionary: return {"text": trial.title_of(who), "call": func() -> void:
 			if host.send({"type": "rebut", "claim": id, "card": with, "witness": who}):
 				var entry: Dictionary = trial.log[0]
-				host.note(trial.title_of(who), "%s\n\n%s." % [entry["text"], entry["tag"]])})))
+				host.note(trial.title_of(who), "%s: %s\n\n%s\n\n%s." % [trial.title_of(entry["from"]), entry["said"], entry["text"], entry["tag"]])})))
 
 
 # --- The closing argument ---

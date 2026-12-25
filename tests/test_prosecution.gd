@@ -4,6 +4,7 @@ extends "res://tests/suite.gd"
 const Catalog := preload("res://src/io/catalog.gd")
 const Player := preload("res://tools/prosecution_player.gd")
 const SafeSave := preload("res://src/io/safe_save.gd")
+const Pages := preload("res://ui/court/pages.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 
 
@@ -88,7 +89,7 @@ func test_prosecution_everyone_answers() -> void:
 				for verb: String in ["ask", "pin", "small"]:
 					if trial.say_problem(verb, id) == "":
 						trial.dispatch({"type": "say", "verb": verb, "subject": id})
-						ok(trial.stage == "over" or not trial.log.is_empty() and trial.log[0]["text"].length() > 3 and not trial.log[0]["text"].contains("{"), "%s answers %s about %s" % [who, verb, id])
+						ok(trial.stage == "over" or trial.log.any(func(entry: Dictionary) -> bool: return entry["text"].length() > 3 or entry["from"] == "judge") and not str(trial.log).contains("{who") and not str(trial.log).contains("{lawyer"), "%s answers %s about %s" % [who, verb, id])
 
 
 func test_prosecution_hearsay_and_warnings() -> void:
@@ -184,6 +185,49 @@ func test_prosecution_data_is_complete() -> void:
 		ok(court["panels"][id].get("see", "") != "", "the picture for %s has a description" % id)
 	for info: Dictionary in trial.rules["jurors"]:
 		ok(trial.rules["doubts"].has(info["doubt"]), "%s has a doubt with words" % info["name"])
+
+
+## A question never gives away its answer, and every subject has words of its own for whoever can tell it.
+func test_prosecution_questions_and_answers() -> void:
+	for which in 6:
+		var first := _trial(which)
+		for who: String in first.could_call():
+			for id: String in first.case_file:
+				if not first.can_bring(who, id):
+					continue
+				var trial := _in_court(which, who)
+				var words: Dictionary = trial.talk(who, id)
+				ok(["ask", "say", "pin", "firm"].all(func(part: String) -> bool: return words.get(part, "") != ""), "%s has words for %s" % [who, id])
+				trial.heard[id] = {"lab": true}
+				for verb: String in ["ask", "pin"]:
+					for answer: String in [words["say"], words["firm"], trial.card(id)["text"]]:
+						ok(not trial.line(verb, id).contains(answer.replace("\"", "")), "%s about %s doesn't say the answer" % [verb, id])
+				ok(trial._plain(id) == trial.court["talk"]["own"].get(id, trial.court["talk"]["things"].get(id, {}))["close"], "%s has words for the closing argument" % id)
+
+
+func test_prosecution_judge_excuses_the_witness() -> void:
+	var seen := [0]
+	for which in 6:
+		var trial := _trial(which)
+		var on := [""]
+		Player.new(trial, "plain", which).play(func(_command: Dictionary) -> void:
+			if on[0] != "" and trial.witness == "" and trial.stage in ["state", "recess"] and not trial.log.is_empty() and trial.log.any(func(entry: Dictionary) -> bool: return entry["from"] == "judge" and str(entry["said"]).ends_with("You're excused.")):
+				seen[0] += 1
+				equal(trial.log[-1]["from"], "judge", "the judge has the last word")
+			for entry: Dictionary in trial.log:
+				ok(entry["from"] != "judge" or entry["text"] == "", "the judge's words are never the witness's answer")
+			on[0] = trial.witness)
+	ok(seen[0] > 6, "witnesses are excused")
+
+
+## Openings and closings stay in the courtroom.
+func test_prosecution_speeches_show_the_courtroom() -> void:
+	for which in 6:
+		var trial := _trial(which)
+		Player.new(trial, "good", 1).play()
+		for page: Dictionary in Pages.openings(trial) + Pages.closings(trial):
+			for panel: Dictionary in page["panels"]:
+				ok(str(panel.get("moment", "")).begins_with("court-") and not panel.has("prop") and not panel.has("room"), "%s shows the courtroom" % page["title"])
 
 
 func test_prosecution_same_file_two_ways() -> void:

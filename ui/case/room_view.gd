@@ -65,19 +65,10 @@ func _block(text: String, box: Array, fill: Color, high: bool) -> void:
 	add_child(Look.place(node, where.position.x, where.position.y, where.size.x, where.size.y))
 
 
-## An ink outline when something is pointed at, and its name if there's a picture instead of a label.
+## A wash of pink when something is pointed at, teal when it's chosen, and its name if there's a picture instead of a label.
 func _hit(title: String, box: Array, action: Callable, outlined: bool, named: bool) -> void:
 	var where := _where(box)
-	var hit := Button.new()
-	hit.accessibility_name = title
-	var ring := StyleBoxFlat.new()
-	ring.draw_center = false
-	ring.border_color = Look.INK
-	ring.set_border_width_all(5)
-	hit.add_theme_stylebox_override("normal", ring if outlined else StyleBoxEmpty.new())
-	for state: String in ["hover", "pressed", "focus"]:
-		hit.add_theme_stylebox_override(state, ring)
-	hit.pressed.connect(action)
+	var hit := Look.hotspot(title, action, outlined)
 	add_child(Look.place(hit, where.position.x, where.position.y, where.size.x, where.size.y))
 	if named:
 		var tag := Look.box(Look.label(title, 13), Look.PAPER, 6, 2, 2)

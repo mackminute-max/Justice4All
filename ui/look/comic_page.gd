@@ -18,7 +18,7 @@ var _shown := 0
 var _last_words := ""
 
 
-func _init(pages: Array, done := "Go on") -> void:
+func _init(pages: Array, done := "Proceed") -> void:
 	_pages = pages
 	_last_words = done
 	size = Look.STAGE

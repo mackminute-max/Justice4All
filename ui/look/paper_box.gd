@@ -7,7 +7,9 @@ var fill := Color("FFFBF0")
 var border := 3.0
 var shadow := 5.0
 var push := 0.0  # a pressed button moves into its shadow
-var ring := false  # a second line outside the first, for whatever the keyboard is on
+var for_keys := false  # only drawn while the keyboard is being used, so nothing looks pointed at when it isn't
+
+static var by_keys := false
 
 
 static func make(color: Color, padding := 10.0, shadow_ := 5.0, border_ := 3.0, push_ := 0.0) -> StyleBox:
@@ -24,9 +26,7 @@ static func make(color: Color, padding := 10.0, shadow_ := 5.0, border_ := 3.0, 
 
 
 func _draw(to: RID, rect: Rect2) -> void:
-	if ring:
-		_frame(to, rect.grow(3), Color("FFFBF0"))
-		_frame(to, rect.grow(6), INK)
+	if for_keys and not by_keys:
 		return
 	var place := Rect2(rect.position + Vector2(push, push), rect.size)
 	if shadow > 0:
@@ -34,10 +34,3 @@ func _draw(to: RID, rect: Rect2) -> void:
 	if border > 0:
 		RenderingServer.canvas_item_add_rect(to, place, INK)
 	RenderingServer.canvas_item_add_rect(to, place.grow(-border), fill)
-
-
-## Only the edge, because it is drawn over whatever it goes around.
-func _frame(to: RID, rect: Rect2, color: Color) -> void:
-	for side: Rect2 in [Rect2(rect.position, Vector2(rect.size.x, 3)), Rect2(rect.position + Vector2(0, rect.size.y - 3), Vector2(rect.size.x, 3)),
-			Rect2(rect.position, Vector2(3, rect.size.y)), Rect2(rect.position + Vector2(rect.size.x - 3, 0), Vector2(3, rect.size.y))]:
-		RenderingServer.canvas_item_add_rect(to, side, color)

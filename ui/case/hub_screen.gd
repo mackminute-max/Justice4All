@@ -52,16 +52,7 @@ func _wall_signs() -> void:
 
 ## Something in the room that can be used. It shows its name and an ink outline when it's pointed at or selected.
 func _spot(what: String, name_: String, where: Rect2) -> void:
-	var hit := Button.new()
-	hit.accessibility_name = name_
-	var ring := StyleBoxFlat.new()
-	ring.draw_center = false
-	ring.border_color = Look.INK
-	ring.set_border_width_all(5)
-	hit.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	for state: String in ["hover", "pressed", "focus"]:
-		hit.add_theme_stylebox_override(state, ring)
-	hit.pressed.connect(_open.bind(what))
+	var hit := Look.hotspot(name_, _open.bind(what))
 	add_child(Look.place(hit, where.position.x, where.position.y, where.size.x, where.size.y))
 	var tag := Look.box(Look.title(name_, 20 / Look.text_scale), Look.PAPER, 8, 3)
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE

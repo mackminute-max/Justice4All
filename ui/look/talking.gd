@@ -11,6 +11,7 @@ var _armed_at := 0
 var _tapped := ""  # the action whose words were showing when the finger came down
 var _caption: Control
 var _focus: Control
+var _buttons := {}  # the actions along the bottom
 
 
 func _init(on: Control) -> void:
@@ -37,6 +38,9 @@ func _now(verb: String) -> void:
 		_verb_before = _verb
 		_armed_at = Time.get_ticks_msec()
 	_verb = verb
+	for other: String in _buttons:
+		if is_instance_valid(_buttons[other]) and not _buttons[other].get_meta("hot"):
+			Look.dress(_buttons[other], Look.TEAL if other == verb else Look.PAPER)
 
 
 ## True if a finger has only brought up the words so far.
@@ -56,7 +60,7 @@ func _speaker(art: String, expression: String, name_: String) -> void:
 	sign_.position = Vector2(410 - sign_.get_combined_minimum_size().x / 2, 438)
 
 
-## One of the actions along the bottom.
+## One of the actions along the bottom. The one whose words are showing is teal.
 func _action(verb: String, icon: String, name_: String, open: bool, hot: bool, points := 25.0) -> Button:
 	var button := Look.button("", _press.bind(verb), Look.CORAL if hot else Look.PAPER)
 	var inside := Look.row([Look.symbol(icon, points - 1), Look.title(name_, points / Look.text_scale)], 10 if points > 22 else 6)
@@ -64,6 +68,8 @@ func _action(verb: String, icon: String, name_: String, open: bool, hot: bool, p
 	inside.set_anchors_preset(Control.PRESET_FULL_RECT)
 	button.add_child(inside)
 	button.accessibility_name = name_
+	button.set_meta("hot", hot)
+	_buttons[verb] = button
 	button.disabled = not open
 	if not open:
 		inside.modulate = Color(1, 1, 1, 0.45)

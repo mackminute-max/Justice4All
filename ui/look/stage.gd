@@ -50,12 +50,26 @@ func _input(event: InputEvent) -> void:
 		if again:
 			get_viewport().set_input_as_handled()
 			return
+	if event is InputEventKey or event is InputEventJoypadButton:
+		_keys(true)
+	elif event is InputEventMouseButton or event is InputEventMouseMotion and event.relative != Vector2.ZERO:
+		_keys(false)
 	# A touch arrives as a mouse press first, and that press is what the buttons see.
 	if event is InputEventMouseButton and event.device == InputEvent.DEVICE_ID_EMULATION and event.pressed:
 		by_touch = true
 		touched.emit()
 	elif event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION and event.relative != Vector2.ZERO or event is InputEventKey:
 		by_touch = false
+
+
+## What the keyboard is on turns pink only while the keyboard is in use.
+func _keys(on: bool) -> void:
+	if Look.PaperBox.by_keys == on:
+		return
+	Look.PaperBox.by_keys = on
+	var owner_ := get_viewport().gui_get_focus_owner()
+	if owner_ != null:
+		owner_.queue_redraw()
 
 
 func show_screen(next: Control) -> void:

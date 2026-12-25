@@ -69,9 +69,7 @@ func _build() -> void:
 	var trial = host.trial
 	add_child(Look.backdrop("res://art/rooms/courtroom.png", "The courtroom: the judge's bench, the witness stand, the jury box along the right wall, two lawyers' tables"))
 	add_child(Look.title_card("Courtroom 4", "The State's case" if not trial.rested else "The defense's case", host.when(), Look.GOLD))
-	if _after:
-		host.signs(self, "Go on", host.refresh, "next")
-	elif trial.stage in ["stand", "theirs"]:
+	if not _after and trial.stage in ["stand", "theirs"]:
 		host.signs(self, "No further questions", _done, "done")
 	else:
 		host.signs(self)
@@ -100,7 +98,7 @@ func _exchange() -> void:
 	var talk := Look.column([], 10)
 	for entry: Dictionary in trial.log:
 		if entry["said"] != "":
-			var from := "%s: " % trial.title_of(entry["from"]).get_slice(" ", 1).to_upper()
+			var from := "%s: " % ("THE JUDGE" if entry["from"] == "judge" else trial.title_of(entry["from"]).get_slice(" ", 1).to_upper())
 			talk.add_child(Look.box(Look.wrapped(from + str(entry["said"]).trim_prefix("\"").trim_suffix("\""), 13), Look.PAPER, 10, 0, 2))
 		if entry["text"] != "":
 			talk.add_child(_spoken(entry["text"]))
@@ -109,8 +107,13 @@ func _exchange() -> void:
 			if entry["tone"] != "":
 				words.add_child(Look.symbol("check" if entry["tone"] == "good" else "no", 18))
 			talk.add_child(Look.box(words, Look.PAPER, 9, 0, 3))
-	var scroller := Look.scroll(talk)
-	add_child(Look.place(scroller, 536, 78, 382, 414))
+	if _after:
+		# The witness has gone, so the talk has the whole height, and the way on comes right after the last word.
+		var on := Look.button("Proceed", host.refresh, Look.CORAL, 26)
+		on.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		talk.add_child(on)
+		_focus = on
+	add_child(Look.place(Look.scroll(talk), 536, 78, 382, 626 if _after else 414))
 
 
 func _prosecutors() -> void:
@@ -145,12 +148,12 @@ func _jury() -> void:
 	for i in trial.jury.size():
 		var info: Dictionary = trial.jury[i]
 		var face: String = trial.juror_face(info["id"])
-		var hit := Button.new()
-		hit.flat = true
+		var tell := func() -> void: host.note(info["name"], "%s. When the lawyers asked: %s" % [info["job"], info["asked"]])
+		var at := Vector2(928 + (i % 3) * 112, 80 + (i / 3) * 110)
+		add_child(Look.place(Look.portrait(info["id"], face, info["name"].get_slice(" ", 0), Vector2(106, 104)), at.x, at.y))
+		var hit := Look.hotspot(info["name"], tell)
 		hit.tooltip_text = "%s, %s" % [info["name"], info["job"].to_lower()]
-		hit.pressed.connect(func() -> void: host.note(info["name"], "%s. When the lawyers asked: %s" % [info["job"], info["asked"]]))
-		hit.add_child(Look.portrait(info["id"], face, info["name"].get_slice(" ", 0), Vector2(106, 104)))
-		add_child(Look.place(hit, 928 + (i % 3) * 112, 80 + (i / 3) * 110, 106, 104))
+		add_child(Look.place(hit, at.x, at.y, 106, 104))
 
 
 # --- The clipboard ---
@@ -162,7 +165,7 @@ func _list() -> void:
 	var title := "Questions"
 	if _after:
 		title = "Notes"
-		list.add_child(Look.wrapped("%s steps down." % trial.title_of(_who), 14))
+		list.add_child(Look.wrapped("%s has left the stand." % trial.title_of(_who), 14))
 	elif trial.stage in ["stand", "theirs"]:
 		title = "Questions" if trial.stage == "stand" else "What they've said"
 		var ids := _clipboard()
@@ -313,7 +316,7 @@ func _two_lines(name_: String, text: String) -> Control:
 
 func _repair() -> void:
 	var trial = host.trial
-	_say_caption(trial.title_of(trial.by), trial.repair_line(_with) if _with != "" else "You get one more question, about something they just raised.")
+	_say_caption(trial.title_of(trial.by) if _with != "" else "", trial.repair_line(_with) if _with != "" else "You get one more question, about something they just raised.")
 	var pick := Look.button("Choose what to ask about" if _with == "" else "Choose something else", func() -> void:
 		host.choose("One more question", func(id: String) -> bool: return not trial.is_claim(id) and not trial.kept_out.has(id) and trial.card(id)["kind"] in ["evidence", "statement", "record"], "Ask about this", func(id: String) -> void:
 			_with = id
@@ -324,4 +327,4 @@ func _repair() -> void:
 		var ask := Look.button("Ask it", func() -> void: _send({"type": "repair", "card": _with}), Look.CORAL, 24)
 		add_child(Look.place(ask, 360, 642, 200, 58))
 		_focus = ask
-	add_child(Look.place(Look.button("Let the witness go", func() -> void: _send({"type": "repair", "card": ""}), Look.PAPER, 22), 638, 642, 270, 58))
+	add_child(Look.place(Look.button("Nothing further", func() -> void: _send({"type": "repair", "card": ""}), Look.PAPER, 22), 638, 642, 270, 58))

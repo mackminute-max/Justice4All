@@ -323,7 +323,14 @@ func is_ready(id: String) -> bool:
 func about(id: String) -> String:
 	if court["about"].has(id):
 		return court["about"][id]
-	return card(id)["title"].left(1).to_lower() + card(id)["title"].substr(1)
+	if court["talk"]["things"].has(id):
+		return court["talk"]["things"][id]["the"]
+	return card(id)["title"] if card(id)["kind"] == "person" else card(id)["title"].left(1).to_lower() + card(id)["title"].substr(1)
+
+
+## What a lawyer or the judge calls somebody to their face.
+func address(who: String) -> String:
+	return court["address"].get(who, "Detective" if is_detective(who) else title_of(who))
 
 
 ## The name of a subject on the clipboard. For the defense's witnesses it is what they have just said.
@@ -335,14 +342,27 @@ func subject_name(id: String) -> String:
 	return card(id)["title"]
 
 
-## The exact words the prosecutor will say.
+## The questions and answers written for one witness on one subject: {ask, say, pin, firm}. Empty if they aren't the one to tell it.
+func talk(who: String, id: String) -> Dictionary:
+	var written: Dictionary = court["talk"]
+	if written["things"].has(id):
+		return written["things"][id].get("lab" if who == LAB else "police" if is_detective(who) else "", {})
+	if card(id).get("by", "") == who:
+		return written["own"].get(id, {})
+	if is_detective(who) and card(id).get("by", "") == defendant and written["told"].has(id):
+		# A detective is only repeating what they wrote down, so the follow-up is about the notes.
+		var follow: Array = rules["replies"]["wrote"][absi(id.hash()) % 3]
+		return written["told"][id].merged({"pin": follow[0], "firm": follow[1]})
+	return {}
+
+
+## The exact words the prosecutor will say. A question never gives away the answer.
 func line(verb: String, id: String, with := "") -> String:
 	var ours := stage != "theirs"
 	if verb == "small":
-		return rules["prosecutors"][by]["small"]
+		return rules["prosecutors"][by]["small" if ours else "small_theirs"]
 	if id == "basic" and verb != "confront":
-		return court["basic"]["detective" if is_detective(witness) else witness]["q"] if verb == "ask" else "And you're certain about all of that?"
-	var info := card(id) if id != "basic" else {}
+		return court["basic"]["detective" if is_detective(witness) else witness]["q" if verb == "ask" else "pin"]
 	if is_claim(id):
 		match verb:
 			"ask": return claim(id)["open"][0]
@@ -350,44 +370,57 @@ func line(verb: String, id: String, with := "") -> String:
 				var open: Array = claim(id)["outs"]
 				return open[mini(open.size() - int(outs.get(id, 0)), open.size() - 1)][0]
 			"confront":
-				return "You just told this jury, \"%s\" %s" % [info["text"], _held_up(with)] if with != "" else "You just told this jury, \"%s\"" % info["text"]
-	match verb:
-		"ask":
-			match info["kind"]:
-				"topic", "personal": return "Tell the jury about this. %s." % info["title"]
-				"person": return "Do you know %s?" % info["title"]
-				"statement":
-					if info["by"] == witness:
-						return "Would you tell the jury about %s?" % about(id)
-					return "What did %s tell you about %s?" % [title_of(info["by"]), about(id)]
-			if witness == LAB:
-				return "Doctor, your laboratory tested this. %s. What did it find?" % info["title"]
-			return "I'm showing you an exhibit. %s. What is it, and where did it come from?" % info["title"]
-		"pin":
-			if info["kind"] == "statement" and info["by"] == witness:
-				return "Let's be exact about %s. \"%s\" Is that your testimony?" % [about(id), info["text"]]
-			if info["kind"] == "statement":
-				return "Those were the exact words? \"%s\"" % info["text"]
-			return "Let's be exact about this one. %s. There's no doubt in your mind?" % info["title"]
+				return "You told this jury %s. %s" % [claim(id)["recall"], _held_up(with)] if with != "" else "You told this jury %s." % claim(id)["recall"]
+	if verb != "confront":
+		return _asking(verb, id)
 	if with == "":
 		return "Before we go on, there's something this jury should hear."
-	if with == id and ours:
-		return "You told the detectives, \"%s\" Do you remember saying that?" % info["text"]
-	return "Before anybody else asks you. " + _held_up(with).trim_prefix("But ").replace("you told the", "You told the")
+	if with == id:
+		return "You spoke to the detectives about this. You told them %s. Do you remember that?" % court["talk"]["own"][id]["you"] if court["talk"]["own"].has(id) and card(id)["by"] == witness else "Let's go back to %s." % about(id)
+	if card(with).get("by", "") == witness:
+		return "I want the jury to hear this from you. You told the detectives %s. Is there anything you want to add to that?" % court["talk"]["own"][with]["you"]
+	return "Before anybody else brings it up, I'd like to ask you about %s. Is there something this jury ought to know?" % about(with)
+
+
+func _asking(verb: String, id: String) -> String:
+	var info := card(id)
+	var words := talk(witness, id)
+	if not words.is_empty() and can_bring(witness, id):
+		if verb == "ask":
+			return words["ask"]
+		return words["pin"] if heard.has(id) else "%s %s" % [words["ask"], rules["replies"]["exact"][absi(id.hash()) % 3]]
+	if not words.is_empty():
+		return words[verb]
+	if court["talk"]["topics"].has(id):
+		if id == witness:
+			return "Tell the jury a little about yourself." if verb == "ask" else "Is there anything else the jury should know about you?"
+		return court["talk"]["topics"][id][verb]
+	if info["kind"] == "statement":
+		return ("What did %s tell you about %s?" if verb == "ask" else "Can you remember exactly what %s said about %s?") % [title_of(info["by"]), about(id)]
+	if info["kind"] == "person":
+		return "How do you know %s?" % info["title"] if verb == "ask" else "When did you last speak to %s?" % info["title"]
+	if verb == "ask":
+		return "%s, I'm showing you %s. Do you recognize it?" % [address(witness), shown(id)]
+	return "Look at it again, please. Is there anything you can tell this jury about %s?" % about(id)
+
+
+## What a thing looks like to somebody seeing it for the first time.
+func shown(id: String) -> String:
+	return court["talk"]["things"][id]["show"] if court["talk"]["things"].has(id) else about(id)
 
 
 func _held_up(id: String) -> String:
 	if is_claim(id):
-		return "This jury has heard, \"%s\"" % card(id)["text"]
+		return "But this jury has also been told %s. How can both be true?" % claim(id)["short"]
 	var info := card(id)
 	match info["kind"]:
 		"statement":
 			if info["by"] == witness:
-				return "But you told the detectives, \"%s\"" % info["text"]
-			return "%s says, \"%s\"" % [title_of(info["by"]), info["text"]]
+				return "But when the detectives asked, you told them %s. Which is it?" % court["talk"]["own"][id]["you"]
+			return "%s was asked about %s, and it doesn't sound like that. Can you explain it?" % [title_of(info["by"]), about(id)]
 		"evidence", "record":
-			return "I'm holding something up. %s. Explain this to the jury." % info["title"]
-	return "What about this? %s." % info["title"]
+			return "Then help us with this. I'm holding %s. How do you explain it?" % shown(id)
+	return "Then what about %s?" % about(id)
 
 
 ## Whether something points away from the defendant.
@@ -697,7 +730,9 @@ func _say(verb: String, id: String, with: String) -> String:
 	attention_before = attention
 	if asked.has(key) and not (changed.has(witness) and changed[witness] == id):
 		_spend(rules["cost"]["stop"])
-		_note(witness, said, rules["judge"]["asked"].format({"lawyer": lawyer()["short"]}))
+		_says(by, said)
+		_says("lawyer", "Objection. Asked and answered.")
+		_says("judge", rules["judge"]["asked"])
 		return ""
 	for raised: String in [id, with]:
 		if kept_out.has(raised) and verb != "small":
@@ -735,11 +770,12 @@ func already(verb: String, id: String, with := "") -> bool:
 
 
 func repair_line(id: String) -> String:
-	return "One more question, about %s. What should the jury know?" % (about(id) if card(id)["kind"] == "statement" else "this. " + card(id)["title"])
+	return "%s, let's go back to %s. What didn't you get to say, just now?" % [address(witness), about(id)]
 
 
-func rebuttal_line(id: String) -> String:
-	return "The defense told this jury that %s. What can you tell them?" % claim(id)["short"]
+## The question for a rebuttal witness, who hasn't been sworn in yet while the player is still choosing.
+func rebuttal_line(id: String, with: String, who: String) -> String:
+	return "%s, the defense says %s. %s" % [address(who), claim(id)["short"], talk(who, with).get("ask", "What can you tell us about that?")]
 
 
 func _spend(cost: int) -> void:
@@ -765,7 +801,7 @@ func _hear(id: String, extra := {}) -> void:
 func _introduce(verb: String, said: String) -> void:
 	var info: Dictionary = court["basic"]["detective" if is_detective(witness) else witness]
 	if verb != "ask":
-		_note(witness, said, rules["replies"]["pinned"][0])
+		_note(witness, said, info["firm"])
 		if verb == "pin":
 			for id: String in info["gives"]:
 				if heard.has(id):
@@ -807,18 +843,19 @@ func _question(verb: String, id: String, said: String) -> void:
 		var text := _testimony(id)
 		if loose:
 			_shake_nerves("loose")
-			text = str(words["loose"][asked.size() % words["loose"].size()]) + text.trim_prefix("\"")
+			if text.begins_with("\""):
+				text = str(words["loose"][asked.size() % words["loose"].size()]) + text.trim_prefix("\"")
 		_moment = "%s told the jury: %s" % [title_of(witness), card(id)["title"]]
 		_note(witness, said, text, _told([id]), "good")
 		if verb == "pin":
-			heard[id]["pinned"] = id not in court["unsure"]
+			heard[id]["pinned"] = not _unsure(id)
 		return
 	if info["kind"] == "statement":
 		if info["by"] == witness:
 			_note(witness, said, words["taken_back"])
 			return
 		warnings += 1
-		_note(witness, said, rules["judge"]["hearsay"].format({"who": title_of(info["by"])}), "They can't repeat what somebody else told them", "bad")
+		_objection(by, said, "hearsay", rules["judge"]["hearsay"].format({"who": title_of(info["by"])}), "They can't repeat what somebody else told them", "bad")
 		return
 	# Any other subject opens whatever they know about it, including things the detectives never asked.
 	var gives := _knows(verb, id)
@@ -830,20 +867,27 @@ func _question(verb: String, id: String, said: String) -> void:
 	for got: String in gives:
 		_hear(got, {"loose": true})
 	_moment = "You went off script with %s: %s" % [title_of(witness), ", ".join(gives.map(func(got: String) -> String: return card(got)["title"]))]
-	_note(witness, said, "\"%s\"" % " ".join(gives.map(func(got: String) -> String: return card(got)["text"])), "Nobody had told you that. The jury has heard it now" if not fresh.is_empty() else _told(gives), "" if not fresh.is_empty() else "good")
+	_note(witness, said, _together(gives.map(_testimony)), "Nobody had told you that. The jury has heard it now" if not fresh.is_empty() else _told(gives), "" if not fresh.is_empty() else "good")
 	if not fresh.is_empty():
 		_link(false, "The jury heard something the detectives never asked about: %s." % ", ".join(fresh.map(func(got: String) -> String: return card(got)["title"])))
 
 
 func _testimony(id: String) -> String:
+	var written := talk(witness, id)
+	if not written.is_empty():
+		return written["say"]
 	var info := card(id)
-	if is_item(id) and witness == LAB:
-		return "\"%s\"" % data["items"][id]["lab"]
-	if info["kind"] == "statement" and info["by"] != witness:
-		return "%s turns a page. \"The words were, '%s'\"" % [title_of(witness), info["text"]]
-	if info["kind"] in ["evidence", "record"]:
-		return "%s tells the jury what it is and how it was found. \"%s\"" % [title_of(witness), info["text"]]
-	return "\"%s\"" % info["text"]
+	return "\"%s\"" % (data["items"][id]["lab"] if is_item(id) and witness == LAB else info["text"])
+
+
+## Several answers in one breath.
+func _together(answers: Array) -> String:
+	return " ".join(answers).replace("\" \"", " ")
+
+
+## Somebody can be unsure of what they said themselves. A detective reading it back from the notes isn't.
+func _unsure(id: String) -> bool:
+	return court["unsure"].has(id) and card(id).get("by", "") == witness
 
 
 ## What this person would say on a subject. It comes from the same answers they would give a detective.
@@ -875,7 +919,7 @@ func _change_for(id: String) -> Dictionary:
 
 func _pin_down(id: String, said: String) -> void:
 	_shake_nerves("pin")
-	if court["unsure"].has(id):
+	if _unsure(id):
 		_shake_nerves("unsure")
 		heard[id]["shaken"] = true
 		_moment = "You pressed %s on something they weren't sure of" % title_of(witness)
@@ -884,7 +928,7 @@ func _pin_down(id: String, said: String) -> void:
 	heard[id]["pinned"] = true
 	heard[id].erase("shaken")
 	_moment = "%s stood by it: %s" % [title_of(witness), card(id)["title"]]
-	_note(witness, said, rules["replies"]["pinned"][asked.size() % 3], "It's exact now, and hard to shake", "good")
+	_note(witness, said, talk(witness, id).get("firm", rules["replies"]["pinned"][asked.size() % 3]), "It's exact now, and hard to shake", "good")
 
 
 ## Confront your own witness: with what they said before, if they've changed it, or with a weak spot, before the defense gets to it.
@@ -964,7 +1008,7 @@ func _pass() -> String:
 			questions_left.append(ask)
 	if questions_left.is_empty():
 		if log.is_empty():
-			_note("lawyer", "", "\"No questions,\" says %s." % lawyer()["name"])
+			_note("lawyer", "No questions, Your Honor.", "")
 		_witness_leaves()
 	else:
 		stage = "cross"
@@ -992,17 +1036,20 @@ func _object(ground: String) -> String:
 			asked["cross:" + ask["id"]] = true
 			questions_left.pop_front()
 			_moment = "You stopped a question the jury shouldn't have heard answered"
-			_note("lawyer", ask["text"], "\"Objection. %s.\" %s" % [rules["objections"][ground]["name"], rules["judge"]["sustained"]], "The jury never hears the answer", "good")
+			_objection("lawyer", ask["text"], ground, rules["judge"]["sustained"], "The jury never hears the answer", "good")
 			_next_question()
 		else:
+			_objection("lawyer", ask["text"], ground, rules["judge"]["rephrase"], "The lawyer has to ask it properly", "good")
 			ask["objection"] = ""
 			ask["text"] = ask["again"]
 			ask["weak"] = true
-			_note("lawyer", ask["text"], "\"Objection. %s.\" %s" % [rules["objections"][ground]["name"], rules["judge"]["rephrase"]], "The lawyer has to ask it properly", "good")
 		return ""
 	warnings += 1
-	_note("judge", ask["text"], "\"Objection. %s.\" %s" % [rules["objections"][ground]["name"], rules["judge"]["overruled"][mini(warnings, 3) - 1]], "That question was allowed", "bad")
+	_objection("lawyer", ask["text"], ground, rules["judge"]["overruled"][mini(warnings, 3) - 1], "That question was allowed", "bad")
+	var before := log.size()
 	_land()
+	if log.size() > before and log[before]["said"] == ask["text"]:
+		log[before]["said"] = ""  # the question has just been read out
 	return ""
 
 
@@ -1060,7 +1107,7 @@ func _repair(id: String) -> String:
 		return "it can't be used"
 	log = []
 	if id == "":
-		_note(witness, "", "\"Nothing further.\"")
+		_note(witness, "Nothing further, Your Honor.", "")
 		_witness_leaves()
 		return ""
 	var said := repair_line(id)
@@ -1079,12 +1126,13 @@ func _repair(id: String) -> String:
 		_witness_leaves()
 		return ""
 	_moment = ""
-	_note(witness, said, "It doesn't answer what the jury just heard.", "The damage stands", "bad")
+	_note(witness, said, rules["replies"]["no_answer"], "It doesn't answer what the defense raised", "bad")
 	_witness_leaves()
 	return ""
 
 
 func _witness_leaves() -> void:
+	_excuse(witness)
 	changed.erase(witness)
 	witness = ""
 	claims_made = []
@@ -1095,6 +1143,23 @@ func _witness_leaves() -> void:
 		stage = "recess"
 	else:
 		stage = "state"
+
+
+## Only the judge lets a witness go.
+func _excuse(who: String) -> void:
+	_says("judge", str(rules["replies"]["excused"]).format({"name": address(who)}))
+
+
+## Something a lawyer or the judge says that isn't a question to the witness.
+func _says(from: String, words: String, tag := "", tone := "") -> void:
+	log.append({"who": "judge" if from == "judge" else witness, "from": from, "said": words, "text": "", "tag": tag, "tone": tone})
+
+
+## A question, the other side's objection to it, and what the judge decides.
+func _objection(from: String, question: String, ground: String, ruling: String, tag: String, tone: String) -> void:
+	_says(from, question)
+	_says(by if from == "lawyer" else "lawyer", "Objection. %s." % rules["objections"][ground]["name"])
+	_says("judge", ruling, tag, tone)
 
 
 func _read_faces() -> void:
@@ -1373,7 +1438,7 @@ func _rebut(id: String, with: String, who: String) -> String:
 	rebutted = true
 	witness = who
 	_hear(with, {"lab": who == LAB or not is_item(with)})
-	var said := rebuttal_line(id)
+	var said := rebuttal_line(id, with, who)
 	if with in claim(id)["breaks"]["cards"]:
 		broken[id] = "rebuttal"
 		_moment = "Your rebuttal witness broke the defense's story: %s" % claim(id)["short"]
@@ -1427,17 +1492,20 @@ func _unargue(index: int) -> String:
 
 func argument_line(argument: Dictionary) -> String:
 	if argument["side"] == "ours":
-		return "\"Remember what you heard. %s\"" % _plain(argument["card"])
+		return "\"%s\"" % _plain(argument["card"])
 	if argument["card"] == "":
-		return "\"%s. That's what they promised you. Who told you so? Nobody did.\"" % str(defense.version["parts"][argument["part"]]["say"]).trim_suffix(".")
-	return "\"They want you to believe their story about this. Then remember what you heard. %s\"" % _plain(argument["card"])
+		return "\"They promised you this. '%s' Then they sat down. Who told you that? Nobody did.\"" % defense.version["parts"][argument["part"]]["say"]
+	return "\"You've heard their story. Now hold it up against this. %s\"" % _plain(argument["card"])
 
 
+## How a lawyer reminds the jury of something. Nobody can say what the laboratory found unless the jury heard it from the laboratory.
 func _plain(id: String) -> String:
-	var info := card(id)
-	if info["kind"] == "statement":
-		return "%s: '%s'" % [title_of(info["by"]), info["text"]]
-	return "%s. %s" % [info["title"], text_of(id) if heard.has(id) and heard[id].get("lab", false) else info["text"]]
+	var written: Dictionary = court["talk"]["own"].get(id, court["talk"]["things"].get(id, {}))
+	if written.has("close") and (not is_item(id) or heard.has(id) and heard[id].get("lab", false)):
+		return written["close"]
+	if card(id)["kind"] == "statement":
+		return "Remember what %s said. '%s'" % [title_of(card(id)["by"]), card(id)["text"]]
+	return "Think about %s. You've seen it for yourselves." % shown(id)
 
 
 func _close() -> String:
