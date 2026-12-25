@@ -1,6 +1,7 @@
 {
  "judge": "Judge Miriam Kessler",
  "defense": "Victor Salas",
+ "defense_short": "Mr. Salas",
  "date": "June 1984",
  "forbidden": ["r_denny_1981"],
  "forbidden_text": "Victor Salas is on his feet before you finish. The judge sends the jury out. \"What he did three years ago isn't evidence of this. Do that again and we start over.\"",

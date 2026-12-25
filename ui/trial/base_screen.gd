@@ -18,7 +18,7 @@ func _last_name(id: String) -> String:
 
 
 func _defense() -> String:
-	return "Mr. " + _game.court["defense"].get_slice(" ", 1)
+	return _game.court["defense_short"]
 
 
 func _case_name() -> String:

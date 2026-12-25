@@ -624,13 +624,13 @@ func _rule_on_motions() -> void:
 	for motion: Dictionary in motions:
 		if motion["id"] == "statements":
 			motion["lost"] = motion["hard"] or not motion["answered"]
-			var why := "\"You don't get to frighten a man and then read me what he said,\" %s says." if motion["hard"] else "\"Nobody has told me why I shouldn't,\" %s says."
+			var why := "\"You don't get to frighten somebody and then read me what they said,\" %s says." if motion["hard"] else "\"Nobody has told me why I shouldn't,\" %s says."
 			_note("judge", motion["title"], (why if motion["lost"] else "\"It was a hard interview. It wasn't an unlawful one,\" %s says.") % court["judge"], "The jury won't hear it" if motion["lost"] else "It stays in", "bad" if motion["lost"] else "good")
 			_link(not motion["lost"], ("The judge kept out what you got with a threat: %s." if motion["lost"] else "The judge let in what was said after the threat: %s.") % _titles(motion["cards"]))
 		else:
 			var score := _warrant_strength(motion["place"])
 			motion["lost"] = score < int(rules["search"]["needs"]) + (0 if motion["answered"] else int(rules["franks"]))
-			_note("judge", motion["title"], ("%s reads the affidavit again, with everything it left out. \"That isn't enough,\" she says." if motion["lost"] else "%s reads the affidavit again, with everything it left out. \"I'd have signed it too,\" she says.") % court["judge"],
+			_note("judge", motion["title"], ("%s reads the affidavit again, with everything it left out. \"That isn't enough.\"" if motion["lost"] else "%s reads the affidavit again, with everything it left out. \"I'd have signed it too.\"") % court["judge"],
 				"The jury won't hear what the search found" if motion["lost"] else "What the search found stays in", "bad" if motion["lost"] else "good")
 			_link(not motion["lost"], "The warrant fell, and what it found went with it." if motion["lost"] else "The warrant held up, so the jury could hear what it found.")
 		if motion["lost"]:
@@ -684,7 +684,7 @@ func _offer(id: String) -> String:
 			cards[c] = "lab"
 	if _weigh(defendant, cards)["total"] >= court["plea"][defendant][id]:
 		charge = id
-		_note("talk", "The offer is accepted", "%s calls back the same afternoon. \"He'll take it.\"" % court["defense"])
+		_note("talk", "The offer is accepted", "%s calls back the same afternoon. \"We'll take it.\"" % court["defense"])
 		return _end("plea")
 	_note("talk", "The offer is refused", "\"I've read your file,\" %s says. \"We'll see you in court.\"" % court["defense"])
 	return ""
@@ -918,7 +918,7 @@ func _question(verb: String, id: String, said: String) -> void:
 	if is_detective(witness):
 		if info["kind"] == "statement" and info["by"] == defendant:
 			_admit(id, "lab")
-			_note(witness, said, "%s reads from the notebook. \"He told us, '%s'\"" % [title_of(witness), info["text"]], _heard([id]), "good")
+			_note(witness, said, "%s reads from the notebook. \"What we were told was, '%s'\"" % [title_of(witness), info["text"]], _heard([id]), "good")
 			if verb == "pin":
 				pinned[id] = true
 			return
@@ -1147,7 +1147,7 @@ func _pass() -> String:
 		else:
 			attacks.append(attack)
 	for attack: Dictionary in blunted:
-		_note("defense", "\"%s\"" % attack["text"], "The answer comes straight back, and he moves on.", "You prepared them for this", "good")
+		_note("defense", "\"%s\"" % attack["text"], "The answer comes straight back, and there's no second question.", "You prepared them for this", "good")
 	if attacks.is_empty():
 		if blunted.is_empty():
 			_note("defense", "", "\"No questions,\" says %s." % court["defense"])
@@ -1335,7 +1335,7 @@ func _after_witness() -> void:
 			trust -= 3
 			hurt += 2
 			_admit(id, "lab")
-			_note("judge", "The jury is sent out", "\"%s told the police this, and I'm hearing it for the first time?\" %s says. She looks at you for a long while. Then she brings the jury back and lets the defense read it to them." % [card(card(id)["by"])["title"], court["judge"]], "What you held back came out: %s" % card(id)["title"], "bad")
+			_note("judge", "The jury is sent out", "\"%s told the police this, and I'm hearing it for the first time?\" %s says, and looks at you for a long while. Then the jury comes back, and the defense reads it to them." % [card(card(id)["by"])["title"], court["judge"]], "What you held back came out: %s" % card(id)["title"], "bad")
 	witness = ""
 	stage = "state"
 	judge = maxi(judge, 1)
@@ -1381,10 +1381,10 @@ func _rest() -> String:
 		_note("judge", "Only theft is left", "\"I heard that money was taken. I didn't hear that anyone was threatened.\"", "Nobody told the jury about the threat", "bad")
 	var weighed := _weigh(defendant, _counting())
 	if weighed["tie"] < rules["tie"]:
-		return _directed("\"I've heard about a robbery. I haven't heard one thing that puts this man in that building.\"", "Nothing tied him to the scene")
+		return _directed("\"I've heard about a robbery. I haven't heard one thing that puts the defendant in that building.\"", "Nothing tied the defendant to the scene")
 	if weighed["total"] < rules["enough"]:
-		return _directed("\"Everything I've heard could be true and this man could still be innocent. I can't send that to a jury.\"", "Too little of it pointed at him")
-	_note("judge", "The case goes on", "\"There's enough here for a jury,\" %s says. \"Call your first witness, Mr. %s.\"" % [court["judge"], court["defense"].get_slice(" ", 1)], "", "good")
+		return _directed("\"Everything I've heard could be true and the defendant could still be innocent. I can't send that to a jury.\"", "Too little of it pointed at the defendant")
+	_note("judge", "The case goes on", "\"There's enough here for a jury,\" %s says. \"Call your first witness, %s.\"" % [court["judge"], court["defense_short"]], "", "good")
 	stage = "ruling"
 	return ""
 

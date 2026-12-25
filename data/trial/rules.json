@@ -88,29 +88,29 @@
   "tampered": "You will hear what {who} did to hide it."
  },
  "convinced": {
-  "scene": "They put him in that building. After that I was listening for a reason it could be innocent.",
-  "motive": "He needed the money, and he needed it that week.",
-  "means": "Not many people could have done it that way. He could.",
-  "knowledge": "He knew things only one person should have known.",
-  "possession": "They found it with him. I couldn't get around that.",
-  "confessed": "He said it himself. I kept coming back to that.",
-  "id": "Somebody pointed at him, and I believed them.",
-  "contradicts": "His story changed every time somebody checked it.",
+  "scene": "They put the defendant in that building. After that I was listening for a reason it could be innocent.",
+  "motive": "The money was needed, and it was needed that week.",
+  "means": "Not many people could have done it that way. The defendant could.",
+  "knowledge": "The defendant knew things only one person should have known.",
+  "possession": "They found it with the defendant. I couldn't get around that.",
+  "confessed": "It was a confession. I kept coming back to that.",
+  "id": "Somebody pointed across the room, and I believed them.",
+  "contradicts": "The story changed every time somebody checked it.",
   "tampered": "People who did nothing don't hide things."
  },
  "missing": {
-  "scene": "Nobody put him in that building. Not to my satisfaction.",
-  "motive": "I never understood why he'd do it.",
-  "means": "Nobody showed me how he could have done it.",
-  "contradicts": "I was waiting to see him caught in a lie, and it never came.",
-  "knowledge": "What did he know that anybody else there didn't? I never heard.",
+  "scene": "Nobody put the defendant in that building. Not to my satisfaction.",
+  "motive": "I never understood the reason for it.",
+  "means": "Nobody showed me how the defendant could have done it.",
+  "contradicts": "I was waiting to see somebody caught in a lie, and it never came.",
+  "knowledge": "What did the defendant know that anybody else there didn't? I never heard.",
   "possession": "So where's the money? Nobody could say."
  },
  "jurors": [
-  {"id": "alma", "name": "Alma Whitfield", "job": "Retired schoolteacher", "bar": 9, "care": {"rel": ["contradicts"]}, "asked": "\"Children tell you one thing at nine and another at ten. I listen for the second one.\"", "yes": "I listened for the second story, and there it was.", "no": "His story held together. Nobody showed me where it didn't."},
-  {"id": "hector", "name": "Hector Ruiz", "job": "Bus mechanic", "bar": 9, "care": {"rel": ["motive"]}, "asked": "\"People do things for a reason. I'd want to know the reason.\"", "yes": "They gave me the reason. It was money, and it was soon.", "no": "Nobody told us why he'd do it."},
+  {"id": "alma", "name": "Alma Whitfield", "job": "Retired schoolteacher", "bar": 9, "care": {"rel": ["contradicts"]}, "asked": "\"Children tell you one thing at nine and another at ten. I listen for the second one.\"", "yes": "I listened for the second story, and there it was.", "no": "The story held together. Nobody showed me where it didn't."},
+  {"id": "hector", "name": "Hector Ruiz", "job": "Bus mechanic", "bar": 9, "care": {"rel": ["motive"]}, "asked": "\"People do things for a reason. I'd want to know the reason.\"", "yes": "They gave me the reason. It was money, and it was soon.", "no": "Nobody told us the reason."},
   {"id": "lorraine", "name": "Lorraine Baptiste", "job": "Night nurse", "bar": 9, "care": {"special": "police"}, "asked": "\"I've seen the police be wrong, and I've seen them not say so. I'd be watching how they did this.\"", "yes": "I was looking for the police to cut a corner, and they didn't.", "no": "I didn't like how the police went about this, and I can't get past it."},
-  {"id": "carl", "name": "Carl Dietz", "job": "Insurance adjuster", "bar": 9, "care": {"rel": ["possession"]}, "asked": "\"In my work you ask one thing first. Who's got it now?\"", "yes": "They found it with him. That's most of a claim right there.", "no": "Who's got the money? They never said."},
+  {"id": "carl", "name": "Carl Dietz", "job": "Insurance adjuster", "bar": 9, "care": {"rel": ["possession"]}, "asked": "\"In my work you ask one thing first. Who's got it now?\"", "yes": "They found it with the defendant. That's most of a claim right there.", "no": "Who's got the money? They never said."},
   {"id": "nadine", "name": "Nadine Foss", "job": "Hotel housekeeper", "bar": 9, "care": {"special": "manner"}, "asked": "\"I'd watch how people get talked to. You can tell a lot from that.\"", "yes": "The prosecutors were decent to everybody up there. It made me trust the rest.", "no": "I didn't care for how the prosecutors spoke to people."},
   {"id": "tom", "name": "Tom Birdsong", "job": "Charter boat captain", "bar": 9, "care": {"special": "witness"}, "asked": "\"I'd want to hear from somebody who was there and had their eyes open.\"", "yes": "Somebody was there, and I heard it from them.", "no": "I never heard it from anybody who was there. Not in a way I could use."},
   {"id": "grace", "name": "Grace Teller", "job": "Bookkeeper", "bar": 10, "care": {"special": "rivals"}, "asked": "\"I'd need every other number crossed off before I circled one.\"", "yes": "They crossed off everyone else.", "no": "They never showed me it couldn't have been somebody else."},
@@ -118,9 +118,9 @@
   {"id": "edie", "name": "Edie Kaplan", "job": "Retired, plays bridge", "bar": 9, "care": {"special": "caught"}, "asked": "\"I watch faces. When people lie, I like to see it.\"", "yes": "I watched somebody get caught up there. You can't take that back.", "no": "I never saw anybody caught. I was waiting for it."},
   {"id": "dwight", "name": "Dwight Fenner", "job": "Engineering student", "bar": 12, "care": {}, "asked": "\"Reasonable doubt is a high bar. It should be.\"", "yes": "I kept looking for the hole, and I couldn't find one.", "no": "It isn't enough. Not for prison."},
   {"id": "vera", "name": "Vera Lindqvist", "job": "Pharmacist", "bar": 9, "care": {"special": "lab"}, "asked": "\"I trust a test tube over a memory.\"", "yes": "The lab pointed the same way as the people.", "no": "It was all people talking. I wanted something tested."},
-  {"id": "ossie", "name": "Ossie Grant", "job": "Barber", "bar": 9, "care": {"rel": ["knowledge"]}, "asked": "\"I hear stories all day. I know when a man knows too much.\"", "yes": "He knew too much. I'd have noticed that from behind the chair.", "no": "What did he know that he shouldn't? Nobody told me."},
-  {"id": "june", "name": "June Halloran", "job": "Airline clerk", "bar": 9, "care": {"rel": ["scene"]}, "asked": "\"Were you on the plane or weren't you? That's how I'd look at it.\"", "yes": "He was there. They showed me he was there.", "no": "Nobody proved to me that he was in that building."},
-  {"id": "sam", "name": "Sam Okun", "job": "Locksmith", "bar": 9, "care": {"rel": ["means"]}, "asked": "\"First thing I ask is how they got in.\"", "yes": "I know how he got in. That was my whole question.", "no": "I still don't know how he'd have got in there."}
+  {"id": "ossie", "name": "Ossie Grant", "job": "Barber", "bar": 9, "care": {"rel": ["knowledge"]}, "asked": "\"I hear stories all day. I know when somebody knows too much.\"", "yes": "The defendant knew too much. I'd have noticed that from behind the chair.", "no": "What did the defendant know, and how? Nobody told me."},
+  {"id": "june", "name": "June Halloran", "job": "Airline clerk", "bar": 9, "care": {"rel": ["scene"]}, "asked": "\"Were you on the plane or weren't you? That's how I'd look at it.\"", "yes": "The defendant was there. They showed me.", "no": "Nobody proved to me who was in that building."},
+  {"id": "sam", "name": "Sam Okun", "job": "Locksmith", "bar": 9, "care": {"rel": ["means"]}, "asked": "\"First thing I ask is how they got in.\"", "yes": "I know how it was done. That was my whole question.", "no": "I still don't know how anybody got in there."}
  ],
  "cues": {
   "good": ["{name} writes something down and underlines it.", "{name} looks across at {who} and doesn't look away.", "{name} nods, once.", "{name} sits forward.", "{name} stops fidgeting and listens.", "{name} trades a look with the next juror."],

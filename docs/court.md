@@ -6,7 +6,7 @@ This page has no spoilers about the case. It does give away how the prosecutors 
 
 ## Play it
 
-Finish the investigation and press "Go to court". Or press "Skip to a trial" on the first page, which opens one of six finished investigations and doesn't say if the arrest was right.
+Finish the investigation and press "Go to court". Or press "Play the test" and then "Skip to the Starlite trial", which opens one of six finished investigations and doesn't say if the arrest was right.
 
 ## Rules
 
