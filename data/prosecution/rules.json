@@ -1,0 +1,530 @@
+{
+ "seats": 6,
+ "witnesses": 3,
+ "recess_after": 2,
+ "subjects": 2,
+ "questions": 3,
+ "arguments": 3,
+ "promises": 3,
+ "attention": 18,
+ "composure": 10,
+ "prepared": 2,
+ "threatened": 4,
+ "warnings": 3,
+ "cap": 6,
+ "trust": 4,
+ "cost": {
+  "ready": 1,
+  "loose": 2,
+  "stop": 1
+ },
+ "nerves": {
+  "ask": 0,
+  "loose": 1,
+  "pin": 1,
+  "confront": 2,
+  "unsure": 2,
+  "cross": 2
+ },
+ "calm": {
+  "strong": 4,
+  "fair": 2,
+  "weak": 0
+ },
+ "enough": 5,
+ "tie": 2,
+ "bar": 3,
+ "doubt": 3,
+ "care": 2,
+ "sway": 1,
+ "rounds": 2,
+ "lesser": 3,
+ "tie_relations": [
+  "id",
+  "scene",
+  "possession",
+  "confessed",
+  "tampered"
+ ],
+ "order": [
+  "why",
+  "in",
+  "crime",
+  "away",
+  "after"
+ ],
+ "verbs": {
+  "ask": {
+   "name": "Ask",
+   "icon": "talk"
+  },
+  "pin": {
+   "name": "Pin Down",
+   "icon": "pinned"
+  },
+  "confront": {
+   "name": "Confront",
+   "icon": "broken"
+  },
+  "small": {
+   "name": "Small Talk",
+   "icon": "person"
+  }
+ },
+ "verb_help": {
+  "ours": {
+   "ask": "They tell the jury what they know, or show an exhibit.",
+   "pin": "Makes a detail exact and hard to shake, unless they aren't sure of it.",
+   "confront": "Raises a weak spot before the defense does, or holds them to what they said before.",
+   "small": "Settles them, and lets the jury get to know them."
+  },
+  "theirs": {
+   "ask": "An open question. The answer may hurt you.",
+   "pin": "Yes or no. It closes off one way out.",
+   "confront": "Puts proof against what they said. It works best once they have no way out.",
+   "small": "Lowers their guard. It uses up the jury's attention."
+  }
+ },
+ "objections": {
+  "foundation": {
+   "name": "Foundation",
+   "text": "The witness hasn't shown how they would know."
+  },
+  "speculation": {
+   "name": "Speculation",
+   "text": "It asks for a guess."
+  },
+  "hearsay": {
+   "name": "Hearsay",
+   "text": "It repeats what somebody else said outside this room."
+  },
+  "leading": {
+   "name": "Leading",
+   "text": "A lawyer is putting words in their own witness's mouth."
+  }
+ },
+ "prosecutors": {
+  "reyes": {
+   "name": "Ana Reyes",
+   "personality": "by the book",
+   "reads": "high",
+   "profile": "Approved the arrest. Prepares for every way it could go wrong, and expects most of them.",
+   "small": "Take a moment if you need one. Would you like some water?"
+  },
+  "grant": {
+   "name": "Paul Grant",
+   "personality": "hard-nosed",
+   "reads": "low",
+   "profile": "Has never sat down after a closing argument and thought he'd lost.",
+   "small": "You found the building all right?"
+  },
+  "cole": {
+   "name": "Nina Cole",
+   "personality": "smooth",
+   "reads": "true",
+   "profile": "Watches people the way other lawyers read files.",
+   "small": "You've had a long wait out in that hall. Thank you for your patience."
+  },
+  "blake": {
+   "name": "Theo Blake",
+   "personality": "warm",
+   "reads": "late",
+   "profile": "Writes everything down. Looks up when he's finished writing.",
+   "small": "I know this isn't easy. You're doing fine."
+  }
+ },
+ "match": {
+  "small": {
+   "hard-nosed": {
+    "default": "weak"
+   },
+   "warm": {
+    "scared": "strong",
+    "remorseful": "strong",
+    "default": "fair"
+   },
+   "smooth": {
+    "cocky": "strong",
+    "calculating": "weak",
+    "default": "fair"
+   },
+   "by the book": {
+    "default": "fair"
+   },
+   "streetwise": {
+    "professional": "weak",
+    "local": "strong",
+    "default": "fair"
+   }
+  }
+ },
+ "lawyers": {
+  "salas": {
+   "name": "Victor Salas",
+   "short": "Mr. Salas",
+   "art": "salas",
+   "questions": 3
+  }
+ },
+ "charges": {
+  "armed": {
+   "name": "Armed robbery",
+   "short": "armed robbery",
+   "parts": [
+    "taking",
+    "fear",
+    "firearm",
+    "identity"
+   ],
+   "lighter": "robbery",
+   "sentence": [
+    "Nine years in state prison.",
+    "Twelve years in state prison."
+   ]
+  },
+  "robbery": {
+   "name": "Robbery",
+   "short": "robbery",
+   "parts": [
+    "taking",
+    "fear",
+    "identity"
+   ],
+   "lighter": "theft",
+   "sentence": [
+    "Four years in state prison.",
+    "Five years in state prison."
+   ]
+  },
+  "theft": {
+   "name": "Grand theft",
+   "short": "grand theft",
+   "parts": [
+    "taking",
+    "identity"
+   ],
+   "sentence": [
+    "One year in the county jail.",
+    "Eighteen months in state prison."
+   ]
+  }
+ },
+ "part_names": {
+  "taking": "Money was taken",
+  "fear": "It was taken by force or fear",
+  "firearm": "There was a firearm",
+  "identity": "The defendant did it"
+ },
+ "doubts": {
+  "face": {
+   "text": "Nobody saw a face. How can they be sure?",
+   "short": "how anybody could be sure who it was"
+  },
+  "reason": {
+   "text": "I don't see why he'd do it.",
+   "short": "why he would do it"
+  },
+  "money": {
+   "text": "So where did the money go?",
+   "short": "where the money went"
+  },
+  "inside": {
+   "text": "How did he get in there?",
+   "short": "how he got in"
+  },
+  "else": {
+   "text": "What about everybody else who could have done it?",
+   "short": "whether it was somebody else"
+  },
+  "there": {
+   "text": "Did anybody actually put him there that night?",
+   "short": "whether he was there that night"
+  },
+  "story": {
+   "text": "Has his story changed, or hasn't it?",
+   "short": "whether his story ever changed"
+  },
+  "gun": {
+   "text": "Was it really a gun?",
+   "short": "whether there was a gun"
+  },
+  "tested": {
+   "text": "Didn't anybody test anything?",
+   "short": "whether anything was ever tested"
+  },
+  "police": {
+   "text": "Did the police do this the right way?",
+   "short": "whether the police did their job right"
+  }
+ },
+ "jurors": [
+  {
+   "id": "alma",
+   "name": "Alma Whitfield",
+   "job": "Retired schoolteacher",
+   "asked": "\"Children tell you one thing at nine and another at ten. I listen for the second one.\"",
+   "part": "after",
+   "doubt": "story",
+   "gap": "against"
+  },
+  {
+   "id": "hector",
+   "name": "Hector Ruiz",
+   "job": "Bus mechanic",
+   "asked": "\"People do things for a reason. I'd want to know the reason.\"",
+   "part": "why",
+   "doubt": "reason",
+   "gap": "with"
+  },
+  {
+   "id": "lorraine",
+   "name": "Lorraine Baptiste",
+   "job": "Night nurse",
+   "asked": "\"I've seen the police be wrong, and I've seen them not say so. I'd be watching how they did this.\"",
+   "part": "in",
+   "doubt": "police",
+   "gap": "against"
+  },
+  {
+   "id": "carl",
+   "name": "Carl Dietz",
+   "job": "Insurance adjuster",
+   "asked": "\"In my work you ask one thing first. Who's got it now?\"",
+   "part": "after",
+   "doubt": "money",
+   "gap": "against"
+  },
+  {
+   "id": "nadine",
+   "name": "Nadine Foss",
+   "job": "Hotel housekeeper",
+   "asked": "\"I'd watch how people get talked to. You can tell a lot from that.\"",
+   "part": "crime",
+   "doubt": "else",
+   "gap": "with"
+  },
+  {
+   "id": "tom",
+   "name": "Tom Birdsong",
+   "job": "Charter boat captain",
+   "asked": "\"I'd want to hear from somebody who was there and had their eyes open.\"",
+   "part": "away",
+   "doubt": "there",
+   "gap": "with"
+  },
+  {
+   "id": "grace",
+   "name": "Grace Teller",
+   "job": "Bookkeeper",
+   "asked": "\"I'd need every other number crossed off before I circled one.\"",
+   "part": "in",
+   "doubt": "else",
+   "gap": "against"
+  },
+  {
+   "id": "miguel",
+   "name": "Miguel Santos",
+   "job": "Line cook",
+   "asked": "\"If you say you'll do a thing, do it. That's about all I ask.\"",
+   "part": "crime",
+   "doubt": "gun",
+   "gap": "with"
+  },
+  {
+   "id": "edie",
+   "name": "Edie Kaplan",
+   "job": "Retired, plays bridge",
+   "asked": "\"I watch faces. When people lie, I like to see it.\"",
+   "part": "after",
+   "doubt": "face",
+   "gap": "with"
+  },
+  {
+   "id": "dwight",
+   "name": "Dwight Fenner",
+   "job": "Engineering student",
+   "asked": "\"Reasonable doubt is a high bar. It should be.\"",
+   "part": "in",
+   "doubt": "tested",
+   "gap": "against"
+  },
+  {
+   "id": "vera",
+   "name": "Vera Lindqvist",
+   "job": "Pharmacist",
+   "asked": "\"I trust a test tube over a memory.\"",
+   "part": "in",
+   "doubt": "tested",
+   "gap": "against"
+  },
+  {
+   "id": "ossie",
+   "name": "Ossie Lyle",
+   "job": "Barber",
+   "asked": "\"I hear stories all day. I know when somebody knows too much.\"",
+   "part": "why",
+   "doubt": "story",
+   "gap": "with"
+  },
+  {
+   "id": "june",
+   "name": "June Halloran",
+   "job": "Airline clerk",
+   "asked": "\"Were you on the plane or weren't you? That's how I'd look at it.\"",
+   "part": "away",
+   "doubt": "there",
+   "gap": "against"
+  },
+  {
+   "id": "sam",
+   "name": "Sam Okun",
+   "job": "Locksmith",
+   "asked": "\"First thing I ask is how they got in.\"",
+   "part": "in",
+   "doubt": "inside",
+   "gap": "against"
+  }
+ ],
+ "faces": {
+  "good": [
+   "{name} writes something down.",
+   "{name} looks at {who} and keeps looking.",
+   "{name} nods, once.",
+   "{name} is sitting forward."
+  ],
+  "bad": [
+   "{name} has folded both arms.",
+   "{name} is frowning at us.",
+   "{name} put the pencil down.",
+   "{name} keeps looking at {who} like it's a shame."
+  ],
+  "none": [
+   "Six faces, giving nothing away.",
+   "They're listening. That's all I can tell you."
+  ],
+  "tired": [
+   "They've stopped writing. All of them.",
+   "Somebody yawned. We should finish up."
+  ]
+ },
+ "judge": {
+  "sustained": "\"Sustained. Don't answer that.\"",
+  "rephrase": "\"Sustained. Ask it another way, counsel.\"",
+  "overruled": [
+   "\"Overruled. Sit down, counsel.\"",
+   "\"Overruled. Know your grounds before you stand up.\"",
+   "\"Overruled. That's the last one I'll hear from you on this witness.\""
+  ],
+  "hearsay": "\"Objection. Hearsay.\" \"Sustained. If {who} has something to say, call {who}.\"",
+  "asked": "\"Asked and answered,\" says {lawyer}. \"Move along, counsel,\" says the judge.",
+  "kept_out": "{lawyer} is up before you finish. The judge sends the jury out, and everybody goes into chambers. \"{why} You know better, counsel. Once more and I'll send this jury home.\"",
+  "mistrial": "\"I warned you,\" the judge says in chambers. \"You had one chance.\" The jury is thanked and sent home.",
+  "step_down": "\"That's enough,\" the judge says. \"The witness may step down.\""
+ },
+ "replies": {
+  "nothing": "\"I don't know anything about that.\" The jury waits with you.",
+  "not_theirs": "\"I've never seen that before.\" You put it back on the table.",
+  "taken_back": "\"I told them that. It wasn't true.\"",
+  "pinned": [
+   "\"Yes. That's my testimony.\"",
+   "\"Yes. Exactly that.\"",
+   "\"That's right.\""
+  ],
+  "loose": [
+   "\"I think so. ",
+   "\"As far as I remember. ",
+   "\"I wasn't expecting that one. "
+  ],
+  "miss": "\"I don't see what that has to do with it.\" A juror looks at you, and not at the witness.",
+  "own_miss": "\"I'm not sure what you're asking me.\" Your own witness looks worried.",
+  "unseen": "\"Objection. The jury hasn't seen that.\" \"Sustained.\"",
+  "soothed": "The witness breathes out. Somebody in the jury box does too.",
+  "stiff": "\"I'm fine,\" the witness says, not sounding it.",
+  "guard": "The shoulders come down a little. It takes a while, and the jury shifts in its seats.",
+  "guard_weak": "\"Is there a question, counsel?\" asks {lawyer}.",
+  "firm": "\"I've told you,\" the witness says. \"That's how it was.\""
+ },
+ "police": {
+  "threat": {
+   "text": "Did you say this to {person}? \"{said}\"",
+   "answer": "\"I may have. Something like it.\"",
+   "moment": "A threat from the investigation was read to the jury"
+  },
+  "bluff": {
+   "text": "You told {person}, \"{said}\" That wasn't true, was it?",
+   "answer": "\"No. It wasn't.\"",
+   "moment": "A false claim from an interview was read to the jury"
+  },
+  "sworn": {
+   "text": "You swore to a judge that {card} showed \"{rel}\". It doesn't say that, does it?",
+   "answer": "\"That's how I read it then.\"",
+   "moment": "Something overstated in an affidavit came back in court"
+  },
+  "left_out": {
+   "text": "You knew about this when you swore out your affidavit: {card}. Where is it in the affidavit?",
+   "answer": "\"It isn't in there.\"",
+   "moment": "Something left out of an affidavit came back in court"
+  },
+  "photo": {
+   "text": "This is your own photograph of the scene. What's that? {card}. And where is it now?",
+   "answer": "\"We didn't collect it.\"",
+   "moment": "The defense found something in the scene photos that nobody collected"
+  }
+ },
+ "deliberation": {
+  "early": [
+   "\"Well,\" somebody says. \"Shall we just go around the table?\"",
+   "The clock has barely moved."
+  ],
+  "late": [
+   "Somebody has opened a window. It doesn't help.",
+   "A note goes out to the judge."
+  ],
+  "guilty": [
+   "\"I keep adding it up, and it keeps coming out the same.\"",
+   "\"I don't like it. But I believe it.\""
+  ],
+  "not": [
+   "\"I can't send a man to prison on 'probably.'\"",
+   "\"Maybe he did. That isn't what she asked us.\""
+  ]
+ },
+ "terms": {
+  "state attorney": [
+   "State Attorney",
+   "Florida's name for the district attorney. The office decides what to charge, and tries the case."
+  ],
+  "hearsay": [
+   "Hearsay",
+   "What somebody said outside this room, repeated by somebody else. What the defendant told the police is allowed."
+  ],
+  "kept out": [
+   "Kept out",
+   "The judge has ruled that the jury can't hear this."
+  ],
+  "limited": [
+   "Limited use",
+   "The jury may use this only to decide if a witness can be believed. It can't prove the crime."
+  ],
+  "alibi": [
+   "Alibi",
+   "Proof that somebody was somewhere else. In Florida the defense has to give notice of it before the trial."
+  ],
+  "exhibit": [
+   "Exhibit",
+   "A thing or a paper shown to the jury. Somebody who knows what it is has to bring it in."
+  ],
+  "mistrial": [
+   "Mistrial",
+   "The trial ends without a verdict."
+  ],
+  "composure": [
+   "Composure",
+   "How steady the witness is, as the prosecutor asking the questions sees it. Prosecutors can be wrong."
+  ],
+  "attention": [
+   "Attention",
+   "How much more the jury will take in before the next break, as the prosecutor watching them sees it. Prosecutors can be wrong."
+  ]
+ }
+}
