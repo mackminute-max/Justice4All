@@ -4,7 +4,7 @@ A single-player game set in Miami in 1984. You are a county police district and 
 
 **Engine:** Godot 4.7.2 stable, standard build, Compatibility renderer. Windows is the first target.
 
-**Status:** the whole game is being rebuilt around one robbery at the Starlite roller rink. The investigation is playable from the crime to the arrest ([docs/investigation.md](docs/investigation.md)), and an arrest leads into the rebuilt courtroom ([docs/courtroom.md](docs/courtroom.md)). The courtroom can also be tried by itself, with six finished case files. Pleas, motions and jury selection are still to come. Most pictures are gray placeholders; [art/README.md](art/README.md) says how to replace them.
+**Status:** the whole game is being rebuilt around one robbery at the Starlite roller rink. The investigation is playable from the crime to the arrest ([docs/investigation.md](docs/investigation.md)), and an arrest leads to the State Attorney's Office ([docs/pretrial.md](docs/pretrial.md)) and then the courtroom ([docs/courtroom.md](docs/courtroom.md)). Both can also be tried by themselves, with six finished case files. Jury selection is still to come. Most pictures are gray placeholders; [art/README.md](art/README.md) says how to replace them.
 
 **Older parts, still here:** the first test of the Starlite case ([docs/court.md](docs/court.md)), Blue Marlin ([docs/inquiry.md](docs/inquiry.md), [docs/trial.md](docs/trial.md)) and version 2, the design with dice, are no longer on the title page.
 

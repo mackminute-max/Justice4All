@@ -4484,7 +4484,8 @@
      ],
      "q": "Mr. Rusk, what was the first thing you told the police about that night?",
      "a": "He looks at his hands. \"That I wasn't there.\"",
-     "gives": [
+     "gives": [],
+     "needs": [
       "s_denny_notthere"
      ]
     },

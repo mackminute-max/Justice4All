@@ -115,10 +115,13 @@ func test_case_every_arrest_reaches_court() -> void:
 			var again: Investigation = Investigation.restore(Catalog.integers(JSON.parse_string(JSON.stringify(game.to_save()))))
 			ok(JSON.stringify(again.record()) == JSON.stringify(game.record()), "the same choices give the same file")
 			var who: String = game.ending.get("arrested", "")
-			if who == "" or tried.has(who):
+			if who == "":
 				continue
 			tried[who] = true
 			var trial := Trial.new(game)
 			equal(trial.defendant, who, "the trial is of whoever was arrested")
-			ok(trial.filed != "", "and there's a charge")
+			equal(trial.dispatch({"type": "team", "team": ["cole", "grant"]}), "", "two prosecutors take it")
+			var charges: Array = trial.rules["charges"].keys().filter(trial.pre.can_file)
+			ok(not charges.is_empty(), "and there's something to charge")
+			equal(trial.dispatch({"type": "charge", "charge": charges[0]}), "", "which can be filed")
 	ok(tried.size() >= 1, "somebody was arrested")

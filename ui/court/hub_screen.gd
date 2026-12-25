@@ -323,7 +323,7 @@ func _choose_errand(page: VBoxContainer) -> void:
 
 func _ask_about(see: String) -> void:
 	var trial = host.trial
-	host.choose("Look up" if see == trial.pre.RECORDS else "Ask %s about" % trial.title_of(see), func(id: String) -> bool: return trial.pre.errand_problem(see, id) == "", "Ask about this", func(id: String) -> void:
+	host.choose("Look up" if see == trial.pre.RECORDS else "Ask about", func(id: String) -> bool: return trial.pre.errand_problem(see, id) == "", "Ask about this", func(id: String) -> void:
 		host.note("Who goes?", "It takes a half day.", trial.inv.setup["detectives"].map(func(by: String) -> Dictionary:
 			return {"text": trial.title_of(by), "fill": Look.TEAL, "call": _send.bind({"type": "errand", "by": by, "see": see, "card": id})})))
 

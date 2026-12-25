@@ -89,7 +89,7 @@ func _move(id: String) -> void:
 
 func _add(part: String) -> void:
 	var trial = host.trial
-	host.choose("Add to \"%s\"" % trial.court["parts"][part]["name"], func(id: String) -> bool: return trial.pre.place_problem(id) == "" and trial.pre.where(id) != part, "Put it here", func(id: String) -> void:
+	host.choose(trial.court["parts"][part]["name"], func(id: String) -> bool: return trial.pre.place_problem(id) == "" and trial.pre.where(id) != part, "Put it here", func(id: String) -> void:
 		var tellers: Array = trial.pre.tellers(id)
 		if tellers.is_empty():
 			_place(id, part, "")

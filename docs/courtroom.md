@@ -1,6 +1,6 @@
 # The rebuilt courtroom
 
-The first part of the full rebuild: the Starlite robbery from the last meeting before trial to the verdict. Plea talks, motions and jury selection come later, so each case file starts with those already settled.
+The Starlite robbery from the openings to the verdict. What comes before is in [pretrial.md](pretrial.md). Jury selection comes later, so the first six people are always seated.
 
 | Where | What |
 |---|---|

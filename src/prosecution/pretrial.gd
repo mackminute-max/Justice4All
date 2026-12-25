@@ -287,7 +287,7 @@ func _defense_answers() -> void:
 
 func their_list() -> String:
 	var names: Array = game.defense.witnesses.map(func(info: Dictionary) -> String: return "%s, who %s" % [game.title_of(info["id"]), words["who"][info["id"]]])
-	var text := "%s is for the defense. " % game.lawyer()["name"] + ("The witness list has %s on it." % _together(names) if not names.is_empty() else "There's nobody on the witness list.")
+	var text := "%s is for the defense. " % game.lawyer()["name"] + ("On the witness list: %s." % _together(names) if not names.is_empty() else "There's nobody on the witness list.")
 	return text + (" " + game.defense.notice if game.defense.notice != "" else "")
 
 
@@ -475,7 +475,7 @@ func _sit_in(who: String) -> String:
 			comes_out(id)
 			sworn[id] = true
 			fresh.append_array(game.learn([id]))
-	_tell("%s, under oath" % game.title_of(who), "\n".join(asks.map(func(ask: Dictionary) -> String: return "%s: %s\n%s" % [game.lawyer()["short"], ask["q"], ask["a"]])), fresh)
+	_tell("%s, under oath" % game.title_of(who), "\n\n".join(asks.map(func(ask: Dictionary) -> String: return "%s: %s\n%s" % [game.lawyer()["short"], ask["q"], ask["a"]])), fresh)
 	_new_round()
 	return ""
 
