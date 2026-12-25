@@ -167,7 +167,8 @@
    "name": "Victor Salas",
    "short": "Mr. Salas",
    "art": "salas",
-   "questions": 3
+   "questions": 3,
+   "settles": 1
   }
  },
  "charges": {
@@ -494,6 +495,11 @@
    "text": "This is your own photograph of the scene. Do you see {the}? Where is it now?",
    "answer": "\"I don't know. We didn't collect it.\"",
    "moment": "The defense found something in the scene photos that nobody collected"
+  },
+  "held": {
+   "text": "The State had {the} in its file all along. When did anybody tell my office?",
+   "answer": "\"I don't know that anybody did.\"",
+   "moment": "The jury learned what the State had held back from the defense"
   }
  },
  "deliberation": {
@@ -550,6 +556,131 @@
   "attention": [
    "Attention",
    "How much more the jury will take in before the next break, as the prosecutor watching them sees it. Prosecutors can be wrong."
+  ],
+  "half day": [
+   "Half days",
+   "There's time to get two things ready before the trial. Each one takes a morning or an afternoon. Going to court early gives the rest up."
+  ],
+  "deposition": [
+   "Deposition",
+   "The defense questions a witness under oath before the trial. In Florida it can do this in most criminal cases."
+  ],
+  "no contest": [
+   "No contest",
+   "The defendant accepts the sentence without admitting to the crime. The case is closed either way."
+  ],
+  "motion": [
+   "Motion",
+   "A lawyer asks the judge to decide something. The usual one asks to keep evidence away from the jury."
   ]
+ },
+ "pretrial": {
+  "half_days": 2,
+  "deposition": 3,
+  "margin": 3,
+  "answer": 3,
+  "held": -3,
+  "columns": {
+   "motive": "why",
+   "history": "why",
+   "mo": "why",
+   "witnessed": "crime",
+   "id": "crime",
+   "knowledge": "crime",
+   "contradicts": "after"
+  },
+  "plain_promise": {
+   "why": "We'll show you why {who} did this.",
+   "in": "We'll show you how {who} got inside.",
+   "crime": "We'll show you what happened in that room, and who did it.",
+   "away": "We'll show you how {who} got away.",
+   "after": "We'll show you what {who} did when it was over."
+  },
+  "words": {
+   "cross": "{one} sits in the witness chair and plays {who}. {two} asks the questions. They keep at it until there aren't any easy ways out.",
+   "prep_threatened": "Every answer is right. They never once mention the detectives.",
+   "motion_threat": "You write eleven pages about that interview: who was in the room, how long it took, and what was said before and after.",
+   "motion_search": "You go back through the affidavit line by line, and write down what was known that day, and who knew it.",
+   "never_sent": "The defense was never shown it."
+  },
+  "motions": {
+   "threat": "The defense wants to keep out what {who} told {by} about {what}. It says those answers came after a threat.",
+   "search": "The defense wants to throw out the search of {place}, and everything that came from it: {what}. {why}",
+   "left_out": "It says the judge who signed the warrant was never told about {the}.",
+   "thin": "It says there was never enough in the affidavit to go in there.",
+   "rulings": {
+    "search_in": "I've read this affidavit again with everything put back into it. It still stands. The jury may hear what you found.",
+    "search_out": "A judge signed this without being told everything. I won't let you use what came out of it.",
+    "threat_out": "I've read what was said to get these answers. The jury won't hear a word of it.",
+    "threat_limited": "I don't care for how this was done. The jury may use it to decide who to believe, and for nothing else.",
+    "threat_in": "I've read your answer, counsel. It was a hard interview, and people can be asked hard questions. It comes in."
+   }
+  },
+  "plea": {
+   "tries": 3,
+   "generous": 5,
+   "near": 8,
+   "too_far": 2,
+   "burden": {
+    "theft": {
+     "low": 1,
+     "middle": 2,
+     "none": 3
+    },
+    "robbery": {
+     "low": 5,
+     "middle": 7,
+     "none": 9
+    },
+    "armed": {
+     "low": 11,
+     "middle": 15,
+     "none": 19
+    }
+   },
+   "sentence": {
+    "theft": {
+     "low": "three years of probation, with the money paid back",
+     "middle": "six months in the county jail",
+     "none": "a year in the county jail"
+    },
+    "robbery": {
+     "low": "two years in state prison",
+     "middle": "three years in state prison",
+     "none": "four years in state prison"
+    },
+    "armed": {
+     "low": "five years in state prison",
+     "middle": "seven years in state prison",
+     "none": "nine years in state prison"
+    }
+   },
+   "recs": {
+    "low": "The low end",
+    "middle": "The middle",
+    "none": "No recommendation"
+   },
+   "want": {
+    "low": "at the low end",
+    "middle": "in the middle of the range",
+    "none": "with no recommendation"
+   },
+   "line": {
+    "low": "If {who} pleads to {charge}, the State will ask for the low end.",
+    "middle": "If {who} pleads to {charge}, the State will ask for the middle of the range.",
+    "none": "If {who} pleads to {charge}, the State will leave the sentence to the judge."
+   },
+   "judge": {
+    "follows": "The judge would likely agree: {sentence}.",
+    "decides": "It would be up to the judge. Likely {sentence}.",
+    "heavier": "The judge won't go to the low end when a charge has come down this far. It would be {sentence}, and {who} could take the plea back."
+   },
+   "says": {
+    "low": "guilty",
+    "middle": "guilty",
+    "none": "no contest"
+   },
+   "withdrawn": "\"I won't sign that,\" the judge says. \"If I take this plea, it's {sentence}.\" {who} talks to the lawyer for a long time, and then takes it back."
+  }
  }
 }

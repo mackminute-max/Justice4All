@@ -2778,6 +2778,10 @@
    "lesser": [
     "\"I know what I saw in his hand,\" Nora Pell says. \"But it's done.\"",
     "\"I'd like to go back to work.\""
+   ],
+   "plea": [
+    "\"So nobody's going to ask me anything,\" Nora Pell says. \"I had it all ready.\"",
+    "\"Then I'll tell you, Judge. I still work nights. I put a chair against the door.\""
    ]
   }
  },
@@ -4287,5 +4291,367 @@
   "lab": "Dr. Voss",
   "tolliver": "Mr. Tolliver",
   "moss": "Mr. Moss"
+ },
+ "pretrial": {
+  "days": [
+   "May 30 / AM",
+   "May 30 / PM",
+   "June 4 / AM"
+  ],
+  "handoff": [
+   "The detectives are finished with it. {who} has been in the county jail since the arrest.",
+   "Now somebody has to prove it to six people who have never set foot in the Starlite."
+  ],
+  "promise_needs": {
+   "why": {
+    "dutton": [
+     "r_dutton_debt",
+     "s_dutton_behind"
+    ],
+    "denny": [
+     "r_denny_evict",
+     "s_denny_noplace"
+    ]
+   },
+   "in": {
+    "dutton": [
+     "i_tape",
+     "s_dutton_cracked",
+     "s_dutton_excuse"
+    ],
+    "denny": [
+     "s_nora_keys",
+     "s_denny_key",
+     "s_dutton_denny",
+     "s_denny_stayed",
+     "i_sleep",
+     "s_nora_early"
+    ]
+   },
+   "crime": {
+    "dutton": [
+     "s_nora_straight",
+     "s_nora_knew",
+     "s_denny_drawer",
+     "s_dutton_swap"
+    ],
+    "denny": [
+     "s_nora_robbery",
+     "s_nora_tall",
+     "s_nora_kneeling",
+     "s_nora_denny"
+    ]
+   },
+   "away": {
+    "dutton": [
+     "i_shards",
+     "s_denny_van"
+    ],
+    "denny": [
+     "i_cash"
+    ]
+   },
+   "after": {
+    "dutton": [
+     "s_dutton_closet"
+    ],
+    "denny": [
+     "s_denny_notthere",
+     "s_denny_home",
+     "s_denny_address"
+    ]
+   }
+  },
+  "prep": {
+   "nora": "Nora Pell sits in the witness chair in an empty courtroom, and answers until she stops looking at the door.",
+   "denny": "Denny Rusk practices looking at people while he talks. He gets as far as the second row.",
+   "dutton": "Cal Dutton doesn't think he needs the practice. He gets a little less funny each time through.",
+   "detective": "You go through the notebook page by page. The answers get shorter, and better.",
+   "lab": "Dr. Voss explains it, and explains it again, until somebody who hated school could follow it."
+  },
+  "depositions": {
+   "nora": [
+    {
+     "for": [
+      "dutton"
+     ],
+     "version": [
+      "loan"
+     ],
+     "q": "What kind of gun was it, Mrs. Pell?",
+     "a": "\"The kind you look at.\" She thinks about it. \"A handgun. I couldn't tell you more than that.\"",
+     "gives": []
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "version": [
+      "loan"
+     ],
+     "q": "Who knew there was money in that bottom drawer?",
+     "a": "\"Me. Denny. Cal swaps me quarters for bills out of it every week.\"",
+     "gives": [
+      "s_nora_knew"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "version": [
+      "other",
+      "unproven"
+     ],
+     "q": "How tall was the man you saw?",
+     "a": "\"Six foot. More than that.\"",
+     "gives": [
+      "s_nora_tall"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "version": [
+      "other",
+      "unproven"
+     ],
+     "q": "You told the first officer that the back door was locked. Did you try it?",
+     "a": "She turns her lighter over. \"No. I heard it shut. I never tried the handle.\"",
+     "gives": [
+      "s_nora_untested"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "q": "Where were you when you got a good look at him?",
+     "a": "\"In my chair. Then I was on my knees.\"",
+     "gives": [
+      "s_nora_kneeling"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "q": "Has Denny Rusk ever taken anything that wasn't his?",
+     "a": "\"No.\" She doesn't wait for the end of the question. \"Not a quarter.\"",
+     "gives": []
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "version": [
+      "other"
+     ],
+     "q": "What size does he wear, Mrs. Pell?",
+     "a": "\"Thirteen. We had to send away for his skates.\"",
+     "gives": [
+      "s_nora_size"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "version": [
+      "pushed"
+     ],
+     "q": "Did you ever see the robber's face?",
+     "a": "\"He had a mask on. I said I thought of Denny. It was only how tall he was.\"",
+     "gives": [
+      "s_nora_denny"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "q": "How do you pay him?",
+     "a": "\"Cash. A hundred fifty-five a week, in an envelope.\"",
+     "gives": [
+      "s_nora_pay"
+     ]
+    }
+   ],
+   "denny": [
+    {
+     "for": [
+      "dutton"
+     ],
+     "q": "Mr. Rusk, what was the first thing you told the police about that night?",
+     "a": "He looks at his hands. \"That I wasn't there.\"",
+     "gives": [
+      "s_denny_notthere"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "needs": [
+      "s_denny_stayed"
+     ],
+     "q": "The van you say you saw. Who was driving it?",
+     "a": "\"I don't know. It didn't have its lights on. It was a light color.\"",
+     "gives": [
+      "s_denny_van"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "q": "Do you have a key to the back door?",
+     "a": "\"Yes. Mrs. Pell gave me keys to all of it.\"",
+     "gives": [
+      "s_denny_key"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "q": "Where do you live?",
+     "a": "It takes him a while. \"I don't really have a place right now.\"",
+     "gives": [
+      "s_denny_noplace"
+     ]
+    }
+   ],
+   "dutton": [
+    {
+     "for": [
+      "denny"
+     ],
+     "q": "How is business, Mr. Dutton?",
+     "a": "\"Fine. It goes up and it goes down.\" He smiles at the court reporter.",
+     "gives": [
+      "s_dutton_fine"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "needs": [
+      "i_shoe"
+     ],
+     "q": "What size boot do you wear?",
+     "a": "\"Nines.\" He looks under the table at them, as if to check.",
+     "gives": [
+      "s_dutton_boots"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "q": "Where were you that Wednesday night?",
+     "a": "\"Out with friends. Playing cards.\"",
+     "gives": [
+      "s_dutton_cards"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "q": "Who else knew about the money in that office?",
+     "a": "\"I swap her quarters for bills out of that drawer. So does every route man in town, wherever he goes.\"",
+     "gives": [
+      "s_dutton_swap"
+     ]
+    }
+   ]
+  },
+  "plea": {
+   "dutton": {
+    "accepts": [
+     [
+      0,
+      0
+     ],
+     [
+      17,
+      3
+     ],
+     [
+      22,
+      7
+     ],
+     [
+      28,
+      9
+     ],
+     [
+      33,
+      11
+     ],
+     [
+      38,
+      15
+     ]
+    ],
+    "replies": {
+     "accepted": [
+      "\"He read it twice, and then he asked me for a pen,\" Mr. Salas says. \"We'll take it.\""
+     ],
+     "refused": [
+      "\"He laughed,\" Mr. Salas says. \"He wants his day in court. So do I.\"",
+      "\"I have to show him every offer,\" Mr. Salas says. \"I showed him. It took about a second.\"",
+      "\"He says he can talk to anybody,\" Mr. Salas says. \"He'd like to talk to a jury.\""
+     ],
+     "countered": [
+      "\"Not for that,\" Mr. Salas says. \"Make it {charge}, {rec}, and I can get him to listen.\"",
+      "\"You're not far off,\" Mr. Salas says. \"He might sign for {charge}, {rec}.\""
+     ],
+     "holding": [
+      "\"That was quick,\" Mr. Salas says. \"When somebody opens that low, I start to wonder what's worrying them. Try me with {charge}, {rec}.\""
+     ]
+    }
+   },
+   "denny": {
+    "accepts": [
+     [
+      -99,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      11,
+      7
+     ]
+    ],
+    "replies": {
+     "accepted": [
+      "\"He asked me if it would be over,\" Mr. Salas says. \"I told him yes. We'll take it.\""
+     ],
+     "refused": [
+      "\"He doesn't say much,\" Mr. Salas says. \"But he shook his head, and he kept on shaking it.\"",
+      "\"I read it to him twice,\" Mr. Salas says. \"The answer's no.\"",
+      "\"No,\" Mr. Salas says. \"He's twenty-four. I'm not asking him to sign that.\""
+     ],
+     "countered": [
+      "\"He's scared of all of it,\" Mr. Salas says. \"If it were {charge}, {rec}, I think he'd sign.\"",
+      "\"Come down some more,\" Mr. Salas says. \"Make it {charge}, {rec}.\""
+     ],
+     "holding": [
+      "\"You want this one gone, don't you?\" Mr. Salas says. \"So make it {charge}, {rec}.\""
+     ]
+    }
+   }
+  }
  }
 }

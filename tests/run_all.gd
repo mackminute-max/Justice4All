@@ -15,6 +15,7 @@ const SUITES := [
 	preload("res://tests/test_investigation.gd"),
 	preload("res://tests/test_case.gd"),
 	preload("res://tests/test_starlite_trial.gd"),
+	preload("res://tests/test_pretrial.gd"),
 	preload("res://tests/test_prosecution.gd"),
 ]
 

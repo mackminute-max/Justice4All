@@ -42,9 +42,9 @@ func _init(trial: RefCounted) -> void:
 			break
 
 
-## The whole file goes to the defense, and so do the scene photos.
+## The defense knows what it was sent, what comes out in court, and what witnesses told it under oath. The scene photos always go to it.
 func known(id: String) -> bool:
-	return id in game.case_file
+	return id in game.case_file and not game.pre.unsent.has(id) or game.pre.sworn.has(id)
 
 
 func police_marks() -> int:
@@ -93,6 +93,11 @@ func questions(who: String) -> Array:
 			found.append(ask.merged({"rank": (4 if fresh else 1) + ask.get("shakes", []).size() - int(ask.get("trust", 0)) + ask.get("admits", []).reduce(func(sum: int, id: String) -> int: return sum + int(game.claim(id)["worth"]), 0)}))
 	if role == "detective":
 		found.append_array(_about_the_police(who))
+	var hidden: String = game.pre.hidden_from(who)
+	if hidden != "":
+		_police(found, "held", 9, {"the": game.about(hidden)})
+		if not found.is_empty() and found[-1]["id"] == "police:held":
+			found[-1].merge({"hidden": hidden, "trust": int(game.rules["pretrial"]["held"])})
 	found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["rank"] > b["rank"] or a["rank"] == b["rank"] and a["id"] < b["id"])
 	return found
 
