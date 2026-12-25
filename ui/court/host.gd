@@ -1,27 +1,24 @@
-extends "res://ui/look/stage.gd"
+extends "res://ui/look/table.gd"
 ## Runs one trial on the screen: what is showing, the Case File, and the save.
 
 const CaseFile := preload("res://ui/look/case_file.gd")
 const Catalog := preload("res://src/io/catalog.gd")
 const ChambersScreen := preload("res://ui/court/chambers_screen.gd")
-const ComicPage := preload("res://ui/look/comic_page.gd")
 const CourtScreen := preload("res://ui/court/court_screen.gd")
 const EaselScreen := preload("res://ui/court/easel_screen.gd")
 const OfficeScreen := preload("res://ui/court/office_screen.gd")
 const Pages := preload("res://ui/court/pages.gd")
 const RecessScreen := preload("res://ui/court/recess_screen.gd")
-const SafeSave := preload("res://src/io/safe_save.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 const WrapScreen := preload("res://ui/court/wrap_screen.gd")
 
 const READY_PATH := "res://data/trial/starlite_ready.json"
+const MINE := -1
 const IN_COURT := ["stand", "cross", "repair", "direct", "theirs"]
-
-signal left
 
 var trial: Trial
 var saves := SafeSave.new("court_test")
-var number := 0  # which finished investigation this is
+var number := MINE  # which finished investigation this is, or the player's own
 
 
 func has_save() -> bool:
@@ -34,7 +31,12 @@ static func ready_cases() -> Array:
 
 func start(which: int) -> void:
 	number = which
-	trial = Trial.new(Trial.Investigation.restore(ready_cases()[which]))
+	take(Trial.Investigation.restore(ready_cases()[which]))
+
+
+## Tries a case the player has just investigated. The trial keeps its own copy of the file.
+func take(investigation: RefCounted) -> void:
+	trial = Trial.new(investigation)
 	save()
 	refresh()
 
@@ -43,7 +45,7 @@ func resume() -> bool:
 	var found: Variant = saves.read(func(data: Variant) -> Variant:
 		if data is not Dictionary or not data.has("commands"):
 			return null
-		number = int(data.get("number", 0))
+		number = int(data.get("number", MINE))
 		return Trial.restore(Catalog.integers(data)))
 	if found == null:
 		saves.clear()
@@ -85,33 +87,7 @@ func refresh() -> void:
 
 
 func _pages(pages: Array, last: String, after: Dictionary) -> void:
-	var page := ComicPage.new(pages, last)
-	page.finished.connect(func() -> void: send(after))
-	show_screen(page)
-
-
-## The two paper buttons at the top right of every screen, and the text size.
-func signs(on: Control, main := "", action := Callable(), icon := "done") -> void:
-	var right := 19.0
-	if main != "":
-		var big := Look.sign_button(main, icon, action, Look.CORAL, right)
-		on.add_child(big)
-		right += big.custom_minimum_size.x + 9
-	var file := Look.sign_button("Case File", "file", open_file, Look.TEAL, right)
-	on.add_child(file)
-	right += file.custom_minimum_size.x + 9
-	var letters := Look.button("", bigger, Look.PAPER)
-	letters.tooltip_text = "Larger text"
-	letters.add_child(Look.place(Look.symbol("letters", 28), 10, 10))
-	on.add_child(Look.place(letters, Look.STAGE.x - right - 48, 15, 48, 49))
-
-
-## Text size goes round three steps.
-func bigger() -> void:
-	Look.text_scale = Look.SIZES[(Look.SIZES.find(Look.text_scale) + 1) % Look.SIZES.size()]
-	theme = Look.theme()
-	if screen.has_method("_build"):
-		screen._build()
+	play(pages, last, func() -> void: send(after))
 
 
 func when() -> String:
@@ -134,7 +110,7 @@ func open_file() -> void:
 func choose(title: String, fits: Callable, text: String, picked: Callable, extra: Array = [], start_at := "") -> void:
 	var file := CaseFile.new()
 	file.title = title
-	file.lines = ["84-227 / %s" % trial.court["title"].to_upper(), "STATE V. %s" % trial.title_of(trial.defendant).to_upper(), "Charge: %s" % trial.charge_name()]
+	file.lines = ["%s / %s" % [trial.data["number"], trial.court["title"].to_upper()], "STATE V. %s" % trial.title_of(trial.defendant).to_upper(), "Charge: %s" % trial.charge_name()]
 	var groups := {"People": ["person"], "Evidence": ["evidence"], "Statements": ["statement"], "Records": ["record"], "Subjects": ["topic", "personal"], "In court": ["claim"]}
 	var all: Array = trial.case_file + trial.standing.keys()
 	for name_: String in groups:
@@ -176,9 +152,7 @@ func choose(title: String, fits: Callable, text: String, picked: Callable, extra
 
 
 func _replay() -> void:
-	var page := ComicPage.new(Pages.openings(trial), "Back to court")
-	page.finished.connect(close_sheet)
-	open_sheet(page)
+	replay(Pages.openings(trial), "Back to court")
 
 
 func _entry(id: String) -> Dictionary:

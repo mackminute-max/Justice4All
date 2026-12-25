@@ -47,6 +47,9 @@ var warned := {}  # person -> block in which they learned what the police have
 var submitted: Array[Dictionary] = []  # locked copies: {kind, place, block, draft, approved, words, unsupported}
 var court := {"witnesses": [], "threats": [], "bluffs": [], "overstated": [], "left_out": [], "searches": [], "custody": []}
 var ending := {}
+var first_words := {}  # statement -> {by, block, verb, asked, shown}: who asked, when, and what this person had been shown or told by then
+var told := {}  # person -> [{card, by, block, claimed}], in the order the detectives brought things up
+var replaced := {}  # statement -> the statement that took its place, when somebody changed their story
 
 
 func _init(run_setup: Dictionary) -> void:
@@ -85,10 +88,15 @@ func to_save() -> Dictionary:
 
 
 ## Applies a command. Returns a reason and changes nothing if the rules refuse it.
+## A command may carry "at", the number of commands before it. A second click on the same button then does nothing.
 func dispatch(command: Dictionary) -> String:
+	if command.has("at") and int(command["at"]) != commands.size():
+		return "that's already done"
 	var error := _apply(command)
 	if error == "":
-		commands.append(command.duplicate(true))
+		var kept := command.duplicate(true)
+		kept.erase("at")
+		commands.append(kept)
 	return error
 
 
@@ -584,9 +592,28 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 	state["patience"] = maxi(0, state["patience"])
 	state["law"] = maxi(0, state["law"])
 	answer = _breaking_point(person, verb, answer)
+	_remember_words(person, by, verb, id, said, answer.get("gives", []))
+	if tag == "broke":
+		for new: String in answer["gives"]:
+			if data["cards"].get(new, {}).get("by", "") == person:
+				replaced[statement] = new
+				break
 	var gained := _gain(answer.get("gives", []))
 	state["log"].append({"by": by, "verb": verb, "card": id, "said": said, "text": answer["text"], "gives": gained, "tag": tag, "cue": _cue(person, before), "block": block, "face": expression(person)})
 	return ""
+
+
+## Keeps the first wording with who asked for it, and what the detectives had already given away. What they bring up now counts too.
+func _remember_words(person: String, by: String, verb: String, id: String, said: String, gives: Array) -> void:
+	var shows: bool = verb in ["ask", "pin", "confront", "bluff"] and (card(id)["kind"] in ["evidence", "record"] or card(id)["kind"] == "statement" and card(id)["by"] != person)
+	if shows and not told.get(person, []).any(func(entry: Dictionary) -> bool: return entry["card"] == id):
+		told[person] = told.get(person, []) + [{"card": id, "by": by, "block": block, "claimed": verb == "bluff"}]
+	for new: String in gives:
+		if data["cards"].get(new, {}).get("by", "") == person and new not in case_file and not first_words.has(new):
+			first_words[new] = {"by": by, "block": block, "verb": verb, "asked": said, "shown": told.get(person, []).map(func(entry: Dictionary) -> String: return entry["card"])}
+	for later: String in data.get("later", {}):
+		if later in gives and data["later"][later] in case_file:
+			replaced[data["later"][later]] = later
 
 
 func _answer(person: String, verb: String, id: String) -> Dictionary:
@@ -991,7 +1018,7 @@ func _include(index: int, on: bool) -> String:
 	return ""
 
 
-## An arrest goes to the DA and a search goes to a judge. A refusal costs one block.
+## An arrest goes to the State Attorney's Office and a search goes to a judge. A refusal costs one block.
 func _submit(kind: String, place: String) -> String:
 	if phase != "desk" or draft.is_empty():
 		return "commit a board first"
@@ -1022,7 +1049,7 @@ func _submit(kind: String, place: String) -> String:
 		_finish("")
 	else:
 		_next_block()
-		news.push_front({"title": "The %s: no" % ("DA" if kind == "arrest" else "judge"), "text": "\n".join(verdict["words"]), "gives": []})
+		news.push_front({"title": "The %s: no" % ("State Attorney's Office" if kind == "arrest" else "judge"), "text": "\n".join(verdict["words"]), "gives": []})
 	return ""
 
 
@@ -1060,7 +1087,8 @@ func record() -> Dictionary:
 	return {"case": setup["case"], "title": data["title"], "date": data["date"], "detectives": setup["detectives"], "seed": setup["seed"],
 		"arrested": ending.get("arrested", ""), "strength": last.get("strength", "") if ending.get("arrested", "") != "" else "",
 		"affidavits": submitted.duplicate(true), "court": court.duplicate(true), "stances": stances.duplicate(),
-		"marked": marked.keys(), "results": results.keys(), "missed": missed(), "case_file": case_file.duplicate(), "favors": favors_after(), "opened": false}
+		"marked": marked.keys(), "results": results.keys(), "missed": missed(), "case_file": case_file.duplicate(), "favors": favors_after(), "opened": false,
+		"first_words": first_words.duplicate(true), "told": told.duplicate(true), "replaced": replaced.duplicate()}
 
 
 ## Small, careful loads earn a favor for the next case. Flooding the lab costs one.

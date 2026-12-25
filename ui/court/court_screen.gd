@@ -1,34 +1,20 @@
-extends Control
+extends "res://ui/look/talking.gd"
 ## The courtroom while somebody is on the stand. The witness is in the middle, the jury and the clipboard on the right, and the two prosecutors on the left.
 ## The exact words appear along the bottom before they're said. Pointing at an action or moving to it with the keyboard shows its words, and a click says them.
 ## With a finger, the first tap shows the words and the second says them.
 
-const Look := preload("res://ui/look/look.gd")
-
 const COMPOSURE_DOTS := 8
 const ATTENTION_DOTS := 9
 
-var host: Control
 var _who := ""  # the witness, kept for a moment after they've stepped down
 var _subject := ""
 var _with := ""  # what the player means to hold up
-var _verb := ""  # the action whose words are showing
-var _verb_before := ""
-var _armed_at := 0
 var _after := false  # the witness has gone, and the player is reading how it ended
-var _caption: Control
-var _focus: Control
-var _tapped := ""  # the action whose words were showing when the finger came down
-
-
-func _init(on: Control) -> void:
-	host = on
 
 
 func _ready() -> void:
 	_who = host.trial.witness
-	# The finger also moves the pointer onto the action, which shows its words an instant before this. Those don't count as seen yet.
-	host.touched.connect(func() -> void: _tapped = _verb_before if Time.get_ticks_msec() - _armed_at < 60 else _verb)
+	_listen()
 	_choose_subject()
 	_build()
 
@@ -105,11 +91,7 @@ func _build() -> void:
 func _witness() -> void:
 	var trial = host.trial
 	var art: String = trial.court["special"][_who]["art"] if trial.court["special"].has(_who) else _who
-	add_child(Look.place(Look.portrait(art, trial.expression(_who), trial.title_of(_who), Vector2(240, 352)), 290, 84))
-	var sign_ := Look.box(Look.title(trial.title_of(_who), 25 / Look.text_scale), Look.PAPER, 10, 4)
-	add_child(sign_)
-	sign_.reset_size()
-	sign_.position = Vector2(410 - sign_.get_combined_minimum_size().x / 2, 438)
+	_speaker(art, trial.expression(_who), trial.title_of(_who))
 
 
 ## What was just said: the question on a strip of paper, and the answer beside the witness.
@@ -129,17 +111,6 @@ func _exchange() -> void:
 			talk.add_child(Look.box(words, Look.PAPER, 9, 0, 3))
 	var scroller := Look.scroll(talk)
 	add_child(Look.place(scroller, 536, 78, 382, 414))
-
-
-## Only spoken words get a balloon. Anything with a gesture in it is told on square paper.
-func _spoken(text: String) -> Control:
-	if text.count("\"") == 2 and text.begins_with("\"") and text.ends_with("\""):
-		var balloon := Look.balloon(text.trim_prefix("\"").trim_suffix("\""), 344, Vector2(-1, 0), 17, 400)
-		var margin := MarginContainer.new()
-		margin.add_theme_constant_override("margin_left", 22)
-		margin.add_child(balloon)
-		return margin
-	return Look.box(Look.wrapped(text, 16), Look.PAPER, 14, 4, 3)
 
 
 func _prosecutors() -> void:
@@ -187,13 +158,6 @@ func _jury() -> void:
 
 func _list() -> void:
 	var trial = host.trial
-	var board := Look.texture("res://art/interface/clipboard.png")
-	var back := TextureRect.new()
-	back.texture = board
-	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	back.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(Look.place(back, 924, 306, 340, 486))
 	var list := Look.column([], 7)
 	var title := "Questions"
 	if _after:
@@ -220,8 +184,7 @@ func _list() -> void:
 			list.add_child(Look.box(Look.wrapped(ask["text"], 13), Look.PAPER, 9, 0, 2))
 		if trial.landed.is_empty():
 			list.add_child(Look.wrapped("Nothing yet. An objection comes before the answer.", 14))
-	add_child(Look.place(Look.title(title, 25 / Look.text_scale), 960, 384))
-	add_child(Look.place(Look.scroll(list), 948, 416, 294, 300))
+	add_child(Look.place(Look.clipboard(title, list, Vector2(340, 486), 300), 924, 306))
 
 
 func _subject_card(id: String) -> Control:
@@ -260,26 +223,6 @@ func _bottom() -> void:
 		"repair": _repair()
 
 
-func _say_caption(who: String, words: String, below := "", tall := 128.0) -> void:
-	if _caption != null and is_instance_valid(_caption) and _caption.get_parent() == self:
-		remove_child(_caption)
-		_caption.queue_free()
-	var inside := Control.new()
-	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var text := Look.fitted(words, 18, Vector2(860, tall - 54 if who != "" else tall - 32))
-	if who != "":
-		inside.add_child(Look.place(Look.title(who, 18 / Look.text_scale), 14, 5))
-		inside.add_child(Look.place(text, 14, 27))
-	else:
-		inside.add_child(Look.place(text, 14, 10))
-	if below != "":
-		inside.add_child(Look.place(Look.fitted(below, 12.5, Vector2(860, 18)), 14, tall - 25))
-	_caption = Look.box(null, Look.PAPER, 0)
-	_caption.add_child(inside)
-	_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(Look.place(_caption, 16, 500, 892, tall))
-
-
 func _actions() -> void:
 	var trial = host.trial
 	var x := 16.0
@@ -289,16 +232,7 @@ func _actions() -> void:
 		var name_: String = trial.rules["verbs"][verb]["name"]
 		if verb == "confront" and _with != "":
 			name_ = "Confront: say it"
-		var button := Look.button("", _press.bind(verb), Look.CORAL if verb == "confront" and _with != "" else Look.PAPER)
-		var inside := Look.row([Look.symbol({"ask": "talk"}.get(verb, verb), 24), Look.title(name_, 25 / Look.text_scale)], 10)
-		inside.alignment = BoxContainer.ALIGNMENT_CENTER
-		inside.set_anchors_preset(Control.PRESET_FULL_RECT)
-		button.add_child(inside)
-		button.disabled = why != ""
-		if why != "":
-			inside.modulate = Color(1, 1, 1, 0.45)
-		button.mouse_entered.connect(_arm.bind(verb))
-		button.focus_entered.connect(_arm.bind(verb))
+		var button := _action(verb, {"ask": "talk"}.get(verb, verb), name_, why == "", verb == "confront" and _with != "")
 		add_child(Look.place(button, x, 640, 214, 62))
 		x += 226
 		if why == "" and (first == null or verb == _verb):
@@ -325,18 +259,13 @@ func _arm(verb: String) -> void:
 	if _why_not(verb) != "":
 		return
 	var trial = host.trial
-	if verb != _verb:
-		_verb_before = _verb
-		_armed_at = Time.get_ticks_msec()
-	_verb = verb
+	_now(verb)
 	var words := "Choose something to hold up." if verb == "confront" and _with == "" else str(trial.line(verb, _subject, _with if verb == "confront" else ""))
 	_say_caption(trial.title_of(trial.by), words, trial.rules["verb_help"]["ours" if trial.stage == "stand" else "theirs"][verb])
 
 
 func _press(verb: String) -> void:
-	if host.by_touch and _tapped != verb:
-		_tapped = verb
-		_arm(verb)
+	if _only_shown(verb):
 		return
 	if verb == "confront" and _with == "":
 		_hold_up()

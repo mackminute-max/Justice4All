@@ -159,7 +159,8 @@
  "terms": {
   "exculpatory": ["Exculpatory", "Evidence that points away from a suspect. The State must hand it to the defense. Leaving it out of an affidavit doesn't make it go away."],
   "probable cause": ["Probable cause", "Good reason to believe this person did it. More than a hunch, less than what a jury needs."],
-  "affidavit": ["Affidavit", "A sworn statement of what the police know. The DA reads one before an arrest, and a judge reads one before a search."],
+  "affidavit": ["Affidavit", "A sworn statement of what the police know. An assistant State Attorney reads one before an arrest, and a judge reads one before a search."],
+  "state attorney": ["State Attorney", "Florida's name for the district attorney. The office decides if an arrest holds up, and then tries the case."],
   "warrant": ["Search warrant", "A judge's permission to search a place. The affidavit has to tie the place to the crime."],
   "canvass": ["Canvassing Witnesses", "Finding the people who were there, and talking to them."],
   "held back": ["Held back", "A detail the police keep out of the news. Only the people who were there should know it."],

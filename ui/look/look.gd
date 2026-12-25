@@ -285,6 +285,23 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 			on.draw_colored_polygon(points, color)
 
 
+## The yellow clipboard with a title and something on it. "tall" is how much of the page can be seen.
+static func clipboard(title_: String, content: Control, area: Vector2, tall: float) -> Control:
+	var node := Control.new()
+	node.custom_minimum_size = area
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var back := TextureRect.new()
+	back.texture = texture("res://art/interface/clipboard.png")
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.add_child(place(back, 0, 0, area.x, area.y))
+	var k := area.x / 340.0
+	node.add_child(place(title(title_, 25 / text_scale), 36 * k, 78 * k))
+	node.add_child(place(scroll(content), 24 * k, 78 * k + 32, area.x - 46 * k, tall))
+	return node
+
+
 ## A yellow evidence marker with its number.
 static func marker(number: int, side := 26.0) -> Control:
 	var node := box(null, MARKER, 0, 0, 2)
