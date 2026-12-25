@@ -56,6 +56,10 @@ static func _scene(spec: Dictionary, area: Vector2) -> Control:
 		var tall: float = area.y * at[1]
 		var wide := figure.get_width() * tall / figure.get_height()
 		node.add_child(_piece(figure, Rect2(area.x * at[0] - wide / 2, area.y - tall, wide, tall)))
+	# The room is drawn but somebody or something in it isn't yet, so the description stands there.
+	if spec.has("figure") and figure == null or spec.has("prop") and prop == null and not spec.has("figure"):
+		var stand_in := Vector2(minf(area.x * 0.5, 230), minf(area.y * 0.4, 120))
+		node.add_child(Look.place(Look.picture(null, spec.get("see", ""), stand_in), (area.x - stand_in.x) / 2, area.y * 0.16))
 	if prop != null:
 		var scale_ := minf(area.x * 0.7 / prop.get_width(), area.y * 0.6 / prop.get_height())
 		var big := prop.get_size() * scale_
@@ -67,6 +71,7 @@ static func _piece(image: Texture2D, where: Rect2) -> TextureRect:
 	var node := TextureRect.new()
 	node.texture = image
 	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	node.position = where.position
 	node.size = where.size
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
