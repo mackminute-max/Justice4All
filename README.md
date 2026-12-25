@@ -6,7 +6,7 @@ A single-player game set in Miami in 1984. You are a county police district and 
 
 **Status:** the page opens on the Blue Marlin case in the current structure. It runs from the first visit to the verdict without dice, and any suspect can be tried. The pictures are gray placeholders. [art/README.md](art/README.md) says how to replace them. The rules are in [docs/inquiry.md](docs/inquiry.md) and [docs/trial.md](docs/trial.md). Version 2, the older design with dice, is still there: two cases, a hotel robbery and a motel homicide, are playable from the crime scene to the verdict.
 
-**Newest:** a test of the newer investigation design, one small robbery with no trial. It is the first button on the title page. The rules and the case format are in [docs/investigation.md](docs/investigation.md).
+**Newest:** a test of the newer design, one small robbery from the report to the verdict. It is the first button on the title page. The rules and the case format are in [docs/investigation.md](docs/investigation.md) and [docs/court.md](docs/court.md).
 
 ## Play it
 

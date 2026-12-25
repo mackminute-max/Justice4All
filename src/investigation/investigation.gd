@@ -585,7 +585,7 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 	state["law"] = maxi(0, state["law"])
 	answer = _breaking_point(person, verb, answer)
 	var gained := _gain(answer.get("gives", []))
-	state["log"].append({"by": by, "said": said, "text": answer["text"], "gives": gained, "tag": tag, "cue": _cue(person, before), "block": block, "face": expression(person)})
+	state["log"].append({"by": by, "verb": verb, "card": id, "said": said, "text": answer["text"], "gives": gained, "tag": tag, "cue": _cue(person, before), "block": block, "face": expression(person)})
 	return ""
 
 
@@ -777,7 +777,7 @@ func _ability(by: String) -> String:
 			flagged[person] = pair
 			words = {"said": "", "text": "%s underlines two lines in the notebook. They don't fit together." % detective(by)["name"], "ids": pair}
 	used["%s:%s:%s:%d" % [kind, by, person, block]] = true
-	state["log"].append({"by": by, "said": words["said"], "text": words["text"], "gives": words["ids"], "tag": "ability", "cue": "", "block": block, "face": expression(person)})
+	state["log"].append({"by": by, "verb": kind, "card": "", "said": words["said"], "text": words["text"], "gives": words["ids"], "tag": "ability", "cue": "", "block": block, "face": expression(person)})
 	return ""
 
 

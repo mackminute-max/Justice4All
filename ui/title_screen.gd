@@ -35,12 +35,12 @@ func _build() -> void:
 		people.add_child(Kit.wide(tile))
 	var begin := Kit.button("Open the case", func() -> void: _main.start_inquiry({"case": "blue_marlin", "detectives": _squad.duplicate(), "panel": randi() % 1000}), false, 20)
 	begin.disabled = _squad.size() != 2
-	var footer := Kit.row([Kit.button("Closed door", _main.show_records, false, 15), Kit.button("Skip to a trial", _main.start_in_court, false, 15), Kit.button("Version 2", _main.show_setup, false, 15), Kit.button("Case generator (development tool)", _main.show_casegen, false, 15), Kit.spacer()])
+	var footer := Kit.row([Kit.button("Closed door", _main.show_records, false, 15), Kit.button("Skip to the Blue Marlin trial", _main.start_in_court, false, 15), Kit.button("Version 2", _main.show_setup, false, 15), Kit.button("Case generator (development tool)", _main.show_casegen, false, 15), Kit.spacer()])
 	if _main.has_inquiry():
 		footer.add_child(Kit.button("Continue", _main.resume_inquiry, false, 20))
 	footer.add_child(begin)
-	var test := Kit.panel(Kit.row([Kit.column([Kit.label("New investigation test: The Starlite Rink", 20, Kit.WHITE, Kit.BOLD),
-		Kit.label("One small robbery, from the report to the affidavit.", 15, Kit.MUTED)], 0), Kit.spacer(), Kit.button("Play the test", _main.show_investigation, true, 20)]), Kit.PANEL, 12)
+	var test := Kit.panel(Kit.row([Kit.column([Kit.label("New rules test: The Starlite Rink", 20, Kit.WHITE, Kit.BOLD),
+		Kit.label("One small robbery, from the report to the verdict.", 15, Kit.MUTED)], 0), Kit.spacer(), Kit.button("Play the test", _main.show_investigation, true, 20)]), Kit.PANEL, 12)
 	var gap := Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(Kit.page(Kit.column([

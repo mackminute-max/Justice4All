@@ -42,6 +42,7 @@ func _build() -> void:
 	var begin := Kit.button("Drive to the scene", func() -> void: _host.start(_squad.duplicate()), true, 20)
 	begin.disabled = _squad.size() != 2
 	var foot := Kit.row([Kit.button("Back to the title", _host.leave, false, 15), Kit.spacer()])
+	foot.add_child(Kit.button("Skip to the Starlite trial", _host.skip_to_trial, false, 18))
 	if _host.has_save():
 		foot.add_child(Kit.button("Continue the last game", _host.resume, false, 18))
 	foot.add_child(begin)
