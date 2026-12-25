@@ -160,7 +160,7 @@ func test_pretrial_errand_can_bring_something_new() -> void:
 				ok(again.pre.news[-1]["text"].length() > 20, "%s about %s is written down" % [who, id])
 				if again.case_file.size() > had:
 					fresh = again.case_file[-1]
-					ok(not again.pre._paper(fresh) or again.pre.unsent.has(fresh), "the defense hasn't seen it")
+					ok(not again.pre.is_paper(fresh) or again.pre.unsent.has(fresh), "the defense hasn't seen it")
 	ok(fresh != "", "somebody has something to add")
 	ok(trial.dispatch({"type": "errand", "by": trial.inv.setup["detectives"][0], "see": trial.defendant, "card": "i_tape"}) != "", "the defendant has a lawyer")
 
@@ -174,9 +174,8 @@ func test_pretrial_the_lab_finishes() -> void:
 
 
 func test_pretrial_motions() -> void:
-	# A thin search is thrown out either way when there's nothing behind it. An answer can save what a threat would lose.
 	var plain := _office(5, "armed", true)
-	equal(plain.pre.motions.map(func(motion: Dictionary) -> String: return motion["kind"]), ["threat", "search"], "both are challenged")
+	equal(plain.pre.motions.map(func(motion: Dictionary) -> String: return motion["kind"]), ["threat"], "what followed a threat is challenged, and a search that found nothing isn't")
 	_do(plain, [{"type": "order", "witness": "nora", "to": 0}])
 	ok(plain.dispatch({"type": "go"}) != "", "the judge comes first")
 	var answered := _office(5, "armed", true)
@@ -189,6 +188,16 @@ func test_pretrial_motions() -> void:
 	ok(plain.dispatch({"type": "ready_cross", "witness": "denny"}) != "", "there's no more preparation")
 	_do(plain, [{"type": "place", "card": "s_nora_robbery", "part": "crime", "witness": "nora"}, {"type": "promise", "part": "crime"}, {"type": "go"}])
 	equal(plain.stage, "openings", "and then the trial")
+
+
+func test_pretrial_searches() -> void:
+	for want: Array in [[99, false, "search_out"], [15, false, "search_out"], [15, true, "search_in"], [7, false, "search_in"]]:
+		var trial := _office(0, "armed", true)
+		equal(trial.pre.motions.map(func(motion: Dictionary) -> String: return motion["id"]), ["search:shop"], "the shop is challenged")
+		trial.inv.rules["search"]["needs"] = want[0]
+		_do(trial, [{"type": "place", "card": "w_bag", "part": "after", "witness": trial.inv.setup["detectives"][0]}] + ([{"type": "answer_motion", "motion": "search:shop"}] if want[1] else []) + [{"type": "hearing"}])
+		equal(trial.pre.motions[0]["ruling"], want[2], "a search that needs %d, answered %s" % [want[0], want[1]])
+		equal(trial.pre.where("w_bag") == "", want[2] == "search_out", "and the bag goes with it")
 
 
 func test_pretrial_what_was_held_back() -> void:

@@ -185,7 +185,8 @@
    "sentence": [
     "Nine years in state prison.",
     "Twelve years in state prison."
-   ]
+   ],
+   "range": "nine to twelve years in state prison"
   },
   "robbery": {
    "name": "Robbery",
@@ -199,7 +200,8 @@
    "sentence": [
     "Four years in state prison.",
     "Five years in state prison."
-   ]
+   ],
+   "range": "four to five years in state prison"
   },
   "theft": {
    "name": "Grand theft",
@@ -211,7 +213,8 @@
    "sentence": [
     "One year in the county jail.",
     "Eighteen months in state prison."
-   ]
+   ],
+   "range": "a year in the county jail, or eighteen months in state prison"
   }
  },
  "part_names": {
@@ -605,7 +608,7 @@
   },
   "motions": {
    "threat": "The defense wants to keep out what {who} told {by} about {what}. It says those answers came after a threat.",
-   "search": "The defense wants to throw out the search of {place}, and everything that came from it: {what}. {why}",
+   "search": "The defense wants to throw out the search of {place}, and everything it turned up. That means {what}. {why}",
    "left_out": "It says the judge who signed the warrant was never told about {the}.",
    "thin": "It says there was never enough in the affidavit to go in there.",
    "rulings": {

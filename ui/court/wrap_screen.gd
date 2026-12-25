@@ -4,7 +4,7 @@ extends Control
 
 const Look := preload("res://ui/look/look.gd")
 
-const ENDINGS := {"guilty": "Guilty", "lesser": "Guilty of less", "acquitted": "Not guilty", "hung": "A hung jury", "dismissed": "Dismissed", "mistrial": "Mistrial", "dropped": "Dropped"}
+const ENDINGS := {"guilty": "Guilty", "lesser": "Guilty of less", "acquitted": "Not guilty", "hung": "A hung jury", "dismissed": "Dismissed", "mistrial": "Mistrial", "dropped": "Dropped", "plea": "A plea"}
 
 var host: Control
 
@@ -30,6 +30,10 @@ func _build() -> void:
 	Look.focus(again)
 	var one := _page(ENDINGS[trial.outcome], 0)
 	one.add_child(Look.wrapped("%s. Charge: %s." % [trial.title_of(trial.defendant), trial.charge_name()], 15))
+	if trial.outcome == "plea":
+		_plea(one)
+		_investigation()
+		return
 	if trial.votes.has("last"):
 		var guilty: int = trial.votes["last"].values().filter(func(value: int) -> bool: return value > 0).size()
 		one.add_child(Look.wrapped("The last vote: %d to convict, %d to acquit." % [guilty, trial.jury.size() - guilty], 15))
@@ -53,7 +57,31 @@ func _build() -> void:
 		two.add_child(Look.wrapped("The case ended before a verdict.", 15))
 	if not trial.broken_promises.is_empty():
 		_heading(two, "Promises you didn't keep")
-		_lines(two, trial.broken_promises.map(func(part: String) -> String: return trial.court["parts"][part][trial.defendant]))
+		_lines(two, trial.broken_promises.map(func(part: String) -> String: return trial.pre.promise_line(part)))
+	_investigation()
+
+
+## A deal has no jury, so these two pages say what was agreed, and what each side gave up.
+func _plea(one: VBoxContainer) -> void:
+	var trial = host.trial
+	var deal: Dictionary = trial.pre.deal
+	one.add_child(Look.wrapped("Plea: %s." % deal["plea"], 15))
+	one.add_child(Look.wrapped("Sentence: %s." % deal["sentence"], 15))
+	if deal["charge"] != trial.filed:
+		one.add_child(Look.wrapped("The charge filed was %s." % trial.rules["charges"][trial.filed]["short"], 15))
+	if deal["plea"] == "no contest":
+		one.add_child(Look.wrapped("%s admits nothing, and the record says so." % trial.title_of(trial.defendant), 15))
+	_heading(one, "What it counts for")
+	one.add_child(Look.wrapped("The case is closed. For the Office, a plea counts for less than a verdict.", 15))
+	var two := _page("The talks", 1)
+	for old: Dictionary in trial.pre.talks:
+		two.add_child(Look.wrapped("You: \"%s\"" % trial.pre.offer_line(old["offer"]["charge"], old["offer"]["rec"]), 13.5))
+		two.add_child(Look.wrapped(old["text"], 15))
+		two.add_child(Look.line())
+
+
+func _investigation() -> void:
+	var trial = host.trial
 	var three := _page("The investigation, in court", 2)
 	if trial.links.is_empty():
 		three.add_child(Look.wrapped("Nothing the detectives did came up, one way or the other.", 15))

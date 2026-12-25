@@ -29,7 +29,7 @@ func _front() -> void:
 	if _host.new().has_save():
 		choices.append(["Back to court", "Go on with the trial you were in.", _main.resume_court])
 	choices.append_array([["The Starlite robbery", "From the crime to the arrest, and then to court.", _main.start_case],
-		["Courtroom test", "One day in court, from an investigation somebody else has finished.", _files],
+		["Trial test", "From the charge to the verdict, with an investigation somebody else has finished.", _files],
 		["Case generator", "A development tool.", _main.show_casegen]])
 	for choice: Array in choices:
 		var card := Look.card(Look.column([Look.title(choice[0], 28), Look.wrapped(choice[1], 14)], 3), choice[2], Look.CORAL if first == null else Look.PAPER, 12)
@@ -45,7 +45,7 @@ func _front() -> void:
 func _files() -> void:
 	var page := Control.new()
 	page.add_child(Look.backdrop("res://art/rooms/district_day.png", "The squad room"))
-	page.add_child(Look.title_card("Courtroom test", "Choose a file", "Starlite, March 1984", Look.GOLD))
+	page.add_child(Look.title_card("Trial test", "Choose a file", "Starlite, March 1984", Look.GOLD))
 	page.add_child(Look.place(Look.box(Look.wrapped("Six investigations of the same robbery, worked by different detectives. Each one found different things. You can try the same file again and argue it differently.", 15), Look.PAPER, 12), 300, 20, 700, 66))
 	var cases: Array = _host.ready_cases()
 	for i in cases.size():

@@ -2780,8 +2780,7 @@
     "\"I'd like to go back to work.\""
    ],
    "plea": [
-    "\"So nobody's going to ask me anything,\" Nora Pell says. \"I had it all ready.\"",
-    "\"Then I'll tell you, Judge. I still work nights. I put a chair against the door.\""
+    "\"I had it all ready to say,\" Nora Pell says. \"I still put a chair against the door.\""
    ]
   }
  },
@@ -4652,6 +4651,10 @@
      ]
     }
    }
+  },
+  "who": {
+   "tolliver": "is the steward at the Tamiami Lodge",
+   "moss": "sells skates to half the rinks in the county"
   }
  }
 }

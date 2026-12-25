@@ -86,13 +86,13 @@ func _team(two: Array) -> String:
 	game.by = two[0]
 	game.stage = "charge"
 	for id: String in game.case_file:
-		if _paper(id):
+		if is_paper(id):
 			unsent[id] = true
 	return ""
 
 
 ## Things that can be handed to somebody: what was found, what was said, and what Records sent.
-func _paper(id: String) -> bool:
+func is_paper(id: String) -> bool:
 	return game.card(id)["kind"] in ["evidence", "statement", "record"]
 
 
@@ -133,7 +133,7 @@ func _from_the_board() -> void:
 			continue
 		for pin: Dictionary in board["pins"]:
 			var id: String = pin["card"]
-			if pin["to"] == "subject" and usable(id) and _paper(id) and where(id) == "":
+			if pin["to"] == "subject" and usable(id) and is_paper(id) and where(id) == "":
 				game.plan[rules["columns"].get(pin["rel"], game.part_of(id))].append({"card": id, "witness": ""})
 
 
@@ -157,7 +157,7 @@ func who_brings(id: String) -> String:
 
 
 func place_problem(id: String) -> String:
-	if id not in game.case_file or not _paper(id):
+	if id not in game.case_file or not is_paper(id):
 		return "it isn't something a jury can be shown"
 	return "the jury can't hear about this" if game.kept_out.has(id) else ""
 
@@ -279,16 +279,20 @@ func _serve(hold: Array) -> String:
 
 ## The defense builds its case from what it has. It has to hand over names, and notice of an alibi, and nothing else.
 func _defense_answers() -> void:
-	var before := "" if game.defense == null else _their_list()
+	var before := "" if game.defense == null else their_list()
 	game.defense = game.Defense.new(game)
-	if _their_list() != before:
-		_tell("The defense's witness list" if before == "" else "The defense has changed its witness list", _their_list())
+	if their_list() != before:
+		_tell("The defense's witness list" if before == "" else "The defense has changed its witness list", their_list())
 
 
-func _their_list() -> String:
-	var names: Array = game.defense.witnesses.map(func(info: Dictionary) -> String: return "%s. %s" % [game.title_of(info["id"]), game.card(info["id"])["text"]])
-	var text := "%s is for the defense. " % game.lawyer()["name"] + (" ".join(names) if not names.is_empty() else "There's nobody on the list.")
+func their_list() -> String:
+	var names: Array = game.defense.witnesses.map(func(info: Dictionary) -> String: return "%s, who %s" % [game.title_of(info["id"]), words["who"][info["id"]]])
+	var text := "%s is for the defense. " % game.lawyer()["name"] + ("The witness list has %s on it." % _together(names) if not names.is_empty() else "There's nobody on the witness list.")
 	return text + (" " + game.defense.notice if game.defense.notice != "" else "")
+
+
+func _together(names: Array) -> String:
+	return names[0] if names.size() == 1 else "%s and %s" % [", ".join(names.slice(0, -1)), names[-1]]
 
 
 # --- Half days ---
@@ -323,7 +327,7 @@ func _results_come_in() -> void:
 
 func _gain(ids: Array) -> void:
 	for id: String in ids:
-		if _paper(id):
+		if is_paper(id):
 			unsent[id] = true
 
 
@@ -335,9 +339,10 @@ func prepare_problem(who: String) -> String:
 	return "they've been prepared" if game.ready.has(who) else ""
 
 
-## What a witness can be gone over on.
+## What a witness can be gone over on. Nobody needs help with who they are and why they came.
 func subjects_for(who: String) -> Array:
-	return game.case_file.filter(func(id: String) -> bool: return game.can_bring(who, id) and not game.kept_out.has(id))
+	var basic: Array = game.court["basic"]["detective" if game.is_detective(who) else who]["gives"]
+	return game.case_file.filter(func(id: String) -> bool: return game.can_bring(who, id) and not game.kept_out.has(id) and id not in basic)
 
 
 func _prepare(who: String, chosen: Array) -> String:
@@ -415,13 +420,13 @@ func _errand(by: String, see: String, id: String) -> String:
 	for got: String in fresh:
 		if game.court["forbidden"].has(got):
 			game.kept_out[got] = game.court["forbidden"][got]
-	var papers := fresh.filter(_paper)
+	var papers := fresh.filter(is_paper)
 	var name_: String = game.title_of(by)
 	var text := ""
 	if see == RECORDS:
 		text = "%s goes down to Records and waits. %s" % [name_, " ".join(papers.map(func(got: String) -> String: return game.card(got)["text"])) if not papers.is_empty() else "There's nothing on file that you don't have."]
 	else:
-		text = "%s goes back to see %s, and asks about %s.\n%s" % [name_, game.title_of(see), game.about(id) if _paper(id) else game.card(id)["title"], "\n".join(said) if not said.is_empty() else str(game.data["people"][see]["misc"].get(game.card(id)["kind"], ""))]
+		text = "%s goes back to see %s, and asks about %s.\n%s" % [name_, game.title_of(see), game.about(id) if is_paper(id) else game.card(id)["title"], "\n".join(said) if not said.is_empty() else str(game.data["people"][see]["misc"].get(game.card(id)["kind"], ""))]
 		if papers.is_empty():
 			text += "\nThere's nothing new in it."
 	_tell("%s calls in" % name_, text, papers)
@@ -613,22 +618,25 @@ func _find_motions() -> void:
 	for talk: Dictionary in game.threatened():
 		var cards: Dictionary = talk["cards"]
 		motions.append({"id": "threat:%d" % talk["block"], "kind": "threat", "cards": cards, "place": "", "answered": false, "ruling": "", "said": "",
-			"text": rules["motions"]["threat"].format({"who": game.title_of(game.defendant), "by": game.title_of(talk["by"]), "what": ", ".join(cards.keys().map(game.about))})})
+			"text": rules["motions"]["threat"].format({"who": game.title_of(game.defendant), "by": game.title_of(talk["by"]), "what": _together(cards.keys().map(game.about))})})
 	for search: Dictionary in game.inv.court["searches"]:
 		var place: String = search["place"]
 		if game.data["place_of"][place] != game.defendant or search["finds"].is_empty() or motions.any(func(old: Dictionary) -> bool: return old["place"] == place):
 			continue
-		var left: Array = game.inv.court["left_out"].filter(func(id: String) -> bool: return game.points_away(id) and not unsent.has(id))
-		if game.warrant_strength(place) >= int(game.inv.rules["search"]["needs"]) + int(rules["margin"]) and left.is_empty():
-			continue
-		var why: String = rules["motions"]["left_out"].format({"the": game.about(left[0])}) if not left.is_empty() else rules["motions"]["thin"]
 		var cards := {}
 		# One place can be searched twice, and it's one fight over both.
 		for other: Dictionary in game.inv.court["searches"]:
 			for id: String in other["finds"] if other["place"] == place else []:
 				cards[id] = "search"
+		# Nobody fights over a search that found nothing against them.
+		if not cards.keys().any(func(id: String) -> bool: return game.data["support"][game.defendant].any(func(entry: Dictionary) -> bool: return entry["card"] == id and "exculpatory" not in entry["rel"])):
+			continue
+		var left: Array = game.inv.court["left_out"].filter(func(id: String) -> bool: return game.points_away(id) and not unsent.has(id))
+		if game.warrant_strength(place) >= int(game.inv.rules["search"]["needs"]) + int(rules["margin"]) and left.is_empty():
+			continue
+		var why: String = rules["motions"]["left_out"].format({"the": game.about(left[0])}) if not left.is_empty() else rules["motions"]["thin"]
 		motions.append({"id": "search:" + place, "kind": "search", "cards": cards, "place": place, "answered": false, "ruling": "", "said": "",
-			"text": rules["motions"]["search"].format({"place": game.data["places"][place]["short"], "why": why, "what": ", ".join(cards.keys().filter(func(id: String) -> bool: return id in game.case_file).map(game.about))})})
+			"text": rules["motions"]["search"].format({"place": game.data["places"][place]["short"], "why": why, "what": _together(cards.keys().map(game.about))})})
 
 
 func _answer_motion(id: String) -> String:

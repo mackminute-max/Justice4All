@@ -36,10 +36,34 @@ static func _court(who: String, panels: Array) -> Array:
 	return pages
 
 
+## The file changes hands.
+static func handoff(trial: Trial) -> Array:
+	var words: Array = trial.pre.words["handoff"]
+	return [{"title": "The State of Florida v. %s" % trial.title_of(trial.defendant), "note": "", "panels": [
+		{"moment": "moment-file-lands", "see": "A thick case folder dropped on a clean desk, a few pages sliding out", "words": words[0].format({"who": trial.title_of(trial.defendant)})},
+		{"moment": "court-building", "see": "The county courthouse, from the bottom of its steps", "words": words[1]}]}]
+
+
+## A deal: the papers, the victim, and what the judge does with it.
+static func plea(trial: Trial) -> Array:
+	var deal: Dictionary = trial.pre.deal
+	var who := trial.title_of(trial.defendant)
+	var says := "\"Guilty,\" %s says. It's hard to hear." % who if deal["plea"] == "guilty" else "\"No contest,\" %s says. It isn't the same as saying it happened." % who
+	var victim: String = trial.title_of(trial.court["victim"]["who"])
+	return [{"title": "The plea", "note": "There won't be a jury.", "panels": [
+		{"moment": "court-plea", "see": "A hand signing a form, very close", "who": trial.lawyer()["name"], "words": "\"To the charge of %s, Your Honor.\"" % trial.rules["charges"][deal["charge"]]["short"]},
+		{"moment": "court-bench", "see": "The judge's bench, from far below", "words": says},
+		{"person": [trial.court["victim"]["art"], "calm"], "see": victim, "who": victim, "words": "\n".join(trial.court["victim"]["words"]["plea"])},
+		{"moment": "sentence-lectern", "see": "The judge's hands on a closed file", "who": trial.court["judge"], "words": "\"%s.\"" % (deal["sentence"].left(1).to_upper() + deal["sentence"].substr(1))}]}]
+
+
 static func openings(trial: Trial) -> Array:
+	var ours: Array = trial.promises.map(func(part: String) -> Dictionary: return {"words": trial.pre.promise_line(part), "who": trial.court["parts"][part]["name"]})
+	if ours.is_empty():
+		ours = [{"words": "I'm not going to promise you anything. I'm going to show you, and then you'll decide."}]
 	return [
 		{"title": "The State opens", "note": "%s tells the jury what they're going to hear. Whatever is promised here has to be proved." % trial.title_of(trial.team[0]),
-			"panels": _court("state", trial.promises.map(func(part: String) -> Dictionary: return {"words": trial.court["parts"][part][trial.defendant], "who": trial.court["parts"][part]["name"]}))},
+			"panels": _court("state", ours)},
 		{"title": "The defense opens", "note": "%s: %s" % [trial.lawyer()["name"], trial.defense.version["line"]],
 			"panels": _court("defense", trial.defense.promises().map(func(part: String) -> Dictionary: return _theirs(trial, part)))},
 	]

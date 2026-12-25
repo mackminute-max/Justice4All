@@ -32,7 +32,7 @@ func _run() -> void:
 		Look.text_scale = Look.SIZES[_dice.below(3)]
 		# Half the time, somebody who knows the case plays the first part of it.
 		var ahead := _dice.below(2) * _dice.below(75)
-		var player := Player.new(_main._screen.trial, "good", _dice.below(1000))
+		var player := Player.new(_main._screen.trial, "good", _dice.below(1000), _dice.below(3) > 0, ["never", "fair", "cheap"][_dice.below(3)])
 		while ahead > 0 and _main._screen.trial.stage != "over":
 			_main._screen.send(player.next())
 			ahead -= 1

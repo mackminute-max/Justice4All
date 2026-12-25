@@ -26,7 +26,7 @@ func _build() -> void:
 	add_child(Look.backdrop("res://art/rooms/district_night.png", ""))
 	add_child(Look.title_card("Arrested" if who != "" else "Unsolved", "Robbery Division", host.when()))
 	if who != "":
-		host.signs(self, "Go to court", func() -> void: host.to_court.emit(inv), "next")
+		host.signs(self, "To the State", func() -> void: host.to_court.emit(inv), "next")
 	else:
 		host.signs(self, "Back to the start", host.left.emit, "next")
 	var one := _page("%s is under arrest" % host.title_of(who) if who != "" else "Nobody charged", 0)
