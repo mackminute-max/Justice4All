@@ -33,7 +33,13 @@ func _run() -> void:
 		# Half the time, somebody who knows the case plays the first part of it.
 		var ahead := _dice.below(2) * _dice.below(75)
 		var player := Player.new(_main._screen.trial, "good", _dice.below(1000), _dice.below(3) > 0, ["never", "fair", "cheap"][_dice.below(3)])
-		while ahead > 0 and _main._screen.trial.stage != "over":
+		# Sometimes they play until something that rarely comes up by pressing at random.
+		var stop: String = ["", "selection", "chambers", "their_opening", "split", "deliberation"][_dice.below(6)]
+		if stop != "":
+			player.skill = ["good", "plain", "random"][_dice.below(3)] if stop != "selection" else "good"
+			player.deals = "never"
+			ahead = 400
+		while ahead > 0 and _main._screen.trial.stage not in ["over", stop]:
 			_main._screen.send(player.next())
 			ahead -= 1
 		for step in 700:

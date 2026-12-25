@@ -168,7 +168,10 @@
    "short": "Mr. Salas",
    "art": "salas",
    "questions": 3,
-   "settles": 1
+   "settles": 1,
+   "misses": [
+    "fear"
+   ]
   }
  },
  "charges": {
@@ -273,7 +276,12 @@
    "asked": "\"Children tell you one thing at nine and another at ten. I listen for the second one.\"",
    "part": "after",
    "doubt": "story",
-   "gap": "against"
+   "gap": "against",
+   "answers": {
+    "first": "\"What everybody said the first time they were asked. After that, people have had time to think.\"",
+    "need": "\"I'd have to know if his story stayed the same. If it moved, I'd want to know why it moved.\"",
+    "gap": "\"I'd mark it wrong. You can't give credit for work that isn't on the page.\""
+   }
   },
   {
    "id": "hector",
@@ -282,7 +290,12 @@
    "asked": "\"People do things for a reason. I'd want to know the reason.\"",
    "part": "why",
    "doubt": "reason",
-   "gap": "with"
+   "gap": "with",
+   "answers": {
+    "first": "\"Why anybody would bother. There's always a reason. It might be a dumb one.\"",
+    "need": "\"Somebody would have to tell me why he'd do it. I couldn't get past that.\"",
+    "gap": "\"You never get the whole story. You fix the bus with the parts you've got.\""
+   }
   },
   {
    "id": "lorraine",
@@ -291,7 +304,12 @@
    "asked": "\"I've seen the police be wrong, and I've seen them not say so. I'd be watching how they did this.\"",
    "part": "in",
    "doubt": "police",
-   "gap": "against"
+   "gap": "against",
+   "answers": {
+    "first": "\"How they got in. And who was supposed to be watching.\"",
+    "need": "\"That it was done right. If they pushed somebody around to get there, I'd have trouble with it.\"",
+    "gap": "\"On my floor, if it isn't in the chart, it didn't happen.\""
+   }
   },
   {
    "id": "carl",
@@ -300,7 +318,12 @@
    "asked": "\"In my work you ask one thing first. Who's got it now?\"",
    "part": "after",
    "doubt": "money",
-   "gap": "against"
+   "gap": "against",
+   "answers": {
+    "first": "\"What happened afterward. People give themselves away afterward.\"",
+    "need": "\"I'd want to hear where the money ended up. Money doesn't evaporate.\"",
+    "gap": "\"I'd deny the claim. I've done it for less.\""
+   }
   },
   {
    "id": "nadine",
@@ -309,7 +332,12 @@
    "asked": "\"I'd watch how people get talked to. You can tell a lot from that.\"",
    "part": "crime",
    "doubt": "else",
-   "gap": "with"
+   "gap": "with",
+   "answers": {
+    "first": "\"What it was like for whoever was in the room.\"",
+    "need": "\"That you'd looked at everybody. Not just the first person who came along.\"",
+    "gap": "\"I clean up after people all day. You can tell what went on in a room without anybody telling you.\""
+   }
   },
   {
    "id": "tom",
@@ -318,7 +346,12 @@
    "asked": "\"I'd want to hear from somebody who was there and had their eyes open.\"",
    "part": "away",
    "doubt": "there",
-   "gap": "with"
+   "gap": "with",
+   "answers": {
+    "first": "\"Which way he went. You learn a lot from how a man leaves.\"",
+    "need": "\"Somebody would have to put him there that night. Not near there. There.\"",
+    "gap": "\"You don't always see the bottom. You still know about how deep it is.\""
+   }
   },
   {
    "id": "grace",
@@ -327,7 +360,12 @@
    "asked": "\"I'd need every other number crossed off before I circled one.\"",
    "part": "in",
    "doubt": "else",
-   "gap": "against"
+   "gap": "against",
+   "answers": {
+    "first": "\"How it was done, step by step. Then I'd check the steps.\"",
+    "need": "\"That it couldn't have been anybody else. I'd want the others crossed off.\"",
+    "gap": "\"Then it doesn't balance, and I don't sign it.\""
+   }
   },
   {
    "id": "miguel",
@@ -336,7 +374,12 @@
    "asked": "\"If you say you'll do a thing, do it. That's about all I ask.\"",
    "part": "crime",
    "doubt": "gun",
-   "gap": "with"
+   "gap": "with",
+   "answers": {
+    "first": "\"What he did in there. The rest is talk.\"",
+    "need": "\"If you say there was a gun, show me there was a gun. Don't just say it.\"",
+    "gap": "\"Recipes leave things out all the time. You know what goes in the pot.\""
+   }
   },
   {
    "id": "edie",
@@ -345,7 +388,12 @@
    "asked": "\"I watch faces. When people lie, I like to see it.\"",
    "part": "after",
    "doubt": "face",
-   "gap": "with"
+   "gap": "with",
+   "answers": {
+    "first": "\"What he said about it when they asked him. And what his face was doing.\"",
+    "need": "\"I'd want to know how you can be sure it was him. Really sure, not nearly.\"",
+    "gap": "\"I play bridge, dear. I never get to see all the cards.\""
+   }
   },
   {
    "id": "dwight",
@@ -354,7 +402,12 @@
    "asked": "\"Reasonable doubt is a high bar. It should be.\"",
    "part": "in",
    "doubt": "tested",
-   "gap": "against"
+   "gap": "against",
+   "answers": {
+    "first": "\"The mechanism. How did the person physically get in?\"",
+    "need": "\"Test results. If something could have been tested, I'd want to know that it was.\"",
+    "gap": "\"A missing step is a missing step. I'd have to vote no.\""
+   }
   },
   {
    "id": "vera",
@@ -363,7 +416,12 @@
    "asked": "\"I trust a test tube over a memory.\"",
    "part": "in",
    "doubt": "tested",
-   "gap": "against"
+   "gap": "against",
+   "answers": {
+    "first": "\"How he got in, and what he touched on the way.\"",
+    "need": "\"Something from a laboratory. People remember what they want to remember.\"",
+    "gap": "\"If the label has come off the bottle, I don't guess. I throw it out.\""
+   }
   },
   {
    "id": "ossie",
@@ -372,7 +430,12 @@
    "asked": "\"I hear stories all day. I know when somebody knows too much.\"",
    "part": "why",
    "doubt": "story",
-   "gap": "with"
+   "gap": "with",
+   "answers": {
+    "first": "\"What was going on in his life. It's always something going on in his life.\"",
+    "need": "\"I'd want to know if he told it the same way twice. You'd be surprised who can't.\"",
+    "gap": "\"Nobody ever tells me the end of the story. They run out of hair. I work it out.\""
+   }
   },
   {
    "id": "june",
@@ -381,7 +444,12 @@
    "asked": "\"Were you on the plane or weren't you? That's how I'd look at it.\"",
    "part": "away",
    "doubt": "there",
-   "gap": "against"
+   "gap": "against",
+   "answers": {
+    "first": "\"Where he was before, and where he was after.\"",
+    "need": "\"That he was there. That night, at that time. I've seen a lot of people swear they were on a flight.\"",
+    "gap": "\"No ticket, no boarding pass, no seat. I'd have to say no.\""
+   }
   },
   {
    "id": "sam",
@@ -390,7 +458,12 @@
    "asked": "\"First thing I ask is how they got in.\"",
    "part": "in",
    "doubt": "inside",
-   "gap": "against"
+   "gap": "against",
+   "answers": {
+    "first": "\"The door. Start with the door.\"",
+    "need": "\"How he got in. If you can't tell me that, I'd be sitting there thinking about it all day.\"",
+    "gap": "\"Then I'd figure you hadn't found the key yet. I wouldn't open up on a maybe.\""
+   }
   }
  ],
  "faces": {
@@ -425,9 +498,8 @@
   ],
   "hearsay": "Sustained. If {who} has something to say, call {who}.",
   "asked": "Move along, counsel.",
-  "kept_out": "{lawyer} is up before you finish. The judge sends the jury out, and everybody goes into chambers. \"{why} You know better, counsel. Once more and I'll send this jury home.\"",
-  "mistrial": "\"I warned you,\" the judge says in chambers. \"You had one chance.\" The jury is thanked and sent home.",
-  "step_down": "\"That's enough, counsel,\" the judge says. \"Finish up with this witness.\""
+  "step_down": "\"That's enough, counsel,\" the judge says. \"Finish up with this witness.\"",
+  "chambers": "My office, please. Now. The jury can stretch its legs."
  },
  "replies": {
   "nothing": "\"I don't know anything about that.\"",
@@ -521,7 +593,17 @@
   "not": [
    "\"I can't send a man to prison on 'probably.'\"",
    "\"Maybe he did. That isn't what she asked us.\""
-  ]
+  ],
+  "clock": {
+   "quick": "Forty minutes. Nobody finished the coffee.",
+   "long": "It's dark out. Somebody has sent for sandwiches.",
+   "longest": "Ten o'clock at night. The judge has asked twice if they need more time."
+  },
+  "turned": [
+   "\"All right,\" somebody says. \"All right. I can live with that.\"",
+   "\"I came in here sure,\" somebody says. \"I'm not anymore.\""
+  ],
+  "stuck": "\"I'm not changing my vote,\" somebody says. \"We can sit here till Christmas.\""
  },
  "terms": {
   "state attorney": [
@@ -575,6 +657,22 @@
   "motion": [
    "Motion",
    "A lawyer asks the judge to decide something. The usual one asks to keep evidence away from the jury."
+  ],
+  "jury selection": [
+   "Jury selection",
+   "Florida tries most crimes in front of six people. Each side can send a few home without giving a reason. It may never be because of race, sex or where somebody's family is from."
+  ],
+  "chambers": [
+   "Chambers",
+   "The judge's office. The lawyers argue there about things the jury shouldn't hear."
+  ],
+  "hung jury": [
+   "Hung jury",
+   "All six have to agree. If they can't, there's no verdict."
+  ],
+  "guidelines": [
+   "Sentencing guidelines",
+   "Since October 1983, Florida has given its judges a range for each crime. Going outside it takes written reasons."
   ]
  },
  "pretrial": {
@@ -684,6 +782,102 @@
     "none": "no contest"
    },
    "withdrawn": "\"I won't sign that,\" the judge says. \"If I take this plea, it's {sentence}.\" {who} talks to the lawyer for a long time, and then takes it back."
+  }
+ },
+ "selection": {
+  "chairs": 10,
+  "questions": 5,
+  "strikes": 3,
+  "wary": 6,
+  "ask": {
+   "first": "What would you want to know first about a crime like this one?",
+   "need": "What would you have to hear before you could vote to convict somebody?",
+   "gap": "Suppose one part of the story were missing. What would you do about that?"
+  },
+  "short": {
+   "first": "What they'd want to know first",
+   "need": "What they'd have to hear",
+   "gap": "What they'd do about a missing part"
+  },
+  "thanks": {
+   "state": "You thank {name} and let them go home.",
+   "defense": "{lawyer} thanks {name} for coming in, and sends them home."
+  },
+  "moves_up": "Everybody moves up a chair, and {name} comes in from the benches.",
+  "sworn": [
+   "The judge tells them what they may think about, and it isn't much: what they hear in this room.",
+   "Six people raise their right hands, not quite together."
+  ]
+ },
+ "holds": 1,
+ "swing": 2,
+ "chambers": {
+  "proof": {
+   "missing": {
+    "taking": "proved that any money was taken",
+    "fear": "proved that it was taken by force or fear",
+    "firearm": "proved that there was a gun",
+    "identity": "proved that the defendant is the one who did it"
+   },
+   "lawyer": "The State has rested, Judge, and there's a hole in its case. Nobody {part}. I'm asking you to throw this out.",
+   "judge": "Sit down, both of you. The State has rested, and there's something I've been waiting for all day. Nobody {part}. {lawyer} may have missed it. I didn't.",
+   "ask": "I've been listening all day, counsel. Where is it in the record?",
+   "thin": "That's thin. It's about as thin as I've seen. But six people could get there from it, and it's their job, so I'll let them try.",
+   "less": "It isn't there. I'll let the jury have {charge}, and nothing heavier. They'll hear the new charge, and nobody will tell them why.",
+   "gone": "I've read it twice. You never proved it, and I can't send six people into a room to guess. The case is dismissed."
+  },
+  "kept_out": {
+   "lawyer": "I objected to this months ago, Judge, and you agreed with me. Now six people have heard it.",
+   "warning": "{why} You knew that when you stood up. I'll tell them to forget it, and they won't. Do it once more and I'll send them home.",
+   "last": "I told you what would happen. I'm declaring a mistrial. I'll go out and thank those six people, and you can explain it to your office."
+  },
+  "held": {
+   "lawyer": "They've had this since the arrest. They sent me a file and didn't say it was short.",
+   "judge": "I don't care whether it was a mistake. He gets a copy tonight, and he can use it any way he likes. If anything else turns up that he should have had, counsel, I won't be this pleasant."
+  },
+  "back": "Let's bring them back in."
+ },
+ "waits": [
+  "\"We'll wait, Your Honor,\" {lawyer} says. \"I'd like to hear theirs first.\"",
+  "The State has told its story. The jury looks at the other table for a while."
+ ],
+ "broken_word": {
+  "why": "why he did it",
+  "in": "how he got in",
+  "crime": "what happened in that room",
+  "away": "how he got away",
+  "after": "what he did when it was over"
+ },
+ "broken_line": "They stood right here and said they'd show you {what}. I waited all day for it. So did you.",
+ "sentencing": {
+  "low": "{heard} The guidelines give me {range}. I see no reason to go past the bottom of it.",
+  "high": "{heard} The guidelines give me {range}. I'm going to the top of it."
+ },
+ "split": {
+  "hung": [
+   "The jury couldn't agree. That isn't a win for anybody.",
+   "The State Attorney won't try this one twice. The other side will hear one more offer, and after that the case is over."
+  ],
+  "mistrial": [
+   "The jury was sent home, and it was the State's doing.",
+   "There won't be a second trial. The other side will hear one more offer, and after that the case is over."
+  ],
+  "over": "They've heard your last offer"
+ },
+ "record": {
+  "department": {
+   "won": "An arrest that held up in court.",
+   "lost": "An arrest that didn't end in a conviction."
+  },
+  "office": {
+   "guilty": "A conviction on the charge it took to the jury.",
+   "lesser": "A conviction, on less than it asked for.",
+   "plea": "A plea. It closes the case, and counts for less than a verdict.",
+   "acquitted": "A loss at trial.",
+   "dismissed": "A dismissal. The judge never let the jury decide.",
+   "hung": "A hung jury, and no conviction.",
+   "mistrial": "A mistrial that the State caused.",
+   "dropped": "A case the State dropped."
   }
  }
 }

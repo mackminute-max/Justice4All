@@ -2,6 +2,7 @@ extends Control
 ## The State Attorney's Office, where the case is made ready. The things in the room are the menu, and the docket lists them too.
 
 const Look := preload("res://ui/look/look.gd")
+const TalksSheet := preload("res://ui/court/talks_sheet.gd")
 
 ## What each thing opens: name, what to draw while the picture is missing, and where it is.
 const SPOTS := [
@@ -144,7 +145,7 @@ func _go() -> void:
 			lines.append("The defense hasn't been sent %s. You can't use anything it hasn't seen." % ", ".join(waiting.map(trial.about)))
 		if trial.promises.is_empty():
 			lines.append("You haven't chosen anything to promise the jury in your opening.")
-		lines.append("Once the jury is seated, there are no more plea talks.")
+		lines.append("Ten people are waiting to be picked for the jury. There are no more plea talks once you go in.")
 	host.note("See the judge?" if judge_first else "Go to court?", "\n\n".join(lines), [{"text": "Proceed", "call": host.send.bind({"type": "hearing" if judge_first else "go"})}])
 
 
@@ -157,7 +158,7 @@ func _sheet(what: String) -> void:
 	match what:
 		"defense": _defense(page, foot)
 		"prep": _prep(page, foot)
-		"talks": _talks(page, foot)
+		"talks": TalksSheet.fill(self, page, foot)
 		"motions": _motions(page)
 		"news": _news(page)
 	var back := Look.button("Close" if what != "news" else "Back to work", _close, Look.PAPER if what != "news" else Look.CORAL, 22)
@@ -326,61 +327,6 @@ func _ask_about(see: String) -> void:
 	host.choose("Look up" if see == trial.pre.RECORDS else "Ask about", func(id: String) -> bool: return trial.pre.errand_problem(see, id) == "", "Ask about this", func(id: String) -> void:
 		host.note("Who goes?", "It takes a half day.", trial.inv.setup["detectives"].map(func(by: String) -> Dictionary:
 			return {"text": trial.title_of(by), "fill": Look.TEAL, "call": _send.bind({"type": "errand", "by": by, "see": see, "card": id})})))
-
-
-# --- Plea talks ---
-
-
-func _talks(page: VBoxContainer, foot: HBoxContainer) -> void:
-	var trial = host.trial
-	var pre = trial.pre
-	var words: Dictionary = pre.rules["plea"]
-	for old: Dictionary in pre.talks:
-		var side := Look.column([Look.wrapped("You: \"%s\"" % pre.offer_line(old["offer"]["charge"], old["offer"]["rec"]), 13.5), Look.wrapped(old["text"], 15.5)], 4)
-		page.add_child(Look.row([Look.portrait(trial.lawyer()["art"], "calm", trial.lawyer()["name"], Vector2(58, 74)), side], 12))
-		page.add_child(Look.line())
-	if not pre.agreed.is_empty():
-		_say(page, "They've said yes. The judge still has to accept it, and until then either side can walk away.")
-		_say(page, _judge(pre.agreed["charge"], pre.agreed["rec"]))
-		var enter := Look.button("Take it to the judge", _send.bind({"type": "plead"}), Look.CORAL, 22)
-		foot.add_child(enter)
-		_focus = enter
-		return
-	if pre.talk_open() != "":
-		_say(page, pre.talk_open().left(1).to_upper() + pre.talk_open().substr(1) + ".")
-		if not pre.served:
-			var file := Look.button("The file", _open.bind("defense"), Look.TEAL, 20)
-			file.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-			page.add_child(file)
-		return
-	_say(page, "%s A plea ends the case today. It counts for less than a verdict, and the jury never hears about talks that fail." % ["", "They'll hear one more offer.", "They'll hear two more offers.", "They'll hear three offers."][pre.tries])
-	var row := func(title: String, all: Array, name_: Callable, chosen: String, take: Callable) -> void:
-		page.add_child(Look.title(title, 20))
-		var line := HFlowContainer.new()
-		line.add_theme_constant_override("h_separation", 10)
-		line.add_theme_constant_override("v_separation", 8)
-		for id: String in all:
-			line.add_child(Look.button(name_.call(id), take.bind(id), Look.TEAL if id == chosen else Look.PAPER, 19))
-		page.add_child(line)
-	row.call("Plead to", pre.pleadable(), func(id: String) -> String: return trial.rules["charges"][id]["name"], _charge, func(id: String) -> void:
-		_charge = id
-		_build())
-	row.call("And the State asks for", words["recs"].keys(), func(id: String) -> String: return words["recs"][id], _rec, func(id: String) -> void:
-		_rec = id
-		_build())
-	page.add_child(Look.line())
-	_say(page, "\"%s\"" % pre.offer_line(_charge, _rec), 17)
-	_say(page, _judge(_charge, _rec), 14)
-	var offer := Look.button("Make the offer", _send.bind({"type": "offer", "charge": _charge, "rec": _rec}), Look.CORAL, 22)
-	foot.add_child(offer)
-	_focus = offer
-
-
-func _judge(charge: String, rec: String) -> String:
-	var trial = host.trial
-	var pre = trial.pre
-	var gives: String = pre.judge_gives(charge, rec)
-	return pre.rules["plea"]["judge"]["decides" if rec == "none" else "follows" if gives == rec else "heavier"].format({"sentence": pre.sentence_for(charge, gives), "who": trial.title_of(trial.defendant)})
 
 
 # --- Motions ---

@@ -50,7 +50,7 @@ func test_prosecution_save_after_every_step() -> void:
 
 
 func test_prosecution_never_reads_the_truth() -> void:
-	for path: String in ["trial", "jury", "defense"]:
+	for path: String in ["trial", "jury", "defense", "selection"]:
 		var code := FileAccess.get_file_as_string("res://src/prosecution/%s.gd" % path)
 		ok(not code.contains("_truth") and not code.contains("\"account\""), "%s doesn't look at who did it" % path)
 	# Turning the client's account around changes nothing.
@@ -104,9 +104,11 @@ func test_prosecution_kept_out() -> void:
 	var trial := _in_court(0)
 	trial.kept_out["s_nora_knew"] = "It was ruled out."
 	trial.dispatch({"type": "say", "verb": "ask", "subject": "s_nora_knew"})
-	ok(not trial.heard.has("s_nora_knew") and trial.stage == "stand", "the first time is a warning")
+	ok(not trial.heard.has("s_nora_knew") and trial.stage == "chambers", "the first time is a warning")
+	equal(trial.dispatch({"type": "leave_chambers"}), "", "in the judge's office")
 	trial.dispatch({"type": "say", "verb": "pin", "subject": "s_nora_knew"})
-	equal(trial.outcome, "mistrial", "the second time ends the trial")
+	trial.dispatch({"type": "leave_chambers"})
+	equal([trial.outcome, trial.stage], ["mistrial", "split"], "the second time ends the trial")
 
 
 func test_prosecution_objections() -> void:

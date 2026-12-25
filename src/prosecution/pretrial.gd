@@ -22,6 +22,7 @@ var ruled := false
 var tries := 0
 var limit := -1  # the most the defendant would take now, once they have decided to hold out for less
 var talks: Array[Dictionary] = []  # {offer, answer, text, counter}
+var last_word := {}  # after a trial, the only offer still open: the one they named themselves
 var agreed := {}  # an offer the defense has accepted. The judge hasn't heard it yet.
 var deal := {}  # the plea that ended the case: {charge, rec, plea, sentence}
 var news: Array[Dictionary] = []  # {title, text, gives, at}
@@ -35,6 +36,11 @@ func _init(trial: RefCounted) -> void:
 
 ## The part of the trial that belongs here, or null if a command is somebody else's.
 func apply(c: Dictionary) -> Variant:
+	if game.stage == "split":
+		match c["type"]:
+			"offer": return _offer(c["charge"], c["rec"])
+			"plead": return _plead()
+		return null
 	if game.stage not in STAGES and game.stage != "plea":
 		return null
 	match c["type"]:
@@ -490,7 +496,7 @@ func _burden(offer: Dictionary) -> int:
 
 ## The charge as filed, and every lighter one under it.
 func pleadable() -> Array:
-	var found := [game.filed]
+	var found := [game.filed if game.split == "" else game.charge]
 	while game.rules["charges"][found[-1]].has("lighter"):
 		found.append(game.rules["charges"][found[-1]]["lighter"])
 	return found
@@ -514,18 +520,29 @@ func _most() -> int:
 	for row: Array in words["plea"][game.defendant]["accepts"]:
 		if strength() >= int(row[0]):
 			most = int(row[1])
+	most = maxi(0, most + game.swing())
 	most += int(game.lawyer().get("settles", 0)) if most > 0 else 0
 	return mini(most, limit) if limit >= 0 else most
 
 
 func talk_open() -> String:
-	if game.stage != "office":
+	if game.stage not in ["office", "split"]:
 		return "not now"
 	if not served:
 		return "the defense wants to see the file first"
 	if not agreed.is_empty():
 		return "they've already said yes"
-	return "they won't talk again unless something changes" if tries <= 0 else ""
+	if tries > 0:
+		return ""
+	return "they won't talk again unless something changes" if game.stage == "office" else str(game.rules["split"]["over"]).left(1).to_lower() + str(game.rules["split"]["over"]).substr(1)
+
+
+## After a jury couldn't agree, or was sent home. One offer, and if they name a figure of their own, one answer to it.
+func open_last_round() -> void:
+	tries = 1
+	limit = -1
+	agreed = {}
+	last_word = {}
 
 
 func _new_round() -> void:
@@ -552,7 +569,9 @@ func _offer(charge: String, rec: String) -> String:
 	if charge not in pleadable() or rec not in rules["plea"]["line"]:
 		return "that can't be offered"
 	var offer := {"charge": charge, "rec": rec}
-	if talks.any(func(old: Dictionary) -> bool: return old["offer"] == offer and old["answer"] in ["refused", "withdrawn"] and int(old["strength"]) == strength()):
+	if game.stage == "split" and not last_word.is_empty() and offer != last_word:
+		return "they'll sign what they asked for, and nothing else"
+	if talks.any(func(old: Dictionary) -> bool: return old["offer"] == offer and old["answer"] in ["refused", "withdrawn"] and int(old["strength"]) == strength() + game.swing()):
 		return "they've turned that down"
 	var most := _most()
 	var burden := _burden(offer)
@@ -561,7 +580,7 @@ func _offer(charge: String, rec: String) -> String:
 	var counter := {}
 	if burden <= most:
 		answer = "accepted"
-		if talks.is_empty() and burden <= most - int(rules["plea"]["generous"]) and not lighter.is_empty():
+		if talks.is_empty() and game.stage == "office" and burden <= most - int(rules["plea"]["generous"]) and not lighter.is_empty():
 			# Nobody gives that much away on the first call unless they're worried.
 			answer = "holding"
 			counter = lighter
@@ -573,11 +592,15 @@ func _offer(charge: String, rec: String) -> String:
 	tries -= 1
 	if answer == "accepted":
 		agreed = offer
-	var lines: Array = words["plea"][game.defendant]["replies"][answer]
+	var replies: Dictionary = words["plea"][game.defendant]["replies"]
+	var lines: Array = replies[answer + "_after"] if game.stage == "split" and replies.has(answer + "_after") else replies[answer]
 	var text: String = lines[talks.size() % lines.size()]
 	if not counter.is_empty():
 		text = text.format({"charge": game.rules["charges"][counter["charge"]]["short"], "rec": rules["plea"]["want"][counter["rec"]]})
-	talks.append({"offer": offer, "answer": answer, "text": text, "counter": counter, "strength": strength()})
+	talks.append({"offer": offer, "answer": answer, "text": text, "counter": counter, "strength": strength() + game.swing()})
+	if game.stage == "split" and not counter.is_empty() and last_word.is_empty():
+		last_word = counter
+		tries = 1
 	return ""
 
 
@@ -594,13 +617,13 @@ func _best_under(most: int) -> Dictionary:
 
 ## The judge has to accept it. If the sentence would be heavier than the deal, the defendant can still back out.
 func _plead() -> String:
-	if game.stage != "office" or agreed.is_empty():
+	if game.stage not in ["office", "split"] or agreed.is_empty():
 		return "nothing has been agreed"
 	var offer := agreed
 	agreed = {}
 	var gives := judge_gives(offer["charge"], offer["rec"])
 	if gives != offer["rec"] and _burden({"charge": offer["charge"], "rec": gives}) > _most():
-		talks.append({"offer": offer, "answer": "withdrawn", "text": rules["plea"]["withdrawn"].format({"who": game.title_of(game.defendant), "sentence": sentence_for(offer["charge"], gives)}), "counter": {}, "strength": strength()})
+		talks.append({"offer": offer, "answer": "withdrawn", "text": rules["plea"]["withdrawn"].format({"who": game.title_of(game.defendant), "sentence": sentence_for(offer["charge"], gives)}), "counter": {}, "strength": strength() + game.swing()})
 		return ""
 	deal = offer.merged({"plea": rules["plea"]["says"][offer["rec"]], "sentence": sentence_for(offer["charge"], gives), "judge": gives})
 	game.charge = offer["charge"]
@@ -723,8 +746,7 @@ func _go() -> String:
 	for part: String in game.plan:
 		game.plan[part] = game.plan[part].filter(func(piece: Dictionary) -> bool: return not game.kept_out.has(piece["card"]))
 	_defense_answers()
-	game.seat_jury()
-	game.stage = "openings"
+	game.call_the_panel()
 	return ""
 
 

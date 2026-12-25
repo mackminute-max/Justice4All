@@ -12,6 +12,8 @@ const HubScreen := preload("res://ui/court/hub_screen.gd")
 const OfficeScreen := preload("res://ui/court/office_screen.gd")
 const Pages := preload("res://ui/court/pages.gd")
 const RecessScreen := preload("res://ui/court/recess_screen.gd")
+const SelectionScreen := preload("res://ui/court/selection_screen.gd")
+const SplitScreen := preload("res://ui/court/split_screen.gd")
 const StoryScreen := preload("res://ui/court/story_screen.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 const WrapScreen := preload("res://ui/court/wrap_screen.gd")
@@ -87,10 +89,13 @@ func refresh() -> void:
 		"office": show_screen(StoryScreen.new(self) if view["open"] == "story" else HubScreen.new(self))
 		"hearing": show_screen(HearingScreen.new(self))
 		"plea": _pages(Pages.plea(trial), "Close the case", {"type": "finish"})
+		"selection": show_screen(SelectionScreen.new(self))
+		"their_opening": _pages(Pages.their_opening(trial), "Back to court", {"type": "their_opening_done"})
 		"openings": _pages(Pages.openings(trial), "Call the first witness", {"type": "openings_done"})
 		"closings": _pages(Pages.closings(trial), "The jury goes out", {"type": "closings_done"})
-		"deliberation": _pages(Pages.deliberation(trial), "They've reached the end of it", {"type": "verdict"})
-		"verdict": _pages(Pages.verdict(trial), "Close the case", {"type": "finish"})
+		"deliberation": _pages(Pages.deliberation(trial), "They have an answer", {"type": "verdict"})
+		"verdict": _pages(Pages.verdict(trial), "Close the case" if trial.outcome != "hung" else "What happens now?", {"type": "finish"})
+		"split": show_screen(SplitScreen.new(self))
 		"state", "rebuttal", "closing": show_screen(EaselScreen.new(self))
 		"recess": show_screen(RecessScreen.new(self))
 		"chambers": show_screen(ChambersScreen.new(self))
@@ -154,7 +159,7 @@ func choose(title: String, fits: Callable, text: String, picked: Callable, extra
 	file.extra = extra.map(func(button: Dictionary) -> Dictionary: return {"text": button["text"], "call": func() -> void:
 		close_sheet()
 		button["call"].call()})
-	if not picked.is_valid() and trial.stage not in trial.pre.STAGES + ["openings", "plea"] and trial.outcome not in ["plea", "dropped"]:
+	if not picked.is_valid() and trial.stage not in trial.pre.STAGES + ["selection", "openings", "plea"] and not trial.jury.is_empty():
 		file.extra.append({"text": "Openings again", "call": _replay})
 	if start_at != "":
 		for i in file.tabs.size():
@@ -167,7 +172,7 @@ func choose(title: String, fits: Callable, text: String, picked: Callable, extra
 
 
 func _replay() -> void:
-	replay(Pages.openings(trial), "Back to court")
+	replay(Pages.openings(trial) + (Pages.their_opening(trial) if trial.opened_late else []), "Back to court")
 
 
 func _entry(id: String) -> Dictionary:

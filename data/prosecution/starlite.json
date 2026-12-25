@@ -546,7 +546,8 @@
    "worth": 2,
    "title": "Nobody saw a face",
    "text": "The robber wore a ski mask. Nobody saw a face.",
-   "short": "nobody saw a face"
+   "short": "nobody saw a face",
+   "close": "Nobody saw a face. Not Nora Pell, not anybody. You're being asked to put one under that mask yourselves."
   },
   "x_tall": {
    "part": "crime",
@@ -554,70 +555,80 @@
    "title": "A big man",
    "text": "Nora Pell told the police the robber was over six foot. Cal Dutton is five foot nine.",
    "short": "the robber was over six foot",
-   "like": "s_nora_tall"
+   "like": "s_nora_tall",
+   "close": "Six foot or more, she told the police. That was the morning after, when it was fresh. Cal Dutton is five foot nine, and he always has been."
   },
   "x_kid": {
    "part": "in",
    "worth": 2,
    "title": "Who else had a way in",
    "text": "Denny Rusk had keys to every door, and he was in the building that night.",
-   "short": "somebody else had the keys"
+   "short": "somebody else had the keys",
+   "close": "One man had keys to every door in that building, and he was inside it that night. It wasn't my client."
   },
   "x_dark": {
    "part": "away",
    "worth": 2,
    "title": "A light van, in the dark",
    "text": "Nobody saw a plate, or a driver.",
-   "short": "nobody saw who was driving"
+   "short": "nobody saw who was driving",
+   "close": "A light-colored van, in the dark. No plate, and no driver. Count the white vans on your way home."
   },
   "x_liar": {
    "part": "away",
    "worth": 2,
    "title": "Denny Rusk lied first",
    "text": "The first thing Denny Rusk told the police about that night wasn't true.",
-   "short": "their witness lied to the police"
+   "short": "their witness lied to the police",
+   "close": "The first thing their witness told the police about that night wasn't true. He said so himself, right there."
   },
   "x_when": {
    "part": "in",
    "worth": 2,
    "title": "A print with no date",
    "text": "The lab can't say when the tape was touched.",
-   "short": "the print could be from any Wednesday"
+   "short": "the print could be from any Wednesday",
+   "close": "Yes, he touched that tape. The laboratory can't tell you when, because nobody can."
   },
   "x_nine": {
    "part": "in",
    "worth": 1,
    "title": "A common size",
    "text": "A great many men wear a nine.",
-   "short": "a great many men wear a nine"
+   "short": "a great many men wear a nine",
+   "close": "They brought you a size nine shoe. Some of you are wearing one."
   },
   "x_handle": {
    "part": "in",
    "worth": 1,
    "title": "Nobody checked the door",
    "text": "Nora Pell told an officer she had tried the back door. She hadn't.",
-   "short": "nobody checked that door"
+   "short": "nobody checked that door",
+   "close": "An officer was told that back door had been checked. It hadn't been. What else did they write down without checking?"
   },
   "x_empty": {
    "part": "after",
    "worth": 2,
    "title": "Nothing was found on him",
    "text": "The police never found the bag, the gun or the mask.",
-   "short": "the money was never found"
+   "short": "the money was never found",
+   "close": "No bag, no gun, no mask. They looked, and they came back with nothing."
   },
   "x_debtor": {
    "part": "why",
    "worth": 2,
    "title": "Somebody else needed money",
    "text": "Cal Dutton was a week from losing every machine he owned.",
-   "short": "another man was desperate"
+   "short": "another man was desperate",
+   "close": "There was a man a week away from losing everything he owned. He isn't the one sitting at my table."
   },
   "x_knew": {
    "part": "after",
    "worth": 2,
    "title": "Somebody else knew too much",
    "text": "Cal Dutton knew about the closet, and nobody had told him.",
-   "short": "another man knew too much"
+   "short": "another man knew too much",
+   "close": "Somebody else knew about that closet before anybody had told him. You heard who."
   },
   "x_shoe": {
    "part": "in",
@@ -625,7 +636,8 @@
    "title": "A size nine print",
    "text": "The print in the wax was a nine. Denny Rusk wears a thirteen.",
    "short": "the shoe print doesn't fit",
-   "like": "i_shoe"
+   "like": "i_shoe",
+   "close": "The print in that wax is a nine. My client wears a thirteen. That isn't an argument. It's a foot."
   },
   "x_tape": {
    "part": "in",
@@ -633,7 +645,8 @@
    "title": "Somebody taped that door",
    "text": "The latch was taped open. Denny Rusk had a key.",
    "short": "a man with a key doesn't need tape",
-   "like": "i_tape"
+   "like": "i_tape",
+   "close": "Why would a man with a key put tape on the door? I've asked that question all day, and I haven't heard an answer."
   },
   "x_lamp": {
    "part": "away",
@@ -641,7 +654,8 @@
    "title": "Broken lamp in the lot",
    "text": "A van broke its lamp behind the rink. Denny Rusk doesn't own a car.",
    "short": "somebody drove away, and he can't have",
-   "like": "i_shards"
+   "like": "i_shards",
+   "close": "Somebody broke a lamp driving out of that lot. Denny Rusk doesn't own a car."
   },
   "x_wages": {
    "part": "why",
@@ -649,7 +663,8 @@
    "title": "An ordinary pay envelope",
    "text": "Denny Rusk was paid in cash, in an envelope, every Friday.",
    "short": "that money was his pay",
-   "like": "pay"
+   "like": "pay",
+   "close": "She paid him in cash, in an envelope, every Friday. That's what they found. His pay."
   },
   "x_wrong": {
    "part": "after",
@@ -657,7 +672,8 @@
    "title": "A confession with the wrong facts",
    "text": "Denny Rusk got the bag, the door and the room wrong.",
    "short": "he got it all wrong when he confessed",
-   "like": "s_denny_wrong"
+   "like": "s_denny_wrong",
+   "close": "He got the bag wrong. He got the door wrong. He got the room wrong. A man who had been there would have gotten one of them right."
   },
   "x_dutton_tape": {
    "part": "in",
@@ -698,7 +714,8 @@
     []
    ],
    "lead": "You tape that door every single week, for your cans, don't you?",
-   "recall": "you tape that door every week, for your cans"
+   "recall": "you tape that door every week, for your cans",
+   "close": "He tapes that door so he can carry eighty pounds of quarters through it. He told you so himself, and he didn't have to."
   },
   "x_dutton_door": {
    "part": "in",
@@ -740,7 +757,8 @@
     ]
    ],
    "lead": "And you pulled that door shut behind you, didn't you?",
-   "recall": "you pulled that door shut and never touched the lock"
+   "recall": "you pulled that door shut and never touched the lock",
+   "close": "He went out at four-thirty and pulled the door shut behind him. That was seven hours before anybody was robbed."
   },
   "x_dutton_home": {
    "part": "crime",
@@ -781,7 +799,8 @@
     []
    ],
    "lead": "You were home that night, watching television, weren't you?",
-   "recall": "you were at home all night, by yourself"
+   "recall": "you were at home all night, by yourself",
+   "close": "He was home by himself. Most of us are, most nights. It's a hard thing to prove, and it isn't a crime."
   },
   "x_dutton_lodge": {
    "part": "crime",
@@ -820,7 +839,8 @@
     []
    ],
    "lead": "You were at the lodge that night, playing cards, weren't you?",
-   "recall": "you were playing cards at the Tamiami Lodge"
+   "recall": "you were playing cards at the Tamiami Lodge",
+   "close": "He was at a card table that night, losing forty dollars. He told you when he sat down and when he got up."
   },
   "x_dutton_money": {
    "part": "why",
@@ -861,7 +881,8 @@
     ]
    ],
    "lead": "You'd been behind with the bank before, and you'd never robbed anybody over it, had you?",
-   "recall": "you'd been behind with the bank before, and it was nothing new"
+   "recall": "you'd been behind with the bank before, and it was nothing new",
+   "close": "He was behind with the bank. He'd been behind before, and he never robbed anybody over it."
   },
   "x_dutton_fine": {
    "part": "why",
@@ -903,7 +924,8 @@
     ]
    ],
    "lead": "You had no reason in the world to rob anybody, did you?",
-   "recall": "business was fine, and you had no reason to do this"
+   "recall": "business was fine, and you had no reason to do this",
+   "close": "He told you he had no reason to do this. You'd have to believe he did it for nothing."
   },
   "x_dutton_van": {
    "part": "away",
@@ -941,7 +963,8 @@
     []
    ],
    "lead": "That van's been hitting things in that lot for eleven years, hasn't it?",
-   "recall": "your van is always getting knocked around in that lot"
+   "recall": "your van is always getting knocked around in that lot",
+   "close": "That van has parked behind that rink every Wednesday for eleven years. Of course there's a piece of it back there."
   },
   "x_dutton_closet": {
    "part": "after",
@@ -979,7 +1002,8 @@
     []
    ],
    "lead": "The whole street was talking about that closet, wasn't it?",
-   "recall": "somebody told you about the closet"
+   "recall": "somebody told you about the closet",
+   "close": "The whole street was talking about that robbery. They want you to convict a man for listening."
   },
   "x_dutton_planted": {
    "part": "after",
@@ -1018,7 +1042,8 @@
     []
    ],
    "lead": "Anybody could have walked in and put that bag there, couldn't they?",
-   "recall": "you'd never seen that bank bag before"
+   "recall": "you'd never seen that bank bag before",
+   "close": "He never saw that bag until a policeman held it up. Ask yourselves who else had been in that shop."
   },
   "x_dutton_loan": {
    "part": "crime",
@@ -1056,7 +1081,8 @@
     []
    ],
    "lead": "You never pointed a gun at anybody, did you, Cal?",
-   "recall": "you never pointed a gun at Nora Pell"
+   "recall": "you never pointed a gun at Nora Pell",
+   "close": "He told you what he did. He sat in that chair and said it out loud. And he told you there wasn't any gun."
   },
   "x_dutton_sorry": {
    "part": "why",
@@ -1095,7 +1121,8 @@
     []
    ],
    "lead": "You always meant to pay it back, didn't you?",
-   "recall": "you were only borrowing that money"
+   "recall": "you were only borrowing that money",
+   "close": "It was a stupid, desperate thing, and he meant to put it back. You can be ashamed of him and still not call it armed robbery."
   },
   "x_tolliver_seen": {
    "part": "crime",
@@ -1130,7 +1157,8 @@
     []
    ],
    "lead": "You saw Calvin Dutton at your lodge that night, didn't you?",
-   "recall": "you'd have seen Cal Dutton at the lodge that week"
+   "recall": "you'd have seen Cal Dutton at the lodge that week",
+   "close": "The steward knows who comes through that door. He remembers Cal Dutton."
   },
   "x_tolliver_good": {
    "part": "why",
@@ -1167,7 +1195,8 @@
     []
    ],
    "lead": "He had friends who'd have lent him the money, didn't he?",
-   "recall": "Cal Dutton could have come to you for money"
+   "recall": "Cal Dutton could have come to you for money",
+   "close": "All he had to do was ask a friend. You met the friend."
   },
   "x_denny_key": {
    "part": "in",
@@ -1207,7 +1236,8 @@
     ]
    ],
    "lead": "You didn't need to break in anywhere, did you, Denny?",
-   "recall": "you had your own keys, and no need to sneak in"
+   "recall": "you had your own keys, and no need to sneak in",
+   "close": "He had a key. He didn't need to creep in through the back of a building he could walk into."
   },
   "x_denny_stayed": {
    "part": "crime",
@@ -1250,7 +1280,8 @@
     ]
    ],
    "lead": "You were hiding in the next room, weren't you?",
-   "recall": "you were in the repair room the whole time"
+   "recall": "you were in the repair room the whole time",
+   "close": "He was on the other side of that wall, and he was too frightened to move. He'll carry that for a long time. It still doesn't make him the robber."
   },
   "x_denny_van": {
    "part": "away",
@@ -1290,7 +1321,8 @@
    ],
    "like": "s_denny_van",
    "lead": "You saw the real robber drive away, didn't you?",
-   "recall": "you saw a van leave with no headlights"
+   "recall": "you saw a van leave with no headlights",
+   "close": "He saw a van go, with its lights off. Somebody was driving it, and it wasn't him."
   },
   "x_denny_pay": {
    "part": "why",
@@ -1328,7 +1360,8 @@
    ],
    "like": "pay",
    "lead": "That money was your pay, every dollar of it, wasn't it?",
-   "recall": "the money in that skate was your pay"
+   "recall": "the money in that skate was your pay",
+   "close": "Two weeks' pay, in a skate, because he hasn't got a bank. That's their stolen money."
   },
   "x_denny_ashamed": {
    "part": "after",
@@ -1366,7 +1399,8 @@
     []
    ],
    "lead": "You weren't hiding a crime. You were ashamed, weren't you?",
-   "recall": "you kept quiet because you were ashamed"
+   "recall": "you kept quiet because you were ashamed",
+   "close": "He was ashamed of where he slept. That was the whole secret."
   },
   "x_denny_stop": {
    "part": "after",
@@ -1404,7 +1438,8 @@
    ],
    "like": "s_denny_wrong",
    "lead": "You only said it so they'd stop, didn't you?",
-   "recall": "you only confessed so they'd stop asking"
+   "recall": "you only confessed so they'd stop asking",
+   "close": "He said what they wanted so they'd stop asking. Then he stopped talking, and they went home happy."
   },
   "x_moss_size": {
    "part": "in",
@@ -1439,7 +1474,8 @@
    ],
    "like": "size",
    "lead": "That boy couldn't stand up in a size nine, could he?",
-   "recall": "Denny Rusk couldn't stand up in a nine"
+   "recall": "Denny Rusk couldn't stand up in a nine",
+   "close": "The man who ordered his skates told you. He couldn't stand up in a nine. You could look it up in Boston."
   },
   "x_moss_good": {
    "part": "why",
@@ -1476,7 +1512,8 @@
     ]
    ],
    "lead": "He's the kind who spends his own money on that rink, isn't he?",
-   "recall": "Denny Rusk spent his own money on that rink"
+   "recall": "Denny Rusk spent his own money on that rink",
+   "close": "He bought wheels for her skates out of his own pocket. That's who they say put a gun on her."
   },
   "x_flash": {
    "part": "crime",
@@ -1485,7 +1522,8 @@
    "title": "What kind of gun?",
    "text": "Nora Pell couldn't say what kind of gun it was.",
    "short": "nobody can say what was in his hand",
-   "like": "x_dutton_loan"
+   "like": "x_dutton_loan",
+   "close": "She couldn't tell you what kind of gun it was. The State is asking you to be surer than she is."
   }
  },
  "defense": {
@@ -2782,7 +2820,9 @@
    "plea": [
     "\"I had it all ready to say,\" Nora Pell says. \"I still put a chair against the door.\""
    ]
-  }
+  },
+  "heard": "I heard Mrs. Pell from that chair, and I've heard her again today.",
+  "unheard": "This is the first time anybody has asked Mrs. Pell to speak in this room."
  },
  "panels": {
   "s_nora_robbery": {
@@ -4612,6 +4652,10 @@
      ],
      "holding": [
       "\"That was quick,\" Mr. Salas says. \"When somebody opens that low, I start to wonder what's worrying them. Try me with {charge}, {rec}.\""
+     ],
+     "refused_after": [
+      "\"Six people looked at him and couldn't do it,\" Mr. Salas says. \"He'll take his chances with nobody.\"",
+      "\"He's already picked up his jacket,\" Mr. Salas says. \"No.\""
      ]
     }
    },
@@ -4649,6 +4693,10 @@
      ],
      "holding": [
       "\"You want this one gone, don't you?\" Mr. Salas says. \"So make it {charge}, {rec}.\""
+     ],
+     "refused_after": [
+      "\"He wants to go home,\" Mr. Salas says. \"I told him he probably can.\"",
+      "\"I read it to him twice,\" Mr. Salas says. \"The answer's no.\""
      ]
     }
    }
@@ -4657,5 +4705,25 @@
    "tolliver": "is the steward at the Tamiami Lodge",
    "moss": "sells skates to half the rinks in the county"
   }
- }
+ },
+ "inferred": {
+  "taking": [
+   "s_nora_straight",
+   "s_nora_knew",
+   "i_drawer",
+   "i_slip",
+   "i_cash",
+   "s_dutton_told"
+  ],
+  "fear": [
+   "s_nora_tall",
+   "s_denny_heard",
+   "i_chair",
+   "i_mug"
+  ],
+  "firearm": [
+   "s_nora_kneeling"
+  ]
+ },
+ "last_look": "Bird Road, in the summer. The rink opens at four. Nobody turns the star on until it gets dark."
 }

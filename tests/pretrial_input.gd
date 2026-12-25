@@ -44,7 +44,7 @@ func _run() -> void:
 		if _find("Back to work") != null:
 			await _press(["Back to work"])
 		await _press(["Go to court", "Proceed"])
-		_check(_trial().stage == "openings", "and the trial begins at size %s" % size)
+		_check(_trial().stage == "selection", "and the jury is called in at size %s" % size)
 
 	# The keyboard: whatever is in focus can be opened, and Escape puts it away.
 	Look.text_scale = 1.0

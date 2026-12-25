@@ -27,7 +27,7 @@ func _send(command: Dictionary) -> void:
 	_with = ""
 	_verb = ""
 	var trial = host.trial
-	if trial.stage == "over":
+	if trial.stage in ["over", "chambers", "split"]:
 		_after = true
 	elif trial.witness != before:
 		# Show how it ended before anybody new sits down.
@@ -148,7 +148,7 @@ func _jury() -> void:
 	for i in trial.jury.size():
 		var info: Dictionary = trial.jury[i]
 		var face: String = trial.juror_face(info["id"])
-		var tell := func() -> void: host.note(info["name"], "%s. When the lawyers asked: %s" % [info["job"], info["asked"]])
+		var tell := func() -> void: host.note(info["name"], "\n\n".join(["%s. When the lawyers asked: %s" % [info["job"], info["asked"]]] + trial.said_in_selection(info["id"]).map(func(question: String) -> String: return "%s: %s" % [trial.rules["selection"]["short"][question], info["answers"][question]])))
 		var at := Vector2(928 + (i % 3) * 112, 80 + (i / 3) * 110)
 		add_child(Look.place(Look.portrait(info["id"], face, info["name"].get_slice(" ", 0), Vector2(106, 104)), at.x, at.y))
 		var hit := Look.hotspot(info["name"], tell)
@@ -165,7 +165,7 @@ func _list() -> void:
 	var title := "Questions"
 	if _after:
 		title = "Notes"
-		list.add_child(Look.wrapped("%s has left the stand." % trial.title_of(_who), 14))
+		list.add_child(Look.wrapped("The jury is sent out for a while." if trial.stage == "chambers" else "%s has left the stand." % trial.title_of(_who), 14))
 	elif trial.stage in ["stand", "theirs"]:
 		title = "Questions" if trial.stage == "stand" else "What they've said"
 		var ids := _clipboard()

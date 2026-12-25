@@ -1,6 +1,6 @@
 extends Control
-## The end of the case, in three pages: how it ended and why, what was left unanswered, and what the investigation did in court.
-## It never says if the verdict was right.
+## The end of the case, in three pages: why it ended the way it did, what the investigation did in court, and the record that goes in the drawer.
+## Every reason names something the player did or something the jury believed. It never says if the verdict was right, or if the defense's story was true.
 
 const Look := preload("res://ui/look/look.gd")
 
@@ -24,72 +24,112 @@ func _build() -> void:
 	var trial = host.trial
 	add_child(Look.backdrop("res://art/rooms/district_day.png", ""))
 	add_child(Look.title_card("Case closed", "State Attorney", host.when(), Look.GOLD))
-	host.signs(self, "Another case", host.left.emit, "next")
+	host.signs(self, "Put it away", func() -> void: host.play(host.Pages.last_look(trial), "Another case", host.left.emit), "next")
 	var again := Look.button("Try this case again", func() -> void: host.take(host.Trial.Investigation.restore(host.trial.inv.to_save())), Look.PAPER, 24)
 	add_child(Look.place(again, 300, 15, 270, 49))
 	Look.focus(again)
-	var one := _page(ENDINGS[trial.outcome], 0)
-	one.add_child(Look.wrapped("%s. Charge: %s." % [trial.title_of(trial.defendant), trial.charge_name()], 15))
+	_why()
+	_investigation()
+	_record()
+
+
+func _why() -> void:
+	var trial = host.trial
+	var page := _page(ENDINGS[trial.outcome], 0)
 	if trial.outcome == "plea":
-		_plea(one)
-		_investigation()
-		return
+		_plea(page)
+	if trial.split != "":
+		_say(page, "The jury couldn't agree, and the State didn't try it again." if trial.split == "hung" else "The judge sent the jury home, and the State didn't try it again.")
 	if trial.votes.has("last"):
 		var guilty: int = trial.votes["last"].values().filter(func(value: int) -> bool: return value > 0).size()
-		one.add_child(Look.wrapped("The last vote: %d to convict, %d to acquit." % [guilty, trial.jury.size() - guilty], 15))
-	elif not trial.log.is_empty():
-		one.add_child(Look.wrapped(trial.log.back()["text"], 15))
-	if trial.outcome in ["guilty", "lesser"]:
-		one.add_child(Look.wrapped(trial.sentence(), 15))
-	_heading(one, "What decided it")
-	var reasons: Array = trial.deciding().map(func(moment: Dictionary) -> String: return moment["text"])
-	_lines(one, reasons if not reasons.is_empty() else ["The jury never got to decide."] if not trial.votes.has("last") else ["No single thing did."])
-	var two := _page("What the jury was left with", 1)
-	if trial.votes.has("last"):
-		_heading(two, "Doubts nobody answered")
-		var doubts: Array = trial.open_doubts().map(func(id: String) -> String: return trial.rules["doubts"][id]["short"])
-		_lines(two, doubts if not doubts.is_empty() else ["None of theirs."])
-		_heading(two, "What they believed")
-		_lines(two, trial.believed(true).map(func(id: String) -> String: return trial.card(id)["title"]) if not trial.believed(true).is_empty() else ["Nothing the State showed them."])
-		_heading(two, "What made them hesitate")
-		_lines(two, trial.believed(false).map(func(id: String) -> String: return trial.card(id)["title"]) if not trial.believed(false).is_empty() else ["Nothing the defense showed them."])
-	else:
-		two.add_child(Look.wrapped("The case ended before a verdict.", 15))
+		_say(page, "The last vote: %d to convict, %d to acquit." % [guilty, trial.jury.size() - guilty])
+	elif trial.outcome == "dismissed":
+		_say(page, trial.log.back()["text"])
+	elif trial.outcome == "dropped":
+		_say(page, "The State dropped the case%s." % ("" if trial.jury.is_empty() else " after the jury was sworn. Nobody can file it again"))
+	var reasons: Array = trial.deciding()
+	if not reasons.is_empty():
+		_heading(page, "What decided it" if trial.votes.has("last") else "What moved the jury")
+		for moment: Dictionary in reasons:
+			_reason(page, moment)
+	elif trial.votes.has("last"):
+		_heading(page, "What decided it")
+		_say(page, "No single thing did.")
+	if not trial.votes.has("last"):
+		return
+	_heading(page, "What they believed")
+	var titles := func(against: bool) -> Array: return trial.believed(against).map(func(id: String) -> String: return trial.card(id)["title"])
+	_say(page, _sentence("From the State: %s" % (", ".join(titles.call(true)) if not titles.call(true).is_empty() else "nothing")))
+	_say(page, _sentence("From the defense: %s" % (", ".join(titles.call(false)) if not titles.call(false).is_empty() else "nothing")))
+	_heading(page, "Doubts nobody answered")
+	var doubts: Array = trial.open_doubts().map(func(id: String) -> String: return trial.rules["doubts"][id]["short"])
+	_lines(page, doubts if not doubts.is_empty() else ["None of theirs."])
 	if not trial.broken_promises.is_empty():
-		_heading(two, "Promises you didn't keep")
-		_lines(two, trial.broken_promises.map(func(part: String) -> String: return trial.pre.promise_line(part)))
-	_investigation()
+		_heading(page, "Promises you didn't keep")
+		_lines(page, trial.broken_promises.map(func(part: String) -> String: return trial.pre.promise_line(part)))
+	if not trial.their_broken.is_empty():
+		_heading(page, "Promises the defense didn't keep")
+		_lines(page, trial.their_broken.map(func(part: String) -> String: return trial.defense.version["parts"][part]["say"]))
 
 
-## A deal has no jury, so these two pages say what was agreed, and what each side gave up.
-func _plea(one: VBoxContainer) -> void:
+## A reason opens the thing it was about.
+func _reason(page: VBoxContainer, moment: Dictionary) -> void:
+	var trial = host.trial
+	var words := Look.wrapped(_sentence(moment["text"]), 14)
+	if moment.get("card", "") == "":
+		page.add_child(Look.box(words, Look.PAPER, 9, 0, 2))
+		return
+	page.add_child(Look.card(words, host.choose.bind("Case File", func(_id: String) -> bool: return true, "", Callable(), [], moment["card"]), Look.PAPER, 9))
+
+
+func _plea(page: VBoxContainer) -> void:
 	var trial = host.trial
 	var deal: Dictionary = trial.pre.deal
-	one.add_child(Look.wrapped("Plea: %s." % deal["plea"], 15))
-	one.add_child(Look.wrapped("Sentence: %s." % deal["sentence"], 15))
-	if deal["charge"] != trial.filed:
-		one.add_child(Look.wrapped("The charge filed was %s." % trial.rules["charges"][trial.filed]["short"], 15))
+	_say(page, "Plea: %s, to %s." % [deal["plea"], trial.rules["charges"][deal["charge"]]["short"]])
+	_say(page, "Sentence: %s." % deal["sentence"])
 	if deal["plea"] == "no contest":
-		one.add_child(Look.wrapped("%s admits nothing, and the record says so." % trial.title_of(trial.defendant), 15))
-	_heading(one, "What it counts for")
-	one.add_child(Look.wrapped("The case is closed. For the Office, a plea counts for less than a verdict.", 15))
-	var two := _page("The talks", 1)
+		_say(page, "%s admits nothing, and the record says so." % trial.title_of(trial.defendant))
+	_heading(page, "The talks")
 	for old: Dictionary in trial.pre.talks:
-		two.add_child(Look.wrapped("You: \"%s\"" % trial.pre.offer_line(old["offer"]["charge"], old["offer"]["rec"]), 13.5))
-		two.add_child(Look.wrapped(old["text"], 15))
-		two.add_child(Look.line())
+		page.add_child(Look.wrapped("You: \"%s\"" % trial.pre.offer_line(old["offer"]["charge"], old["offer"]["rec"]), 13.5))
+		page.add_child(Look.wrapped(old["text"], 15))
+		page.add_child(Look.line())
 
 
 func _investigation() -> void:
 	var trial = host.trial
-	var three := _page("The investigation, in court", 2)
+	var page := _page("The investigation, in court", 1)
 	if trial.links.is_empty():
-		three.add_child(Look.wrapped("Nothing the detectives did came up, one way or the other.", 15))
+		_say(page, "Nothing the detectives did came up, one way or the other.")
 	for good: bool in [true, false]:
 		var found: Array = trial.links.filter(func(link: Dictionary) -> bool: return link["good"] == good)
 		if not found.is_empty():
-			_heading(three, "It helped" if good else "It hurt")
-			_lines(three, found.map(func(link: Dictionary) -> String: return link["text"]))
+			_heading(page, "It helped" if good else "It hurt")
+			_lines(page, found.map(func(link: Dictionary) -> String: return link["text"]))
+
+
+## What goes in the drawer. Later cases can look it up.
+func _record() -> void:
+	var trial = host.trial
+	var record: Dictionary = trial.record()
+	var page := _page("The case record", 2)
+	var rows := [["Case", "%s, %s" % [trial.data["number"], trial.court["title"]]],
+		["Arrested", "%s, on %s, by %s" % [trial.title_of(trial.defendant), str(trial.data["times"][record["arrested"]]), " and ".join(record["detectives"].map(trial.title_of))]],
+		["Time used", "%d of %d half days" % [mini(record["shifts"], trial.data["times"].size() - 1), trial.data["times"].size() - 1]]]
+	if trial.filed != "":
+		rows.append(["Charged", trial.rules["charges"][trial.filed]["name"]])
+		rows.append(["Proved", trial.rules["charges"][trial.charge]["name"] if trial.outcome in ["guilty", "lesser"] else "%s, by a plea" % trial.rules["charges"][trial.charge]["name"] if trial.outcome == "plea" else "Nothing"])
+	if record["sentence"] != "":
+		rows.append(["Sentence", _sentence(record["sentence"])])
+	rows.append(["Kept from the jury", ", ".join(record["suppressed"].map(func(id: String) -> String: return trial.card(id)["title"])) if not record["suppressed"].is_empty() else "Nothing"])
+	for row: Array in rows:
+		var name_ := Look.label(row[0].to_upper(), 17, Look.TITLE)
+		page.add_child(Look.column([name_, Look.wrapped(row[1], 14.5)], 1))
+	page.add_child(Look.line())
+	_heading(page, "For the Department")
+	_say(page, trial.rules["record"]["department"]["won" if record["conviction"] else "lost"])
+	_heading(page, "For the Office")
+	_say(page, trial.rules["record"]["office"][trial.outcome])
 
 
 func _page(title: String, index: int) -> VBoxContainer:
@@ -102,7 +142,15 @@ func _heading(page: VBoxContainer, text: String) -> void:
 	page.add_child(Look.title(text, 21))
 
 
+func _say(page: VBoxContainer, text: String) -> void:
+	page.add_child(Look.wrapped(text, 15))
+
+
 func _lines(page: VBoxContainer, texts: Array) -> void:
 	for text: String in texts:
-		var words := text.left(1).to_upper() + text.substr(1)
-		page.add_child(Look.wrapped(words if words.right(1) in [".", "?", "\""] else words + ".", 14.5))
+		page.add_child(Look.wrapped(_sentence(text), 14.5))
+
+
+func _sentence(text: String) -> String:
+	var words := text.left(1).to_upper() + text.substr(1)
+	return words if words.right(1) in [".", "?", "\""] else words + "."

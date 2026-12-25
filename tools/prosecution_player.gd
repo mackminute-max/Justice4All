@@ -55,19 +55,68 @@ func next() -> Dictionary:
 			return {"type": "charge", "charge": pick(can) if skill == "random" else can[0]}
 		"office": return _office()
 		"hearing": return {"type": "hearing_done"}
+		"selection": return _selection()
 		"openings": return {"type": "openings_done"}
+		"their_opening": return {"type": "their_opening_done"}
 		"state": return _between()
 		"stand": return _ours()
 		"cross", "direct": return _objection()
 		"repair": return {"type": "repair", "card": _repair()}
 		"recess": return _recess()
-		"chambers": return {"type": "answer", "card": pick(trial.heard.keys()) if not trial.heard.is_empty() else ""}
+		"chambers": return {"type": "leave_chambers"} if trial.chamber["ruling"] != "" else {"type": "answer", "card": _point_to()}
+		"split": return _last_offer()
 		"theirs": return _theirs()
 		"rebuttal": return _rebuttal()
 		"closing": return _closing()
 		"closings": return {"type": "closings_done"}
 		"deliberation": return {"type": "verdict"}
 	return {"type": "finish"}
+
+
+## "good" asks whoever sounds hardest to convince, and sends home the ones who would never fill a gap.
+func _selection() -> Dictionary:
+	var picking: Trial.Selection = trial.selection
+	var six: Array = picking.chairs.slice(0, picking.seats())
+	if skill == "random":
+		if picking.asks["state"] > 0 and dice.below(3) > 0:
+			var ask := {"type": "ask_juror", "juror": pick(picking.chairs), "question": pick(trial.rules["selection"]["ask"].keys())}
+			if picking.ask_problem(ask["juror"], ask["question"]) == "":
+				return ask
+		return {"type": "send_home", "juror": pick(picking.chairs)} if picking.strikes["state"] > 0 and dice.below(3) == 0 else {"type": "accept_jury"}
+	if skill == "good":
+		for id: String in six:
+			if picking.asks["state"] > 0 and "gap" not in picking.answers.get(id, []):
+				return {"type": "ask_juror", "juror": id, "question": "gap"}
+		for id: String in six:
+			if picking.strikes["state"] > 0 and "gap" in picking.answers.get(id, []) and picking.info(id)["gap"] == "against":
+				return {"type": "send_home", "juror": id}
+	return {"type": "accept_jury"}
+
+
+func _point_to() -> String:
+	if trial.heard.is_empty():
+		return ""
+	if skill == "good":
+		for id: String in trial.heard:
+			if trial._comes_close(trial.lacking, id):
+				return id
+	return pick(trial.heard.keys())
+
+
+func _last_offer() -> Dictionary:
+	var pre: Trial.Pretrial = trial.pre
+	if not pre.agreed.is_empty():
+		return {"type": "plead"}
+	if deals == "never" or pre.talk_open() != "":
+		return {"type": "drop"}
+	if not pre.last_word.is_empty():
+		return {"type": "offer"}.merged(pre.last_word)
+	var kinds := pre.pleadable()
+	for rec: String in ["low", "middle", "none"]:
+		var offer := {"charge": kinds[0] if deals == "fair" else kinds[-1], "rec": rec}
+		if not pre.talks.any(func(old: Dictionary) -> bool: return old["offer"] == offer):
+			return {"type": "offer"}.merged(offer)
+	return {"type": "drop"}
 
 
 ## Before the trial. "good" builds the story the office would, and prepares the witness and the cross-examination that matter most.

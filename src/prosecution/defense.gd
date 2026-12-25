@@ -8,12 +8,28 @@ var story := {}  # part -> claims it means to prove there
 var witnesses: Array = []  # {id, claims}. The defendant is kept apart.
 var notice := ""  # an alibi has to be announced before the trial
 var own: Array = []  # what the defendant would say
+var waits := false  # it can't yet choose between two versions, so it puts off its opening
 
 
 func _init(trial: RefCounted) -> void:
 	game = trial
+	_choose()
+
+
+## After the State has rested. It has heard everything by now, but it can only call people it has already named.
+func choose_again() -> void:
+	var named: Array = witnesses.map(func(info: Dictionary) -> String: return info["id"])
+	story = {}
+	witnesses = []
+	own = []
+	_choose(named)
+	waits = false
+
+
+func _choose(only: Variant = null) -> void:
 	var client: Dictionary = game.court["defense"][game.defendant]
 	var best := -99
+	var second := -99
 	for option: Dictionary in client["versions"]:
 		if not holds(option["if"]) or police_marks() < int(option.get("police", 0)):
 			continue
@@ -24,8 +40,12 @@ func _init(trial: RefCounted) -> void:
 			score -= int(option["minus"][id]) if known(id) else 0
 		score += police_marks() if option.has("police") else 0
 		if score > best:
+			second = best
 			best = score
 			version = option
+		else:
+			second = maxi(second, score)
+	waits = best - second <= int(game.rules["holds"])
 	for part: String in game.rules["order"]:
 		story[part] = []
 		for claim: Dictionary in version["parts"][part]["claims"]:
@@ -34,7 +54,7 @@ func _init(trial: RefCounted) -> void:
 				own.append(claim["id"])
 				break
 	for info: Dictionary in version["witnesses"]:
-		if holds(info.get("if", {})):
+		if holds(info.get("if", {})) and (only == null or info["id"] in only):
 			witnesses.append({"id": info["id"], "claims": info["claims"].duplicate()})
 			notice = info.get("alibi", "")
 			for id: String in info["claims"]:
@@ -44,7 +64,7 @@ func _init(trial: RefCounted) -> void:
 
 ## The defense knows what it was sent, what comes out in court, and what witnesses told it under oath. The scene photos always go to it.
 func known(id: String) -> bool:
-	return id in game.case_file and not game.pre.unsent.has(id) or game.pre.sworn.has(id)
+	return id in game.case_file and not game.pre.unsent.has(id) or game.pre.sworn.has(id) or game.heard.has(id)
 
 
 func police_marks() -> int:
@@ -138,9 +158,16 @@ func _police(found: Array, kind: String, rank: int, fill: Dictionary) -> void:
 	found.append({"id": "police:" + kind, "text": words["text"].format(fill), "answer": words["answer"], "rank": rank, "repair": [], "repaired": "", "mark": kind, "moment": words["moment"]})
 
 
-## How it closes: the parts of its story that still stand, best first.
+## How it closes: a promise the State didn't keep, and then the parts of its own story that still stand, best first.
 func closing() -> Array:
 	var told: Dictionary = game.minds.story(false)
+	var points := []
+	if not game.broken_promises.is_empty():
+		var part: String = game.broken_promises[0]
+		points.append({"part": part, "words": "\"%s\"" % game.rules["broken_line"].format({"what": game.rules["broken_word"][part]})})
 	var parts: Array = game.rules["order"].filter(func(part: String) -> bool: return told[part] > 0)
 	parts.sort_custom(func(a: String, b: String) -> bool: return told[a] > told[b] or told[a] == told[b] and a < b)
-	return parts.slice(0, int(game.rules["arguments"]))
+	for part: String in parts:
+		var best: Array = game.minds.strongest(false, part).filter(game.is_claim)
+		points.append({"part": part, "words": "\"%s\"" % (game.claim(best[0])["close"] if not best.is_empty() else version["parts"][part]["say"].trim_prefix("\"").trim_suffix("\""))})
+	return points.slice(0, int(game.rules["arguments"]))

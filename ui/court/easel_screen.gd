@@ -37,10 +37,17 @@ func _build() -> void:
 		hint = "You've called all the witnesses you may call."
 	add_child(Look.place(Look.box(Look.fitted(hint, 15, Vector2(560, 36), Look.TYPED, Look.INK, true), Look.PAPER, 8, 0), 290, 88, 580, 48))
 	_pad()
+	add_child(Look.place(Look.button("Drop the case", _drop, Look.PAPER, 16 / Look.text_scale), 886, 94, 130, 36))
 	match trial.stage:
 		"state": _witnesses()
 		"rebuttal": _rebuttal()
 		"closing": _arguments()
+
+
+## The jury has been sworn, so this is for good.
+func _drop() -> void:
+	var trial = host.trial
+	host.note("Drop the case?", "The jury has been sworn, so this is final. %s goes home, and can't be tried for this again." % trial.title_of(trial.defendant), [{"text": "Drop it", "call": host.send.bind({"type": "drop"})}])
 
 
 func _pad() -> void:
@@ -65,6 +72,8 @@ func _pad() -> void:
 func _ours(part: String) -> Control:
 	var trial = host.trial
 	var list := Look.column([Look.label("THE STATE", 11)], 5)
+	if part in trial.promises:
+		list.add_child(Look.wrapped("You promised: \"%s\"" % trial.pre.promise_line(part), 12))
 	var closing: bool = trial.stage == "closing"
 	var ids: Array = [] if closing else trial.plan[part].map(func(piece: Dictionary) -> String: return piece["card"])
 	for id: String in trial.heard:
@@ -86,7 +95,7 @@ func _ours(part: String) -> Control:
 func _theirs(part: String) -> Control:
 	var trial = host.trial
 	var list := Look.column([Look.label("THE DEFENSE", 11)], 5)
-	if part in trial.defense.promises():
+	if not trial.their_opening_waits and part in trial.defense.promises():
 		list.add_child(Look.wrapped("Promised: \"%s\"" % trial.defense.version["parts"][part]["say"], 12))
 	if trial.stage == "closing" and not trial.arguments.any(func(old: Dictionary) -> bool: return old["side"] == "theirs" and old["part"] == part):
 		list.add_child(Look.button("Answer this", func() -> void:

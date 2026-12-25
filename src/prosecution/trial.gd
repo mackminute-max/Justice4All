@@ -12,6 +12,7 @@ const Investigation := preload("res://src/investigation/investigation.gd")
 const Jury := preload("res://src/prosecution/jury.gd")
 const Pretrial := preload("res://src/prosecution/pretrial.gd")
 const RngStream := preload("res://src/core/rng_stream.gd")
+const Selection := preload("res://src/prosecution/selection.gd")
 
 const VERBS := ["ask", "pin", "confront", "small"]
 const LAB := "lab"
@@ -25,8 +26,9 @@ var defendant := ""
 var defense: Defense  # null until the file has gone to them
 var minds: Jury
 var pre: Pretrial
+var selection: Selection  # null until ten people are called in
 
-var stage := "handoff"  # handoff, charge, office, hearing, plea, openings, state, stand, cross, repair, recess, chambers, direct, theirs, rebuttal, closing, closings, deliberation, verdict, over
+var stage := "handoff"  # handoff, charge, office, hearing, plea, selection, openings, state, stand, cross, repair, recess, chambers, their_opening, direct, theirs, rebuttal, closing, closings, deliberation, verdict, split, over
 var charge := ""
 var filed := ""  # the charge at the start, in case the judge lowers it
 var case_file: Array[String] = []
@@ -71,16 +73,22 @@ var rested := false
 var recessed := false
 var rebutted := false
 var lacking := ""
+var chamber := {}  # what is being argued in chambers: {kind, from, said, judge, ruling, tone, then}. "then" is where the trial goes next.
+var let_through: Array = []  # parts of the charge the judge has let the jury decide, on thin proof
+var opened_late := false  # and has given it since
+var their_opening_waits := false  # the defense has put off its opening until its own case
 var arguments: Array = []  # {side, part, card}
 var argued_well: Array = []
 var broken_promises: Array = []
-var defense_closing: Array = []
+var their_broken: Array = []  # parts the defense promised, and never showed anybody
+var defense_closing: Array = []  # {part, words}
 var votes := {}
 var outcome := ""  # guilty, lesser, acquitted, hung, dismissed, mistrial, dropped, plea
+var split := ""  # hung or mistrial, when a case has been tried and nobody won it
 
 var log: Array[Dictionary] = []  # what just happened: {who, said, text, tag, tone}
 var face := ""  # what the second prosecutor noticed
-var moments: Array[Dictionary] = []  # {text, by}: how far each thing moved the jury
+var moments: Array[Dictionary] = []  # {text, by, card}: how far each thing moved the jury
 var links: Array[Dictionary] = []  # {good, text}: what the investigation did here
 var _caught_up := false  # the lab and Records have sent everything they still had
 var _moment := ""
@@ -137,14 +145,26 @@ func dispatch(command: Dictionary) -> String:
 	commands.append(command.duplicate(true))
 	var moved := _total() - leaned
 	if _moment != "" and moved != 0:
-		moments.append({"text": _moment, "by": moved})
+		moments.append({"text": _moment, "by": moved, "card": _behind(command)})
 	return ""
+
+
+## The thing in the Case File a moment was about, if there is one.
+func _behind(command: Dictionary) -> String:
+	for id: String in [command.get("with", ""), command.get("card", ""), command.get("subject", ""), command.get("claim", "")]:
+		if data["cards"].has(id):
+			return id
+	if not landed.is_empty() and command["type"] in ["allow", "object"] and not landed[-1].get("admits", []).is_empty():
+		return landed[-1]["admits"][0]
+	return claims_made[-1] if command["type"] == "allow" and not claims_made.is_empty() else ""
 
 
 func _apply(c: Dictionary) -> String:
 	if stage == "over":
 		return "the case is finished"
 	var done: Variant = pre.apply(c)
+	if done == null and selection != null:
+		done = selection.apply(c)
 	if done != null:
 		return done
 	match c["type"]:
@@ -160,6 +180,8 @@ func _apply(c: Dictionary) -> String:
 		"recess": return _recess(c)
 		"rest": return _rest()
 		"answer": return _answer_judge(c["card"])
+		"leave_chambers": return _leave_chambers()
+		"their_opening_done": return _their_opening_done()
 		"stand_up": return _stand_up(c["by"])
 		"rebut": return _rebut(c["claim"], c["card"], c["witness"])
 		"no_rebuttal": return _no_rebuttal()
@@ -649,7 +671,7 @@ func _best_for(id: String) -> String:
 	return inv.setup["detectives"][0] if info["kind"] in ["statement", "record", "evidence"] else ""
 
 
-## The first six people are always seated. Jury selection will replace this.
+## The quick way into court skips jury selection, and takes the first six people.
 func seat_jury(pick := false) -> void:
 	var dice := RngStream.new(int(inv.setup["seed"]) + commands.size(), "six:" + defendant + str(case_file.size()))
 	var pool: Array = rules["jurors"].duplicate()
@@ -673,9 +695,22 @@ func _begin(two: Array) -> String:
 	return ""
 
 
+## Ten people take their seats, and the lawyers get to know them a little.
+func call_the_panel() -> void:
+	log = []
+	selection = Selection.new(self)
+	stage = "selection"
+
+
+## What somebody in the jury box has said about themselves so far.
+func said_in_selection(id: String) -> Array:
+	return [] if selection == null else selection.answers.get(id, [])
+
+
 func _openings_done() -> String:
 	if stage != "openings":
 		return "not now"
+	their_opening_waits = defense.waits
 	stage = "state"
 	return ""
 
@@ -1016,13 +1051,43 @@ func _chat(said: String) -> void:
 ## Something the judge has kept out: a warning the first time, and no jury the second.
 func _raise_kept_out(id: String, said: String) -> String:
 	strikes += 1
-	if strikes > 1:
-		_note("judge", said, rules["judge"]["mistrial"], "The State caused a mistrial", "bad")
-		return end("mistrial")
-	trust -= 2
-	warnings += 1
-	_moment = "You raised something the judge had kept out"
-	_note("judge", said, rules["judge"]["kept_out"].format({"lawyer": lawyer()["short"], "why": kept_out[id]}), "The jury will wonder what it wasn't told", "bad")
+	var last := strikes > 1
+	if not last:
+		trust -= 2
+		warnings += 1
+		_moment = "You raised something the judge had kept out"
+	_says(by, said)
+	_says("lawyer", "Objection. May we be heard, Your Honor?")
+	_says("judge", rules["judge"]["chambers"], "The jury will wonder what it wasn't told", "bad")
+	_into_chambers("kept_out", "lawyer", "mistrial" if last else stage)
+	chamber["ruling"] = str(rules["chambers"]["kept_out"]["last" if last else "warning"]).format({"why": kept_out[id]})
+	chamber["tone"] = "bad"
+	return ""
+
+
+## An argument the jury shouldn't hear. Everybody goes to the judge's office, and `then` is where the trial picks up again.
+func _into_chambers(kind: String, from: String, then: String) -> void:
+	var words: Dictionary = rules["chambers"][kind]
+	var part: String = words.get("missing", {}).get(lacking, "")
+	chamber = {"kind": kind, "from": from, "said": str(words[from]).format({"part": part, "lawyer": lawyer()["short"]}), "judge": words.get("ask", ""), "ruling": "", "tone": "", "then": then}
+	stage = "chambers"
+
+
+func _leave_chambers() -> String:
+	if stage != "chambers" or chamber["ruling"] == "":
+		return "the judge isn't finished"
+	var then: String = chamber["then"]
+	if then != "dismissed":
+		log = []
+	chamber = {}
+	match then:
+		"dismissed": return end("dismissed")
+		"mistrial": return _nobody_won("mistrial")
+		"defense": _start_defense()
+		_:
+			stage = then
+			if witness != "":
+				_says("judge", rules["chambers"]["back"])
 	return ""
 
 
@@ -1127,6 +1192,10 @@ func _land() -> void:
 	_note("lawyer", ask["text"], ask["answer"], _told(told), "bad")
 	_read_faces()
 	_next_question()
+	if ask.has("hidden"):
+		_into_chambers("held", "lawyer", stage)
+		chamber["ruling"] = rules["chambers"]["held"]["judge"]
+		chamber["tone"] = "bad"
 
 
 func _next_question() -> void:
@@ -1285,8 +1354,8 @@ func _rest() -> String:
 	rested = true
 	lacking = _missing_part()
 	if lacking != "":
-		stage = "chambers"
-		_note("lawyer", "\"May we see you in chambers, Your Honor?\"", "\"The State has rested, and nobody has proved one thing. %s.\"" % rules["part_names"][lacking])
+		# If the defense misses it, the judge doesn't.
+		_into_chambers("proof", "judge" if lacking in lawyer().get("misses", []) else "lawyer", "")
 	else:
 		_start_defense()
 	return ""
@@ -1294,6 +1363,8 @@ func _rest() -> String:
 
 func _missing_part() -> String:
 	for part: String in rules["charges"][charge]["parts"]:
+		if part in let_through:
+			continue
 		if part == "identity":
 			if minds.tie() < int(rules["tie"]):
 				return part
@@ -1302,40 +1373,72 @@ func _missing_part() -> String:
 	return ""
 
 
+## Something the jury heard that comes close to proving a part, without anybody having said it.
+func _comes_close(part: String, id: String) -> bool:
+	if not heard.has(id):
+		return false
+	if part != "identity":
+		return id in court["inferred"].get(part, [])
+	return data["support"][defendant].any(func(entry: Dictionary) -> bool:
+		return entry["card"] == id and "exculpatory" not in entry["rel"] and entry["rel"].any(func(rel: String) -> bool: return rel in rules["tie_relations"]) and int(entry.get("lab" if heard[id].get("lab", false) else "seen", entry.get("seen", 0))) > 0)
+
+
 ## You may point to something the jury has heard. The judge has read the same record.
 func _answer_judge(id: String) -> String:
-	if stage != "chambers":
+	if stage != "chambers" or chamber["ruling"] != "":
 		return "nobody has asked"
 	if id != "" and not heard.has(id):
 		return "the jury hasn't heard that"
-	log = []
-	var info: Dictionary = rules["charges"][charge]
-	if lacking != "identity" and info.has("lighter"):
-		charge = info["lighter"]
+	var words: Dictionary = rules["chambers"]["proof"]
+	if id != "" and _comes_close(lacking, id):
+		let_through.append(lacking)
+		_moment = "The judge let the jury decide something you had barely proved"
+		var next := _missing_part()
+		if next == "":
+			chamber.merge({"ruling": words["thin"], "tone": "good", "then": "defense"}, true)
+			return ""
+		lacking = next
+	while lacking != "identity" and rules["charges"][charge].has("lighter"):
+		charge = rules["charges"][charge]["lighter"]
 		lacking = _missing_part()
 		if lacking == "":
 			_moment = "You charged more than you proved"
-			_note("judge", "", "\"I don't have it in the record, counsel. I'll let the jury have %s, and nothing heavier.\" Back in court, nobody tells the jury why." % rules["charges"][charge]["short"], "The charge is now %s" % rules["charges"][charge]["short"], "bad")
-			_start_defense(true)
+			chamber.merge({"ruling": str(words["less"]).format({"charge": rules["charges"][charge]["short"]}), "tone": "bad", "then": "defense"}, true)
 			return ""
-	_note("judge", "", "\"I've read it twice. You never proved it. The case is dismissed.\" Nobody at the defense table moves for a moment.", "The State never proved one part of the charge: %s" % rules["part_names"][lacking if lacking != "" else "identity"].to_lower(), "bad")
-	return end("dismissed")
+	chamber.merge({"ruling": words["gone"], "tone": "bad", "then": "dismissed"}, true)
+	# The wrap-up says which part it was.
+	_note("judge", "", "The State never proved one part of the charge: %s." % (rules["part_names"][lacking].left(1).to_lower() + rules["part_names"][lacking].substr(1)), "", "bad")
+	return ""
 
 
 # --- The defense's case ---
 
 
-func _start_defense(keep_log := false) -> void:
-	var before: Array[Dictionary] = []
-	if keep_log:
-		before = log
+## A defense that put off its opening has heard the State's whole case by now, and can still choose what to tell.
+func _start_defense() -> void:
+	attention = maxi(attention, int(rules["attention"]) / 2)
+	attention_before = attention
+	if their_opening_waits:
+		defense.choose_again()
+		stage = "their_opening"
+		return
+	_call_their_witnesses()
+
+
+func _their_opening_done() -> String:
+	if stage != "their_opening":
+		return "not now"
+	their_opening_waits = false
+	opened_late = true
+	_call_their_witnesses()
+	return ""
+
+
+func _call_their_witnesses() -> void:
 	defense_queue = defense.witnesses.duplicate(true)
 	if defense.client_testifies():
 		defense_queue.append({"id": defendant, "claims": defense.own.duplicate()})
-	attention = maxi(attention, int(rules["attention"]) / 2)
-	attention_before = attention
 	_next_defense_witness()
-	log = before + log
 
 
 func _next_defense_witness() -> String:
@@ -1581,14 +1684,22 @@ func _close() -> String:
 			argument["why"] = "It answered what the defense had said" if hit else "It didn't answer what the defense had said"
 		var moved := _total() - before
 		if moved != 0:
-			moments.append({"text": "In closing, you argued %s. %s" % [card(id)["title"].left(1).to_lower() + card(id)["title"].substr(1) if id != "" else "that the defense never proved its story", argument["why"]], "by": moved})
+			moments.append({"text": "In closing, you argued %s. %s" % [card(id)["title"].left(1).to_lower() + card(id)["title"].substr(1) if id != "" else "that the defense never proved its story", argument["why"]], "by": moved, "card": id})
 	var told: Dictionary = minds.story(true)
+	var theirs: Dictionary = minds.story(false)
 	broken_promises = promises.filter(func(part: String) -> bool: return told[part] < 2)
 	var kept := _total()
 	trust += -broken_promises.size() if not broken_promises.is_empty() else 1
 	trust = clampi(trust, -int(rules["trust"]), int(rules["trust"]))
 	if _total() != kept:
-		moments.append({"text": "You promised the jury something in your opening, and never delivered it" if not broken_promises.is_empty() else "You kept every promise in your opening", "by": _total() - kept})
+		moments.append({"text": "You promised the jury something in your opening, and never delivered it" if not broken_promises.is_empty() else "You kept every promise in your opening", "by": _total() - kept, "card": ""})
+	# The jury holds the other side to its promises too.
+	their_broken = defense.promises().filter(func(part: String) -> bool: return theirs[part] == 0)
+	if not their_broken.is_empty():
+		kept = _total()
+		trust = mini(trust + 1, int(rules["trust"]))
+		if _total() != kept:
+			moments.append({"text": "The defense promised the jury something in its opening, and never delivered it", "by": _total() - kept, "card": ""})
 	defense_closing = defense.closing()
 	stage = "closings"
 	return ""
@@ -1668,13 +1779,36 @@ func _hear_verdict() -> String:
 func _finish() -> String:
 	if stage != "verdict":
 		return "not now"
-	stage = "over"
+	return _nobody_won("hung") if outcome == "hung" else end(outcome)
+
+
+## Nobody won. There's one more round of plea talks, and the State can also let it go.
+func _nobody_won(how: String) -> String:
+	split = how
+	outcome = how
+	stage = "split"
+	witness = ""
+	log = []
+	pre.open_last_round()
 	return ""
+
+
+## How the first trial changes what both sides think they can win.
+func swing() -> int:
+	if split == "hung":
+		return int(rules["swing"]) * (_convicting("last") - jury.size() / 2)
+	return -int(rules["swing"]) if split == "mistrial" else 0
+
+
+func _convicting(vote: String) -> int:
+	return votes[vote].values().filter(func(value: int) -> bool: return value > 0).size()
 
 
 ## Once the jury is sworn, dropping the case is final.
 func _drop() -> String:
-	if stage not in ["state", "recess", "rebuttal", "closing"]:
+	if stage == "split":
+		return end(split)
+	if stage not in ["selection", "state", "recess", "rebuttal", "closing"]:
 		return "not now"
 	return end("dropped")
 
@@ -1686,9 +1820,25 @@ func end(result: String) -> String:
 	return ""
 
 
-## The guideline range for what was proved. What the victim says moves it within the range, if the jury also heard them in court.
+## The guideline range for what was proved. What the victim says moves it within the range, if the judge also heard them in court.
 func sentence() -> String:
 	return rules["charges"][charge]["sentence"][1 if court["victim"]["who"] in called else 0]
+
+
+## How the judge explains it.
+func sentencing_words() -> String:
+	var high: bool = court["victim"]["who"] in called
+	return "%s %s" % [str(rules["sentencing"]["high" if high else "low"]).format({"heard": court["victim"]["heard" if high else "unheard"], "range": rules["charges"][charge]["range"]}), sentence()]
+
+
+## How long they were out, from how far apart they started.
+func how_long() -> String:
+	return "longest" if votes["outcome"] == "hung" else "long" if divided() else "quick"
+
+
+## Jurors who ended up somewhere else than where they began.
+func turned() -> int:
+	return votes["first"].keys().filter(func(id: String) -> bool: return (votes["first"][id] > 0) != (votes["last"][id] > 0)).size()
 
 
 # --- The wrap-up ---
@@ -1715,11 +1865,30 @@ func believed(against: bool) -> Array:
 	return minds.strongest(against).slice(0, 3)
 
 
-## The case record. A later campaign can read it.
+func convicted() -> bool:
+	return outcome in ["guilty", "lesser", "plea"]
+
+
+## Things found or said that the jury was never allowed to weigh, because of how the police got them.
+func suppressed() -> Array:
+	return kept_out.keys().filter(func(id: String) -> bool: return not court["forbidden"].has(id) and kept_out[id] != rules["pretrial"]["words"]["never_sent"])
+
+
+## The case record. A later campaign can read it: how it ended, who was in it, and what each side of the office can count.
 func record() -> Dictionary:
-	return {"case": inv.setup["case"], "defendant": defendant, "filed": filed, "charge": charge, "outcome": outcome, "conviction": outcome in ["guilty", "lesser", "plea"], "deal": pre.deal.duplicate(), "prepared": pre.spent.duplicate(true),
-		"team": team.duplicate(), "called": called.duplicate(), "kept_out": kept_out.keys(), "votes": votes.get("last", {}).duplicate(), "links": links.duplicate(true),
+	var people := {}
+	for id: String in case_file:
+		if card(id)["kind"] == "person":
+			people[id] = "defendant" if id == defendant else "testified" if id in called or witnesses_of_theirs().has(id) else "in the file"
+	return {"case": inv.setup["case"], "number": data["number"], "defendant": defendant, "filed": filed, "charge": charge, "outcome": outcome, "conviction": convicted(), "split": split, "deal": pre.deal.duplicate(), "prepared": pre.spent.duplicate(true),
+		"sentence": pre.deal["sentence"] if outcome == "plea" else sentence() if outcome in ["guilty", "lesser"] else "",
+		"arrested": inv.ending["block"], "shifts": int(inv.ending["block"]) + 1, "detectives": inv.setup["detectives"].duplicate(), "people": people, "jury": jury.map(func(info: Dictionary) -> String: return info["id"]),
+		"team": team.duplicate(), "called": called.duplicate(), "kept_out": kept_out.keys(), "suppressed": suppressed(), "votes": votes.get("last", {}).duplicate(), "links": links.duplicate(true),
 		"lab_helped": minds.facts(true).values().any(func(fact: Dictionary) -> bool: return fact["cards"].any(is_item)) and outcome in ["guilty", "lesser"]}
+
+
+func witnesses_of_theirs() -> Array:
+	return [] if defense == null else defense.witnesses.map(func(info: Dictionary) -> String: return info["id"])
 
 
 func _note(who: String, said: String, text: String, tag := "", tone := "") -> void:

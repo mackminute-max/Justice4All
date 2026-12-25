@@ -61,60 +61,106 @@ static func openings(trial: Trial) -> Array:
 	var ours: Array = trial.promises.map(func(part: String) -> Dictionary: return {"words": trial.pre.promise_line(part), "who": trial.court["parts"][part]["name"]})
 	if ours.is_empty():
 		ours = [{"words": "I'm not going to promise you anything. I'm going to show you, and then you'll decide."}]
-	return [
+	var waits: bool = trial.their_opening_waits or trial.opened_late or trial.stage == "openings" and trial.defense.waits
+	var sworn: Array = trial.rules["selection"]["sworn"]
+	var pages := [
+		{"title": "The jury is sworn", "note": ", ".join(trial.jury.map(func(info: Dictionary) -> String: return info["name"])) + ".", "panels": [
+			{"moment": "court-jury-front", "see": "The front row of the jury box, right hands raised", "words": sworn[1]},
+			{"moment": "court-bench", "see": "The judge, looking over a pair of glasses at the jury", "who": trial.court["judge"], "words": sworn[0]}]},
 		{"title": "The State opens", "note": "%s tells the jury what they're going to hear. Whatever is promised here has to be proved." % trial.title_of(trial.team[0]),
-			"panels": _court("state", ours)},
-		{"title": "The defense opens", "note": "%s: %s" % [trial.lawyer()["name"], trial.defense.version["line"]],
-			"panels": _court("defense", trial.defense.promises().map(func(part: String) -> Dictionary: return _theirs(trial, part)))},
-	]
+			"panels": _court("state", ours)}]
+	if waits:
+		return pages + [{"title": "The defense waits", "note": "", "panels": [COURT["defense"][0].merged({"words": str(trial.rules["waits"][0]).format({"lawyer": trial.lawyer()["name"]})})]}]
+	return pages + _their_side(trial)
+
+
+## The defense's opening, when it has put it off until the State was done.
+static func their_opening(trial: Trial) -> Array:
+	var pages := _their_side(trial)
+	pages[0]["note"] = "%s %s" % [trial.rules["waits"][1], pages[0]["note"]]
+	return pages
+
+
+static func _their_side(trial: Trial) -> Array:
+	return [{"title": "The defense opens", "note": "%s: %s" % [trial.lawyer()["name"], trial.defense.version["line"]],
+		"panels": _court("defense", trial.defense.promises().map(func(part: String) -> Dictionary: return _theirs(trial, part)))}]
 
 
 ## What the player argued and what the defense argued. Whoever has the right to speak last is on the second page.
 static func closings(trial: Trial) -> Array:
 	var ours := {"title": "The State's closing argument", "note": "", "panels": _court("state_end", trial.arguments.map(func(argument: Dictionary) -> Dictionary:
 		return {"words": trial.argument_line(argument), "who": trial.court["parts"][argument["part"]]["name"]}))}
-	var parts: Array = trial.defense_closing
-	var theirs := {"title": "The defense's closing argument", "note": "%s stands up slowly, and doesn't use notes." % trial.lawyer()["name"], "panels": _court("defense_end", parts.map(func(part: String) -> Dictionary: return _theirs(trial, part)))}
-	if parts.is_empty():
+	var points: Array = trial.defense_closing
+	var theirs := {"title": "The defense's closing argument", "note": "%s stands up slowly, and doesn't use notes." % trial.lawyer()["name"], "panels": _court("defense_end", points.map(func(point: Dictionary) -> Dictionary: return {"words": point["words"], "who": "The defense: %s" % trial.court["parts"][point["part"]]["name"]}))}
+	if points.is_empty():
 		theirs["panels"] = [COURT["defense_end"][0].merged({"words": "\"The State has to prove it. My client doesn't have to prove a thing. Ask yourselves if they did.\""})]
 	if trial.state_speaks_last():
-		ours["note"] = "The defense called witnesses, so the State has the last word."
+		ours["note"] = "The defense put on evidence of its own, so the State has the last word."
 		return [theirs, ours]
-	theirs["note"] += " The defense called nobody but its own client, so it has the last word."
+	theirs["note"] += " The defense called nobody but its own client, if that, so it has the last word."
 	return [ours, theirs]
 
 
+## What can be heard through the door. The quotes come from what the jurors believe, and nobody says whose they are.
 static func deliberation(trial: Trial) -> Array:
 	var words: Dictionary = trial.rules["deliberation"]
 	var turn := trial.commands.size()
+	var last := []
+	var clock := trial.how_long()
+	if clock == "longest":
+		last.append({"moment": "jury-note", "see": "A folded note, going to the judge", "words": words["late"][1]})
+		last.append({"moment": "jury-room-late", "crop": [0.05, 0.1, 0.5, 0.5], "see": "Two people standing up, and four sitting down", "says": _bare(words["stuck"])})
+	elif trial.turned() > 0:
+		last.append({"moment": "jury-room-late", "crop": [0.4, 0.3, 0.5, 0.5], "see": "Somebody's hand, flat on the table", "says": _bare(words["turned"][1 if trial.turned() > 1 else 0])})
+	last.append({"moment": "mood-clock", "see": "The clock over the jury room door", "words": words["clock"][clock]})
 	var panels := [{"moment": "jury-room-early", "see": "The jury room. Six coffee cups, and nobody's hands on them", "words": words["early"][turn % 2]}]
-	for quote: Dictionary in trial.quotes().slice(0, 4):
-		panels.append({"moment": "jury-room-%s" % ("early" if panels.size() < 3 else "late"), "crop": [[0.05, 0.1, 0.5, 0.5], [0.4, 0.3, 0.5, 0.5], [0.2, 0.4, 0.5, 0.5], [0.5, 0.05, 0.45, 0.5]][panels.size() - 1],
-			"see": ["An ashtray, filling up", "A pencil, and a yellow pad with a line down the middle", "The clock over the door", "A cold cup of coffee"][panels.size() - 1], "says": str(quote["text"]).trim_prefix("\"").trim_suffix("\"")})
-	panels.append({"moment": "jury-note" if trial.divided() else "jury-room-late", "see": "A folded note, going to the judge", "words": words["late"][turn % 2] if trial.divided() else "It doesn't take them long."})
-	return [{"title": "The jury is out", "note": "", "panels": panels}]
+	for quote: Dictionary in trial.quotes().slice(0, 5 - last.size()):
+		var i := panels.size() - 1
+		panels.append({"moment": "jury-room-%s" % ("early" if panels.size() < 3 or clock == "quick" else "late"), "crop": [[0.05, 0.1, 0.5, 0.5], [0.4, 0.3, 0.5, 0.5], [0.2, 0.4, 0.5, 0.5], [0.5, 0.05, 0.45, 0.5]][i],
+			"see": ["An ashtray, filling up", "A pencil, and a yellow pad with a line down the middle", "A cold cup of coffee", "An open window, and a curtain that isn't moving"][i], "says": _bare(quote["text"])})
+	return [{"title": "The jury is out", "note": "", "panels": panels + last}]
+
+
+## Words for a balloon, without their quotation marks. Anything that says who is speaking goes in a caption instead.
+static func _bare(text: String) -> String:
+	var parts := text.split("\"")
+	return " ".join([parts[1], parts[3]] if parts.size() > 4 else [parts[1]] if parts.size() > 2 else [text])
 
 
 static func verdict(trial: Trial) -> Array:
 	var who := trial.title_of(trial.defendant)
-	var panels := [{"moment": "verdict-paper", "see": "A folded sheet of paper in the clerk's hand", "words": "\"In the case of the State of Florida against %s, on the charge of %s...\"" % [who, trial.rules["charges"][trial.filed if trial.charge != trial.filed and trial.outcome != "lesser" else _charged(trial)]["short"]]}]
-	var words: Dictionary = trial.court["victim"]["words"]
-	var victim := {"person": [trial.court["victim"]["art"], "calm"], "see": trial.title_of(trial.court["victim"]["who"]), "who": trial.title_of(trial.court["victim"]["who"])}
+	var panels := [{"moment": "verdict-paper", "see": "A folded sheet of paper in the clerk's hand", "words": "\"In the case of the State of Florida against %s, on the charge of %s...\"" % [who, trial.rules["charges"][_charged(trial)]["short"]]}]
 	match trial.outcome:
-		"guilty":
-			panels.append({"moment": "verdict-chair", "see": "An empty chair at the defense table, pushed back", "says": "We find the defendant guilty."})
-			panels.append(victim.merged({"words": "\n".join(words["guilty"])}))
-			panels.append({"moment": "sentence-lectern", "see": "The judge's hands on a closed file", "who": trial.court["judge"], "words": "\"%s\"" % trial.sentence()})
-		"lesser":
-			panels.append({"moment": "verdict-chair", "see": "An empty chair at the defense table, pushed back", "says": "Not guilty as charged. We find the defendant guilty of %s." % trial.rules["charges"][trial.charge]["short"]})
-			panels.append(victim.merged({"words": "\n".join(words["lesser"])}))
-			panels.append({"moment": "sentence-lectern", "see": "The judge's hands on a closed file", "who": trial.court["judge"], "words": "\"%s\"" % trial.sentence()})
+		"guilty", "lesser":
+			panels.append({"moment": "verdict-chair", "see": "An empty chair at the defense table, pushed back", "says": "We find the defendant guilty." if trial.outcome == "guilty" else "Not guilty as charged. We find the defendant guilty of %s." % trial.rules["charges"][trial.charge]["short"]})
+			return [{"title": "The verdict", "note": "", "panels": panels}, sentencing(trial)]
 		"acquitted":
 			panels.append({"moment": "verdict-chair", "see": "An empty chair at the defense table, pushed back", "says": "We find the defendant not guilty."})
 			panels.append({"moment": "court-doors", "see": "The courtroom doors, swinging shut", "words": "%s walks out past the benches. Nobody tries to stop him." % who})
 		_:
-			panels.append({"moment": "jury-note", "see": "A note on lined paper. 'We can't all agree.'", "words": "The jury can't agree. The judge asks them once more, then thanks them and sends them home."})
+			panels = [{"moment": "jury-note", "see": "A note on lined paper. 'We can't all agree.'", "words": "The judge reads the note, and asks them to try once more."},
+				{"moment": "court-jury-back", "see": "The back row of the jury box. Nobody is looking at anybody", "words": "An hour later there's another note. It says the same thing."},
+				{"moment": "court-bench", "see": "The judge, folding the note in half", "who": trial.court["judge"], "words": "\"You've done what I asked of you. Thank you. You can go home.\""}]
 	return [{"title": "The verdict", "note": "", "panels": panels}]
+
+
+## The victim speaks, and then the judge gives the sentence. The State had its say when it filed the charge.
+static func sentencing(trial: Trial) -> Dictionary:
+	var victim: Dictionary = trial.court["victim"]
+	var name_: String = trial.title_of(victim["who"])
+	var words: Array = victim["words"][trial.outcome]
+	return {"title": "The sentence", "note": "Some weeks later, in the same room.", "panels": [
+		{"person": [victim["art"], "calm"], "see": name_, "who": name_, "words": words[0]},
+		{"moment": "court-gallery", "see": "The public benches, half empty", "who": name_, "words": words[1]},
+		{"moment": "sentence-lectern", "see": "The judge's hands on a closed file", "who": trial.court["judge"], "words": "\"%s\"" % trial.sentencing_words()}]}
+
+
+## The last picture of the case: where it began, by daylight.
+static func last_look(trial: Trial) -> Array:
+	var first: Dictionary = trial.data["intro"][0].duplicate()
+	first["see"] = "%s, by daylight" % first["see"].get_slice(",", 0)
+	first["words"] = trial.court["last_look"]
+	return [{"title": trial.court["title"], "note": "", "panels": [first]}]
 
 
 static func _charged(trial: Trial) -> String:

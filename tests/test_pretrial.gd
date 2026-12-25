@@ -187,7 +187,7 @@ func test_pretrial_motions() -> void:
 	_do(plain, [{"type": "hearing_done"}])
 	ok(plain.dispatch({"type": "ready_cross", "witness": "denny"}) != "", "there's no more preparation")
 	_do(plain, [{"type": "place", "card": "s_nora_robbery", "part": "crime", "witness": "nora"}, {"type": "promise", "part": "crime"}, {"type": "go"}])
-	equal(plain.stage, "openings", "and then the trial")
+	equal(plain.stage, "selection", "and then the trial")
 
 
 func test_pretrial_searches() -> void:
@@ -206,7 +206,10 @@ func test_pretrial_what_was_held_back() -> void:
 	ok(trial.note("i_skates").contains("Held back") and trial.court["defense"].has("denny"), "it's marked")
 	if not trial.pre.motions.is_empty():
 		_do(trial, [{"type": "hearing"}, {"type": "hearing_done"}])
-	_do(trial, [{"type": "go"}, {"type": "openings_done"}])
+	_do(trial, [{"type": "go"}])
+	while trial.stage == "selection":
+		_do(trial, [{"type": "accept_jury"}])
+	_do(trial, [{"type": "openings_done"}])
 	ok(trial.kept_out.has("i_skates") and trial.kept_out.has("s_nora_keys"), "the State can't use what it never sent")
 	var by: String = trial.inv.setup["detectives"][0]
 	_do(trial, [{"type": "call", "witness": by, "by": "cole"}, {"type": "pass"}])

@@ -15,7 +15,7 @@ Everything between the arrest and the first witness: who tries the case, the cha
 
 ## Stages
 
-`handoff`, `charge`, `office`, then `hearing` if the defense has filed a motion, then `office` once more, then `openings`. A plea goes to `plea` and ends the case. The `begin` command skips all of it and lets the office decide, which is what the "Straight to court" button does.
+`handoff`, `charge`, `office`, then `hearing` if the defense has filed a motion, then `office` once more, then jury selection. A plea goes to `plea` and ends the case. The `begin` command skips all of it and lets the office decide, which is what the "Straight to court" button does.
 
 ## Rules worth knowing
 
@@ -27,6 +27,7 @@ Everything between the arrest and the first witness: who tries the case, the cha
 - The defense knows what it was sent, what witnesses say under oath, and what comes out in court. It picks its version from that. What was held back can't be used, and if it helps the defendant it comes out when somebody who knows about it testifies.
 - Depositions happen whether or not the player sits in. The questions fit the defense's version, and nobody says so.
 - An offer is weighed against how the file looks to the defense, which includes only what it was sent. `accepts` pairs a file's strength with the heaviest offer the defendant would take. Three offers, and one more after a deposition, a lab result or a ruling. A very generous first offer makes them hold out for more.
+- After a hung jury or a mistrial they hear one more offer. How the jury split counts, and if they name a figure the State can take that or leave it.
 - The judge won't go to the low end when the charge has come down two steps, and says so before the offer is made. The defendant can then take the plea back.
 - A search is judged by what was true and known when it was sworn. An answer to the motion makes the judge easier to convince.
 - Nothing is random, and nothing here reads what really happened.
