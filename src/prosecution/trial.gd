@@ -677,9 +677,7 @@ func _say(verb: String, id: String, with: String) -> String:
 		return problem
 	log = []
 	var said := line(verb, id, with)
-	var key := "%s:%s:%s:%s" % [witness, verb, "" if verb == "small" else id, with]
-	if is_claim(id) and verb == "pin":
-		key += str(outs.get(id, 0))
+	var key := _key(verb, id, with)
 	nerves_before[witness] = nerves[witness]
 	attention_before = attention
 	if asked.has(key) and not (changed.has(witness) and changed[witness] == id):
@@ -709,6 +707,24 @@ func _say(verb: String, id: String, with: String) -> String:
 	if nerves[witness] <= 0:
 		_note("judge", "", rules["judge"]["step_down"])
 	return ""
+
+
+func _key(verb: String, id: String, with: String) -> String:
+	var key := "%s:%s:%s:%s" % [witness, verb, "" if verb == "small" else id, with]
+	return key + str(outs.get(id, 0)) if is_claim(id) and verb == "pin" else key
+
+
+## Whether these exact words have been said to this witness.
+func already(verb: String, id: String, with := "") -> bool:
+	return asked.has(_key(verb, id, with)) and not (changed.has(witness) and changed[witness] == id)
+
+
+func repair_line(id: String) -> String:
+	return "One more question, about %s. What should the jury know?" % (about(id) if card(id)["kind"] == "statement" else "this. " + card(id)["title"])
+
+
+func rebuttal_line(id: String) -> String:
+	return "The defense told this jury that %s. What can you tell them?" % claim(id)["short"]
 
 
 func _spend(cost: int) -> void:
@@ -1032,7 +1048,7 @@ func _repair(id: String) -> String:
 		_note(witness, "", "\"Nothing further.\"")
 		_witness_leaves()
 		return ""
-	var said := "One more question. %s." % subject_name(id)
+	var said := repair_line(id)
 	for ask: Dictionary in landed:
 		if id not in ask["repair"]:
 			continue
@@ -1342,7 +1358,7 @@ func _rebut(id: String, with: String, who: String) -> String:
 	rebutted = true
 	witness = who
 	_hear(with, {"lab": who == LAB or not is_item(with)})
-	var said := "The defense told this jury that %s. What can you tell them?" % claim(id)["short"]
+	var said := rebuttal_line(id)
 	if with in claim(id)["breaks"]["cards"]:
 		broken[id] = "rebuttal"
 		_moment = "Your rebuttal witness broke the defense's story: %s" % claim(id)["short"]
@@ -1585,7 +1601,7 @@ func record() -> Dictionary:
 
 
 func _note(who: String, said: String, text: String, tag := "", tone := "") -> void:
-	log.append({"who": who, "said": said, "text": text, "tag": tag, "tone": tone})
+	log.append({"who": who, "from": "lawyer" if who == "lawyer" or stage in ["cross", "direct"] else by, "said": said, "text": text, "tag": tag, "tone": tone})
 
 
 func _link(good: bool, text: String) -> void:

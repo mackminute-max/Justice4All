@@ -115,7 +115,6 @@ static func dress(node: Button, fill: Color, shadow := 4.0, padding := 11.0) -> 
 	var focus: StyleBox = PaperBox.make(fill)
 	focus.ring = true
 	node.add_theme_stylebox_override("focus", focus)
-	node.draw.connect(func() -> void: node.z_index = 0)
 
 
 ## A whole piece of paper that can be pressed.
@@ -138,6 +137,7 @@ static func card(content: Control, action: Callable, fill := PAPER, padding := 9
 static func column(children: Array = [], gap := 8) -> VBoxContainer:
 	var node := VBoxContainer.new()
 	node.add_theme_constant_override("separation", gap)
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for child: Control in children:
 		node.add_child(child)
@@ -176,6 +176,17 @@ static func place(node: Control, x: float, y: float, w := -1.0, h := -1.0) -> Co
 		node.custom_minimum_size = Vector2(w, maxf(h, 0))
 		node.size = Vector2(w, maxf(h, 0))
 	return node
+
+
+## Gives something the keyboard once the screen it's on is really showing.
+static func focus(node: Control) -> void:
+	if Engine.get_main_loop() is not SceneTree:
+		return
+	var id := node.get_instance_id()
+	(Engine.get_main_loop() as SceneTree).process_frame.connect(func() -> void:
+		var found := instance_from_id(id) as Control
+		if found != null and found.is_visible_in_tree() and found.get_focus_mode_with_override() != Control.FOCUS_NONE:
+			found.grab_focus(), CONNECT_ONE_SHOT)
 
 
 static func line() -> ColorRect:
@@ -372,6 +383,8 @@ static func portrait(id: String, expression: String, name_: String, area: Vector
 	var frame := box(null, PAPER, 0, 4 if area.x >= 70 else 0)
 	frame.custom_minimum_size = area
 	frame.size = area
+	frame.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var inside := Control.new()
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE

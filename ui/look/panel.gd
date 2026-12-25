@@ -1,0 +1,86 @@
+extends RefCounted
+## Draws one comic panel from a line of data. Nothing about a panel is written in code.
+##
+## {room | mood | moment: a picture's name, crop: [x, y, width, height] from 0 to 1, figure: a silhouette's pose, at: [x, height] from 0 to 1,
+##  prop: a thing shown large, color: a flat color for a panel with no picture, see: what the picture is meant to show,
+##  person: [id, expression] for a portrait, words: a caption, says: somebody's own words, who: whose version it is}
+
+const Look := preload("res://ui/look/look.gd")
+
+
+static func make(spec: Dictionary, area: Vector2) -> Control:
+	var frame := Look.box(null, Look.INK, 0, 0)
+	frame.custom_minimum_size = area
+	frame.size = area
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var inside := Control.new()
+	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(inside)
+	inside.add_child(Look.place(_scene(spec, area - Vector2(8, 8)), 4, 4))
+	if spec.get("who", "") != "":
+		var tag := Look.box(Look.title(spec["who"], 16), Look.PAPER, 7, 0, 3)
+		inside.add_child(Look.place(tag, 0, 0))
+	var said: String = spec.get("says", spec.get("words", ""))
+	if said != "":
+		_words(inside, said, spec.has("says"), area)
+	return frame
+
+
+static func _scene(spec: Dictionary, area: Vector2) -> Control:
+	if spec.has("person"):
+		var face: Texture2D = Look.texture("res://art/people/%s_%s.png" % spec["person"])
+		return Look.picture(face, spec.get("see", ""), area, Rect2(0, 0, 1, 0.8))
+	var folder := "rooms" if spec.has("room") else "panels"
+	var picture := Look.texture("res://art/%s/%s.png" % [folder, spec.get("room", spec.get("mood", spec.get("moment", "")))])
+	var figure := Look.texture("res://art/figures/%s.png" % spec["figure"]) if spec.has("figure") else null
+	var prop := Look.texture("res://art/props/%s.png" % spec["prop"]) if spec.has("prop") else null
+	# A flat color can stand behind a figure or a thing. Otherwise the panel waits for its picture.
+	if picture == null and figure == null and prop == null:
+		return Look.picture(null, spec.get("see", ""), area)
+	var node: Control
+	if picture != null:
+		var crop: Array = spec.get("crop", [0, 0, 1, 1])
+		node = Look.picture(picture, "", area, Rect2(crop[0], crop[1], crop[2], crop[3]))
+	else:
+		node = Control.new()
+		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var flat := ColorRect.new()
+		flat.color = Color(spec.get("color", "FFFBF0"))
+		flat.size = area
+		node.add_child(flat)
+	node.clip_contents = true
+	node.size = area
+	if figure != null:
+		var at: Array = spec.get("at", [0.5, 0.86])
+		var tall: float = area.y * at[1]
+		var wide := figure.get_width() * tall / figure.get_height()
+		node.add_child(_piece(figure, Rect2(area.x * at[0] - wide / 2, area.y - tall, wide, tall)))
+	if prop != null:
+		var scale_ := minf(area.x * 0.7 / prop.get_width(), area.y * 0.6 / prop.get_height())
+		var big := prop.get_size() * scale_
+		node.add_child(_piece(prop, Rect2((area - big) / 2, big)))
+	return node
+
+
+static func _piece(image: Texture2D, where: Rect2) -> TextureRect:
+	var node := TextureRect.new()
+	node.texture = image
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.position = where.position
+	node.size = where.size
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return node
+
+
+## Captions sit in a square corner box. Somebody's own words get a balloon with a tail.
+static func _words(inside: Control, said: String, spoken: bool, area: Vector2) -> void:
+	var wide := minf(area.x - 28, 460)
+	var tallest := area.y * 0.55
+	var points := 16.0
+	if spoken:
+		var balloon := Look.balloon(said, wide, Vector2(0, 1), points, tallest)
+		inside.add_child(Look.place(balloon, area.x - wide - 14, area.y - balloon.size.y - 40))
+		return
+	var tall := minf(Look.measure(said, points, wide - 24).y + 4, tallest)
+	var strip := Look.box(Look.fitted(said, points, Vector2(wide - 24, tall)), Look.PAPER, 12, 0, 3)
+	inside.add_child(Look.place(strip, area.x - wide - 6, area.y - tall - 23))

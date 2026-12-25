@@ -456,12 +456,12 @@
    "moment": "A false claim from an interview was read to the jury"
   },
   "sworn": {
-   "text": "You swore to a judge that {card} showed \"{rel}\". It doesn't say that, does it?",
+   "text": "Your affidavit told a judge that the {card} showed this: {rel}. It doesn't show that, does it?",
    "answer": "\"That's how I read it then.\"",
    "moment": "Something overstated in an affidavit came back in court"
   },
   "left_out": {
-   "text": "You knew about this when you swore out your affidavit: {card}. Where is it in the affidavit?",
+   "text": "You knew this when you swore out your affidavit. \"{card}.\" Where is it in the affidavit?",
    "answer": "\"It isn't in there.\"",
    "moment": "Something left out of an affidavit came back in court"
   },
