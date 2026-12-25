@@ -44,7 +44,7 @@ func play(pages: Array, last: String, after: Callable) -> void:
 
 
 ## A comic page over the screen, to look at again.
-func replay(pages: Array, last: String) -> void:
+func replay(pages: Array, last: String, after := close_sheet) -> void:
 	var page := ComicPage.new(pages, last)
-	page.finished.connect(close_sheet)
+	page.finished.connect(after)
 	open_sheet(page)

@@ -1,0 +1,85 @@
+extends Control
+## The end of the investigation, in three pages: how it ended, what was left at the scene, and what goes to court with the file.
+## It never says if the arrest was right.
+
+const Affidavit := preload("res://src/investigation/affidavit.gd")
+const Look := preload("res://ui/look/look.gd")
+
+var host: Control
+var inv: RefCounted
+
+
+func _init(on: Control) -> void:
+	host = on
+	inv = host.inv
+
+
+func _ready() -> void:
+	_build()
+
+
+func _build() -> void:
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	var who: String = inv.ending["arrested"]
+	add_child(Look.backdrop("res://art/rooms/district_night.png", ""))
+	add_child(Look.title_card("Arrested" if who != "" else "Unsolved", "Robbery Division", host.when()))
+	if who != "":
+		host.signs(self, "Go to court", func() -> void: host.to_court.emit(inv), "next")
+	else:
+		host.signs(self, "Back to the start", host.left.emit, "next")
+	var one := _page("%s is under arrest" % host.title_of(who) if who != "" else "Nobody charged", 0)
+	if who == "":
+		_lines(one, [inv.data["closed_text"]])
+	else:
+		var last: Dictionary = inv.submitted.back()
+		one.add_child(Look.wrapped("%s: %s" % [inv.rules["decisions"]["da"], " ".join(last["words"])], 15))
+		one.add_child(Look.title("What you swore to", 21))
+		_lines(one, last["draft"]["lines"].filter(func(line: Dictionary) -> bool: return line["in"]).map(func(line: Dictionary) -> String: return Affidavit.sentence(inv, last["draft"]["subject"], line)))
+		one.add_child(Look.wrapped("Nobody has told you if you're right.", 15))
+	var two := _page("Left at the scene", 1)
+	two.add_child(Look.wrapped("It's in the photos, for you and for the defense.", 14))
+	two.add_child(Look.row([Look.button("Scene photos", func() -> void: host.open_sheet(host.PhotoSheet.new(host, host.close_sheet)), Look.TEAL, 19)]))
+	for area: String in inv.data["scene"]["areas"]:
+		var left: Array = inv.missed().filter(func(id: String) -> bool: return inv.data["items"][id]["area"] == area and id in inv.visible_items())
+		if not left.is_empty():
+			two.add_child(Look.title(inv.data["scene"]["areas"][area]["name"], 21))
+			_lines(two, left.map(func(id: String) -> String: return "%s%s" % [host.title_of(id), "" if id in inv.looked else ". Nobody looked at it closely"]))
+	var three := _page("What goes with the file", 2)
+	_court(three)
+
+
+func _court(page: VBoxContainer) -> void:
+	var court: Dictionary = inv.court
+	var statement := func(id: String) -> bool: return inv.card(id)["kind"] == "statement"
+	var sworn := {}
+	for over: Dictionary in court["overstated"]:
+		sworn["%s, as \"%s\"" % [host.title_of(over["card"]), inv.rules["relations"][over["rel"]]["name"].to_lower()]] = true
+	var groups := [
+		["On the witness list", court["witnesses"].map(host.title_of)],
+		["Threats", court["threats"].map(func(t: Dictionary) -> String:
+			var got: Array = t["gave"].filter(statement).map(host.title_of)
+			return "%s leaned on %s%s" % [host.title_of(t["by"]), host.title_of(t["person"]), "" if got.is_empty() else ", and got: %s" % ", ".join(got)])],
+		["Bluffs", court["bluffs"].map(func(b: Dictionary) -> String: return "%s to %s: \"%s\" %s" % [host.title_of(b["by"]), host.title_of(b["person"]), str(b["said"]).replace("\"", "'"), "Nobody ever found out if it was true." if b["true"] == null else "It turned out to be true." if b["true"] else "It wasn't true."])],
+		["Sworn, and not backed up", sworn.keys()],
+		["Exculpatory, and left out", court["left_out"].map(host.title_of)],
+		["Statements that changed", inv.replaced.keys().map(func(id: String) -> String: return "%s: \"%s\" became \"%s\"" % [host.title_of(inv.card(id)["by"]), inv.card(id)["text"], inv.card(inv.replaced[id])["text"]])],
+	]
+	for group: Array in groups:
+		if not group[1].is_empty():
+			page.add_child(Look.title(group[0], 21))
+			_lines(page, group[1])
+	if page.get_child_count() == 2:
+		page.add_child(Look.wrapped("Nothing the defense could use, and nobody to call.", 15))
+
+
+func _page(title: String, index: int) -> VBoxContainer:
+	var page := Look.column([Look.wrapped(title.to_upper(), 30, Look.TITLE), Look.line()], 9)
+	add_child(Look.place(Look.box(Look.scroll(page), Look.PAPER, 14), 16 + index * 418, 146, 408, 556))
+	return page
+
+
+func _lines(page: VBoxContainer, texts: Array) -> void:
+	for text: String in texts:
+		page.add_child(Look.wrapped(text if text.right(1) in [".", "?", "\""] else text + ".", 14.5))

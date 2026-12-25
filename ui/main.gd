@@ -9,6 +9,7 @@ const EndScreen := preload("res://ui/inquiry/end_screen.gd")
 const FieldScreen := preload("res://ui/field_screen.gd")
 const Inquiry := preload("res://src/inquiry/inquiry.gd")
 const InvestigationHost := preload("res://ui/investigation/host.gd")
+const CaseHost := preload("res://ui/case/host.gd")
 const CourtHost := preload("res://ui/court/host.gd")
 const Kit := preload("res://ui/kit.gd")
 const OfficeScreen := preload("res://ui/inquiry/office_screen.gd")
@@ -153,7 +154,27 @@ func show_investigation() -> void:
 	_show(InvestigationHost.new(self))
 
 
-## The rebuilt game. For now that's one day in court, from a finished investigation.
+## The rebuilt game: the Starlite robbery from the crime to the arrest, and then straight into court.
+func start_case() -> void:
+	_case().start()
+
+
+func resume_case() -> void:
+	if not _case().resume():
+		show_title()
+
+
+func _case() -> CaseHost:
+	inquiry = null
+	run = null
+	var case := CaseHost.new()
+	case.left.connect(show_title)
+	case.to_court.connect(func(investigation: RefCounted) -> void: _court().take(investigation))
+	_show(case)
+	return case
+
+
+## The courtroom on its own, from one of the finished investigations.
 func start_court(file: int) -> void:
 	_court().start(file)
 

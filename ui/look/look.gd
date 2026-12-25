@@ -275,6 +275,13 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 			stroke.call([[3, 3], [16, 3], [21, 8], [21, 21], [3, 21], [3, 3]])
 			stroke.call([[12, 8], [12, 14]])
 			on.draw_circle(Vector2(12, 17.5) * k, 1.6 * k, color)
+		"bluff":
+			stroke.call([[3, 6], [12, 6], [12, 21], [3, 21], [3, 6]])
+			stroke.call([[12, 8], [12, 3], [21, 3], [21, 18], [12, 18]])
+		"intimidate":
+			stroke.call([[12, 3], [22, 21], [2, 21], [12, 3]])
+			stroke.call([[12, 9], [12, 14.5]])
+			on.draw_circle(Vector2(12, 17.8) * k, 1.5 * k, color)
 		"small":
 			stroke.call([[4, 8], [4, 19], [16, 19], [16, 8], [4, 8]])
 			stroke.call([[16, 10], [21, 10], [21, 16], [16, 16]])
@@ -396,7 +403,7 @@ static func portrait(id: String, expression: String, name_: String, area: Vector
 	var image := texture("res://art/people/%s_%s.png" % [id, expression])
 	if image == null:
 		image = texture("res://art/people/%s_calm.png" % id)
-	var missing := "%s\n%s" % [name_, expression] if area.x >= 70 else "".join(Array(name_.split(" ")).map(func(part: String) -> String: return part.left(1)))
+	var missing := "%s\n%s" % [name_, expression] if area.x >= 110 else name_ if area.x >= 70 else "".join(Array(name_.split(" ")).map(func(part: String) -> String: return part.left(1)))
 	var frame := box(null, PAPER, 0, 4 if area.x >= 70 else 0)
 	frame.custom_minimum_size = area
 	frame.size = area

@@ -3,6 +3,7 @@ extends "res://ui/look/stage.gd"
 
 var _main: Control
 var _host := preload("res://ui/court/host.gd")
+var _case := preload("res://ui/case/host.gd")
 
 
 func _init(main: Control) -> void:
@@ -20,19 +21,20 @@ func _front() -> void:
 	page.add_child(Look.backdrop("res://art/rooms/district_day.png", "The squad room"))
 	page.add_child(Look.place(Look.box(null, Look.PAPER, 0), 60, 60, 470, 132))
 	page.add_child(Look.place(Look.title("Dade '84", 92 / Look.text_scale), 84, 62))
-	var saved: bool = _host.new().has_save()
 	var first: Button
-	var y := 236.0
-	var choices := [["Courtroom test", "One day in court on the Starlite robbery, in the new design.", _files, Look.CORAL],
-		["The investigation", "The Starlite robbery from the report to the arrest. This is the last build, and it's being rebuilt next.", _main.show_investigation, Look.PAPER],
-		["Case generator", "A development tool.", _main.show_casegen, Look.PAPER]]
-	if saved:
-		choices.push_front(["Back to court", "Go on with the trial you were in.", _main.resume_court, Look.CORAL])
-		choices[1][3] = Look.PAPER
+	var y := 214.0
+	var choices := []
+	if _case.new().has_save():
+		choices.append(["Back to the case", "Go on where you left the investigation.", _main.resume_case])
+	if _host.new().has_save():
+		choices.append(["Back to court", "Go on with the trial you were in.", _main.resume_court])
+	choices.append_array([["The Starlite robbery", "From the crime to the arrest, and then to court.", _main.start_case],
+		["Courtroom test", "One day in court, from an investigation somebody else has finished.", _files],
+		["Case generator", "A development tool.", _main.show_casegen]])
 	for choice: Array in choices:
-		var card := Look.card(Look.column([Look.title(choice[0], 28), Look.wrapped(choice[1], 14)], 3), choice[2], choice[3], 14)
-		page.add_child(Look.place(card, 60, y, 470, 96))
-		y += 112
+		var card := Look.card(Look.column([Look.title(choice[0], 28), Look.wrapped(choice[1], 14)], 3), choice[2], Look.CORAL if first == null else Look.PAPER, 12)
+		page.add_child(Look.place(card, 60, y, 470, 84))
+		y += 96
 		if first == null:
 			first = card
 	show_screen(page)

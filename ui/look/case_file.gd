@@ -18,6 +18,8 @@ var mark: Callable
 var actions: Callable
 var left: Control
 var left_title := ""
+var words: Callable  # (id, text) -> a Control, where names in the text can be opened
+var opened: Callable  # told which page is showing
 var extra: Array = []  # buttons under the list: {text, call}
 var empty := "There's nothing here yet."
 var close_text := "Close"
@@ -96,6 +98,8 @@ func _folder() -> void:
 	if _open == "":
 		add_child(Look.place(Look.fitted(empty, 16, Vector2(320, 200)), 692, 150))
 		return
+	if opened.is_valid():
+		opened.call(_open)
 	var info: Dictionary = entry.call(_open)
 	var page := Look.column([], 8)
 	page.add_child(Look.label("CASE FILE / %s" % info["kicker"].to_upper(), 11.5))
@@ -106,13 +110,13 @@ func _folder() -> void:
 	page.add_child(head)
 	if not info.get("panel", {}).is_empty():
 		page.add_child(Panel_.make(info["panel"], Vector2(331, 170)))
-	page.add_child(Look.wrapped(info["text"], 15))
+	page.add_child(words.call(_open, info["text"]) if words.is_valid() else Look.wrapped(info["text"], 15))
 	for note: String in info.get("notes", []):
 		if note != "":
 			page.add_child(Look.line())
 			page.add_child(Look.wrapped(note, 13.5))
 	for action: Dictionary in actions.call(_open):
-		var button := Look.button(action["text"], action["call"], action.get("fill", Look.TEAL), 20)
+		var button := Look.button(action["text"], action.get("call", func() -> void: pass), action.get("fill", Look.PAPER), 20)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.disabled = action.get("why", "") != ""

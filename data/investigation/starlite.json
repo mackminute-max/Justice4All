@@ -548,7 +548,7 @@
   {"mood": "starlite-skates", "see": "A long row of rental skates, lined up on a shelf", "words": "Sixty-one pairs of rental skates went back on the shelf."},
   {"mood": "starlite-mirror-ball", "see": "A mirror ball, very close", "words": "Nobody turned off the mirror ball."},
   {"mood": "starlite-floor", "see": "The empty skating floor, from just above the boards", "words": "By eleven the floor was empty."},
-  {"mood": "mood-clock", "see": "A round wall clock with no hands and no numbers", "words": "Some time after that, somebody robbed the office."},
+  {"mood": "mood-clock", "see": "A round wall clock with a blank face", "words": "Some time after that, somebody robbed the office."},
   {"mood": "mood-phone", "see": "A desk phone with its receiver off the hook", "words": "The call came in at 11:41."}
  ],
  "arrives": {
