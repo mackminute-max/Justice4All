@@ -109,7 +109,8 @@ func note(title: String, text: String, choices: Array = []) -> void:
 	_note = Control.new()
 	_note.size = Look.STAGE
 	_note.gui_input.connect(func(event: InputEvent) -> void:
-		if event is InputEventMouseButton and event.pressed:
+		# The wheel is a mouse button too, and scrolling isn't a click.
+		if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
 			close_note())
 	_center.add_child(_note)
 	var body := Look.column([Look.wrapped(title.to_upper(), 28, Look.TITLE)], 12)

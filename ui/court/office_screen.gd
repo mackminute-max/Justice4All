@@ -37,7 +37,7 @@ func _build() -> void:
 		brief.add_child(Look.line())
 		brief.add_child(Look.wrapped("In a hurry? Choose two prosecutors, and the office can file the charge, lay out the story and prepare the witnesses for you.", 14))
 		if _team.size() == 2:
-			var skip := Look.button("Straight to court", func() -> void: host.send({"type": "begin", "team": _team}), Look.PAPER, 20)
+			var skip := Look.button("Straight to court", func() -> void: host.send({"type": "begin", "team": _team, "choose": true}), Look.PAPER, 20)
 			skip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			brief.add_child(skip)
 	add_child(Look.place(Look.box(Look.scroll(brief), Look.PAPER, 14), 16, 146, 520, 556))

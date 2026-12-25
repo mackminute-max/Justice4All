@@ -27,9 +27,9 @@ func _front() -> void:
 	if _case.new().has_save():
 		choices.append(["Back to the case", "Go on where you left the investigation.", _main.resume_case])
 	if _host.new().has_save():
-		choices.append(["Back to the State", "Go on with the case you were trying.", _main.resume_court])
+		choices.append(["Back to court", "Go on with the case you were trying.", _main.resume_court])
 	choices.append_array([["The Starlite robbery", "From the crime to the arrest, and then to court.", _main.start_case],
-		["Trial test", "A finished file, from the charge to the verdict.", _files],
+		["Trial test", "A finished file, from the charge to the end.", _files],
 		["Case generator", "A development tool.", _main.show_casegen]])
 	for choice: Array in choices:
 		var card := Look.card(Look.column([Look.title(choice[0], 28), Look.wrapped(choice[1], 14)], 3), choice[2], Look.CORAL if first == null else Look.PAPER, 12)

@@ -15,7 +15,7 @@ Everything between the arrest and the first witness: who tries the case, the cha
 
 ## Stages
 
-`handoff`, `charge`, `office`, then `hearing` if the defense has filed a motion, then `office` once more, then jury selection. A plea goes to `plea` and ends the case. The `begin` command skips all of it and lets the office decide, which is what the "Straight to court" button does.
+`handoff`, `charge`, `office`, then `hearing` if the defense has filed a motion, then `office` once more, then jury selection. A plea goes to `plea` and ends the case. The `begin` command skips all of it and lets the office decide. With `"choose": true` it stops at jury selection, which is what the "Straight to court" button does.
 
 ## Rules worth knowing
 

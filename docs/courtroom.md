@@ -16,7 +16,7 @@ The Starlite robbery from jury selection to the record that goes in the drawer. 
 
 ## Stages
 
-`selection`, `openings`, `state` with `stand`, `cross`, `repair` and `recess`, then `their_opening` if the defense waited, `direct` and `theirs`, `rebuttal`, `closing`, `closings`, `deliberation`, `verdict`, `over`. `chambers` can come up along the way, and `split` follows a hung jury or a mistrial. The `begin` command seats the first six people and skips selection.
+`selection`, `openings`, `state` with `stand`, `cross`, `repair` and `recess`, then `their_opening` if the defense waited, `direct` and `theirs`, `rebuttal`, `closing`, `closings`, `deliberation`, `verdict`, `over`. `chambers` can come up along the way, and `split` follows a hung jury or a mistrial. The `begin` command starts at the openings with the first six people seated, or at jury selection with `"choose": true`.
 
 ## Rules worth knowing
 

@@ -24,13 +24,19 @@ func _build() -> void:
 	var trial = host.trial
 	add_child(Look.backdrop("res://art/rooms/district_day.png", ""))
 	add_child(Look.title_card("Case closed", "State Attorney", host.when(), Look.GOLD))
-	host.signs(self, "Put it away", func() -> void: host.play(host.Pages.last_look(trial), "Another case", host.left.emit), "next")
+	host.signs(self, "Put it away", func() -> void: host.play(host.Pages.last_look(trial), "Another case", _put_away), "next")
 	var again := Look.button("Try this case again", func() -> void: host.take(host.Trial.Investigation.restore(host.trial.inv.to_save())), Look.PAPER, 24)
 	add_child(Look.place(again, 300, 15, 270, 49))
 	Look.focus(again)
 	_why()
 	_investigation()
 	_record()
+
+
+## The case is finished, so there's nothing left to go back to.
+func _put_away() -> void:
+	host.saves.clear()
+	host.left.emit()
 
 
 func _why() -> void:

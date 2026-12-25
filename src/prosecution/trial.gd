@@ -168,7 +168,7 @@ func _apply(c: Dictionary) -> String:
 	if done != null:
 		return done
 	match c["type"]:
-		"begin": return _begin(c["team"])
+		"begin": return _begin(c["team"], c.get("choose", false))
 		"openings_done": return _openings_done()
 		"order": return _reorder(c["witness"], c["to"])
 		"call": return _call(c["witness"], c["by"])
@@ -680,7 +680,7 @@ func seat_jury(pick := false) -> void:
 
 
 ## Straight into court, without the pretrial stages.
-func _begin(two: Array) -> String:
+func _begin(two: Array, choose: bool) -> String:
 	if stage != "handoff":
 		return "the trial has begun"
 	var error: String = pre.apply({"type": "team", "team": two})
@@ -690,6 +690,9 @@ func _begin(two: Array) -> String:
 	pre.skip()
 	defense = Defense.new(self)
 	_lay_out()
+	if choose:
+		call_the_panel()
+		return ""
 	seat_jury()
 	stage = "openings"
 	return ""

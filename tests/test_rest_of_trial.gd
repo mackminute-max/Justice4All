@@ -58,6 +58,16 @@ func test_rest_selection_seats_six() -> void:
 		ok(picking.gone.filter(func(one: Dictionary) -> bool: return one["by"] == "defense").size() <= 3, "the defense has three too")
 
 
+func test_rest_straight_to_court_picks_a_jury() -> void:
+	var trial := _trial(2)
+	_do(trial, [{"type": "begin", "team": ["cole", "grant"], "choose": true}])
+	equal([trial.stage, trial.jury.size()], ["selection", 0], "the office lays out the case, and the jury is still to be picked")
+	while trial.stage == "selection":
+		_do(trial, [{"type": "accept_jury"}])
+	_do(trial, [{"type": "openings_done"}])
+	equal([trial.stage, trial.jury.size()], ["state", 6], "and then the trial starts")
+
+
 func test_rest_selection_questions_run_out() -> void:
 	var trial := _panel(1)
 	var picking := trial.selection
