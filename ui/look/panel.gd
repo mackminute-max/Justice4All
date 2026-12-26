@@ -3,7 +3,7 @@ extends RefCounted
 ##
 ## {room | mood | moment: a picture's name, crop: [x, y, width, height] from 0 to 1, figure: a silhouette's pose, at: [x, height] from 0 to 1,
 ##  prop: a thing shown large, color: a flat color for a panel with no picture, see: what the picture is meant to show,
-##  person: [id, expression] for a portrait, cast: several people side by side, front_page: a newspaper set in type, words: a caption, says: somebody's own words, who: whose version it is}
+##  person: [id, expression] for a portrait, cast: several people side by side until the panel has its picture, top: its words go at the top, front_page: a newspaper set in type, words: a caption, says: somebody's own words, who: whose version it is}
 
 const FrontPage := preload("res://ui/look/front_page.gd")
 const Look := preload("res://ui/look/look.gd")
@@ -26,14 +26,14 @@ static func make(spec: Dictionary, area: Vector2) -> Control:
 		inside.add_child(Look.place(tag, 0, 0))
 	var said: String = spec.get("says", spec.get("words", ""))
 	if said != "":
-		_words(inside, said, spec.has("says"), area)
+		_words(inside, said, spec.has("says"), area, spec.get("top", false))
 	return frame
 
 
 static func _scene(spec: Dictionary, area: Vector2) -> Control:
 	if spec.has("person"):
 		return _face(spec["person"][0], spec["person"][1], spec.get("see", ""), area)
-	if spec.has("cast"):
+	if spec.has("cast") and _ink("panels/%s" % spec.get("moment", "")) == null:
 		return _cast(spec["cast"], area)
 	if spec.get("front_page") is Dictionary:
 		return FrontPage.make(spec["front_page"], area)
@@ -43,7 +43,7 @@ static func _scene(spec: Dictionary, area: Vector2) -> Control:
 	var prop := Look.texture("res://art/props/%s.png" % spec["prop"]) if spec.has("prop") else null
 	# A flat color can stand behind a figure or a thing. Otherwise the panel waits for its picture.
 	if picture == null and figure == null and prop == null:
-		return Look.picture(null, spec.get("see", ""), area, Rect2(0, 0, 1, 1), 0.6 if area.y > 200 else 1.0)
+		return Look.picture(null, spec.get("see", ""), area, Rect2(0, 0, 1, 1), 0.6 if area.y > 200 and not spec.get("top", false) else 1.0)
 	var node: Control
 	if picture != null:
 		var crop: Array = spec.get("crop", [0, 0, 1, 1])
@@ -124,14 +124,17 @@ static func _piece(image: Texture2D, where: Rect2) -> TextureRect:
 
 
 ## Captions sit in a square corner box. Somebody's own words get a balloon with a tail.
-static func _words(inside: Control, said: String, spoken: bool, area: Vector2) -> void:
+static func _words(inside: Control, said: String, spoken: bool, area: Vector2, top := false) -> void:
 	var wide := minf(area.x - 28, 460)
 	var tallest := area.y * 0.55
 	var points := 16.0
+	# A box at the top is only as wide as its words, so it covers as little of the picture as it can.
+	if top:
+		wide = minf(wide, Look.measure(said, points, wide - 40).x + 44)
 	if spoken:
 		var balloon := Look.balloon(said, wide, Vector2(0, 1), points, tallest)
-		inside.add_child(Look.place(balloon, area.x - wide - 14, area.y - balloon.size.y - 40))
+		inside.add_child(Look.place(balloon, 12 if top else area.x - wide - 14, 10 if top else area.y - balloon.size.y - 40))
 		return
 	var tall := minf(Look.measure(said, points, wide - 24).y + 4, tallest)
 	var strip := Look.box(Look.fitted(said, points, Vector2(wide - 24, tall)), Look.PAPER, 12, 0, 3)
-	inside.add_child(Look.place(strip, area.x - wide - 6, area.y - tall - 23))
+	inside.add_child(Look.place(strip, 8 if top else area.x - wide - 6, 8 if top else area.y - tall - 23))

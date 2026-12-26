@@ -29,6 +29,7 @@ static func opening(campaign: Dictionary) -> Array:
 	var pages: Array = campaign["pages"].duplicate(true)
 	for page: Dictionary in pages:
 		for panel: Dictionary in page["panels"]:
+			panel["top"] = true
 			if panel.has("front_page"):
 				panel["front_page"] = campaign["front_pages"][panel["front_page"]]
 	return pages

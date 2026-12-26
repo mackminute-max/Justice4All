@@ -103,9 +103,9 @@ func test_trial_rules_of_evidence() -> void:
 	_to_jury(game)
 	_do(game, [{"type": "open", "promises": []}, {"type": "call", "witness": "walter"}, {"type": "question", "card": "s_ines_call"}, {"type": "question", "card": "e_envelope"}])
 	ok("s_ines_call" not in game.trial.admitted, "no hearsay")
-	ok("e_envelope" not in game.trial.admitted, "Walter can't identify the payroll")
+	ok("e_envelope" not in game.trial.admitted, "Edwin can't identify the payroll")
 	_do(game, [{"type": "question", "card": "s_walter_bell"}])
-	ok("s_walter_bell" in game.trial.admitted, "Walter can say what he did himself")
+	ok("s_walter_bell" in game.trial.admitted, "Edwin can say what he did himself")
 	ok(game.dispatch({"type": "question", "card": "s_walter_bell"}) != "", "a question can't be repeated")
 
 

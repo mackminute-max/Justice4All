@@ -128,7 +128,7 @@ func _board() -> Control:
 		return _side(parts)
 	parts.append(Kit.row([Art.portrait(who, _game.expression(who), 66, _entries.title(who)), Kit.wrapped(_entries.title(who), 18, Kit.WHITE, Kit.TYPED)], 10))
 	if not _game.review_ready():
-		parts.append(Kit.label("Ana Reyes, for the State", 14, Kit.MUTED, Kit.BOLD))
+		parts.append(Kit.label("Ana Robles, for the State", 14, Kit.MUTED, Kit.BOLD))
 		parts.append(_text("\"%s\"" % _game.data["arrest"]["words"][_game.opinion], 15, Kit.WHITE, Kit.TYPED, who))
 		for question: String in _game.review:
 			parts.append(_text("\"%s\"" % question, 15, Kit.WHITE, Kit.TYPED, who))

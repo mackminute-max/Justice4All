@@ -86,8 +86,12 @@ func test_case_opening_is_complete() -> void:
 	equal(opening["pages"].size(), 5, "five pages")
 	for page: Dictionary in Pages.opening(opening):
 		equal(page["panels"].size(), 5, "five panels on %s" % page["title"])
-		if page.has("layout"):
-			equal(page["layout"].reduce(func(sum: int, row: Array) -> int: return sum + row.size(), 0), 5, "the layout holds every panel")
+		equal(page["frames"].size(), 5, "a frame for every panel on %s" % page["title"])
+		for i in page["frames"].size():
+			var at := Rect2(page["frames"][i][0], page["frames"][i][1], page["frames"][i][2], page["frames"][i][3])
+			ok(Rect2(0, 60, 1280, 594).encloses(at), "frame %d of %s is on the page and clear of the buttons" % [i + 1, page["title"]])
+			for j in i:
+				ok(not at.intersects(Rect2(page["frames"][j][0], page["frames"][j][1], page["frames"][j][2], page["frames"][j][3])), "frames %d and %d of %s don't overlap" % [j + 1, i + 1, page["title"]])
 		for panel: Dictionary in page["panels"]:
 			ok(panel.get("see", "") != "" and (panel.has("moment") or panel.has("cast") or panel.get("front_page") is Dictionary), "every panel has a picture and says what it is")
 	var detectives: Dictionary = Catalog.load_json("res://data/investigation/rules.json")["detectives"]

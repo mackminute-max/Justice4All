@@ -12,7 +12,7 @@ const LAYOUTS := {
 	5: [[1.0, 1.0, 1.0], [1.0, 1.3]], 6: [[1.0, 1.2, 1.0], [1.15, 1.0, 1.0]],
 }
 
-var _pages: Array  # {title, note, panels, layout: only if the usual one for that many panels won't do}
+var _pages: Array  # {title, note, panels, frames: only if the usual layout won't do. A [x, y, width, height] on the screen for each panel}
 var _page := 0
 var _shown := 0
 var _last_words := ""
@@ -44,20 +44,9 @@ func _build() -> void:
 	add_child(Look.place(Look.title(page["title"], 34), 24, 12))
 	if page.get("note", "") != "":
 		add_child(Look.place(Look.fitted(page["note"], 15, Vector2(1230, 40)), 24, 60))
-	var top := 104.0 if page.get("note", "") != "" else 66.0
-	var rows: Array = page.get("layout", LAYOUTS[page["panels"].size()])
-	var tall := (Look.STAGE.y - top - 72 - 12 * (rows.size() - 1)) / rows.size()
-	var index := 0
-	for r in rows.size():
-		var total: float = rows[r].reduce(func(sum: float, w: float) -> float: return sum + w, 0.0)
-		var x := 24.0
-		var room: float = Look.STAGE.x - 48 - 12 * (rows[r].size() - 1)
-		for share: float in rows[r]:
-			var wide := room * share / total
-			if index < _shown:
-				add_child(Look.place(Panel_.make(page["panels"][index], Vector2(wide, tall)), x, top + r * (tall + 12)))
-			x += wide + 12
-			index += 1
+	var frames := _frames(page)
+	for i in _shown:
+		add_child(Look.place(Panel_.make(page["panels"][i], frames[i].size), frames[i].position.x, frames[i].position.y))
 	var whole: bool = _shown >= page["panels"].size()
 	var last: bool = whole and _page == _pages.size() - 1
 	var on := Look.button(_last_words if last else "Next page" if whole else "Next", next, Look.CORAL, 24)
@@ -69,6 +58,26 @@ func _build() -> void:
 		add_child(skip)
 		skip.position = Vector2(24, 662)
 	Look.focus(on)
+
+
+## Where each panel goes. A page can place its own, and any other shares the page out in rows.
+func _frames(page: Dictionary) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	if page.has("frames"):
+		for at: Array in page["frames"]:
+			out.append(Rect2(at[0], at[1], at[2], at[3]))
+		return out
+	var top := 104.0 if page.get("note", "") != "" else 66.0
+	var rows: Array = LAYOUTS[page["panels"].size()]
+	var tall := (Look.STAGE.y - top - 72 - 12 * (rows.size() - 1)) / rows.size()
+	for r in rows.size():
+		var total: float = rows[r].reduce(func(sum: float, w: float) -> float: return sum + w, 0.0)
+		var x := 24.0
+		var room: float = Look.STAGE.x - 48 - 12 * (rows[r].size() - 1)
+		for share: float in rows[r]:
+			out.append(Rect2(x, top + r * (tall + 12), room * share / total, tall))
+			x += room * share / total + 12
+	return out
 
 
 func next() -> void:

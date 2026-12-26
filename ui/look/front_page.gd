@@ -21,6 +21,9 @@ static func make(page: Dictionary, area: Vector2) -> Control:
 		node.add_child(Look.place(_fit(text, Vector2(wide * w, area.y * tall), font, center), edge + wide * x, area.y * y))
 	var rule := func(y: float) -> void:
 		node.add_child(Look.place(_bar(Vector2(wide, maxf(1.5, area.y * 0.006))), edge, area.y * y))
+	if area.y > area.x:
+		_tall(node, page, area, edge, put, rule)
+		return node
 	put.call(PAPER_NAME.to_upper(), 0.015, 0.12, Look.TITLE)
 	rule.call(0.14)
 	put.call(page["date"], 0.15, 0.05, Look.TYPED)
@@ -33,6 +36,21 @@ static func make(page: Dictionary, area: Vector2) -> Control:
 	put.call(page["text"], 0.56, 0.27, Look.TYPED, 0.53, 0.47, false)
 	put.call(page["side"], 0.85, 0.13, Look.TITLE, 0.53, 0.47, false)
 	return node
+
+
+## A page held upright has room for a photo right across it.
+static func _tall(node: Control, page: Dictionary, area: Vector2, edge: float, put: Callable, rule: Callable) -> void:
+	put.call(PAPER_NAME.to_upper(), 0.015, 0.075, Look.TITLE)
+	rule.call(0.095)
+	put.call(page["date"], 0.105, 0.03, Look.TYPED)
+	rule.call(0.14)
+	put.call(str(page["headline"]).to_upper(), 0.15, 0.185, Look.TITLE)
+	put.call(page["below"], 0.38, 0.032, Look.TYPED)
+	var photo := Vector2(area.x - edge * 2, area.y * 0.33)
+	node.add_child(Look.place(Look.picture(Look.texture("res://art/panels/%s.png" % page["picture"]), page["see"], photo), edge, area.y * 0.425))
+	put.call(page["by"], 0.77, 0.03, Look.TYPED, 0.0, 0.55, false)
+	put.call(page["text"], 0.805, 0.16, Look.TYPED, 0.0, 0.55, false)
+	put.call(page["side"], 0.77, 0.17, Look.TITLE, 0.6, 0.4, false)
 
 
 static func _bar(area: Vector2) -> ColorRect:
