@@ -20,14 +20,28 @@ const FILE_LANDS := {"moment": "moment-file-lands", "see": "A thick folder landi
 
 
 static func intro(data: Dictionary) -> Array:
-	return [{"title": data["title"], "note": "", "panels": data["intro"]}]
+	var half := ceili(data["intro"].size() / 2.0)
+	return [{"title": data["title"], "note": "", "panels": data["intro"].slice(0, half)}, {"title": data["title"], "note": "", "panels": data["intro"].slice(half)}]
+
+
+## The five pages after New Game. The front page is looked up once here, so a panel only holds what it draws.
+static func opening(campaign: Dictionary) -> Array:
+	var pages: Array = campaign["pages"].duplicate(true)
+	for page: Dictionary in pages:
+		for panel: Dictionary in page["panels"]:
+			panel["top"] = true
+			if panel.has("front_page"):
+				panel["front_page"] = campaign["front_pages"][panel["front_page"]]
+	return pages
 
 
 static func arrival(inv: Investigation) -> Array:
-	var panels := [ARRIVE.merged({"words": "%s. %s." % [inv.time_name(), inv.data["places"][inv.data["scene"]["place"]]["name"]]})]
+	var panels: Array = inv.data.get("drive", [ARRIVE]).duplicate(true)
+	if not panels[0].has("words"):
+		panels[0]["words"] = "%s. %s." % [inv.time_name(), inv.data["places"][inv.data["scene"]["place"]]["name"]]
 	for by: String in inv.setup["detectives"]:
 		panels.append({"person": [by, "calm"], "see": inv.detective(by)["name"], "who": inv.detective(by)["name"], "says": inv.data["arrives"][by]})
-	return [{"title": "The scene", "note": "", "panels": panels}]
+	return [{"title": inv.time_name(), "note": "", "panels": panels}]
 
 
 static func release() -> Array:
@@ -38,7 +52,7 @@ static func shift(inv: Investigation) -> Array:
 	var morning: bool = inv.block % 2 == 0
 	var words: String = "%d half day%s left." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s"]
 	if inv.blocks_left() <= 0:
-		words = "The captain wants an affidavit tonight, or the case goes in a drawer."
+		words = "The lieutenant wants an affidavit tonight, or the case goes in a drawer."
 	return [{"title": inv.time_name(), "note": "", "panels": [(DAY if morning and inv.blocks_left() > 0 else NIGHT).merged({"words": words})]}]
 
 

@@ -1,7 +1,7 @@
 {
  "title": "The Starlite Rink",
- "number": "84-0308",
- "date": "1984-03-08",
+ "number": "83-1208",
+ "date": "1983-12-08",
  "times": ["Thursday morning", "Thursday afternoon", "Friday morning", "Friday afternoon", "Saturday morning", "Saturday afternoon", "Saturday evening"],
  "report": [
   "Starlite Roller Rink, Bird Road. The call came in at 11:41 last night.",
@@ -27,31 +27,31 @@
   }
  },
  "items": {
-  "i_tray": {"area": "office", "box": [0.33, 0.41, 0.12, 0.1], "title": "Cash tray", "text": "Empty, down to the pennies.", "lab": "Nora Pell's prints and nobody else's."},
-  "i_slip": {"area": "office", "box": [0.47, 0.43, 0.12, 0.08], "title": "Torn deposit slip", "text": "$1,820.00 in pencil, with one corner gone.", "lab": "Nora Pell's handwriting. Nothing else on it."},
-  "i_ash": {"area": "office", "box": [0.6, 0.43, 0.08, 0.08], "title": "Ashtray", "text": "Four butts, all one brand. Pink lipstick.", "lab": "One smoker. The lipstick is Nora Pell's."},
-  "i_mug": {"area": "office", "box": [0.38, 0.78, 0.11, 0.09], "title": "Broken mug", "text": "On the floor, in a dry brown stain.", "lab": "Coffee. Nora Pell's prints."},
-  "i_drawer": {"area": "office", "box": [0.695, 0.6, 0.11, 0.12], "title": "Bottom file drawer", "text": "Pulled all the way out. Nothing in it but a rubber band.", "lab": "Smooth smears over Nora Pell's prints. Whoever pulled it last wore gloves."},
-  "i_fuse": {"area": "office", "box": [0.67, 0.76, 0.11, 0.08], "title": "Small glass fuse", "text": "On the carpet by the cabinet. The size of a thumbnail.", "lab": "Three amps, slow-blow. Coin-operated game machines use them. Smudged, no print."},
-  "i_chair": {"area": "office", "box": [0.225, 0.7, 0.11, 0.16], "title": "Tipped chair", "text": "On its side by the supply closet. There's a dent under the closet's doorknob.", "lab": "Glove smears along the back rail."},
-  "i_bucket": {"area": "hall", "box": [0.23, 0.5, 0.11, 0.18], "title": "Mop and bucket", "text": "Floor wax, gone hard in the bottom.", "lab": "Ordinary floor wax. It takes about an hour to set."},
-  "i_shoe": {"area": "hall", "box": [0.5, 0.78, 0.15, 0.1], "title": "Shoe print in the wax", "text": "One clear print, pressed in before the wax was hard. It points toward the office.", "lab": "A work boot, size 9. The heel is newer than the sole.",
+  "i_tray": {"area": "office", "box": [0.41, 0.5, 0.1, 0.1], "title": "Cash tray", "text": "Empty, down to the pennies.", "lab": "Nora Pell's prints and nobody else's."},
+  "i_slip": {"area": "office", "box": [0.515, 0.53, 0.11, 0.08], "title": "Torn deposit slip", "text": "$1,820.00 in pencil, with one corner gone.", "lab": "Nora Pell's handwriting. Nothing else on it."},
+  "i_ash": {"area": "office", "box": [0.63, 0.52, 0.07, 0.09], "title": "Ashtray", "text": "Four butts, all one brand. Pink lipstick.", "lab": "One smoker. The lipstick is Nora Pell's."},
+  "i_mug": {"area": "office", "box": [0.3, 0.85, 0.11, 0.09], "title": "Broken mug", "text": "On the floor, in a dry brown stain.", "lab": "Coffee. Nora Pell's prints."},
+  "i_drawer": {"area": "office", "box": [0.77, 0.755, 0.12, 0.11], "title": "Bottom file drawer", "text": "Pulled all the way out. Nothing in it but a rubber band.", "lab": "Smooth smears over Nora Pell's prints. Whoever pulled it last wore gloves."},
+  "i_fuse": {"area": "office", "box": [0.6, 0.87, 0.11, 0.07], "title": "Small glass fuse", "text": "On the carpet by the cabinet. The size of a thumbnail.", "lab": "Three amps, slow-blow. Coin-operated game machines use them. Smudged, no print."},
+  "i_chair": {"area": "office", "box": [0.24, 0.68, 0.11, 0.16], "title": "Tipped chair", "text": "On its side by the supply closet. There's a dent under the closet's doorknob.", "lab": "Glove smears along the back rail."},
+  "i_bucket": {"area": "hall", "box": [0.41, 0.62, 0.11, 0.2], "title": "Mop and bucket", "text": "Floor wax, gone hard in the bottom.", "lab": "Ordinary floor wax. It takes about an hour to set."},
+  "i_shoe": {"area": "hall", "box": [0.45, 0.87, 0.15, 0.08], "title": "Shoe print in the wax", "text": "One clear print, pressed in before the wax was hard. It points toward the office.", "lab": "A work boot, size 9. The heel is newer than the sole.",
    "lead": ["s_nora_squeak", "s_denny_wax"], "where": "the floor of the back hall", "bluff": "We matched the shoe print in that hall. It's yours."},
-  "i_tape": {"area": "hall", "box": [0.71, 0.36, 0.1, 0.13], "title": "Tape on the door latch", "text": "A strip of black electrical tape, flat over the latch. The door shuts, but it doesn't lock.", "lab": "One thumbprint in the glue. It matches the county's coin-machine permit card for Calvin Dutton.",
+  "i_tape": {"area": "hall", "box": [0.795, 0.4, 0.1, 0.13], "title": "Tape on the door latch", "text": "A strip of black electrical tape, flat over the latch. The door shuts, but it doesn't lock.", "lab": "One thumbprint in the glue. It matches the county's coin-machine permit card for Calvin Dutton.",
    "lab_gives": ["dutton"], "points_to": "dutton", "slow": true, "lead": ["s_nora_door", "s_nora_untested", "s_denny_door"], "where": "the back door's latch", "bluff": "The lab lifted your print off the tape on that door."},
-  "i_ext": {"area": "hall", "box": [0.38, 0.56, 0.1, 0.14], "title": "Fire extinguisher", "text": "On the floor, under an empty hook.", "lab": "Prints from at least nine people. Most of them are small."},
-  "i_gum": {"area": "hall", "box": [0.28, 0.86, 0.1, 0.08], "title": "Gum wrapper", "text": "Grape. Folded into a tiny boat.", "lab": "A child's prints."},
-  "i_skates": {"area": "repair", "box": [0.16, 0.44, 0.13, 0.14], "title": "Big black skates", "text": "Hung up by the laces. Size 13. \"D.R.\" is inked on the tongues.", "lab": "Size 13. Worn by one person for months.", "plain": true},
-  "i_screw": {"area": "repair", "box": [0.62, 0.34, 0.13, 0.08], "title": "Long screwdriver", "text": "On the bench. The tip is bent.", "lab": "Skate grease."},
-  "i_sleep": {"area": "repair", "box": [0.08, 0.68, 0.18, 0.13], "title": "Sleeping bag", "text": "Rolled tight behind the racks, with a toothbrush in a paper cup.", "lab": "Denny Rusk's name is inked on the tag.", "plain": true,
+  "i_ext": {"area": "hall", "box": [0.55, 0.72, 0.1, 0.14], "title": "Fire extinguisher", "text": "On the floor, under an empty hook.", "lab": "Prints from at least nine people. Most of them are small."},
+  "i_gum": {"area": "hall", "box": [0.28, 0.9, 0.1, 0.07], "title": "Gum wrapper", "text": "Grape. Folded into a tiny boat.", "lab": "A child's prints."},
+  "i_skates": {"area": "repair", "box": [0.21, 0.42, 0.13, 0.14], "title": "Big black skates", "text": "Hung up by the laces. Size 13. \"D.R.\" is inked on the tongues.", "lab": "Size 13. Worn by one person for months.", "plain": true},
+  "i_screw": {"area": "repair", "box": [0.6, 0.5, 0.13, 0.08], "title": "Long screwdriver", "text": "On the bench. The tip is bent.", "lab": "Skate grease."},
+  "i_sleep": {"area": "repair", "box": [0.12, 0.78, 0.18, 0.13], "title": "Sleeping bag", "text": "Rolled tight behind the racks, with a toothbrush in a paper cup.", "lab": "Denny Rusk's name is inked on the tag.", "plain": true,
    "lead": ["s_nora_early", "s_denny_noplace", "s_denny_stayed"], "where": "behind the racks in the repair room"},
-  "i_cash": {"area": "repair", "box": [0.3, 0.66, 0.13, 0.1], "title": "Envelope of cash", "text": "Pushed down into an old skate boot. $310 in tens and fives.", "lab": "Denny Rusk's prints, and Nora Pell's.", "plain": true,
+  "i_cash": {"area": "repair", "box": [0.34, 0.82, 0.13, 0.1], "title": "Envelope of cash", "text": "Pushed down into an old skate boot. $310 in tens and fives.", "lab": "Denny Rusk's prints, and Nora Pell's.", "plain": true,
    "lead": ["i_sleep"], "where": "an old skate boot beside the sleeping bag", "bluff": "Those bills in your skate came out of that office. We checked the serial numbers."},
-  "i_shards": {"area": "lot", "box": [0.42, 0.74, 0.14, 0.09], "title": "Bits of amber plastic", "text": "Scattered on the asphalt beside the dumpster. The edges are clean.", "lab": "Part of a rear marker lamp from a Chevrolet or GMC van, 1974 to 1982.", "bluff": "We put that broken lamp back together. It's off your car."},
-  "i_paint": {"area": "lot", "box": [0.53, 0.52, 0.14, 0.1], "title": "Scrape on the dumpster", "text": "Bright metal, with a streak of white in it.", "lab": "White General Motors enamel."},
-  "i_glove": {"area": "lot", "box": [0.84, 0.72, 0.11, 0.09], "title": "Canvas work glove", "text": "Left hand. Stiff, and flat as a leaf.", "lab": "Cardboard dust and old rain. It's been out there for weeks."},
-  "i_bottle": {"area": "lot", "box": [0.24, 0.76, 0.09, 0.13], "title": "Beer bottle", "text": "Standing up, half full.", "lab": "Two sets of prints. Neither is on file."},
-  "i_tires": {"area": "lot", "box": [0.24, 0.54, 0.16, 0.09], "title": "Tire marks", "text": "Black curves, one over another, back to the alley.", "lab": "At least six vehicles. One is the garbage truck."}
+  "i_shards": {"area": "lot", "box": [0.5, 0.84, 0.14, 0.08], "title": "Bits of amber plastic", "text": "Scattered on the asphalt beside the dumpster. The edges are clean.", "lab": "Part of a rear marker lamp from a Chevrolet or GMC van, 1974 to 1982.", "bluff": "We put that broken lamp back together. It's off your car."},
+  "i_paint": {"area": "lot", "box": [0.73, 0.6, 0.14, 0.1], "title": "Scrape on the dumpster", "text": "Bright metal, with a streak of white in it.", "lab": "White General Motors enamel."},
+  "i_glove": {"area": "lot", "box": [0.87, 0.74, 0.11, 0.08], "title": "Canvas work glove", "text": "Left hand. Stiff, and flat as a leaf.", "lab": "Cardboard dust and old rain. It's been out there for weeks."},
+  "i_bottle": {"area": "lot", "box": [0.21, 0.72, 0.09, 0.13], "title": "Beer bottle", "text": "Standing up, half full.", "lab": "Two sets of prints. Neither is on file."},
+  "i_tires": {"area": "lot", "box": [0.38, 0.6, 0.16, 0.09], "title": "Tire marks", "text": "Black curves, one over another, back to the alley.", "lab": "At least six vehicles. One is the garbage truck."}
  },
  "sharp_eye": ["i_fuse", "i_shards", "i_cash", "i_skates"],
  "finds": {
@@ -94,7 +94,7 @@
   "t_van": {"kind": "topic", "title": "The van at the shop", "text": "A white van, backed up tight against the wall.", "ask": "Is that your van?", "pin": "Why is it backed in so close?"},
   "t_details": {"kind": "topic", "title": "What the robber did", "text": "What Denny says happened, in his own words.", "ask": "Tell me how you did it.", "pin": "What color was the bag, and where did you leave her?"},
 
-  "p_nora_floor": {"kind": "personal", "about": "nora", "title": "Frank's floor", "text": "Nora's late husband laid the rink's floor in 1961.", "ask": "Frank laid that floor. He'd want this put right.", "pin": "What would Frank have said about that door?", "threat": "Frank built this place. Want to see it closed because you wouldn't talk to us?"},
+  "p_nora_floor": {"kind": "personal", "about": "nora", "title": "Frank's floor", "text": "Nora's late husband laid the rink's floor in 1960.", "ask": "Frank laid that floor. He'd want this put right.", "pin": "What would Frank have said about that door?", "threat": "Frank built this place. Want to see it closed because you wouldn't talk to us?"},
   "p_denny_sister": {"kind": "personal", "about": "denny", "title": "Denny's sister", "text": "She has a new baby and two rooms.", "ask": "It got crowded at your sister's. Where did you go after that?", "pin": "So where do you sleep now?", "threat": "Your sister's got a new baby. You want us knocking on her door at night?"},
   "p_dutton_wedding": {"kind": "personal", "about": "dutton", "title": "The wedding in June", "text": "Dutton's daughter is getting married. Two hundred people.", "ask": "Two hundred people in June. How are you paying for it?", "pin": "How much have you put down so far?", "threat": "Be a shame if we had to come and get you at the wedding."},
 
@@ -146,7 +146,7 @@
   "s_dutton_nospoke": {"kind": "statement", "by": "dutton", "title": "He hasn't talked to Nora", "text": "I haven't talked to Nora since Wednesday afternoon. I keep meaning to call."},
   "s_dutton_denny": {"kind": "statement", "by": "dutton", "title": "What he says about Denny", "text": "I'm not saying anything. But that kid has a key, and he's broke."},
   "s_dutton_boots": {"kind": "statement", "by": "dutton", "title": "Dutton wears a 9", "text": "Nines. Best boots I ever owned."},
-  "s_dutton_heels": {"kind": "statement", "by": "dutton", "title": "New heels", "text": "I had new heels put on in January."},
+  "s_dutton_heels": {"kind": "statement", "by": "dutton", "title": "New heels", "text": "I had new heels put on in October."},
   "s_dutton_van": {"kind": "statement", "by": "dutton", "title": "Dutton's van", "text": "She's mine. '78 Chevy. Runs like a watch."},
   "s_dutton_clip": {"kind": "statement", "by": "dutton", "title": "Somebody clipped the van", "text": "Somebody clipped me in a parking lot last week. I'm getting it fixed."},
   "s_dutton_fuse": {"kind": "statement", "by": "dutton", "title": "The fuse could be his", "text": "Could be mine. I was in that office Wednesday afternoon, swapping quarters. I drop them everywhere."},
@@ -158,13 +158,13 @@
   "s_dutton_told": {"kind": "statement", "by": "dutton", "title": "The kid told him, he says", "text": "The kid must have told me about the closet. I don't remember."},
   "s_dutton_admit": {"kind": "statement", "by": "dutton", "title": "What Dutton said in the end", "text": "It was a loan. I'd have put it back after June. The gun wasn't even loaded."},
 
-  "r_denny_evict": {"kind": "record", "title": "Eviction, Coral Arms", "text": "Denny Rusk was put out of the Coral Arms on February 20. He owed two months."},
+  "r_denny_evict": {"kind": "record", "title": "Eviction, Coral Arms", "text": "Denny Rusk was put out of the Coral Arms on November 21. He owed two months."},
   "r_denny_1981": {"kind": "record", "title": "Shoplifting, 1981", "text": "Denny Rusk. One radio. Probation, finished without trouble."},
-  "r_dutton_debt": {"kind": "record", "title": "Bank note on the machines", "text": "Cal Dutton is three payments behind on fourteen game machines. The bank takes them on March 15."},
+  "r_dutton_debt": {"kind": "record", "title": "Bank note on the machines", "text": "Cal Dutton is three payments behind on fourteen game machines. The bank takes them on December 15."},
   "r_dutton_van": {"kind": "record", "title": "Van registration", "text": "Calvin Dutton. A 1978 Chevrolet van, white."},
   "r_lodge": {"kind": "record", "title": "The lodge was closed", "text": "The Tamiami Lodge was tented for termites from Monday to Thursday. Nobody was let in."},
   "r_noreport": {"kind": "record", "title": "No accident report", "text": "Nothing on file for Dutton's van this year."},
-  "r_nora": {"kind": "record", "title": "Nora Pell's bond", "text": "Bonded to handle cash since 1961. No claims, no debts, no arrests."}
+  "r_nora": {"kind": "record", "title": "Nora Pell's bond", "text": "Bonded to handle cash since 1960. No claims, no debts, no arrests."}
  },
  "people": {
   "nora": {
@@ -235,7 +235,7 @@
     "weak": {"text": "She laughs, once. \"A man pointed a gun at me last night. You'll have to do better.\"", "gives": []},
     "backfire": {"text": "\"Get that finger out of my face.\" She is on her feet. \"I don't have to sit here for this.\"", "gives": []}},
    "small": {
-    "strong": {"text": "\"My Frank laid that floor. 1961. Every board. I still can't let anybody drag a chair on it.\"", "gives": ["p_nora_floor"]},
+    "strong": {"text": "\"My Frank laid that floor. 1960. Every board. I still can't let anybody drag a chair on it.\"", "gives": ["p_nora_floor"]},
     "fair": {"text": "\"Twenty-three years.\" She nods at the rink. \"My husband laid that floor. Don't scuff it.\"", "gives": ["p_nora_floor"]},
     "weak": {"text": "\"Is that a question?\"", "gives": []}},
    "opinions": {
@@ -319,7 +319,7 @@
    "misc": {"topic": "\"I don't know. I'm sorry.\"", "person": "\"I don't really know them.\"", "evidence": "\"I don't know anything about that. Is it bad?\"", "record": "\"I don't know what that means.\"", "statement": "\"If they said it, I guess. I don't know.\"", "personal": "\"I don't want to talk about that.\"", "more": "\"No, sir. I think that's everything. Is that everything?\"", "changed": "\"That wasn't right. I told you. I'm sorry.\"", "pin": "\"I don't know. I'd be guessing.\"", "repeat": "\"I already said. Did I say it wrong?\"", "confront": "\"I don't understand. That doesn't mean I did it. Does it?\"", "threat_again": "He flinches before you've finished. \"Please don't. Please.\"", "accuse": "\"I'm not lying! Why would you say I'm lying?\""},
    "breaks": {
     "s_denny_home": {"cards": ["i_sleep", "r_denny_evict", "s_nora_early"], "text": "\"I got put out. I've been sleeping in the repair room.\" He covers his face. \"I was in there. I heard it.\"", "gives": ["s_denny_stayed", "t_heard"]},
-    "s_denny_address": {"cards": ["i_sleep", "r_denny_evict"], "text": "\"They put me out in February. I sleep in the repair room. I was in there.\"", "gives": ["s_denny_stayed", "t_heard"]},
+    "s_denny_address": {"cards": ["i_sleep", "r_denny_evict"], "text": "\"They put me out in November. I sleep in the repair room. I was in there.\"", "gives": ["s_denny_stayed", "t_heard"]},
     "s_denny_notthere": {"cards": ["i_sleep", "s_nora_early", "s_denny_stayed"], "text": "\"Okay. I was here. I was in the back. I heard it, and I didn't do anything.\"", "gives": ["s_denny_stayed", "t_heard"]},
     "s_denny_confess": {"cards": ["i_shoe", "s_denny_wrong", "s_denny_van", "i_tape"], "text": "\"I didn't do it.\" He's crying. \"I just wanted you to stop.\"", "gives": []}
    },
@@ -382,7 +382,7 @@
      "pin": {"text": "\"Behind? Me? Business is fine. I don't owe anybody a dime.\"", "gives": ["s_dutton_fine"]}},
     "t_boots": {
      "ask": {"text": "\"Nines. Best boots I ever owned. Why, you buying?\"", "gives": ["s_dutton_boots"]},
-     "pin": {"text": "\"January. New heels. The rest of me could use some.\"", "gives": ["s_dutton_heels"]}},
+     "pin": {"text": "\"October. New heels. The rest of me could use some.\"", "gives": ["s_dutton_heels"]}},
     "t_van": {
      "ask": {"text": "\"She's mine. '78 Chevy. Runs like a watch.\"", "gives": ["s_dutton_van"]},
      "pin": {"text": "\"Somebody clipped me in a parking lot last week. I don't like looking at it.\"", "gives": ["s_dutton_clip", "s_dutton_van"]}},
@@ -400,7 +400,7 @@
     "s_denny_van": {"ask": {"text": "\"The kid saw a van. In the dark. There's a million vans.\"", "gives": []}},
     "r_dutton_debt": {"ask": {"text": "\"So I'm behind. Who isn't? The bank can have them.\"", "gives": ["s_dutton_behind"]}},
     "p_dutton_wedding": {
-     "ask": {"text": "\"I'll find it. I always find it. I sold two machines in January.\" He isn't smiling now.", "gives": ["t_games"]},
+     "ask": {"text": "\"I'll find it. I always find it. I sold two machines in October.\" He isn't smiling now.", "gives": ["t_games"]},
      "pin": {"text": "\"Enough.\" He looks at the machines along the wall. \"Not enough.\"", "gives": ["t_games"]}}
    },
    "misc": {"topic": "\"Couldn't tell you.\"", "person": "\"Never gave it much thought.\"", "evidence": "\"You brought me that? You must have a slow week.\"", "record": "\"You fellas and your paper.\"", "statement": "\"People say all kinds of things.\"", "personal": "\"That's family. Leave it.\"", "more": "\"You want it longer? I can make it longer.\"", "changed": "\"We've been over that one. You won. Move on.\"", "pin": "\"Now you're just fishing.\"", "repeat": "\"You asked me that one. I was better the first time.\"", "confront": "\"That's it? That's what you came with?\" He seems to relax.", "threat_again": "\"You need a new one. That one's worn out.\"", "accuse": "\"Lying about what? Show me something.\""},
@@ -548,8 +548,14 @@
   {"mood": "starlite-skates", "see": "A long row of rental skates, lined up on a shelf", "words": "Sixty-one pairs of rental skates went back on the shelf."},
   {"mood": "starlite-mirror-ball", "see": "A mirror ball, very close", "words": "Nobody turned off the mirror ball."},
   {"mood": "starlite-floor", "see": "The empty skating floor, from just above the boards", "words": "By eleven the floor was empty."},
+  {"mood": "starlite-mop", "see": "A mop standing in its bucket", "words": "The mop was put away wet."},
+  {"mood": "starlite-exit", "see": "An exit sign, not lit", "words": "One of the exit signs was out. It had been on a list since summer."},
   {"mood": "mood-clock", "see": "A round wall clock with a blank face", "words": "Some time after that, somebody robbed the office."},
   {"mood": "mood-phone", "see": "A desk phone with its receiver off the hook", "words": "The call came in at 11:41."}
+ ],
+ "drive": [
+  {"moment": "starlite-drive", "see": "A plain sedan on Bird Road, seen from behind, among shop signs and power lines", "words": "Bird Road, twenty minutes west."},
+  {"moment": "starlite-day", "see": "The rink by daylight: a low building, a big star sign with nobody under it, an empty parking lot", "words": "By daylight the star needs paint."}
  ],
  "arrives": {
   "cruz": "Somebody sat alone in that office last night. Let's not make it worse.",
@@ -572,38 +578,38 @@
  "versions": {
   "nora": [
    [
-    ["s_nora_robbery", {"room": "starlite-office", "crop": [0.25, 0.2, 0.5, 0.62], "figure": "arm-out", "color": "F6B86E", "see": "The office. A black figure, one arm held out"}]
+    ["s_nora_robbery", {"room": "starlite-office", "crop": [0.35, 0.22, 0.42, 0.7], "figure": "arm-out", "color": "F6B86E", "see": "The office. A black figure, one arm held out"}]
    ],
    [
-    ["s_nora_kneeling", {"room": "starlite-office", "crop": [0.2, 0.45, 0.5, 0.55], "figure": "kneeling", "color": "7E6F8C", "see": "A kneeling figure, seen from behind"}],
-    ["s_nora_tall", {"room": "starlite-office", "crop": [0.3, 0.0, 0.4, 0.6], "figure": "facing", "color": "ED8063", "see": "A black figure, filling the panel"}],
-    ["s_nora_straight", {"room": "starlite-office", "crop": [0.62, 0.25, 0.3, 0.6], "figure": "bending", "color": "B5788B", "see": "A figure bent to the bottom drawer"}]
+    ["s_nora_kneeling", {"room": "starlite-office", "crop": [0.25, 0.45, 0.5, 0.55], "figure": "kneeling", "color": "7E6F8C", "see": "A kneeling figure, seen from behind"}],
+    ["s_nora_tall", {"room": "starlite-office", "crop": [0.38, 0.0, 0.4, 0.6], "figure": "facing", "color": "ED8063", "see": "A black figure, filling the panel"}],
+    ["s_nora_straight", {"room": "starlite-office", "crop": [0.6, 0.38, 0.38, 0.6], "figure": "bending", "color": "B5788B", "see": "A figure bent to the bottom drawer"}]
    ],
    [
-    ["s_nora_untested", {"room": "starlite-hall", "crop": [0.6, 0.1, 0.38, 0.7], "color": "79999F", "see": "The back door, shut, with nobody near it"}],
-    ["s_nora_squeak", {"room": "starlite-hall", "crop": [0.2, 0.5, 0.6, 0.5], "figure": "walking", "color": "F6BB9F", "see": "A figure walking down the back hall"}],
-    ["s_nora_door", {"room": "starlite-hall", "crop": [0.6, 0.1, 0.38, 0.7], "color": "79999F", "see": "The back door, shut"}],
+    ["s_nora_untested", {"room": "starlite-hall", "crop": [0.58, 0.08, 0.4, 0.88], "color": "79999F", "see": "The back door, shut, with nobody near it"}],
+    ["s_nora_squeak", {"room": "starlite-hall", "crop": [0.25, 0.3, 0.5, 0.68], "figure": "walking", "color": "F6BB9F", "see": "A figure walking down the back hall"}],
+    ["s_nora_door", {"room": "starlite-hall", "crop": [0.58, 0.08, 0.4, 0.88], "color": "79999F", "see": "The back door, shut"}],
     ["s_nora_time", {"mood": "mood-clock", "color": "B7A773", "see": "A round wall clock"}]
    ]
   ],
   "denny": [
    [
-    ["s_denny_confess", {"room": "starlite-office", "crop": [0.25, 0.2, 0.5, 0.62], "figure": "reaching", "color": "F6B86E", "see": "A figure reaching over the desk"}],
-    ["s_denny_stayed", {"room": "starlite-repair", "crop": [0.0, 0.4, 0.5, 0.6], "figure": "hugging-knees", "color": "20628E", "see": "A figure on the floor of the repair room, knees pulled in"}],
+    ["s_denny_confess", {"room": "starlite-office", "crop": [0.35, 0.22, 0.42, 0.7], "figure": "reaching", "color": "F6B86E", "see": "A figure reaching over the desk"}],
+    ["s_denny_stayed", {"room": "starlite-repair", "crop": [0.12, 0.4, 0.5, 0.6], "figure": "hugging-knees", "color": "20628E", "see": "A figure on the floor of the repair room, knees pulled in"}],
     ["s_denny_home", {"mood": "mood-streetlight", "figure": "walking", "color": "3A3373", "see": "A figure walking home under a streetlight"}],
     ["s_denny_notthere", {"mood": "mood-phone", "color": "B7A773", "see": "A phone off its hook"}]
    ],
    [
-    ["s_denny_wrong", {"room": "starlite-office", "crop": [0.2, 0.45, 0.5, 0.55], "figure": "running", "color": "ED8063", "see": "A figure running with a bag"}],
-    ["s_denny_heard", {"room": "starlite-repair", "crop": [0.5, 0.2, 0.5, 0.6], "figure": "ear-to-wall", "color": "7E6F8C", "see": "A figure with one ear against the wall"}],
+    ["s_denny_wrong", {"room": "starlite-office", "crop": [0.25, 0.45, 0.5, 0.55], "figure": "running", "color": "ED8063", "see": "A figure running with a bag"}],
+    ["s_denny_heard", {"room": "starlite-repair", "crop": [0.45, 0.12, 0.55, 0.62], "figure": "ear-to-wall", "color": "7E6F8C", "see": "A figure with one ear against the wall"}],
     ["s_denny_address", {"mood": "mood-window", "figure": "asleep", "color": "7A9BC7", "see": "A figure asleep under a window"}],
     ["s_denny_noplace", {"mood": "mood-streetlight", "figure": "carrying", "color": "3A3373", "see": "A figure carrying a box, under a streetlight"}]
    ],
    [
     ["s_denny_van", {"moment": "starlite-version-van", "color": "3A3373", "see": "A light van backing out, headlights off. The driver's window is black"}],
-    ["s_denny_wax", {"room": "starlite-hall", "crop": [0.2, 0.5, 0.6, 0.5], "figure": "pushing", "color": "F6BB9F", "see": "A figure pushing a mop down the back hall"}],
+    ["s_denny_wax", {"room": "starlite-hall", "crop": [0.25, 0.3, 0.5, 0.68], "figure": "pushing", "color": "F6BB9F", "see": "A figure pushing a mop down the back hall"}],
     ["s_denny_front", {"mood": "starlite-floor", "figure": "walking", "color": "B8A99F", "see": "A figure crossing the empty skating floor"}],
-    ["s_denny_door", {"room": "starlite-lot", "crop": [0.45, 0.2, 0.5, 0.6], "figure": "carrying", "color": "79999F", "see": "A figure carrying a load to the dumpster"}]
+    ["s_denny_door", {"room": "starlite-lot", "crop": [0.55, 0.3, 0.45, 0.6], "figure": "carrying", "color": "79999F", "see": "A figure carrying a load to the dumpster"}]
    ]
   ],
   "dutton": [
@@ -615,16 +621,16 @@
     ["s_dutton_cards", {"prop": "playing-cards", "color": "BADCB4", "see": "Five playing cards, face down"}]
    ],
    [
-    ["s_dutton_cracked", {"room": "starlite-hall", "crop": [0.66, 0.2, 0.3, 0.5], "figure": "back", "color": "ED8063", "see": "A figure at the back door, seen from behind"}],
-    ["s_dutton_excuse", {"room": "starlite-hall", "crop": [0.66, 0.2, 0.3, 0.5], "figure": "two-weights", "color": "ED8063", "see": "A figure at the back door, a heavy can in each hand"}],
-    ["s_dutton_gone", {"room": "starlite-hall", "crop": [0.6, 0.1, 0.38, 0.7], "figure": "two-weights", "color": "79999F", "see": "A figure leaving by the back door, a heavy can in each hand"}],
-    ["s_dutton_swap", {"room": "starlite-office", "crop": [0.3, 0.4, 0.35, 0.5], "figure": "reaching", "color": "B7A773", "see": "A figure at the desk, counting out bills"}]
+    ["s_dutton_cracked", {"room": "starlite-hall", "crop": [0.65, 0.12, 0.28, 0.8], "figure": "back", "color": "ED8063", "see": "A figure at the back door, seen from behind"}],
+    ["s_dutton_excuse", {"room": "starlite-hall", "crop": [0.65, 0.12, 0.28, 0.8], "figure": "two-weights", "color": "ED8063", "see": "A figure at the back door, a heavy can in each hand"}],
+    ["s_dutton_gone", {"room": "starlite-hall", "crop": [0.58, 0.08, 0.4, 0.88], "figure": "two-weights", "color": "79999F", "see": "A figure leaving by the back door, a heavy can in each hand"}],
+    ["s_dutton_swap", {"room": "starlite-office", "crop": [0.36, 0.35, 0.4, 0.58], "figure": "reaching", "color": "B7A773", "see": "A figure at the desk, counting out bills"}]
    ],
    [
     ["s_dutton_told", {"mood": "mood-payphone", "color": "205E42", "see": "An empty payphone on a dark corner"}],
-    ["s_dutton_closet", {"room": "starlite-office", "crop": [0.0, 0.1, 0.35, 0.7], "figure": "arm-out", "color": "B5788B", "see": "The supply closet. A black figure, one arm held out"}],
+    ["s_dutton_closet", {"room": "starlite-office", "crop": [0.02, 0.1, 0.4, 0.85], "figure": "arm-out", "color": "B5788B", "see": "The supply closet. A black figure, one arm held out"}],
     ["s_dutton_heard", {"mood": "mood-radio", "color": "B57767", "see": "A cassette radio on a shelf"}],
-    ["s_dutton_fine", {"room": "dutton-shop", "crop": [0.0, 0.1, 0.6, 0.7], "color": "B7A22A", "see": "A row of game machines along a wall"}]
+    ["s_dutton_fine", {"room": "dutton-shop", "crop": [0, 0.25, 0.6, 0.7], "color": "B7A22A", "see": "A row of game machines along a wall"}]
    ]
   ]
  },
@@ -639,7 +645,7 @@
   "s_nora_untested": {"the": "whether that back door was locked", "you": "you'd never tried that handle, even though you'd told an officer you had", "press": ["Why did you tell the officer you'd checked?", "\"Because it's my job to check it. Twenty-three years, and I sat there like a fool.\""]},
   "s_nora_money": {"the": "the money", "you": "there was $1,820 for the bank and $320 in the bottom drawer", "press": ["Who counted it?", "\"I did. Twice. I had the slip made out before he ever came in.\""]},
   "s_nora_straight": {"the": "the bottom drawer", "you": "he went straight to the bottom drawer, and you'd never told him it was there", "press": ["Did he open anything else first?", "\"No. One drawer. He pulled it out so far it nearly landed on my foot.\""]},
-  "s_nora_knew": {"the": "who knew about that drawer", "you": "three people knew about that drawer: you, Denny Rusk and Cal Dutton", "press": ["Anybody else? The owner? A bookkeeper?", "\"The owner hasn't been in that office since Christmas. It's us three.\""]},
+  "s_nora_knew": {"the": "who knew about that drawer", "you": "three people knew about that drawer: you, Denny Rusk and Cal Dutton", "press": ["Anybody else? The owner? A bookkeeper?", "\"The owner hasn't been in that office since Labor Day. It's us three.\""]},
   "s_nora_denny": {"the": "who you thought of that night", "you": "you kept thinking about how tall Denny Rusk is", "press": ["Do you think it was Denny?", "\"No.\" She doesn't look at you. \"I said I don't like thinking it. That's all I said.\""]},
   "s_nora_early": {"the": "what time Denny Rusk gets in", "you": "Denny Rusk was always there before you, whatever time you opened", "press": ["What time do you open up?", "\"Eight. Seven, if there's a party. It makes no difference. He's here.\""]},
   "s_nora_keys": {"the": "who has keys", "you": "Denny Rusk had keys to the front, the back and the repair room", "press": ["Has anybody ever borrowed them?", "\"He'd sooner lend you his teeth. He keeps them on a clip.\""]},
@@ -675,7 +681,7 @@
   "s_dutton_nospoke": {"the": "the last time you talked to Nora Pell", "you": "you hadn't talked to Nora Pell since Wednesday afternoon", "press": ["Why haven't you called her?", "\"What do you say to somebody? I'll send flowers.\""]},
   "s_dutton_denny": {"the": "Denny Rusk", "you": "Denny Rusk had a key, and he was broke", "press": ["Did you ever see him take anything?", "\"I never said that. I fix pinball machines. I'm only telling you what I'd look at.\""]},
   "s_dutton_boots": {"the": "those work boots", "you": "you wear a nine", "press": ["Have you got another pair?", "\"One pair. I told you, they're good boots.\""]},
-  "s_dutton_heels": {"the": "the new heels", "you": "you had new heels put on in January", "press": ["Where did you have it done?", "\"A fella on Flagler. Twelve dollars. He robbed me.\" He hears it, and laughs."]},
+  "s_dutton_heels": {"the": "the new heels", "you": "you had new heels put on in October", "press": ["Where did you have it done?", "\"A fella on Flagler. Twelve dollars. He robbed me.\" He hears it, and laughs."]},
   "s_dutton_van": {"the": "the van", "you": "the white '78 Chevrolet van is yours", "press": ["Does anybody else drive it?", "\"Nobody. My whole living's in the back of it.\""]},
   "s_dutton_clip": {"the": "the damage to the van", "you": "somebody had clipped you in a parking lot", "press": ["Which parking lot?", "\"One with cars in it. I came out and it was like that.\""]},
   "s_dutton_fuse": {"the": "the fuse on the carpet", "you": "the fuse could be yours, because you'd been in the office that afternoon", "press": ["Where were you standing?", "\"By the file cabinet. That's where she keeps the change. I'm in there every week.\""]},

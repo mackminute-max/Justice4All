@@ -391,7 +391,15 @@ static func dots(filled: int, most := 6, side := 15.0) -> Control:
 static func balloon(text: String, width: float, tail := Vector2(-1, 0), points := 17.0, tallest := 260.0) -> Control:
 	var inner := width - 36
 	var tall := minf(measure(text, points, inner).y + 4, tallest)
-	var node := box(null, PAPER, 0)
+	# Round corners tell somebody's own words from a caption, which has square ones.
+	var shape := StyleBoxFlat.new()
+	shape.bg_color = PAPER
+	shape.border_color = INK
+	shape.set_border_width_all(3)
+	shape.set_corner_radius_all(18)
+	shape.set_content_margin_all(0)
+	var node := PanelContainer.new()
+	node.add_theme_stylebox_override("panel", shape)
 	node.custom_minimum_size = Vector2(width, tall + 28)
 	node.size = node.custom_minimum_size
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -463,7 +471,7 @@ static func portrait(id: String, expression: String, name_: String, area: Vector
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var inside := Control.new()
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inside.add_child(place(picture(image, missing, area - Vector2(6, 6), Rect2(0, 0, 1, 0.8)), 3, 3))
+	inside.add_child(place(picture(image, missing, area - Vector2(6, 6), Rect2(0.2, 0, 0.6, 0.8)), 3, 3))
 	frame.add_child(inside)
 	return frame
 

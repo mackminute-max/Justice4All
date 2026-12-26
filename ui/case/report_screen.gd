@@ -1,5 +1,5 @@
 extends Control
-## The first officers' report on a desk, and then Roll Call: two detectives out of four, who stay partners for the whole case.
+## The report Lieutenant Park hands over, and then two detectives out of four, who stay partners for the whole case.
 
 const Look := preload("res://ui/look/look.gd")
 
@@ -29,7 +29,7 @@ func _build() -> void:
 
 
 func _report() -> void:
-	host.signs(self, "Roll Call", func() -> void:
+	host.signs(self, "Pick detectives", func() -> void:
 		_calling = true
 		_build(), "next")
 	var page := Look.column([
@@ -39,8 +39,9 @@ func _report() -> void:
 	], 10)
 	for words: String in host.data["report"]:
 		page.add_child(host.linked(words, 18))
-	page.add_child(Look.line())
-	page.add_child(Look.wrapped("That's all anybody knows so far. Pick two detectives, and they'll take it from here.", 15))
+	var from: Dictionary = host.opening()["report"]
+	add_child(Look.place(Look.balloon(from["says"], 256, Vector2(0, 1), 17), 30, 172))
+	add_child(Look.place(Look.portrait(from["lieutenant"], "calm", from["name"], Vector2(220, 300)), 48, 330))
 	add_child(Look.place(Look.box(Look.scroll(page), Look.PAPER, 22, 8), 330, 92, 620, 590))
 
 

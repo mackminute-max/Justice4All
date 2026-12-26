@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/rosa_broken.png-3074fee2bca384559d8a7599ed7be
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.9
+compress/lossy_quality=0.75
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

@@ -80,7 +80,7 @@
   {
    "id": "motel",
    "name": "The Coral Court Motel",
-   "text": "Room 12, ground floor. A jewelry salesman named Ray Dunmore is dead on the bathroom tile. The door was locked. It looks like a fall.",
+   "text": "Room 12, ground floor. A jewelry salesman named Arthur Dunmore is dead on the bathroom tile. The door was locked. It looks like a fall.",
    "reason": "Return to Room 12. The motel is keeping it shut for you.",
    "targets": [
     {
@@ -294,7 +294,7 @@
     },
     {
      "id": "hartley",
-     "name": "June Hartley, Room 14",
+     "name": "Ellen Hartley, Room 14",
      "type": "Witness",
      "text": "Awake all night with a sick kid. She keeps looking at the lot.",
      "questions": [
@@ -382,12 +382,12 @@
   {
    "id": "morgue",
    "name": "County Morgue",
-   "text": "Cold, bright and quiet. Dr. Miriam Osei has already started.",
+   "text": "Cold, bright and quiet. Dr. Abena Osei has already started.",
    "reason": "The medical examiner can say whether this was a fall.",
    "targets": [
     {
      "id": "osei",
-     "name": "Dr. Miriam Osei",
+     "name": "Dr. Abena Osei",
      "type": "Witness",
      "text": "She answers the question you asked, not the one you wanted.",
      "questions": [
@@ -724,7 +724,7 @@
     },
     {
      "id": "manager",
-     "name": "Walt Pruner, night manager",
+     "name": "Gene Pruner, night manager",
      "type": "Witness",
      "text": "Delighted that something happened.",
      "questions": [
@@ -773,9 +773,9 @@
         "good_cop_bad_cop"
        ],
        "text": {
-        "fail": "\"At home, with a book. Poor Ray.\" He says it easily.",
+        "fail": "\"At home, with a book. Poor Arthur.\" He says it easily.",
         "probable": "\"At home. I certainly wasn't at any motel.\" You hadn't said motel.",
-        "strong": "\"At home, nowhere near the Coral Court.\" You hadn't told him where Ray died. The coffee cup rattles."
+        "strong": "\"At home, nowhere near the Coral Court.\" You hadn't told him where Arthur died. The coffee cup rattles."
        },
        "effects": {
         "any": {
@@ -903,7 +903,7 @@
     },
     {
      "id": "fitch",
-     "name": "Lena Fitch, shop assistant",
+     "name": "Paula Fitch, shop assistant",
      "type": "Witness",
      "text": "She waits until Crane is on the phone.",
      "questions": [
@@ -917,7 +917,7 @@
        "text": {
         "fail": "\"They were like brothers.\" She looks at the door.",
         "probable": "\"Mr. Dunmore found out about the fake stones. Mr. Crane said it would be settled by Thursday.\"",
-        "strong": "\"Mr. Dunmore was going to the police. Mr. Crane said, 'After Thursday it won't matter what Ray knows.'\""
+        "strong": "\"Mr. Dunmore was going to the police. Mr. Crane said, 'After Thursday it won't matter what Arthur knows.'\""
        },
        "effects": {
         "probable": {
@@ -1035,7 +1035,7 @@
    "targets": [
     {
      "id": "bartender",
-     "name": "Connie Hale, bartender",
+     "name": "Connie Dell, bartender",
      "type": "Witness",
      "text": "Drying the same glass since you came in.",
      "questions": [
@@ -1048,8 +1048,8 @@
        ],
        "text": {
         "fail": "\"People argue. It's a bar.\"",
-        "probable": "\"Eddie said he'd wring Ray's neck over a watch.\"",
-        "strong": "\"Eddie said he'd wring his neck. Then Ray gave him his money back and they had a drink.\""
+        "probable": "\"Eddie said he'd wring Arthur's neck over a watch.\"",
+        "strong": "\"Eddie said he'd wring his neck. Then Arthur gave him his money back and they had a drink.\""
        },
        "effects": {
         "probable": {
@@ -1079,7 +1079,7 @@
        "text": {
         "fail": "\"I heard things. I forget which.\"",
         "probable": "\"Glass. The partner swapped the real ones months ago.\"",
-        "strong": "\"All glass. Crane sold the real ones to pay the track, and Ray found out.\""
+        "strong": "\"All glass. Crane sold the real ones to pay the track, and Arthur found out.\""
        },
        "effects": {
         "probable": {
@@ -1152,7 +1152,7 @@
    "origin": "hartley"
   },
   "hartley_crane": {
-   "title": "June picks out Crane",
+   "title": "Ellen picks out Crane",
    "text": "He is the man she saw leaving.",
    "origin": "hartley",
    "subject": "crane",
@@ -1292,7 +1292,7 @@
   "crane": {
    "state": {
     "osei": {
-     "name": "Dr. Miriam Osei, medical examiner",
+     "name": "Dr. Abena Osei, medical examiner",
      "kind": "witness",
      "card": "wound",
      "origin": "examiner",
@@ -1336,7 +1336,7 @@
      ]
     },
     "hartley": {
-     "name": "June Hartley, Room 14",
+     "name": "Ellen Hartley, Room 14",
      "kind": "witness",
      "card": "hartley_crane",
      "origin": "hartley",
@@ -1361,7 +1361,7 @@
      "sworn": "sworn_hartley"
     },
     "fitch": {
-     "name": "Lena Fitch, shop assistant",
+     "name": "Paula Fitch, shop assistant",
      "kind": "witness",
      "card": "fitch_threat",
      "origin": "fitch",
@@ -1563,7 +1563,7 @@
   "rusk": {
    "state": {
     "osei": {
-     "name": "Dr. Miriam Osei, medical examiner",
+     "name": "Dr. Abena Osei, medical examiner",
      "kind": "witness",
      "card": "wound",
      "origin": "examiner",
@@ -1680,7 +1680,7 @@
      ]
     },
     "bartender": {
-     "name": "Connie Hale, bartender",
+     "name": "Connie Dell, bartender",
      "kind": "witness",
      "card": "rusk_argument",
      "origin": "bar",
@@ -1706,7 +1706,7 @@
    },
    "defense": {
     "job": {
-     "name": "Walt Pruner and the job sheet",
+     "name": "Gene Pruner and the job sheet",
      "kind": "witness",
      "origin": "lanes",
      "base": 3,
@@ -1738,7 +1738,7 @@
    ],
    [
     "Nine days before",
-    "Ray Dunmore works it out. Crane insures Dunmore's life."
+    "Arthur Dunmore works it out. Crane insures Dunmore's life."
    ],
    [
     "Tuesday",
@@ -1758,7 +1758,7 @@
    ],
    [
     "10:50",
-    "June Hartley sees Crane leave with the lamp in a towel. He throws it in the canal."
+    "Ellen Hartley sees Crane leave with the lamp in a towel. He throws it in the canal."
    ],
    [
     "12:30",
@@ -1783,8 +1783,8 @@
    ],
    [
     "hartley_crane",
-    "Who June Hartley saw",
-    "Interview June, then show her Crane's picture"
+    "Who Ellen Hartley saw",
+    "Interview Ellen, then show her Crane's picture"
    ],
    [
     "policy",

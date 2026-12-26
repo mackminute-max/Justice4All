@@ -10,6 +10,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+TESTIFY = ["calm", "nervous"]  # detectives, and anybody who is only met on the witness stand
 EXPRESSIONS = ["calm", "nervous", "angry", "upset", "guarded", "broken"]
 JUROR = ["calm", "attentive", "doubtful"]
 FOLDERS = {"room": "rooms", "mood": "panels", "moment": "panels", "figure": "figures", "prop": "props"}
@@ -38,13 +39,17 @@ def starlite() -> list[str]:
     rules = json.loads((ROOT / "data/investigation/rules.json").read_text(encoding="utf-8"))
     court = json.loads((ROOT / "data/prosecution/starlite.json").read_text(encoding="utf-8"))
     trial = json.loads((ROOT / "data/prosecution/rules.json").read_text(encoding="utf-8"))
-    people = set(case["people"]) | set(rules["detectives"]) | {court["judge_id"]}
-    people |= {one["id"] for one in trial["prosecutors"]} if isinstance(trial["prosecutors"], list) else set(trial["prosecutors"])
-    names = {f"people/{person}_{face}.png" for person in people for face in EXPRESSIONS}
+    opening = json.loads((ROOT / "data/campaign/opening.json").read_text(encoding="utf-8"))
+    lawyers = {court["judge_id"], court["lawyer"], opening["roll_call"]["lieutenant"]}
+    lawyers |= {one["id"] for one in trial["prosecutors"]} if isinstance(trial["prosecutors"], list) else set(trial["prosecutors"])
+    stand = set(rules["detectives"]) | {one["art"] for one in court["special"].values()}
+    names = {f"people/{person}_{face}.png" for person in case["people"] for face in EXPRESSIONS}
+    names |= {f"people/{person}_{face}.png" for person in stand for face in TESTIFY} | {f"people/{person}_calm.png" for person in lawyers}
+    names |= {f"panels/{page['picture']}.png" for page in opening["front_pages"].values()}
     jurors = trial["jurors"]
     names |= {f"people/{one['id'] if isinstance(one, dict) else one}_{face}.png" for one in jurors for face in JUROR}
     # Panels name their pictures in the data, or in the screens for the pages every case shares. Screens name their own rooms.
-    sources = [ROOT / "data/investigation/starlite.json", ROOT / "data/prosecution/starlite.json", ROOT / "data/prosecution/rules.json"]
+    sources = [ROOT / "data/campaign/opening.json", ROOT / "data/investigation/starlite.json", ROOT / "data/prosecution/starlite.json", ROOT / "data/prosecution/rules.json"]
     for path in sources + [path for folder in ("case", "court", "look") for path in (ROOT / "ui" / folder).glob("*.gd")]:
         text = path.read_text(encoding="utf-8")
         for key, name in re.findall(r'"(room|mood|moment|figure|prop)": "([\w-]+)"', text):

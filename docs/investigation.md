@@ -6,7 +6,7 @@ This page has no spoilers. `data/investigation/starlite.json` and `starlite_trut
 
 ## Play it
 
-Title page, "The Starlite robbery". It saves after every choice, and "Back to the case" brings it back to the same screen.
+A click on the title screen opens the main menu, and "New Game" starts. The opening pages and roll call come first, from `data/campaign/opening.json`. "Test tools" in the menu starts Starlite without them. It saves after every choice, and "Continue" brings it back to the same screen.
 
 ## Screens
 
@@ -14,6 +14,7 @@ Title page, "The Starlite robbery". It saves after every choice, and "Back to th
 |---|---|
 | `ui/case/host.gd` | Holds the case, sends commands, saves, and plays the comic pages one after another |
 | `ui/case/pages.gd` | Which comic page follows which moment |
+| `ui/case/roll_call_screen.gd` | The roll call sheet, after the opening |
 | `ui/case/report_screen.gd` | The first report, and choosing two detectives |
 | `ui/case/scene_screen.gd` | The scene: who does what, the rooms, looking closely, marking, and releasing it |
 | `ui/case/talk_screen.gd` | Interviews and interrogations |
@@ -24,6 +25,7 @@ Title page, "The Starlite robbery". It saves after every choice, and "Back to th
 
 - The exact words are shown before they are said. With a finger, the first tap shows them and the second says them.
 - Comic panels are data in the case file: `intro`, `arrives`, `later` and `versions`. A panel only shows what somebody has said or found, and one that comes from a person says whose version it is. `tests/test_case.gd` checks this.
+- Panels are black and white: a panel uses `name_ink.png` if there is one, and `name.png` if not. The newspaper is set in type by `ui/look/front_page.gd`, so its headline is data.
 - `ui/investigation` holds the first test's screens. They are off the title page and only the older tests open them.
 
 ## Rules
@@ -97,13 +99,14 @@ To add a case, write its two files. `ui/case/host.gd` names the one that is play
 ## Checks
 
 ```sh
+godot --headless --path . --script res://tests/opening_input.gd
 godot --headless --path . --script res://tests/run_all.gd -- investigation case
 godot --headless --path . --script res://tests/case_input.gd
 godot --headless --path . --script res://tests/case_walk.gd -- 40 1
 godot --headless --path . --script res://tools/investigation_report.gd -- 16
 ```
 
-The second checks mouse, touch and keyboard in an interview. The third presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The last plays the case in different ways. With 16 lab orders and all six pairs of detectives, 96 games each:
+The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The last plays the case in different ways. With 16 lab orders and all six pairs of detectives, 96 games each:
 
 | Way of playing | Right person | Wrong person | Nobody | Strong affidavit | Average block of arrest |
 |---|---|---|---|---|---|

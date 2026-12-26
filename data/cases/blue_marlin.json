@@ -344,8 +344,8 @@
        ],
        "text": {
         "fail": "People heard shouting. Nobody will say more.",
-        "probable": "The desk clerk, Walter Nims, was ten feet away.",
-        "strong": "The desk clerk, Walter Nims, was ten feet away and hasn't compared stories with Rosa."
+        "probable": "The desk clerk, Edwin Nims, was ten feet away.",
+        "strong": "The desk clerk, Edwin Nims, was ten feet away and hasn't compared stories with Rosa."
        },
        "effects": {
         "probable": {
@@ -380,7 +380,7 @@
     },
     {
      "id": "clerk",
-     "name": "Walter Nims, desk clerk",
+     "name": "Edwin Nims, desk clerk",
      "type": "Witness",
      "text": "Precise, a little pleased to be asked.",
      "questions": [
@@ -467,7 +467,7 @@
    "targets": [
     {
      "id": "pruitt",
-     "name": "Hal Pruitt, dock hand",
+     "name": "Hal Stroud, dock hand",
      "type": "Witness",
      "text": "\"I saw him. I told the other cop I saw him.\"",
      "questions": [
@@ -1267,7 +1267,7 @@
    "offense": true
   },
   "clerk_handover": {
-   "title": "Walter's account",
+   "title": "Edwin's account",
    "text": "The desk clerk saw the handover and heard the threat.",
    "origin": "clerk",
    "offense": true
@@ -1301,7 +1301,7 @@
    "indirect": true
   },
   "dock_id": {
-   "title": "Pruitt names Reed",
+   "title": "Stroud names Reed",
    "text": "The dock hand says he saw Reed with an envelope.",
    "origin": "dock",
    "subject": "reed",
@@ -1310,7 +1310,7 @@
   },
   "dock_doubt": {
    "title": "Bad light at the dock",
-   "text": "Pruitt couldn't have seen the driver's face.",
+   "text": "Stroud couldn't have seen the driver's face.",
    "origin": "dock"
   },
   "drawer_clear": {
@@ -1473,7 +1473,7 @@
      "sworn": "sworn_cashier"
     },
     "clerk": {
-     "name": "Walter Nims, desk clerk",
+     "name": "Edwin Nims, desk clerk",
      "kind": "witness",
      "card": "clerk_handover",
      "origin": "clerk",
@@ -1614,7 +1614,7 @@
    },
    "defense": {
     "pruitt": {
-     "name": "Hal Pruitt, dock hand",
+     "name": "Hal Stroud, dock hand",
      "kind": "witness",
      "origin": "dock",
      "base": 4,
@@ -1672,7 +1672,7 @@
      "sworn": "sworn_cashier"
     },
     "clerk": {
-     "name": "Walter Nims, desk clerk",
+     "name": "Edwin Nims, desk clerk",
      "kind": "witness",
      "card": "clerk_handover",
      "origin": "clerk",
@@ -1718,7 +1718,7 @@
      "objection_ground": "speculation"
     },
     "dock": {
-     "name": "Hal Pruitt, dock hand",
+     "name": "Hal Stroud, dock hand",
      "kind": "witness",
      "card": "dock_id",
      "origin": "dock",
@@ -1816,7 +1816,7 @@
    ],
    [
     "3:12",
-    "Hal Pruitt sees Reed's car leave with the sun in his eyes, and believes he saw Reed."
+    "Hal Stroud sees Reed's car leave with the sun in his eyes, and believes he saw Reed."
    ],
    [
     "8:00",
@@ -1832,7 +1832,7 @@
    [
     "clerk_handover",
     "A second witness to the handover",
-    "Canvass the lobby, then interview Walter"
+    "Canvass the lobby, then interview Edwin"
    ],
    [
     "ticket_signature",
@@ -1852,7 +1852,7 @@
    [
     "film_identity",
     "A photograph of the robbery",
-    "Search the lobby or ask Walter, before Abrams leaves"
+    "Search the lobby or ask Edwin, before Abrams leaves"
    ]
   ]
  }
