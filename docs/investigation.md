@@ -6,7 +6,7 @@ This page has no spoilers. `data/investigation/starlite.json` and `starlite_trut
 
 ## Play it
 
-Title page, "New Game". The opening pages and roll call come first, from `data/campaign/opening.json`. "Test tools" on the title page starts Starlite without them. It saves after every choice, and "Continue" brings it back to the same screen.
+A click on the title screen opens the main menu, and "New Game" starts. The opening pages and roll call come first, from `data/campaign/opening.json`. "Test tools" in the menu starts Starlite without them. It saves after every choice, and "Continue" brings it back to the same screen.
 
 ## Screens
 

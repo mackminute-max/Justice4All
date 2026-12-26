@@ -22,6 +22,8 @@ func _run() -> void:
 		Look.text_scale = Look.SIZES[i]
 		_main.show_title()
 		await _wait()
+		_check(_find("New Game") == null, "the menu isn't on the title screen")
+		await _use("Main menu", how)
 		await _use("New Game", how)
 		if _main._screen.has_method("has_note") and _main._screen.has_note():
 			await _use("New Game", how)  # yes, start over
@@ -44,6 +46,12 @@ func _run() -> void:
 		_check(_where().ends_with("scene_screen.gd"), "and arrive by %s" % how)
 	var before := JSON.stringify(_main._screen.inv.to_save())
 	_main.show_title()
+	await _wait()
+	var key := InputEventKey.new()
+	key.keycode = KEY_K
+	key.physical_keycode = KEY_K
+	key.pressed = true
+	Input.parse_input_event(key)
 	await _wait()
 	await _use("Continue", "mouse")
 	_check(_main._screen.inv != null and JSON.stringify(_main._screen.inv.to_save()) == before, "Continue opens the same case")

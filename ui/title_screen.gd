@@ -1,7 +1,8 @@
 extends "res://ui/look/stage.gd"
-## The first page.
+## The title screen, and the main menu behind it.
 
 var _main: Control
+var _cover := false  # the title screen is showing
 var _host := preload("res://ui/court/host.gd")
 var _case := preload("res://ui/case/host.gd")
 
@@ -16,10 +17,32 @@ func _ready() -> void:
 	_front()
 
 
-## Mack's cover has its own lettering, so the menu is one row of paper along the bottom edge.
+## The cover, with nothing on it but its own lettering. Any key, click or tap opens the main menu.
 func _front() -> void:
 	var page := Control.new()
 	page.add_child(Look.backdrop("res://art/interface/title.png", "Dade '84: the cover"))
+	var on := Button.new()
+	on.accessibility_name = "Main menu"
+	for state: String in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+		on.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	on.pressed.connect(menu)
+	page.add_child(Look.place(on, 0, 0, Look.STAGE.x, Look.STAGE.y))
+	show_screen(page)
+	Look.focus(on)
+	_cover = true
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if _cover and event.is_pressed() and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		menu()
+
+
+## The main menu, on a picture of its own.
+func menu() -> void:
+	_cover = false
+	var page := Control.new()
+	page.add_child(Look.backdrop("res://art/interface/main-menu.png", "The main menu picture goes here"))
 	var in_case: bool = _case.new().has_save()
 	var in_court: bool = _host.new().has_save()
 	var choices := []
@@ -31,14 +54,14 @@ func _front() -> void:
 	choices.append(["Test tools", _tools])
 	if not OS.has_feature("web"):
 		choices.append(["Quit", func() -> void: get_tree().quit()])
-	var row := Look.row([], 14)
+	var list := Look.column([], 16)
 	for choice: Array in choices:
-		row.add_child(Look.button(choice[0], choice[1], Look.CORAL if row.get_child_count() == 0 else Look.PAPER, 28 / Look.text_scale))
-	page.add_child(row)
-	row.reset_size()
-	row.position = Vector2((Look.STAGE.x - row.get_combined_minimum_size().x) / 2, 650)
+		var button := Look.button(choice[0], choice[1], Look.CORAL if list.get_child_count() == 0 else Look.PAPER, 34 / Look.text_scale)
+		button.custom_minimum_size.y = 62
+		list.add_child(button)
+	page.add_child(Look.place(list, 90, 210, 320, 0))
 	show_screen(page)
-	Look.focus(row.get_child(0))
+	Look.focus(list.get_child(0))
 
 
 func _new_game(saved: bool) -> void:
@@ -74,5 +97,5 @@ func _files() -> void:
 		page.add_child(Look.place(card, 16 + (i % 3) * 418, 150 + (i / 3) * 262, 406, 246))
 		if i == 0:
 			Look.focus(card)
-	page.add_child(Look.place(Look.button("Back", _front, Look.PAPER, 24), 1150, 24, 110, 48))
+	page.add_child(Look.place(Look.button("Back", menu, Look.PAPER, 24), 1150, 24, 110, 48))
 	show_screen(page)
