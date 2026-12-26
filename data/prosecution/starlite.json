@@ -3,13 +3,13 @@
  "judge": "Judge Miriam Kessler",
  "judge_id": "kessler",
  "lawyer": "salas",
- "date": "June 1984",
+ "date": "January 1984",
  "day": "Tuesday",
  "basic_crime": [
   "s_nora_robbery"
  ],
  "forbidden": {
-  "r_denny_1981": "What happened three years ago isn't evidence of this."
+  "r_denny_1981": "What happened two years ago isn't evidence of this."
  },
  "special": {
   "lab": {
@@ -321,7 +321,7 @@
  "basic": {
   "nora": {
    "q": "Would you tell the jury your name, and why you're here?",
-   "a": "\"Nora Pell. I'm the night manager at the Starlite Roller Rink.\" She looks at the jury. \"On March seventh a man came in from the back hall with a gun, and he took the money.\"",
+   "a": "\"Nora Pell. I'm the night manager at the Starlite Roller Rink.\" She looks at the jury. \"On December seventh a man came in from the back hall with a gun, and he took the money.\"",
    "pin": "Who else was in the office with you that night?",
    "firm": "\"Nobody. I'd sent everybody home.\"",
    "gives": [
@@ -332,7 +332,7 @@
    "q": "Would you tell the jury your name, and what you do at the rink?",
    "a": "\"Dennis Rusk. Denny. I fix the skates, and I do the floors.\" He folds himself up a little smaller in the chair.",
    "gives": [],
-   "pin": "Were you working on the night of March seventh?",
+   "pin": "Were you working on the night of December seventh?",
    "firm": "\"Yes. I closed up with Mrs. Pell.\""
   },
   "dutton": {
@@ -824,7 +824,7 @@
    ],
    "outs": [
     [
-     "Wednesday, March seventh. You're certain?",
+     "Wednesday, December seventh. You're certain?",
      "\"Wednesday's cards.\""
     ],
     [
@@ -1009,7 +1009,7 @@
    "part": "after",
    "worth": 3,
    "title": "He never saw that bag",
-   "text": "I never saw that bag till your people pulled it out. The kid's been in my shop. He helped me move two machines in January.",
+   "text": "I never saw that bag till your people pulled it out. The kid's been in my shop. He helped me move two machines in October.",
    "short": "anybody could have put it there",
    "ask": "What about the bag the police found?",
    "told": [],
@@ -1032,12 +1032,12 @@
     ],
     [
      "And you never looked under your own machines?",
-     "\"Not since January.\""
+     "\"Not since October.\""
     ]
    ],
    "slip": "\"People come and go. It's a warehouse.\"",
    "open": [
-    "Who else has been in there since January?",
+    "Who else has been in there since October?",
     "\"Customers. The kid. My daughter.\"",
     []
    ],
@@ -1142,7 +1142,7 @@
    "counter": [],
    "outs": [
     [
-     "That week. The week of March seventh?",
+     "That week. The week of December seventh?",
      "\"The first Wednesday of the month. That's what that is.\""
     ],
     [
@@ -1166,7 +1166,7 @@
    "title": "He could have asked a friend",
    "text": "Cal Dutton could have had five hundred dollars off me any day of the week. He knew that. He never asked.",
    "short": "he had friends he could ask",
-   "ask": "Did he ever come to you for money, that spring?",
+   "ask": "Did he ever come to you for money, that fall?",
    "told": [],
    "breaks": {
     "cards": [
@@ -1460,7 +1460,7 @@
      "\"No. Skates.\""
     ],
     [
-     "And you weren't at the rink on March seventh?",
+     "And you weren't at the rink on December seventh?",
      "\"I was in Tampa.\""
     ]
    ],
@@ -2318,7 +2318,7 @@
       "unproven",
       "loan"
      ],
-     "text": "Your captain tells people you settled on my client the day you met him. Isn't that so?",
+     "text": "Your lieutenant tells people you settled on my client the day you met him. Isn't that so?",
      "answer": "\"That's not how it works.\" It comes out sharp.",
      "trust": -2,
      "objection": "hearsay",
@@ -2828,10 +2828,10 @@
   "s_nora_robbery": {
    "room": "starlite-office",
    "crop": [
-    0.25,
-    0.2,
-    0.5,
-    0.62
+    0.35,
+    0.22,
+    0.42,
+    0.7
    ],
    "figure": "arm-out",
    "color": "F6B86E",
@@ -2840,7 +2840,7 @@
   "s_nora_tall": {
    "room": "starlite-office",
    "crop": [
-    0.3,
+    0.38,
     0.0,
     0.4,
     0.6
@@ -2852,7 +2852,7 @@
   "s_nora_kneeling": {
    "room": "starlite-office",
    "crop": [
-    0.2,
+    0.25,
     0.45,
     0.5,
     0.55
@@ -2864,9 +2864,9 @@
   "s_nora_straight": {
    "room": "starlite-office",
    "crop": [
-    0.62,
-    0.25,
-    0.3,
+    0.6,
+    0.38,
+    0.38,
     0.6
    ],
    "figure": "bending",
@@ -2877,10 +2877,10 @@
   "s_nora_knew": {
    "room": "starlite-office",
    "crop": [
-    0.62,
-    0.4,
+    0.68,
+    0.5,
     0.3,
-    0.5
+    0.48
    ],
    "prop": "file-drawer",
    "color": "B7A773",
@@ -2889,10 +2889,10 @@
   "s_nora_keys": {
    "room": "starlite-hall",
    "crop": [
-    0.6,
-    0.1,
-    0.38,
-    0.7
+    0.58,
+    0.08,
+    0.4,
+    0.88
    ],
    "figure": "back",
    "color": "79999F",
@@ -2901,10 +2901,10 @@
   "s_nora_denny": {
    "room": "starlite-hall",
    "crop": [
-    0.1,
+    0.2,
     0.1,
     0.5,
-    0.7
+    0.8
    ],
    "figure": "back",
    "color": "7E6F8C",
@@ -2918,10 +2918,10 @@
   "i_tape": {
    "room": "starlite-hall",
    "crop": [
-    0.66,
-    0.2,
-    0.3,
-    0.5
+    0.65,
+    0.12,
+    0.28,
+    0.8
    ],
    "prop": "tape",
    "color": "ED8063",
@@ -2931,9 +2931,9 @@
    "room": "starlite-hall",
    "crop": [
     0.3,
-    0.6,
-    0.5,
-    0.4
+    0.72,
+    0.4,
+    0.28
    ],
    "prop": "shoe-print",
    "color": "F6BB9F",
@@ -2947,10 +2947,10 @@
   "w_van": {
    "room": "dutton-shop",
    "crop": [
-    0.3,
-    0.2,
-    0.5,
-    0.6
+    0.4,
+    0.25,
+    0.4,
+    0.5
    ],
    "prop": "van-broken",
    "color": "79999F",
@@ -2959,8 +2959,8 @@
   "i_shards": {
    "room": "starlite-lot",
    "crop": [
-    0.4,
-    0.55,
+    0.45,
+    0.6,
     0.4,
     0.4
    ],
@@ -2971,10 +2971,10 @@
   "w_bag": {
    "room": "dutton-shop",
    "crop": [
-    0.0,
-    0.4,
+    0.05,
     0.5,
-    0.55
+    0.45,
+    0.5
    ],
    "prop": "bank-bag",
    "color": "B7A22A",
@@ -2983,9 +2983,9 @@
   "w_gun": {
    "room": "dutton-shop",
    "crop": [
-    0.55,
-    0.4,
-    0.4,
+    0.68,
+    0.45,
+    0.32,
     0.5
    ],
    "prop": "toolbox",
@@ -2995,8 +2995,8 @@
   "r_dutton_debt": {
    "room": "dutton-shop",
    "crop": [
-    0.0,
-    0.1,
+    0,
+    0.25,
     0.6,
     0.7
    ],
@@ -3007,10 +3007,10 @@
   "s_dutton_closet": {
    "room": "interview-room",
    "crop": [
-    0.2,
-    0.1,
-    0.6,
-    0.8
+    0.28,
+    0.3,
+    0.55,
+    0.65
    ],
    "figure": "sitting",
    "color": "79999F",
@@ -3035,7 +3035,7 @@
   "s_denny_stayed": {
    "room": "starlite-repair",
    "crop": [
-    0.0,
+    0.12,
     0.4,
     0.5,
     0.6
@@ -3047,9 +3047,9 @@
   "i_sleep": {
    "room": "starlite-repair",
    "crop": [
-    0.0,
+    0.05,
     0.5,
-    0.5,
+    0.45,
     0.5
    ],
    "prop": "sleeping-bag",
@@ -3059,10 +3059,10 @@
   "i_cash": {
    "room": "starlite-repair",
    "crop": [
-    0.1,
-    0.45,
-    0.45,
-    0.5
+    0.2,
+    0.55,
+    0.4,
+    0.45
    ],
    "prop": "cash-envelope",
    "color": "BADCB4",
@@ -3081,10 +3081,10 @@
   "in": {
    "room": "starlite-hall",
    "crop": [
-    0.55,
-    0.1,
-    0.42,
-    0.75
+    0.58,
+    0.08,
+    0.4,
+    0.88
    ],
    "figure": "pushing-door",
    "color": "79999F",
@@ -3093,10 +3093,10 @@
   "crime": {
    "room": "starlite-office",
    "crop": [
-    0.2,
-    0.1,
+    0.25,
+    0.15,
     0.6,
-    0.7
+    0.8
    ],
    "figure": "arm-out",
    "color": "F6B86E",
@@ -3105,8 +3105,8 @@
   "away": {
    "room": "starlite-lot",
    "crop": [
-    0.3,
     0.2,
+    0.25,
     0.6,
     0.7
    ],
@@ -3241,7 +3241,7 @@
     "close": "Front door, back door, repair room. Denny Rusk had the keys to all three, and she'd given them to him."
    },
    "s_nora_out": {
-    "ask": "How were the game machines doing, that spring?",
+    "ask": "How were the game machines doing, that fall?",
     "say": "\"They weren't. The kids had stopped playing them. The owner wanted them gone.\"",
     "pin": "Had anybody told Mr. Dutton that?",
     "firm": "\"He'd been told. He had until the end of the month.\"",
@@ -3345,7 +3345,7 @@
     "close": "Every Wednesday, Cal Dutton parked behind that building, a few feet from that door."
    },
    "s_denny_noplace": {
-    "ask": "Did you have somewhere to live, that March?",
+    "ask": "Did you have somewhere to live, that December?",
     "say": "\"No.\" It takes him a while to go on. \"I got behind, and they put my things out.\"",
     "pin": "How long had it been?",
     "firm": "\"About two weeks. I didn't tell anybody at work.\"",
@@ -3449,7 +3449,7 @@
     "close": "He gave them the lodge, and the hours, and how much he lost. He gave them everything you'd need to check."
    },
    "s_dutton_fine": {
-    "ask": "How was business, that spring?",
+    "ask": "How was business, that fall?",
     "say": "\"Business was fine. It goes up, it goes down. That's games.\"",
     "pin": "Did you owe anybody money?",
     "firm": "\"Not a dime.\"",
@@ -3498,10 +3498,10 @@
    },
    "s_dutton_heels": {
     "ask": "Have you had any work done on those boots?",
-    "say": "\"New heels, in January. You don't throw out a good boot.\"",
+    "say": "\"New heels, in October. You don't throw out a good boot.\"",
     "pin": "Only the heels?",
     "firm": "\"Just the heels. The soles have years in them.\"",
-    "you": "you had new heels put on in January",
+    "you": "you had new heels put on in October",
     "close": "New heels, on old soles. He told the detectives that himself."
    },
    "s_dutton_van": {
@@ -3696,7 +3696,7 @@
    },
    "s_dutton_heels": {
     "ask": "Did he say anything about the heels?",
-    "say": "\"That he'd had new ones put on in January.\""
+    "say": "\"That he'd had new ones put on in October.\""
    },
    "s_dutton_van": {
     "ask": "Whose van was parked at the shop?",
@@ -4179,11 +4179,11 @@
     "show": "an eviction notice from the Coral Arms, with Denny Rusk's name on it",
     "police": {
      "ask": "Did you look into where Denny Rusk was living?",
-     "say": "\"We did. He'd been put out of the Coral Arms on February twentieth.\"",
+     "say": "\"We did. He'd been put out of the Coral Arms on November twenty-first.\"",
      "pin": "Do you know why?",
      "firm": "\"He was two months behind on the rent.\""
     },
-    "close": "He was put out on February twentieth. The rink was robbed two weeks later."
+    "close": "He was put out on November twenty-first. The rink was robbed two weeks later."
    },
    "r_denny_1981": {
     "the": "the shoplifting record",
@@ -4194,7 +4194,7 @@
      "pin": "How did that end?",
      "firm": "\"He was put on probation, and he finished it without any trouble.\""
     },
-    "close": "It was one radio, three years ago. You'll decide what that's worth."
+    "close": "It was one radio, two years ago. You'll decide what that's worth."
    },
    "r_dutton_debt": {
     "the": "the bank note",
@@ -4203,7 +4203,7 @@
      "ask": "Did you look into Cal Dutton's finances?",
      "say": "\"We found a bank note on his machines, all fourteen of them. He was three payments behind.\"",
      "pin": "When was the bank going to act?",
-     "firm": "\"March fifteenth. Eight days after the robbery.\""
+     "firm": "\"December fifteenth. Eight days after the robbery.\""
     },
     "close": "Three payments behind, on fourteen machines, and the bank was coming on the fifteenth. The rink was robbed on the seventh."
    },
@@ -4245,11 +4245,11 @@
     "show": "Nora Pell's bonding record",
     "police": {
      "ask": "Did you look into Nora Pell?",
-     "say": "\"We did. She's been bonded to handle cash since 1961.\"",
+     "say": "\"We did. She's been bonded to handle cash since 1960.\"",
      "pin": "Has there ever been a claim against her?",
      "firm": "\"Not one. No debts and no arrests, either.\""
     },
-    "close": "Nora Pell has handled other people's money since 1961. There's never been a dollar missing."
+    "close": "Nora Pell has handled other people's money since 1960. There's never been a dollar missing."
    }
   },
   "topics": {
@@ -4333,9 +4333,9 @@
  },
  "pretrial": {
   "days": [
-   "May 30 / AM",
-   "May 30 / PM",
-   "June 4 / AM"
+   "January 11 / AM",
+   "January 11 / PM",
+   "January 16 / AM"
   ],
   "handoff": [
    "The detectives are finished with it. {who} has been in the county jail since the arrest.",
@@ -4725,5 +4725,5 @@
    "s_nora_kneeling"
   ]
  },
- "last_look": "Bird Road, in the summer. The rink opens at four. Nobody turns the star on until it gets dark."
+ "last_look": "Bird Road, in January. The rink opens at four. Nobody turns the star on until it gets dark."
 }

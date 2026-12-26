@@ -1,6 +1,8 @@
 extends "res://ui/look/table.gd"
 ## Runs one investigation on the screen, from the crime to the arrest: what is showing, the Case File, and the save.
 
+const OPENING := "res://data/campaign/opening.json"
+
 const Affidavit := preload("res://src/investigation/affidavit.gd")
 const AffidavitSheet := preload("res://ui/case/affidavit_sheet.gd")
 const BoardSide := preload("res://ui/case/board_side.gd")
@@ -13,6 +15,7 @@ const Linked := preload("res://ui/look/linked.gd")
 const Pages := preload("res://ui/case/pages.gd")
 const PhotoSheet := preload("res://ui/case/photo_sheet.gd")
 const ReportScreen := preload("res://ui/case/report_screen.gd")
+const RollCallScreen := preload("res://ui/case/roll_call_screen.gd")
 const SceneScreen := preload("res://ui/case/scene_screen.gd")
 const TalkScreen := preload("res://ui/case/talk_screen.gd")
 
@@ -32,6 +35,19 @@ var _tying := {}  # {card, to}: something being pinned to the board
 
 func has_save() -> bool:
 	return saves.exists()
+
+
+## A new game: the opening, roll call, and then the first case.
+func open_game() -> void:
+	data = Investigation.load_case(CASE)
+	inv = null
+	view = _fresh()
+	var campaign := opening()
+	play(Pages.opening(campaign), "Roll call", func() -> void: show_screen(RollCallScreen.new(self, campaign["roll_call"])))
+
+
+static func opening() -> Dictionary:
+	return Catalog.load_json(OPENING)
 
 
 func start() -> void:

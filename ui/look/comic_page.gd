@@ -12,7 +12,7 @@ const LAYOUTS := {
 	5: [[1.0, 1.0, 1.0], [1.0, 1.3]], 6: [[1.0, 1.2, 1.0], [1.15, 1.0, 1.0]],
 }
 
-var _pages: Array  # {title, note, panels}
+var _pages: Array  # {title, note, panels, layout: only if the usual one for that many panels won't do}
 var _page := 0
 var _shown := 0
 var _last_words := ""
@@ -45,7 +45,7 @@ func _build() -> void:
 	if page.get("note", "") != "":
 		add_child(Look.place(Look.fitted(page["note"], 15, Vector2(1230, 40)), 24, 60))
 	var top := 104.0 if page.get("note", "") != "" else 66.0
-	var rows: Array = LAYOUTS[page["panels"].size()]
+	var rows: Array = page.get("layout", LAYOUTS[page["panels"].size()])
 	var tall := (Look.STAGE.y - top - 72 - 12 * (rows.size() - 1)) / rows.size()
 	var index := 0
 	for r in rows.size():

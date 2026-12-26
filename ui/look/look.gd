@@ -463,7 +463,7 @@ static func portrait(id: String, expression: String, name_: String, area: Vector
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var inside := Control.new()
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inside.add_child(place(picture(image, missing, area - Vector2(6, 6), Rect2(0, 0, 1, 0.8)), 3, 3))
+	inside.add_child(place(picture(image, missing, area - Vector2(6, 6), Rect2(0.2, 0, 0.6, 0.8)), 3, 3))
 	frame.add_child(inside)
 	return frame
 

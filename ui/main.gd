@@ -154,6 +154,14 @@ func show_investigation() -> void:
 	_show(InvestigationHost.new(self))
 
 
+## The whole game from its first page. Anything saved before is replaced.
+func new_game() -> void:
+	CourtHost.new().saves.clear()
+	var case := _case()
+	case.saves.clear()
+	case.open_game()
+
+
 ## The rebuilt game: the Starlite robbery from the crime to the arrest, and then straight into court.
 func start_case() -> void:
 	_case().start()

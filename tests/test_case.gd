@@ -65,7 +65,7 @@ func test_case_versions_follow_the_file() -> void:
 func test_case_panels_follow_the_rules() -> void:
 	var data := Investigation.load_case(CASE)
 	var banned := RegEx.create_from_string("(?i)\\b(hands?|gloves?|shoes?|cars?|vans?|doors?|afraid|angry|scared|sad)\\b")
-	ok(data["intro"].size() >= 4 and data["intro"].size() <= 6, "four to six panels")
+	ok(data["intro"].size() == 8, "two pages of four panels")
 	for panel: Dictionary in data["intro"]:
 		ok(banned.search(panel["see"] + " " + panel["words"]) == null, "the intro gives something away: %s" % panel["see"])
 	var names := []
@@ -79,6 +79,20 @@ func test_case_panels_follow_the_rules() -> void:
 				ok(entry[1].get("see", "") != "" and (entry[1].has("room") or entry[1].has("mood") or entry[1].has("moment") or entry[1].has("prop")), "%s has a picture and says what it is" % entry[0])
 				for name_: String in names:
 					ok(name_ not in entry[1]["see"], "%s names somebody the figure can't be known to be" % entry[0])
+
+
+func test_case_opening_is_complete() -> void:
+	var opening: Dictionary = Catalog.load_json("res://data/campaign/opening.json")
+	equal(opening["pages"].size(), 5, "five pages")
+	for page: Dictionary in Pages.opening(opening):
+		equal(page["panels"].size(), 5, "five panels on %s" % page["title"])
+		if page.has("layout"):
+			equal(page["layout"].reduce(func(sum: int, row: Array) -> int: return sum + row.size(), 0), 5, "the layout holds every panel")
+		for panel: Dictionary in page["panels"]:
+			ok(panel.get("see", "") != "" and (panel.has("moment") or panel.has("cast") or panel.get("front_page") is Dictionary), "every panel has a picture and says what it is")
+	var detectives: Dictionary = Catalog.load_json("res://data/investigation/rules.json")["detectives"]
+	for id: String in opening["roll_call"]["on_duty"]:
+		ok(detectives.has(id), "%s is on the roll" % id)
 
 
 func test_case_data_is_complete() -> void:

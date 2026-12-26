@@ -1,0 +1,56 @@
+{
+ "pages": [
+  {"title": "December 1983", "panels": [
+   {"moment": "opening-lights", "see": "Palm trees on a city street, their trunks wrapped in Christmas lights", "words": "Dade County. The week after Thanksgiving."},
+   {"moment": "opening-jeweler", "see": "A jeweler's window, broken, with the velvet trays empty"},
+   {"moment": "opening-sweeping", "see": "A clerk sweeping up glass on the sidewalk"},
+   {"moment": "opening-keys", "see": "Car keys lying on an empty driveway"},
+   {"moment": "opening-ambulance", "see": "An ambulance bay at night, both doors open", "words": "Everybody had a story."}]},
+  {"title": "The county", "panels": [
+   {"moment": "opening-odessa", "see": "Odessa Pruitt behind her shop counter. There are three new locks on the door beside her", "who": "Odessa Pruitt", "says": "I see the locksmith more than I see my sister."},
+   {"moment": "opening-bus-stop", "see": "A man alone at a bus stop, looking behind him"},
+   {"moment": "opening-mother", "see": "A mother walking two children past a line of police tape"},
+   {"moment": "opening-meeting", "see": "A county meeting with every seat taken and people standing along the walls", "words": "On Tuesday, they took it to the county."},
+   {"moment": "opening-microphone", "see": "A man in a work shirt at a microphone, holding his hat", "says": "When did anybody last see a policeman on Bird Road?"}]},
+  {"title": "The headline", "layout": [[1.0, 1.0], [1.0, 1.55, 1.0]], "panels": [
+   {"moment": "opening-dunne", "see": "Frances Dunne typing in a dark newsroom, one lamp on", "words": "Frances Dunne of the Dade Courier had been counting."},
+   {"moment": "opening-press", "see": "A printing press running, the paper a blur"},
+   {"moment": "opening-hale-reads", "see": "Walter Hale reading the paper alone in a big office", "who": "Walter Hale, State Attorney", "says": "Get me Keough."},
+   {"front_page": "opening", "see": "The front page of the Dade Courier"},
+   {"moment": "opening-lamar-reads", "see": "Vivian Lamar reading the same page, a pencil in her hand", "words": "Vivian Lamar wants his job. She read it with a pencil."}]},
+  {"title": "Tamiami", "panels": [
+   {"moment": "opening-podium", "see": "Walter Hale at a podium, with flashbulbs going off", "who": "Walter Hale", "says": "The Tamiami District opens Monday."},
+   {"moment": "opening-chain", "see": "Bolt cutters, and a chain falling from a pair of doors", "words": "It closed in 1981. Nobody liked to say why."},
+   {"moment": "opening-dust-sheets", "see": "Dust sheets coming off a row of desks"},
+   {"moment": "opening-basement", "see": "A basement full of case files, stacked to the pipes", "words": "Nobody had moved the old files."},
+   {"moment": "opening-phone", "see": "A telephone being plugged into a wall", "words": "By Sunday night, the phones worked."}]},
+  {"title": "First week", "panels": [
+   {"moment": "opening-keough", "see": "Major Keough on the station stairs, coat still on", "who": "Maj. Keough", "says": "He needs this to work. I need it to be done right."},
+   {"moment": "opening-lieutenants", "see": "Three lieutenants, each at an office door: Park, Brooks and Lozano", "words": "Park has Robbery. Brooks has Homicide. Lozano has Narcotics."},
+   {"cast": ["cruz", "bell", "price", "vega"], "see": "Four detectives, arriving", "words": "Four detectives drew Robbery."},
+   {"moment": "opening-park", "see": "Lieutenant Park holding a clipboard", "who": "Lt. Park", "says": "Robbery's up first."},
+   {"moment": "opening-sheet", "see": "A roll call sheet on a clipboard, a coffee ring in one corner"}]}
+ ],
+ "front_pages": {
+  "opening": {"date": "Thursday, December 1, 1983", "headline": "State Attorney under fire", "below": "Cases collapse as election year nears", "by": "By Frances Dunne", "picture": "news-hale", "see": "Walter Hale, one hand up against the cameras",
+   "text": "Nine robberies on one road since Labor Day. Four arrests. No convictions. The files are thick, a clerk said, and there is nothing in them.",
+   "side": "Commission told Bird Road has \"one car, some nights\""}
+ },
+ "roll_call": {
+  "station": "Tamiami District",
+  "date": "Wednesday, December 7, 1983",
+  "by": "Lt. Ruth Park, Robbery Division",
+  "lieutenant": "park",
+  "name": "Lt. Ruth Park",
+  "says": "Settle down. It's a short sheet. It won't stay short.",
+  "on_duty": ["cruz", "bell", "price", "vega"],
+  "notes": [
+   "Open cases: none. We've been here three days.",
+   "The shops on Bird Road want a car after dark. We have one car. Give it to them.",
+   "Calls from the Courier go to the Major's office. All of them.",
+   "The basement stays locked until somebody finds the inventory.",
+   "The coffee machine upstairs takes dimes. It doesn't give them back."
+  ]
+ },
+ "report": {"lieutenant": "park", "name": "Lt. Ruth Park", "says": "This came in overnight. It's yours. Pick two."}
+}

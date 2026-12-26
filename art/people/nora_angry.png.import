@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/nora_angry.png-8307e179fc3db17fed1a16fb813e3f
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.9
+compress/lossy_quality=0.75
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
