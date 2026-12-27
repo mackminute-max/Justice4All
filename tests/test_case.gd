@@ -73,7 +73,7 @@ func test_case_panels_follow_the_rules() -> void:
 	for id: String in data["people"]:
 		names.append(str(data["cards"][id]["title"]).get_slice(" ", 1))
 	for person: String in data["versions"]:
-		equal(data["versions"][person].size(), 3, "%s has three parts" % person)
+		ok(data["versions"][person].size() in [2, 3], "%s has two or three parts" % person)
 		for part: Array in data["versions"][person]:
 			for entry: Array in part:
 				equal(data["cards"].get(entry[0], {}).get("by", ""), person, "%s is theirs" % entry[0])
@@ -109,7 +109,7 @@ func test_case_data_is_complete() -> void:
 		equal(data["rooms"].get(area, []).size(), 2, "%s has a picture" % area)
 	for person: String in data["people"]:
 		equal(data["sits"].get(person, []).size(), 2, "%s sits somewhere" % person)
-		ok(data["versions"].has(person), "%s has a version" % person)
+		ok(data["versions"].has(person) or data["people"][person].get("minor", false), "%s has a version" % person)
 		for by: String in rules["detectives"]:
 			ok(data["people"][person]["opinions"].has(by), "%s has a view of %s" % [by, person])
 	for later: String in data["later"]:
@@ -163,7 +163,7 @@ func test_case_speech_is_told_from_gestures() -> void:
 ## Nothing said in an interview or on the stand needs a scroll bar, at any text size, and no words are lost between the pages.
 func test_case_every_answer_fits_its_pages() -> void:
 	var all := []
-	for file: String in ["investigation/starlite", "investigation/interviews/denny", "prosecution/starlite", "prosecution/rules"]:
+	for file: String in ["investigation/starlite", "investigation/interviews/denny", "investigation/interviews/nora", "investigation/interviews/skip", "investigation/interviews/tina", "investigation/starlite_b", "prosecution/starlite", "prosecution/rules"]:
 		_texts(JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % file)), all)
 	ok(all.size() > 500, "there's plenty to say")
 	var size_ := Look.text_scale

@@ -33,7 +33,7 @@ func _run() -> void:
 	var seen := {}
 	var presses := 0
 	while Time.get_ticks_msec() < until:
-		_main.start_case()
+		_main.start_case(["", "b"][_dice.below(2)])
 		Look.text_scale = Look.SIZES[_dice.below(3)]
 		if _dice.below(3) > 0:
 			_ahead()

@@ -59,7 +59,8 @@ static func judge(game: RefCounted, draft_: Dictionary, kind: String, place: Str
 			return out
 		if weighed["total"] >= needs["needs"] and weighed["tie"] >= needs["tie"]:
 			out["approved"] = true
-			out["strength"] = "strong" if weighed["total"] >= needs["strong"] else "enough"
+			# A case that leaves out what points the other way isn't as strong as it reads.
+			out["strength"] = "strong" if weighed["total"] - omitted(game, draft_) >= needs["strong"] else "enough"
 			out["words"] = [fill.call("arrest_strong" if out["strength"] == "strong" else "arrest")]
 			return out
 		if weighed["count"] == 0:
@@ -165,6 +166,12 @@ static func _worth(game: RefCounted, subject: String, line: Dictionary) -> Dicti
 static func leads_to(game: RefCounted, id: String, place: String) -> bool:
 	return game.data["nexus"].get(place, []).any(func(entry: Dictionary) -> bool:
 		return entry["card"] == id and (not entry.get("lab", false) or game.results.has(id)))
+
+
+## How much the left out things weigh, counted the way the lines are.
+static func omitted(game: RefCounted, draft_: Dictionary) -> int:
+	var lines := left_out(game, draft_).map(func(id: String) -> Dictionary: return {"card": id, "to": "subject", "rel": "exculpatory", "in": true})
+	return -int(weigh(game, {"subject": draft_["subject"], "lines": lines})["total"])
 
 
 ## Things in the Case File that point away from the subject, and that the affidavit doesn't mention.

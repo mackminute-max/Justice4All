@@ -75,6 +75,8 @@ func _new_game(saved: bool) -> void:
 func _tools() -> void:
 	note("Test tools", "Shortcuts for trying one part at a time.", [
 		{"text": "Starlite, no opening", "call": _main.start_case, "fill": Look.TEAL},
+		{"text": "Starlite, culprit 1", "call": _main.start_case.bind(""), "fill": Look.TEAL},
+		{"text": "Starlite, culprit 2", "call": _main.start_case.bind("b"), "fill": Look.TEAL},
 		{"text": "Trial test", "call": _files, "fill": Look.TEAL},
 		{"text": "Case generator", "call": _main.show_casegen, "fill": Look.TEAL}])
 

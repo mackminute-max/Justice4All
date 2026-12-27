@@ -71,6 +71,10 @@ static func warrant(inv: Investigation, place: String) -> Array:
 	return [{"title": "The search warrant", "note": "", "panels": [KNOCK.merged({"words": "%s. The judge has signed." % inv.data["places"][place]["name"]}), DOOR.merged({"words": "\"Police. We have a warrant.\""})]}]
 
 
+static func consent(inv: Investigation, place: String) -> Array:
+	return [{"title": "With permission", "note": "", "panels": [DOOR.merged({"words": "%s. %s has said the detectives may look around, and signs a form that says so." % [inv.data["places"][place]["name"], inv.card(inv.consents[place])["title"]]})]}]
+
+
 static func arrest(inv: Investigation) -> Array:
 	var who: String = inv.card(inv.ending["arrested"])["title"]
 	return [

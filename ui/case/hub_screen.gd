@@ -3,7 +3,7 @@ extends "res://ui/case/case_screen.gd"
 
 const SPOTS := [
 	["go", "Go and see somebody", Rect2(342, 178, 134, 268)], ["bring", "Bring somebody in", Rect2(490, 125, 238, 330)], ["records", "Records", Rect2(732, 174, 112, 300)],
-	["go", "Go and see somebody", Rect2(854, 196, 264, 176)], ["lab", "Forensics", Rect2(1128, 154, 146, 360)], ["affidavit", "Type an affidavit", Rect2(322, 456, 202, 118)], ["news", "What has come in", Rect2(4, 530, 186, 122)],
+	["call", "Make a call", Rect2(854, 196, 264, 176)], ["lab", "Forensics", Rect2(1128, 154, 146, 360)], ["affidavit", "Type an affidavit", Rect2(322, 456, 202, 118)], ["news", "What has come in", Rect2(4, 530, 186, 122)],
 ]
 
 var _plan := {}
@@ -15,7 +15,7 @@ func _ready() -> void:
 	# Whatever came in is on the desk before anything else.
 	if view["news"] != inv.block:
 		view["news"] = inv.block
-		if not inv.news.is_empty():
+		if not inv.news.is_empty() or inv.press_waiting():
 			view["open"] = "news"
 	_build()
 
@@ -84,8 +84,9 @@ func _roll_call() -> void:
 	var pending := []
 	if not inv.lab.is_empty():
 		pending.append("%d test%s at the lab" % [inv.lab.size(), "" if inv.lab.size() == 1 else "s"])
-	if not inv.requests.is_empty():
-		pending.append("%d at Records" % inv.requests.size())
+	var asked: int = inv.requests.filter(func(waiting: Dictionary) -> bool: return waiting["card"] != "").size()
+	if asked > 0:
+		pending.append("%d at Records" % asked)
 	list.add_child(Look.wrapped("%s\n%s\n%s\n%d favor%s with the lab and Records." % [" and ".join(inv.setup["detectives"].map(func(by: String) -> String: return host.title_of(by))) + ".", host._left(),
 		"Waiting: %s." % ", ".join(pending) if not pending.is_empty() else "Nothing is pending.", inv.favors, "" if inv.favors == 1 else "s"], 13))
 	list.add_child(Look.line())
@@ -118,6 +119,7 @@ func _sheet(what: String) -> void:
 	var title := ""
 	match what:
 		"go": title = _go(page, foot)
+		"call": title = _call(page)
 		"bring": title = _bring(page)
 		"records": title = _records(page)
 		"news": title = _news(page)
@@ -140,7 +142,7 @@ func _go(page: VBoxContainer, foot: HBoxContainer) -> String:
 	if inv.blocks_left() <= 0:
 		_nothing(page, "There's no time left to go anywhere.")
 		return "Where to?"
-	page.add_child(Look.wrapped("A trip takes half a day. The partners can go together, or see two people at once.", 14))
+	page.add_child(Look.wrapped("A trip takes half a day. The partners can go together, or see two people at once. Some people can be called instead.", 14))
 	for id: String in inv.reachable():
 		var picks := Look.row([], 10)
 		for by: String in inv.setup["detectives"]:
@@ -154,12 +156,39 @@ func _go(page: VBoxContainer, foot: HBoxContainer) -> String:
 			picks.add_child(pick)
 		page.add_child(Look.row([Look.portrait(id, inv.expression(id), host.title_of(id), Vector2(84, 110)),
 			Look.column([Look.title(host.title_of(id), 26), Look.wrapped(str(inv.data["people"][id]["place"]), 14), picks], 6)], 14))
+	for place: String in inv.consents:
+		if place not in inv.finished:
+			page.add_child(Look.row([Look.column([Look.title(inv.data["places"][place]["name"], 24), Look.wrapped("%s has said you may look around. It takes both partners and half a day." % host.title_of(inv.consents[place]), 14)], 4),
+				Look.button("Search it", func() -> void: host.send({"type": "consent_search", "place": place}), Look.PAPER, 19)], 12))
 	_gone_quiet(page)
 	if not _plan.is_empty():
 		var go := Look.button("Go", func() -> void: host.send({"type": "go", "plan": _plan.duplicate()}), Look.CORAL, 22)
 		foot.add_child(go)
 		_focus = go
 	return "Where to?"
+
+
+## A call doesn't take half a day. The people who matter most are better seen in person.
+func _call(page: VBoxContainer) -> String:
+	if inv.blocks_left() <= 0:
+		_nothing(page, "It's too late to call anybody.")
+		return "The telephone"
+	page.add_child(Look.wrapped("A call takes no time off the clock, but nobody can be shown anything. %s" % ("There's time for %d more before the next half day." % inv.calls_left if inv.calls_left > 0 else "There's no time for another one until the next half day."), 14))
+	var any := false
+	for id: String in inv.callable():
+		if inv.people.get(id, {}).get("lawyer", false):
+			continue
+		any = true
+		var picks := Look.row([], 10)
+		for by: String in inv.setup["detectives"]:
+			var pick := Look.button("%s calls" % host.first_name(by), func() -> void: host.send({"type": "call", "by": by, "person": id}), Look.PAPER, 19)
+			pick.disabled = inv.calls_left <= 0
+			picks.add_child(pick)
+		page.add_child(Look.row([Look.portrait(id, inv.expression(id), host.title_of(id), Vector2(84, 110)),
+			Look.column([Look.title(host.title_of(id), 26), Look.wrapped(inv.card(id)["text"], 14), picks], 6)], 14))
+	if not any:
+		_nothing(page, "There's nobody to call yet.")
+	return "The telephone"
 
 
 func _gone_quiet(page: VBoxContainer) -> void:
@@ -173,7 +202,7 @@ func _bring(page: VBoxContainer) -> String:
 		_nothing(page, "There's no time left to question anybody.")
 		return "The interview room"
 	page.add_child(Look.wrapped("Both partners, half a day, and rights read first. Somebody in custody feels accused from the start. You don't need an approved arrest to ask questions, only to keep them.", 14))
-	for id: String in inv.reachable():
+	for id: String in inv.reachable().filter(func(id: String) -> bool: return not inv.data["people"][id].get("minor", false)):
 		var bring := Look.button("Bring them in", func() -> void:
 			var both := {}
 			for by: String in inv.setup["detectives"]:
@@ -189,7 +218,7 @@ func _records(page: VBoxContainer) -> String:
 		_nothing(page, "Records has gone home.")
 		return "Records"
 	page.add_child(Look.wrapped("Records looks up a person, or something somebody said. It comes back the next morning. %s" % ("You can ask for %d more today." % inv.requests_left if inv.requests_left > 0 else "That's all they'll take today."), 14))
-	for entry: Dictionary in inv.requests:
+	for entry: Dictionary in inv.requests.filter(func(waiting: Dictionary) -> bool: return waiting["card"] != ""):
 		page.add_child(_waiting(entry["card"], "records"))
 	var can_ask := func(kind: String) -> Array: return inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == kind and not inv.requested.has(id))
 	for id: String in can_ask.call("person") + can_ask.call("statement"):
@@ -219,7 +248,9 @@ func _waiting(id: String, desk: String) -> Control:
 
 
 func _news(page: VBoxContainer) -> String:
-	if inv.news.is_empty():
+	if inv.press_waiting():
+		_reporter(page)
+	if inv.news.is_empty() and not inv.press_waiting():
 		_nothing(page, "Nobody has called.")
 	for item: Dictionary in inv.news:
 		page.add_child(Look.wrapped(item["title"].to_upper(), 23, Look.TITLE))
@@ -234,6 +265,21 @@ func _news(page: VBoxContainer) -> String:
 				page.add_child(host.linked("%s. %s" % [info["title"], info["text"]], 16))
 		page.add_child(Look.line())
 	return "What came in"
+
+
+## The newspaper asks once. Whatever gets printed, everybody can read.
+func _reporter(page: VBoxContainer) -> void:
+	page.add_child(Look.wrapped(str(inv.data["press"]["title"]).to_upper(), 23, Look.TITLE))
+	page.add_child(Look.Speech.lines(inv.data["press"]["text"], 16))
+	var ways := HFlowContainer.new()
+	ways.add_theme_constant_override("h_separation", 10)
+	ways.add_theme_constant_override("v_separation", 8)
+	for answer: String in inv.data["press"]["answers"]:
+		ways.add_child(Look.button(inv.data["press"]["answers"][answer]["name"], func() -> void:
+			host.send({"type": "press", "answer": answer}, true)
+			_build(), Look.PAPER, 19))
+	page.add_child(ways)
+	page.add_child(Look.line())
 
 
 func _unhandled_input(event: InputEvent) -> void:

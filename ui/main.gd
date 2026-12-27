@@ -157,8 +157,10 @@ func new_game() -> void:
 
 
 ## The rebuilt game: the Starlite robbery from the crime to the arrest, and then straight into court.
-func start_case() -> void:
-	_case().start()
+func start_case(telling := "any") -> void:
+	var case := _case()
+	case.telling = telling
+	case.start()
 
 
 func resume_case() -> void:

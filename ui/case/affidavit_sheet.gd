@@ -73,9 +73,9 @@ func _side() -> Control:
 				host.note("Fingerprint %s?" % who, "%s reads it. A judge asks for less here than for an arrest. Either way it takes half a day." % inv.rules["decisions"]["judge"], [{"text": "Take it to the judge", "call": _submit.bind("prints", "")}]), Look.PAPER))
 		if inv.blocks_left() > 0:
 			for place: String in inv.places:
-				if inv.data["places"][place]["search"] and not inv.submitted.any(func(old: Dictionary) -> bool: return old["place"] == place and old["approved"]):
+				if inv.data["places"][place]["search"] and place not in inv.finished:
 					list.add_child(_wide("Search %s" % inv.data["places"][place]["short"], func() -> void:
-						host.note("Search %s?" % inv.data["places"][place]["name"], "%s reads it. Either way it takes half a day." % inv.rules["decisions"]["judge"], [{"text": "Take it to the judge", "call": _submit.bind("search", place)}]), Look.PAPER))
+						host.note("Search %s?" % inv.data["places"][place]["name"], "%s reads it. If the answer is yes, you go the same half day, and the place is worked like the first scene. If it's no, you lose the half day." % inv.rules["decisions"]["judge"], [{"text": "Take it to the judge", "call": _submit.bind("search", place)}]), Look.PAPER))
 		list.add_child(Look.line())
 	list.add_child(Look.title("Boards", 24))
 	var any := false

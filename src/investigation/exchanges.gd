@@ -17,7 +17,7 @@ static func next(game: RefCounted, person: String, by: String, verb: String, id:
 			return _first(game, person, "%s:%s" % [verb, id], info["exchanges"].get(id, []).filter(func(option: Dictionary) -> bool: return option.get("verb", "ask") == verb))
 		"confront":
 			if statement == "":
-				return _first(game, person, "accuse", info["accuse"])
+				return _first(game, person, "accuse", info.get("accuse", []))
 			if game.people[person]["played"].has("confront:%s:%s" % [id, statement]):
 				return {}
 			var weak: Dictionary = info["breaks"].get(statement, {})
@@ -35,6 +35,11 @@ static func next(game: RefCounted, person: String, by: String, verb: String, id:
 				return _first(game, person, "threat:" + id, info["personal_threat"])
 			return _first(game, person, "threat", info["intimidate"].get(game.outcome(by, person, "intimidate"), []))
 	return _first(game, person, "small", info["small"].get(game.outcome(by, person, "small"), []))
+
+
+## What they say before the first question, when they've been seen before or brought in.
+static func opener(game: RefCounted, person: String) -> Dictionary:
+	return _first(game, person, "opener", game.data["people"][person]["openers"])
 
 
 static func _first(game: RefCounted, person: String, key: String, options: Array) -> Dictionary:

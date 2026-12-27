@@ -1,0 +1,2172 @@
+{
+ "cues": {
+  "patience": [
+   ["You've got one more. Make it a good one.", "I've got a floor to open. One more."],
+   ["It's getting late, and I've still got the skates to count.", "How many more of these have you got on that pad?"],
+   ["You asked for five minutes. That was twelve.", "I'm watching the clock, even if you aren't."]
+  ],
+  "law": [
+   ["My brother-in-law's an attorney. He's a bad one, but he's free.", "Do I need somebody sitting next to me?"],
+   ["Say what you mean, Detective.", "Which one of us got robbed?"],
+   ["I don't care for where that's going.", "You want to ask me that again, nicer?"]
+  ],
+  "done": ["Out. Go bother somebody who slept last night.", "That's all I've got in me today. You know where the door is."],
+  "lawyer": ["That's it. Call my brother-in-law. God help us both.", "I said I wanted my brother-in-law. I'll wait."]
+ },
+ "openers": [
+  {
+   "gives": [],
+   "lines": [
+    ["q", "Is this a bad time?", "cruz"],
+    ["q", "Got a few more.", "price"],
+    ["a", "There's been nothing but bad times since Wednesday. Mind the chair, that leg's loose."],
+    ["q", "You're cleaning the office.", "cruz"],
+    ["q", "You're allowed to touch things now.", "price"],
+    ["a", "Somebody had to. Your people left powder on everything I own.", "cruz"],
+    ["a", "I'm allowed to pay for it, too. Have you ever tried to get that powder out of a coffeepot?", "price"]
+   ],
+   "when": {
+    "visit": 2,
+    "custody": false,
+    "phone": false
+   }
+  },
+  {
+   "gives": [],
+   "lines": [
+    ["a", "You again. I should put you on the schedule."],
+    ["q", "We'd have to learn to skate.", "cruz"],
+    ["q", "Can't. Knee.", "price"],
+    ["a", "Denny'll teach you. He's patient.", "cruz"],
+    ["a", "Then you can sweep.", "price"]
+   ],
+   "when": {
+    "visit": 3,
+    "custody": false,
+    "phone": false
+   }
+  },
+  {
+   "gives": [],
+   "lines": [
+    ["a", "Is this where you put them? The ones who did it?"],
+    ["q", "It's where we have a table. I'm sorry about the chair.", "cruz"],
+    ["q", "It's a room. It's got a door and a table.", "price"],
+    ["a", "I've been shut in one room this week already. Leave that door open."],
+    ["n", "Somebody opens the door. She watches it until it stops moving."]
+   ],
+   "when": {
+    "custody": true
+   }
+  }
+ ],
+ "exchanges": {
+  "t_robbery": [
+   {
+    "gives": ["s_nora_robbery", "t_door", "t_money"],
+    "lines": [
+     ["q", "Take me through it. Start wherever you like.", "cruz"],
+     ["q", "From the beginning.", "price"],
+     ["a", "I'm counting. The door opens, and there's a gun."],
+     ["q", "What did you do?", "cruz"],
+     ["q", "And then?", "price"],
+     ["a", "What do you think I did? I filled the bag. Four minutes, and I'm on the floor of a closet with the mops."],
+     ["q", "How did you get out?", "cruz"],
+     ["q", "Who let you out?", "price"],
+     ["a", "I did. It took me nineteen minutes and a good shoe."]
+    ]
+   },
+   {
+    "gives": ["s_nora_time"],
+    "lines": [
+     ["q", "You're very sure about the time.", "cruz"],
+     ["q", "What time did he come in?", "price"],
+     ["a", "11:18. The door opened, and I looked up, and there's the clock."],
+     ["q", "You looked at the clock and not at him?", "cruz"],
+     ["q", "You looked at the clock first?", "price"],
+     ["a", "Twenty-three years, I look at the clock. If the roof fell in, I could tell you when."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "t_robber": [
+   {
+    "gives": ["s_nora_tall"],
+    "lines": [
+     ["q", "What do you remember about him?", "cruz"],
+     ["q", "Describe him.", "price"],
+     ["a", "Ski mask. Leather gloves. A big man, six foot, more than that."],
+     ["q", "Did he say anything?", "cruz"],
+     ["q", "What'd he sound like?", "price"],
+     ["a", "Hardly a word. \"The bag.\" \"Fill it.\" Low, like he had a cold and didn't want anybody to know."]
+    ]
+   },
+   {
+    "gives": ["s_nora_kneeling"],
+    "lines": [
+     ["q", "Where were you, compared to him?", "cruz"],
+     ["q", "Show me where he stood.", "price"],
+     ["a", "I was in this chair. He was where you are."],
+     ["q", "The whole time?", "cruz"],
+     ["q", "And when he went for the drawer?", "price"],
+     ["a", "Then he had me on my knees. Over there, by the cabinet."],
+     ["n", "She looks at the spot, and then up from it."],
+     ["a", "Huh. I suppose anybody'd look big from there."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "t_closing": [
+   {
+    "gives": ["s_nora_squeak"],
+    "lines": [
+     ["q", "What's a normal closing like?", "cruz"],
+     ["q", "Run me through closing up.", "price"],
+     ["a", "Last skater's out at half past ten. Tina wipes down. Denny does the floor in back. I count."],
+     ["q", "And that's how it went on Wednesday?", "cruz"],
+     ["q", "Hear anything while you were counting?", "price"],
+     ["a", "Shoes. In the hall, sticking to the floor. I thought, he's forgotten something, he's walking on his own wax."]
+    ]
+   },
+   {
+    "gives": ["s_nora_closing", "tina"],
+    "lines": [
+     ["q", "Who said good night to you?", "cruz"],
+     ["q", "Give me times. Who left when?", "price"],
+     ["a", "Tina, ten-thirty, on the dot, out the back. Denny at eleven. He says it from the hall so I don't lose my place."],
+     ["q", "Did you see him go?", "cruz"],
+     ["q", "You see him leave?", "price"],
+     ["a", "I heard the front door. After that it was me and an adding machine."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "t_night": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Those minutes in the closet. Can you talk about them?", "cruz"],
+     ["q", "Nineteen minutes in there. Doing what?", "price"],
+     ["a", "Kicking. I called for Denny, and then I remembered he'd gone home."],
+     ["q", "Could you hear anything outside?", "cruz"],
+     ["q", "Hear anything?", "price"],
+     ["a", "Something knocked, once, back by the skates. It's an old building. I put it down to the pipes."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "What did you do first, when you got out?", "cruz"],
+     ["q", "You're out of the closet. What then?", "price"],
+     ["a", "The phone. Then I sat right here and I watched the door until that boy with the badge showed up."],
+     ["q", "You didn't touch anything?"],
+     ["a", "I touched a cigarette. I didn't light it. I'm quitting."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "t_door": [
+   {
+    "gives": ["s_nora_door", "dutton", "t_games"],
+    "lines": [
+     ["q", "Tell me about the back door.", "cruz"],
+     ["q", "The back door. How's it lock?", "price"],
+     ["a", "It's a fire door. It shuts, it's locked. I heard it shut on Wednesday, when the games man went out."],
+     ["q", "Who's the games man?", "cruz"],
+     ["q", "What games man?", "price"],
+     ["a", "Cal Dutton. Those are his, by the snack bar. For now."]
+    ]
+   },
+   {
+    "gives": ["s_nora_untested", "dutton", "t_games"],
+    "lines": [
+     ["q", "Did you go back there yourself, before you sat down to count?", "cruz"],
+     ["q", "Did you check it?", "price"],
+     ["n", "She turns the cigarette over and looks at the other end."],
+     ["a", "I told that officer I did."],
+     ["q", "You can tell me something different.", "cruz"],
+     ["q", "I'm not that officer.", "price"],
+     ["a", "I didn't try it. I heard it shut, and I had a birthday party to clean up after, and I didn't try it."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "t_money": [
+   {
+    "gives": ["s_nora_money", "s_nora_straight"],
+    "lines": [
+     ["q", "What did he get?", "cruz"],
+     ["q", "What's gone?", "price"],
+     ["a", "Eighteen hundred and twenty for the bank. Three-twenty more out of the bottom drawer. That's change, for the games."],
+     ["q", "Did he ask you where the change was?", "cruz"],
+     ["q", "You tell him about the drawer?", "price"],
+     ["a", "No. He walked right to it. I sat there and thought, well, look at you."]
+    ]
+   },
+   {
+    "gives": ["s_nora_knew", "dutton", "t_games"],
+    "lines": [
+     ["q", "Who's ever seen you go into that drawer?", "cruz"],
+     ["q", "Who knows about the drawer?", "price"],
+     ["a", "Me. Denny. Cal Dutton, who trades me his quarters for it every week."],
+     ["q", "Nobody else?", "cruz"],
+     ["q", "That's the whole list?", "price"],
+     ["a", "Tina's made change out of it. And before October there was Skip, and Skip never saw a drawer he didn't open."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "t_games": [
+   {
+    "gives": ["s_nora_out", "dutton", "marek"],
+    "lines": [
+     ["q", "Are those machines busy?", "cruz"],
+     ["q", "Those games make money?", "price"],
+     ["a", "They used to line up for them. Now they've all got one at home, hooked to the television."],
+     ["q", "So what happens to them?", "cruz"],
+     ["q", "So why keep them?", "price"],
+     ["a", "I'm not. Mr. Marek owns the building, and he wants them out by the thirty-first."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "How does it work, the money from the games?", "cruz"],
+     ["q", "What's the split?", "price"],
+     ["a", "Down the middle. Cal takes half and we take half. Last week my half was nineteen dollars and a Canadian quarter."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "denny": [
+   {
+    "gives": ["s_nora_early", "s_nora_denny"],
+    "lines": [
+     ["q", "Tell me about Denny.", "cruz"],
+     ["q", "What about the kid?", "price"],
+     ["a", "Eight months, and he's never been late. He's in before me. Whatever time I come, there he is with a mop."],
+     ["q", "You sound like you're about to say something else.", "cruz"],
+     ["q", "But?", "price"],
+     ["a", "That man was tall. I was up all night with it. How many people do I know that tall?"],
+     ["q", "Do you think it was him?", "cruz"],
+     ["q", "You think it's him?", "price"],
+     ["a", "I think I'd like somebody to tell me it wasn't."]
+    ]
+   },
+   {
+    "gives": ["s_nora_keys"],
+    "lines": [
+     ["q", "What does he have keys to?", "cruz"],
+     ["q", "What keys has he got?", "price"],
+     ["a", "Front, back, repair room. I put them on a string for him myself."],
+     ["q", "You trust him.", "cruz"],
+     ["q", "That's all of them.", "price"],
+     ["a", "I gave him the keys. That's what it looks like when I do."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "dutton": [
+   {
+    "gives": ["s_nora_out", "t_games"],
+    "lines": [
+     ["q", "What's Cal Dutton like?", "cruz"],
+     ["q", "Tell me about Dutton.", "price"],
+     ["a", "He starts talking in the parking lot and he's still going when the door shuts. He once sold me my own calendar."],
+     ["q", "Do you get along?", "cruz"],
+     ["q", "You two have any trouble?", "price"],
+     ["a", "Mr. Marek's throwing his machines out. Cal made a joke about it. I didn't laugh, and I don't think he did either."]
+    ]
+   },
+   {
+    "gives": ["s_nora_notseen"],
+    "lines": [
+     ["q", "When was he last in here?", "cruz"],
+     ["q", "When'd you last see him?", "price"],
+     ["a", "Wednesday. In at quarter past four, out the back at half past, two cans."],
+     ["q", "Has he called, since it happened?", "cruz"],
+     ["q", "Heard from him?", "price"],
+     ["a", "Not a word. You'd think he'd call. Everybody else on this street has."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "tina": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "How's Tina taking this?", "cruz"],
+     ["q", "What about the snack bar girl?", "price"],
+     ["a", "She cried on the hot dog machine. She's nineteen. I taught her to count a drawer, and now she counts it better than I do."],
+     ["q", "You're fond of her.", "cruz"],
+     ["q", "She honest?", "price"],
+     ["a", "She's a terrible liar. It's the best thing about her."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Which way does she go home?", "cruz"],
+     ["q", "How's she get home?", "price"],
+     ["a", "The bus. It's the 11:05 or it's nothing. I've told her, stand under the light."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "skip": [
+   {
+    "gives": ["s_nora_skip"],
+    "lines": [
+     ["q", "Who's Skip?", "cruz"],
+     ["q", "This Skip. What's the story?", "price"],
+     ["a", "Skip Lanier. He played the records. Good at it, too, if you didn't mind the talking."],
+     ["q", "What went wrong?", "cruz"],
+     ["q", "Why'd you can him?", "price"],
+     ["a", "He was letting his friends in the back door on Fridays. I kept his last four hundred to cover it. I'd do it again."]
+    ]
+   },
+   {
+    "gives": ["s_nora_skipback"],
+    "lines": [
+     ["q", "When did you last see him?", "cruz"],
+     ["q", "He been back?", "price"],
+     ["a", "Before Halloween. He stood out front and hollered that he'd get paid one way or the other. In front of children."],
+     ["q", "Did that scare you?", "cruz"],
+     ["q", "You report that?", "price"],
+     ["a", "He was wearing a purple jacket. Nobody's ever been scared by a purple jacket.", "cruz"],
+     ["a", "Report what? A boy hollering?", "price"]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "marek": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "What's Mr. Marek like to work for?", "cruz"],
+     ["q", "Who's Marek?", "price"],
+     ["a", "Gus. He owns the building. He and my husband shook hands on it in 1963, and that's been the lease."],
+     ["q", "There's nothing on paper?", "cruz"],
+     ["q", "No paper?", "price"],
+     ["a", "You didn't know Frank. You'd have felt silly asking him for paper."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Has he been in touch since Wednesday?", "cruz"],
+     ["q", "You talk to him since?", "price"],
+     ["a", "He sent flowers. Gus doesn't send flowers. I put them in the mop sink and I've been looking at them."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "hutchins": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "How was the officer who came out?", "cruz"],
+     ["q", "How'd the patrolman do?", "price"],
+     ["a", "He called me ma'am eleven times. He's younger than my coat."]
+    ]
+   }
+  ],
+  "pruitt": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you know Mrs. Pruitt, across the road?", "cruz"],
+     ["q", "The lady with the dress goods. You know her?", "price"],
+     ["a", "Odessa? She came over this morning with a pound cake and told me what was wrong with my sign."]
+    ]
+   }
+  ],
+  "walt": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you know the man on the garbage truck?", "cruz"],
+     ["q", "Embry. The truck. Any problem with him?", "price"],
+     ["a", "He's polite. He brought my trash can back once from Coral Way. I don't know how it got there and I didn't ask."]
+    ]
+   }
+  ],
+  "hendry": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Were the Hendrys nice people?", "cruz"],
+     ["q", "The birthday people. Tell me.", "price"],
+     ["a", "Paid cash, in advance, and she swept up her own frosting. I'd let them rob me."]
+    ]
+   }
+  ],
+  "t_prints": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Would you let us take your fingerprints? So we know which ones are yours.", "cruz"],
+     ["q", "We need your prints. To rule you out.", "price"],
+     ["a", "They'll be on everything but the ceiling."],
+     ["n", "She pulls off her gloves, a finger at a time."],
+     ["a", "Go on, then. Which hand do you start with?"]
+    ],
+    "prints": true
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Whose would you expect to find on your desk?", "cruz"],
+     ["q", "Whose prints belong in here?", "price"],
+     ["a", "Mine, and Denny's on the door, and Cal's on the corner of the desk where he sits. I've asked him not to sit there."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "t_lineup": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Would it help you to look at some photographs?", "cruz"],
+     ["q", "Want to look at some pictures?", "price"],
+     ["a", "Of what? He had a mask on. Show me six ski masks."]
+    ]
+   }
+  ],
+  "p_nora_floor": [
+   {
+    "gives": ["s_nora_untested", "t_door"],
+    "lines": [
+     ["q", "What would Frank want done about all this?", "cruz"],
+     ["q", "Your husband built the place. He'd have walked it at night, wouldn't he?", "price"],
+     ["a", "He tried every handle, every night. I used to wait in the car and count them."],
+     ["q", "And now it's you.", "cruz"],
+     ["q", "And Wednesday?", "price"],
+     ["a", "I didn't try the back one. I told that officer I had, because it's the only thing Frank ever asked me to do."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you think about him, in here?", "cruz"],
+     ["q", "Which boards did he do last?", "price"],
+     ["a", "Not in here. Out there. You'd have to skate it with the lights off.", "cruz"],
+     ["a", "By the rail, on the north side. He was out of nails. You can hear it if you know.", "price"]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "i_tray": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is that how you leave it?", "cruz"],
+     ["q", "He empty that himself?", "price"],
+     ["a", "He turned it over and shook it. I always leave a dollar in pennies, and he took those too. Who takes pennies?"]
+    ]
+   }
+  ],
+  "i_slip": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "What happened to the corner?", "cruz"],
+     ["q", "Your slip?", "price"],
+     ["a", "Mine. I had my hand on it when he pulled. I've been looking for that corner. Isn't that stupid?"]
+    ]
+   }
+  ],
+  "i_ash": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Are these all from one night?", "cruz"],
+     ["q", "All yours?", "price"],
+     ["a", "Four. That's a good night. Don't start."]
+    ]
+   }
+  ],
+  "i_notebook": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "What do you keep in here?", "cruz"],
+     ["q", "What's in the book?", "price"],
+     ["a", "What's broken, and who I've nagged about it. That exit light's been in there since August."]
+    ]
+   }
+  ],
+  "i_keys": [
+   {
+    "gives": ["skip"],
+    "lines": [
+     ["q", "What belongs on the empty hook?", "cruz"],
+     ["q", "Key's missing. Which one?", "price"],
+     ["a", "The extra front. Skip had it. He never gave it back, and I was too mad to ask."],
+     ["q", "Did you change the lock?", "cruz"],
+     ["q", "You change the lock?", "price"],
+     ["a", "Do you know what a locksmith gets?"]
+    ]
+   }
+  ],
+  "i_frank": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "He looks happy.", "cruz"],
+     ["q", "Who took that?", "price"],
+     ["a", "I did. He'd been on his knees for nine days. He couldn't stand up straight till Sunday."]
+    ]
+   }
+  ],
+  "i_insurance": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Does this come every year?", "cruz"],
+     ["q", "Insurance go up?", "price"],
+     ["a", "Every November, like a cold. Mr. Marek pays half and complains about the whole."]
+    ]
+   }
+  ],
+  "i_drawer": [
+   {
+    "gives": ["s_nora_straight", "t_money"],
+    "lines": [
+     ["q", "Was anything else in the room opened?", "cruz"],
+     ["q", "He open anything else?", "price"],
+     ["a", "No. That one. He pulled it so hard it came off the track."],
+     ["q", "How did he know to try it?", "cruz"],
+     ["q", "You point at it?", "price"],
+     ["a", "I was looking at the gun. If I pointed, I pointed with my hair."]
+    ]
+   }
+  ],
+  "i_calendar": [
+   {
+    "gives": ["marek"],
+    "lines": [
+     ["q", "What's this on Friday?", "cruz"],
+     ["q", "Who's G?", "price"],
+     ["a", "Gus. Mr. Marek. He called Monday and asked would I be in on Friday at two. Where else would I be?"],
+     ["q", "Does he usually call first?", "cruz"],
+     ["q", "What's he want?", "price"],
+     ["a", "He usually just walks in and looks at the roof."]
+    ]
+   }
+  ],
+  "i_chair": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Where was this chair when you got out?", "cruz"],
+     ["q", "Chair. Tell me.", "price"],
+     ["a", "Under the knob. He jammed it. I got my back against the shelves, and I kicked, and it went over."],
+     ["q", "All by yourself.", "cruz"],
+     ["q", "Nineteen minutes of that.", "price"],
+     ["a", "I broke a heel. I'd like that in the report."]
+    ]
+   }
+  ],
+  "i_mug": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Was this yours?", "cruz"],
+     ["q", "Your coffee?", "price"],
+     ["a", "\"World's Best Boss.\" It was a joke when I got it. I put my elbow through it when I saw the gun."]
+    ]
+   }
+  ],
+  "i_fuse": [
+   {
+    "gives": ["s_nora_fuse", "dutton", "t_games"],
+    "lines": [
+     ["q", "Do you know what this is?", "cruz"],
+     ["q", "What's this go to?", "price"],
+     ["a", "The games. Cal sheds those like a cat sheds."],
+     ["q", "When did you last sweep in here?", "cruz"],
+     ["q", "How long's that been there?", "price"],
+     ["a", "Denny does it Wednesday before we open. I'd have felt it under my shoe, I think. I wouldn't swear to it."]
+    ]
+   }
+  ],
+  "i_notices": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Does anybody read this?", "cruz"],
+     ["q", "Anything on here matter?", "price"],
+     ["a", "The cat's been lost since 1979. I leave it up for the cat."]
+    ]
+   }
+  ],
+  "i_bucket": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "He's careful with this, isn't he?", "cruz"],
+     ["q", "He leave that out every night?", "price"],
+     ["a", "He mops like he's painting a ship. He'll have put it away dirty that night because he was tired. That's how I'd know something was wrong with him."]
+    ]
+   }
+  ],
+  "i_coat": [
+   {
+    "gives": ["tina"],
+    "lines": [
+     ["q", "Somebody went home without this.", "cruz"],
+     ["q", "Whose coat?", "price"],
+     ["a", "Tina's. Third time this month. It's eighty in the daytime, and she thinks that's what it is at night."]
+    ]
+   }
+  ],
+  "i_bulb": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Has this light been giving you trouble?", "cruz"],
+     ["q", "Hall light's loose. Since when?", "price"],
+     ["a", "Since a few weeks. It's in the book. I tighten it, and the next night it's out again."]
+    ]
+   }
+  ],
+  "i_ext": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "How did this end up on the floor?", "cruz"],
+     ["q", "That supposed to be down there?", "price"],
+     ["a", "Ask eleven children. I hung it back up twice, and then there was cake."]
+    ]
+   }
+  ],
+  "i_tape": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did you know this was on the latch?", "cruz"],
+     ["q", "You put that there?", "price"],
+     ["a", "On my door?"],
+     ["n", "She puts one finger on it, and takes the finger away."],
+     ["a", "I'd have pulled it off so fast. All I had to do was go and look."]
+    ]
+   }
+  ],
+  "i_shoe": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did you walk through the back hall at all?", "cruz"],
+     ["q", "That your foot?", "price"],
+     ["a", "I wear a six. And I've got sense enough not to walk on that floor when he's just done it. He sulks."]
+    ]
+   }
+  ],
+  "i_gum": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "This is sweet.", "cruz"],
+     ["q", "What's with the boats?", "price"],
+     ["a", "There's a girl named Lisa who falls down and makes those. I find them in the ashtrays. I find them in the skates."]
+    ]
+   }
+  ],
+  "i_skates": [
+   {
+    "gives": ["s_nora_size", "moss"],
+    "lines": [
+     ["q", "Whose are the big ones?", "cruz"],
+     ["q", "Who wears those?", "price"],
+     ["a", "Denny. Thirteen. I had to send to Boston. The man asked me if it was for a circus."]
+    ]
+   }
+  ],
+  "i_cash": [
+   {
+    "gives": ["s_nora_pay"],
+    "lines": [
+     ["q", "Do you recognize the envelope?", "cruz"],
+     ["q", "Three-ten in cash, in a skate. What do you know about it?", "price"],
+     ["a", "That's a pay envelope. That's my D. I pay him a hundred fifty-five on Fridays, and I make him sign."],
+     ["q", "So this would be two weeks.", "cruz"],
+     ["q", "Twice one fifty-five.", "price"],
+     ["a", "He's not spending it. What's he saving it for?"]
+    ]
+   }
+  ],
+  "i_sleep": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did you know somebody's been sleeping here?", "cruz"],
+     ["q", "You know about this?", "price"],
+     ["a", "That's got his name on it."],
+     ["n", "She doesn't say anything for a while. She folds the end of it back the way it was."],
+     ["a", "I've got a spare room. It's got Frank's train set in it. He could've just said."]
+    ]
+   }
+  ],
+  "i_oldkeys": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Would any of these open the back door?", "cruz"],
+     ["q", "These work on anything?", "price"],
+     ["a", "Frank couldn't throw out a key. One of those is for a Studebaker."]
+    ]
+   }
+  ],
+  "i_screw": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is this from the office?", "cruz"],
+     ["q", "That screwdriver. Yours?", "price"],
+     ["a", "It's off Denny's bench. He'll want it back. He'll ask you very politely, and then he'll ask you again."]
+    ]
+   }
+  ],
+  "i_radio": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you hear this from your desk?", "cruz"],
+     ["q", "He play that thing at night?", "price"],
+     ["a", "Once in a while I hear a bit of Patti Page. I thought it was coming through the wall from next door. There isn't a next door."]
+    ]
+   }
+  ],
+  "i_jobs": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did he tell you he was looking?", "cruz"],
+     ["q", "He quitting?", "price"],
+     ["n", "She reads it, and turns it over, and reads the back."],
+     ["a", "Night janitor. He'd be good at it."],
+     ["q", "You didn't know.", "cruz"],
+     ["q", "First you've heard.", "price"],
+     ["a", "No. What's he heard that I haven't?"]
+    ]
+   }
+  ],
+  "i_paintcan": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did you ask him to paint the skates?", "cruz"],
+     ["q", "What's the paint for?", "price"],
+     ["a", "Shoes for the skates. I never asked. I came in one day, and they were white again."]
+    ]
+   }
+  ],
+  "i_crate2": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Who sits out here?", "cruz"],
+     ["q", "Somebody's got a chair out back.", "price"],
+     ["a", "That's my lobby cushion. I've been one short since September, and I accused a Girl Scout."]
+    ]
+   }
+  ],
+  "i_bottle": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Would anybody here be drinking after work?", "cruz"],
+     ["q", "Beer out back. You allow that?", "price"],
+     ["a", "No. That's why it's out back."]
+    ]
+   }
+  ],
+  "i_butts": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "These aren't your brand.", "cruz"],
+     ["q", "Not yours.", "price"],
+     ["a", "I wouldn't be caught dead with a filter that long. Those are for people who want to look like they're smoking."]
+    ]
+   }
+  ],
+  "i_gate": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "How long has this been cut?", "cruz"],
+     ["q", "Who cut your chain?", "price"],
+     ["a", "The garbage company, in July. I've written them two letters. They sent me a calendar."]
+    ]
+   }
+  ],
+  "i_tires": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is there usually this much traffic in back?", "cruz"],
+     ["q", "Who drives back there?", "price"],
+     ["a", "The truck. Cal. Every fool who misses the light at Eighty-seventh."]
+    ]
+   }
+  ],
+  "i_oil": [
+   {
+    "gives": ["marek"],
+    "lines": [
+     ["q", "Do you know whose car leaks?", "cruz"],
+     ["q", "Something leaked back there.", "price"],
+     ["a", "Gus's Oldsmobile. He's proud of it. We've put enough sand down for a beach."],
+     ["q", "He was here on Wednesday?", "cruz"],
+     ["q", "When was he here?", "price"],
+     ["a", "In the afternoon. He walked around the outside and didn't come in. I waved. I thought he was looking at the gutters."]
+    ]
+   }
+  ],
+  "i_glove": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Would this be anybody's from here?", "cruz"],
+     ["q", "Lose a glove?", "price"],
+     ["a", "Those belong to the garbage men. They leave them behind like calling cards."]
+    ]
+   }
+  ],
+  "i_paint": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you know when this happened?", "cruz"],
+     ["q", "Who hit your dumpster?", "price"],
+     ["a", "Everybody hits it. I don't go out there and count."]
+    ]
+   }
+  ],
+  "i_shards": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Would these have been here in the afternoon?", "cruz"],
+     ["q", "Seen these before?", "price"],
+     ["a", "I haven't been out back since Thanksgiving. Ask somebody who carries the trash."]
+    ]
+   }
+  ],
+  "i_schedule": [
+   {
+    "gives": ["skip", "tina"],
+    "lines": [
+     ["q", "Somebody crossed this out hard.", "cruz"],
+     ["q", "You were mad when you did this.", "price"],
+     ["a", "That was the second pen. The first one broke."],
+     ["q", "What did he do?", "cruz"],
+     ["q", "What'd he do to you?", "price"],
+     ["a", "Skip Lanier. He threw his own parties in my building and I paid the light bill."]
+    ]
+   }
+  ],
+  "i_banned": [
+   {
+    "gives": ["skip"],
+    "lines": [
+     ["q", "Who's this?", "cruz"],
+     ["q", "Who's the hair?", "price"],
+     ["a", "Skip. He thinks it's flattering. I've caught him fixing his part in the glass."]
+    ]
+   }
+  ],
+  "i_lostbox": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do these ever get claimed?", "cruz"],
+     ["q", "Anything in there strange to you?", "price"],
+     ["a", "It's one glove. In all my life I've never been handed two."]
+    ]
+   }
+  ],
+  "i_partysheet": [
+   {
+    "gives": ["hendry"],
+    "lines": [
+     ["q", "Who are the Hendrys?", "cruz"],
+     ["q", "This party. When'd it break up?", "price"],
+     ["a", "Two to four, and they were gone by ten of five, because a shoe was missing. The mother left her number in case it turned up."]
+    ]
+   }
+  ],
+  "i_card": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you know who left this?", "cruz"],
+     ["q", "What'd you want with a surveyor?", "price"],
+     ["a", "Nothing. I found it when I opened up Tuesday. People leave cards. I had one from a man who does pet portraits."],
+     ["n", "She reads it again, and puts it down farther away from her."]
+    ]
+   }
+  ],
+  "i_phonewall": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you ever read this?", "cruz"],
+     ["q", "Anybody on that wall I should know?", "price"],
+     ["a", "I paint over it every spring. By June I know who loves who."]
+    ]
+   }
+  ],
+  "i_frontlock": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Was the lock like this before?", "cruz"],
+     ["q", "Those scratches new?", "price"],
+     ["a", "That's me, eight o'clock in the morning, with a coffee. That's twenty-three years of me."]
+    ]
+   }
+  ],
+  "i_rental": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is it strange, finding just one?", "cruz"],
+     ["q", "One skate. So?", "price"],
+     ["a", "There's one every night. They stop in the middle to tell somebody something."]
+    ]
+   }
+  ],
+  "i_requests": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "What happens to these now?", "cruz"],
+     ["q", "Anybody play these?", "price"],
+     ["a", "I've got a machine up there with eight tapes. Four of them are the Bee Gees. The children keep writing anyway."]
+    ]
+   }
+  ],
+  "i_taperoll": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Does this stay up here?", "cruz"],
+     ["q", "That your tape?", "price"],
+     ["a", "It's the booth's. It's what the booth is made of, by now."]
+    ]
+   }
+  ],
+  "i_cassette": [
+   {
+    "gives": ["tina"],
+    "lines": [
+     ["q", "Does this mean anything to you?", "cruz"],
+     ["q", "Who's T?", "price"],
+     ["a", "I only know one T, and she turns pink when I say his name. I'm not blind. I just don't say anything."]
+    ]
+   }
+  ],
+  "i_phones": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "How did these get broken?", "cruz"],
+     ["q", "Those yours or his?", "price"],
+     ["a", "Mine. A hundred and ten dollars. He said they came that way."]
+    ]
+   }
+  ],
+  "i_crate": [
+   {
+    "gives": ["skip"],
+    "lines": [
+     ["q", "He left all his records?", "cruz"],
+     ["q", "S.L. That's him?", "price"],
+     ["a", "That's him. He can have them the day he comes in the front and says he's sorry. They're dusted. That's not me, that's Denny."]
+    ]
+   }
+  ],
+  "i_balloon": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "When did this go?", "cruz"],
+     ["q", "What popped?", "price"],
+     ["a", "Ten to four. I went right under this desk. That was my practice, I guess."]
+    ]
+   }
+  ],
+  "i_register": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Does it always balance?", "cruz"],
+     ["q", "Who did the register?", "price"],
+     ["a", "Tina, and it's right to the penny. I check it anyway, and she knows I check it. That's manners."]
+    ]
+   }
+  ],
+  "t_look": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is it all right if we look around?", "cruz"],
+     ["q", "We're going to go through the place.", "price"],
+     ["a", "You're already in my drawers. Put things back the way Frank had them."]
+    ]
+   }
+  ],
+  "i_note": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Have you seen this?", "cruz"],
+     ["q", "You read this?", "price"],
+     ["a", "I don't read other people's notes."],
+     ["q", "No.", "cruz"],
+     ["q", "But you read this one.", "price"],
+     ["a", "\"After.\" After what? She's supposed to be on the bus."]
+    ]
+   }
+  ],
+  "i_quarters": [
+   {
+    "gives": ["dutton", "t_games"],
+    "lines": [
+     ["q", "Why are some of them painted?", "cruz"],
+     ["q", "What's the red for?", "price"],
+     ["a", "Those are Cal's. He starts the machines off with them, and then he wants them back. He counts, and I count, and we don't look at each other."]
+    ]
+   }
+  ],
+  "i_sums": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is this your figuring?", "cruz"],
+     ["q", "Yours?", "price"],
+     ["a", "I don't do sums on a napkin. Look how hard he's pressing. That's somebody who doesn't like the answer."]
+    ]
+   }
+  ],
+  "i_photo": [
+   {
+    "gives": ["hendry"],
+    "lines": [
+     ["q", "Who took this?", "cruz"],
+     ["q", "Whose camera?", "price"],
+     ["a", "Mrs. Hendry. She shot three rolls of children not looking at her."],
+     ["q", "Do you see the back, there?", "cruz"],
+     ["q", "Look at the back of it.", "price"],
+     ["n", "She holds it out at arm's length, then puts her glasses on."],
+     ["a", "That's the door wide open. With my heat going out of it."]
+    ]
+   }
+  ],
+  "i_cups": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Who sits at this table?", "cruz"],
+     ["q", "Who was drinking out of these?", "price"],
+     ["a", "At closing? Nobody's supposed to be sitting anywhere."]
+    ]
+   }
+  ],
+  "i_sticker": [
+   {
+    "gives": ["dutton", "t_games"],
+    "lines": [
+     ["q", "When did these stickers go on?", "cruz"],
+     ["q", "Bank's got its name on his games.", "price"],
+     ["a", "A man came around Thanksgiving with a clipboard. I gave him a coffee. I thought he was from the fire department."]
+    ]
+   }
+  ],
+  "s_denny_wax": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Denny says he waxed at quarter to eleven.", "cruz"],
+     ["q", "Kid says the floor was wet till near midnight. That right?", "price"],
+     ["a", "If he says quarter to, it was quarter to. He tells time by that floor."]
+    ]
+   }
+  ],
+  "s_denny_door": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Denny was through that door at ten, and he didn't notice anything.", "cruz"],
+     ["q", "Kid used that door at ten. Never said a thing to you?", "price"],
+     ["a", "He came in and told me there was a cat on the dumpster. That was the news."]
+    ]
+   }
+  ],
+  "s_denny_noplace": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Denny told us he hasn't got anywhere to live.", "cruz"],
+     ["q", "Your kid's got no address.", "price"],
+     ["a", "Since when?"],
+     ["q", "A few weeks.", "cruz"],
+     ["q", "Before Thanksgiving.", "price"],
+     ["a", "I sent him home on Thanksgiving. I gave him half a pie and said, go home."]
+    ]
+   }
+  ],
+  "s_denny_stayed": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "There's something Denny's afraid to tell you. He was in the repair room.", "cruz"],
+     ["q", "The kid was in the building. The whole time.", "price"],
+     ["a", "When?"],
+     ["q", "When it happened.", "cruz"],
+     ["q", "All of it.", "price"],
+     ["n", "She sits down."],
+     ["a", "I called for him. I called and called, and I thought, thank God he went home."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Would you want him to know you know?", "cruz"],
+     ["q", "You going to fire him?", "price"],
+     ["a", "Tell him there's a spare room. Tell him it's sixty dollars a month so he doesn't think it's charity.", "cruz"],
+     ["a", "Fire him? Who'd do the floor?", "price"]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_denny_heard": [
+   {
+    "gives": ["s_nora_pipes"],
+    "lines": [
+     ["q", "Denny heard you. He was too scared to come out.", "cruz"],
+     ["q", "Kid heard you kicking, and he sat there.", "price"],
+     ["a", "That was him. The knock."],
+     ["q", "You heard something?", "cruz"],
+     ["q", "What knock?", "price"],
+     ["a", "I heard something fall, back in there. I told myself it was the pipes. I guess we were both being stupid, ten feet apart."]
+    ]
+   }
+  ],
+  "s_denny_van": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Somebody left by the alley with no lights on. Does that help you at all?", "cruz"],
+     ["q", "Something light-colored went out the back. Van or a truck. Whose?", "price"],
+     ["a", "Cal's got a white van. So's the bakery. So's the man who does my drains."]
+    ]
+   }
+  ],
+  "s_denny_confess": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Denny told us he did it.", "cruz"],
+     ["q", "Your kid confessed.", "price"],
+     ["a", "No, he didn't."],
+     ["q", "He signed it.", "cruz"],
+     ["q", "It's on tape.", "price"],
+     ["a", "Did you shout at him? Did somebody shout at him? He once told me he broke the ice machine, and we don't have one that works."]
+    ]
+   }
+  ],
+  "s_denny_left": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Denny waited till you were out, and then he left by the front.", "cruz"],
+     ["q", "Kid went out the front after you got loose.", "price"],
+     ["a", "So he waited."],
+     ["n", "She takes that in, and buttons her top button."],
+     ["a", "He waited to hear me on the phone. That's something. I'll think about that later."]
+    ]
+   }
+  ],
+  "s_dutton_closet": [
+   {
+    "gives": ["s_nora_notseen"],
+    "lines": [
+     ["q", "Cal knew about the closet. Did you tell him?", "cruz"],
+     ["q", "Dutton says the guy shut you in the closet. How's he know that?", "price"],
+     ["a", "Who told Cal that?"],
+     ["q", "Not you?"],
+     ["a", "I haven't talked to Cal. I haven't told anybody but you people. It's humiliating."]
+    ]
+   }
+  ],
+  "s_dutton_swap": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Cal says the drawer's no secret.", "cruz"],
+     ["q", "Dutton says every route man in town does that swap.", "price"],
+     ["a", "Maybe they do. I only ever showed it to one of them."]
+    ]
+   }
+  ],
+  "s_dutton_denny": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Cal brought Denny up. Without being asked.", "cruz"],
+     ["q", "Dutton's pointing at the kid.", "price"],
+     ["a", "Is he. That boy carried his cans for him all summer and never got a nickel."]
+    ]
+   }
+  ],
+  "s_dutton_excuse": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Cal says he tapes the latch when he carries his cans out.", "cruz"],
+     ["q", "Dutton says he tapes that latch every week.", "price"],
+     ["a", "Every week?"],
+     ["q", "And forgets to take it off, sometimes.", "cruz"],
+     ["q", "Says he forgot it Wednesday.", "price"],
+     ["a", "Then every Wednesday night I've been sitting in here with the door open. That's nice to know."]
+    ]
+   }
+  ],
+  "s_dutton_cracked": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Cal admits it was his tape.", "cruz"],
+     ["q", "Dutton put it there. He said so.", "price"],
+     ["a", "And he let me sit here blaming myself. He knows my number."]
+    ]
+   }
+  ],
+  "s_dutton_behind": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did you know Cal was behind with the bank?", "cruz"],
+     ["q", "Dutton's broke. You know that?", "price"],
+     ["a", "He bought me a coffee on Wednesday. I thought, that's new. He never pays for the coffee."]
+    ]
+   }
+  ],
+  "r_dutton_debt": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Cal owes a bank for those machines.", "cruz"],
+     ["q", "Bank's taking Dutton's games. All of them.", "price"],
+     ["a", "Eleven years he's been telling me he owns them."]
+    ]
+   }
+  ],
+  "s_marek_sale": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Mr. Marek has something to tell you. He should be the one.", "cruz"],
+     ["q", "Marek's selling the building.", "price"],
+     ["n", "She looks out the office window at the floor. All of it."],
+     ["a", "Friday at two. He was going to do it on Friday at two, with his hat in his hand."],
+     ["q", "I'm sorry.", "cruz"],
+     ["p", "I'm sorry, Mrs. Pell.", "price"],
+     ["a", "He could have the decency to scuff it first."]
+    ]
+   }
+  ],
+  "s_marek_games": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Mr. Marek says Cal asked him for more time.", "cruz"],
+     ["q", "Dutton begged Marek for three months. You hear about that?", "price"],
+     ["a", "Cal doesn't beg. He must have dressed it up as a joke."]
+    ]
+   }
+  ],
+  "s_marek_key": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Your missing key turned up. Skip mailed it to Mr. Marek.", "cruz"],
+     ["q", "Marek's got your spare key. In an envelope.", "price"],
+     ["a", "Since November? And he didn't think to say? I've been putting a chair against the front door."]
+    ]
+   }
+  ],
+  "s_skip_owed": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Skip still says you owe him.", "cruz"],
+     ["q", "Skip says it's four hundred. That right?", "price"],
+     ["a", "It's right. And he owes me for sixty-one kids at two dollars a head. We could both sue."]
+    ]
+   }
+  ],
+  "s_skip_october": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Skip says he hasn't been here since October.", "cruz"],
+     ["q", "Skip says he's stayed away. You buy it?", "price"],
+     ["a", "His hair was out front the day before Halloween. The rest of him was with it."]
+    ]
+   }
+  ],
+  "s_skip_met": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Skip was in the back lot on Wednesday night. With Tina.", "cruz"],
+     ["q", "Skip was out back at half past ten. Beer and a girl.", "price"],
+     ["a", "Half past ten. That's thirty feet from this chair."],
+     ["q", "She was scared to tell you.", "cruz"],
+     ["q", "She covered for him.", "price"],
+     ["a", "She's nineteen. I'd have covered for him too, at nineteen. That's why I'd have been wrong."]
+    ]
+   }
+  ],
+  "s_tina_met": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Tina wasn't quite straight with you about Wednesday.", "cruz"],
+     ["q", "Your snack bar girl was out back with Lanier.", "price"],
+     ["a", "I knew about the note. I was waiting for her to tell me herself."]
+    ]
+   }
+  ],
+  "s_tina_latch": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Tina noticed the door didn't catch. She feels terrible.", "cruz"],
+     ["q", "Girl felt that latch not click. Didn't tell you.", "price"],
+     ["a", "That makes three of us who should've looked."]
+    ]
+   }
+  ],
+  "s_tina_home": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did Tina say how she got home on Wednesday?", "cruz"],
+     ["q", "Girl told us about a bus and a birdcage.", "price"],
+     ["a", "A birdcage? Oh, honey."],
+     ["n", "She isn't talking to anybody in the room."]
+    ]
+   }
+  ],
+  "s_hutch_chair": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "The officer moved that chair before the photographs.", "cruz"],
+     ["q", "Patrolman stood the chair up, then laid it back down. You see that?", "price"],
+     ["a", "I saw him do it. He went red to the ears. I didn't say anything, he looked like he might cry."]
+    ]
+   }
+  ],
+  "s_hutch_told": [
+   {
+    "gives": ["s_nora_untested"],
+    "lines": [
+     ["q", "It's in the officer's notes that you'd tried the back door.", "cruz"],
+     ["q", "It says here you checked that door.", "price"],
+     ["a", "I know what it says. I was there when I said it."],
+     ["q", "Is it right?", "cruz"],
+     ["q", "Did you?", "price"],
+     ["a", "No. I'd just been let out of a closet and he had a pencil. I wanted to have done one thing right."]
+    ]
+   }
+  ],
+  "s_pruitt_tall": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Mrs. Pruitt saw a tall young man hurrying away.", "cruz"],
+     ["q", "Lady across the road saw somebody tall go by.", "price"],
+     ["a", "Odessa sees what she sees. She once saw Harry Truman at the bus stop."]
+    ]
+   }
+  ],
+  "s_walt_scrape": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "The driver says that scrape wasn't there on Wednesday morning.", "cruz"],
+     ["q", "Embry says that dumpster was clean at five.", "price"],
+     ["a", "Then he'd know. He talks about that dumpster like it's a horse."]
+    ]
+   }
+  ],
+  "r_photos": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Mrs. Hendry's pictures came. Would you look at this one?", "cruz"],
+     ["q", "Look at the edge of the door in this one.", "price"],
+     ["a", "Is that tape?"],
+     ["n", "She holds the picture up to the light."],
+     ["a", "That's half past four. I was right there. I'm in the picture. That's my elbow."]
+    ]
+   }
+  ],
+  "r_skip_record": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did you know Skip had been arrested?", "cruz"],
+     ["q", "Lanier's on probation for a fight. In your lot.", "price"],
+     ["a", "I was the one who called it in. He hit a boy for saying his music was old."]
+    ]
+   }
+  ],
+  "r_nora": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "You've been bonded a long time.", "cruz"],
+     ["q", "You're clean as a whistle.", "price"],
+     ["a", "Twenty-three years, and I was going to have it framed."]
+    ]
+   }
+  ],
+  "r_paper": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Have you seen the Herald?", "cruz"],
+     ["q", "You see the Herald?", "price"],
+     ["a", "My sister called from Tampa to ask if I was claustrophobic. I am now."]
+    ]
+   }
+  ],
+  "w_bag": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "We found the bank bag. Most of it's still there.", "cruz"],
+     ["q", "Got your bag back. Nineteen-oh-five in it.", "price"],
+     ["a", "Where?"],
+     ["q", "I can't tell you that yet.", "cruz"],
+     ["q", "Can't say yet.", "price"],
+     ["a", "There's two hundred thirty-five short. I don't care about the money. I'm only telling you what's short."]
+    ]
+   }
+  ],
+  "t_boots": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you know anybody with new heels on old boots?", "cruz"],
+     ["q", "Who wears work boots around here?", "price"],
+     ["a", "Denny. Cal. The bread man. My plumber. It's not the ballet."]
+    ]
+   }
+  ],
+  "t_van": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you know Cal's van?", "cruz"],
+     ["q", "Dutton's van. He park it careful?", "price"],
+     ["a", "He parks it like he's getting away with something. He does that with everything."]
+    ]
+   }
+  ],
+  "s_nora_robbery": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "How close did he get to you?", "cruz"],
+     ["q", "How close was he?", "price"],
+     ["a", "The width of a desk. I could have handed him my coffee."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_time": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Which clock was it?", "cruz"],
+     ["q", "That clock right?", "price"],
+     ["a", "It's four minutes slow by the telephone and I set it back every Sunday. Wednesday's as good as it gets."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_tall": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "If you had to put a mark on the door, where would it be?", "cruz"],
+     ["q", "Feet and inches.", "price"],
+     ["a", "There. No. Lower? I don't have a tape measure in my head."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_kneeling": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did he push you down?", "cruz"],
+     ["q", "He put his hands on you?", "price"],
+     ["a", "He pointed at the floor. He never touched me. He was almost polite about it."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_squeak": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "How long before the door opened did you hear that?", "cruz"],
+     ["q", "How many steps?", "price"],
+     ["a", "Six, seven. I didn't even put the money under anything."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_closing": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "What does the front door sound like?", "cruz"],
+     ["q", "You sure it was the front?", "price"],
+     ["a", "It groans, and then it slams. The back one just thumps."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_door": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Where were you when you heard it shut?", "cruz"],
+     ["q", "How do you know it caught?", "price"],
+     ["a", "At the front counter, with a mop in one hand and somebody's mitten in the other. It's a heavy door. You feel it in your feet."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_untested": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Have you told anybody else that?", "cruz"],
+     ["q", "Why tell the officer different?", "price"],
+     ["a", "Because he wrote it down so carefully. I didn't want to make him cross it out."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_money": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is that a lot, for you?", "cruz"],
+     ["q", "Who counted it?", "price"],
+     ["a", "It's the rent. I've got a week to find it again, and nobody's going to shake hands on that.", "cruz"],
+     ["a", "I did. Twice. Then I made out the slip, and then I met him.", "price"]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_straight": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did he hesitate at all?", "cruz"],
+     ["q", "He look around first?", "price"],
+     ["a", "No. You know how you go to your own silverware drawer in the dark? Like that."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_knew": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Has Mr. Marek ever seen it?", "cruz"],
+     ["q", "What about the owner?", "price"],
+     ["a", "Gus hasn't sat down in here since Labor Day. He thinks we keep it all in a safe. I never told him the safe's a hat box."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_denny": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did you say that to anybody else?", "cruz"],
+     ["q", "You tell the officer that?", "price"],
+     ["a", "No. I'm telling you, and I'd take it back if I could."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_early": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "What time do you usually open up?", "cruz"],
+     ["q", "How early are you?", "price"],
+     ["a", "Eight. Seven, if there's a party. I came at six once for the plumber, and he'd already let him in."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_keys": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Would he lend them to anybody?", "cruz"],
+     ["q", "Anybody ever borrow them?", "price"],
+     ["a", "He'd sooner lend you his teeth."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_out": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Who told Cal about it?", "cruz"],
+     ["q", "Who broke it to him?", "price"],
+     ["a", "Gus did, on the telephone. I heard about it from Cal, and it had two punch lines by then."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_notseen": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is that unusual, not hearing from him?", "cruz"],
+     ["q", "No phone call? Nothing?", "price"],
+     ["a", "He calls if it rains. He calls to tell me he's on his way, from the parking lot."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_pay": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Does he ever count it?", "cruz"],
+     ["q", "You keep a record of that?", "price"],
+     ["a", "He signs the book. His whole name, every week, like it's a treaty."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_size": [
+   {
+    "gives": ["moss"],
+    "lines": [
+     ["q", "Do any of the rentals come that big?", "cruz"],
+     ["q", "You got the bill for those?", "price"],
+     ["a", "They stop at twelve. I've got the bill, and I've got the letter the man sent with it, and he thought he was funny."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_fuse": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is he in here every week?", "cruz"],
+     ["q", "He sit at your desk?", "price"],
+     ["a", "On it. Every Wednesday. I can show you the shiny spot."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_skip": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did he say it wasn't fair?", "cruz"],
+     ["q", "You tell him you were keeping it?", "price"],
+     ["a", "I told him to his face. He said it was a promotional expense."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_skipback": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "What were his words, if you remember?", "cruz"],
+     ["q", "Exactly what'd he say?", "price"],
+     ["a", "\"One way or the other, Nora. This one goes out to you.\" And then he had to wait for the light to change."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_nora_pipes": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "When was that, about?", "cruz"],
+     ["q", "How long after he left?", "price"],
+     ["a", "Ten minutes in. I'd stopped kicking to get my breath."]
+    ],
+    "verb": "pin"
+   }
+  ]
+ },
+ "breaks": {
+  "s_nora_tall": {
+   "gives": ["s_nora_kneeling"],
+   "lines": [
+    ["a", "I was on the floor. You try guessing hats from down there."],
+    ["q", "So how sure are you?", "cruz"],
+    ["q", "So was he six foot or wasn't he?", "price"],
+    ["a", "I'm not. I was, and now I'm not. I don't like that at all."]
+   ],
+   "cards": ["s_nora_kneeling", "i_shoe", "s_denny_van"]
+  },
+  "s_nora_door": {
+   "gives": ["s_nora_untested"],
+   "lines": [
+    ["a", "It was taped."],
+    ["q", "It would have shut. It just wouldn't have locked.", "cruz"],
+    ["q", "It thumped. It didn't lock.", "price"],
+    ["a", "I heard it, and I thought, that's done. I never put my hand on it."],
+    ["n", "She closes her eyes for about as long as it takes to count to three."],
+    ["a", "I told the young one I did."]
+   ],
+   "cards": ["i_tape", "s_hutch_door", "s_tina_latch"]
+  },
+  "s_nora_closing": {
+   "gives": [],
+   "lines": [
+    ["a", "I heard the front door."],
+    ["q", "You heard somebody open and close it.", "cruz"],
+    ["q", "You heard a door.", "price"],
+    ["a", "From the inside. He opened it and shut it, and he stayed in. He put on a whole show so I wouldn't worry."]
+   ],
+   "cards": ["s_denny_stayed", "i_sleep"]
+  }
+ },
+ "denials": {
+  "s_nora_robbery": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "You weren't there. If you'd like to be, I can find you the closet."]
+    ]
+   }
+  ],
+  "s_nora_time": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "It was 11:18. You can argue with me, but you can't argue with a clock."]
+    ]
+   }
+  ],
+  "s_nora_tall": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "So the man shrank. I'm telling you what I saw."]
+    ]
+   }
+  ],
+  "s_nora_kneeling": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "I know where my own knees were."]
+    ]
+   }
+  ],
+  "s_nora_squeak": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "It made a noise like a bandage coming off. I didn't dream that."]
+    ]
+   }
+  ],
+  "s_nora_closing": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "He said good night. It was eleven. What's that got to do with this?"]
+    ]
+   }
+  ],
+  "s_nora_door": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "It's a fire door. The whole point of it is that it shuts."]
+    ]
+   }
+  ],
+  "s_nora_untested": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "I just told you the worst thing I did all week. Why would I make it up?"]
+    ]
+   }
+  ],
+  "s_nora_money": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "I had the slip made out. You've got it there in a bag."]
+    ]
+   }
+  ],
+  "s_nora_straight": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "He went right to it. Ask him, when you've got him."]
+    ]
+   }
+  ],
+  "s_nora_knew": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "All right, so there may be a fourth. I don't keep a guest book for the drawer."]
+    ]
+   }
+  ],
+  "s_nora_denny": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "I said he was tall. I didn't say anything else, and don't you write down that I did."]
+    ]
+   }
+  ],
+  "s_nora_early": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "Then he's early. Is there a law?"]
+    ]
+   }
+  ],
+  "s_nora_keys": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "I had three cut. He's got three. I can add."]
+    ]
+   }
+  ],
+  "s_nora_out": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "By the thirty-first. It's not a secret and it's not my idea."]
+    ]
+   }
+  ],
+  "s_nora_notseen": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "I'd know if I'd talked to Cal. My ear would be warm."]
+    ]
+   }
+  ],
+  "s_nora_pay": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "Look in the book. It's his name, forty times."]
+    ]
+   }
+  ],
+  "s_nora_size": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "Go and hold one up. You could bathe a baby in it."]
+    ]
+   }
+  ],
+  "s_nora_fuse": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "I said he drops them. I didn't say when."]
+    ]
+   }
+  ],
+  "s_nora_skip": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "Kept it, and slept fine."]
+    ]
+   }
+  ],
+  "s_nora_skipback": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "Ask the mailman. He heard it too, and he applauded."]
+    ]
+   }
+  ],
+  "s_nora_pipes": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "It went bump. That's all I know, it went bump."]
+    ]
+   }
+  ]
+ },
+ "explains": {
+  "i_chair": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "He put it there. I put it on its side. We each did our part."]
+    ]
+   }
+  ],
+  "i_cash": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "I said I pay him in cash. That's what it looks like after I've paid him."]
+    ]
+   }
+  ],
+  "i_tape": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "If I'd seen that, you and I would never have met."]
+    ]
+   }
+  ]
+ },
+ "accuse": [
+  {
+   "gives": [],
+   "lines": [
+    ["a", "A man took my rent money and shut me in with the bleach. And you've got a tone."]
+   ]
+  },
+  {
+   "gives": [],
+   "lines": [
+    ["a", "My sister talks to me like that. I hang up on her."]
+   ]
+  },
+  {
+   "gives": [],
+   "lines": [
+    ["a", "Fine, write it down. \"She's lying.\" Then sign it, and I'll have it framed next to my bond."]
+   ]
+  }
+ ],
+ "bluffs": {
+  "i_drawer": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "My prints are on that drawer. It's my drawer. Did they charge you for that?"]
+    ],
+    "believed": false
+   }
+  ]
+ },
+ "bluff_other": [
+  {
+   "gives": [],
+   "lines": [
+    ["a", "Who saw me? I was alone. That was the whole trouble with it."]
+   ],
+   "believed": false
+  },
+  {
+   "gives": [],
+   "lines": [
+    ["a", "Don't play cards with Cal Dutton, Detective. He'd have your watch."]
+   ],
+   "believed": false
+  },
+  {
+   "gives": [],
+   "lines": [
+    ["a", "I've got a snack bar girl who lies better than that."]
+   ],
+   "believed": false
+  }
+ ],
+ "intimidate": {
+  "fair": [
+   {
+    "gives": ["s_nora_untested"],
+    "lines": [
+     ["a", "In my own rink, you're going to talk to me like that?"],
+     ["n", "She thinks about it for longer than she needs to."],
+     ["a", "I didn't try the back door. There. That's what you wanted, isn't it, somebody to blame."]
+    ],
+    "when": {
+     "lacks": ["s_nora_untested"]
+    }
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["a", "You've gone all quiet and nice. My dentist does that."]
+    ]
+   }
+  ],
+  "weak": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "I had a gun in my face on Wednesday. You're going to have to do better than a chair and a frown."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["a", "Is that the voice? Do they teach you the voice?"]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["a", "I've thrown out sailors who scared me more."]
+    ]
+   }
+  ],
+  "backfire": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "Get that finger out of my face."],
+     ["n", "She's on her feet."],
+     ["a", "I don't have to sit here for this. I've had one man tell me where to sit already this week."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["a", "No. You don't get another one of those."]
+    ]
+   }
+  ],
+  "strong": [
+   {
+    "gives": [],
+    "lines": [
+     ["a", "All right. I didn't try the door. Now sit down, you're making the lamp shake."]
+    ]
+   }
+  ]
+ },
+ "personal_threat": [
+  {
+   "gives": [],
+   "lines": [
+    ["a", "Don't you use Frank."],
+    ["n", "She puts the cigarette in her mouth. It takes her two tries."]
+   ]
+  },
+  {
+   "gives": [],
+   "lines": [
+    ["a", "You didn't know him. You don't get to say what he'd want."]
+   ]
+  }
+ ],
+ "small": {
+  "strong": [
+   {
+    "gives": ["p_nora_floor"],
+    "lines": [
+     ["q", "Did you grow up around here?", "cruz"],
+     ["q", "So. How long have you been here?", "price"],
+     ["a", "My Frank laid that floor. 1960. Every board. I came in to bring him his lunch."]
+    ]
+   }
+  ],
+  "fair": [
+   {
+    "gives": ["p_nora_floor"],
+    "lines": [
+     ["q", "How long have you been here, Mrs. Pell?", "cruz"],
+     ["q", "So. Nice floor.", "price"],
+     ["a", "Twenty-three years. My husband laid that floor on his hands and knees."],
+     ["q", "It's beautiful.", "cruz"],
+     ["q", "Maple?", "price"],
+     ["a", "It's maple. I still can't let anybody drag a chair on it."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you skate?", "cruz"],
+     ["q", "You ever skate it yourself?", "price"],
+     ["a", "Tuesday mornings. Before anybody's in. If you tell people that, I'll say you're lying."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did you get any sleep?", "cruz"],
+     ["q", "You eat today?", "price"],
+     ["a", "I got three hours and a crossword.", "cruz"],
+     ["a", "I had half a sandwich. I generally only have half.", "price"]
+    ]
+   }
+  ],
+  "weak": [
+   {
+    "gives": ["p_nora_floor"],
+    "lines": [
+     ["q", "Is there somebody at home with you?", "cruz"],
+     ["q", "So. You like football?", "price"],
+     ["a", "There's a floor out there my husband made, and there's me. That's who's home.", "cruz"],
+     ["a", "Frank couldn't stand it. He said nobody ever danced on a football field. I've got his floor to look after.", "price"]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "That's a pretty scarf.", "cruz"],
+     ["q", "Hot, for December.", "price"],
+     ["a", "It's older than you are.", "cruz"],
+     ["a", "It's hot for the floor. It swells. You can hear it at night if you stay late enough.", "price"]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Can I get you anything?", "cruz"],
+     ["q", "You got any more of that coffee?", "price"],
+     ["a", "My two thousand dollars.", "cruz"],
+     ["a", "It's from Wednesday. Help yourself.", "price"]
+    ]
+   }
+  ]
+ }
+}

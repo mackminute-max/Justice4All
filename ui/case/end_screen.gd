@@ -40,7 +40,12 @@ func _build() -> void:
 		one.add_child(Look.wrapped("Nobody has told you if you're right.", 15))
 	var two := _page("Left at the scene", 1)
 	two.add_child(Look.wrapped("It's in the photos, for you and for the defense.", 14))
-	two.add_child(Look.row([Look.button("Scene photos", func() -> void: host.open_sheet(host.PhotoSheet.new(host, host.close_sheet)), Look.TEAL, 19)]))
+	var photos := HFlowContainer.new()
+	photos.add_theme_constant_override("h_separation", 10)
+	photos.add_theme_constant_override("v_separation", 8)
+	for place: String in [inv.data["scene"]["place"]] + inv.finished:
+		photos.add_child(Look.button("Scene photos" if place == inv.data["scene"]["place"] else "Photos of %s" % inv.data["places"][place]["short"], func() -> void: host.open_sheet(host.PhotoSheet.new(host, host.close_sheet, place)), Look.TEAL, 19))
+	two.add_child(photos)
 	for area: String in inv.data["scene"]["areas"]:
 		var left: Array = inv.missed().filter(func(id: String) -> bool: return inv.data["items"][id]["area"] == area)
 		if area not in inv.inventoried:

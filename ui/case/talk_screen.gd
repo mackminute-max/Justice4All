@@ -28,10 +28,10 @@ func _build() -> void:
 		view["topic"] = inv.data["people"][_person].get("first", "t_robbery")
 	view["read"][_person] = true
 	add_child(_place())
-	add_child(Look.title_card(_where(), "Interrogation" if inv.custody else "Canvassing Witnesses" if inv.phase == "scene" else "Interview", host.when()))
+	add_child(Look.title_card(_where(), "On the telephone" if inv.phoning else "Interrogation" if inv.custody else "Canvassing Witnesses" if inv.phase == "scene" else "Interview", host.when()))
 	_partners(host.signs(self, "End interview", _finish, "done"))
 	_readings()
-	_speaker(_person, inv.expression(_person), host.title_of(_person))
+	_speaker("telephone" if inv.phoning else _person, "calm" if inv.phoning else inv.expression(_person), host.title_of(_person))
 	var heard := _exchange()
 	if heard and inv.is_silent(_person):
 		_say_caption("", "They've said all they're going to say for now.")
@@ -45,12 +45,14 @@ func _build() -> void:
 func _place() -> Control:
 	if inv.custody:
 		return Look.backdrop("res://art/rooms/interview-room.png", "")
+	if inv.phoning:
+		return Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 else "night"), "")
 	var at: Array = inv.data["sits"][_person]
 	return Look.backdrop("res://art/rooms/%s.png" % at[0], "")
 
 
 func _where() -> String:
-	return "Interview room" if inv.custody else str(inv.data["people"][_person]["place"])
+	return "The District" if inv.phoning else "Interview room" if inv.custody else str(inv.data["people"][_person]["place"])
 
 
 # --- What the detectives see ---
@@ -93,8 +95,16 @@ func _exchange() -> bool:
 	var first := []
 	if inv.custody:
 		first.append(Look.Speech.told("%s reads them their rights, one line at a time. They sign the card." % host.first_name(inv.talks.keys()[0]), 366))
-	first.append_array(Look.Speech.shown(inv.data["people"][_person]["look_custody" if inv.custody else "look"], 366, most))
+	first.append_array(Look.Speech.shown(_first_look(), 366, most))
 	return _talk([first] + log.map(_answer.bind(most)), AREA)
+
+
+## What the detectives notice before anybody speaks. On the telephone it's only what they can hear.
+func _first_look() -> String:
+	var info: Dictionary = inv.data["people"][_person]
+	if inv.custody:
+		return info["look_custody"]
+	return info["look_phone"] if inv.phoning else info["look"]
 
 
 func _answer(entry: Dictionary, most: float) -> Array:
@@ -163,7 +173,7 @@ func _subjects() -> void:
 		var ids: Array = flagged.duplicate()
 		# Choosing a subject must not move the list under the pointer, so the chosen one only goes on top when it isn't here already.
 		for id: String in _fresh() + inv.topics().filter(func(id: String) -> bool: return inv.card(id)["kind"] in ["topic", "person"]):
-			if id not in ids and id != _person:
+			if id not in ids and id != _person and _worth_showing(id):
 				ids.append(id)
 		if view["topic"] not in ids:
 			ids.push_front(view["topic"])
@@ -189,6 +199,13 @@ func _subjects() -> void:
 		var more := Look.button("Something else", func() -> void:
 			host.choose("Ask about", func(id: String) -> bool: return not inv.data["places"].has(id) and id != _person, "Ask about this", _take, view["topic"]), Look.PAPER, 19 / Look.text_scale)
 		add_child(Look.place(more, 960, 652, 200, 42))
+
+
+## Somebody whose interview is written has things they know nothing about. Those stay off the list, and can still be found under Something else.
+func _worth_showing(id: String) -> bool:
+	if not inv.Exchanges.written_for(inv, _person):
+		return true
+	return ["ask", "pin"].any(func(verb: String) -> bool: return inv.talk_problem(view["who"], verb, id) == "" or inv.people[_person]["played"].has("%s:%s:" % [verb, id]))
 
 
 ## Puts the list back where it was, with the chosen subject in sight.

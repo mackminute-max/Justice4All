@@ -14,7 +14,7 @@ const STANCES := ["", "believed", "doubted", "contradicted"]
 const NEVER := 99
 const ROLES := ["canvass", "search"]
 
-var setup: Dictionary  # {case, detectives, seed}
+var setup: Dictionary  # {case, detectives, seed, version}. The version is which telling of the case this is. Only load_case() looks at it.
 var data: Dictionary
 var rules: Dictionary
 var commands: Array[Dictionary] = []
@@ -27,7 +27,14 @@ var places: Array[String] = []
 var inventoried: Array[String] = []  # rooms somebody has made a list of
 var looked: Array[String] = []  # items somebody has examined, in order. Each one is photographed for the Case File.
 var marked := {}  # item -> its number, in the order the markers were put down
-var released := false
+var released := false  # the first scene
+var site := ""  # the place being searched
+var finished: Array[String] = []  # places that were searched later and left again
+var cleaned: Array[String] = []  # places whose owner had time to clean up first
+var phoning := false  # the conversation is on the telephone
+var calls_left := 0
+var consents := {}  # place -> who said the detectives may look around
+var press := ""  # what the District told the newspaper, once it has called
 var lab: Array[Dictionary] = []  # {item, test, with, due}. The player is never shown when.
 var reports := {}  # item -> [{test, with, block, text}]
 var results := {}  # item -> block in which the lab settled what it means
@@ -60,8 +67,10 @@ var _filed := {}  # a finished investigation kept as it was filed, for trying th
 
 func _init(run_setup: Dictionary) -> void:
 	setup = run_setup.duplicate(true)
-	data = load_case(setup["case"])
+	data = load_case(setup["case"], setup.get("version", ""))
 	rules = Catalog.load_json("res://data/investigation/rules.json")
+	site = data["scene"]["place"]
+	calls_left = rules["calls"]
 	favors = rules["favors"]
 	requests_left = rules["records_per_shift"]
 	case_file.assign(data["start"])
@@ -71,17 +80,31 @@ func _init(run_setup: Dictionary) -> void:
 	boards = [_new_board()]
 
 
-static func load_case(id: String) -> Dictionary:
+static func load_case(id: String, version := "") -> Dictionary:
 	var loaded: Dictionary = Catalog.load_json("res://data/investigation/%s.json" % id)
+	var change: Dictionary = Catalog.load_json("res://data/investigation/%s_%s.json" % [id, version]) if version != "" else {}
+	overlay(loaded, change.get("case", {}))
 	# Items, warrant finds and cards share one set of ids.
 	for item: String in loaded["items"]:
 		loaded["cards"][item] = {"kind": "evidence", "title": loaded["items"][item]["title"], "text": loaded["items"][item]["text"]}
 	for person: String in loaded["people"]:
 		if loaded["people"][person].has("interview"):
 			loaded["people"][person].merge(Catalog.load_json("res://data/investigation/interviews/%s.json" % loaded["people"][person]["interview"]), true)
+			overlay(loaded["people"][person], change.get("interviews", {}).get(person, {}))
 	for item: String in loaded["finds"]:
 		loaded["cards"][item] = {"kind": "evidence", "title": loaded["finds"][item]["title"], "text": loaded["finds"][item]["text"], "find": true}
 	return loaded
+
+
+## Lays a different telling of the case over the first one. Dictionaries are merged, and anything else replaces what was there. null takes it away.
+static func overlay(under: Dictionary, over: Dictionary) -> void:
+	for key: String in over:
+		if over[key] == null:
+			under.erase(key)
+		elif over[key] is Dictionary and under.get(key) is Dictionary:
+			overlay(under[key], over[key])
+		else:
+			under[key] = over[key]
 
 
 static func restore(saved: Dictionary) -> RefCounted:
@@ -135,6 +158,9 @@ func _apply(c: Dictionary) -> String:
 		"end_talk": return _end_talk(c["person"], c["witness"])
 		"release": return _release()
 		"go": return _go(c["plan"], c.get("custody", false))
+		"call": return _call(c["by"], c["person"])
+		"consent_search": return _consent_search(c["place"])
+		"press": return _press(c["answer"])
 		"finish_talks": return _finish_talks()
 		"wait": return _wait()
 		"records": return _records(c["card"])
@@ -180,24 +206,52 @@ func shift() -> int:
 	return block / 2
 
 
+## The place being searched: the crime scene, or somewhere a warrant opened.
+func scene(place := site) -> Dictionary:
+	return data["scene"] if place == data["scene"]["place"] else data["sites"][place]
+
+
+func site_of(area: String) -> String:
+	for place: String in data["sites"]:
+		if data["sites"][place]["areas"].has(area):
+			return place
+	return data["scene"]["place"]
+
+
+func area_info(area: String) -> Dictionary:
+	return scene(site_of(area))["areas"][area]
+
+
+## What is really in a place. Somebody who was warned has had time to move things.
+func is_there(id: String) -> bool:
+	var only: String = data["items"][id].get("only", "")
+	return only == "" or (only == "warned") == (site_of(data["items"][id]["area"]) in cleaned)
+
+
 ## The things on the lists the detectives have made. Everything is there from the start, and nobody can tell them about something they haven't listed.
 func visible_items(area := "") -> Array:
 	return data["items"].keys().filter(func(id: String) -> bool:
-		return (area == "" or data["items"][id]["area"] == area) and (released or data["items"][id]["area"] in inventoried))
+		var where: String = data["items"][id]["area"]
+		return (where == area or area == "" and site_of(where) == site) and is_there(id) and (where in inventoried or released and site_of(where) == data["scene"]["place"]))
+
+
+## Who is at the place now, and willing to talk.
+func here() -> Array:
+	return scene()["people"].filter(func(id: String) -> bool: return not people.get(id, {}).get("lawyer", false) or id in talks.values() or id in closed)
 
 
 ## With nobody to interview, both partners search, and there's time for more.
 func alone() -> bool:
-	return data["scene"]["people"].is_empty()
+	return here().is_empty() if roles.is_empty() else "canvass" not in roles.values()
 
 
 func looks_left() -> int:
-	return int(rules["scene"]["alone" if alone() else "looks"]) - looked.size()
+	return int(rules["scene"]["alone" if alone() else "looks"]) - looked.filter(func(id: String) -> bool: return site_of(data["items"][id]["area"]) == site).size()
 
 
 ## How many more people there's time to interview at the scene.
 func interviews_left() -> int:
-	return int(rules["scene"]["interviews"]) - data["scene"]["people"].filter(func(id: String) -> bool: return people.has(id)).size()
+	return int(rules["scene"]["interviews"]) - scene()["people"].filter(func(id: String) -> bool: return people.has(id) and people[id]["block"] == block).size()
 
 
 ## Everything there is to talk about.
@@ -214,7 +268,7 @@ func is_solid(id: String) -> bool:
 func number(id: String) -> int:
 	if not marked.has(id):
 		return 0
-	return marked[id] if released else marked.keys().find(id) + 1
+	return marked.keys().find(id) + 1
 
 
 func text_of(id: String) -> String:
@@ -249,7 +303,13 @@ func is_silent(person: String) -> bool:
 ## People the detectives know how to find and may still talk to.
 func reachable() -> Array:
 	return case_file.filter(func(id: String) -> bool:
-		return card(id)["kind"] == "person" and not people.get(id, {}).get("lawyer", false))
+		return card(id)["kind"] == "person" and data["people"].has(id) and data["people"][id].get("phone", "") != "only" and id not in closed and not people.get(id, {}).get("lawyer", false))
+
+
+## People who can be called between trips. A call is short, and nobody can show anybody anything.
+func callable() -> Array:
+	return case_file.filter(func(id: String) -> bool:
+		return card(id)["kind"] == "person" and data["people"].get(id, {}).has("phone") and id not in closed)
 
 
 func dots(half: int) -> int:
@@ -312,7 +372,7 @@ func line(by: String, verb: String, id: String, statement := "", to := "") -> St
 		"bluff":
 			return data["items"].get(id, {}).get("bluff", "The lab found your prints on the %s." % info["title"].to_lower() if is_item(id) else "We've got somebody who saw you there.")
 		"intimidate":
-			return info["threat"] if info["kind"] == "personal" else detective(by)["threat"]
+			return info["threat"] if info.has("threat") else detective(by)["threat"]
 	return detective(by)["small"]
 
 
@@ -338,7 +398,7 @@ func ability_problem(by: String, person := "") -> String:
 	if rules["abilities"][kind]["at"] == "scene":
 		if phase != "scene" or roles.get(by) != "search":
 			return "only while working a scene"
-		return "already used here" if used.has("%s:%s:scene" % [kind, by]) else ""
+		return "already used here" if used.has("%s:%s:scene:%s" % [kind, by, site]) else ""
 	if person == "" or talks.get(by, "") != person or is_silent(person):
 		return "only while talking to somebody"
 	return "already used in this interview" if used.has("%s:%s:%s:%d" % [kind, by, person, block]) else ""
@@ -380,7 +440,7 @@ func _roles(wanted: Dictionary) -> String:
 func _inventory(area: String) -> String:
 	if phase != "scene":
 		return "nobody is working the scene"
-	if not data["scene"]["areas"].has(area) or area in inventoried:
+	if not scene()["areas"].has(area) or area in inventoried:
 		return "that room has been listed"
 	inventoried.append(area)
 	return ""
@@ -397,7 +457,7 @@ func _look(id: String) -> String:
 	if looks_left() <= 0:
 		return "there's no time to examine anything else"
 	looked.append(id)
-	_gain([id])
+	_gain([id] + data["items"][id].get("leads", []))
 	return ""
 
 
@@ -417,14 +477,17 @@ func _mark(id: String, on: bool) -> String:
 func _approach(by: String, person: String) -> String:
 	if phase != "scene" or roles.get(by) != "canvass":
 		return "they aren't canvassing"
-	if person not in data["scene"]["people"]:
+	if person not in scene()["people"]:
 		return "they aren't here"
+	if people.get(person, {}).get("lawyer", false):
+		return "they've asked for a lawyer"
 	if person in closed:
 		return "that interview is over. Bring them back in later"
-	if not people.has(person) and interviews_left() <= 0:
+	if people.get(person, {}).get("block", -1) != block and interviews_left() <= 0:
 		return "there's no time to interview anybody else here"
 	talks[by] = person
 	_meet(person)
+	_open_with(person)
 	return ""
 
 
@@ -433,16 +496,48 @@ func _release() -> String:
 	if phase != "scene":
 		return "not at the scene"
 	talks = {}
-	released = true
-	var place := 0
 	for id: String in marked:
-		place += 1
-		marked[id] = place
-		_gain([id])
+		_gain([id] + data["items"][id].get("leads", []))
+	if site == data["scene"]["place"]:
+		released = true
+	else:
+		finished.append(site)
+		var taken: Array = marked.keys().filter(func(id: String) -> bool: return site_of(data["items"][id]["area"]) == site)
+		var seen: Array = looked.filter(func(id: String) -> bool: return site_of(data["items"][id]["area"]) == site and id not in taken)
+		for search: Dictionary in court["searches"]:
+			if search["place"] == site and search["block"] == block:
+				search["finds"] = taken + seen
 	roles = {}
 	phase = "desk"
 	_next_block()
 	return ""
+
+
+## A place somebody agreed to have searched. It needs no judge, and a court may ask if they were the one to agree.
+func _consent_search(place: String) -> String:
+	if phase != "desk" or blocks_left() <= 0:
+		return "there is no time left"
+	if not consents.has(place) or place in finished:
+		return "nobody has said you may look there"
+	_serve(place, consents[place])
+	return ""
+
+
+## The District answers the newspaper once. What it says will be in the paper the next morning.
+func _press(answer: String) -> String:
+	if phase != "desk" or press != "" or not press_waiting() or not data["press"]["answers"].has(answer):
+		return "nobody is waiting for an answer"
+	press = answer
+	var said: Dictionary = data["press"]["answers"][answer]
+	var gained := _gain(said.get("gives", []))
+	news.push_front({"title": data["press"]["title"], "text": said["text"], "gives": gained})
+	if said.has("printed"):
+		requests.append({"card": "", "due": (shift() + 1) * 2, "gives": said["printed"], "title": data["press"]["paper"], "text": ""})
+	return ""
+
+
+func press_waiting() -> bool:
+	return data.has("press") and press == "" and phase == "desk" and block >= int(data["press"]["block"]) and blocks_left() > 0
 
 
 # --- Time ---
@@ -454,6 +549,8 @@ func _next_block() -> void:
 	closed = []
 	talks = {}
 	custody = false
+	phoning = false
+	calls_left = rules["calls"]
 	flagged = {}
 	if block % 2 == 0:
 		requests_left = rules["records_per_shift"]
@@ -472,6 +569,9 @@ func _deliver() -> void:
 		if entry["due"] > block:
 			continue
 		requests.erase(entry)
+		if entry.has("title"):
+			news.append({"title": entry["title"], "text": entry["text"], "gives": _gain(entry["gives"])})
+			continue
 		var gives: Array = data["records"].get(entry["card"], {}).get("gives", [])
 		var gained := _gain(gives)
 		news.append({"title": "Records: %s" % card(entry["card"])["title"], "text": "Nothing on file." if gives.is_empty() else "", "gives": gives if gained.is_empty() else gained})
@@ -513,6 +613,8 @@ func _go(plan: Dictionary, in_custody: bool) -> String:
 	for by: String in plan:
 		if by not in setup["detectives"] or plan[by] not in reachable():
 			return "they can't go there"
+		if in_custody and data["people"][plan[by]].get("minor", false):
+			return "there's no reason to bring them in"
 	if in_custody and (plan.size() != setup["detectives"].size() or plan.values().any(func(p: String) -> bool: return p != plan.values()[0])):
 		return "an interrogation takes both of them"
 	news = []
@@ -522,6 +624,7 @@ func _go(plan: Dictionary, in_custody: bool) -> String:
 	for person: String in plan.values():
 		_meet(person)
 		_gain(data["people"][person].get("arrive", []) if not custody else [])
+		_open_with(person)
 	if custody:
 		var person: String = plan.values()[0]
 		court["custody"].append({"person": person, "block": block, "rights": true})
@@ -534,21 +637,59 @@ func _finish_talks() -> String:
 	if talks.values().any(func(person: String) -> bool: return person not in closed):
 		return "finish the interview first"
 	phase = "desk"
-	_next_block()
+	if phoning:
+		phoning = false
+		talks = {}
+	else:
+		_next_block()
 	return ""
+
+
+## A call fits between two trips. The time doesn't pass, but there's only room for a few.
+func _call(by: String, person: String) -> String:
+	if phase != "desk" or blocks_left() <= 0:
+		return "call from the detectives' desk"
+	if by not in setup["detectives"] or person not in callable():
+		return "there's no number for them"
+	if calls_left <= 0:
+		return "there's no time for another call"
+	calls_left -= 1
+	talks = {by: person}
+	phoning = true
+	phase = "talk"
+	_meet(person)
+	_open_with(person)
+	return ""
+
+
+## Somebody who has been talked to before, or has been brought in, has something to say about it before the first question.
+func _open_with(person: String) -> void:
+	if not data["people"][person].has("openers") or people[person]["opened"] == block:
+		return
+	people[person]["opened"] = block
+	var first := Exchanges.opener(self, person)
+	if first.is_empty():
+		return
+	var state: Dictionary = people[person]
+	state["played"][first["key"]] = true
+	var here_: Array = talks.keys().filter(func(by: String) -> bool: return talks[by] == person)
+	var lines := Exchanges.spoken(first, here_[0], here_[1] if here_.size() > 1 else "", person)
+	_remember_words(person, here_[0], "ask", person, "", first.get("gives", []))
+	state["log"].append({"by": here_[0], "verb": "open", "card": "", "said": "", "text": Exchanges.as_text(lines, person), "lines": lines, "gives": _gain(first.get("gives", [])), "tag": "", "cue": "", "block": block, "face": expression(person)})
 
 
 func _meet(person: String) -> void:
 	var info: Dictionary = data["people"][person]
 	if not people.has(person):
 		people[person] = {"patience": info["patience"] * 2, "law": info["law"] * 2, "was": {"patience": info["patience"], "law": info["law"]},
-			"played": {}, "broken": [], "flags": {}, "pressure": 0, "pressed": 0, "lawyer": false, "lawyer_block": -1, "returned": false, "block": block, "last": "", "log": [], "witness": null}
+			"played": {}, "broken": [], "flags": {}, "pressure": 0, "pressed": 0, "lawyer": false, "lawyer_block": -1, "returned": false, "block": block, "last": "", "log": [], "witness": null, "visits": 1, "opened": -1}
 	elif people[person]["block"] != block:
 		var state: Dictionary = people[person]
 		state["patience"] = maxi(state["patience"], info["back"] * 2)
 		state["law"] = mini(info["law"] * 2, state["law"] + int(rules["rest_law"]))
 		state["was"] = {"patience": dots(state["patience"]), "law": dots(state["law"])}
 		state["block"] = block
+		state["visits"] += 1
 		state["last"] = ""
 		state["flags"].erase("threatened")
 		state["pressure"] = 0
@@ -571,12 +712,16 @@ func talk_problem(by: String, verb: String, id: String, statement := "") -> Stri
 		return "that conversation is over"
 	if verb not in VERBS:
 		return "unknown action"
+	if verb not in data["people"][person].get("verbs", VERBS):
+		return "that isn't called for here"
 	if id not in topics():
 		return "it isn't in the Case File"
 	if statement != "" and (verb != "confront" or statement not in standing(person)):
 		return "choose something they told you"
 	if Exchanges.written_for(self, person) and Exchanges.next(self, person, by, verb, id, statement).is_empty():
-		return "there's nothing more to ask about that" if verb in ["ask", "pin"] else "that has been tried"
+		if verb not in ["ask", "pin"]:
+			return "that has been tried"
+		return "there's nothing more to ask about that" if data["people"][person]["exchanges"].has(id) else "they don't know anything about that"
 	return ""
 
 
@@ -621,6 +766,8 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 				answer = whole if not whole.is_empty() else _answer(person, verb, id)
 				if answer.get("prints", false):
 					Forensics.take(self, person, "consent", block + 1)
+				if answer.has("consent") and not consents.has(answer["consent"]):
+					consents[answer["consent"]] = person
 				state["patience"] -= int(cost["waste" if answer.get("waste", false) else "ask"])
 				if verb == "pin":
 					state["law"] -= int(cost["pin_law"])
@@ -702,6 +849,14 @@ func holds(when: Dictionary, person: String) -> bool:
 	if when.has("has") and not when["has"].any(func(id: String) -> bool: return id in case_file):
 		return false
 	if when.has("lacks") and when["lacks"].any(func(id: String) -> bool: return id in case_file):
+		return false
+	if when.has("all") and not when["all"].all(func(id: String) -> bool: return id in case_file):
+		return false
+	if when.has("visit") and people[person]["visits"] < int(when["visit"]):
+		return false
+	if when.has("broken") and people[person]["broken"].size() < int(when["broken"]):
+		return false
+	if when.has("custody") and custody != when["custody"] or when.has("phone") and phoning != when["phone"]:
 		return false
 	if when.has("flag") and not people[person]["flags"].has(when["flag"]):
 		return false
@@ -797,6 +952,8 @@ func _breaking_point(person: String, verb: String, answer: Dictionary) -> Dictio
 	var end: Dictionary = info.get("confession", {})
 	if verb == "confront" and state["last"] == "broke" and not end.is_empty() and state["broken"].size() >= int(end["breaks"]) and not state["flags"].has("confessed"):
 		state["flags"]["confessed"] = true
+		if answer.has("lines"):
+			return answer.merged({"lines": answer["lines"] + end["lines"], "gives": answer["gives"] + end["gives"]}, true)
 		return {"text": "%s %s" % [answer["text"], end["text"]], "gives": answer["gives"] + end["gives"]}
 	var false_: Dictionary = info.get("false_confession", {})
 	if verb in ["confront", "bluff", "intimidate"] and state["last"] != "broke" and not false_.is_empty() and state["flags"].has("threatened") \
@@ -871,7 +1028,7 @@ func _ability(by: String) -> String:
 		if odd.is_empty():
 			return "nothing stands out"
 		flagged["scene"] = [odd[0]]
-		used["%s:%s:scene" % [kind, by]] = true
+		used["%s:%s:scene:%s" % [kind, by, site]] = true
 		return ""
 	var state: Dictionary = people[person]
 	var words := {}
@@ -1120,7 +1277,7 @@ func _submit(kind: String, place: String) -> String:
 			return "choose a place to search"
 		if blocks_left() <= 0:
 			return "there is no time left to serve it"
-		if submitted.any(func(old: Dictionary) -> bool: return old["place"] == place and old["approved"]):
+		if place in finished:
 			return "that place has been searched"
 	var locked := draft.duplicate(true)
 	var verdict := Affidavit.judge(self, locked, kind, place)
@@ -1135,7 +1292,7 @@ func _submit(kind: String, place: String) -> String:
 	if kind == "arrest" and verdict["approved"]:
 		_finish(locked["subject"])
 	elif kind == "search" and verdict["approved"]:
-		_serve(place, verdict["words"])
+		_serve(place, "")
 	elif kind == "prints" and verdict["approved"]:
 		Forensics.take(self, locked["subject"], "a judge's order", block + 1)
 		_next_block()
@@ -1148,15 +1305,19 @@ func _submit(kind: String, place: String) -> String:
 	return ""
 
 
-## Serving a warrant takes the block. Somebody who knew what the police had may have cleaned up first.
-func _serve(place: String, words: Array) -> void:
-	var info: Dictionary = data["searches"][place]
+## Opening a place up. It gets a half day of its own, and is worked like the first scene. Somebody who knew what the police had may have cleaned up first.
+func _serve(place: String, consent: String) -> void:
 	var owner: String = data["place_of"][place]
-	var knew: bool = warned.has(owner) and warned[owner] < block and info.has("finds_warned")
-	var gained := _gain(info["finds_warned"] if knew else info["finds"])
-	court["searches"].append({"place": place, "block": block, "finds": gained, "warned": knew})
-	_next_block()
-	news.push_front({"title": "Warrant served: %s" % data["places"][place]["name"], "text": "%s %s" % ["\n".join(words), info["text_warned"] if knew else info["text"]], "gives": gained})
+	if warned.has(owner) and warned[owner] < block and data["sites"][place].get("cleans", false):
+		cleaned.append(place)
+	court["searches"].append({"place": place, "block": block, "finds": [], "warned": place in cleaned, "consent": consent})
+	site = place
+	news = []
+	roles = {}
+	flagged = {}
+	if place not in places:
+		places.append(place)
+	phase = "briefing"
 
 
 func _close() -> String:
@@ -1178,7 +1339,7 @@ func _finish(subject: String) -> void:
 
 ## What was left behind when the scene was released.
 func missed() -> Array:
-	return data["items"].keys().filter(func(id: String) -> bool: return not marked.has(id))
+	return data["items"].keys().filter(func(id: String) -> bool: return not marked.has(id) and data["scene"]["areas"].has(data["items"][id]["area"]))
 
 
 ## What a campaign and the trial would keep. The truth is kept apart, in its own file.
@@ -1188,7 +1349,7 @@ func record() -> Dictionary:
 		"arrested": ending.get("arrested", ""), "strength": last.get("strength", "") if ending.get("arrested", "") != "" else "",
 		"affidavits": submitted.duplicate(true), "court": court.duplicate(true), "stances": stances.duplicate(),
 		"inventoried": inventoried.duplicate(), "looked": looked.duplicate(), "marked": marked.keys(), "prints": cards.duplicate(true), "results": results.keys(), "missed": missed(), "case_file": case_file.duplicate(), "favors": favors_after(), "opened": false,
-		"first_words": first_words.duplicate(true), "told": told.duplicate(true), "replaced": replaced.duplicate()}
+		"first_words": first_words.duplicate(true), "told": told.duplicate(true), "replaced": replaced.duplicate(), "press": press, "consents": consents.duplicate()}
 
 
 ## Asking the lab for a little earns a favor for the next case. Asking for everything costs one.

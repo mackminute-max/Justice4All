@@ -20,7 +20,7 @@ static func info(game: RefCounted, test: String) -> Dictionary:
 
 ## What can be sent, or laid beside something that was sent: whatever Forensics collected, and whatever a warrant turned up.
 static func collected(game: RefCounted) -> Array:
-	return game.case_file.filter(func(id: String) -> bool: return game.marked.has(id) or game.data["finds"].has(id))
+	return game.case_file.filter(func(id: String) -> bool: return game.marked.has(id))
 
 
 ## Why a test can't be asked for now, or nothing.

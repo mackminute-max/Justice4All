@@ -18,7 +18,7 @@ func _run() -> void:
 	root.size = Vector2i(1280, 720)
 	await process_frame
 	await _wait()
-	_main.start_case()
+	_main.start_case("")
 	var host: Control = _main._screen
 	host.send_out(["cruz", "price"])
 	for command: Dictionary in [{"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}, {"type": "approach", "detective": "cruz", "person": "nora"}]:

@@ -23,12 +23,14 @@ const SceneScreen := preload("res://ui/case/scene_screen.gd")
 const TalkScreen := preload("res://ui/case/talk_screen.gd")
 
 const CASE := "starlite"
+const VERSIONS := ["", "b"]  # who did it changes with the telling, and so does some of what's there to find
 const TABS := {"People": ["person"], "Places": [], "Evidence": ["evidence"], "Statements": ["statement"], "Records": ["record"], "Subjects": ["topic", "personal"]}
 
 signal to_court(investigation: RefCounted)
 
 var inv: Investigation  # null until two detectives have been chosen
 var data: Dictionary
+var telling := "any"  # a particular one can be asked for, for testing
 var saves := SafeSave.new(CASE)
 ## What the player has open and has already seen. Saved with the case, and never read by the rules.
 var view := {}
@@ -65,8 +67,11 @@ static func _fresh() -> Dictionary:
 
 
 ## The case begins when two detectives have been picked.
+## Nobody is told which telling of the case this is.
 func send_out(detectives: Array) -> void:
-	inv = Investigation.new({"case": CASE, "detectives": detectives, "seed": randi() % 100000})
+	var version: String = VERSIONS.pick_random() if telling == "any" else telling
+	inv = Investigation.new({"case": CASE, "detectives": detectives, "seed": randi() % 100000, "version": version})
+	data = inv.data
 	view["who"] = detectives[0]
 	for id: String in inv.case_file:
 		view["read"][id] = true
@@ -104,7 +109,7 @@ func save() -> bool:
 
 ## Sends a command and saves. A second click on the same button carries the same count and is refused.
 func send(command: Dictionary, stay := false) -> bool:
-	var before := {"phase": inv.phase, "block": inv.block, "commands": inv.commands.size()}
+	var before := {"phase": inv.phase, "block": inv.block, "commands": inv.commands.size(), "site": inv.site}
 	command["at"] = inv.commands.size()
 	var error := inv.dispatch(command)
 	if error != "":
@@ -120,7 +125,16 @@ func send(command: Dictionary, stay := false) -> bool:
 ## Lines up the comic pages a command has earned.
 func _after(command: Dictionary, before: Dictionary) -> void:
 	match command["type"]:
-		"release": _queue.append({"pages": Pages.release(), "last": "Proceed"})
+		"release":
+			if before["site"] == inv.data["scene"]["place"]:
+				_queue.append({"pages": Pages.release(), "last": "Proceed"})
+			view["area"] = ""
+			view["last_area"] = ""
+		"consent_search":
+			_queue.append({"pages": Pages.consent(inv, command["place"]), "last": "Go in"})
+		"call":
+			view["who"] = command["by"]
+			view["topic"] = ""
 		"go":
 			view["who"] = inv.talks.keys()[0]
 			view["topic"] = ""
@@ -242,7 +256,7 @@ func peek(id: String) -> void:
 
 ## The folder stays at the District. Anywhere else, the detectives have their notebook.
 func away() -> bool:
-	return inv != null and (inv.phase in ["briefing", "scene"] or inv.phase == "talk" and not inv.custody)
+	return inv != null and (inv.phase in ["briefing", "scene"] or inv.phase == "talk" and not inv.custody and not inv.phoning)
 
 
 func file_name() -> String:
@@ -363,9 +377,17 @@ func _mark(id: String) -> String:
 	return "pin" if inv.on_board(view["board"], id) or inv.boards[view["board"]]["subject"] == id else ""
 
 
+func _about_place(id: String) -> Array:
+	if id in inv.finished:
+		return ["It has been searched."]
+	if inv.consents.has(id):
+		return ["%s says you can look around." % title_of(inv.consents[id])]
+	return ["To ask for a search, tie something on the board to this place."] if inv.data["places"][id]["search"] else []
+
+
 func _entry(id: String) -> Dictionary:
 	if inv.data["places"].has(id):
-		return {"kicker": "Place", "title": title_of(id), "text": inv.data["places"][id]["text"], "notes": ["To ask for a search, tie something on the board to this place."] if inv.data["places"][id]["search"] else []}
+		return {"kicker": "Place", "title": title_of(id), "text": inv.data["places"][id]["text"], "notes": _about_place(id)}
 	var info := inv.card(id)
 	var notes := []
 	var words := inv.text_of(id)
@@ -383,6 +405,8 @@ func _entry(id: String) -> Dictionary:
 				notes.append("Fingerprints on file, from %s." % inv.cards[id]["how"])
 			if id in inv.court["witnesses"]:
 				notes.append("On the witness list.")
+			if inv.data["people"].get(id, {}).get("phone", "") == "only":
+				notes.append("Can be reached by telephone.")
 			if inv.people.get(id, {}).get("lawyer", false):
 				notes.append("Has asked for a lawyer. No more questions.")
 		"statement":
@@ -395,7 +419,7 @@ func _entry(id: String) -> Dictionary:
 				if id in inv.waiting_at_lab():
 					notes.append("The lab has it.")
 				elif inv.released and not inv.marked.has(id):
-					notes.append("Only the photograph. It stayed at the scene.")
+					notes.append("Only the photograph. It stayed where it was.")
 	return entry.merged({"kicker": {"person": "Person", "evidence": "Evidence", "statement": "Statement", "record": "Record", "personal": "Something personal"}.get(info["kind"], "Subject"),
 		"title": info["title"], "from": from, "number": inv.number(id), "text": words, "notes": notes})
 
@@ -425,8 +449,10 @@ func _actions(id: String) -> Array:
 	var out := []
 	var place: bool = inv.data["places"].has(id)
 	var kind: String = "place" if place else inv.card(id)["kind"]
-	if place and id == inv.data["scene"]["place"]:
-		out.append({"text": "Scene photos", "call": func() -> void: open_sheet(PhotoSheet.new(self, file_at.bind(id)))})
+	if place and (id == inv.data["scene"]["place"] or id in inv.finished):
+		out.append({"text": "Scene photos", "call": func() -> void: open_sheet(PhotoSheet.new(self, file_at.bind(id), id))})
+	if place and inv.phase == "desk" and inv.consents.has(id) and id not in inv.finished and inv.blocks_left() > 0:
+		out.append({"text": "Search it", "fill": Look.CORAL, "call": func() -> void: send({"type": "consent_search", "place": id})})
 	if kind == "person" and inv.phase == "desk" and inv.blocks_left() > 0 and id in inv.reachable():
 		out.append({"text": "Go and talk", "fill": Look.PAPER, "call": func() -> void:
 			view["open"] = "go"

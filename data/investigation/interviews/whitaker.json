@@ -1,0 +1,214 @@
+{
+ "cues": {
+  "patience": [
+   ["I've got a fella here with a trumpet. I shouldn't leave him alone with it.", "One more, and then I never said any of this."],
+   ["You understand, I'm only telling you because you called.", "I've got a customer pretending he isn't listening."],
+   []
+  ],
+  "law": [
+   [],
+   [],
+   []
+  ],
+  "done": ["That's all I know. That's more than I know.", "I've got to go. He's playing the trumpet."],
+  "lawyer": []
+ },
+ "exchanges": {
+  "t_robbery": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Has anybody been talking about the rink?", "cruz"],
+     ["q", "What do you hear about the rink?", "price"],
+     ["a", "I shouldn't say. But since you called. Everybody says it's an inside job."],
+     ["q", "Who's everybody?", "cruz"],
+     ["q", "Who's everybody?", "price"],
+     ["a", "Well. Me."]
+    ]
+   }
+  ],
+  "dutton": [
+   {
+    "gives": ["s_whit_dutton"],
+    "lines": [
+     ["q", "Has Cal Dutton been in to see you?", "cruz"],
+     ["q", "Dutton been in?", "price"],
+     ["a", "A week ago Monday. He wanted to sell me a machine. Pinball, with a mermaid. I went to look, and it had a bank's sticker on the bottom."],
+     ["q", "What did you say to him?", "cruz"],
+     ["q", "You buy it?", "price"],
+     ["a", "I said, Cal, I can't take that. He peeled it off and said, \"Take what?\""]
+    ]
+   },
+   {
+    "gives": ["p_dutton_wedding"],
+    "lines": [
+     ["q", "Did he say what he needed it for?", "cruz"],
+     ["q", "He say what the money's for?", "price"],
+     ["a", "A wedding hall. He said they wanted a deposit by the ninth, or they'd give her Saturday to a bar mitzvah."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "skip": [
+   {
+    "gives": ["s_whit_skip"],
+    "lines": [
+     ["q", "Do you know Skip Lanier?", "cruz"],
+     ["q", "Lanier. The DJ. He sell you anything?", "price"],
+     ["a", "A tape deck. November. Sixty dollars. He kissed it."],
+     ["q", "Has he been back?", "cruz"],
+     ["q", "He come back for it?", "price"],
+     ["a", "Every Friday. He doesn't have the money, he just visits it."]
+    ]
+   }
+  ],
+  "s_skip_owed": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did he ever talk about being owed money?", "cruz"],
+     ["q", "He say anything about four hundred dollars?", "price"],
+     ["a", "To me, to my wife, to a man buying a watch. If he was going to do it, he'd have sold tickets."]
+    ]
+   }
+  ],
+  "marek": [
+   {
+    "gives": ["s_whit_sale"],
+    "lines": [
+     ["q", "Do you know Mr. Marek?", "cruz"],
+     ["q", "What do you hear about Marek?", "price"],
+     ["a", "He's selling. I'm not supposed to know. A fella in very good shoes asked me was the soil any good on Bird Road."]
+    ]
+   }
+  ],
+  "denny": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Has Denny Rusk ever been in?", "cruz"],
+     ["q", "Rusk? Big kid?", "price"],
+     ["a", "Once. He looked at a radio for an hour. I said you want it? He said, \"No, sir, I'm not allowed.\""]
+    ]
+   }
+  ],
+  "nora": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you know Mrs. Pell?", "cruz"],
+     ["q", "Mrs. Pell a customer?", "price"],
+     ["a", "She came in '74 with a man's watch, after the funeral. She got as far as the counter, and she put it back on."]
+    ]
+   }
+  ],
+  "t_money": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Has anyone been spending more than usual?", "cruz"],
+     ["q", "Anybody flush, all of a sudden?", "price"],
+     ["a", "On this road? I'd have a parade."]
+    ]
+   }
+  ],
+  "t_robber": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Has anyone bought a gun from you lately?", "cruz"],
+     ["q", "You sell anybody a handgun this fall?", "price"],
+     ["a", "I sell them with a form, and I send in the form. Four this year. None to anybody you've said."]
+    ]
+   }
+  ],
+  "i_phones": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did Skip ever bring you a pair of headphones?", "cruz"],
+     ["q", "Lanier try to hock headphones?", "price"],
+     ["a", "Cracked ones. I told him, \"Son, that's not equipment, that's a story.\""]
+    ]
+   }
+  ],
+  "s_whit_dutton": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Was he upset?", "cruz"],
+     ["q", "He take that badly?", "price"],
+     ["a", "He told me a joke. Then he sat out in his van so long I went out with a cup of coffee, and he'd gone."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_whit_skip": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did he say why he needed it?", "cruz"],
+     ["q", "What'd he need the sixty for?", "price"],
+     ["a", "Studio time. I know what that is. That's a fella with a closet and a microphone."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "s_whit_sale": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you know that, or are you guessing?", "cruz"],
+     ["q", "You know that, or you figure that?", "price"],
+     ["a", "I know it the way I know most things. I put it together."]
+    ],
+    "verb": "pin"
+   }
+  ]
+ },
+ "breaks": {},
+ "denials": {},
+ "explains": {},
+ "bluffs": {},
+ "intimidate": {},
+ "small": {
+  "fair": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "How's business?", "cruz"],
+     ["q", "So. What sells?", "price"],
+     ["a", "Wedding rings, both ways. I shouldn't say that."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Do you get much company in there?", "cruz"],
+     ["q", "You hear everything, don't you?", "price"],
+     ["a", "People tell a pawnbroker what they won't tell a priest. A priest can't give you nine dollars."]
+    ]
+   }
+  ],
+  "weak": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "I appreciate you talking to me.", "cruz"],
+     ["q", "So. Dolphins.", "price"],
+     ["a", "Funny you should say. I've got a signed ball here. I couldn't tell you who by."]
+    ]
+   }
+  ],
+  "strong": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "You know this road pretty well.", "cruz"],
+     ["q", "You've been there a while.", "price"],
+     ["a", "Twenty-two years. I know who's getting married, and I know who's about to. They bring the same ring."]
+    ]
+   }
+  ]
+ }
+}

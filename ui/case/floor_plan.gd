@@ -14,11 +14,11 @@ var _plan: Dictionary
 func _init(inv: RefCounted, here: String, pick: Callable) -> void:
 	size = AREA
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_plan = inv.data["scene"]["plan"]
+	_plan = inv.scene()["plan"]
 	add_child(Look.place(Look.box(null, Look.PAPER, 0), 0, 0, AREA.x, AREA.y))
 	for area: String in _plan["rooms"]:
 		var where := _at(_plan["rooms"][area])
-		var name_: String = inv.data["scene"]["areas"][area]["name"]
+		var name_: String = inv.scene()["areas"][area]["name"]
 		var listed: bool = area in inv.inventoried
 		var hit := Look.hotspot("%s%s" % [name_, ", listed" if listed else ""], pick.bind(area), area == here)
 		add_child(Look.place(hit, where.position.x, where.position.y, where.size.x, where.size.y))

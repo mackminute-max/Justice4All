@@ -21,7 +21,7 @@ func _init(inv: RefCounted, area: String, outlined: Array, items: Array, names: 
 	else:
 		add_child(Look.backdrop(room, ""))
 		if Look.texture(room) == null:
-			for fixture: Array in inv.data["scene"]["areas"][area]["fixtures"]:
+			for fixture: Array in inv.area_info(area)["fixtures"]:
 				_block(fixture[0], fixture.slice(1), DARK, true)
 	for id: String in items:
 		var info: Dictionary = inv.data["items"][id]
@@ -42,7 +42,7 @@ static func scene_picture(inv: RefCounted, area: String) -> Texture2D:
 
 ## The photograph a detective took of something: its own picture, or that part of the scene, or a gray box until either is drawn.
 static func photo(inv: RefCounted, id: String, name_: String, area: Vector2) -> Control:
-	var own := Look.texture("res://art/photos/%s.png" % id.trim_prefix("i_"))
+	var own := Look.texture("res://art/photos/%s.png" % id.trim_prefix("i_").trim_prefix("w_"))
 	var scene: Texture2D = scene_picture(inv, inv.data["items"][id]["area"]) if own == null and inv.is_item(id) else null
 	if scene != null:
 		var box: Array = inv.data["items"][id]["box"]

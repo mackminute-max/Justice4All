@@ -1,0 +1,158 @@
+{
+ "cues": {
+  "patience": [
+   ["Look, I just got up. One more.", "I'm on at six. Come on."],
+   ["Is he in trouble? Just tell me if he's in trouble.", "My wife's making a face at me."],
+   []
+  ],
+  "law": [
+   [],
+   [],
+   []
+  ],
+  "done": ["I got to go to work. Somebody in this family has to.", "That's it. Ask him. He loves to talk."],
+  "lawyer": []
+ },
+ "exchanges": {
+  "skip": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "How's Skip as a tenant?", "cruz"],
+     ["q", "Lanier lives out back of you. How's that?", "price"],
+     ["a", "He's four months behind and he sings. My kids think he's famous."]
+    ]
+   }
+  ],
+  "t_night": [
+   {
+    "gives": ["s_ronnie_truck"],
+    "lines": [
+     ["q", "Did you see your truck on Wednesday night?", "cruz"],
+     ["q", "Where was your truck Wednesday night?", "price"],
+     ["a", "In the yard. I got in from work at ten past eleven, and I parked behind it. It couldn't have gone anyplace."],
+     ["q", "Was Skip home?", "cruz"],
+     ["q", "And him?", "price"],
+     ["a", "He came up the walk about twenty past. I heard him on the garage phone after that, doing his voice."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is there a way to be sure of the time?", "cruz"],
+     ["q", "Ten past eleven. Says who?", "price"],
+     ["a", "I punch a clock. I'm out at ten-forty, and it's half an hour. I've done it six years."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "t_truck": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Tell me about the truck.", "cruz"],
+     ["q", "What shape's that truck in?", "price"],
+     ["a", "It's a '76 Ford. It's got more dents than doors. If you find one he put in it, he still owes me for the last one."]
+    ]
+   },
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Does he borrow it a lot?", "cruz"],
+     ["q", "He take it without asking?", "price"],
+     ["a", "He asks. He asks when he's already got the keys."]
+    ],
+    "verb": "pin"
+   }
+  ],
+  "t_look": [
+   {
+    "gives": ["garage"],
+    "lines": [
+     ["q", "Would it be all right if we looked at the garage?", "cruz"],
+     ["q", "Mind if we take a look in that garage?", "price"],
+     ["a", "It's my garage. Go ahead. He pays me rent for it, though. Well. He's supposed to."]
+    ],
+    "consent": "garage"
+   }
+  ],
+  "t_robbery": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did he say anything about the robbery?", "cruz"],
+     ["q", "He talk about the rink?", "price"],
+     ["a", "He came in the kitchen Thursday, white as a plate, and asked was Nora hurt. He calls her Nora."]
+    ]
+   }
+  ],
+  "r_skip_record": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "You know about his probation.", "cruz"],
+     ["q", "You know he's on probation.", "price"],
+     ["a", "I drive him there. First Tuesday. He dresses up for it."]
+    ]
+   }
+  ],
+  "s_skip_owed": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "He says the rink owes him money.", "cruz"],
+     ["q", "He tell you about the four hundred?", "price"],
+     ["a", "He's spent it nine times. He was going to buy me a muffler with it."]
+    ]
+   }
+  ],
+  "s_ronnie_truck": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Could anyone have moved it later?", "cruz"],
+     ["q", "Could he have moved it after?", "price"],
+     ["a", "Not without moving mine. And I'd hear that. It's a Pinto."]
+    ],
+    "verb": "pin"
+   }
+  ]
+ },
+ "breaks": {},
+ "denials": {},
+ "explains": {},
+ "bluffs": {},
+ "intimidate": {},
+ "small": {
+  "fair": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Is he a good kid?", "cruz"],
+     ["q", "So. You two close?", "price"],
+     ["a", "My aunt asked me to look out for him. I've been looking out. I look out the window, and there he is."]
+    ]
+   }
+  ],
+  "weak": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "I'm sorry to wake you.", "cruz"],
+     ["q", "So. You see the game Sunday?", "price"],
+     ["a", "I had money on it. Don't tell her."]
+    ]
+   }
+  ],
+  "strong": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "You've been good to him.", "cruz"],
+     ["q", "Not everybody'd take him in.", "price"],
+     ["a", "Somebody's got to pay the light bill on a star."]
+    ]
+   }
+  ]
+ }
+}
