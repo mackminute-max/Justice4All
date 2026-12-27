@@ -36,9 +36,15 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 ## Rules
 
-**Time.** The case has six half-day blocks. The first scene, each trip to talk, each wait and each refused affidavit costs one. Reading and pinning are free.
+**Time.** The case has eight four-hour blocks. The first scene, each trip to talk, each wait and each refused affidavit costs one. Reading and pinning are free.
 
 **The scene.** One partner searches and the other talks to up to four people. If nobody is there, both search. A room is listed first, and everything in it is there from the start, under a plain name. There is time to examine 20 things, or 25 with both searching. Examining something photographs it for the Case File. Markers are free, on anything listed. On release, Forensics takes what has a marker to the District and the rest is gone, except in the photographs. Interviews never add things to a room.
+
+**Two tellings.** A new game quietly picks one of two versions of the case, with a different person responsible in each. `starlite_b.json` holds only what differs, and is laid over the first. Nothing on screen says which one is being played.
+
+**Searches.** A place is searched with a judge's order, or because somebody who lives or works there agreed. Each is its own four hours, with its own rooms. An owner who was warned may have cleaned up first, and a yes that follows a threat can be fought in court.
+
+**Phone calls.** Between shifts there is time for two short calls, to anybody with a telephone. They use the same written conversations as an interview.
 
 **The notebook.** The Case File stays at the District. Anywhere else, the partners have one notebook without pictures.
 
@@ -77,7 +83,8 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 | Board to affidavit, and the decision | `src/investigation/affidavit.gd` |
 | Numbers, detectives, relationships, wording shared by all cases | `data/investigation/rules.json` |
 | The case | `data/investigation/starlite.json` |
-| What happened, read only by the closed door and the report | `data/investigation/starlite_truth.json` |
+| The second telling, only what differs | `data/investigation/starlite_b.json` |
+| What happened, read only by the closed door and the report | `data/investigation/starlite_truth.json`, `starlite_truth_b.json` |
 | Screens | `ui/case/` |
 
 The engine takes commands through `dispatch()`, which returns an empty string or the reason it refused. A save is the setup and the list of commands. After a rule or case change, an old save may not replay to the same place.
@@ -119,21 +126,23 @@ godot --headless --path . --script res://tests/case_walk.gd -- 40 1
 godot --headless --path . --script res://tools/investigation_report.gd -- 16
 ```
 
-The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The last plays the case in different ways. Every pair of detectives, 96 games each:
+The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The last plays the case in different ways. Add `b` for the second telling. Every pair of detectives, 12 games each, in the first telling:
 
 | Way of playing | Right person | Wrong person | Nobody | Strong affidavit | Average block of arrest |
 |---|---|---|---|---|---|
-| Careful | 100% | 0% | 0% | 100% | 4.5 |
-| Mark everything | 100% | 0% | 0% | 100% | 4.5 |
-| Mark nothing | 58% | 42% | 0% | 58% | 5.2 |
-| Threaten everyone | 75% | 25% | 0% | 50% | 5.1 |
-| Confront first | 75% | 25% | 0% | 58% | 4.4 |
-| Careful, but never bluff | 100% | 0% | 0% | 100% | 4.5 |
-| Bluff often | 100% | 0% | 0% | 83% | 4.6 |
-| Release the scene before talking | 92% | 8% | 0% | 8% | 5.0 |
-| Random | 0% | 0% | 100% | 0% | 6.0 |
+| Careful | 100% | 0% | 0% | 100% | 4.9 |
+| Mark everything | 100% | 0% | 0% | 100% | 4.9 |
+| Mark nothing | 42% | 58% | 0% | 42% | 6.4 |
+| Threaten everyone | 50% | 50% | 0% | 50% | 6.3 |
+| Confront first | 42% | 58% | 0% | 42% | 6.4 |
+| Careful, but never bluff | 100% | 0% | 0% | 100% | 4.9 |
+| Bluff often | 100% | 0% | 0% | 100% | 5.4 |
+| Release the scene before talking | 75% | 0% | 25% | 75% | 7.0 |
+| Random | 0% | 0% | 100% | 0% | 8.0 |
+
+The second telling is harder on purpose, because its evidence points at the wrong person first. There the same player arrests the right one half of the time at best, by marking everything or by bluffing, and never by careful play alone.
 
 How to read it:
 
 - The player in this report knows which proof breaks which story and what each thing is worth on a board. A person doesn't, so real results will be lower. Use it to compare rows.
-- **Bluffing doesn't pay in this case.** Never bluffing does as well as careful play, and a clever bluff mostly warns people. This is open, and worth settling before the rules go into bigger cases.
+- **Bluffing pays in the second telling, and not in the first.**

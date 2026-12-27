@@ -1983,7 +1983,7 @@
    "close": "He was on the other side of that wall, and he was too frightened to move. He'll carry that for a long time. It still doesn't make him the robber.",
    "grant": [
     "Why didn't you help her?",
-    "Anybody in there with you?",
+    "All alone in there?",
     "Anybody see you?"
    ]
   },
@@ -2075,7 +2075,7 @@
    "close": "Two weeks' pay, in a skate, because he hasn't got a bank. That's their stolen money.",
    "grant": [
     "Why hide it?",
-    "How much was in there?",
+    "Was that all of it?",
     "You tell her it was there?"
    ]
   },
@@ -2793,7 +2793,7 @@
     ],
     [
      "You've never met him. You know him by his voice?",
-     "\"Lady, I hear it in my sleep.\""
+     "\"I hear it in my sleep.\""
     ]
    ],
    "slip": "\"I know what it says. I wrote it.\"",
@@ -6893,7 +6893,7 @@
     "you": "you were at home, by yourself",
     "close": "He wasn't at the lodge. He was home, he says, by himself, with nobody to ask.",
     "grant": {
-     "ask": "So you weren't playing cards. Where were you?",
+     "ask": "You were playing cards. That's still your story?",
      "pin": "Who with?"
     }
    },
@@ -6999,7 +6999,7 @@
     "pin": "You heard that yourself?",
     "firm": "\"I was carrying my cans. He said one way or the other. The whole street heard it.\"",
     "grant": {
-     "ask": "What about Lanier?",
+     "ask": "You ever hear Lanier complain about her?",
      "pin": "You were there?"
     },
     "you": "Skip Lanier had told the whole sidewalk he'd get his money",
@@ -7072,7 +7072,7 @@
     "firm": "\"No. I thought, I should go back and tell her. I think about that a lot.\"",
     "grant": {
      "ask": "What about that door?",
-     "pin": "And you told who?"
+     "pin": "You tell anybody?"
     },
     "you": "the back door hadn't clicked behind you",
     "close": "It always clicks, and that night it didn't. That door was open before he ever got there."
@@ -7119,7 +7119,7 @@
     "pin": "Who did you tell?",
     "firm": "\"My mother. That's all. Oh, she'll be so mad I said that.\"",
     "grant": {
-     "ask": "Who did you tell about it?",
+     "ask": "She tell you what he'd done with her?",
      "pin": "Nobody else?"
     },
     "you": "you'd told your mother about the closet, and nobody else",
@@ -7240,7 +7240,7 @@
     "firm": "\"No. I went past her window on my hands and knees.\"",
     "grant": {
      "ask": "Were you inside?",
-     "pin": "Who saw you?"
+     "pin": "She see you?"
     },
     "you": "you'd been inside for five minutes, and gone past the office on your hands and knees",
     "close": "He was in the building that night, on his hands and knees, going past her office."
@@ -7311,7 +7311,7 @@
     "pin": "When was that?",
     "firm": "\"In November. I have kept the envelope.\"",
     "grant": {
-     "ask": "Where's the spare key?",
+     "ask": "You have the spare key?",
      "pin": "Since when?"
     },
     "you": "you'd had the spare key since November",
@@ -7396,7 +7396,7 @@
     "firm": "\"Yes. It was already there, in the middle.\"",
     "grant": {
      "ask": "You step in that wax?",
-     "pin": "What was there before you?"
+     "pin": "Was there one there before yours?"
     },
     "you": "you'd stepped in the wax, at the side, and the other print was already there",
     "close": "He stepped in the wax, at the edge. The other print was already there when he did."
@@ -7575,7 +7575,7 @@
     "pin": "Did anybody play cards there that night?",
     "firm": "\"Nobody played anything. I was at my sister's.\"",
     "grant": {
-     "ask": "Who won, that Wednesday?",
+     "ask": "Was there a game, that Wednesday?",
      "pin": "So who played?"
     },
     "you": "the lodge was closed that week, and nobody had played cards",
@@ -7635,7 +7635,7 @@
     "pin": "How did you measure him?",
     "firm": "\"With a steel rule. Twice, seated and standing.\"",
     "grant": {
-     "ask": "What size is Rusk?",
+     "ask": "You measured Rusk's feet?",
      "pin": "You measure that yourself?"
     },
     "you": "Denny Rusk had measured a thirteen, wide",
@@ -7685,7 +7685,7 @@
     "ask": "Did he give you an address?",
     "say": "\"He did. The Coral Arms, off Bird Road. He said he'd gone straight home to bed.\"",
     "grant": {
-     "ask": "Where did he say he lived?"
+     "ask": "He give you an address?"
     }
    },
    "s_denny_wax": {
@@ -7734,7 +7734,7 @@
     "ask": "Did he ever tell you where he really was that night?",
     "say": "\"Yes. In the repair room. He'd been sleeping there, and he said he was in there the whole time.\"",
     "grant": {
-     "ask": "So where was he?"
+     "ask": "He ever change that story?"
     }
    },
    "s_denny_heard": {
@@ -7901,7 +7901,7 @@
     "ask": "Did he know where the change was kept?",
     "say": "\"He did. He told us he used to borrow his lunch money out of it.\"",
     "grant": {
-     "ask": "What did he say about that drawer?"
+     "ask": "He know about that drawer?"
     }
    },
    "s_skip_station": {
@@ -8143,7 +8143,7 @@
      "pin": "Had it been moved?",
      "firm": "\"It was standing against the wall. It looked put away.\"",
      "grant": {
-      "ask": "What was in the bucket?",
+      "ask": "Was that bucket still there?",
       "pin": "Somebody move it?"
      }
     },
@@ -8193,7 +8193,7 @@
      "pin": "Could you see that from the inside, walking past?",
      "firm": "\"Not unless you bent down and looked. The tape was black, and it was lying flat.\"",
      "grant": {
-      "ask": "What did you find on the back door?",
+      "ask": "You find anything on the back door?",
       "pin": "You'd see that, walking by?"
      }
     },
@@ -8276,7 +8276,7 @@
      "pin": "You can tell that from the wear?",
      "firm": "\"The lining takes the shape of a foot. There's one shape in there.\"",
      "grant": {
-      "ask": "How many people wore these?",
+      "ask": "More than one person wear these?",
       "pin": "How do you know?"
      }
     },
@@ -8398,7 +8398,7 @@
      "firm": "\"No. I can tell you who made the paint.\"",
      "grant": {
       "ask": "Whose paint?",
-      "pin": "Which truck?"
+      "pin": "You know which truck?"
      }
     },
     "close": "There's white paint on that dumpster, and it's fresh. Somebody left in a hurry."
@@ -8443,11 +8443,13 @@
     "lab": {
      "ask": "Whose prints were on the bottle?",
      "say": "\"Two people's, one over the other. One of them drank after the other.\"",
-     "pin": "Did you compare them to Mr. Dutton and Mr. Rusk?",
-     "firm": "\"I did. They aren't theirs.\"",
+     "pin": "Do you know whose they are?",
+     "firm": "\"No. They don't belong to anybody whose prints we'd been sent.\"",
      "grant": {
-      "ask": "Who was drinking?"
-     }
+      "ask": "Who was drinking?",
+      "pin": "You know whose they are?"
+     },
+     "matched": "\"{who}. I laid them side by side, and they match.\""
     },
     "close": "We never found out whose bottle that was, and we told you that."
    },
@@ -8471,7 +8473,7 @@
      "firm": "\"No. I can't.\"",
      "grant": {
       "ask": "Any of these any use?",
-      "pin": "Which one was his?"
+      "pin": "You know which one was there that night?"
      }
     },
     "close": "Six vehicles left tracks in that lot. We can't tell you which was last, and we didn't pretend to."
@@ -8644,7 +8646,7 @@
      "pin": "Do you know why?",
      "firm": "\"He was two months behind on the rent.\"",
      "grant": {
-      "ask": "Where was Rusk living?",
+      "ask": "You check his address?",
       "pin": "Why'd they put him out?"
      }
     },
@@ -9665,7 +9667,7 @@
      "pin": "What about the lamps?",
      "firm": "\"They were dirty, and they were whole.\"",
      "grant": {
-      "ask": "What kind of shape was the truck in?"
+      "ask": "You get a look at that truck?"
      }
     },
     "close": "We looked at that truck. Every dent on it was old, and every lamp was whole.",
@@ -9772,7 +9774,7 @@
      "pin": "How long did he stay on?",
      "firm": "\"Twelve minutes. They had to ask him to hang up.\"",
      "grant": {
-      "ask": "What did the station write down?"
+      "ask": "You call the station?"
      }
     },
     "close": "At 11:21 he was on the telephone with a radio station."
@@ -9856,7 +9858,7 @@
      "pin": "When, and how much?",
      "firm": "\"December eighth. Two hundred and thirty-five dollars, in tens and fives.\"",
      "grant": {
-      "ask": "What did the wedding hall have in its book?"
+      "ask": "You talk to the wedding hall?"
      }
     },
     "close": "The day after, he paid with tens and fives. That's how a rink gets paid."
@@ -9884,7 +9886,7 @@
      "pin": "Were his records in order?",
      "firm": "\"His gun forms were.\"",
      "grant": {
-      "ask": "What's Whitaker got against him?"
+      "ask": "You run a check on Whitaker?"
      }
     },
     "close": "He keeps his forms in order. That's about all we can say for him."
@@ -9912,7 +9914,7 @@
      "pin": "Had you already spoken to people by then?",
      "firm": "\"To most of them.\"",
      "grant": {
-      "ask": "When did the closet get in the paper?"
+      "ask": "Was it in the paper?"
      }
     },
     "close": "Once it was in the paper, anybody who could read knew about the closet. Before that, one man did."
@@ -11001,5 +11003,403 @@
    "s_nora_tall"
   ]
  },
- "last_look": "Bird Road, in January. The rink opens at four. Nobody turns the star on until it gets dark."
+ "last_look": "Bird Road, in January. The rink opens at four. Nobody turns the star on until it gets dark.",
+ "prosecutors": [
+  "reyes",
+  "grant"
+ ],
+ "voices": {
+  "nora": {
+   "nothing": [
+    "\"You'd have to ask somebody else that. I run the rink.\"",
+    "\"I couldn't tell you. If it didn't come through my door, I didn't see it.\"",
+    "\"No. I've been trying to think, and no.\""
+   ],
+   "not_theirs": [
+    "She puts on her glasses for it. \"That isn't one of mine.\"",
+    "\"Twenty-three years I've been cleaning up in there, and I never saw that.\""
+   ],
+   "no_answer": [
+    "\"That isn't what he asked me, though, is it?\""
+   ],
+   "own_miss": [
+    "\"I thought you were on my side,\" she says."
+   ],
+   "stiff": [
+    "\"I'm all right. Go ahead.\""
+   ]
+  },
+  "denny": {
+   "nothing": [
+    "\"I don't know, sir. I'm sorry.\"",
+    "He shakes his head. \"Nobody told me anything about it.\"",
+    "\"I'd say if I knew.\""
+   ],
+   "not_theirs": [
+    "He looks at it for a long time, to be sure. \"No.\"",
+    "\"I never fixed one of those,\" he says."
+   ],
+   "no_answer": [
+    "\"I don't think I understand the question.\""
+   ],
+   "own_miss": [
+    "\"Did I do something wrong?\""
+   ],
+   "miss": [
+    "\"I don't know how that goes with it.\" He looks as if he's trying to make it fit for you. Two jurors are looking at you.",
+    "\"Is that about me?\" he says. Nobody can tell him.",
+    "\"I'm sorry,\" he says. He seems to mean it, and the jury can see he doesn't know what for."
+   ],
+   "stiff": [
+    "\"Yes, sir.\""
+   ]
+  },
+  "dutton": {
+   "nothing": [
+    "\"You've got me there. I do games.\"",
+    "\"Search me. Figure of speech.\"",
+    "\"I wouldn't know that from a hole in the wall.\""
+   ],
+   "not_theirs": [
+    "\"Never had the pleasure.\"",
+    "\"Not mine. I'd have put my name on it.\""
+   ],
+   "no_answer": [
+    "\"I'm not sure we're talking about the same thing.\""
+   ],
+   "own_miss": [
+    "He laughs, and looks around for somebody to laugh with."
+   ],
+   "miss": [
+    "\"What's that got to do with the price of eggs?\" he says. A juror smiles, and not at you.",
+    "\"Okay,\" he says. \"And?\" You don't have an and.",
+    "He turns to the jury and opens his hands. One of them nods."
+   ],
+   "stiff": [
+    "\"I'm fine. How are you?\""
+   ]
+  },
+  "tina": {
+   "nothing": [
+    "\"No. Sorry. Was I supposed to?\"",
+    "\"I don't know. I'd just be making it up, and I'm not doing that anymore.\"",
+    "\"Nobody tells me stuff like that.\""
+   ],
+   "not_theirs": [
+    "\"Eww. No. What is that?\"",
+    "\"I've never seen that. I'd remember.\""
+   ],
+   "no_answer": [
+    "\"I feel like that's a different question.\""
+   ],
+   "own_miss": [
+    "\"I already said I was sorry about the bus.\""
+   ],
+   "miss": [
+    "\"Wait, what?\" She looks at the judge. \"I don't get what that has to do with it.\"",
+    "\"I mean, okay. That can be true, too.\" You sit down slower than you stood up.",
+    "\"Is that a trick?\" It sounds like one now."
+   ],
+   "stiff": [
+    "\"I'm okay. I'm fine.\""
+   ]
+  },
+  "skip": {
+   "nothing": [
+    "\"That's not a request I've got,\" he says.",
+    "\"I don't know, man. I wasn't on that week.\"",
+    "\"No idea. Dead air.\""
+   ],
+   "not_theirs": [
+    "\"That's not mine. If it was mine it'd have a label on it.\"",
+    "\"Never seen it. What does it do?\""
+   ],
+   "no_answer": [
+    "\"I think we changed stations there.\""
+   ],
+   "own_miss": [
+    "\"Is this the part where I say something?\""
+   ],
+   "miss": [
+    "\"Are we still talking about the same thing?\" he says. The bailiff coughs to cover something.",
+    "He leans in to the microphone. \"No comment? I don't know. Is that a comment?\" The judge looks at you, not at him.",
+    "\"I'm not being funny,\" he says. \"I really don't know what you're asking me.\""
+   ],
+   "stiff": [
+    "\"Yeah. Cool. It's cold in here.\""
+   ]
+  },
+  "marek": {
+   "nothing": [
+    "\"This I do not know. I own the walls.\"",
+    "\"It would be a guess, and I am under oath.\""
+   ],
+   "not_theirs": [
+    "\"This was never on any inventory of mine.\"",
+    "\"I have not seen this. I would not have allowed it.\""
+   ],
+   "no_answer": [
+    "\"Forgive me. That is another matter.\""
+   ],
+   "own_miss": [
+    "He sits up very straight. \"I came here to help you.\""
+   ],
+   "stiff": [
+    "\"Thank you. I am comfortable.\""
+   ]
+  },
+  "hutchins": {
+   "nothing": [
+    "\"It isn't in my report. I checked it again this morning.\"",
+    "\"I couldn't say. I was there about an hour.\""
+   ],
+   "not_theirs": [
+    "\"I didn't log that.\"",
+    "\"No. And I'd have written it down, after last time.\""
+   ],
+   "no_answer": [
+    "\"I don't think that's in my notes, either.\""
+   ],
+   "own_miss": [
+    "His ears go red."
+   ],
+   "stiff": [
+    "\"I'm good. Thank you.\""
+   ]
+  },
+  "pruitt": {
+   "nothing": [
+    "\"How would I know that? I'm across the street.\"",
+    "\"Now you're asking me to gossip.\""
+   ],
+   "not_theirs": [
+    "\"I'd remember that. I'd have asked what it cost.\"",
+    "She holds it at arm's length. \"No.\""
+   ],
+   "no_answer": [
+    "\"You've lost your thread.\""
+   ],
+   "own_miss": [
+    "\"I closed my shop for this,\" she tells the judge."
+   ],
+   "stiff": [
+    "\"I've sat in worse.\""
+   ]
+  },
+  "walt": {
+   "nothing": [
+    "\"I just do the trash.\"",
+    "\"Don't know. I'm gone by six.\""
+   ],
+   "not_theirs": [
+    "\"Nope. And I've seen most things.\"",
+    "\"If it'd been in the can, I'd have got it. It wasn't.\""
+   ],
+   "no_answer": [
+    "\"That's a different can.\""
+   ],
+   "own_miss": [
+    "\"You asked me to come,\" he says."
+   ],
+   "stiff": [
+    "\"I'm good.\""
+   ]
+  },
+  "moss": {
+   "nothing": [
+    "\"I couldn't help you there. I'm a skate man.\"",
+    "\"I wasn't in town. I've told everybody that.\""
+   ],
+   "not_theirs": [
+    "\"That isn't anything I stock.\"",
+    "He takes out the ruler, and puts it back. \"No.\""
+   ],
+   "no_answer": [
+    "\"I don't see how to measure that.\""
+   ],
+   "own_miss": [
+    "\"I'm only telling you what the ruler said.\""
+   ],
+   "miss": [
+    "\"That's neither here nor there,\" he says. He folds the ruler up, one section at a time, and everybody waits.",
+    "\"You've changed the subject, I think.\" An older juror nods.",
+    "\"I can only speak to feet,\" he says."
+   ],
+   "stiff": [
+    "\"Very well, thank you.\""
+   ]
+  },
+  "ronnie": {
+   "nothing": [
+    "\"Beats me. I work nights.\"",
+    "\"He's my cousin. He doesn't tell me things. Well, he does, but I don't listen.\""
+   ],
+   "not_theirs": [
+    "\"Is that from my garage? It looks like it could be from my garage.\"",
+    "\"Not mine.\""
+   ],
+   "no_answer": [
+    "\"I lost you.\""
+   ],
+   "own_miss": [
+    "\"I took a night off for this.\""
+   ],
+   "miss": [
+    "\"So?\" he says. It's a fair question.",
+    "\"I load trucks, man. You've got to tell me what you're asking.\" Somebody in the jury box laughs.",
+    "\"That doesn't change where I parked.\""
+   ],
+   "stiff": [
+    "\"Is this going to be long?\""
+   ]
+  },
+  "carol": {
+   "nothing": [
+    "\"I don't know. I wish he'd told me things.\"",
+    "\"I couldn't say. I've got a baby, I don't get out.\""
+   ],
+   "not_theirs": [
+    "\"No. That isn't Denny's. It isn't mine.\"",
+    "\"I've never seen it.\""
+   ],
+   "no_answer": [
+    "\"I'm sorry, I was still thinking about the other one.\""
+   ],
+   "own_miss": [
+    "Her eyes fill up, and nobody on the jury looks at her."
+   ],
+   "stiff": [
+    "\"I'm fine. I only have the sitter until three.\""
+   ]
+  },
+  "tolliver": {
+   "nothing": [
+    "\"That would be a matter for the board.\"",
+    "\"I can only speak for the lodge.\""
+   ],
+   "not_theirs": [
+    "\"That isn't lodge property.\"",
+    "\"I don't recognize it. I'd want to check the closet.\""
+   ],
+   "no_answer": [
+    "\"I'd have to refer back to the minutes.\""
+   ],
+   "own_miss": [
+    "\"I resent that a little,\" he says."
+   ],
+   "miss": [
+    "\"I don't follow, counselor. And I ran the meetings.\" Two jurors smile at him.",
+    "\"Out of order,\" he says, and then he remembers where he is.",
+    "\"Is there a motion on the floor?\" The jury likes him better than you just now."
+   ],
+   "stiff": [
+    "\"Quite comfortable, thank you.\""
+   ]
+  },
+  "whitaker": {
+   "nothing": [
+    "\"Not my department.\"",
+    "\"If it didn't cross my counter, I don't know it.\""
+   ],
+   "not_theirs": [
+    "\"I'd give you four dollars for it. But I've never seen it.\"",
+    "\"No ticket, so it isn't one of mine.\""
+   ],
+   "no_answer": [
+    "\"That's not what's on the ticket.\""
+   ],
+   "own_miss": [
+    "\"You called me,\" he says."
+   ],
+   "stiff": [
+    "\"I've got a store to open.\""
+   ]
+  },
+  "hendry": {
+   "nothing": [
+    "\"I don't know. I was watching the kids.\"",
+    "\"I couldn't tell you. There were eleven of them.\""
+   ],
+   "not_theirs": [
+    "\"Was that at the party? I don't remember that.\"",
+    "\"No. Is it safe to touch?\""
+   ],
+   "no_answer": [
+    "\"I only know about the birthday.\""
+   ],
+   "own_miss": [
+    "\"I brought the pictures. I don't know what else you want.\""
+   ],
+   "stiff": [
+    "\"I'm just a little nervous.\""
+   ]
+  },
+  "dolan": {
+   "nothing": [
+    "\"I play records.\""
+   ],
+   "miss": [
+    "\"That's a nice segue,\" he says. \"To what?\" The jury laughs, and it isn't with you.",
+    "\"It doesn't change what's on the sheet.\"",
+    "\"I'm on the air at midnight, counselor. Is there a question coming?\""
+   ],
+   "stiff": [
+    "\"I haven't slept. I'm terrific.\""
+   ]
+  },
+  "ortega": {
+   "nothing": [
+    "\"I sell beer.\""
+   ],
+   "miss": [
+    "\"I don't know what that is. Is it about my machines?\"",
+    "\"Okay,\" he says politely. He looks at the judge to see if he should say anything else.",
+    "\"He still owes me,\" he says. That much is clear to everybody."
+   ],
+   "stiff": [
+    "\"I'm fine. It's a nice room.\""
+   ]
+  },
+  "detective": {
+   "nothing": [
+    "\"We never looked into that.\"",
+    "\"That isn't in the file, counsel.\"",
+    "\"I don't have an answer for you on that.\""
+   ],
+   "not_theirs": [
+    "\"I didn't collect that. I can't speak to it.\"",
+    "\"Not that I recall. I'd have to look.\""
+   ],
+   "no_answer": [
+    "\"I don't think I can take that any further.\"",
+    "\"It's a separate question.\""
+   ],
+   "own_miss": [
+    "\"I've told you what I know,\" the detective says, evenly."
+   ],
+   "stiff": [
+    "\"I'm fine. Go ahead.\""
+   ]
+  },
+  "lab": {
+   "nothing": [
+    "\"That isn't a laboratory question.\"",
+    "\"I only know what came to me in a bag.\"",
+    "\"I wasn't asked to look at that.\""
+   ],
+   "not_theirs": [
+    "\"It wasn't submitted to us, so I can't say anything about it.\"",
+    "\"I've never had that on my bench.\""
+   ],
+   "no_answer": [
+    "\"Those are two different tests.\""
+   ],
+   "own_miss": [
+    "\"The result is the result,\" she says."
+   ],
+   "stiff": [
+    "\"Thank you. I've done this before.\""
+   ]
+  }
+ }
 }

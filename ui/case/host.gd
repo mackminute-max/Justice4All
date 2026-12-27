@@ -143,7 +143,8 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 		"end_talk": _end_of_talk(command["person"])
 		"submit":
 			var last: Dictionary = inv.submitted.back()
-			if last["approved"]:
+			# An order for fingerprints has no page of its own. It's in the news the next half day.
+			if last["approved"] and last["kind"] != "prints":
 				_queue.append({"pages": Pages.warrant(inv, last["place"]) if last["kind"] == "search" else Pages.arrest(inv), "last": "Go in" if last["kind"] == "search" else "Close the folder"})
 	if inv.phase == "over":
 		if inv.ending["arrested"] == "":

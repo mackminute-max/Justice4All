@@ -90,6 +90,7 @@ var log: Array[Dictionary] = []  # what just happened: {who, said, text, tag, to
 var face := ""  # what the second prosecutor noticed
 var moments: Array[Dictionary] = []  # {text, by, card}: how far each thing moved the jury
 var links: Array[Dictionary] = []  # {good, text}: what the investigation did here
+var _replies := {}  # "witness:kind" -> how many of those answers they have used
 var _caught_up := false  # the lab and Records have sent everything they still had
 var _moment := ""
 var _leans_before := {}
@@ -406,13 +407,16 @@ func talk(who: String, id: String) -> Dictionary:
 	var written: Dictionary = court["talk"]
 	if written["things"].has(id):
 		var words := _in_their_way(written["things"][id].get("lab" if who == LAB else "police" if is_detective(who) else "", {}))
+		if who == LAB and words.has("matched") and not inv.matches.get(id, {}).is_empty():
+			var names: Array = inv.matches[id].keys().map(func(person: String) -> String: return title_of(person) + "'s")
+			words = words.merged({"firm": str(words["matched"]).format({"who": " and ".join(names)})}, true)
 		var beside := _compared(id) if who == LAB else {}
 		return words if beside.is_empty() or words.is_empty() else words.merged({"pin": _phrase("beside", {"the": about(beside["with"])}), "firm": "\"%s\"" % beside["text"]}, true)
 	if card(id).get("by", "") == who:
 		return _in_their_way(written["own"].get(id, {}))
 	if is_detective(who) and card(id).get("by", "") == defendant and written["told"].has(id):
 		# A detective is only repeating what they wrote down, so the follow-up is about the notes.
-		var follow: Array = rules["replies"]["wrote"][absi(id.hash()) % 3]
+		var follow: Array = rules["replies"]["wrote"][written["told"].keys().find(id) % rules["replies"]["wrote"].size()]
 		return _in_their_way(written["told"][id]).merged({"pin": follow[0], "firm": follow[1]})
 	return {}
 
@@ -425,6 +429,14 @@ func _in_their_way(words: Dictionary) -> Dictionary:
 ## One of the things a prosecutor says about any subject, in their own words if they have them.
 func _phrase(kind: String, fill := {}) -> String:
 	return str(rules["prosecutors"].get(by, {}).get("lines", {}).get(kind, rules["lines"][kind])).format(fill)
+
+
+## Something a witness says when a question goes nowhere. They have their own ways of saying it, and don't use the same one twice until they run out.
+func _reply(kind: String) -> String:
+	var ways: Array = court["voices"].get("detective" if is_detective(witness) else witness, {}).get(kind, []) + rules["replies"][kind]
+	var key := "%s:%s" % [witness, kind]
+	_replies[key] = _replies.get(key, -1) + 1
+	return ways[_replies[key] % ways.size()]
 
 
 func _exactly(id: String) -> String:
@@ -1004,7 +1016,7 @@ func _question(verb: String, id: String, said: String) -> void:
 	var gives := _knows(verb, id)
 	if gives.is_empty():
 		_shake_nerves("loose")
-		_note(witness, said, words["not_theirs" if info["kind"] in ["evidence", "record"] else "nothing"])
+		_note(witness, said, _reply("not_theirs" if info["kind"] in ["evidence", "record"] else "nothing"))
 		return
 	var fresh: Array = gives.filter(func(got: String) -> bool: return got not in case_file)
 	for got: String in gives:
@@ -1076,7 +1088,7 @@ func _pin_down(id: String, said: String) -> void:
 	heard[id]["pinned"] = true
 	heard[id].erase("shaken")
 	_moment = "%s stood by it: %s" % [title_of(witness), card(id)["title"]]
-	_note(witness, said, talk(witness, id).get("firm", rules["replies"]["pinned"][asked.size() % 3]), "It's exact now, and hard to shake", "good")
+	_note(witness, said, talk(witness, id).get("firm", rules["replies"]["pinned"][0]), "It's exact now, and hard to shake", "good")
 
 
 ## Confront your own witness: with what they said before, if they've changed it, or with a weak spot, before the defense gets to it.
@@ -1100,7 +1112,7 @@ func _raise_first(id: String, with: String, said: String) -> void:
 			return
 	trust -= 1
 	_moment = "You challenged your own witness, and nobody could see why"
-	_note(witness, said, rules["replies"]["own_miss"], "The jury wonders whose side you're on", "bad")
+	_note(witness, said, _reply("own_miss"), "The jury wonders whose side you're on", "bad")
 
 
 func _chat(said: String) -> void:
@@ -1122,7 +1134,7 @@ func _chat(said: String) -> void:
 				settled[change["id"]] = true
 				asked.erase("%s:ask:%s:" % [who, changed[who]])
 		changed.erase(who)
-	_note(who, said, rules["replies"]["soothed" if how != "weak" else "stiff"])
+	_note(who, said, _reply("soothed" if how != "weak" else "stiff"))
 
 
 ## Something the judge has kept out: a warning the first time, and no jury the second.
@@ -1311,7 +1323,7 @@ func _repair(id: String) -> String:
 		_witness_leaves()
 		return ""
 	_moment = ""
-	_note(witness, said, rules["replies"]["no_answer"], "It doesn't answer what the defense raised", "bad")
+	_note(witness, said, _reply("no_answer"), "It doesn't answer what the defense raised", "bad")
 	_witness_leaves()
 	return ""
 
@@ -1633,7 +1645,7 @@ func _put_to(id: String, with: String, said: String) -> void:
 		return
 	trust -= 1
 	_moment = "You confronted %s with something that didn't contradict them" % title_of(witness)
-	_note(witness, said, rules["replies"]["miss"], "It didn't contradict them", "bad")
+	_note(witness, said, _reply("miss"), "It didn't contradict them", "bad")
 
 
 # --- One rebuttal witness ---

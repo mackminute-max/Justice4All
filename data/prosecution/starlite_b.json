@@ -2485,7 +2485,7 @@
     "firm": "\"No. I said a closet.\"",
     "grant": {
      "ask": "You talk to Lanier since?",
-     "pin": "Who'd you tell about the mops?"
+     "pin": "You tell anybody about the mops?"
     },
     "you": "you hadn't spoken to Skip Lanier since October",
     "close": "She never told him about the closet. She hadn't said two words to him since October."
@@ -2555,7 +2555,7 @@
     "ask": "Did he ever change what he'd said about the truck?",
     "say": "\"Yes. He said he'd had it, and he drove around.\"",
     "grant": {
-     "ask": "What did he say about the truck, the second time?"
+     "ask": "He ever change his story about the truck?"
     }
    },
    "s_skip_nocall": {
@@ -2672,10 +2672,7 @@
     "police": {
      "say": "\"We did. It had seven old dents, and a new one. The front marker lamp was smashed.\"",
      "pin": "Was there anything around the break?",
-     "firm": "\"Green paint. The dumpster behind the rink is green.\"",
-     "grant": {
-      "ask": "What had happened to the front of that truck?"
-     }
+     "firm": "\"Green paint. The dumpster behind the rink is green.\""
     },
     "close": "The lamp on that truck is smashed, and there's green paint around it. The dumpster is green.",
     "lab": {
@@ -2766,7 +2763,7 @@
      "pin": "Was there anything earlier that might have been him?",
      "firm": "\"Nothing. We read them the times ourselves.\"",
      "grant": {
-      "ask": "What did the station write down?"
+      "ask": "You call the station?"
      }
     },
     "close": "The station writes down every call. At a quarter past eleven, he isn't there."
