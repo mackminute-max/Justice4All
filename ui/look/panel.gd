@@ -3,7 +3,7 @@ extends RefCounted
 ##
 ## {room | mood | moment: a picture's name, crop: [x, y, width, height] from 0 to 1, figure: a silhouette's pose, at: [x, height] from 0 to 1,
 ##  prop: a thing shown large, color: a flat color for a panel with no picture, see: what the picture is meant to show,
-##  person: [id, expression] for a portrait, cast: several people side by side until the panel has its picture, top: its words go at the top, front_page: a newspaper set in type, words: a caption, says: somebody's own words, who: whose version it is}
+##  person: [id, expression] for a portrait, cast: several people side by side until the panel has its picture, top: its words go at the top, beside: how wide a balloon at the left can be before it covers the speaker, front_page: a newspaper set in type, words: a caption, says: somebody's own words, who: whose version it is}
 
 const FrontPage := preload("res://ui/look/front_page.gd")
 const Look := preload("res://ui/look/look.gd")
@@ -26,7 +26,7 @@ static func make(spec: Dictionary, area: Vector2) -> Control:
 		inside.add_child(Look.place(tag, 0, 0))
 	var said: String = spec.get("says", spec.get("words", ""))
 	if said != "":
-		_words(inside, said, spec.has("says"), area, spec.get("top", false))
+		_words(inside, said, spec.has("says"), area, spec.get("top", false), spec.get("beside", 0))
 	return frame
 
 
@@ -124,15 +124,16 @@ static func _piece(image: Texture2D, where: Rect2) -> TextureRect:
 
 
 ## Captions sit in a square corner box. Somebody's own words get a balloon with a tail.
-static func _words(inside: Control, said: String, spoken: bool, area: Vector2, top := false) -> void:
-	var wide := minf(area.x - 28, 460)
-	var tallest := area.y * 0.55
+static func _words(inside: Control, said: String, spoken: bool, area: Vector2, top := false, beside := 0) -> void:
+	var wide := minf(area.x - 28, beside if beside > 0 else 460)
+	# Words at the top stay above the faces. Large text shrinks before it covers one.
+	var tallest := area.y * (0.2 if top and beside == 0 else 0.55)
 	var points := 16.0
 	# A box at the top is only as wide as its words, so it covers as little of the picture as it can.
 	if top:
 		wide = minf(wide, Look.measure(said, points, wide - 40).x + 44)
 	if spoken:
-		var balloon := Look.balloon(said, wide, Vector2(0, 1), points, tallest)
+		var balloon := Look.balloon(said, wide, Vector2(1, 0) if beside > 0 else Vector2(0, 1), points, tallest)
 		inside.add_child(Look.place(balloon, 12 if top else area.x - wide - 14, 10 if top else area.y - balloon.size.y - 40))
 		return
 	var tall := minf(Look.measure(said, points, wide - 24).y + 4, tallest)

@@ -19,7 +19,7 @@
    {"moment": "open-3-4-hale", "see": "Walter Hale at his desk before dawn, on the phone. On the wall is a photo of him in a police uniform", "says": "Get me Director Akers over at Metro-Dade."},
    {"moment": "open-3-5-lamar", "see": "Vivian Lamar at her kitchen table, circling a line in the same paper. On the wall is a photo of her beside Hale"}]},
   {"title": "Tamiami", "frames": [[24, 66, 740, 285], [776, 66, 480, 285], [24, 363, 440, 285], [476, 363, 380, 285], [868, 363, 388, 285]], "panels": [
-   {"moment": "open-4-1-podium", "see": "Walter Hale at a podium outside the old District building. Three officials stand behind him, not smiling", "says": "I used to command this building. It opens again Monday."},
+   {"moment": "open-4-1-podium", "crop": [0, 0, 1, 0.8], "beside": 240, "see": "Walter Hale at a podium outside the old District building. Three officials stand behind him, not smiling", "says": "I used to command this building. It opens again Monday."},
    {"moment": "open-4-2-chain", "see": "Bolt cutters closing on a heavy chain, on a pair of dusty glass doors", "words": "Shuttered in 1981. Dope missing from the evidence room cost lives."},
    {"moment": "open-4-3-dust-sheets", "see": "Two workers pull a dust sheet off a desk in the squad room"},
    {"moment": "open-4-4-basement", "see": "A basement aisle of old case boxes. At the end, an evidence cage stands open and bare", "words": "No one paid."},

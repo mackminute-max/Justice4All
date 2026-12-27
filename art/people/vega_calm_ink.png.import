@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwxycglwjc8ht"
+uid="uid://fikgfusnswej"
 path="res://.godot/imported/vega_calm_ink.png-15b4cf58ea5b991cb78133ee67f89a36.ctex"
 metadata={
 "vram_texture": false
@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/vega_calm_ink.png-15b4cf58ea5b991cb78133ee67f
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.75
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

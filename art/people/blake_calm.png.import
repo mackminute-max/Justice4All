@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhsjp5lr48j6r"
+uid="uid://b1t81t67ltlr7"
 path="res://.godot/imported/blake_calm.png-a275f012e50787c8ea69e063d69eee7f.ctex"
 metadata={
 "vram_texture": false
@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/blake_calm.png-a275f012e50787c8ea69e063d69eee
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.75
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
