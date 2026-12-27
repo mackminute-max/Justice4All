@@ -243,8 +243,9 @@ func _choose_person() -> void:
 func _release() -> void:
 	add_child(_behind("lot" if inv.scene()["areas"].has("lot") else inv.scene()["areas"].keys()[0]))
 	add_child(Look.title_card("Before you go", "Robbery Division", host.when()))
-	host.signs(self, "Release it", func() -> void:
-		host.note("Release the scene?", "Forensics takes what has a marker to the District. Everything else is cleaned up, and nobody can come back for it.", [{"text": _done(), "call": func() -> void: host.send({"type": "release"})}]), "done")
+	var first: bool = inv.site == inv.data["scene"]["place"]
+	host.signs(self, "Release it" if first else "Leave", func() -> void:
+		host.note("Release the scene?" if first else "Finish the search?", "Forensics takes what has a marker to the District. Everything else %s, and nobody can come back for it." % ("is cleaned up" if first else "stays here"), [{"text": _done(), "call": func() -> void: host.send({"type": "release"})}]), "done")
 	var page := Look.column([], 9)
 	for area: String in inv.scene()["areas"]:
 		page.add_child(Look.title(inv.scene()["areas"][area]["name"], 22))
