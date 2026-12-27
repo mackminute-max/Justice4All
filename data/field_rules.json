@@ -10,5 +10,84 @@
   "arrest": {
     "net_needed": 4,
     "groups_needed": 2
+  },
+  "target_number": {
+    "base": 5,
+    "strong_by": 3
+  },
+  "involvement": {
+    "victim": 0,
+    "witness": 1,
+    "connected": 2,
+    "hiding": 3,
+    "culprit": 5
+  },
+  "personality": {
+    "honest": {
+      "label": "Honest, wants to help",
+      "resistance": -1
+    },
+    "shaken": {
+      "label": "Shaken, go gently",
+      "resistance": 0,
+      "cards": {
+        "interrogate": 2,
+        "good_cop_bad_cop": 1
+      }
+    },
+    "talkative": {
+      "label": "Talkative",
+      "resistance": -1
+    },
+    "nervous": {
+      "label": "Nervous",
+      "resistance": 0,
+      "cards": {
+        "interrogate": 1
+      }
+    },
+    "proud": {
+      "label": "Proud, sure they're right",
+      "resistance": 1
+    },
+    "guarded": {
+      "label": "Guarded",
+      "resistance": 1
+    },
+    "hostile": {
+      "label": "Hostile, pressure works better than talk",
+      "resistance": 2,
+      "cards": {
+        "interrogate": -1,
+        "good_cop_bad_cop": -1
+      }
+    },
+    "composed": {
+      "label": "Composed, hard to read",
+      "resistance": 1
+    }
+  },
+  "people_cards": [
+    "interview",
+    "interrogate",
+    "good_cop_bad_cop",
+    "sworn_statement",
+    "photo_lineup",
+    "talk_to_ci",
+    "undercover_contact"
+  ],
+  "career": {
+    "first_unlock_score": 60,
+    "second_unlock_score": 85,
+    "pool": [
+      "good_cop_bad_cop",
+      "team_search",
+      "reopen_lead",
+      "photo_lineup",
+      "scene_test",
+      "sworn_statement",
+      "check_alibi",
+      "call_in_favor"
+    ]
   }
 }

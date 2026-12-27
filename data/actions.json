@@ -8,7 +8,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Get one account from someone who is present."
   },
   "interrogate": {
     "name": "Interrogate",
@@ -18,7 +19,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Challenge a suspect."
   },
   "collect": {
     "name": "Collect",
@@ -28,7 +30,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Take an object into evidence."
   },
   "search": {
     "name": "Search",
@@ -38,7 +41,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Go over an area."
   },
   "records_pull": {
     "name": "Records Pull",
@@ -48,7 +52,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Find an entry in an index, office or file."
   },
   "request_authority": {
     "name": "Request Authority",
@@ -58,7 +63,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Ask a judge for access."
   },
   "forensics": {
     "name": "Forensics",
@@ -68,7 +74,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Examine or enlarge physical evidence."
   },
   "reconstruct": {
     "name": "Reconstruct",
@@ -78,7 +85,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Test whether times and views fit together."
   },
   "talk_to_ci": {
     "name": "Talk to CI",
@@ -88,7 +96,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Ask an informant."
   },
   "surveillance": {
     "name": "Surveillance",
@@ -99,7 +108,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Watch a place or person."
   },
   "undercover_contact": {
     "name": "Undercover Contact",
@@ -109,7 +119,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Meet someone in cover."
   },
   "canvass": {
     "name": "Canvass",
@@ -119,7 +130,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Find people who saw something."
   },
   "trace_property": {
     "name": "Trace Property",
@@ -129,7 +141,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Follow a stolen item."
   },
   "vehicle_check": {
     "name": "Vehicle Check",
@@ -139,7 +152,8 @@
     ],
     "detectives": 1,
     "ability": false,
-    "answers": []
+    "answers": [],
+    "text": "Trace a car by plate or description."
   },
   "good_cop_bad_cop": {
     "name": "Good Cop, Bad Cop",
@@ -183,7 +197,7 @@
     "answers": [
       "dead_lead"
     ],
-    "text": "Return to a lead that closed or expired.",
+    "text": "Return to a lead that has closed.",
     "bonus": 0,
     "effect": {
       "targets_closed_lead": true
@@ -200,11 +214,8 @@
     "answers": [
       "shaky_identification"
     ],
-    "text": "Test an identification. Removes the poor view weakness on a positive result.",
-    "bonus": 0,
-    "effect": {
-      "clears_weakness": "poor view"
-    }
+    "text": "Test an identification, or firm up a good one.",
+    "bonus": 0
   },
   "scene_test": {
     "name": "Test the Sightline",
@@ -218,10 +229,7 @@
       "shaky_identification"
     ],
     "text": "Stand where the witness stood. Shows whether they could have seen it.",
-    "bonus": 0,
-    "effect": {
-      "checks_weakness": "poor view"
-    }
+    "bonus": 0
   },
   "rush_lab": {
     "name": "Rush the Lab",

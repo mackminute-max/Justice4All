@@ -42,7 +42,8 @@ static func build_roster(department: Dictionary, squad: Array, detectives: Dicti
 
 
 ## Why a play is not allowed, or an empty string. Checks everything before anything is spent.
-## target: {id, kind, base, conditions}; support: [{id, origin, bonus}]
+## target: {id, kind, conditions} plus base for things, or involvement and personality for people.
+## support: [{id, origin, bonus}]
 func check(action_id: String, actors: Array, target: Dictionary, question: String, support := []) -> String:
 	if not _actions.has(action_id) or ready_copies.get(action_id, 0) <= 0:
 		return "no copy ready"
@@ -66,29 +67,69 @@ func check(action_id: String, actors: Array, target: Dictionary, question: Strin
 	return ""
 
 
-## Rolls one contest. Returns {error} and changes nothing if the play is not allowed.
+## Rolls once against a target number, or an opposed roll against a person. Returns {error} and changes nothing if the play is not allowed.
 func play(action_id: String, actors: Array, target: Dictionary, question: String, support := []) -> Dictionary:
 	var error := check(action_id, actors, target, question, support)
 	if error != "":
 		return {"error": error}
-	var action: Dictionary = _actions[action_id]
+	var bonus := player_bonus(action_id, actors, support)
 	ready_copies[action_id] -= 1
-	var skill := 0
 	for actor: String in actors:
 		assignments[actor] -= 1
-		skill = maxi(skill, _detectives[actor]["skills"][action["skill"]])
 	var key := _question_key(target, question)
 	_asked[key] = _asked.get(key, []) + [_approach(action_id, actors, support)]
-	var bonus := Contest.capped(int(action.get("bonus", 0)) + support_bonus(support, _rules["support_cap"]))
-	var resistance := Contest.capped(int(target.get("conditions", 0)))
-	var margin := _rng.d10() + skill + bonus - _rng.d10() - int(target["base"]) - resistance - _difficulty
 	var result := {
 		"action": action_id, "actors": actors, "target": target["id"], "question": question,
-		"margin": margin, "certainty": Contest.band(margin),
+		"bonus": bonus, "player_die": _rng.d10(),
 		"can_keep": target["kind"] == "object",  # A poor roll never destroys or hides the object.
 	}
+	if is_person(target):
+		result["resistance"] = resistance(action_id, target)
+		result["world_die"] = _rng.d10()
+		result["margin"] = result["player_die"] + bonus - result["world_die"] - result["resistance"]
+		result["certainty"] = Contest.band(result["margin"])
+	else:
+		result["target_number"] = target_number(target)
+		result["margin"] = result["player_die"] + bonus - result["target_number"]
+		result["certainty"] = Contest.fixed_band(result["margin"], _rules["target_number"]["strong_by"])
 	results.append(result)
 	return result
+
+
+## Skill plus every bonus on the player's side.
+func player_bonus(action_id: String, actors: Array, support := []) -> int:
+	var action: Dictionary = _actions[action_id]
+	var skill := 0
+	for actor: String in actors:
+		skill = maxi(skill, _detectives[actor]["skills"][action["skill"]])
+	return skill + Contest.capped(int(action.get("bonus", 0)) + support_bonus(support, _rules["support_cap"]))
+
+
+## Only people push back with a roll of their own. Everything else has a set target number.
+func is_person(target: Dictionary) -> bool:
+	return target.has("involvement")
+
+
+func target_number(target: Dictionary) -> int:
+	return _rules["target_number"]["base"] + int(target["base"]) + int(target.get("conditions", 0)) + _difficulty
+
+
+## How hard someone holds back: their part in the crime, their personality, and how they take this approach.
+func resistance(action_id: String, target: Dictionary) -> int:
+	var personality: Dictionary = _rules["personality"][target["personality"]]
+	return int(_rules["involvement"][target["involvement"]]) + int(personality["resistance"]) \
+			+ int(personality.get("cards", {}).get(action_id, 0)) + int(target.get("conditions", 0)) + _difficulty
+
+
+## {learn, strong}: chances of any answer and of a strong one.
+func chances(action_id: String, actors: Array, target: Dictionary, support := []) -> Dictionary:
+	var bonus := player_bonus(action_id, actors, support)
+	if is_person(target):
+		var net := bonus - resistance(action_id, target)
+		return {"learn": Contest.chance_at_least(net, 1), "strong": Contest.chance_at_least(net, 3)}
+	var needed := target_number(target)
+	return {"learn": Contest.chance_to_reach(bonus, needed),
+			"strong": Contest.chance_to_reach(bonus, needed + int(_rules["target_number"]["strong_by"]))}
 
 
 ## Cards that repeat one origin count once, at their best value.

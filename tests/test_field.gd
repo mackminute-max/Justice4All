@@ -6,7 +6,7 @@ const Rewards := preload("res://src/field/rewards.gd")
 const RngStream := preload("res://src/core/rng_stream.gd")
 const Scene := preload("res://src/field/scene.gd")
 
-const CASHIER := {"id": "cashier", "kind": "witness", "base": 3}
+const CASHIER := {"id": "cashier", "kind": "witness", "involvement": "victim", "personality": "honest"}
 const TICKET := {"id": "ticket", "kind": "object", "base": 3, "conditions": 1}
 
 var actions: Dictionary = Catalog.load_json("res://data/actions.json")
@@ -69,7 +69,7 @@ func test_collected_object_can_always_be_kept() -> void:
 		seen[result["certainty"]] = true
 		if not result["can_keep"]:
 			ok(false, "could not keep at margin %d" % result["margin"])
-	ok(seen.has("unresolved") and seen.has("conclusive"), "saw both extremes")
+	ok(seen.has("unresolved") and seen.has("strong"), "saw both extremes")
 
 
 func test_support_counts_each_origin_once() -> void:
@@ -84,6 +84,26 @@ func test_two_detective_ability() -> void:
 	equal(scene.check("good_cop_bad_cop", ["cruz", "cruz"], CASHIER, "handover"), "needs different detectives", "same twice")
 	scene.play("good_cop_bad_cop", ["cruz", "bell"], CASHIER, "handover")
 	equal(scene.assignments, {"bell": 1, "cruz": 1}, "costs one assignment each")
+
+
+func test_things_use_a_target_number() -> void:
+	var scene := _scene()
+	equal(scene.target_number(TICKET), 9, "base 5, difficulty 3, water damage 1")
+	var result := scene.play("collect", ["bell"], TICKET, "take")
+	ok(not result.has("world_die"), "the world does not roll")
+	equal(result["margin"], result["player_die"] + 2 - 9, "die plus skill against the number")
+	equal(scene.chances("collect", ["bell"], TICKET), {"learn": 0.4, "strong": 0.1}, "exact odds")
+
+
+func test_people_hold_back_by_involvement_and_personality() -> void:
+	var scene := _scene()
+	var suspect := {"id": "x", "kind": "suspect", "involvement": "culprit", "personality": "composed"}
+	ok(scene.play("interview", ["cruz"], CASHIER, "handover").has("world_die"), "people roll back")
+	var victim := scene.chances("interview", ["cruz"], CASHIER)
+	var culprit := scene.chances("interview", ["cruz"], suspect)
+	ok(victim["learn"] >= 0.85 and culprit["learn"] <= 0.45, "victim %s, culprit %s" % [victim, culprit])
+	var hostile := {"id": "y", "kind": "suspect", "involvement": "hiding", "personality": "hostile"}
+	ok(scene.resistance("interrogate", hostile) < scene.resistance("interview", hostile), "approach matters")
 
 
 func test_rewards_offer_new_abilities_first() -> void:

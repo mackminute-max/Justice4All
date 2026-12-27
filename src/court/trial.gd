@@ -111,6 +111,23 @@ func score(issue: String) -> Dictionary:
 	return Verdict.score_issue(claims.values(), issue, rules, persuasion.get(issue, 0))
 
 
+## Chance that a play achieves anything: a point established, a point taken, or an argument won.
+func chance(action: Dictionary) -> float:
+	match action["type"]:
+		"ask":
+			if sources[claims[action["claim"]]["source"]]["finding"] == "strong" and rules["strong_finding_floor"] > 0:
+				return 1.0
+			return Contest.chance_at_least(advantage(action), rules["weight_one_margin"])
+		"test":
+			return Contest.chance_at_least(advantage(action), test_margin(action["claim"]))
+		"retest", "clarify":
+			return Contest.chance_at_least(advantage(action), 1)
+		"argue":
+			return Contest.chance_at_least(_rating(_turn, action["attorney"], "argument")
+					- _best_rating(_other(_turn), "argument") + _difficulty_for(_turn), 1)
+	return 1.0
+
+
 ## Net roll advantage of an ask, test, retest or clarify, before the dice. Policies and the UI use it.
 func advantage(action: Dictionary) -> int:
 	var claim: Dictionary = claims[action["claim"]]
@@ -368,6 +385,7 @@ func _resolve_ask(narrowed: bool) -> void:
 	if claim["id"] not in scene["raised"]:
 		scene["raised"].append(claim["id"])
 	_record(_pending, margin)
+	log.back()["weight"] = weight
 	_pending = {}
 	_settle_scene()
 
@@ -384,6 +402,7 @@ func _test(action: Dictionary) -> void:
 	claim["weight"] -= loss
 	claim["lost"] += loss
 	_record(action, margin)
+	log.back()["loss"] = loss
 	if action["type"] == "retest":
 		_close_scene()
 	else:

@@ -1,0 +1,1419 @@
+{
+ "defendant": "joey",
+ "judge": "Judge Harold Stern",
+ "defense": "Victor Salas",
+ "charges": {
+  "armed": {
+   "name": "Armed robbery",
+   "text": "Up to life in prison.",
+   "parts": [
+    "taking",
+    "fear",
+    "firearm",
+    "identity"
+   ],
+   "sentence": "Fifteen years in state prison."
+  },
+  "robbery": {
+   "name": "Robbery",
+   "text": "Up to fifteen years.",
+   "parts": [
+    "taking",
+    "fear",
+    "identity"
+   ],
+   "sentence": "Seven years in state prison."
+  },
+  "theft": {
+   "name": "Grand theft",
+   "text": "Up to five years.",
+   "parts": [
+    "taking",
+    "identity"
+   ],
+   "sentence": "Eighteen months in state prison."
+  }
+ },
+ "parts": {
+  "taking": {
+   "name": "Money was taken from someone's care",
+   "cards": [
+    "t_robbery",
+    "s_rosa_robber",
+    "s_rosa_gulfway",
+    "s_walter_threat"
+   ]
+  },
+  "fear": {
+   "name": "It was taken by force or fear",
+   "cards": [
+    "t_robbery",
+    "s_walter_threat"
+   ]
+  },
+  "firearm": {
+   "name": "The robber carried a firearm",
+   "cards": []
+  },
+  "identity": {
+   "name": "Joey Pardo did it",
+   "cards": []
+  }
+ },
+ "strands": {
+  "keys": {
+   "name": "Nobody but Joey had the sedan's keys",
+   "promise": "Leo Marsh never got his car back. Only one man had those keys.",
+   "missing": "Who had the keys to that car? I never got a straight answer.",
+   "worth": {
+    "e_stub": 2,
+    "e_spike": 1,
+    "s_otis_lost": 1,
+    "s_leo_gone": 1,
+    "s_ines_kerb": 1,
+    "s_otis_leo": 1
+   },
+   "convinced": "Nobody else ever had the keys to that car."
+  },
+  "knew": {
+   "name": "He knew the payroll was still there",
+   "promise": "The defendant knew the courier was late. He was the only one who did.",
+   "missing": "How would a valet know the money was still sitting there?",
+   "worth": {
+    "s_ines_call": 2,
+    "e_pad": 1,
+    "s_joey_call": 2,
+    "s_ines_late": 1,
+    "s_rosa_joey": 1,
+    "s_ines_printed": 1
+   },
+   "convinced": "He took the phone call. He knew the money was waiting."
+  },
+  "away": {
+   "name": "He wasn't in the booth",
+   "promise": "At ten past three, the valet booth was empty.",
+   "missing": "For all I know, he was in that booth the whole time.",
+   "worth": {
+    "s_walter_bell": 2,
+    "s_pruitt_jacket": 2,
+    "s_ines_kerb": 1,
+    "o_alley": 1
+   },
+   "convinced": "That booth was empty when it mattered."
+  },
+  "body": {
+   "name": "The robber looked like him",
+   "promise": "The robber was a tall man with blue ink on his fingers. So is the defendant.",
+   "missing": "Nobody told me the robber even looked like him.",
+   "worth": {
+    "s_rosa_stoop": 1,
+    "t_ink": 1,
+    "l_smudge": 1,
+    "o_joey": 1,
+    "l_window": 1,
+    "o_seat": 1,
+    "l_cap": 1,
+    "s_rosa_robber": 1
+   },
+   "convinced": "The man at the window was built like him."
+  },
+  "money": {
+   "name": "The payroll was in his locker",
+   "promise": "You will see the money, and you will hear whose locker it was in.",
+   "missing": "Nobody showed me the money.",
+   "worth": {
+    "e_envelope": 3
+   },
+   "convinced": "It was in his locker, wrapped in his jacket."
+  },
+  "lies": {
+   "name": "He lied about it",
+   "promise": "The defendant told the police a story, and it wasn't true.",
+   "missing": "I never saw him caught in a lie.",
+   "worth": {},
+   "convinced": "An innocent man doesn't need two stories."
+  },
+  "motive": {
+   "name": "He needed the money",
+   "promise": "The defendant owed money he didn't have.",
+   "missing": "Why would he do it? Nobody said.",
+   "worth": {
+    "r_joey": 2
+   },
+   "convinced": "He was desperate for money. I believe that part."
+  }
+ },
+ "lie_pairs": [
+  [
+   "s_joey_stub",
+   [
+    "e_stub",
+    "e_spike",
+    "s_joey_lost"
+   ]
+  ],
+  [
+   "s_joey_booth",
+   [
+    "s_walter_bell",
+    "s_ines_kerb",
+    "s_pruitt_jacket",
+    "s_joey_break"
+   ]
+  ],
+  [
+   "s_joey_late",
+   [
+    "s_ines_call",
+    "e_pad",
+    "s_joey_call"
+   ]
+  ],
+  [
+   "s_joey_lost",
+   [
+    "s_otis_lost"
+   ]
+  ],
+  [
+   "s_joey_cap",
+   [
+    "l_bar",
+    "s_ines_kerb",
+    "s_walter_leo"
+   ]
+  ]
+ ],
+ "clears": {
+  "leo": {
+   "e_stub": 2,
+   "l_bar": 2,
+   "s_ines_kerb": 2,
+   "s_walter_leo": 2,
+   "s_otis_leo": 1,
+   "s_leo_bar": 1,
+   "s_leo_gone": 1,
+   "e_spike": 1,
+   "o_leo": 1,
+   "o_seat": 1,
+   "s_rosa_stoop": 1,
+   "l_window": 1,
+   "l_cap": 1
+  },
+  "dana": {
+   "e_letter": 2,
+   "r_dana": 2,
+   "s_dana_labor": 2,
+   "s_dana_loan": 1,
+   "s_otis_face": 1,
+   "s_pruitt_sun": 1,
+   "e_carbon": 1,
+   "l_tag": 1
+  }
+ },
+ "raises": {
+  "dana": [
+   "s_otis_reed",
+   "s_pruitt_reed",
+   "s_walter_grudge",
+   "r_sedan",
+   "s_marge_gap"
+  ]
+ },
+ "forbidden": [
+  "s_joey_none"
+ ],
+ "helps_defense": [
+  "s_otis_reed",
+  "s_pruitt_reed",
+  "s_ines_leo",
+  "e_cap",
+  "s_ines_cap",
+  "s_leo_room",
+  "s_leo_car",
+  "s_leo_slip",
+  "s_leo_parked",
+  "s_dana_nobody",
+  "s_dana_work",
+  "s_rosa_joey",
+  "s_walter_grudge"
+ ],
+ "strong_grounds": [
+  "e_stub",
+  "e_spike",
+  "s_walter_bell",
+  "s_ines_call",
+  "e_pad",
+  "s_pruitt_jacket",
+  "s_ines_kerb",
+  "s_otis_lost",
+  "o_joey",
+  "s_joey_call"
+ ],
+ "foundation": {
+  "e_smudge": [
+   "det"
+  ],
+  "e_tag": [
+   "det",
+   "otis"
+  ],
+  "e_carbon": [
+   "otis"
+  ],
+  "e_spike": [
+   "otis",
+   "det"
+  ],
+  "e_pad": [
+   "det"
+  ],
+  "e_cap": [
+   "det",
+   "ines",
+   "leo"
+  ],
+  "e_timecard": [
+   "marge"
+  ],
+  "e_letter": [
+   "dana"
+  ],
+  "e_stub": [
+   "leo",
+   "det"
+  ],
+  "e_envelope": [
+   "det",
+   "rosa",
+   "ines"
+  ],
+  "o_seat": [
+   "det"
+  ],
+  "o_mat": [
+   "det"
+  ],
+  "o_alley": [
+   "det",
+   "pruitt"
+  ],
+  "o_leo": [
+   "det"
+  ],
+  "o_joey": [
+   "det"
+  ],
+  "l_smudge": [
+   "lab"
+  ],
+  "l_tag": [
+   "lab"
+  ],
+  "l_cap": [
+   "lab"
+  ],
+  "l_window": [
+   "abrams"
+  ],
+  "l_bar": [
+   "abrams"
+  ],
+  "r_dana": [
+   "dana"
+  ],
+  "r_joey": [
+   "det"
+  ],
+  "r_sedan": [
+   "det"
+  ],
+  "r_gulfway": [
+   "ines"
+  ],
+  "r_leo": [],
+  "x_dutra": [
+   "otis"
+  ]
+ },
+ "witnesses": {
+  "rosa": {
+   "topics": {
+    "t_robbery": {
+     "text": "\"He leaned in and said, 'The envelope, or I use this.' His hand was in his jacket. I was so frightened I just pushed it under the grille.\"",
+     "gives": [
+      "t_robbery"
+     ]
+    },
+    "t_ink": {
+     "text": "\"His fingertips were blue. I was watching his hands, because of the gun.\" She holds up her own to show the jury.",
+     "gives": [
+      "t_ink"
+     ]
+    },
+    "t_robber": {
+     "text": "\"The cap was down over his face, and he whispered the whole time. I thought, why is he whispering?\"",
+     "gives": [
+      "s_rosa_robber"
+     ]
+    }
+   },
+   "cross": [
+    {
+     "id": "recognize",
+     "text": "You see Joey Pardo most Tuesdays, don't you? And you never told the police it was him.",
+     "answer": "She looks at Joey and then at her lap. \"No. I didn't.\"",
+     "unless": [
+      "s_rosa_robber"
+     ],
+     "shakes": [
+      "s_rosa_stoop",
+      "t_ink"
+     ],
+     "why": "Rosa knew Joey, and the jury has just heard that she didn't recognize him.",
+     "repair": [
+      "s_rosa_robber",
+      "t_robber"
+     ],
+     "repaired": "\"He whispered. The whole time. I'd have known his voice, and I think he knew that.\""
+    },
+    {
+     "id": "nerves",
+     "text": "You were terrified. You can't really be sure of anything you saw, can you?",
+     "answer": "\"I... it was very fast.\"",
+     "unless": [
+      "prep"
+     ],
+     "shakes": [
+      "s_rosa_stoop",
+      "t_ink"
+     ],
+     "why": "Rosa's nerves got the better of her.",
+     "repair": [
+      "s_rosa_stoop",
+      "t_ink",
+      "e_smudge"
+     ],
+     "repaired": "\"I was frightened. That's why I remember it.\""
+    },
+    {
+     "id": "gun",
+     "if": {
+      "charge": "armed"
+     },
+     "text": "You never actually saw a gun. Did you?",
+     "answer": "\"He said he had one. His hand was in his jacket.\" She thinks. \"No. I never saw it.\"",
+     "unless": [],
+     "trust": -1,
+     "why": "You charged armed robbery, and nobody saw a gun.",
+     "repair": [],
+     "repaired": ""
+    }
+   ]
+  },
+  "walter": {
+   "topics": {
+    "t_robbery": {
+     "text": "\"I heard Rosa's voice change. She passed the envelope to a man in a blue cap, and he walked out by the front.\"",
+     "gives": [
+      "s_walter_threat"
+     ]
+    }
+   },
+   "cross": [
+    {
+     "id": "sticks",
+     "text": "That bell sticks, doesn't it? It might not have rung at all.",
+     "answer": "\"I suppose it could stick.\"",
+     "unless": [
+      "prep"
+     ],
+     "shakes": [
+      "s_walter_bell"
+     ],
+     "why": "The jury wonders whether the bell rang at all.",
+     "repair": [
+      "t_bell",
+      "t_keys",
+      "t_time"
+     ],
+     "repaired": "\"I could hear it ringing through the front doors. So could the guest.\""
+    },
+    {
+     "id": "helping",
+     "text": "Isn't it possible Mr. Pardo was just helping another guest at the time?",
+     "answer": "\"Anything's possible, I suppose.\"",
+     "objection": "guess",
+     "unless": [],
+     "shakes": [
+      "s_walter_bell"
+     ],
+     "why": "Walter was invited to guess, and he did.",
+     "repair": [
+      "s_walter_bell",
+      "t_bell",
+      "joey"
+     ],
+     "repaired": "\"I can only tell you I rang for a quarter of an hour and nobody came.\""
+    }
+   ]
+  },
+  "otis": {
+   "topics": {
+    "t_keys": {
+     "text": "\"Guest gets a stub, the tag goes on the keys. He brings the stub back, it goes on the spike. No stub, no car, unless he signs the book in front of me. Nobody signed on Tuesday.\"",
+     "gives": [
+      "s_otis_lost"
+     ]
+    },
+    "leo": {
+     "text": "\"He came out a good while after, looking lost. Asked me where his car was.\"",
+     "gives": [
+      "s_otis_leo"
+     ]
+    }
+   },
+   "cross": [
+    {
+     "id": "reed",
+     "if": {
+      "hand": "s_otis_reed"
+     },
+     "text": "You told the police, and I quote, \"That was Dana Reed, driving off.\" Were you lying then or now?",
+     "answer": "\"I said that. Yes.\" He takes off his gloves.",
+     "unless": [
+      "s_otis_face"
+     ],
+     "raises": "dana",
+     "trust": -1,
+     "why": "The jury has just heard your own witness name another man.",
+     "repair": [
+      "s_otis_face",
+      "t_sedan"
+     ],
+     "repaired": "\"I saw Reed's car and filled in Reed. I never saw a face, and I told the detectives so.\""
+    },
+    {
+     "id": "honest",
+     "text": "If Joey says the man lost his stub, you've no reason to think he's lying, have you?",
+     "answer": "\"He's always been straight with me, I guess.\"",
+     "objection": "guess",
+     "unless": [],
+     "shakes": [
+      "s_otis_lost"
+     ],
+     "why": "Otis has vouched for Joey's story.",
+     "repair": [
+      "e_carbon",
+      "s_otis_lost",
+      "t_keys"
+     ],
+     "repaired": "\"Rule's the rule. Lost stub, they sign the book. That page is blank.\""
+    }
+   ]
+  },
+  "ines": {
+   "topics": {
+    "leo": {
+     "text": "\"I saw Leo at twenty past three, on the front drive. He was looking for his car, and there was nobody in the booth to ask.\"",
+     "gives": [
+      "s_ines_kerb"
+     ]
+    },
+    "joey": {
+     "text": "\"I told him on the phone I'd be late. He said he'd pass it on.\"",
+     "gives": [
+      "s_ines_call"
+     ]
+    }
+   },
+   "cross": [
+    {
+     "id": "marsh",
+     "if": {
+      "hand": "s_ines_leo"
+     },
+     "text": "The first thing you told the police was that you saw Leo Marsh at that hotel. Isn't that right?",
+     "answer": "\"Yes. I didn't want to make trouble for him.\"",
+     "unless": [
+      "s_ines_kerb"
+     ],
+     "raises": "leo",
+     "why": "The jury is now thinking about Leo Marsh.",
+     "repair": [
+      "s_ines_kerb",
+      "leo",
+      "s_ines_late"
+     ],
+     "repaired": "\"It was ten minutes after. He was standing on the drive asking where his car was.\""
+    },
+    {
+     "id": "voice",
+     "text": "You never saw who picked up that phone. It could have been anyone.",
+     "answer": "\"I didn't see him. No.\"",
+     "unless": [
+      "prep",
+      "e_pad"
+     ],
+     "shakes": [
+      "s_ines_call"
+     ],
+     "why": "The jury isn't sure who took the call.",
+     "repair": [
+      "joey",
+      "s_ines_call",
+      "s_ines_late"
+     ],
+     "repaired": "\"He answered, 'Valet, this is Joey.'\""
+    },
+    {
+     "id": "gossip",
+     "text": "The other drivers told you Marsh was desperate for money, didn't they?",
+     "answer": "\"People said things.\"",
+     "objection": "hearsay",
+     "unless": [],
+     "raises": "leo",
+     "why": "Gossip about Marsh is in front of the jury.",
+     "repair": [
+      "s_ines_kerb",
+      "leo"
+     ],
+     "repaired": "\"What I saw was a man who couldn't find his car.\""
+    }
+   ]
+  },
+  "leo": {
+   "topics": {
+    "t_robbery": {
+     "text": "\"I was in the bar. I heard Rosa yell and people running. I'm barred from the place, so I sat tight.\"",
+     "gives": [
+      "s_leo_bar"
+     ]
+    },
+    "t_time": {
+     "text": "\"On a stool in the hotel bar. I came out about twenty past and the car was gone.\"",
+     "gives": [
+      "s_leo_bar",
+      "s_leo_gone"
+     ]
+    },
+    "t_sedan": {
+     "text": "\"Dana lent it to me. I left it with the valet at twenty to three. When I came out it was gone.\"",
+     "gives": [
+      "s_leo_gone"
+     ]
+    },
+    "t_keys": {
+     "text": "\"I gave him the car, he gave me a stub. I never got to use it.\"",
+     "gives": [
+      "s_leo_gone"
+     ]
+    },
+    "t_cap": {
+     "text": "\"It was mine. It was on the back seat when I left the car.\"",
+     "gives": [
+      "s_leo_gone"
+     ]
+    }
+   },
+   "cross": [
+    {
+     "id": "liar",
+     "if": {
+      "hand": "s_leo_room",
+      "or": [
+       "s_leo_car",
+       "s_leo_slip",
+       "s_leo_parked"
+      ]
+     },
+     "text": "You looked those detectives in the eye and lied to them. Why should this jury believe you now?",
+     "answer": "He opens his mouth and shuts it again.",
+     "unless": [
+      "prep",
+      "s_leo_room",
+      "s_leo_car",
+      "s_leo_slip",
+      "s_leo_parked"
+     ],
+     "shakes": [
+      "e_stub",
+      "s_leo_gone",
+      "s_leo_bar"
+     ],
+     "why": "Leo lied to the police, and the jury heard it from the defense first.",
+     "repair": [
+      "s_leo_bar",
+      "s_leo_room",
+      "s_leo_car"
+     ],
+     "repaired": "\"I'm barred from the hotel and I'm not supposed to drive. I was scared of losing what I had left. I still have the stub.\""
+    },
+    {
+     "id": "cap",
+     "if": {
+      "hand": "e_cap"
+     },
+     "text": "That's your cap the robber wore. Your initials are in it.",
+     "answer": "\"It's my cap. I wasn't in it.\"",
+     "unless": [
+      "s_leo_gone"
+     ],
+     "raises": "leo",
+     "why": "The robber's cap belongs to your witness.",
+     "repair": [
+      "s_leo_gone",
+      "t_cap"
+     ],
+     "repaired": "\"I left it on the back seat. Whoever had the car had the cap.\""
+    },
+    {
+     "id": "badger",
+     "text": "You did this, Mr. Marsh. You robbed that poor woman and you're letting a kid take the blame!",
+     "answer": "\"No! I...\" He's shaking.",
+     "objection": "badgering",
+     "unless": [],
+     "raises": "leo",
+     "why": "The accusation hung in the air, and nobody stopped it.",
+     "repair": [
+      "s_leo_bar",
+      "e_stub"
+     ],
+     "repaired": "\"I was in the bar. Then I was on the bus. I never got the car back.\""
+    }
+   ]
+  },
+  "pruitt": {
+   "topics": {
+    "joey": {
+     "text": "\"Tall kid, valet. He came up the alley on foot a few minutes after the car went by. Red jacket over his arm.\"",
+     "gives": [
+      "s_pruitt_jacket"
+     ]
+    }
+   },
+   "cross": [
+    {
+     "id": "reed",
+     "if": {
+      "hand": "s_pruitt_reed"
+     },
+     "text": "You told the police it was Dana Reed in that car.",
+     "answer": "\"I did say that.\"",
+     "unless": [
+      "s_pruitt_sun"
+     ],
+     "raises": "dana",
+     "why": "A second man's name is in front of the jury.",
+     "repair": [
+      "s_pruitt_sun"
+     ],
+     "repaired": "\"I saw the car. The sun was in my eyes. I figured it was Reed.\""
+    },
+    {
+     "id": "sun",
+     "text": "The sun was in your eyes. So you couldn't really see this tall kid either.",
+     "answer": "\"Well. It was bright.\"",
+     "unless": [
+      "prep"
+     ],
+     "shakes": [
+      "s_pruitt_jacket"
+     ],
+     "why": "If Hal couldn't see the driver, the jury wonders what else he couldn't see.",
+     "repair": [
+      "joey",
+      "t_time",
+      "s_pruitt_jacket",
+      "o_alley"
+     ],
+     "repaired": "\"He walked right by me, close as you are. He was coming the other way, out of the sun.\""
+    }
+   ]
+  },
+  "abrams": {
+   "topics": {},
+   "cross": [
+    {
+     "id": "face",
+     "if": {
+      "admitted": "l_window"
+     },
+     "text": "You can't see that man's face in your photograph, can you?",
+     "answer": "\"No. He has his back to me.\"",
+     "unless": [
+      "l_bar"
+     ],
+     "shakes": [
+      "l_window"
+     ],
+     "why": "The photograph doesn't show who it is.",
+     "repair": [
+      "l_bar",
+      "s_abrams_roll"
+     ],
+     "repaired": "\"You can see how tall he is. That grille is six feet off the floor.\""
+    }
+   ]
+  },
+  "dana": {
+   "topics": {
+    "t_time": {
+     "text": "\"I was across town at the labor office, filing a claim. They stamped it at 3:05.\"",
+     "gives": [
+      "s_dana_labor"
+     ]
+    },
+    "t_sedan": {
+     "text": "\"I lent it to Leo at half past twelve. I took the bus to work.\"",
+     "gives": [
+      "s_dana_loan"
+     ]
+    },
+    "leo": {
+     "text": "\"I lent him the car.\"",
+     "gives": [
+      "s_dana_loan"
+     ]
+    }
+   },
+   "cross": [
+    {
+     "id": "grudge",
+     "text": "You hated that hotel. You said you'd get your money one way or another.",
+     "answer": "\"I said it. I meant a lawyer.\"",
+     "unless": [
+      "e_letter",
+      "r_dana",
+      "s_dana_labor"
+     ],
+     "raises": "dana",
+     "why": "Reed had a reason to rob the hotel, and the jury hasn't heard where he was.",
+     "repair": [
+      "e_letter",
+      "s_dana_labor",
+      "t_time"
+     ],
+     "repaired": "\"I was at the labor office. It's stamped.\""
+    }
+   ]
+  },
+  "marge": {
+   "topics": {
+    "dana": {
+     "text": "\"Good worker. Off the line from two until almost four that day.\"",
+     "gives": [
+      "s_marge_gap"
+     ]
+    }
+   },
+   "cross": [
+    {
+     "id": "gap",
+     "if": {
+      "admitted": "s_marge_gap"
+     },
+     "text": "So for two hours, nobody knows where Dana Reed was.",
+     "answer": "\"Not at his station, that's all I know.\"",
+     "unless": [
+      "e_letter",
+      "r_dana",
+      "s_dana_labor"
+     ],
+     "raises": "dana",
+     "why": "You've just helped the defense blame Reed.",
+     "repair": [],
+     "repaired": ""
+    }
+   ]
+  },
+  "det": {
+   "topics": {
+    "joey": {
+     "text": "\"We spoke to Mr. Pardo in the valet booth. He's about six foot two.\"",
+     "gives": []
+    }
+   },
+   "cross": [
+    {
+     "id": "tactics",
+     "if": {
+      "bad": 1
+     },
+     "text": "You accused my client with evidence that didn't contradict a word he said. That's how you people work, isn't it?",
+     "answer": "\"We asked him some hard questions.\"",
+     "unless": [
+      "prep"
+     ],
+     "trust": -1,
+     "why": "A confrontation with the wrong card has come back to hurt you.",
+     "repair": [
+      "s_joey_booth",
+      "s_joey_stub",
+      "s_joey_lost",
+      "s_joey_break"
+     ],
+     "repaired": "\"He told us one thing and then another. That's why we kept asking.\""
+    },
+    {
+     "id": "ink",
+     "if": {
+      "admitted": "o_joey"
+     },
+     "text": "Every dispatcher at Gulfway has ink on their hands too. You didn't arrest them.",
+     "answer": "\"No, sir.\"",
+     "unless": [
+      "o_seat",
+      "l_smudge"
+     ],
+     "shakes": [
+      "o_joey"
+     ],
+     "why": "Carbon ink alone doesn't point to one man.",
+     "repair": [
+      "o_seat",
+      "o_alley",
+      "e_envelope"
+     ],
+     "repaired": "\"The driver was tall, the car was three minutes from the booth, and so was he.\""
+    },
+    {
+     "id": "debt",
+     "if": {
+      "admitted": "r_joey"
+     },
+     "text": "Half of Miami owes money to somebody. Does that make them robbers?",
+     "answer": "\"No, sir.\"",
+     "unless": [
+      "e_envelope"
+     ],
+     "shakes": [
+      "r_joey"
+     ],
+     "why": "A debt isn't a crime, and Salas made that sound obvious.",
+     "repair": [
+      "e_envelope",
+      "e_pad"
+     ],
+     "repaired": "\"Most of them didn't know there was an envelope sitting at that window.\""
+    }
+   ]
+  },
+  "lab": {
+   "topics": {},
+   "cross": [
+    {
+     "id": "common",
+     "if": {
+      "admitted": "l_smudge"
+     },
+     "text": "There's carbon paper in every office in Miami, isn't there?",
+     "answer": "\"In most of them.\"",
+     "unless": [
+      "l_cap"
+     ],
+     "shakes": [
+      "l_smudge"
+     ],
+     "why": "The ink could have come from anywhere.",
+     "repair": [
+      "l_cap",
+      "e_smudge"
+     ],
+     "repaired": "\"It was fresh. Whoever leaned there had been handling it that hour.\""
+    }
+   ]
+  }
+ },
+ "special": {
+  "det": {
+   "title": "The detective",
+   "text": "Can swear to what Joey said and to what your detectives found."
+  },
+  "lab": {
+   "title": "Dr. Lena Voss, crime lab",
+   "text": "Can explain the lab's findings."
+  }
+ },
+ "unreachable": {
+  "pruitt": "Hal Pruitt shipped out before anyone spoke to him."
+ },
+ "alibi": {
+  "name": "Ray Dutra",
+  "notice": "The defense has named an alibi witness. Ray Dutra, a banquet guest, will say Joey Pardo took his car keys at ten past three.",
+  "card": "x_dutra"
+ },
+ "extra_cards": {
+  "x_dutra": {
+   "kind": "evidence",
+   "title": "Valet book, ticket 115",
+   "text": "Ray Dutra's car. In at 3:32, in Joey's handwriting."
+  }
+ },
+ "defense_witnesses": {
+  "dutra": {
+   "title": "Ray Dutra",
+   "look": "A banquet guest. Sure of himself, and enjoying the attention.",
+   "lines": {
+    "d_time": {
+     "title": "Dutra on the time",
+     "text": "\"I pulled up at ten past three, and that young man right there took my keys.\"",
+     "pin": {
+      "text": "\"Ten past three. I'd swear to it.\" He glances at the clock. \"I am swearing to it.\"",
+      "locks": true
+     },
+     "contradicts": [
+      "x_dutra",
+      "s_walter_bell",
+      "s_ines_kerb",
+      "s_pruitt_jacket"
+     ],
+     "broken": "He takes out his glasses. \"Then it must have been later. The band was already playing.\"",
+     "strand": "away"
+    },
+    "d_calm": {
+     "title": "Dutra on Joey",
+     "text": "\"He was polite and in no hurry. He didn't look like a man who'd just robbed anybody.\"",
+     "pin": {
+      "text": "\"Well, he was out of breath. I took that for good service.\"",
+      "locks": false
+     },
+     "contradicts": [],
+     "broken": "",
+     "strand": ""
+    }
+   }
+  },
+  "joey": {
+   "title": "Joey Pardo",
+   "look": "A borrowed suit, short in the sleeves. He keeps his hands under the rail.",
+   "lines": {
+    "d_stub": {
+     "title": "Joey on the stub",
+     "text": "\"The guy in the blue cap came back for the sedan about three. He'd lost his stub, and I felt bad for him, so I gave him the keys.\"",
+     "pin": {
+      "text": "\"Do you hand over cars without a stub?\" \"Not usually. This one time.\" \"And you're sure that's what you told the police?\" \"Yes.\"",
+      "locks": true
+     },
+     "contradicts": [
+      "s_joey_stub",
+      "s_otis_lost",
+      "s_ines_kerb",
+      "s_otis_leo",
+      "l_bar",
+      "s_walter_leo"
+     ],
+     "broken": "He looks at Salas, who is studying the table. \"I don't... I must have mixed it up.\"",
+     "strand": "keys"
+    },
+    "d_booth": {
+     "title": "Joey on the booth",
+     "text": "\"I was in the booth. I stepped out for the men's room. Five minutes, tops.\"",
+     "pin": {
+      "text": "\"Five minutes. I went straight there and straight back.\"",
+      "locks": true
+     },
+     "contradicts": [
+      "s_walter_bell",
+      "s_ines_kerb",
+      "s_pruitt_jacket",
+      "s_joey_booth"
+     ],
+     "broken": "\"Maybe it was longer.\" Someone in the jury box sighs.",
+     "strand": "away"
+    },
+    "d_late": {
+     "title": "Joey on the pickup",
+     "text": "\"I park cars. I didn't know anything about any payroll.\"",
+     "pin": {
+      "text": "\"Nobody told me anything about the courier.\"",
+      "locks": true
+     },
+     "contradicts": [
+      "s_ines_call",
+      "e_pad",
+      "s_joey_call",
+      "s_rosa_joey"
+     ],
+     "broken": "\"Okay, she called. It didn't mean anything to me.\" Two jurors write that down.",
+     "strand": "knew"
+    },
+    "d_locker": {
+     "title": "Joey on the locker",
+     "if": "e_envelope",
+     "text": "\"Anybody could have put that in there. The locker doesn't even close right.\"",
+     "pin": {
+      "text": "\"Whose jacket was it wrapped in?\" He takes a long time. \"Mine.\"",
+      "locks": true
+     },
+     "contradicts": [
+      "s_pruitt_jacket"
+     ],
+     "broken": "\"I took it off because it was hot.\" In the alley, you say. He doesn't answer.",
+     "strand": "money"
+    }
+   }
+  }
+ },
+ "objections": {
+  "hearsay": "Hearsay",
+  "guess": "Calls for a guess",
+  "badgering": "Badgering the witness"
+ },
+ "prosecutors": {
+  "reyes": {
+   "name": "Ana Reyes",
+   "technique": "Take your time",
+   "text": "One witness gets two more questions."
+  },
+  "grant": {
+   "name": "Paul Grant",
+   "technique": "Box them in",
+   "text": "Pin down everything a defense witness has said, without using a question."
+  },
+  "cole": {
+   "name": "Nina Cole",
+   "technique": "Agree on it",
+   "text": "Get one exhibit into evidence without a witness."
+  },
+  "blake": {
+   "name": "Theo Blake",
+   "technique": "Tie it together",
+   "text": "Two more cards in your closing argument."
+  }
+ },
+ "jurors": [
+  {
+   "id": "alma",
+   "name": "Alma Whitfield",
+   "job": "Retired schoolteacher",
+   "asked": "\"I marked papers for thirty years. If it isn't written down, I have questions.\"",
+   "bar": 13,
+   "want": {
+    "cards": [
+     "e_stub",
+     "e_spike",
+     "e_carbon",
+     "e_pad",
+     "x_dutra"
+    ]
+   },
+   "yes": "The paperwork settled it for me.",
+   "no": "Not one piece of paper about that car. I'd have sent it back."
+  },
+  {
+   "id": "hector",
+   "name": "Hector Ruiz",
+   "job": "Bus mechanic",
+   "asked": "\"People do things for a reason. I'd want to know the reason.\"",
+   "bar": 13,
+   "want": {
+    "strand": "motive"
+   },
+   "yes": "He owed money. There's your reason.",
+   "no": "Nobody told us why he'd do it."
+  },
+  {
+   "id": "lorraine",
+   "name": "Lorraine Baptiste",
+   "job": "Night nurse",
+   "asked": "\"I've seen the police be wrong, and I've seen them not say so. I'd be watching how they did this.\"",
+   "bar": 13,
+   "want": {
+    "police": true
+   },
+   "yes": "I was looking for the police to cut a corner, and they didn't.",
+   "no": "I didn't like how the police went about this, and I can't get past it."
+  },
+  {
+   "id": "carl",
+   "name": "Carl Dietz",
+   "job": "Insurance adjuster",
+   "asked": "\"In my work, you follow the money.\"",
+   "bar": 13,
+   "want": {
+    "strand": "money"
+   },
+   "yes": "The money was in his locker, in his jacket. I'm done.",
+   "no": "Where's the money? Eighteen thousand dollars doesn't evaporate."
+  },
+  {
+   "id": "nadine",
+   "name": "Nadine Foss",
+   "job": "Hotel housekeeper",
+   "asked": "\"I know everybody I work with. By their walk, by their voice.\"",
+   "bar": 13,
+   "want": {
+    "cards": [
+     "s_rosa_robber"
+    ]
+   },
+   "yes": "He whispered because she knew his voice. That's what got me.",
+   "no": "That cashier knows him. Why didn't she know it was him?"
+  },
+  {
+   "id": "tom",
+   "name": "Tom Birdsong",
+   "job": "Charter boat captain",
+   "asked": "\"I'd want to hear from somebody who was there and had their eyes open.\"",
+   "bar": 13,
+   "want": {
+    "cards": [
+     "s_walter_bell",
+     "s_pruitt_jacket",
+     "s_ines_kerb"
+    ]
+   },
+   "yes": "Somebody with eyes says he wasn't at his post. Good enough.",
+   "no": "Nobody could tell me he wasn't right there in his booth."
+  },
+  {
+   "id": "grace",
+   "name": "Grace Teller",
+   "job": "Bookkeeper",
+   "asked": "\"I'd need every other number crossed off before I circled one.\"",
+   "bar": 14,
+   "want": {
+    "rivals": true
+   },
+   "yes": "They crossed off everyone else, one at a time.",
+   "no": "They never showed me it couldn't have been somebody else."
+  },
+  {
+   "id": "miguel",
+   "name": "Miguel Santos",
+   "job": "Line cook",
+   "asked": "\"If you say you'll do a thing, do it. That's about all I ask.\"",
+   "bar": 13,
+   "want": {
+    "promises": true
+   },
+   "yes": "The prosecutor said what they'd prove, and then they proved it.",
+   "no": "They stood up at the start and promised us something, and I never saw it."
+  },
+  {
+   "id": "edie",
+   "name": "Edie Kaplan",
+   "job": "Retired, plays bridge",
+   "asked": "\"I watch faces. When people lie, I like to see it.\"",
+   "bar": 13,
+   "want": {
+    "strand": "lies"
+   },
+   "yes": "I watched him get caught. You can't take that back.",
+   "no": "I never saw him caught in a lie. I was waiting for it."
+  },
+  {
+   "id": "dwight",
+   "name": "Dwight Pell",
+   "job": "Engineering student",
+   "asked": "\"Reasonable doubt is a high bar. It should be.\"",
+   "bar": 16,
+   "want": {},
+   "yes": "I kept looking for the hole, and I couldn't find one.",
+   "no": "It isn't enough. Not for prison."
+  },
+  {
+   "id": "vera",
+   "name": "Vera Lindqvist",
+   "job": "Pharmacist",
+   "asked": "\"I trust a test tube over a memory.\"",
+   "bar": 13,
+   "want": {
+    "cards": [
+     "l_smudge",
+     "l_cap",
+     "l_window",
+     "l_bar"
+    ]
+   },
+   "yes": "The science pointed the same way as the people.",
+   "no": "It was all people talking. I wanted something tested."
+  },
+  {
+   "id": "ossie",
+   "name": "Ossie Grant",
+   "job": "Barber",
+   "asked": "\"I hear stories all day. I know when one's missing a piece.\"",
+   "bar": 13,
+   "want": {
+    "strand": "knew"
+   },
+   "yes": "He knew that money was sitting there. That was the missing piece.",
+   "no": "How'd he know the money was still there? That's the missing piece."
+  },
+  {
+   "id": "june",
+   "name": "June Halloran",
+   "job": "Airline clerk",
+   "asked": "\"I look at faces and tickets all day long. They have to match.\"",
+   "bar": 13,
+   "want": {
+    "strand": "body"
+   },
+   "yes": "The height, the ink. It matched.",
+   "no": "Nobody made me see him at that window."
+  },
+  {
+   "id": "sam",
+   "name": "Sam Okun",
+   "job": "Locksmith",
+   "asked": "\"Whoever has the key did it. Nine times out of ten.\"",
+   "bar": 13,
+   "want": {
+    "strand": "keys"
+   },
+   "yes": "He had the only keys. That's the case.",
+   "no": "I never understood who had the keys."
+  },
+  {
+   "id": "bea",
+   "name": "Bea Lawton",
+   "job": "Florist",
+   "asked": "\"I'd like to think I give everybody a fair shake.\"",
+   "bar": 12,
+   "want": {},
+   "yes": "I tried to see it his way, and I couldn't.",
+   "no": "I couldn't send that boy to prison on what we heard."
+  },
+  {
+   "id": "frank",
+   "name": "Frank Moreau",
+   "job": "Dockworker",
+   "asked": "\"Lawyers talk. I'd be listening to the folks who don't get paid to.\"",
+   "bar": 12,
+   "want": {
+    "trust": 3
+   },
+   "yes": "The people who were there all said the same thing.",
+   "no": "Too much lawyering. I stopped trusting it."
+  }
+ ],
+ "links": [
+  {
+   "has": [
+    "s_joey_stub"
+   ],
+   "good": true,
+   "text": "You pinned Joey to his story about the stub before showing him proof. He couldn't change it quietly."
+  },
+  {
+   "shown": [
+    "e_stub",
+    "e_spike"
+   ],
+   "lacks": [
+    "s_joey_stub"
+   ],
+   "good": false,
+   "text": "You showed Joey the proof before pinning him down, so he came to court with an answer ready."
+  },
+  {
+   "has": [
+    "s_otis_face"
+   ],
+   "good": true,
+   "text": "You asked Otis how he knew it was Reed, so you had an answer if the defense brought it up."
+  },
+  {
+   "has": [
+    "s_otis_reed"
+   ],
+   "lacks": [
+    "s_otis_face"
+   ],
+   "good": false,
+   "text": "Otis named Reed and nobody asked him how he knew."
+  },
+  {
+   "has": [
+    "s_pruitt_jacket"
+   ],
+   "good": true,
+   "text": "You reached the loading dock in time. Hal Pruitt could tell the jury about the kid in the alley."
+  },
+  {
+   "lacks": [
+    "s_pruitt_jacket"
+   ],
+   "good": false,
+   "text": "Nobody in court could say they saw Joey in the alley. Hal Pruitt could have."
+  },
+  {
+   "has": [
+    "e_stub"
+   ],
+   "good": true,
+   "text": "You found the claim stub. It shows that Marsh never got his car back."
+  },
+  {
+   "lacks": [
+    "e_stub",
+    "e_spike"
+   ],
+   "good": false,
+   "text": "You never found out what happened to stub 114."
+  },
+  {
+   "suppressed": true,
+   "good": false,
+   "text": "Your warrant was thin, and the judge threw out the money."
+  },
+  {
+   "suppressed": false,
+   "has": [
+    "e_envelope"
+   ],
+   "good": true,
+   "text": "Your warrant held up, so the jury could see the payroll."
+  },
+  {
+   "lawyer": true,
+   "good": false,
+   "text": "You pushed Joey until he asked for a lawyer, and lost whatever he might have said next."
+  },
+  {
+   "bad": 1,
+   "good": false,
+   "text": "You confronted Joey with a card that didn't contradict him, and the defense used it."
+  }
+ ],
+ "endings": {
+  "guilty": {
+   "title": "Guilty",
+   "text": "The clerk reads the verdict. Joey Pardo looks at his hands."
+  },
+  "overturned": {
+   "title": "Guilty, for now",
+   "text": "The jury convicts. Fourteen months later an appeals court learns what you kept from the defense, and throws the conviction out. The State doesn't try him again."
+  },
+  "acquitted": {
+   "title": "Not guilty",
+   "text": "Joey Pardo walks out through the front doors. He can't be tried for this again."
+  },
+  "dismissed": {
+   "title": "The judge ends the case",
+   "text": "The jury never gets to vote. Joey Pardo can't be tried for this again."
+  },
+  "plea": {
+   "title": "A plea",
+   "text": "Joey Pardo stands up in an almost empty courtroom and says he did it. There is no trial."
+  },
+  "dropped": {
+   "title": "Charge dropped",
+   "text": "You let the case go. Joey Pardo is back at work by the end of the month, at a different hotel."
+  }
+ },
+ "fronts": {
+  "s_leo_room": "\"I told the detectives I was in my room all afternoon. That was a lie. I'm barred from the hotel and I was frightened.\"",
+  "s_leo_car": "\"I said I hadn't been in the car. That wasn't true. I'm not supposed to drive.\"",
+  "s_leo_parked": "\"I told them Dana was picking it up. He wasn't. I made that up on the spot.\"",
+  "s_leo_slip": "\"I said I never touched the payroll before anybody mentioned one. I'd heard the shouting from the bar.\"",
+  "s_dana_work": "\"I told them I never left work. I had left. I'd have been fired for it.\"",
+  "s_dana_nobody": "\"I said nobody drives that car but me. It isn't true, and I could lose the car for it.\""
+ },
+ "rivals": {
+  "leo": "I couldn't stop thinking about Leo Marsh. It was his cap.",
+  "dana": "I couldn't stop thinking about Dana Reed. It was his car."
+ }
+}
