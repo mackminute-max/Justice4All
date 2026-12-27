@@ -1,61 +1,63 @@
-extends Control
-## The first page: choose two detectives and open the case, or go to the earlier version.
-
-const Art := preload("res://ui/inquiry/art.gd")
-const Inquiry := preload("res://src/inquiry/inquiry.gd")
-const Kit := preload("res://ui/kit.gd")
-const Signs := preload("res://ui/inquiry/signs.gd")
+extends "res://ui/look/stage.gd"
+## The first page.
 
 var _main: Control
-var _squad: Array = ["cruz", "price"]
+var _host := preload("res://ui/court/host.gd")
+var _case := preload("res://ui/case/host.gd")
 
 
 func _init(main: Control) -> void:
+	super()
 	_main = main
 
 
 func _ready() -> void:
-	_build()
+	super()
+	_front()
 
 
-func _build() -> void:
-	for child in get_children():
-		remove_child(child)
-		child.queue_free()
-	var people := Kit.row([], 12)
-	for id: String in Inquiry.DETECTIVES:
-		var info: Dictionary = Inquiry.DETECTIVES[id]
-		var parts := [Art.portrait(id, "calm", 190, info["name"]), Kit.wrapped(info["name"], 19, Kit.INK, Kit.BOLD), Kit.wrapped(info["eye"], 15, Kit.INK_SOFT)]
-		for technique: String in info["techniques"]:
-			parts.append(Kit.row([Signs.icon("technique", 15, Color("8a5a00")), Kit.wrapped(Inquiry.TECHNIQUES[technique]["name"], 15, Kit.INK, Kit.BOLD)], 6))
-		var tile := Kit.card(Kit.column(parts, 4), _toggle.bind(id), Kit.PAPER if id in _squad else Kit.PAPER_DIM, id in _squad)
-		var hit := tile.get_child(0) as Button
-		hit.accessibility_name = info["name"]
-		hit.tooltip_text = "\n".join(info["techniques"].map(func(t: String) -> String: return "%s: %s" % [Inquiry.TECHNIQUES[t]["name"], Inquiry.TECHNIQUES[t]["text"]]))
-		people.add_child(Kit.wide(tile))
-	var begin := Kit.button("Open the case", func() -> void: _main.start_inquiry({"case": "blue_marlin", "detectives": _squad.duplicate(), "panel": randi() % 1000}), false, 20)
-	begin.disabled = _squad.size() != 2
-	var footer := Kit.row([Kit.button("Closed door", _main.show_records, false, 15), Kit.button("Skip to the Blue Marlin trial", _main.start_in_court, false, 15), Kit.button("Version 2", _main.show_setup, false, 15), Kit.button("Case generator (development tool)", _main.show_casegen, false, 15), Kit.spacer()])
-	if _main.has_inquiry():
-		footer.add_child(Kit.button("Continue", _main.resume_inquiry, false, 20))
-	footer.add_child(begin)
-	var test := Kit.panel(Kit.row([Kit.column([Kit.label("New rules test: The Starlite Rink", 20, Kit.WHITE, Kit.BOLD),
-		Kit.label("One small robbery, from the report to the verdict.", 15, Kit.MUTED)], 0), Kit.spacer(), Kit.button("Play the test", _main.show_investigation, true, 20)]), Kit.PANEL, 12)
-	var gap := Control.new()
-	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_child(Kit.page(Kit.column([
-		Kit.row([Kit.label("Dade 84", 48, Kit.WHITE, Kit.HEAD), Kit.spacer(), Kit.label("Metro-Dade, 1984", 18, Kit.CORAL, Kit.TYPED)]),
-		test,
-		Kit.wrapped("The Blue Marlin Payroll", 24, Kit.WHITE, Kit.TYPED),
-		Kit.wrapped("Find out who took it, then prove it to six strangers. Choose two detectives.", 17, Kit.MUTED),
-		people, gap, footer], 14)))
+func _front() -> void:
+	var page := Control.new()
+	page.add_child(Look.backdrop("res://art/rooms/district_day.png", "The squad room"))
+	page.add_child(Look.place(Look.box(null, Look.PAPER, 0), 60, 60, 470, 132))
+	page.add_child(Look.place(Look.title("Dade '84", 92 / Look.text_scale), 84, 62))
+	var first: Button
+	var y := 214.0
+	var choices := []
+	if _case.new().has_save():
+		choices.append(["Back to the case", "Go on where you left the investigation.", _main.resume_case])
+	if _host.new().has_save():
+		choices.append(["Back to court", "Go on with the case you were trying.", _main.resume_court])
+	choices.append_array([["The Starlite robbery", "From the crime to the arrest, and then to court.", _main.start_case],
+		["Trial test", "A finished file, from the charge to the end.", _files],
+		["Case generator", "A development tool.", _main.show_casegen]])
+	for choice: Array in choices:
+		var card := Look.card(Look.column([Look.title(choice[0], 28), Look.wrapped(choice[1], 14)], 3), choice[2], Look.CORAL if first == null else Look.PAPER, 12)
+		page.add_child(Look.place(card, 60, y, 470, 84))
+		y += 96
+		if first == null:
+			first = card
+	show_screen(page)
+	Look.focus(first)
 
 
-func _toggle(id: String) -> void:
-	if id in _squad:
-		_squad.erase(id)
-	else:
-		if _squad.size() == 2:
-			_squad.pop_front()
-		_squad.append(id)
-	_build()
+## The finished investigations to try the case from. Nothing here says if the arrest was right.
+func _files() -> void:
+	var page := Control.new()
+	page.add_child(Look.backdrop("res://art/rooms/district_day.png", "The squad room"))
+	page.add_child(Look.title_card("Trial test", "Choose a file", "Starlite, March 1984", Look.GOLD))
+	page.add_child(Look.place(Look.box(Look.wrapped("Six investigations of the same robbery, worked by different detectives. Each one found different things. You can try the same file again and argue it differently.", 15), Look.PAPER, 12), 300, 20, 700, 66))
+	var cases: Array = _host.ready_cases()
+	for i in cases.size():
+		var game = _host.Trial.Investigation.restore(cases[i])
+		var count := func(kind: String) -> int: return game.case_file.filter(func(id: String) -> bool: return game.card(id)["kind"] == kind).size()
+		var who: String = game.ending["arrested"]
+		var side := Look.column([Look.title("File %d" % (i + 1), 20), Look.wrapped(("State v. %s" % game.card(who)["title"]).to_upper(), 25, Look.TITLE),
+			Look.wrapped("Detectives %s." % " and ".join(game.setup["detectives"].map(func(id: String) -> String: return str(game.detective(id)["name"]).get_slice(" ", 1))), 14),
+			Look.wrapped("%d statements, %d pieces of evidence, %d records." % [count.call("statement"), count.call("evidence"), count.call("record")], 14)], 6)
+		var card := Look.card(Look.row([Look.portrait(who, "calm", game.card(who)["title"], Vector2(120, 180)), side], 12), _main.start_court.bind(i), Look.PAPER, 14)
+		page.add_child(Look.place(card, 16 + (i % 3) * 418, 150 + (i / 3) * 262, 406, 246))
+		if i == 0:
+			Look.focus(card)
+	page.add_child(Look.place(Look.button("Back", _front, Look.PAPER, 24), 1150, 24, 110, 48))
+	show_screen(page)

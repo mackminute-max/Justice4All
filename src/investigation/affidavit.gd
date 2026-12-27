@@ -1,5 +1,5 @@
 extends RefCounted
-## Turns a board into an affidavit, and decides whether the DA or a judge accepts it.
+## Turns a board into an affidavit, and decides whether the State Attorney's Office or a judge accepts it.
 ## The decision depends on what the evidence supports, never on how many strings there are or on who did it.
 
 

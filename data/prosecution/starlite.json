@@ -1,0 +1,4729 @@
+{
+ "title": "The Starlite Rink",
+ "judge": "Judge Miriam Kessler",
+ "judge_id": "kessler",
+ "lawyer": "salas",
+ "date": "June 1984",
+ "day": "Tuesday",
+ "basic_crime": [
+  "s_nora_robbery"
+ ],
+ "forbidden": {
+  "r_denny_1981": "What happened three years ago isn't evidence of this."
+ },
+ "special": {
+  "lab": {
+   "title": "Dr. Lena Voss",
+   "art": "voss",
+   "text": "Runs the county crime lab. She can tell the jury what the lab found.",
+   "type": "steady",
+   "tags": [
+    "professional"
+   ]
+  },
+  "tolliver": {
+   "title": "Ray Tolliver",
+   "art": "tolliver",
+   "text": "Steward at the Tamiami Lodge, where Cal Dutton plays cards.",
+   "type": "hothead",
+   "tags": []
+  },
+  "moss": {
+   "title": "Harlan Moss",
+   "art": "moss",
+   "text": "Sells skates to half the rinks in the county.",
+   "type": "steady",
+   "tags": []
+  }
+ },
+ "pronoun": {
+  "dutton": [
+   "he",
+   "him",
+   "his"
+  ],
+  "denny": [
+   "he",
+   "him",
+   "his"
+  ]
+ },
+ "parts": {
+  "why": {
+   "name": "Why",
+   "dutton": "Cal Dutton was about to lose everything he owned. The bank had already picked the day.",
+   "denny": "Denny Rusk had lost his home, and he had nowhere to go. We'll show you how he'd been living."
+  },
+  "in": {
+   "name": "Getting in",
+   "dutton": "The door he came through was supposed to be locked. We'll show you how he got it open.",
+   "denny": "Whoever did this didn't have to break in. We'll show you who had the keys, and who was already inside."
+  },
+  "crime": {
+   "name": "The crime",
+   "dutton": "He went straight to the one drawer that mattered. Ask yourselves, all through this trial, how he knew.",
+   "denny": "Nora Pell was alone in that office with a man and a gun. She'll tell you what she saw, and you'll believe her."
+  },
+  "away": {
+   "name": "Getting away",
+   "dutton": "Something drove out of that lot with its lights off, and it left a piece of itself behind.",
+   "denny": "There was something hidden in the back of that building. We'll show you what it was, and whose."
+  },
+  "after": {
+   "name": "Afterward",
+   "dutton": "Cal Dutton talked to the police. He told them something only the robber could have known.",
+   "denny": "Denny Rusk told the police one story. Then he told them another. You'll hear both."
+  }
+ },
+ "fits": {
+  "why": [
+   "r_dutton_debt",
+   "s_dutton_behind",
+   "s_nora_out",
+   "p_dutton_wedding",
+   "s_dutton_fine",
+   "r_denny_evict",
+   "s_denny_noplace",
+   "s_nora_pay",
+   "s_denny_pay"
+  ],
+  "in": [
+   "i_tape",
+   "i_shoe",
+   "s_dutton_cracked",
+   "s_dutton_excuse",
+   "s_dutton_gone",
+   "s_nora_keys",
+   "s_denny_key",
+   "s_nora_untested",
+   "s_nora_door",
+   "s_denny_door",
+   "s_denny_wax",
+   "s_nora_squeak",
+   "s_denny_front",
+   "s_nora_early",
+   "i_sleep",
+   "w_boots",
+   "s_dutton_boots",
+   "s_dutton_heels",
+   "s_dutton_denny",
+   "i_bucket",
+   "i_skates",
+   "s_nora_size",
+   "s_denny_size"
+  ],
+  "crime": [
+   "s_nora_robbery",
+   "s_nora_time",
+   "s_nora_tall",
+   "s_nora_kneeling",
+   "s_nora_straight",
+   "s_nora_knew",
+   "s_nora_money",
+   "s_nora_denny",
+   "s_denny_heard",
+   "s_denny_drawer",
+   "s_dutton_swap",
+   "i_fuse",
+   "s_dutton_fuse",
+   "s_nora_fuse",
+   "i_tray",
+   "i_drawer",
+   "i_chair",
+   "i_slip",
+   "i_mug",
+   "i_ash",
+   "w_gun",
+   "s_dutton_admit",
+   "s_denny_confess",
+   "s_denny_stayed",
+   "s_dutton_drive"
+  ],
+  "away": [
+   "s_denny_van",
+   "i_shards",
+   "i_paint",
+   "s_denny_calvan",
+   "r_dutton_van",
+   "s_dutton_van",
+   "w_van",
+   "w_lamp",
+   "s_dutton_clip",
+   "r_noreport",
+   "i_cash",
+   "i_tires",
+   "s_nora_closing"
+  ],
+  "after": [
+   "w_bag",
+   "w_ash",
+   "w_crib",
+   "s_dutton_closet",
+   "s_dutton_told",
+   "s_dutton_heard",
+   "s_nora_notseen",
+   "s_dutton_nospoke",
+   "s_dutton_cards",
+   "s_dutton_lodge",
+   "r_lodge",
+   "s_dutton_alone",
+   "s_denny_home",
+   "s_denny_address",
+   "s_denny_notthere",
+   "s_denny_wrong",
+   "r_nora",
+   "r_denny_1981"
+  ]
+ },
+ "also": {
+  "r_lodge": [
+   "crime"
+  ],
+  "s_dutton_alone": [
+   "crime"
+  ],
+  "s_dutton_drive": [
+   "away"
+  ],
+  "w_bag": [
+   "away",
+   "crime"
+  ],
+  "w_gun": [
+   "after"
+  ],
+  "w_boots": [
+   "after"
+  ],
+  "w_van": [
+   "after"
+  ],
+  "w_ash": [
+   "in"
+  ],
+  "i_tape": [
+   "crime"
+  ],
+  "s_denny_stayed": [
+   "in",
+   "after"
+  ],
+  "i_sleep": [
+   "after"
+  ],
+  "r_denny_evict": [
+   "after"
+  ],
+  "s_dutton_admit": [
+   "why",
+   "after"
+  ],
+  "s_dutton_cracked": [
+   "after"
+  ],
+  "s_nora_knew": [
+   "in"
+  ],
+  "i_cash": [
+   "after",
+   "why"
+  ],
+  "s_dutton_closet": [
+   "crime"
+  ],
+  "s_nora_straight": [
+   "in"
+  ],
+  "s_nora_keys": [
+   "crime"
+  ]
+ },
+ "parts_of_charge": {
+  "taking": [
+   "s_nora_robbery",
+   "s_nora_money",
+   "i_tray",
+   "w_bag",
+   "s_dutton_admit",
+   "s_denny_confess",
+   "s_dutton_closet"
+  ],
+  "fear": [
+   "s_nora_robbery",
+   "s_nora_kneeling",
+   "s_dutton_closet"
+  ],
+  "firearm": [
+   "s_nora_robbery",
+   "w_gun",
+   "s_dutton_admit"
+  ]
+ },
+ "about": {
+  "s_nora_robbery": "what happened in the office",
+  "s_nora_time": "the clock on the wall",
+  "s_nora_tall": "the robber's size",
+  "s_nora_kneeling": "the view from the floor",
+  "s_nora_squeak": "the footsteps in the hall",
+  "s_nora_closing": "who left that night, and when",
+  "s_nora_door": "the back door",
+  "s_nora_untested": "whether that back door was locked",
+  "s_nora_money": "the money",
+  "s_nora_straight": "the bottom drawer",
+  "s_nora_knew": "who knew about that drawer",
+  "s_nora_denny": "who came to mind that night",
+  "s_nora_early": "what time Denny Rusk gets in",
+  "s_nora_keys": "who has keys",
+  "s_nora_out": "the game machines",
+  "s_nora_notseen": "Cal Dutton's last visit",
+  "s_nora_pay": "how Denny Rusk gets paid",
+  "s_nora_size": "Denny Rusk's skates",
+  "s_nora_fuse": "those little fuses",
+  "s_denny_notthere": "the robbery",
+  "s_denny_home": "the end of that shift",
+  "s_denny_address": "a home address",
+  "s_denny_wax": "the wax on that floor",
+  "s_denny_front": "leaving by the front",
+  "s_denny_door": "taking out the trash",
+  "s_denny_drawer": "the change drawer",
+  "s_denny_calvan": "where Cal Dutton parks",
+  "s_denny_noplace": "a place to live",
+  "s_denny_stayed": "the repair room that night",
+  "s_denny_heard": "the voices through the wall",
+  "s_denny_van": "the van in the back lot",
+  "s_denny_pay": "the envelope of cash",
+  "s_denny_size": "shoe sizes",
+  "s_denny_key": "a key to the back door",
+  "s_denny_confess": "who did it",
+  "s_denny_wrong": "the bag and the chair",
+  "s_dutton_heard": "hearing the news",
+  "s_dutton_closet": "how the robbery went",
+  "s_dutton_cards": "that Wednesday night",
+  "s_dutton_lodge": "the Tamiami Lodge",
+  "s_dutton_fine": "how business is",
+  "s_dutton_swap": "trading quarters for bills",
+  "s_dutton_gone": "the back door that afternoon",
+  "s_dutton_nospoke": "talking to Nora Pell",
+  "s_dutton_denny": "Denny Rusk",
+  "s_dutton_boots": "those work boots",
+  "s_dutton_heels": "the new heels",
+  "s_dutton_van": "the van",
+  "s_dutton_clip": "the damage to the van",
+  "s_dutton_fuse": "the fuse on the carpet",
+  "s_dutton_excuse": "the tape on that door",
+  "s_dutton_cracked": "the tape, the second time",
+  "s_dutton_alone": "Wednesday night, the second time",
+  "s_dutton_drive": "driving past the rink",
+  "s_dutton_behind": "the bank",
+  "s_dutton_told": "who mentioned the closet",
+  "s_dutton_admit": "the money, in the end"
+ },
+ "basic": {
+  "nora": {
+   "q": "Would you tell the jury your name, and why you're here?",
+   "a": "\"Nora Pell. I'm the night manager at the Starlite Roller Rink.\" She looks at the jury. \"On March seventh a man came in from the back hall with a gun, and he took the money.\"",
+   "pin": "Who else was in the office with you that night?",
+   "firm": "\"Nobody. I'd sent everybody home.\"",
+   "gives": [
+    "s_nora_robbery"
+   ]
+  },
+  "denny": {
+   "q": "Would you tell the jury your name, and what you do at the rink?",
+   "a": "\"Dennis Rusk. Denny. I fix the skates, and I do the floors.\" He folds himself up a little smaller in the chair.",
+   "gives": [],
+   "pin": "Were you working on the night of March seventh?",
+   "firm": "\"Yes. I closed up with Mrs. Pell.\""
+  },
+  "dutton": {
+   "q": "Mr. Dutton, what's your business with the Starlite?",
+   "a": "\"I put the games in. Pinball, video, the claw with the bears.\" He smiles at the jury, and two of them smile back. \"Eleven years.\"",
+   "gives": [],
+   "pin": "How often are you in the building?",
+   "firm": "\"Wednesdays. You could set your watch by it.\""
+  },
+  "lab": {
+   "q": "Would you tell the jury your name and occupation?",
+   "a": "\"Dr. Lena Voss. I'm the director of the county crime laboratory.\"",
+   "gives": [],
+   "pin": "And you did the work in this case yourself?",
+   "firm": "\"Every test. My initials are on the envelopes.\""
+  },
+  "detective": {
+   "q": "Detective, how did you come to be on this case?",
+   "a": "\"We got the call that morning, and we were at the rink before they'd swept up. We photographed the place, and we talked to everybody who was there.\"",
+   "gives": [],
+   "pin": "And you've brought your notes with you?",
+   "firm": "\"They're right here.\""
+  }
+ },
+ "look": {
+  "nora": "She keeps her coat buttoned to the neck and her purse in her lap.",
+  "denny": "He is too tall for the witness chair.",
+  "dutton": "He nods to the bailiff like an old friend.",
+  "lab": "She lines up two folders on the rail.",
+  "tolliver": "He has worn the lodge's green blazer.",
+  "moss": "He has brought a folding ruler, and nobody has asked him for it.",
+  "detective": "The notebook is already open."
+ },
+ "unsure": {
+  "s_nora_tall": "\"Six foot. More.\" Then she stops. \"I was on my knees. I couldn't swear to the inches.\"",
+  "s_nora_door": "\"I heard it shut.\" You wait. \"No,\" she says. \"I never got up and tried it.\"",
+  "s_nora_denny": "\"No.\" She looks at the table. \"I said he came to mind. I wish I hadn't said it.\"",
+  "s_denny_calvan": "\"Mostly.\" He thinks about it. \"I'm not always out there. I couldn't say every time.\"",
+  "s_dutton_denny": "\"Well. No.\" He shrugs at the jury. \"I know he's got a key. That's all I know for sure.\""
+ },
+ "changes": [
+  {
+   "id": "nora_threat",
+   "who": "nora",
+   "cause": "threat",
+   "cards": [
+    "s_nora_untested",
+    "s_nora_knew",
+    "s_nora_straight",
+    "s_nora_squeak"
+   ],
+   "text": "\"I've already told your people everything.\" Her jaw is set. \"They weren't very nice about it.\"",
+   "held": "\"Yes. I said that. It's true.\" She says it to the jury and not to you.",
+   "why": "A detective threatened her"
+  },
+  {
+   "id": "denny_threat",
+   "who": "denny",
+   "cause": "threat",
+   "cards": [
+    "s_denny_van",
+    "s_denny_heard",
+    "s_denny_stayed"
+   ],
+   "text": "\"I don't know. I don't remember.\" He looks at the detectives' bench.",
+   "held": "He reads it for a long time. \"Yes. That's what I said. That's what I saw.\"",
+   "why": "A detective threatened him"
+  },
+  {
+   "id": "denny_van",
+   "who": "denny",
+   "cause": "unready",
+   "cards": [
+    "s_denny_van"
+   ],
+   "text": "\"There was a car. A truck, maybe. It was light. Or the light was on it.\"",
+   "held": "\"A van,\" he says. \"I said a van. It was a van.\"",
+   "why": "Nobody had prepared him for that question"
+  },
+  {
+   "id": "nora_time",
+   "who": "nora",
+   "cause": "unready",
+   "cards": [
+    "s_nora_straight"
+   ],
+   "text": "\"He went over by the desk, I think. Then the cabinet.\" She frowns. \"It went so fast.\"",
+   "held": "\"The bottom drawer. He went right to it. I'd forgotten I told them that.\"",
+   "why": "Nobody had prepared her for that question"
+  }
+ ],
+ "weak": {
+  "nora": [
+   {
+    "with": [
+     "s_nora_tall",
+     "s_nora_kneeling"
+    ],
+    "blunts": [
+     "height",
+     "face"
+    ],
+    "text": "\"I said he was a big man. I was on my knees, looking up at a gun. Anybody would be a big man.\"",
+    "why": "The jury heard it from her first"
+   },
+   {
+    "with": [
+     "s_nora_untested",
+     "s_nora_door"
+    ],
+    "blunts": [
+     "handle"
+    ],
+    "text": "\"I told the first officer I'd tried that door. I hadn't. I was ashamed of it.\"",
+    "why": "The jury heard it from her first"
+   },
+   {
+    "with": [
+     "s_nora_denny"
+    ],
+    "blunts": [
+     "thought"
+    ],
+    "text": "\"I thought of Denny because he's tall. That's all it was. I was wrong to say it.\"",
+    "why": "The jury heard it from her first"
+   }
+  ],
+  "denny": [
+   {
+    "with": [
+     "s_denny_home",
+     "s_denny_address",
+     "s_denny_notthere",
+     "i_sleep",
+     "r_denny_evict"
+    ],
+    "blunts": [
+     "lied",
+     "slept"
+    ],
+    "text": "\"I lied to them at first. I didn't want Mrs. Pell to know I was sleeping there. I didn't have anywhere.\" Somebody in the jury box breathes out.",
+    "why": "The jury heard it from him first"
+   }
+  ],
+  "dutton": [
+   {
+    "with": [
+     "r_dutton_debt",
+     "s_dutton_behind"
+    ],
+    "blunts": [
+     "debt"
+    ],
+    "text": "\"Sure, I'm behind with the bank. Anybody in games is behind.\"",
+    "why": "The jury heard it from him first"
+   },
+   {
+    "with": [
+     "s_dutton_closet",
+     "s_dutton_told",
+     "s_nora_notseen"
+    ],
+    "blunts": [
+     "closet"
+    ],
+    "text": "\"Somebody told me about the closet. I don't recall who.\" It doesn't help much.",
+    "why": "The jury heard it from him first"
+   }
+  ],
+  "detective": [
+   {
+    "with": [
+     "i_tape",
+     "i_shoe",
+     "i_glove",
+     "i_bottle"
+    ],
+    "blunts": [
+     "police:photo"
+    ],
+    "text": "\"There were things we didn't collect. We decided what mattered, and we could have decided wrong.\"",
+    "why": "The jury heard it from your own detective"
+   }
+  ],
+  "lab": [
+   {
+    "with": [
+     "i_tape"
+    ],
+    "blunts": [
+     "when"
+    ],
+    "text": "\"A fingerprint doesn't have a date on it. I can tell you whose. I can't tell you when.\"",
+    "why": "The jury heard it from your own expert"
+   },
+   {
+    "with": [
+     "i_shoe"
+    ],
+    "blunts": [
+     "nine"
+    ],
+    "text": "\"Size nine is common. The new heel on the old sole is less so.\"",
+    "why": "The jury heard it from your own expert"
+   }
+  ]
+ },
+ "claims": {
+  "x_face": {
+   "part": "crime",
+   "worth": 2,
+   "title": "Nobody saw a face",
+   "text": "The robber wore a ski mask. Nobody saw a face.",
+   "short": "nobody saw a face",
+   "close": "Nobody saw a face. Not Nora Pell, not anybody. You're being asked to put one under that mask yourselves."
+  },
+  "x_tall": {
+   "part": "crime",
+   "worth": 2,
+   "title": "A big man",
+   "text": "Nora Pell told the police the robber was over six foot. Cal Dutton is five foot nine.",
+   "short": "the robber was over six foot",
+   "like": "s_nora_tall",
+   "close": "Six foot or more, she told the police. That was the morning after, when it was fresh. Cal Dutton is five foot nine, and he always has been."
+  },
+  "x_kid": {
+   "part": "in",
+   "worth": 2,
+   "title": "Who else had a way in",
+   "text": "Denny Rusk had keys to every door, and he was in the building that night.",
+   "short": "somebody else had the keys",
+   "close": "One man had keys to every door in that building, and he was inside it that night. It wasn't my client."
+  },
+  "x_dark": {
+   "part": "away",
+   "worth": 2,
+   "title": "A light van, in the dark",
+   "text": "Nobody saw a plate, or a driver.",
+   "short": "nobody saw who was driving",
+   "close": "A light-colored van, in the dark. No plate, and no driver. Count the white vans on your way home."
+  },
+  "x_liar": {
+   "part": "away",
+   "worth": 2,
+   "title": "Denny Rusk lied first",
+   "text": "The first thing Denny Rusk told the police about that night wasn't true.",
+   "short": "their witness lied to the police",
+   "close": "The first thing their witness told the police about that night wasn't true. He said so himself, right there."
+  },
+  "x_when": {
+   "part": "in",
+   "worth": 2,
+   "title": "A print with no date",
+   "text": "The lab can't say when the tape was touched.",
+   "short": "the print could be from any Wednesday",
+   "close": "Yes, he touched that tape. The laboratory can't tell you when, because nobody can."
+  },
+  "x_nine": {
+   "part": "in",
+   "worth": 1,
+   "title": "A common size",
+   "text": "A great many men wear a nine.",
+   "short": "a great many men wear a nine",
+   "close": "They brought you a size nine shoe. Some of you are wearing one."
+  },
+  "x_handle": {
+   "part": "in",
+   "worth": 1,
+   "title": "Nobody checked the door",
+   "text": "Nora Pell told an officer she had tried the back door. She hadn't.",
+   "short": "nobody checked that door",
+   "close": "An officer was told that back door had been checked. It hadn't been. What else did they write down without checking?"
+  },
+  "x_empty": {
+   "part": "after",
+   "worth": 2,
+   "title": "Nothing was found on him",
+   "text": "The police never found the bag, the gun or the mask.",
+   "short": "the money was never found",
+   "close": "No bag, no gun, no mask. They looked, and they came back with nothing."
+  },
+  "x_debtor": {
+   "part": "why",
+   "worth": 2,
+   "title": "Somebody else needed money",
+   "text": "Cal Dutton was a week from losing every machine he owned.",
+   "short": "another man was desperate",
+   "close": "There was a man a week away from losing everything he owned. He isn't the one sitting at my table."
+  },
+  "x_knew": {
+   "part": "after",
+   "worth": 2,
+   "title": "Somebody else knew too much",
+   "text": "Cal Dutton knew about the closet, and nobody had told him.",
+   "short": "another man knew too much",
+   "close": "Somebody else knew about that closet before anybody had told him. You heard who."
+  },
+  "x_shoe": {
+   "part": "in",
+   "worth": 3,
+   "title": "A size nine print",
+   "text": "The print in the wax was a nine. Denny Rusk wears a thirteen.",
+   "short": "the shoe print doesn't fit",
+   "like": "i_shoe",
+   "close": "The print in that wax is a nine. My client wears a thirteen. That isn't an argument. It's a foot."
+  },
+  "x_tape": {
+   "part": "in",
+   "worth": 3,
+   "title": "Somebody taped that door",
+   "text": "The latch was taped open. Denny Rusk had a key.",
+   "short": "a man with a key doesn't need tape",
+   "like": "i_tape",
+   "close": "Why would a man with a key put tape on the door? I've asked that question all day, and I haven't heard an answer."
+  },
+  "x_lamp": {
+   "part": "away",
+   "worth": 2,
+   "title": "Broken lamp in the lot",
+   "text": "A van broke its lamp behind the rink. Denny Rusk doesn't own a car.",
+   "short": "somebody drove away, and he can't have",
+   "like": "i_shards",
+   "close": "Somebody broke a lamp driving out of that lot. Denny Rusk doesn't own a car."
+  },
+  "x_wages": {
+   "part": "why",
+   "worth": 2,
+   "title": "An ordinary pay envelope",
+   "text": "Denny Rusk was paid in cash, in an envelope, every Friday.",
+   "short": "that money was his pay",
+   "like": "pay",
+   "close": "She paid him in cash, in an envelope, every Friday. That's what they found. His pay."
+  },
+  "x_wrong": {
+   "part": "after",
+   "worth": 3,
+   "title": "A confession with the wrong facts",
+   "text": "Denny Rusk got the bag, the door and the room wrong.",
+   "short": "he got it all wrong when he confessed",
+   "like": "s_denny_wrong",
+   "close": "He got the bag wrong. He got the door wrong. He got the room wrong. A man who had been there would have gotten one of them right."
+  },
+  "x_dutton_tape": {
+   "part": "in",
+   "worth": 3,
+   "title": "The tape was for the cans",
+   "text": "I tape that latch every Wednesday. I've got two cans of quarters, forty pounds each, and no free hand. That week I forgot to pull it off.",
+   "short": "he tapes that door every week",
+   "ask": "Tell the jury about the tape.",
+   "told": [
+    "s_dutton_excuse",
+    "s_dutton_cracked"
+   ],
+   "breaks": {
+    "cards": [
+     "s_dutton_gone"
+    ],
+    "text": "He starts to answer, and stops. \"They caught me off guard. I said I never touched it. I shouldn't have said it like that.\""
+   },
+   "counter": [
+    "s_denny_door",
+    "s_dutton_heels",
+    "w_boots"
+   ],
+   "outs": [
+    [
+     "You put that tape on yourself, with your own hands?",
+     "\"With my own hands. That's why my thumb's on it.\""
+    ],
+    [
+     "And you left it there, and told nobody?",
+     "\"I forgot. I forget things.\""
+    ]
+   ],
+   "slip": "\"That was about the lock. I never touched the lock. Tape's not a lock.\"",
+   "open": [
+    "Why didn't you just prop it open?",
+    "\"With what? My good looks?\" The jury laughs.",
+    []
+   ],
+   "lead": "You tape that door every single week, for your cans, don't you?",
+   "recall": "you tape that door every week, for your cans",
+   "close": "He tapes that door so he can carry eighty pounds of quarters through it. He told you so himself, and he didn't have to."
+  },
+  "x_dutton_door": {
+   "part": "in",
+   "worth": 2,
+   "title": "He pulled the door shut",
+   "text": "I went out the back at four-thirty and pulled that door shut behind me. I never touched the lock.",
+   "short": "he shut that door behind him",
+   "ask": "How did you leave that Wednesday?",
+   "told": [
+    "s_dutton_gone"
+   ],
+   "breaks": {
+    "cards": [
+     "i_tape",
+     "s_dutton_excuse",
+     "s_dutton_cracked"
+    ],
+    "text": "He looks at the strip of tape in its little bag. \"I tape it for the cans,\" he says. \"I didn't think it mattered.\""
+   },
+   "counter": [
+    "s_nora_untested"
+   ],
+   "outs": [
+    [
+     "You pulled it shut. You heard it lock?",
+     "\"I heard it shut. It's a door.\""
+    ],
+    [
+     "And nobody touched that latch but you?",
+     "\"How would I know?\""
+    ]
+   ],
+   "slip": "\"It shut. If something was stuck in it, I didn't see.\"",
+   "open": [
+    "Who else uses that door?",
+    "\"Nobody. Me, and the kid with the trash.\"",
+    [
+     "s_denny_door"
+    ]
+   ],
+   "lead": "And you pulled that door shut behind you, didn't you?",
+   "recall": "you pulled that door shut and never touched the lock",
+   "close": "He went out at four-thirty and pulled the door shut behind him. That was seven hours before anybody was robbed."
+  },
+  "x_dutton_home": {
+   "part": "crime",
+   "worth": 2,
+   "title": "Home, by himself",
+   "text": "I was home that night, by myself. I can't prove it. You ever try to prove you were watching television?",
+   "short": "he was home that night",
+   "ask": "Where were you that Wednesday night?",
+   "told": [
+    "s_dutton_alone"
+   ],
+   "breaks": {
+    "cards": [
+     "s_dutton_lodge",
+     "s_dutton_cards",
+     "s_dutton_drive"
+    ],
+    "text": "\"I told them that first, yeah.\" He tugs at his collar. \"I had my weeks mixed up.\" Nobody in the box is smiling now."
+   },
+   "counter": [
+    "s_denny_van",
+    "w_van"
+   ],
+   "outs": [
+    [
+     "Home all night? You never went out?",
+     "\"All night.\""
+    ],
+    [
+     "And that's the only thing you've ever told anybody about that night?",
+     "\"It's what happened.\""
+    ]
+   ],
+   "slip": "\"Home by nine, say. I might have gone out for a paper.\"",
+   "open": [
+    "What was on television?",
+    "\"Hill Street Blues.\" He shrugs. \"That's Thursdays, isn't it. Something with cops.\"",
+    []
+   ],
+   "lead": "You were home that night, watching television, weren't you?",
+   "recall": "you were at home all night, by yourself",
+   "close": "He was home by himself. Most of us are, most nights. It's a hard thing to prove, and it isn't a crime."
+  },
+  "x_dutton_lodge": {
+   "part": "crime",
+   "worth": 3,
+   "title": "Cards at the lodge",
+   "text": "I was at the Tamiami Lodge from eight till midnight. I lost forty dollars.",
+   "short": "he was playing cards",
+   "ask": "Where were you that Wednesday night?",
+   "told": [
+    "s_dutton_lodge"
+   ],
+   "breaks": {
+    "cards": [
+     "r_lodge",
+     "s_dutton_alone"
+    ],
+    "text": "He reads the page twice. \"Termites,\" he says. \"Then it was the week before.\" The room is very quiet."
+   },
+   "counter": [
+    "s_denny_van"
+   ],
+   "outs": [
+    [
+     "Wednesday, March seventh. You're certain?",
+     "\"Wednesday's cards.\""
+    ],
+    [
+     "Eight till midnight, and you never left the table?",
+     "\"I went to the john. Is that a crime?\""
+    ]
+   ],
+   "slip": "\"Wednesdays, mostly. They run together.\"",
+   "open": [
+    "Who else was at the table?",
+    "\"The regulars. Ray would know. Ask Ray.\"",
+    []
+   ],
+   "lead": "You were at the lodge that night, playing cards, weren't you?",
+   "recall": "you were playing cards at the Tamiami Lodge",
+   "close": "He was at a card table that night, losing forty dollars. He told you when he sat down and when he got up."
+  },
+  "x_dutton_money": {
+   "part": "why",
+   "worth": 2,
+   "title": "Behind, like everybody else",
+   "text": "Sure, I'm behind with the bank. I've been behind before. I never robbed anybody over it.",
+   "short": "he'd been behind before",
+   "ask": "The State says you were desperate. Were you?",
+   "told": [
+    "s_dutton_behind"
+   ],
+   "breaks": {
+    "cards": [
+     "s_dutton_fine"
+    ],
+    "text": "\"I said I didn't owe anybody.\" He laughs, at the wrong moment for it. \"What was I going to say?\""
+   },
+   "counter": [
+    "s_nora_out",
+    "p_dutton_wedding"
+   ],
+   "outs": [
+    [
+     "Three payments behind. That's right, isn't it?",
+     "\"Three. Yeah.\""
+    ],
+    [
+     "And the bank was coming that next week?",
+     "\"They were always coming next week.\""
+    ]
+   ],
+   "slip": "\"I said business was fine. Business is one thing, the bank's another.\"",
+   "open": [
+    "How were you going to pay for the wedding?",
+    "\"I'd have found it.\" He looks at his daughter, in the second row. \"I always find it.\"",
+    [
+     "p_dutton_wedding"
+    ]
+   ],
+   "lead": "You'd been behind with the bank before, and you'd never robbed anybody over it, had you?",
+   "recall": "you'd been behind with the bank before, and it was nothing new",
+   "close": "He was behind with the bank. He'd been behind before, and he never robbed anybody over it."
+  },
+  "x_dutton_fine": {
+   "part": "why",
+   "worth": 2,
+   "title": "Nothing wrong with business",
+   "text": "Business is fine. It goes up and it goes down. I had no reason in the world.",
+   "short": "he had no reason to",
+   "ask": "Did you need money, Mr. Dutton?",
+   "told": [
+    "s_dutton_fine"
+   ],
+   "breaks": {
+    "cards": [
+     "r_dutton_debt",
+     "s_dutton_behind"
+    ],
+    "text": "\"Three payments,\" he says at last. \"All right. I was three payments behind.\" His daughter looks at the floor."
+   },
+   "counter": [
+    "s_nora_out",
+    "p_dutton_wedding"
+   ],
+   "outs": [
+    [
+     "You don't owe anybody a dime?",
+     "\"Not a dime I'm worried about.\""
+    ],
+    [
+     "No bank, no notes, nothing coming due?",
+     "\"Everybody's got a bank.\""
+    ]
+   ],
+   "slip": "\"Fine's a word. I've had better years.\"",
+   "open": [
+    "How many of your machines are still at the Starlite?",
+    "\"Till the end of the month. The owner wants them out.\"",
+    [
+     "s_nora_out"
+    ]
+   ],
+   "lead": "You had no reason in the world to rob anybody, did you?",
+   "recall": "business was fine, and you had no reason to do this",
+   "close": "He told you he had no reason to do this. You'd have to believe he did it for nothing."
+  },
+  "x_dutton_van": {
+   "part": "away",
+   "worth": 2,
+   "title": "He parks there every week",
+   "text": "I park back there every Wednesday. That van's hit everything in Dade County, including that dumpster.",
+   "short": "his van was there every week",
+   "ask": "What about the damage to your van?",
+   "told": [],
+   "breaks": {
+    "cards": [
+     "s_dutton_clip",
+     "w_lamp",
+     "s_dutton_heard"
+    ],
+    "text": "\"I said a parking lot. I said somebody clipped me.\" He opens his hands. \"It's a van. Things hit it.\""
+   },
+   "counter": [
+    "s_denny_van"
+   ],
+   "outs": [
+    [
+     "So that's your lamp on the ground out there?",
+     "\"Could be mine. Could be from any time.\""
+    ],
+    [
+     "And you never mentioned hitting that dumpster to anybody?",
+     "\"Who'd I tell? The dumpster?\""
+    ]
+   ],
+   "slip": "\"Clipped, scraped, whatever I said. It's an old van.\"",
+   "open": [
+    "When did you last park there?",
+    "\"That Wednesday. In the afternoon.\"",
+    []
+   ],
+   "lead": "That van's been hitting things in that lot for eleven years, hasn't it?",
+   "recall": "your van is always getting knocked around in that lot",
+   "close": "That van has parked behind that rink every Wednesday for eleven years. Of course there's a piece of it back there."
+  },
+  "x_dutton_closet": {
+   "part": "after",
+   "worth": 2,
+   "title": "Somebody told him",
+   "text": "I heard about the closet from somebody. The kid, I guess. The whole street was talking about it.",
+   "short": "everybody was talking about it",
+   "ask": "How did you know about the supply closet?",
+   "told": [
+    "s_dutton_told"
+   ],
+   "breaks": {
+    "cards": [
+     "s_dutton_heard"
+    ],
+    "text": "\"I must have got that wrong. It must have been somebody else.\" He looks at his lawyer, and his lawyer is reading something."
+   },
+   "counter": [
+    "s_nora_notseen"
+   ],
+   "outs": [
+    [
+     "So it was Denny Rusk who told you?",
+     "\"I guess it was the kid.\""
+    ],
+    [
+     "And not Nora Pell, and not the police?",
+     "\"I never talked to Nora.\""
+    ]
+   ],
+   "slip": "\"The radio, the kid, somebody. You hear things.\"",
+   "open": [
+    "When did you talk to Denny Rusk?",
+    "\"I don't know. That week. Around.\"",
+    []
+   ],
+   "lead": "The whole street was talking about that closet, wasn't it?",
+   "recall": "somebody told you about the closet",
+   "close": "The whole street was talking about that robbery. They want you to convict a man for listening."
+  },
+  "x_dutton_planted": {
+   "part": "after",
+   "worth": 3,
+   "title": "He never saw that bag",
+   "text": "I never saw that bag till your people pulled it out. The kid's been in my shop. He helped me move two machines in January.",
+   "short": "anybody could have put it there",
+   "ask": "What about the bag the police found?",
+   "told": [],
+   "breaks": {
+    "cards": [
+     "w_van",
+     "w_boots",
+     "w_lamp"
+    ],
+    "text": "He opens his mouth, and closes it. \"I can't explain that,\" he says. He looks along the jury box, one face at a time."
+   },
+   "counter": [
+    "w_gun",
+    "i_shoe"
+   ],
+   "outs": [
+    [
+     "It's your shop. Who has the key?",
+     "\"Me. Just me. The back doesn't lock so good.\""
+    ],
+    [
+     "And you never looked under your own machines?",
+     "\"Not since January.\""
+    ]
+   ],
+   "slip": "\"People come and go. It's a warehouse.\"",
+   "open": [
+    "Who else has been in there since January?",
+    "\"Customers. The kid. My daughter.\"",
+    []
+   ],
+   "lead": "Anybody could have walked in and put that bag there, couldn't they?",
+   "recall": "you'd never seen that bank bag before",
+   "close": "He never saw that bag until a policeman held it up. Ask yourselves who else had been in that shop."
+  },
+  "x_dutton_loan": {
+   "part": "crime",
+   "worth": 3,
+   "gun": true,
+   "title": "He says there was no gun",
+   "text": "I took the money. I'm not proud of it. I was going to put it back after June. I never pointed a gun at Nora Pell in my life.",
+   "short": "he took it, and there was no gun",
+   "ask": "Tell the jury what you did.",
+   "told": [],
+   "breaks": {
+    "cards": [
+     "w_gun",
+     "s_dutton_admit"
+    ],
+    "text": "He shuts his eyes. \"It wasn't loaded,\" he says. \"I told them that. It wasn't loaded.\""
+   },
+   "counter": [
+    "s_nora_kneeling"
+   ],
+   "outs": [
+    [
+     "You were in that office, in a ski mask?",
+     "\"I didn't want her to know me. I've known her eleven years.\""
+    ],
+    [
+     "And she opened that drawer because you asked nicely?",
+     "\"She was scared. I know she was scared.\""
+    ]
+   ],
+   "slip": "\"I had something in my hand. It was dark. She saw what she saw.\"",
+   "open": [
+    "What did you have in your hand?",
+    "\"A flashlight,\" he says.",
+    []
+   ],
+   "lead": "You never pointed a gun at anybody, did you, Cal?",
+   "recall": "you never pointed a gun at Nora Pell",
+   "close": "He told you what he did. He sat in that chair and said it out loud. And he told you there wasn't any gun."
+  },
+  "x_dutton_sorry": {
+   "part": "why",
+   "worth": 2,
+   "title": "He meant to put it back",
+   "text": "My girl's getting married. The bank wouldn't give me a week. I'd swapped bills out of that drawer for years, and I thought, it's a loan.",
+   "short": "he meant to pay it back",
+   "ask": "Why did you do it, Cal?",
+   "told": [
+    "s_dutton_admit"
+   ],
+   "breaks": {
+    "cards": [
+     "s_dutton_denny",
+     "s_dutton_denny"
+    ],
+    "text": "\"They asked me about the kid. I only said he had a key.\" Nobody helps him. \"I should have kept my mouth shut,\" he says."
+   },
+   "counter": [
+    "s_dutton_fine"
+   ],
+   "outs": [
+    [
+     "Did you tell anybody it was a loan?",
+     "\"Who would I tell?\""
+    ],
+    [
+     "Did you leave a note?",
+     "\"No.\""
+    ]
+   ],
+   "slip": "\"I'd have called her. I was going to call her.\"",
+   "open": [
+    "How much did you put back?",
+    "\"I didn't get the chance.\"",
+    []
+   ],
+   "lead": "You always meant to pay it back, didn't you?",
+   "recall": "you were only borrowing that money",
+   "close": "It was a stupid, desperate thing, and he meant to put it back. You can be ashamed of him and still not call it armed robbery."
+  },
+  "x_tolliver_seen": {
+   "part": "crime",
+   "worth": 2,
+   "title": "The steward saw him",
+   "text": "Cal plays most Wednesdays. I'd have seen him that week. I'm nearly sure of it.",
+   "short": "the lodge steward saw him",
+   "ask": "Was Calvin Dutton at your lodge that night?",
+   "told": [],
+   "breaks": {
+    "cards": [
+     "r_lodge",
+     "s_dutton_alone"
+    ],
+    "text": "He puts his glasses on and reads it. \"The termites. That was that week.\" He turns around. \"I'm sorry, Cal. We weren't open.\""
+   },
+   "counter": [],
+   "outs": [
+    [
+     "That week. The week of March seventh?",
+     "\"The first Wednesday of the month. That's what that is.\""
+    ],
+    [
+     "You're nearly sure. Did you write it down anywhere?",
+     "\"I don't need to write it down.\""
+    ]
+   ],
+   "slip": "\"Most Wednesdays, I said. I'm not his mother.\"",
+   "open": [
+    "What do you remember about that night?",
+    "\"It was a Wednesday,\" he says, and gets a little red.",
+    []
+   ],
+   "lead": "You saw Calvin Dutton at your lodge that night, didn't you?",
+   "recall": "you'd have seen Cal Dutton at the lodge that week",
+   "close": "The steward knows who comes through that door. He remembers Cal Dutton."
+  },
+  "x_tolliver_good": {
+   "part": "why",
+   "worth": 2,
+   "title": "He could have asked a friend",
+   "text": "Cal Dutton could have had five hundred dollars off me any day of the week. He knew that. He never asked.",
+   "short": "he had friends he could ask",
+   "ask": "Did he ever come to you for money, that spring?",
+   "told": [],
+   "breaks": {
+    "cards": [
+     "r_dutton_debt",
+     "s_dutton_behind"
+    ],
+    "text": "\"Three payments? On fourteen machines?\" It takes him a moment. \"He never said a word to me.\""
+   },
+   "counter": [
+    "s_nora_out"
+   ],
+   "outs": [
+    [
+     "So if he were in trouble, he'd have told you?",
+     "\"I've known him twenty years. He'd tell me.\""
+    ],
+    [
+     "Five hundred dollars. That's the most you'd lend?",
+     "\"It's what I've got.\""
+    ]
+   ],
+   "slip": "\"A man doesn't always say. That's pride.\"",
+   "open": [
+    "What's he like at cards?",
+    "\"Loses. Pays up. Laughs about it.\"",
+    []
+   ],
+   "lead": "He had friends who'd have lent him the money, didn't he?",
+   "recall": "Cal Dutton could have come to you for money",
+   "close": "All he had to do was ask a friend. You met the friend."
+  },
+  "x_denny_key": {
+   "part": "in",
+   "worth": 2,
+   "title": "He has a key",
+   "text": "I've got keys to all of it. Mrs. Pell gave them to me. I don't have to sneak in anywhere.",
+   "short": "he didn't need to break in",
+   "ask": "How do you get into the rink, Denny?",
+   "told": [
+    "s_denny_key"
+   ],
+   "breaks": {
+    "cards": [
+     "s_nora_early"
+    ],
+    "text": "\"I got there before everybody because I was sleeping there,\" he says. \"I didn't want anybody to see me.\" Then he hears it himself."
+   },
+   "counter": [
+    "s_nora_keys"
+   ],
+   "outs": [
+    [
+     "Front, back and the office?",
+     "\"Front, back and the repair room. Not the office.\""
+    ],
+    [
+     "And nobody else who works nights has them?",
+     "\"Just me and Mrs. Pell.\""
+    ]
+   ],
+   "slip": "\"I use the front. I mostly use the front.\"",
+   "open": [
+    "Did you have them on you that night?",
+    "\"I always have them on me.\"",
+    [
+     "s_denny_key"
+    ]
+   ],
+   "lead": "You didn't need to break in anywhere, did you, Denny?",
+   "recall": "you had your own keys, and no need to sneak in",
+   "close": "He had a key. He didn't need to creep in through the back of a building he could walk into."
+  },
+  "x_denny_stayed": {
+   "part": "crime",
+   "worth": 2,
+   "title": "He was in the next room",
+   "text": "I was in the repair room. I heard a man, and I heard her. I didn't move. I should have moved.",
+   "short": "he was hiding in the next room",
+   "ask": "Where were you when it happened?",
+   "told": [
+    "s_denny_stayed"
+   ],
+   "breaks": {
+    "cards": [
+     "s_denny_home",
+     "s_denny_notthere",
+     "s_denny_address"
+    ],
+    "text": "\"That's what I told them first.\" His voice has almost gone. \"I said I wasn't there. I was scared.\""
+   },
+   "counter": [
+    "i_sleep",
+    "s_nora_closing"
+   ],
+   "outs": [
+    [
+     "Alone in there, the whole time?",
+     "\"Yes. By myself.\""
+    ],
+    [
+     "And nobody can tell this jury they saw you in that room?",
+     "\"No. Nobody knew.\""
+    ]
+   ],
+   "slip": "\"I didn't say it right. I was there. I just wasn't there.\"",
+   "open": [
+    "Why didn't you help her?",
+    "He can't answer. He tries twice. An older juror looks away.",
+    [
+     "s_denny_heard"
+    ]
+   ],
+   "lead": "You were hiding in the next room, weren't you?",
+   "recall": "you were in the repair room the whole time",
+   "close": "He was on the other side of that wall, and he was too frightened to move. He'll carry that for a long time. It still doesn't make him the robber."
+  },
+  "x_denny_van": {
+   "part": "away",
+   "worth": 3,
+   "title": "He saw a van",
+   "text": "I saw a van go out of the lot. Light color, no headlights. It hit the dumpster.",
+   "short": "somebody drove away",
+   "ask": "Did you see anything out the window?",
+   "told": [
+    "s_denny_van"
+   ],
+   "breaks": {
+    "cards": [
+     "s_denny_home",
+     "s_denny_notthere"
+    ],
+    "text": "\"I told them I wasn't there,\" he says. \"I know I did. I was scared of getting her in trouble, and me.\""
+   },
+   "counter": [
+    "i_tires"
+   ],
+   "outs": [
+    [
+     "You saw no plate, and no driver?",
+     "\"No. Just the van.\""
+    ],
+    [
+     "And when did you first tell anybody?",
+     "\"Not right away.\""
+    ]
+   ],
+   "slip": "\"I told them later. I did tell them.\"",
+   "open": [
+    "Whose van was it?",
+    "\"I don't know.\" He looks miserable. \"I'd only be guessing.\"",
+    []
+   ],
+   "like": "s_denny_van",
+   "lead": "You saw the real robber drive away, didn't you?",
+   "recall": "you saw a van leave with no headlights",
+   "close": "He saw a van go, with its lights off. Somebody was driving it, and it wasn't him."
+  },
+  "x_denny_pay": {
+   "part": "why",
+   "worth": 2,
+   "title": "It was his pay",
+   "text": "That's two weeks' pay. I don't have a bank, so I put it in the skate.",
+   "short": "that money was his pay",
+   "ask": "What was that money in the skate?",
+   "told": [
+    "s_denny_pay"
+   ],
+   "breaks": {
+    "cards": [
+     "r_denny_evict",
+     "s_denny_noplace"
+    ],
+    "text": "\"I was saving it,\" he says. \"To get a place. Three hundred is what they want up front.\" He sees two jurors look at each other."
+   },
+   "counter": [],
+   "outs": [
+    [
+     "Three hundred and ten dollars. All of it wages?",
+     "\"Yes. All of it.\""
+    ],
+    [
+     "You told Mrs. Pell you kept it there?",
+     "\"No, sir.\""
+    ]
+   ],
+   "slip": "\"Two weeks, or a little more. I didn't count it out.\"",
+   "open": [
+    "Why hide it?",
+    "\"Things go missing,\" he says.",
+    []
+   ],
+   "like": "pay",
+   "lead": "That money was your pay, every dollar of it, wasn't it?",
+   "recall": "the money in that skate was your pay",
+   "close": "Two weeks' pay, in a skate, because he hasn't got a bank. That's their stolen money."
+  },
+  "x_denny_ashamed": {
+   "part": "after",
+   "worth": 2,
+   "title": "Why he didn't say",
+   "text": "I didn't tell them I was there because I didn't want Mrs. Pell to know I was sleeping in her building.",
+   "short": "he was ashamed, not guilty",
+   "ask": "Why didn't you tell the police at first?",
+   "told": [
+    "s_denny_noplace"
+   ],
+   "breaks": {
+    "cards": [
+     "s_denny_address"
+    ],
+    "text": "\"I used to live there. I didn't have another address to give them.\" He looks at his hands. \"I'd have said anything.\" A juror writes that down."
+   },
+   "counter": [
+    "r_denny_evict"
+   ],
+   "outs": [
+    [
+     "So you did hide something from the police?",
+     "\"Yes.\""
+    ],
+    [
+     "And from Mrs. Pell, who trusted you?",
+     "\"Yes.\""
+    ]
+   ],
+   "slip": "\"I just didn't say. That's not the same as lying. Is it?\"",
+   "open": [
+    "What else didn't you tell them?",
+    "\"Nothing. That was all of it.\"",
+    []
+   ],
+   "lead": "You weren't hiding a crime. You were ashamed, weren't you?",
+   "recall": "you kept quiet because you were ashamed",
+   "close": "He was ashamed of where he slept. That was the whole secret."
+  },
+  "x_denny_stop": {
+   "part": "after",
+   "worth": 3,
+   "title": "He said it so they'd stop",
+   "text": "I said I did it because they wouldn't stop asking. I didn't even know what color the bag was.",
+   "short": "he confessed so they'd stop",
+   "ask": "Denny, why did you say you did it?",
+   "told": [
+    "s_denny_wrong"
+   ],
+   "breaks": {
+    "cards": [
+     "s_denny_home",
+     "s_denny_address"
+    ],
+    "text": "\"I say things so people will leave me alone,\" he says. \"I always have.\" He nods, before he sees what he's said."
+   },
+   "counter": [],
+   "outs": [
+    [
+     "Nobody hit you? Nobody wrote it for you?",
+     "\"No. They just kept on.\""
+    ],
+    [
+     "Those were your own words?",
+     "\"They were just words.\""
+    ]
+   ],
+   "slip": "\"I don't know why I said it like that.\"",
+   "open": [
+    "What did they say to you?",
+    "\"That I'd go away for a long time. That it'd be easier.\"",
+    []
+   ],
+   "like": "s_denny_wrong",
+   "lead": "You only said it so they'd stop, didn't you?",
+   "recall": "you only confessed so they'd stop asking",
+   "close": "He said what they wanted so they'd stop asking. Then he stopped talking, and they went home happy."
+  },
+  "x_moss_size": {
+   "part": "in",
+   "worth": 2,
+   "title": "The special order",
+   "text": "I sent away to Boston for that boy's skates. Thirteen, double wide. He couldn't stand up in a nine.",
+   "short": "he couldn't stand up in a nine",
+   "ask": "Did you fit Dennis Rusk for skates?",
+   "told": [],
+   "breaks": {
+    "cards": [],
+    "text": ""
+   },
+   "counter": [],
+   "outs": [
+    [
+     "Skates, not boots. You never sold him boots?",
+     "\"No. Skates.\""
+    ],
+    [
+     "And you weren't at the rink on March seventh?",
+     "\"I was in Tampa.\""
+    ]
+   ],
+   "slip": "\"A foot's a foot,\" he says.",
+   "open": [
+    "Could he have squeezed into a nine?",
+    "He unfolds the ruler. It takes some time, and the jury watches every inch of it.",
+    [
+     "s_denny_size"
+    ]
+   ],
+   "like": "size",
+   "lead": "That boy couldn't stand up in a size nine, could he?",
+   "recall": "Denny Rusk couldn't stand up in a nine",
+   "close": "The man who ordered his skates told you. He couldn't stand up in a nine. You could look it up in Boston."
+  },
+  "x_moss_good": {
+   "part": "why",
+   "worth": 2,
+   "title": "His own money, for her skates",
+   "text": "That boy bought wheels from me for the rink's skates, out of his own pocket. Twice. Nobody asked him to.",
+   "short": "he spent his own money on that rink",
+   "ask": "What do you know about Dennis Rusk?",
+   "told": [],
+   "breaks": {
+    "cards": [
+     "r_denny_evict",
+     "s_denny_noplace"
+    ],
+    "text": "\"I didn't know he'd been put out.\" He folds the ruler. \"I'd have told him to keep his money.\""
+   },
+   "counter": [],
+   "outs": [
+    [
+     "Twice. How much was that?",
+     "\"Eleven dollars. Then nine.\""
+    ],
+    [
+     "You've known him how long?",
+     "\"Since the fall.\""
+    ]
+   ],
+   "slip": "\"I'm only telling you what he paid for.\"",
+   "open": [
+    "Did he ever say he was short of money?",
+    "\"He never said. You could see it.\"",
+    [
+     "s_denny_noplace"
+    ]
+   ],
+   "lead": "He's the kind who spends his own money on that rink, isn't he?",
+   "recall": "Denny Rusk spent his own money on that rink",
+   "close": "He bought wheels for her skates out of his own pocket. That's who they say put a gun on her."
+  },
+  "x_flash": {
+   "part": "crime",
+   "worth": 2,
+   "gun": true,
+   "title": "What kind of gun?",
+   "text": "Nora Pell couldn't say what kind of gun it was.",
+   "short": "nobody can say what was in his hand",
+   "like": "x_dutton_loan",
+   "close": "She couldn't tell you what kind of gun it was. The State is asking you to be surer than she is."
+  }
+ },
+ "defense": {
+  "dutton": {
+   "account": {
+    "true": false,
+    "text": "He tapes the door for his cans. He was nowhere near the rink that night. He thinks it was the kid."
+   },
+   "testify": {
+    "always": true
+   },
+   "versions": [
+    {
+     "id": "other",
+     "kind": "wrong_person",
+     "base": 4,
+     "if": {
+      "lacks": [
+       "s_dutton_admit"
+      ]
+     },
+     "minus": {
+      "w_bag": 1,
+      "w_gun": 1,
+      "w_van": 1
+     },
+     "plus": {
+      "s_nora_tall": 1,
+      "s_nora_denny": 1,
+      "s_nora_keys": 1,
+      "i_cash": 1
+     },
+     "line": "\"Cal Dutton walked into that rink every Wednesday for eleven years. That's why his name is on everything in it.\"",
+     "parts": {
+      "why": {
+       "say": "He owed money. So does half of Miami.",
+       "claims": [
+        {
+         "id": "x_dutton_money",
+         "if": {
+          "file": [
+           "r_dutton_debt",
+           "s_dutton_behind"
+          ]
+         }
+        },
+        {
+         "id": "x_dutton_fine"
+        }
+       ]
+      },
+      "in": {
+       "say": "There was an innocent reason for everything he touched. And he wasn't the only one with a way in.",
+       "claims": [
+        {
+         "id": "x_dutton_tape",
+         "if": {
+          "file": [
+           "i_tape",
+           "s_dutton_excuse",
+           "s_dutton_cracked"
+          ]
+         }
+        },
+        {
+         "id": "x_dutton_door"
+        }
+       ]
+      },
+      "crime": {
+       "say": "Nora Pell saw a man well over six foot. You can all see how tall Cal Dutton is.",
+       "claims": [
+        {
+         "id": "x_dutton_home",
+         "if": {
+          "file": [
+           "s_dutton_alone",
+           "r_lodge"
+          ]
+         }
+        },
+        {
+         "id": "x_dutton_lodge",
+         "if": {
+          "file": [
+           "s_dutton_lodge"
+          ]
+         }
+        },
+        {
+         "id": "x_dutton_home"
+        }
+       ]
+      },
+      "away": {
+       "say": "One boy says he saw a van, in the dark. Ask yourselves what he was doing there.",
+       "claims": [
+        {
+         "id": "x_dutton_van",
+         "if": {
+          "file": [
+           "i_shards",
+           "i_paint",
+           "w_van",
+           "w_lamp"
+          ]
+         }
+        }
+       ]
+      },
+      "after": {
+       "say": "He talked to the police without a lawyer. Does that sound like a man with something to hide?",
+       "claims": [
+        {
+         "id": "x_dutton_planted",
+         "if": {
+          "file": [
+           "w_bag"
+          ]
+         }
+        },
+        {
+         "id": "x_dutton_closet",
+         "if": {
+          "file": [
+           "s_dutton_closet"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "witnesses": [
+      {
+       "id": "tolliver",
+       "if": {
+        "file": [
+         "s_dutton_lodge"
+        ],
+        "lacks": [
+         "r_lodge",
+         "s_dutton_alone",
+         "s_dutton_drive"
+        ]
+       },
+       "claims": [
+        "x_tolliver_seen"
+       ],
+       "alibi": "The defense gives notice of an alibi. It says Cal Dutton was at the Tamiami Lodge."
+      },
+      {
+       "id": "tolliver",
+       "claims": [
+        "x_tolliver_good"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "loan",
+     "kind": "not_that_crime",
+     "base": 3,
+     "if": {
+      "file": [
+       "s_dutton_admit",
+       "w_gun"
+      ]
+     },
+     "plus": {
+      "s_dutton_admit": 5,
+      "w_bag": 2,
+      "w_gun": 1,
+      "w_van": 1
+     },
+     "minus": {},
+     "line": "\"Cal Dutton took that money. I'm telling you so now, because it's true. What the State has charged is something else.\"",
+     "parts": {
+      "why": {
+       "say": "He had a bank on his back and a daughter's wedding in June. He called it a loan, and he meant it.",
+       "claims": [
+        {
+         "id": "x_dutton_sorry"
+        }
+       ]
+      },
+      "in": {
+       "say": "He came in the way he always did. He hurt nothing and broke nothing.",
+       "claims": []
+      },
+      "crime": {
+       "say": "There was no robbery at gunpoint. There was a foolish man and a frightened woman.",
+       "claims": [
+        {
+         "id": "x_dutton_loan"
+        }
+       ]
+      },
+      "away": {
+       "say": "He drove off with his lights out, like a man already ashamed of himself.",
+       "claims": []
+      },
+      "after": {
+       "say": "He would have put it back.",
+       "claims": []
+      }
+     },
+     "witnesses": [
+      {
+       "id": "tolliver",
+       "claims": [
+        "x_tolliver_good"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "unproven",
+     "kind": "not_proven",
+     "base": 1,
+     "police": 2,
+     "if": {
+      "lacks": [
+       "s_dutton_admit"
+      ]
+     },
+     "plus": {},
+     "minus": {
+      "w_bag": 2
+     },
+     "line": "\"You're going to hear how this was investigated. When you've heard it, ask yourselves if you'd want it done to you.\"",
+     "parts": {
+      "why": {
+       "say": "They needed a reason, so they went and found one.",
+       "claims": [
+        {
+         "id": "x_dutton_money",
+         "if": {
+          "file": [
+           "r_dutton_debt",
+           "s_dutton_behind"
+          ]
+         }
+        },
+        {
+         "id": "x_dutton_fine"
+        }
+       ]
+      },
+      "in": {
+       "say": "They found a print on a door he uses every week, and stopped looking.",
+       "claims": [
+        {
+         "id": "x_dutton_tape",
+         "if": {
+          "file": [
+           "i_tape",
+           "s_dutton_excuse",
+           "s_dutton_cracked"
+          ]
+         }
+        },
+        {
+         "id": "x_dutton_door"
+        }
+       ]
+      },
+      "crime": {
+       "say": "Nobody can tell you who was under that mask.",
+       "claims": [
+        {
+         "id": "x_dutton_home",
+         "if": {
+          "file": [
+           "s_dutton_alone",
+           "r_lodge"
+          ]
+         }
+        },
+        {
+         "id": "x_dutton_lodge",
+         "if": {
+          "file": [
+           "s_dutton_lodge"
+          ]
+         }
+        },
+        {
+         "id": "x_dutton_home"
+        }
+       ]
+      },
+      "away": {
+       "say": "Nobody can tell you who was driving.",
+       "claims": []
+      },
+      "after": {
+       "say": "Listen to what the detectives said to people to get their answers.",
+       "claims": []
+      }
+     },
+     "witnesses": [
+      {
+       "id": "tolliver",
+       "claims": [
+        "x_tolliver_good"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "denny": {
+   "account": {
+    "true": true,
+    "text": "He was asleep in the repair room. He heard it through the wall, and he saw a van leave."
+   },
+   "testify": {
+    "always": false,
+    "at": 8
+   },
+   "versions": [
+    {
+     "id": "other",
+     "kind": "wrong_person",
+     "base": 4,
+     "if": {},
+     "plus": {
+      "i_shoe": 2,
+      "i_tape": 2,
+      "i_shards": 1,
+      "r_dutton_debt": 1,
+      "s_denny_van": 1
+     },
+     "minus": {
+      "s_denny_confess": 2
+     },
+     "line": "\"Denny Rusk was in that building. He was there because he had nowhere else to sleep. Somebody else came in through the back.\"",
+     "parts": {
+      "why": {
+       "say": "He was broke. He was also the last person in the world who would hurt Nora Pell.",
+       "claims": [
+        {
+         "id": "x_denny_pay",
+         "if": {
+          "file": [
+           "i_cash"
+          ]
+         }
+        }
+       ]
+      },
+      "in": {
+       "say": "He had keys to every door. He had no reason to creep in through the back.",
+       "claims": [
+        {
+         "id": "x_denny_key"
+        }
+       ]
+      },
+      "crime": {
+       "say": "He was on the other side of the wall. He was frightened, and he stayed quiet.",
+       "claims": [
+        {
+         "id": "x_denny_stayed"
+        }
+       ]
+      },
+      "away": {
+       "say": "Somebody drove out of that lot with no headlights. My client doesn't own a car.",
+       "claims": [
+        {
+         "id": "x_denny_van",
+         "if": {
+          "file": [
+           "s_denny_van",
+           "i_shards",
+           "i_paint",
+           "s_denny_stayed"
+          ]
+         }
+        }
+       ]
+      },
+      "after": {
+       "say": "He was ashamed of where he slept. That's the only thing he was hiding.",
+       "claims": [
+        {
+         "id": "x_denny_stop",
+         "if": {
+          "file": [
+           "s_denny_confess"
+          ]
+         }
+        },
+        {
+         "id": "x_denny_ashamed"
+        }
+       ]
+      }
+     },
+     "witnesses": [
+      {
+       "id": "moss",
+       "if": {
+        "file": [
+         "i_shoe"
+        ]
+       },
+       "claims": [
+        "x_moss_size"
+       ]
+      },
+      {
+       "id": "moss",
+       "claims": [
+        "x_moss_good"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pushed",
+     "kind": "not_proven",
+     "base": 2,
+     "police": 1,
+     "if": {},
+     "plus": {
+      "s_denny_confess": 4
+     },
+     "minus": {},
+     "line": "\"They found a scared young man with nowhere to live, and they pushed. This case is what came out.\"",
+     "parts": {
+      "why": {
+       "say": "Being poor isn't a motive. If it were, we'd all need lawyers.",
+       "claims": [
+        {
+         "id": "x_denny_pay",
+         "if": {
+          "file": [
+           "i_cash"
+          ]
+         }
+        }
+       ]
+      },
+      "in": {
+       "say": "He was already inside. That's where he lived.",
+       "claims": [
+        {
+         "id": "x_denny_key"
+        }
+       ]
+      },
+      "crime": {
+       "say": "Nora Pell never saw a face. The detectives gave her one.",
+       "claims": [
+        {
+         "id": "x_denny_stayed"
+        }
+       ]
+      },
+      "away": {
+       "say": "Nobody looked very hard at who drove away.",
+       "claims": [
+        {
+         "id": "x_denny_van",
+         "if": {
+          "file": [
+           "s_denny_van",
+           "i_shards",
+           "i_paint",
+           "s_denny_stayed"
+          ]
+         }
+        }
+       ]
+      },
+      "after": {
+       "say": "Listen to how they talked to him. Then listen to what he said.",
+       "claims": [
+        {
+         "id": "x_denny_stop",
+         "if": {
+          "file": [
+           "s_denny_confess"
+          ]
+         }
+        },
+        {
+         "id": "x_denny_ashamed"
+        }
+       ]
+      }
+     },
+     "witnesses": [
+      {
+       "id": "moss",
+       "if": {
+        "file": [
+         "i_shoe"
+        ]
+       },
+       "claims": [
+        "x_moss_size"
+       ]
+      },
+      {
+       "id": "moss",
+       "claims": [
+        "x_moss_good"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "cross": {
+  "dutton": {
+   "nora": [
+    {
+     "id": "height",
+     "for": [
+      "other",
+      "unproven"
+     ],
+     "text": "You told the police he was a big man. Would you look at my client, Mrs. Pell? Is that the man you described?",
+     "answer": "She looks for a while. \"He isn't as tall,\" she says.",
+     "admits": [
+      "x_tall"
+     ],
+     "repair": [
+      "s_nora_kneeling"
+     ],
+     "repaired": "\"I was on my knees,\" she says. \"Anybody's tall from down there.\"",
+     "if": {
+      "any": [
+       "s_nora_tall"
+      ]
+     }
+    },
+    {
+     "id": "face",
+     "for": [
+      "other",
+      "unproven"
+     ],
+     "text": "He wore a mask. You never saw his face, did you?",
+     "answer": "\"No. I never did.\"",
+     "admits": [
+      "x_face"
+     ],
+     "repair": [
+      "s_nora_straight",
+      "s_nora_knew"
+     ],
+     "repaired": "\"I didn't need a face. He went to that drawer like he'd been there before.\""
+    },
+    {
+     "id": "keys",
+     "for": [
+      "other"
+     ],
+     "text": "Who has keys to your building, besides you?",
+     "answer": "\"The owner,\" she says. \"And Denny.\"",
+     "admits": [
+      "x_kid"
+     ],
+     "repair": [
+      "i_tape",
+      "s_nora_untested",
+      "s_dutton_swap"
+     ],
+     "repaired": "\"Somebody with a key doesn't need to fix the door,\" she says."
+    },
+    {
+     "id": "guess_kid",
+     "for": [
+      "other"
+     ],
+     "text": "Why do you suppose Denny Rusk never told you he was in the building?",
+     "answer": "\"I don't know. I've asked myself.\"",
+     "admits": [
+      "x_kid"
+     ],
+     "objection": "speculation",
+     "repair": [],
+     "repaired": ""
+    },
+    {
+     "id": "gunsure",
+     "for": [
+      "loan"
+     ],
+     "text": "You were frightened, and he was standing over you. Can you tell us what kind of gun it was?",
+     "answer": "\"A black one. I wasn't taking notes.\"",
+     "admits": [
+      "x_flash"
+     ],
+     "repair": [
+      "s_nora_robbery",
+      "w_gun"
+     ],
+     "repaired": "\"I know a gun when it's pointed at me,\" she says."
+    },
+    {
+     "id": "handle",
+     "for": [
+      "unproven",
+      "loan"
+     ],
+     "text": "You told an officer you'd checked that back door. That wasn't true, was it?",
+     "answer": "\"No,\" she says. \"It wasn't.\"",
+     "admits": [
+      "x_handle"
+     ],
+     "if": {
+      "any": [
+       "s_nora_untested"
+      ]
+     },
+     "repair": [
+      "s_nora_squeak"
+     ],
+     "repaired": "\"I heard it shut. I was wrong about the rest, and I said so myself.\""
+    }
+   ],
+   "denny": [
+    {
+     "id": "lied",
+     "for": [
+      "other",
+      "unproven"
+     ],
+     "text": "The first thing you told the police about that night was a lie, wasn't it?",
+     "answer": "\"Yes, sir.\" You can hardly hear him.",
+     "admits": [
+      "x_liar"
+     ],
+     "shakes": [
+      "s_denny_van"
+     ],
+     "if": {
+      "broken": [
+       "s_denny_home",
+       "s_denny_address",
+       "s_denny_notthere"
+      ]
+     },
+     "repair": [
+      "i_sleep",
+      "r_denny_evict",
+      "s_denny_noplace",
+      "s_denny_stayed"
+     ],
+     "repaired": "\"I didn't want Mrs. Pell to know I was sleeping there,\" he says. \"I didn't have anywhere.\""
+    },
+    {
+     "id": "dark",
+     "for": [
+      "other",
+      "unproven"
+     ],
+     "text": "It was dark, and you saw a van go by. Did you see a license plate? Did you see who was driving?",
+     "answer": "\"No, sir. I just saw the van.\"",
+     "admits": [
+      "x_dark"
+     ],
+     "if": {
+      "heard": [
+       "s_denny_van"
+      ]
+     },
+     "repair": [
+      "i_shards",
+      "i_paint",
+      "w_van",
+      "w_lamp"
+     ],
+     "repaired": "\"It hit the dumpster on the way out,\" he says. \"I heard the lamp break. That's the lamp, right there.\""
+    },
+    {
+     "id": "slept",
+     "for": [
+      "other"
+     ],
+     "text": "You were in the building when she was robbed, and you had the keys. Who did you tell?",
+     "answer": "\"Nobody, sir. Not that night.\"",
+     "admits": [
+      "x_kid"
+     ],
+     "repair": [
+      "s_denny_heard",
+      "s_denny_stayed",
+      "i_shoe",
+      "s_nora_size",
+      "s_denny_size"
+     ],
+     "repaired": "\"I was scared,\" he says. \"I'm still sorry about it.\""
+    },
+    {
+     "id": "loyal",
+     "for": [
+      "other",
+      "unproven",
+      "loan"
+     ],
+     "text": "Isn't it what everybody says, that you'd do anything Mrs. Pell asked you to?",
+     "answer": "\"I guess. She's been good to me.\"",
+     "trust": -2,
+     "objection": "hearsay",
+     "repair": [],
+     "repaired": ""
+    }
+   ],
+   "lab": [
+    {
+     "id": "when",
+     "for": [
+      "other",
+      "unproven"
+     ],
+     "text": "My client is in that building every Wednesday. Can you tell this jury when he touched that tape?",
+     "answer": "\"No. Only that he did.\"",
+     "admits": [
+      "x_when"
+     ],
+     "if": {
+      "heard": [
+       "i_tape"
+      ]
+     },
+     "repair": [
+      "s_dutton_gone",
+      "s_dutton_cracked",
+      "s_denny_door"
+     ],
+     "repaired": "\"I can tell you it was over the latch,\" she says, \"and it was still there when the police arrived.\""
+    },
+    {
+     "id": "nine",
+     "for": [
+      "other",
+      "unproven"
+     ],
+     "text": "How many men in this county would you say wear a size nine?",
+     "answer": "\"A great many.\"",
+     "admits": [
+      "x_nine"
+     ],
+     "if": {
+      "heard": [
+       "i_shoe"
+      ]
+     },
+     "repair": [
+      "w_boots",
+      "s_dutton_heels"
+     ],
+     "repaired": "\"The heel was newer than the sole,\" she says. \"That's less common.\""
+    },
+    {
+     "id": "wear",
+     "for": [
+      "other",
+      "loan",
+      "unproven"
+     ],
+     "text": "You've never seen the van this plastic came from. If you had to guess, whose would you say it was?",
+     "answer": "\"I couldn't tell you whose. There are thousands like it.\"",
+     "admits": [
+      "x_dark"
+     ],
+     "if": {
+      "heard": [
+       "i_shards"
+      ]
+     },
+     "objection": "speculation",
+     "repair": [
+      "w_van",
+      "r_dutton_van"
+     ],
+     "repaired": "\"I don't have to guess at the year,\" she says. \"1974 to 1982.\""
+    }
+   ],
+   "detective": [
+    {
+     "id": "hunch",
+     "for": [
+      "other",
+      "unproven",
+      "loan"
+     ],
+     "text": "Your captain tells people you settled on my client the day you met him. Isn't that so?",
+     "answer": "\"That's not how it works.\" It comes out sharp.",
+     "trust": -2,
+     "objection": "hearsay",
+     "repair": [],
+     "repaired": ""
+    },
+    {
+     "id": "empty",
+     "for": [
+      "other",
+      "unproven"
+     ],
+     "text": "You searched his shop. Did you find the money? Did you find a gun?",
+     "answer": "\"No. We didn't.\"",
+     "admits": [
+      "x_empty"
+     ],
+     "if": {
+      "lacks": [
+       "w_bag",
+       "w_gun"
+      ]
+     },
+     "repair": [
+      "w_ash",
+      "w_lamp"
+     ],
+     "repaired": "\"He'd cleaned up before we got there,\" the detective says. \"The drum was still warm.\""
+    },
+    {
+     "id": "other_man",
+     "for": [
+      "other"
+     ],
+     "text": "There was another man in that building, with his own keys, and he lied to you about it. Isn't that right?",
+     "answer": "\"At first, he did.\"",
+     "admits": [
+      "x_kid"
+     ],
+     "if": {
+      "any": [
+       "s_denny_stayed"
+      ]
+     },
+     "repair": [
+      "i_shoe",
+      "s_nora_size",
+      "s_denny_size",
+      "s_denny_van"
+     ],
+     "repaired": "\"He told us why. And it checked out,\" the detective says."
+    }
+   ]
+  },
+  "denny": {
+   "nora": [
+    {
+     "id": "face",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "He wore a mask. You never saw my client's face in that office, did you?",
+     "answer": "\"No. I never saw a face.\"",
+     "admits": [
+      "x_face"
+     ],
+     "repair": [
+      "s_nora_tall",
+      "s_nora_denny"
+     ],
+     "repaired": "\"I saw how tall he was,\" she says, and stops."
+    },
+    {
+     "id": "wages",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "How do you pay Denny Rusk?",
+     "answer": "\"Cash. In an envelope. Every Friday.\"",
+     "admits": [
+      "x_wages"
+     ],
+     "if": {
+      "any": [
+       "i_cash"
+      ]
+     },
+     "repair": [
+      "r_denny_evict"
+     ],
+     "repaired": "\"I didn't know he'd been put out,\" she says. \"He should have told me.\""
+    },
+    {
+     "id": "drawer",
+     "for": [
+      "other"
+     ],
+     "text": "Who else knew about that bottom drawer, Mrs. Pell?",
+     "answer": "\"Cal Dutton did. He was in it every week, trading quarters.\"",
+     "admits": [
+      "x_debtor"
+     ],
+     "if": {
+      "any": [
+       "s_nora_knew",
+       "r_dutton_debt"
+      ]
+     },
+     "repair": [
+      "s_nora_denny",
+      "s_nora_tall"
+     ],
+     "repaired": "\"Cal isn't tall,\" she says. She sounds sorry about it."
+    },
+    {
+     "id": "gossip",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "Isn't everybody at the rink saying it was the man with the game machines?",
+     "answer": "\"They say all sorts of things.\"",
+     "trust": -2,
+     "objection": "hearsay",
+     "repair": [],
+     "repaired": ""
+    }
+   ],
+   "dutton": [
+    {
+     "id": "debt",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "You were a week from losing every machine you own, weren't you, Mr. Dutton?",
+     "answer": "\"That's got nothing to do with this.\" He looks at you for help.",
+     "admits": [
+      "x_debtor"
+     ],
+     "if": {
+      "any": [
+       "r_dutton_debt"
+      ]
+     },
+     "repair": [
+      "s_dutton_lodge",
+      "s_dutton_alone"
+     ],
+     "repaired": "\"I was nowhere near the place,\" he says."
+    },
+    {
+     "id": "closet",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "You told the police she was shut in a closet. Who told you that?",
+     "answer": "\"Somebody. The radio.\" He has stopped smiling.",
+     "admits": [
+      "x_knew"
+     ],
+     "if": {
+      "any": [
+       "s_dutton_closet"
+      ]
+     },
+     "repair": [
+      "s_dutton_told"
+     ],
+     "repaired": "\"The kid told me,\" he says. The defense writes it down."
+    },
+    {
+     "id": "mind",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "What was Denny Rusk thinking when he hid that money, Mr. Dutton? You seem to know him so well.",
+     "answer": "\"That he'd get caught, I guess.\"",
+     "trust": -1,
+     "objection": "speculation",
+     "repair": [],
+     "repaired": ""
+    }
+   ],
+   "lab": [
+    {
+     "id": "shoe",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "You measured the shoe print in the wax. Is my client's foot anywhere near that size?",
+     "answer": "\"No. The print is a nine. I'm told he wears a thirteen.\"",
+     "admits": [
+      "x_shoe"
+     ],
+     "if": {
+      "any": [
+       "i_shoe"
+      ]
+     },
+     "repair": [],
+     "repaired": ""
+    },
+    {
+     "id": "tape",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "Somebody taped that door open. Whose print was on the tape?",
+     "answer": "\"Calvin Dutton's.\"",
+     "admits": [
+      "x_tape"
+     ],
+     "if": {
+      "any": [
+       "i_tape"
+      ]
+     },
+     "repair": [
+      "s_dutton_excuse"
+     ],
+     "repaired": "\"Mr. Dutton tapes that door every week, to carry his cans out. He said so.\""
+    },
+    {
+     "id": "lamp",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "Those pieces of plastic came off a van. Did anybody ever bring you a van of my client's to compare them to?",
+     "answer": "\"No. I'm told he doesn't own a car.\"",
+     "admits": [
+      "x_lamp"
+     ],
+     "if": {
+      "any": [
+       "i_shards",
+       "i_paint"
+      ]
+     },
+     "repair": [
+      "i_tires"
+     ],
+     "repaired": "\"At least six vehicles use that lot,\" she says. \"One is the garbage truck.\""
+    }
+   ],
+   "detective": [
+    {
+     "id": "easy",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "Didn't the other officers have a name for my client? Didn't they call him the easy one?",
+     "answer": "\"I never called him that.\" It comes out sharp.",
+     "trust": -2,
+     "objection": "hearsay",
+     "repair": [],
+     "repaired": ""
+    },
+    {
+     "id": "wrongfacts",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "When my client told you he'd done it, what color did he say the bag was?",
+     "answer": "\"Red,\" the detective says. \"It's blue.\"",
+     "admits": [
+      "x_wrong"
+     ],
+     "if": {
+      "any": [
+       "s_denny_confess"
+      ]
+     },
+     "repair": [],
+     "repaired": ""
+    },
+    {
+     "id": "twoman",
+     "for": [
+      "other"
+     ],
+     "text": "Cal Dutton owed the bank, and he knew things about that night. What did you do about Cal Dutton?",
+     "answer": "\"We talked to him.\" The lawyer waits, and nothing else comes.",
+     "admits": [
+      "x_knew"
+     ],
+     "if": {
+      "any": [
+       "s_dutton_closet"
+      ]
+     },
+     "repair": [
+      "s_dutton_lodge",
+      "s_dutton_told"
+     ],
+     "repaired": "\"He had an answer for it,\" the detective says."
+    },
+    {
+     "id": "shoeknown",
+     "for": [
+      "other",
+      "pushed"
+     ],
+     "text": "Did you ever find a shoe of my client's that fit that print?",
+     "answer": "\"No,\" the detective says. \"We didn't.\"",
+     "admits": [
+      "x_shoe"
+     ],
+     "if": {
+      "any": [
+       "i_shoe"
+      ]
+     },
+     "repair": [],
+     "repaired": ""
+    }
+   ]
+  }
+ },
+ "doubts": {
+  "face": {
+   "dutton": [
+    "i_tape",
+    "s_dutton_closet",
+    "w_bag",
+    "w_boots",
+    "s_dutton_admit"
+   ],
+   "denny": [
+    "s_nora_denny",
+    "s_nora_tall",
+    "s_denny_confess"
+   ]
+  },
+  "reason": {
+   "dutton": [
+    "r_dutton_debt",
+    "s_dutton_behind",
+    "s_nora_out",
+    "p_dutton_wedding",
+    "s_dutton_admit"
+   ],
+   "denny": [
+    "r_denny_evict",
+    "s_denny_noplace"
+   ]
+  },
+  "money": {
+   "dutton": [
+    "w_bag",
+    "s_dutton_admit"
+   ],
+   "denny": [
+    "i_cash"
+   ]
+  },
+  "inside": {
+   "dutton": [
+    "i_tape",
+    "s_dutton_cracked",
+    "s_dutton_excuse"
+   ],
+   "denny": [
+    "s_nora_keys",
+    "s_denny_key",
+    "s_denny_stayed",
+    "i_sleep"
+   ]
+  },
+  "else": {
+   "dutton": [
+    "i_shoe",
+    "s_nora_size",
+    "s_denny_van",
+    "w_bag",
+    "s_dutton_admit"
+   ],
+   "denny": [
+    "s_nora_tall",
+    "s_nora_early",
+    "s_dutton_lodge"
+   ]
+  },
+  "there": {
+   "dutton": [
+    "s_denny_van",
+    "w_van",
+    "w_boots",
+    "s_dutton_drive",
+    "s_dutton_admit"
+   ],
+   "denny": [
+    "s_denny_stayed",
+    "i_sleep"
+   ]
+  },
+  "story": {
+   "dutton": [
+    "r_lodge",
+    "s_dutton_told",
+    "s_nora_notseen",
+    "s_dutton_alone"
+   ],
+   "denny": [
+    "s_denny_home",
+    "s_denny_address",
+    "r_denny_evict"
+   ]
+  },
+  "gun": {
+   "dutton": [
+    "s_nora_robbery",
+    "w_gun",
+    "s_dutton_admit"
+   ],
+   "denny": [
+    "s_nora_robbery",
+    "w_gun"
+   ]
+  }
+ },
+ "quotes": {
+  "i_tape": "That's a thumbprint. On tape. On the door.",
+  "s_dutton_closet": "How did he know about the closet?",
+  "r_dutton_debt": "Eight days, and the bank takes everything he has.",
+  "s_denny_van": "I keep going back to that van.",
+  "s_nora_robbery": "She had no reason to lie about it.",
+  "w_bag": "It was in his shop. With the rink's name on it.",
+  "w_gun": "In the toolbox. Under the tray.",
+  "r_lodge": "Termites. He didn't even check.",
+  "s_nora_knew": "Three people knew about that drawer.",
+  "s_nora_straight": "He went right to it. That's what gets me.",
+  "s_dutton_admit": "\"It was a loan.\" Who talks like that?",
+  "w_boots": "New heels, old soles. Same as the floor.",
+  "w_van": "Green paint. Come on.",
+  "s_nora_keys": "He had the keys.",
+  "s_denny_stayed": "He was right there, and he never said a word.",
+  "r_denny_evict": "He'd lost his place. That does things to a person.",
+  "s_nora_tall": "She said he was tall. Look at him.",
+  "i_cash": "Three hundred dollars, in a skate.",
+  "i_sleep": "Who sleeps in a skating rink?",
+  "s_denny_confess": "He said he did it. Why would you say that?",
+  "s_dutton_cracked": "First he never touched it. Then he taped it.",
+  "s_nora_untested": "So the door was never locked at all.",
+  "x_tall": "She said six foot. He isn't six foot.",
+  "x_face": "Nobody saw a face. Nobody.",
+  "x_kid": "What about the kid? He was in there.",
+  "x_dark": "There must be ten thousand white vans.",
+  "x_liar": "He lied to them once already.",
+  "x_when": "She couldn't say when. She said so.",
+  "x_nine": "I wear a nine.",
+  "x_empty": "So where's the money?",
+  "x_debtor": "What about the games man?",
+  "x_knew": "The other one knew about the closet.",
+  "x_shoe": "It's a nine. The boy's a thirteen.",
+  "x_tape": "Why would you tape a door you've got the key to?",
+  "x_lamp": "He doesn't own a car.",
+  "x_wages": "She paid him in cash. She said so.",
+  "x_wrong": "He didn't even know what color the bag was.",
+  "x_dutton_tape": "I'd tape it too. Forty pounds a can.",
+  "x_dutton_home": "I was home that night too. Can I prove it?",
+  "x_dutton_lodge": "He was playing cards.",
+  "x_dutton_planted": "Anybody could have walked in there.",
+  "x_dutton_loan": "He admitted it. He didn't have to do that.",
+  "x_dutton_sorry": "He'd have put it back. I believed that part.",
+  "x_tolliver_good": "His friends would have lent it to him.",
+  "x_tolliver_seen": "The lodge man saw him.",
+  "x_denny_key": "He could have walked in the front.",
+  "x_denny_stayed": "I'd have hidden too.",
+  "x_denny_van": "He saw a van. I believe he saw a van.",
+  "x_denny_pay": "It's his pay. He keeps it in a skate. So what?",
+  "x_denny_ashamed": "He was ashamed. That isn't a crime.",
+  "x_denny_stop": "I'd have said anything too.",
+  "x_moss_size": "That ruler. I can't stop thinking about that ruler.",
+  "x_moss_good": "He bought her wheels with his own money.",
+  "x_flash": "She never said what kind of gun."
+ },
+ "victim": {
+  "who": "nora",
+  "art": "nora",
+  "words": {
+   "guilty": [
+    "\"I still work nights,\" Nora Pell says. \"I put a chair against the door now.\"",
+    "\"My husband laid that floor. I used to like being the last one on it.\""
+   ],
+   "lesser": [
+    "\"I know what I saw in his hand,\" Nora Pell says. \"But it's done.\"",
+    "\"I'd like to go back to work.\""
+   ],
+   "plea": [
+    "\"I had it all ready to say,\" Nora Pell says. \"I still put a chair against the door.\""
+   ]
+  },
+  "heard": "I heard Mrs. Pell from that chair, and I've heard her again today.",
+  "unheard": "This is the first time anybody has asked Mrs. Pell to speak in this room."
+ },
+ "panels": {
+  "s_nora_robbery": {
+   "room": "starlite-office",
+   "crop": [
+    0.25,
+    0.2,
+    0.5,
+    0.62
+   ],
+   "figure": "arm-out",
+   "color": "F6B86E",
+   "see": "The office. A black figure, one arm held out"
+  },
+  "s_nora_tall": {
+   "room": "starlite-office",
+   "crop": [
+    0.3,
+    0.0,
+    0.4,
+    0.6
+   ],
+   "figure": "facing",
+   "color": "ED8063",
+   "see": "A black figure, filling the panel"
+  },
+  "s_nora_kneeling": {
+   "room": "starlite-office",
+   "crop": [
+    0.2,
+    0.45,
+    0.5,
+    0.55
+   ],
+   "figure": "kneeling",
+   "color": "7E6F8C",
+   "see": "A kneeling figure, seen from behind"
+  },
+  "s_nora_straight": {
+   "room": "starlite-office",
+   "crop": [
+    0.62,
+    0.25,
+    0.3,
+    0.6
+   ],
+   "figure": "bending",
+   "prop": "file-drawer",
+   "color": "B5788B",
+   "see": "A figure at the file cabinet, bent to the bottom drawer"
+  },
+  "s_nora_knew": {
+   "room": "starlite-office",
+   "crop": [
+    0.62,
+    0.4,
+    0.3,
+    0.5
+   ],
+   "prop": "file-drawer",
+   "color": "B7A773",
+   "see": "The bottom drawer, pulled out and empty"
+  },
+  "s_nora_keys": {
+   "room": "starlite-hall",
+   "crop": [
+    0.6,
+    0.1,
+    0.38,
+    0.7
+   ],
+   "figure": "back",
+   "color": "79999F",
+   "see": "A figure at the back door, seen from behind"
+  },
+  "s_nora_denny": {
+   "room": "starlite-hall",
+   "crop": [
+    0.1,
+    0.1,
+    0.5,
+    0.7
+   ],
+   "figure": "back",
+   "color": "7E6F8C",
+   "see": "A black shape at the end of the hall"
+  },
+  "s_nora_out": {
+   "mood": "starlite-floor",
+   "color": "B8A99F",
+   "see": "The empty skating floor"
+  },
+  "i_tape": {
+   "room": "starlite-hall",
+   "crop": [
+    0.66,
+    0.2,
+    0.3,
+    0.5
+   ],
+   "prop": "tape",
+   "color": "ED8063",
+   "see": "Black tape, flat across a door latch"
+  },
+  "i_shoe": {
+   "room": "starlite-hall",
+   "crop": [
+    0.3,
+    0.6,
+    0.5,
+    0.4
+   ],
+   "prop": "shoe-print",
+   "color": "F6BB9F",
+   "see": "One shoe print in pale wax"
+  },
+  "s_denny_van": {
+   "moment": "starlite-version-van",
+   "color": "3A3373",
+   "see": "A light van backing out, headlights off. The driver's window is black"
+  },
+  "w_van": {
+   "room": "dutton-shop",
+   "crop": [
+    0.3,
+    0.2,
+    0.5,
+    0.6
+   ],
+   "prop": "van-broken",
+   "color": "79999F",
+   "see": "The back of a white van, one lamp smashed"
+  },
+  "i_shards": {
+   "room": "starlite-lot",
+   "crop": [
+    0.4,
+    0.55,
+    0.4,
+    0.4
+   ],
+   "prop": "amber-pieces",
+   "color": "7A9BC7",
+   "see": "Amber plastic on the asphalt"
+  },
+  "w_bag": {
+   "room": "dutton-shop",
+   "crop": [
+    0.0,
+    0.4,
+    0.5,
+    0.55
+   ],
+   "prop": "bank-bag",
+   "color": "B7A22A",
+   "see": "A cloth bank bag under a pinball machine"
+  },
+  "w_gun": {
+   "room": "dutton-shop",
+   "crop": [
+    0.55,
+    0.4,
+    0.4,
+    0.5
+   ],
+   "prop": "toolbox",
+   "color": "7E6E6B",
+   "see": "An open toolbox, with its tray lifted out"
+  },
+  "r_dutton_debt": {
+   "room": "dutton-shop",
+   "crop": [
+    0.0,
+    0.1,
+    0.6,
+    0.7
+   ],
+   "figure": "head-in-hands",
+   "color": "B57767",
+   "see": "A figure alone, in front of a row of dark machines"
+  },
+  "s_dutton_closet": {
+   "room": "interview-room",
+   "crop": [
+    0.2,
+    0.1,
+    0.6,
+    0.8
+   ],
+   "figure": "sitting",
+   "color": "79999F",
+   "see": "A figure at the interview table"
+  },
+  "s_dutton_admit": {
+   "moment": "moment-recorder",
+   "color": "7E6F8C",
+   "see": "A tape recorder, running"
+  },
+  "r_lodge": {
+   "color": "205E42",
+   "figure": "cards",
+   "see": "Five playing cards, face down"
+  },
+  "r_denny_evict": {
+   "mood": "mood-streetlight",
+   "color": "3A3373",
+   "figure": "carrying",
+   "see": "A figure carrying a box, under a streetlight"
+  },
+  "s_denny_stayed": {
+   "room": "starlite-repair",
+   "crop": [
+    0.0,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "figure": "hugging-knees",
+   "color": "20628E",
+   "see": "A figure on the floor of the repair room, knees pulled in"
+  },
+  "i_sleep": {
+   "room": "starlite-repair",
+   "crop": [
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "prop": "sleeping-bag",
+   "color": "7A9BC7",
+   "see": "A sleeping bag behind the racks"
+  },
+  "i_cash": {
+   "room": "starlite-repair",
+   "crop": [
+    0.1,
+    0.45,
+    0.45,
+    0.5
+   ],
+   "prop": "cash-envelope",
+   "color": "BADCB4",
+   "see": "An envelope of cash, pushed down into a skate"
+  },
+  "s_denny_confess": {
+   "moment": "moment-recorder",
+   "color": "7E6F8C",
+   "see": "A tape recorder, running"
+  },
+  "why": {
+   "mood": "mood-phone",
+   "color": "ED8063",
+   "see": "A phone off its hook"
+  },
+  "in": {
+   "room": "starlite-hall",
+   "crop": [
+    0.55,
+    0.1,
+    0.42,
+    0.75
+   ],
+   "figure": "pushing-door",
+   "color": "79999F",
+   "see": "A figure pushing a door open"
+  },
+  "crime": {
+   "room": "starlite-office",
+   "crop": [
+    0.2,
+    0.1,
+    0.6,
+    0.7
+   ],
+   "figure": "arm-out",
+   "color": "F6B86E",
+   "see": "The office. A black figure, one arm held out"
+  },
+  "away": {
+   "room": "starlite-lot",
+   "crop": [
+    0.3,
+    0.2,
+    0.6,
+    0.7
+   ],
+   "figure": "running",
+   "color": "3A3373",
+   "see": "A figure running through the back lot"
+  },
+  "after": {
+   "mood": "mood-city-night",
+   "color": "3A335B",
+   "see": "Miami at night, a few windows lit"
+  }
+ },
+ "photos": [
+  "i_glove",
+  "i_shoe",
+  "i_tape",
+  "i_bottle"
+ ],
+ "talk": {
+  "own": {
+   "s_nora_robbery": {
+    "ask": "What happened that night, Mrs. Pell?",
+    "say": "\"I was at my desk, counting out. A man came in from the back hall, and he had a gun.\"",
+    "pin": "How long was he in that office with you?",
+    "firm": "\"Four minutes. It felt like the whole night, but I've had time to think about it, and it was four.\"",
+    "you": "that he came in from the back hall with a gun, and it was over in four minutes",
+    "close": "Four minutes. That's how long Nora Pell was alone in that office with a man and a gun. She told you she had time to count."
+   },
+   "s_nora_time": {
+    "ask": "Do you know what time it was when he came in?",
+    "say": "\"Eighteen minutes past eleven.\"",
+    "pin": "How can you be so sure of the minute?",
+    "firm": "\"There's a clock over the door. The door opened and I looked up, so I was looking right at it.\"",
+    "you": "it was 11:18 by the office clock",
+    "close": "Eighteen minutes past eleven. She looked up because the door opened, and the clock was right over it."
+   },
+   "s_nora_tall": {
+    "ask": "What do you remember about the man himself?",
+    "say": "\"He was big. He had a mask on, and he hardly said a word. That's most of what I remember, how big he was.\"",
+    "pin": "How tall was he, Mrs. Pell? In feet and inches, if you can.",
+    "firm": "\"Six foot. Taller, maybe.\"",
+    "you": "he was a big man, six foot or more",
+    "close": "She was on the floor, looking up at him, and she told you he was big. She didn't dress it up for you."
+   },
+   "s_nora_kneeling": {
+    "ask": "Where were you while all this was going on?",
+    "say": "\"In my chair, at first. Then he had me get down on the floor.\"",
+    "pin": "How did he get you onto the floor?",
+    "firm": "\"He pointed. With the gun. I got down on my knees, and I stayed there until he was done.\"",
+    "you": "you were in your chair, and then on your knees, with him standing over you",
+    "close": "He put a woman on her knees in her own office, and he stood over her with a gun."
+   },
+   "s_nora_squeak": {
+    "ask": "Did you hear anybody coming?",
+    "say": "\"I heard shoes in the hall. They were sticking to the floor, every step.\"",
+    "pin": "What did you think that was, when you heard it?",
+    "firm": "\"I thought it was Denny, come back for something. I didn't even put the money away.\"",
+    "you": "you'd heard shoes in the hall, sticking to the floor",
+    "close": "She heard his shoes. They stuck to the floor, every step, and she thought it was a friend."
+   },
+   "s_nora_closing": {
+    "ask": "Who was still in the building that late?",
+    "say": "\"Denny Rusk was the last one. He put his head in and said good night, and then I was by myself.\"",
+    "pin": "When was that?",
+    "firm": "\"Eleven. I heard the front door go.\"",
+    "you": "Denny Rusk said good night at eleven, and you heard the front door",
+    "close": "At eleven o'clock Denny Rusk said good night. After that, Nora Pell thought she was alone."
+   },
+   "s_nora_door": {
+    "ask": "What about the back door? Was it locked?",
+    "say": "\"It should have been. It locks by itself when it shuts, and I heard it shut that afternoon.\"",
+    "pin": "Did you check it?",
+    "firm": "\"I heard it shut.\"",
+    "you": "the back door locks itself, and you'd heard it shut",
+    "close": "That door locks when it shuts, and she heard it shut. So ask yourselves how anybody got in."
+   },
+   "s_nora_untested": {
+    "ask": "Did you check that back door before you sat down to count?",
+    "say": "\"No. I'd heard it shut in the afternoon, and I left it at that.\" She straightens her purse. \"I told the first officer I'd checked. I hadn't.\"",
+    "pin": "Why did you tell him you had?",
+    "firm": "\"Because it's my job to check it. Twenty-three years, and I didn't get up and check it.\"",
+    "you": "you'd never tried that handle, even though you'd told an officer you had",
+    "close": "Nora Pell told you she never checked that door. She didn't have to tell you that. She told you because it's the truth."
+   },
+   "s_nora_money": {
+    "ask": "How much was in the office that night?",
+    "say": "\"A little over two thousand dollars. Most of it was bagged up for the bank.\"",
+    "pin": "Where was the rest?",
+    "firm": "\"In the bottom drawer of the file cabinet. Three hundred and twenty, in small bills. We keep it for the games.\"",
+    "you": "there was $1,820 for the bank and $320 in the bottom drawer",
+    "close": "A little over two thousand dollars. It was sitting in one office, on one night, and somebody knew it."
+   },
+   "s_nora_straight": {
+    "ask": "Once he was in the room, what did he do first?",
+    "say": "\"He went to the file cabinet and pulled out the bottom drawer. He didn't look around, and he didn't try the others.\"",
+    "pin": "Did you say anything to him about that drawer?",
+    "firm": "\"Not a word. I remember thinking, how does he know?\"",
+    "you": "he went straight to the bottom drawer, and you'd never told him it was there",
+    "close": "He went straight to the bottom drawer. He didn't look around. A stranger looks around."
+   },
+   "s_nora_knew": {
+    "ask": "Who knew you kept money in that drawer?",
+    "say": "\"Not many people. I did. Denny did. And Cal Dutton, because he trades me quarters for bills out of it.\"",
+    "pin": "How often does Mr. Dutton do that?",
+    "firm": "\"Every Wednesday he comes in. I open the drawer, and he stands there and counts.\"",
+    "you": "three people knew about that drawer: you, Denny Rusk and Cal Dutton",
+    "close": "Three people knew about that drawer. Nora Pell counted them for you."
+   },
+   "s_nora_denny": {
+    "ask": "Did anybody come to mind, afterward?",
+    "say": "\"Denny did. Because he's tall.\" She doesn't like saying it.",
+    "pin": "Are you telling this jury it was Denny Rusk?",
+    "firm": "\"No.\"",
+    "you": "you kept thinking about how tall Denny Rusk is",
+    "close": "The person who was in that room thought of Denny Rusk. She didn't want to, and she told you so."
+   },
+   "s_nora_early": {
+    "ask": "What time does Denny Rusk usually get to work?",
+    "say": "\"Before me. I've never once beaten him in.\"",
+    "pin": "Never once?",
+    "firm": "\"Not since I hired him. I come in, and he's already in the repair room with the radio going.\"",
+    "you": "Denny Rusk was always there before you, whatever time you opened",
+    "close": "Whatever time she opened that building, Denny Rusk was already inside it."
+   },
+   "s_nora_keys": {
+    "ask": "Who had keys to the building?",
+    "say": "\"I do, and the owner. And Denny. I gave him his.\"",
+    "pin": "Which doors do his keys open?",
+    "firm": "\"The front, the back and the repair room. Not the office.\"",
+    "you": "Denny Rusk had keys to the front, the back and the repair room",
+    "close": "Front door, back door, repair room. Denny Rusk had the keys to all three, and she'd given them to him."
+   },
+   "s_nora_out": {
+    "ask": "How were the game machines doing, that spring?",
+    "say": "\"They weren't. The kids had stopped playing them. The owner wanted them gone.\"",
+    "pin": "Had anybody told Mr. Dutton that?",
+    "firm": "\"He'd been told. He had until the end of the month.\"",
+    "you": "the owner wanted Cal Dutton's machines out by the end of the month",
+    "close": "Cal Dutton's machines were on their way out of that building, and he'd been told the date."
+   },
+   "s_nora_notseen": {
+    "ask": "When did you last talk to Cal Dutton?",
+    "say": "\"That Wednesday, in the afternoon. He left by the back, about four-thirty.\"",
+    "pin": "And after the robbery? Did he call, or come by?",
+    "firm": "\"Neither. I noticed that. Eleven years, and he never picked up the phone.\"",
+    "you": "you hadn't seen or talked to Cal Dutton since that Wednesday afternoon",
+    "close": "Eleven years he'd been coming in. She's robbed at gunpoint, and he never picks up the phone."
+   },
+   "s_nora_pay": {
+    "ask": "How did you pay Denny Rusk?",
+    "say": "\"Cash, in an envelope. He doesn't have a bank account.\"",
+    "pin": "How much was in the envelope?",
+    "firm": "\"A hundred and fifty-five dollars. I count it out myself, every Friday.\"",
+    "you": "you paid Denny Rusk $155 a week, in cash",
+    "close": "He was paid in cash, in an envelope, every Friday. She counted it out herself."
+   },
+   "s_nora_size": {
+    "ask": "Do you know what size shoe Denny Rusk wears?",
+    "say": "\"I ought to. We had to send away for his skates. Nothing on the rack came close.\"",
+    "pin": "What size did you order?",
+    "firm": "\"Thirteen. I signed for them.\"",
+    "you": "Denny Rusk wears a thirteen",
+    "close": "Nora Pell ordered his skates. She signed for them. Size thirteen."
+   },
+   "s_nora_fuse": {
+    "ask": "Have you seen a fuse like this one before?",
+    "say": "\"All over the building. They go in the game machines, and Cal Dutton drops them wherever he's standing.\"",
+    "pin": "Would there have been one on your office floor that morning?",
+    "firm": "\"I sweep up at noon. If it was there after that, it came in after that.\"",
+    "you": "those fuses go in the games, and Cal Dutton drops them everywhere",
+    "close": "She swept that floor at noon. Whatever was on it that night came in after noon."
+   },
+   "s_denny_notthere": {
+    "ask": "Were you at the rink when it was robbed?",
+    "say": "\"No. Mrs. Pell told me about it in the morning.\"",
+    "pin": "You were nowhere in the building?",
+    "firm": "\"I'd gone.\" He says it to his hands.",
+    "you": "you weren't there",
+    "close": "When they asked where he was, Denny Rusk said he wasn't there. That was his first answer."
+   },
+   "s_denny_home": {
+    "ask": "What did you do when you finished work that night?",
+    "say": "\"I did the floor in the hall, and then I went home.\"",
+    "pin": "What time did you leave?",
+    "firm": "\"Eleven. I said good night to Mrs. Pell.\"",
+    "you": "you did the floor and went home at eleven",
+    "close": "He told the detectives he waxed the floor and went home at eleven. That was the story he started with."
+   },
+   "s_denny_address": {
+    "ask": "Where were you living, at the time?",
+    "say": "\"At the Coral Arms. It's off Bird Road.\"",
+    "pin": "And that's where you slept that night?",
+    "firm": "\"Yes. I went straight to bed.\"",
+    "you": "you lived at the Coral Arms, and went straight home to bed",
+    "close": "The detectives asked him where he lived, and where he slept that night. You've heard what he told them."
+   },
+   "s_denny_wax": {
+    "ask": "What was the last job you did that night?",
+    "say": "\"The back hall. I put the wax down.\"",
+    "pin": "What time did you finish it?",
+    "firm": "\"Quarter to eleven. I always look, because nobody can walk on it for an hour.\"",
+    "you": "you waxed the back hall at quarter to eleven",
+    "close": "The wax went down at a quarter to eleven. For the next hour, anybody who crossed that floor was going to leave a mark."
+   },
+   "s_denny_front": {
+    "ask": "After you've waxed that hall, how do you get out?",
+    "say": "\"The front. If I went out the back, I'd walk on it and have to do it over.\"",
+    "pin": "You didn't step on it that night? Not once?",
+    "firm": "\"No. You can tell when somebody has. It leaves a mark that doesn't come out.\"",
+    "you": "you finish up front, so you never walk on the wet wax",
+    "close": "Denny Rusk has done that floor a hundred times. He knows you don't walk on it."
+   },
+   "s_denny_door": {
+    "ask": "Did you use the back door at all that night?",
+    "say": "\"Once, to take the trash out. It was about ten.\"",
+    "pin": "How was the door when you came back in?",
+    "firm": "\"It was shut. I already had my key out, so I just used it. I didn't look at the lock.\"",
+    "you": "you took the trash out at ten, and the door was shut when you came back",
+    "close": "At ten o'clock that back door was shut, and Denny Rusk used his key to get back in."
+   },
+   "s_denny_drawer": {
+    "ask": "Did you know there was money in the bottom drawer?",
+    "say": "\"The change money. Sure. Everybody who works there does.\"",
+    "pin": "Does anybody know who doesn't work there?",
+    "firm": "\"Cal does. He's in it every week.\"",
+    "you": "everybody who works there knew about the change drawer, and so did Cal Dutton",
+    "close": "Denny Rusk knew about the money in that drawer. He said so himself."
+   },
+   "s_denny_calvan": {
+    "ask": "Where does Cal Dutton park when he comes in?",
+    "say": "\"In back. His cans of quarters are heavy, and it's closer.\"",
+    "pin": "Every Wednesday? You've seen him there every time?",
+    "firm": "\"Mostly.\"",
+    "you": "Cal Dutton parks his van in back on Wednesdays",
+    "close": "Every Wednesday, Cal Dutton parked behind that building, a few feet from that door."
+   },
+   "s_denny_noplace": {
+    "ask": "Did you have somewhere to live, that March?",
+    "say": "\"No.\" It takes him a while to go on. \"I got behind, and they put my things out.\"",
+    "pin": "How long had it been?",
+    "firm": "\"About two weeks. I didn't tell anybody at work.\"",
+    "you": "you didn't really have a place to live",
+    "close": "He'd lost his home, and he was too ashamed to tell the people he worked for."
+   },
+   "s_denny_stayed": {
+    "ask": "Where were you when Mrs. Pell was robbed?",
+    "say": "\"In the repair room. I was sleeping there. She didn't know.\"",
+    "pin": "How far is that from her office?",
+    "firm": "\"It's the other side of the wall.\" He swallows. \"I was there the whole time.\"",
+    "you": "you were sleeping in the repair room, and you were in there the whole time",
+    "close": "He was in the building. He was on the other side of the wall the whole time."
+   },
+   "s_denny_heard": {
+    "ask": "What did you hear that night?",
+    "say": "\"I heard a man's voice, and I heard Mrs. Pell. She sounded scared.\"",
+    "pin": "What did you do?",
+    "firm": "\"Nothing. I sat there. I should have gone in, and I sat there.\"",
+    "you": "you heard a man's voice, and you didn't move",
+    "close": "There was a man's voice in that office. Somebody was sitting close enough to hear it."
+   },
+   "s_denny_van": {
+    "ask": "Did you see anybody leave?",
+    "say": "\"I saw a van go out of the lot. It was a light color. It hit the dumpster on the way.\"",
+    "pin": "You could see it that well, in the dark?",
+    "firm": "\"There's a light on the pole. The van had its headlights off, that's why I noticed.\"",
+    "you": "you saw a light-colored van leave with no headlights, and hit the dumpster",
+    "close": "A van went out of that lot with its headlights off. It was in such a hurry that it hit the dumpster."
+   },
+   "s_denny_pay": {
+    "ask": "Whose money was in that skate?",
+    "say": "\"Mine. I'd been saving it.\"",
+    "pin": "Where did it come from?",
+    "firm": "\"It was my pay, from two Fridays. I don't have a bank, so I put it where nobody would look.\"",
+    "you": "the money was two weeks' pay",
+    "close": "Two weeks' pay, in a skate. That's what he says it was."
+   },
+   "s_denny_size": {
+    "ask": "Whose skates are the big black ones?",
+    "say": "\"Those are mine. They're thirteens.\"",
+    "pin": "Have you ever worn anything smaller?",
+    "firm": "\"Not since I was fifteen. I can't get my foot in.\"",
+    "you": "you wear a thirteen, and can't borrow anybody's",
+    "close": "Thirteen. He told them he can't get his foot into anything smaller."
+   },
+   "s_denny_key": {
+    "ask": "How do you usually get into the building?",
+    "say": "\"With my key. Mrs. Pell gave me one.\"",
+    "pin": "Did you ever have trouble with the back door?",
+    "firm": "\"No. Why would I? I've got the key.\"",
+    "you": "you had a key to that door, and no reason to tape it",
+    "close": "He had a key to that door. He asked the detectives why he'd need tape."
+   },
+   "s_denny_confess": {
+    "ask": "What did you tell the detectives, at the end of that interview?",
+    "say": "\"I said I took it. I said I came in the front and took it.\"",
+    "pin": "Why did you say that?",
+    "firm": "\"I wanted it to stop.\"",
+    "you": "you took the money",
+    "close": "He told them he took it. Those were his words, in that room."
+   },
+   "s_denny_wrong": {
+    "ask": "When you told them you'd done it, what did you say you did?",
+    "say": "\"I said the bag was red. I said I left her in her chair, and I threw the bag in the canal.\"",
+    "pin": "How did you know what color it was?",
+    "firm": "\"I didn't. They asked me, and I had to say something.\"",
+    "you": "the bag was red, and you'd left her in her chair",
+    "close": "The bag was red, he said. He'd left her in her chair, he said. Hold that up against everything else you've heard."
+   },
+   "s_dutton_heard": {
+    "ask": "How did you find out about the robbery?",
+    "say": "\"On the radio, driving. I nearly went off the road. I've been telling them for years to put a real lock on that back door.\"",
+    "pin": "On the radio? You're sure that's where you heard it?",
+    "firm": "\"That's where I heard it. It was all over the radio.\"",
+    "you": "you'd heard it on the radio",
+    "close": "He said he heard about it on the radio. Think about what he knew, and ask yourselves if it was on the radio."
+   },
+   "s_dutton_closet": {
+    "ask": "What did you understand had happened to Mrs. Pell?",
+    "say": "\"Some guy put a gun in her face, shut her up in that closet and walked off with the bag. That's low. She's a nice lady.\"",
+    "pin": "Had anybody told you about the closet?",
+    "firm": "\"Somebody must have.\"",
+    "you": "he shut her up in the closet and walked off with the bag",
+    "close": "He told the detectives she'd been shut in the closet. They hadn't told him that. How did he know?"
+   },
+   "s_dutton_cards": {
+    "ask": "Where were you on Wednesday night?",
+    "say": "\"Out with friends. We play cards.\"",
+    "pin": "Which friends?",
+    "firm": "\"The usual guys. You know how it is, you don't take attendance.\"",
+    "you": "you were out playing cards",
+    "close": "Out with friends. He couldn't give them one name."
+   },
+   "s_dutton_lodge": {
+    "ask": "Where was the card game?",
+    "say": "\"At the Tamiami Lodge. I go most weeks, and I lose most weeks.\"",
+    "pin": "When did you get there, and when did you leave?",
+    "firm": "\"Eight o'clock, and midnight. Forty dollars lighter.\"",
+    "you": "you were at the Tamiami Lodge from eight till midnight",
+    "close": "He gave them the lodge, and the hours, and how much he lost. He gave them everything you'd need to check."
+   },
+   "s_dutton_fine": {
+    "ask": "How was business, that spring?",
+    "say": "\"Business was fine. It goes up, it goes down. That's games.\"",
+    "pin": "Did you owe anybody money?",
+    "firm": "\"Not a dime.\"",
+    "you": "business was fine, and you didn't owe anybody a dime",
+    "close": "He told the detectives business was fine, and he didn't owe anybody a dime."
+   },
+   "s_dutton_swap": {
+    "ask": "What were you doing in Mrs. Pell's office every week?",
+    "say": "\"Trading her my quarters for bills. She needs change, I need folding money. Everybody's happy.\"",
+    "pin": "Where did she get the bills from?",
+    "firm": "\"The bottom drawer. Same one every time.\"",
+    "you": "you trade quarters for bills out of the bottom drawer, every Wednesday",
+    "close": "Every Wednesday he stood at that drawer and watched her count. He knew what was in it, and he knew where."
+   },
+   "s_dutton_gone": {
+    "ask": "What time did you leave the rink that Wednesday?",
+    "say": "\"About four-thirty. Out the back, like always, and I pulled the door shut behind me.\"",
+    "pin": "Did you do anything to the lock?",
+    "firm": "\"I never touched the lock.\"",
+    "you": "you left at four-thirty, pulled the door shut, and never touched the lock",
+    "close": "He said he pulled that door shut and never touched the lock."
+   },
+   "s_dutton_nospoke": {
+    "ask": "Have you talked to Nora Pell since it happened?",
+    "say": "\"I haven't. I keep meaning to call. You don't know what to say, do you?\"",
+    "pin": "Not one word, since that Wednesday afternoon?",
+    "firm": "\"Not one. I feel bad about it.\"",
+    "you": "you hadn't talked to Nora Pell since Wednesday afternoon",
+    "close": "By his own word, he hasn't spoken to Nora Pell since that Wednesday afternoon. So he didn't learn anything from her."
+   },
+   "s_dutton_denny": {
+    "ask": "What do you know about Denny Rusk?",
+    "say": "\"He's a nice enough kid. He's got a key, and he's broke. I'm just saying what everybody knows.\"",
+    "pin": "Do you know anything that connects him to this robbery?",
+    "firm": "\"Well.\"",
+    "you": "Denny Rusk had a key, and he was broke",
+    "close": "When they asked Cal Dutton who did it, he gave them Denny Rusk."
+   },
+   "s_dutton_boots": {
+    "ask": "What size boot do you wear, Mr. Dutton?",
+    "say": "\"Nine. Same pair for six years. Best boots I ever owned.\"",
+    "pin": "The same boots you had on that week?",
+    "firm": "\"I've only got the one pair.\"",
+    "you": "you wear a nine",
+    "close": "Size nine. One pair of boots, six years. He was proud of them."
+   },
+   "s_dutton_heels": {
+    "ask": "Have you had any work done on those boots?",
+    "say": "\"New heels, in January. You don't throw out a good boot.\"",
+    "pin": "Only the heels?",
+    "firm": "\"Just the heels. The soles have years in them.\"",
+    "you": "you had new heels put on in January",
+    "close": "New heels, on old soles. He told the detectives that himself."
+   },
+   "s_dutton_van": {
+    "ask": "What do you drive?",
+    "say": "\"A Chevy van. White. A '78, and she runs like a watch.\"",
+    "pin": "Does anybody else drive it?",
+    "firm": "\"Nobody. It's got my whole living in the back.\"",
+    "you": "the white '78 Chevrolet van is yours",
+    "close": "A white Chevrolet van, 1978. Nobody drives it but him."
+   },
+   "s_dutton_clip": {
+    "ask": "What happened to the back of your van?",
+    "say": "\"Somebody clipped me in a parking lot. Didn't leave a note, either. Nice town.\"",
+    "pin": "Which parking lot, and when?",
+    "firm": "\"Last week. The week before. I'm in a lot of parking lots.\"",
+    "you": "somebody had clipped you in a parking lot",
+    "close": "Somebody clipped him in a parking lot, he said. He couldn't say which one."
+   },
+   "s_dutton_fuse": {
+    "ask": "Could this fuse have come out of your pocket?",
+    "say": "\"Sure it could. I drop them all over the place. My wife used to find them in the wash.\"",
+    "pin": "When were you last in that office?",
+    "firm": "\"That Wednesday afternoon, trading quarters. I was standing right there.\"",
+    "you": "the fuse could be yours, because you'd been in the office that afternoon",
+    "close": "He told them the fuse could be his. He said he drops them everywhere."
+   },
+   "s_dutton_excuse": {
+    "ask": "How did tape get on that back door?",
+    "say": "\"I put it there. I do it every week, so I can get my cans out without setting them down.\"",
+    "pin": "What happened to it afterward?",
+    "firm": "\"I must have forgotten to pull it off. It's a piece of tape.\"",
+    "you": "you tape that latch every week, and must have forgotten to pull it off",
+    "close": "He told the detectives he puts tape on that latch himself. He says he forgot to take it off."
+   },
+   "s_dutton_cracked": {
+    "ask": "What did you finally say about the tape?",
+    "say": "\"I said I taped it. In the afternoon, for the cans. I should have told them the first time.\"",
+    "pin": "Why didn't you tell them the first time?",
+    "firm": "\"I didn't think it mattered. Then I could see that it did.\"",
+    "you": "you had taped the door after all",
+    "close": "It took a while, but he said it. He put that tape on the door."
+   },
+   "s_dutton_alone": {
+    "ask": "You weren't at the lodge that night, were you?",
+    "say": "\"No. I had my weeks mixed up. I was home.\"",
+    "pin": "Who was with you?",
+    "firm": "\"Nobody. It was me and the television.\"",
+    "you": "you were at home, by yourself",
+    "close": "He wasn't at the lodge. He was home, he says, by himself, with nobody to ask."
+   },
+   "s_dutton_drive": {
+    "ask": "Did you go anywhere near the rink that night?",
+    "say": "\"I might have driven past. It's on my way.\"",
+    "pin": "On your way to where?",
+    "firm": "\"Home. Around. I drive a lot, it's what I do.\"",
+    "you": "you may have driven past the place that night",
+    "close": "He may have driven past, he said. That night, of all nights."
+   },
+   "s_dutton_behind": {
+    "ask": "Were you behind with the bank?",
+    "say": "\"All right, I was behind. They can have the machines. Nobody else wants them.\"",
+    "pin": "How many payments?",
+    "firm": "\"Three.\"",
+    "you": "you were behind, and the bank could have the machines",
+    "close": "The bank was coming for his machines. He finally told them so."
+   },
+   "s_dutton_told": {
+    "ask": "Who told you Mrs. Pell had been shut in a closet?",
+    "say": "\"The kid, I think. Denny. It must have been.\"",
+    "pin": "When did you talk to him?",
+    "firm": "\"I don't remember. That week. He was around.\"",
+    "you": "the kid must have told you about the closet",
+    "close": "He said Denny Rusk told him about the closet. Then he said he didn't remember."
+   },
+   "s_dutton_admit": {
+    "ask": "What did you tell the detectives about the money, in the end?",
+    "say": "\"I said it was a loan. I was going to put it back after the wedding.\"",
+    "pin": "What did you say about the gun?",
+    "firm": "\"I said it wasn't loaded.\" Nobody in the room moves.",
+    "you": "it was a loan, and the gun wasn't even loaded",
+    "close": "'It wasn't even loaded.' Nobody says that about a gun they never held."
+   }
+  },
+  "told": {
+   "s_denny_notthere": {
+    "ask": "Did you ask him where he was during the robbery?",
+    "say": "\"He said he wasn't there. He said Mrs. Pell had told him about it that morning.\""
+   },
+   "s_denny_home": {
+    "ask": "What did he say he did after work?",
+    "say": "\"He said he waxed the floor and went home at eleven.\""
+   },
+   "s_denny_address": {
+    "ask": "Did he give you an address?",
+    "say": "\"He did. The Coral Arms, off Bird Road. He said he'd gone straight home to bed.\""
+   },
+   "s_denny_wax": {
+    "ask": "What did he tell you about the floor in that hall?",
+    "say": "\"That he'd waxed it at a quarter to eleven, and nobody could walk on it for an hour.\""
+   },
+   "s_denny_front": {
+    "ask": "Did he say which way he went out?",
+    "say": "\"By the front. He said he'd never walk on wet wax.\""
+   },
+   "s_denny_door": {
+    "ask": "What did he tell you about the back door?",
+    "say": "\"He'd taken the trash out at ten. He said the door was shut when he came back, and he used his key.\""
+   },
+   "s_denny_drawer": {
+    "ask": "Did he know about the money in the bottom drawer?",
+    "say": "\"He said everybody who worked there did. He said Mr. Dutton knew, too.\""
+   },
+   "s_denny_calvan": {
+    "ask": "What did he tell you about Mr. Dutton's van?",
+    "say": "\"That it was parked in back on Wednesdays, so Mr. Dutton could carry his coin cans out.\""
+   },
+   "s_denny_noplace": {
+    "ask": "Did he ever tell you where he was really living?",
+    "say": "\"He told us he didn't have a place. It wasn't easy for him to say.\""
+   },
+   "s_denny_stayed": {
+    "ask": "Did he ever tell you where he really was that night?",
+    "say": "\"Yes. In the repair room. He'd been sleeping there, and he said he was in there the whole time.\""
+   },
+   "s_denny_heard": {
+    "ask": "What did he say he heard?",
+    "say": "\"A man's voice, and Mrs. Pell's. He told us he should have moved, and he didn't.\""
+   },
+   "s_denny_van": {
+    "ask": "Did he say he saw anybody leave?",
+    "say": "\"He described a light-colored van with no headlights. He said it hit the dumpster on its way out.\""
+   },
+   "s_denny_pay": {
+    "ask": "Did you ask him about the money in the skate?",
+    "say": "\"He said it was two weeks' pay. He said he didn't have a bank.\""
+   },
+   "s_denny_size": {
+    "ask": "Did you ask him about the skates?",
+    "say": "\"He said they were his. Size thirteen. He told us he can't borrow anybody else's.\""
+   },
+   "s_denny_key": {
+    "ask": "What did he say when you asked about the tape?",
+    "say": "\"He said he had a key to that door, and asked us why he'd tape it.\""
+   },
+   "s_denny_confess": {
+    "ask": "Did there come a time when he told you he'd done it?",
+    "say": "\"Yes. He said he came in the front and took it. Then he asked if we could stop.\""
+   },
+   "s_denny_wrong": {
+    "ask": "How did he describe what he'd done?",
+    "say": "\"He told us the bag was red, he'd left Mrs. Pell in her chair, and he'd thrown the bag in the canal.\""
+   },
+   "s_dutton_heard": {
+    "ask": "How did he say he'd learned about the robbery?",
+    "say": "\"He told us he heard it on the radio. He said he'd been after them for years to fix that lock.\""
+   },
+   "s_dutton_closet": {
+    "ask": "Did he tell you what he thought had happened?",
+    "say": "\"He did, without being asked. He said the man put a gun in her face, shut her in the closet and walked off with the bag.\""
+   },
+   "s_dutton_cards": {
+    "ask": "Did you ask him where he was that night?",
+    "say": "\"He said he was out with friends, playing cards.\""
+   },
+   "s_dutton_lodge": {
+    "ask": "Did he say where the card game was?",
+    "say": "\"The Tamiami Lodge. He gave us the hours, eight to midnight. He even told us what he lost.\""
+   },
+   "s_dutton_fine": {
+    "ask": "Did you ask him about his business?",
+    "say": "\"He said it was fine. He told us he didn't owe anybody a dime.\""
+   },
+   "s_dutton_swap": {
+    "ask": "What did he tell you about the office?",
+    "say": "\"That he went in every Wednesday to trade quarters for bills, out of the bottom drawer.\""
+   },
+   "s_dutton_gone": {
+    "ask": "What did he tell you about the back door?",
+    "say": "\"That he'd pulled it shut at four-thirty and hadn't been back. He said he never touched the lock.\""
+   },
+   "s_dutton_nospoke": {
+    "ask": "Did you ask if he'd been in touch with Mrs. Pell?",
+    "say": "\"He said he hadn't talked to her since that Wednesday afternoon.\""
+   },
+   "s_dutton_denny": {
+    "ask": "Did he bring up anybody else?",
+    "say": "\"Denny Rusk. He said he wasn't accusing anybody, and then he told us Denny had a key and no money.\""
+   },
+   "s_dutton_boots": {
+    "ask": "Did you ask him about his boots?",
+    "say": "\"He told us they were nines. He was proud of them.\""
+   },
+   "s_dutton_heels": {
+    "ask": "Did he say anything about the heels?",
+    "say": "\"That he'd had new ones put on in January.\""
+   },
+   "s_dutton_van": {
+    "ask": "Whose van was parked at the shop?",
+    "say": "\"His. He told us it was his, and that it ran like a watch.\""
+   },
+   "s_dutton_clip": {
+    "ask": "What did he say had happened to the van?",
+    "say": "\"That somebody had clipped him in a parking lot the week before. He couldn't tell us which one.\""
+   },
+   "s_dutton_fuse": {
+    "ask": "How did he explain the fuse?",
+    "say": "\"He said it could be his. He'd been in the office that afternoon, and he drops them everywhere.\""
+   },
+   "s_dutton_excuse": {
+    "ask": "How did he explain the tape?",
+    "say": "\"He said he tapes that latch every week, to get his cans out, and that he must have forgotten to pull it off.\""
+   },
+   "s_dutton_cracked": {
+    "ask": "Did he stay with what he'd first said about that door?",
+    "say": "\"No. When we showed him what we had, he said he'd taped it that afternoon.\""
+   },
+   "s_dutton_alone": {
+    "ask": "Did he stay with the lodge?",
+    "say": "\"No. He told us it must have been another week. Then he said he'd been home, alone.\""
+   },
+   "s_dutton_drive": {
+    "ask": "Did he say he'd been near the rink that night?",
+    "say": "\"He said he may have driven past. He told us it was on his way.\""
+   },
+   "s_dutton_behind": {
+    "ask": "Did he ever admit he owed money?",
+    "say": "\"Eventually. He said the bank could have the machines, because nobody else wanted them.\""
+   },
+   "s_dutton_told": {
+    "ask": "Did you ask how he knew about the closet?",
+    "say": "\"He said Denny Rusk must have told him. Then he said he didn't remember.\""
+   },
+   "s_dutton_admit": {
+    "ask": "What did he say at the end of that last interview?",
+    "say": "\"He called it a loan. He said he'd have put it back after June. Then he told us the gun wasn't even loaded.\""
+   }
+  },
+  "things": {
+   "i_tray": {
+    "the": "the cash tray",
+    "show": "the cash tray from Mrs. Pell's desk",
+    "police": {
+     "ask": "What was on the desk when you got there?",
+     "say": "\"The cash tray. It was empty, right down to the pennies.\"",
+     "pin": "Had anybody moved it?",
+     "firm": "\"Not that we were told. It was photographed where it sat.\""
+    },
+    "lab": {
+     "ask": "Whose fingerprints were on the cash tray?",
+     "say": "\"Mrs. Pell's. I found nobody else's.\"",
+     "pin": "Would you expect to find the robber's?",
+     "firm": "\"Not if the robber wore gloves.\""
+    },
+    "close": "He emptied that cash tray down to the pennies."
+   },
+   "i_slip": {
+    "the": "the deposit slip",
+    "show": "a torn bank deposit slip",
+    "police": {
+     "ask": "Did you find anything that showed how much was taken?",
+     "say": "\"A deposit slip, made out for eighteen hundred and twenty dollars. It had been torn.\"",
+     "pin": "Where was it?",
+     "firm": "\"On the desk, next to the cash tray.\""
+    },
+    "lab": {
+     "ask": "What could you tell from the deposit slip?",
+     "say": "\"It's in Mrs. Pell's handwriting. There was nothing else on it.\"",
+     "pin": "You compared the handwriting yourself?",
+     "firm": "\"I did, against samples she wrote for me.\""
+    },
+    "close": "The deposit slip says eighteen hundred and twenty dollars. Nora Pell wrote it out that night, before he came in."
+   },
+   "i_ash": {
+    "the": "the ashtray",
+    "show": "the ashtray from Mrs. Pell's desk",
+    "police": {
+     "ask": "Was there an ashtray in that office?",
+     "say": "\"On the desk. There were four cigarette butts in it.\"",
+     "pin": "All the same kind?",
+     "firm": "\"The same brand. They had pink lipstick on them.\""
+    },
+    "lab": {
+     "ask": "How many people had used that ashtray?",
+     "say": "\"One. The same lipstick is on every butt, and it's Mrs. Pell's.\"",
+     "pin": "Could anybody else have been smoking in there?",
+     "firm": "\"Not into that ashtray.\""
+    },
+    "close": "One person was smoking at that desk. It was a quiet night, until it wasn't."
+   },
+   "i_mug": {
+    "the": "the broken mug",
+    "show": "a broken coffee mug from the office floor",
+    "police": {
+     "ask": "What was on the floor of the office?",
+     "say": "\"A coffee mug, broken. The stain around it was dry.\"",
+     "pin": "Near the desk?",
+     "firm": "\"In front of it. About where you'd drop it if you stood up fast.\""
+    },
+    "lab": {
+     "ask": "What had been in the mug?",
+     "say": "\"Coffee. The fingerprints were Mrs. Pell's.\"",
+     "pin": "Only hers?",
+     "firm": "\"Only hers.\""
+    },
+    "close": "Her coffee was on the floor. That's how fast she stood up."
+   },
+   "i_drawer": {
+    "the": "the file drawer",
+    "show": "the bottom drawer of the office file cabinet",
+    "police": {
+     "ask": "What did you notice about the file cabinet?",
+     "say": "\"The bottom drawer was pulled all the way out. There was a rubber band in it, and that was all.\"",
+     "pin": "And the other drawers?",
+     "firm": "\"Shut. They didn't look as if anybody had tried them.\""
+    },
+    "lab": {
+     "ask": "Could you get any prints from the drawer?",
+     "say": "\"Mrs. Pell's, with smooth smears on top of them.\"",
+     "pin": "What makes a smear like that?",
+     "firm": "\"A glove. Whoever opened that drawer last was wearing them.\""
+    },
+    "close": "One drawer was open. The others hadn't been tried. He knew which one he wanted."
+   },
+   "i_fuse": {
+    "the": "the fuse",
+    "show": "a small glass fuse from the office carpet",
+    "police": {
+     "ask": "Did you find anything that didn't belong in an office?",
+     "say": "\"A little glass fuse, on the carpet by the file cabinet. It was about the size of a thumbnail.\"",
+     "pin": "How close to the cabinet?",
+     "firm": "\"Within reach of it. It's in the photograph, with our marker beside it.\""
+    },
+    "lab": {
+     "ask": "Can you tell us what this fuse is for?",
+     "say": "\"It's a three-amp, slow-blow fuse. Coin-operated game machines use them.\"",
+     "pin": "Was there a fingerprint on it?",
+     "firm": "\"There was a smudge. I can't tell you whose.\""
+    },
+    "close": "A game machine fuse was on that carpet, an arm's length from the drawer. Somebody carried it in."
+   },
+   "i_chair": {
+    "the": "the chair",
+    "show": "a chair found on its side by the supply closet",
+    "police": {
+     "ask": "What did you see near the closet?",
+     "say": "\"A chair, lying on its side. There was a fresh dent under the closet's doorknob.\"",
+     "pin": "What did that suggest to you?",
+     "firm": "\"That somebody had wedged the chair under the knob, with the door shut.\""
+    },
+    "lab": {
+     "ask": "Did you find anything on the chair?",
+     "say": "\"Glove smears, along the back rail.\"",
+     "pin": "Along the top, where you'd take hold of it?",
+     "firm": "\"Exactly there.\""
+    },
+    "close": "He shut her in a closet and wedged a chair under the knob. He wanted time."
+   },
+   "i_bucket": {
+    "the": "the mop bucket",
+    "show": "the mop bucket from the back hall",
+    "police": {
+     "ask": "Was there a mop bucket in the back hall?",
+     "say": "\"Yes. It still had floor wax in it, gone hard.\"",
+     "pin": "Had it been moved?",
+     "firm": "\"It was standing against the wall. It looked put away.\""
+    },
+    "lab": {
+     "ask": "What was in the bucket?",
+     "say": "\"Ordinary floor wax.\"",
+     "pin": "How long does it take to set?",
+     "firm": "\"About an hour. Until then, it takes a mark.\""
+    },
+    "close": "That floor was wet for an hour. Whoever crossed it in that hour left us something."
+   },
+   "i_shoe": {
+    "the": "the shoe print",
+    "show": "a shoe print pressed into the wax in the back hall",
+    "police": {
+     "ask": "What did you find on the floor of the back hall?",
+     "say": "\"A shoe print, in the wax. Somebody had walked on it before it was dry.\"",
+     "pin": "Which way was it pointing?",
+     "firm": "\"Toward the office. It was the only clear one.\""
+    },
+    "lab": {
+     "ask": "What can you tell us about the print in the wax?",
+     "say": "\"It was made by a work boot. A size nine.\"",
+     "pin": "Is there anything unusual about it?",
+     "firm": "\"The heel is newer than the sole. Somebody had that boot repaired.\""
+    },
+    "close": "He walked across wet wax in a size nine work boot, with a new heel on an old sole. He left that behind him, and he didn't know it."
+   },
+   "i_tape": {
+    "the": "the tape",
+    "show": "a strip of black electrical tape from the latch of the back door",
+    "police": {
+     "ask": "Did you look at the back door?",
+     "say": "\"We did. There was black electrical tape over the latch. The door would shut, but it wouldn't lock.\"",
+     "pin": "Could you see that from the inside, walking past?",
+     "firm": "\"Not unless you bent down and looked. The tape was black, and it was lying flat.\""
+    },
+    "lab": {
+     "ask": "Did you find anything on the tape?",
+     "say": "\"A thumbprint, in the glue. It belongs to Calvin Dutton.\"",
+     "pin": "How do you know it's his?",
+     "firm": "\"The county keeps his prints on file, for his coin-machine permit. I compared them. They match.\""
+    },
+    "close": "Somebody taped that latch so the door wouldn't lock. Cal Dutton's thumbprint is in the glue."
+   },
+   "i_ext": {
+    "the": "the fire extinguisher",
+    "show": "a fire extinguisher from the back hall",
+    "police": {
+     "ask": "Was anything out of place in the back hall?",
+     "say": "\"A fire extinguisher was on the floor, under its hook.\"",
+     "pin": "Do you know who put it there?",
+     "firm": "\"No, we don't.\""
+    },
+    "lab": {
+     "ask": "What did you find on the extinguisher?",
+     "say": "\"Prints from at least nine people. Most of them are small.\"",
+     "pin": "Children?",
+     "firm": "\"From the size, yes. Most of them.\""
+    },
+    "close": "There are nine people's hands on that fire extinguisher, and most of them are children. We've told you what it's worth."
+   },
+   "i_gum": {
+    "the": "the gum wrapper",
+    "show": "a grape gum wrapper, folded into a boat",
+    "police": {
+     "ask": "What else did you pick up in the hall?",
+     "say": "\"A gum wrapper. Somebody had folded it into a little boat.\"",
+     "pin": "You thought that might matter?",
+     "firm": "\"We didn't know yet what would.\""
+    },
+    "lab": {
+     "ask": "Did the gum wrapper tell you anything?",
+     "say": "\"It has a child's fingerprints on it.\"",
+     "pin": "No adult's?",
+     "firm": "\"No. Only the child's.\""
+    },
+    "close": "We even showed you the gum wrapper. We didn't want to leave anything out."
+   },
+   "i_skates": {
+    "the": "the black skates",
+    "show": "a pair of black skates, size thirteen, marked D.R.",
+    "police": {
+     "ask": "Whose skates were hanging in the repair room?",
+     "say": "\"They were marked D.R. They were the biggest pair in the building, a thirteen.\"",
+     "pin": "Did anybody else use them?",
+     "firm": "\"We were told they were Denny Rusk's, and nobody else's.\""
+    },
+    "lab": {
+     "ask": "Had more than one person worn these skates?",
+     "say": "\"No. One person, for months. They're a size thirteen.\"",
+     "pin": "You can tell that from the wear?",
+     "firm": "\"The lining takes the shape of a foot. There's one shape in there.\""
+    },
+    "close": "Size thirteen. One person's feet, for months. You saw how big they are."
+   },
+   "i_screw": {
+    "the": "the screwdriver",
+    "show": "a long screwdriver with a bent tip",
+    "police": {
+     "ask": "What did you find on the workbench?",
+     "say": "\"A long screwdriver. The tip was bent.\"",
+     "pin": "Did you find anything it had been used on?",
+     "firm": "\"No door, no lock and no drawer. We looked.\""
+    },
+    "lab": {
+     "ask": "Had the screwdriver been used to break in?",
+     "say": "\"All I found on it was skate grease.\"",
+     "pin": "No paint, no metal from a lock?",
+     "firm": "\"Neither.\""
+    },
+    "close": "Nobody pried open a door that night. Nobody had to."
+   },
+   "i_sleep": {
+    "the": "the sleeping bag",
+    "show": "a sleeping bag, rolled up behind the rental racks",
+    "police": {
+     "ask": "What was behind the skate racks?",
+     "say": "\"A sleeping bag, rolled up tight. There was a toothbrush next to it, in a paper cup.\"",
+     "pin": "How well hidden was it?",
+     "firm": "\"You'd have to move the racks to see it. We nearly missed it.\""
+    },
+    "lab": {
+     "ask": "Could you tell whose sleeping bag it was?",
+     "say": "\"There's a tag in it, with Denny Rusk's name in ink.\"",
+     "pin": "Was anybody else's name on it?",
+     "firm": "\"No.\""
+    },
+    "close": "There was a sleeping bag behind the skate racks, with Denny Rusk's name in it."
+   },
+   "i_cash": {
+    "the": "the envelope of cash",
+    "show": "an envelope with $310 in it, hidden in an old skate",
+    "police": {
+     "ask": "Did you find any money in the building?",
+     "say": "\"Three hundred and ten dollars, in an envelope. It was pushed down into an old skate.\"",
+     "pin": "What kind of bills?",
+     "firm": "\"Tens and fives.\""
+    },
+    "lab": {
+     "ask": "Whose prints were on the envelope?",
+     "say": "\"Denny Rusk's, and Nora Pell's.\"",
+     "pin": "What would you expect on a pay envelope?",
+     "firm": "\"The person who filled it, and the person who opened it. I can't tell you that's what this is.\""
+    },
+    "close": "Three hundred and ten dollars, pushed down into an old skate where nobody would look."
+   },
+   "i_shards": {
+    "the": "the pieces of plastic",
+    "show": "pieces of amber plastic from the back lot",
+    "police": {
+     "ask": "What did you find in the back lot?",
+     "say": "\"Bits of amber plastic, on the ground by the dumpster.\"",
+     "pin": "How long had they been there?",
+     "firm": "\"Not long. The edges were clean, and nothing had driven over them.\""
+    },
+    "lab": {
+     "ask": "What are these pieces of plastic from?",
+     "say": "\"A rear marker lamp. It fits Chevrolet and GMC vans, from 1974 to 1982.\"",
+     "pin": "You can narrow it down to those years?",
+     "firm": "\"The mold number is on one of the pieces. They changed it in 1983.\""
+    },
+    "close": "Somebody broke a lamp getting out of that lot. It came off a Chevrolet or a GMC van."
+   },
+   "i_paint": {
+    "the": "the scrape on the dumpster",
+    "show": "a scrape of white paint on the dumpster",
+    "police": {
+     "ask": "Was there any damage to the dumpster?",
+     "say": "\"A fresh scrape, down to bright metal. It had white paint in it.\"",
+     "pin": "How high off the ground?",
+     "firm": "\"About where a bumper would hit.\""
+    },
+    "lab": {
+     "ask": "What was the paint from the dumpster?",
+     "say": "\"White enamel. General Motors used it on its cars and trucks.\"",
+     "pin": "Can you tell us which truck?",
+     "firm": "\"No. I can tell you who made the paint.\""
+    },
+    "close": "There's white paint on that dumpster, and it's fresh. Somebody left in a hurry."
+   },
+   "i_glove": {
+    "the": "the work glove",
+    "show": "an old canvas work glove from the back lot",
+    "police": {
+     "ask": "Did you find a glove?",
+     "say": "\"One. A canvas work glove, for the left hand, out in the lot.\"",
+     "pin": "What sort of condition was it in?",
+     "firm": "\"Stiff, and pressed flat. It looked as if it had been run over for a while.\""
+    },
+    "lab": {
+     "ask": "Could that glove have been worn that night?",
+     "say": "\"I doubt it. It's full of old rain and cardboard dust. It had been out there for weeks.\"",
+     "pin": "Weeks, and not days?",
+     "firm": "\"Weeks.\""
+    },
+    "close": "The glove had been out there for weeks. We told you so, because you should know what doesn't matter."
+   },
+   "i_bottle": {
+    "the": "the beer bottle",
+    "show": "a half-full beer bottle from the back lot",
+    "police": {
+     "ask": "Was there anything else in the lot?",
+     "say": "\"A beer bottle, standing up, half full.\"",
+     "pin": "Did you find out who left it?",
+     "firm": "\"No.\""
+    },
+    "lab": {
+     "ask": "Whose prints were on the bottle?",
+     "say": "\"Two people's. Neither of them is on file.\"",
+     "pin": "Did you compare them to Mr. Dutton and Mr. Rusk?",
+     "firm": "\"I did. They aren't theirs.\""
+    },
+    "close": "We never found out whose bottle that was, and we told you that."
+   },
+   "i_tires": {
+    "the": "the tire marks",
+    "show": "tire marks from the back lot",
+    "police": {
+     "ask": "Were there any tire marks behind the building?",
+     "say": "\"A lot of them, one on top of another, back toward the alley.\"",
+     "pin": "Could you pick one set out?",
+     "firm": "\"Not by eye.\""
+    },
+    "lab": {
+     "ask": "Could you match the tire marks to anything?",
+     "say": "\"To at least six different vehicles. One of them is the garbage truck.\"",
+     "pin": "Can you say which was there that night?",
+     "firm": "\"No. I can't.\""
+    },
+    "close": "Six vehicles left tracks in that lot. We can't tell you which was last, and we didn't pretend to."
+   },
+   "w_bag": {
+    "the": "the bank bag",
+    "show": "a blue bank bag with the rink's name on it, found under a pinball machine in Cal Dutton's shop",
+    "police": {
+     "ask": "What did you find when you searched the shop?",
+     "say": "\"A blue bank bag, under a pinball machine. It had the rink's name on it.\"",
+     "pin": "Was there anything in it?",
+     "firm": "\"Nineteen hundred and five dollars.\""
+    },
+    "close": "The Starlite's bank bag was under a pinball machine in Cal Dutton's shop. The money was still in it."
+   },
+   "w_boots": {
+    "the": "the work boots",
+    "show": "a pair of size nine work boots from Cal Dutton's shop",
+    "police": {
+     "ask": "Did you find any boots at the shop?",
+     "say": "\"By the back door. A pair of work boots, size nine, with new heels.\"",
+     "pin": "Was there anything on them?",
+     "firm": "\"Floor wax, down in the seams.\""
+    },
+    "close": "Size nine. New heels. And floor wax, down in the seams."
+   },
+   "w_gun": {
+    "the": "the revolver",
+    "show": "a revolver and a ski mask from a toolbox in Cal Dutton's shop",
+    "police": {
+     "ask": "What was in the toolbox?",
+     "say": "\"I lifted out the top tray, and there was a ski mask and a revolver under it.\"",
+     "pin": "Was the gun loaded?",
+     "firm": "\"No. It was empty.\""
+    },
+    "close": "A ski mask, and a revolver under it. They were in Cal Dutton's toolbox, under the top tray."
+   },
+   "w_van": {
+    "the": "the broken lamp",
+    "show": "the broken rear lamp on Cal Dutton's van",
+    "police": {
+     "ask": "What did you notice about the van?",
+     "say": "\"One of the rear marker lamps was smashed. What was left of it was amber.\"",
+     "pin": "Was there any other damage?",
+     "firm": "\"There was green paint on the bumper. The dumpster behind the rink is green.\""
+    },
+    "close": "The lamp on his van is smashed, and there's green paint on his bumper. The dumpster behind the rink is green."
+   },
+   "w_lamp": {
+    "the": "the new lamp",
+    "show": "the new rear lamp on Cal Dutton's van",
+    "police": {
+     "ask": "What did you notice about the van?",
+     "say": "\"One rear lamp was brand new. The other three were as old as the van.\"",
+     "pin": "What about the bumper?",
+     "firm": "\"Somebody had scrubbed it, in one place, down to the metal.\""
+    },
+    "close": "One new lamp, on a six-year-old van. And a bumper somebody had scrubbed to the metal."
+   },
+   "w_ash": {
+    "the": "the burned boot soles",
+    "show": "burned boot soles from an oil drum behind Cal Dutton's shop",
+    "police": {
+     "ask": "What was in the oil drum?",
+     "say": "\"What was left of a pair of boots. The soles had burned, and it was still warm.\"",
+     "pin": "Was there enough left to tell us anything?",
+     "firm": "\"The heels. They didn't burn.\""
+    },
+    "close": "Somebody burned a pair of boots behind Cal Dutton's shop. The drum was still warm when we got there."
+   },
+   "w_crib": {
+    "the": "the search of the apartment",
+    "show": "what the police found in Denny Rusk's sister's apartment",
+    "police": {
+     "ask": "What did you find at the apartment?",
+     "say": "\"A crib, a hot plate and two mattresses. Nothing from the rink.\"",
+     "pin": "You searched all of it?",
+     "firm": "\"Both rooms. His sister watched us do it.\""
+    },
+    "close": "We searched his sister's apartment. We found a crib and a hot plate."
+   },
+   "r_denny_evict": {
+    "the": "the eviction notice",
+    "show": "an eviction notice from the Coral Arms, with Denny Rusk's name on it",
+    "police": {
+     "ask": "Did you look into where Denny Rusk was living?",
+     "say": "\"We did. He'd been put out of the Coral Arms on February twentieth.\"",
+     "pin": "Do you know why?",
+     "firm": "\"He was two months behind on the rent.\""
+    },
+    "close": "He was put out on February twentieth. The rink was robbed two weeks later."
+   },
+   "r_denny_1981": {
+    "the": "the shoplifting record",
+    "show": "Denny Rusk's shoplifting record, from 1981",
+    "police": {
+     "ask": "Did Denny Rusk have a record?",
+     "say": "\"One shoplifting charge, from 1981. A radio.\"",
+     "pin": "How did that end?",
+     "firm": "\"He was put on probation, and he finished it without any trouble.\""
+    },
+    "close": "It was one radio, three years ago. You'll decide what that's worth."
+   },
+   "r_dutton_debt": {
+    "the": "the bank note",
+    "show": "a bank note on Cal Dutton's fourteen game machines",
+    "police": {
+     "ask": "Did you look into Cal Dutton's finances?",
+     "say": "\"We found a bank note on his machines, all fourteen of them. He was three payments behind.\"",
+     "pin": "When was the bank going to act?",
+     "firm": "\"March fifteenth. Eight days after the robbery.\""
+    },
+    "close": "Three payments behind, on fourteen machines, and the bank was coming on the fifteenth. The rink was robbed on the seventh."
+   },
+   "r_dutton_van": {
+    "the": "the van registration",
+    "show": "the registration for Cal Dutton's van",
+    "police": {
+     "ask": "Did you find out what Cal Dutton drives?",
+     "say": "\"A 1978 Chevrolet van. It's registered to him.\"",
+     "pin": "What color?",
+     "firm": "\"White.\""
+    },
+    "close": "A white 1978 Chevrolet van. The registration has his name on it."
+   },
+   "r_lodge": {
+    "the": "the lodge's closing notice",
+    "show": "a notice that the Tamiami Lodge was closed that week for termites",
+    "police": {
+     "ask": "Did you check with the Tamiami Lodge?",
+     "say": "\"We did. It was closed that week. They had it tented for termites.\"",
+     "pin": "On that Wednesday as well?",
+     "firm": "\"From Monday to Thursday. Nobody was let in.\""
+    },
+    "close": "The Tamiami Lodge was closed that whole week. It had a tent over it."
+   },
+   "r_noreport": {
+    "the": "the accident records",
+    "show": "a year of accident records with no report for Cal Dutton's van",
+    "police": {
+     "ask": "Did anybody report an accident with Mr. Dutton's van?",
+     "say": "\"No. There's nothing on file.\"",
+     "pin": "How far back did you look?",
+     "firm": "\"The whole year.\""
+    },
+    "close": "If somebody hit that van, nobody ever said so. Not on any day of that year."
+   },
+   "r_nora": {
+    "the": "the bonding record",
+    "show": "Nora Pell's bonding record",
+    "police": {
+     "ask": "Did you look into Nora Pell?",
+     "say": "\"We did. She's been bonded to handle cash since 1961.\"",
+     "pin": "Has there ever been a claim against her?",
+     "firm": "\"Not one. No debts and no arrests, either.\""
+    },
+    "close": "Nora Pell has handled other people's money since 1961. There's never been a dollar missing."
+   }
+  },
+  "topics": {
+   "t_robbery": {
+    "ask": "What can you tell the jury about the robbery?",
+    "pin": "What were you doing in the minutes before it happened?"
+   },
+   "t_robber": {
+    "ask": "What can you tell us about the man who did this?",
+    "pin": "Is there anything about him you'd know again?"
+   },
+   "t_closing": {
+    "ask": "Tell us about closing up that Wednesday.",
+    "pin": "Who left last, and by which door?"
+   },
+   "t_night": {
+    "ask": "Where were you that Wednesday night?",
+    "pin": "Can you give us that hour by hour?"
+   },
+   "t_door": {
+    "ask": "What can you tell us about the back door?",
+    "pin": "When did you last see that door for yourself?"
+   },
+   "t_money": {
+    "ask": "What do you know about the money?",
+    "pin": "Where exactly was it kept?"
+   },
+   "t_games": {
+    "ask": "What can you tell us about the game machines?",
+    "pin": "How long were those machines going to stay?"
+   },
+   "t_heard": {
+    "ask": "What did you hear that night?",
+    "pin": "Where were you standing when you heard it?"
+   },
+   "t_boots": {
+    "ask": "Tell the jury about your boots.",
+    "pin": "Have those boots ever been repaired?"
+   },
+   "t_van": {
+    "ask": "What can you tell us about the van?",
+    "pin": "When was it damaged?"
+   },
+   "t_details": {
+    "ask": "In your own words, what happened?",
+    "pin": "What did you do with the money?"
+   },
+   "p_nora_floor": {
+    "ask": "Who laid the floor in that rink?",
+    "pin": "How long have you looked after it?"
+   },
+   "p_denny_sister": {
+    "ask": "Do you have family in town?",
+    "pin": "Did you ask your sister for help?"
+   },
+   "p_dutton_wedding": {
+    "ask": "Is there a wedding coming up in your family?",
+    "pin": "Who was paying for it?"
+   },
+   "nora": {
+    "ask": "How well do you know Nora Pell?",
+    "pin": "When did you last speak to her?"
+   },
+   "denny": {
+    "ask": "How well do you know Denny Rusk?",
+    "pin": "When did you last speak to him?"
+   },
+   "dutton": {
+    "ask": "How well do you know Cal Dutton?",
+    "pin": "When did you last speak to him?"
+   }
+  }
+ },
+ "address": {
+  "nora": "Mrs. Pell",
+  "denny": "Mr. Rusk",
+  "dutton": "Mr. Dutton",
+  "lab": "Dr. Voss",
+  "tolliver": "Mr. Tolliver",
+  "moss": "Mr. Moss"
+ },
+ "pretrial": {
+  "days": [
+   "May 30 / AM",
+   "May 30 / PM",
+   "June 4 / AM"
+  ],
+  "handoff": [
+   "The detectives are finished with it. {who} has been in the county jail since the arrest.",
+   "Now somebody has to prove it to six people who have never set foot in the Starlite."
+  ],
+  "promise_needs": {
+   "why": {
+    "dutton": [
+     "r_dutton_debt",
+     "s_dutton_behind"
+    ],
+    "denny": [
+     "r_denny_evict",
+     "s_denny_noplace"
+    ]
+   },
+   "in": {
+    "dutton": [
+     "i_tape",
+     "s_dutton_cracked",
+     "s_dutton_excuse"
+    ],
+    "denny": [
+     "s_nora_keys",
+     "s_denny_key",
+     "s_dutton_denny",
+     "s_denny_stayed",
+     "i_sleep",
+     "s_nora_early"
+    ]
+   },
+   "crime": {
+    "dutton": [
+     "s_nora_straight",
+     "s_nora_knew",
+     "s_denny_drawer",
+     "s_dutton_swap"
+    ],
+    "denny": [
+     "s_nora_robbery",
+     "s_nora_tall",
+     "s_nora_kneeling",
+     "s_nora_denny"
+    ]
+   },
+   "away": {
+    "dutton": [
+     "i_shards",
+     "s_denny_van"
+    ],
+    "denny": [
+     "i_cash"
+    ]
+   },
+   "after": {
+    "dutton": [
+     "s_dutton_closet"
+    ],
+    "denny": [
+     "s_denny_notthere",
+     "s_denny_home",
+     "s_denny_address"
+    ]
+   }
+  },
+  "prep": {
+   "nora": "Nora Pell sits in the witness chair in an empty courtroom, and answers until she stops looking at the door.",
+   "denny": "Denny Rusk practices looking at people while he talks. He gets as far as the second row.",
+   "dutton": "Cal Dutton doesn't think he needs the practice. He gets a little less funny each time through.",
+   "detective": "You go through the notebook page by page. The answers get shorter, and better.",
+   "lab": "Dr. Voss explains it, and explains it again, until somebody who hated school could follow it."
+  },
+  "depositions": {
+   "nora": [
+    {
+     "for": [
+      "dutton"
+     ],
+     "version": [
+      "loan"
+     ],
+     "q": "What kind of gun was it, Mrs. Pell?",
+     "a": "\"The kind you look at.\" She thinks about it. \"A handgun. I couldn't tell you more than that.\"",
+     "gives": []
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "version": [
+      "loan"
+     ],
+     "q": "Who knew there was money in that bottom drawer?",
+     "a": "\"Me. Denny. Cal swaps me quarters for bills out of it every week.\"",
+     "gives": [
+      "s_nora_knew"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "version": [
+      "other",
+      "unproven"
+     ],
+     "q": "How tall was the man you saw?",
+     "a": "\"Six foot. More than that.\"",
+     "gives": [
+      "s_nora_tall"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "version": [
+      "other",
+      "unproven"
+     ],
+     "q": "You told the first officer that the back door was locked. Did you try it?",
+     "a": "She turns her lighter over. \"No. I heard it shut. I never tried the handle.\"",
+     "gives": [
+      "s_nora_untested"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "q": "Where were you when you got a good look at him?",
+     "a": "\"In my chair. Then I was on my knees.\"",
+     "gives": [
+      "s_nora_kneeling"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "q": "Has Denny Rusk ever taken anything that wasn't his?",
+     "a": "\"No.\" She doesn't wait for the end of the question. \"Not a quarter.\"",
+     "gives": []
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "version": [
+      "other"
+     ],
+     "q": "What size does he wear, Mrs. Pell?",
+     "a": "\"Thirteen. We had to send away for his skates.\"",
+     "gives": [
+      "s_nora_size"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "version": [
+      "pushed"
+     ],
+     "q": "Did you ever see the robber's face?",
+     "a": "\"He had a mask on. I said I thought of Denny. It was only how tall he was.\"",
+     "gives": [
+      "s_nora_denny"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "q": "How do you pay him?",
+     "a": "\"Cash. A hundred fifty-five a week, in an envelope.\"",
+     "gives": [
+      "s_nora_pay"
+     ]
+    }
+   ],
+   "denny": [
+    {
+     "for": [
+      "dutton"
+     ],
+     "q": "Mr. Rusk, what was the first thing you told the police about that night?",
+     "a": "He looks at his hands. \"That I wasn't there.\"",
+     "gives": [],
+     "needs": [
+      "s_denny_notthere"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "needs": [
+      "s_denny_stayed"
+     ],
+     "q": "The van you say you saw. Who was driving it?",
+     "a": "\"I don't know. It didn't have its lights on. It was a light color.\"",
+     "gives": [
+      "s_denny_van"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "q": "Do you have a key to the back door?",
+     "a": "\"Yes. Mrs. Pell gave me keys to all of it.\"",
+     "gives": [
+      "s_denny_key"
+     ]
+    },
+    {
+     "for": [
+      "dutton"
+     ],
+     "q": "Where do you live?",
+     "a": "It takes him a while. \"I don't really have a place right now.\"",
+     "gives": [
+      "s_denny_noplace"
+     ]
+    }
+   ],
+   "dutton": [
+    {
+     "for": [
+      "denny"
+     ],
+     "q": "How is business, Mr. Dutton?",
+     "a": "\"Fine. It goes up and it goes down.\" He smiles at the court reporter.",
+     "gives": [
+      "s_dutton_fine"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "needs": [
+      "i_shoe"
+     ],
+     "q": "What size boot do you wear?",
+     "a": "\"Nines.\" He looks under the table at them, as if to check.",
+     "gives": [
+      "s_dutton_boots"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "q": "Where were you that Wednesday night?",
+     "a": "\"Out with friends. Playing cards.\"",
+     "gives": [
+      "s_dutton_cards"
+     ]
+    },
+    {
+     "for": [
+      "denny"
+     ],
+     "q": "Who else knew about the money in that office?",
+     "a": "\"I swap her quarters for bills out of that drawer. So does every route man in town, wherever he goes.\"",
+     "gives": [
+      "s_dutton_swap"
+     ]
+    }
+   ]
+  },
+  "plea": {
+   "dutton": {
+    "accepts": [
+     [
+      0,
+      0
+     ],
+     [
+      17,
+      3
+     ],
+     [
+      22,
+      7
+     ],
+     [
+      28,
+      9
+     ],
+     [
+      33,
+      11
+     ],
+     [
+      38,
+      15
+     ]
+    ],
+    "replies": {
+     "accepted": [
+      "\"He read it twice, and then he asked me for a pen,\" Mr. Salas says. \"We'll take it.\""
+     ],
+     "refused": [
+      "\"He laughed,\" Mr. Salas says. \"He wants his day in court. So do I.\"",
+      "\"I have to show him every offer,\" Mr. Salas says. \"I showed him. It took about a second.\"",
+      "\"He says he can talk to anybody,\" Mr. Salas says. \"He'd like to talk to a jury.\""
+     ],
+     "countered": [
+      "\"Not for that,\" Mr. Salas says. \"Make it {charge}, {rec}, and I can get him to listen.\"",
+      "\"You're not far off,\" Mr. Salas says. \"He might sign for {charge}, {rec}.\""
+     ],
+     "holding": [
+      "\"That was quick,\" Mr. Salas says. \"When somebody opens that low, I start to wonder what's worrying them. Try me with {charge}, {rec}.\""
+     ],
+     "refused_after": [
+      "\"Six people looked at him and couldn't do it,\" Mr. Salas says. \"He'll take his chances with nobody.\"",
+      "\"He's already picked up his jacket,\" Mr. Salas says. \"No.\""
+     ]
+    }
+   },
+   "denny": {
+    "accepts": [
+     [
+      -99,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      11,
+      7
+     ]
+    ],
+    "replies": {
+     "accepted": [
+      "\"He asked me if it would be over,\" Mr. Salas says. \"I told him yes. We'll take it.\""
+     ],
+     "refused": [
+      "\"He doesn't say much,\" Mr. Salas says. \"But he shook his head, and he kept on shaking it.\"",
+      "\"I read it to him twice,\" Mr. Salas says. \"The answer's no.\"",
+      "\"No,\" Mr. Salas says. \"He's twenty-four. I'm not asking him to sign that.\""
+     ],
+     "countered": [
+      "\"He's scared of all of it,\" Mr. Salas says. \"If it were {charge}, {rec}, I think he'd sign.\"",
+      "\"Come down some more,\" Mr. Salas says. \"Make it {charge}, {rec}.\""
+     ],
+     "holding": [
+      "\"You want this one gone, don't you?\" Mr. Salas says. \"So make it {charge}, {rec}.\""
+     ],
+     "refused_after": [
+      "\"He wants to go home,\" Mr. Salas says. \"I told him he probably can.\"",
+      "\"I read it to him twice,\" Mr. Salas says. \"The answer's no.\""
+     ]
+    }
+   }
+  },
+  "who": {
+   "tolliver": "is the steward at the Tamiami Lodge",
+   "moss": "sells skates to half the rinks in the county"
+  }
+ },
+ "inferred": {
+  "taking": [
+   "s_nora_straight",
+   "s_nora_knew",
+   "i_drawer",
+   "i_slip",
+   "i_cash",
+   "s_dutton_told"
+  ],
+  "fear": [
+   "s_nora_tall",
+   "s_denny_heard",
+   "i_chair",
+   "i_mug"
+  ],
+  "firearm": [
+   "s_nora_kneeling"
+  ]
+ },
+ "last_look": "Bird Road, in the summer. The rink opens at four. Nobody turns the star on until it gets dark."
+}

@@ -1,6 +1,7 @@
 extends "res://tests/suite.gd"
 ## The rules of the new investigation, on the Starlite case.
 
+const Catalog := preload("res://src/io/catalog.gd")
 const Affidavit := preload("res://src/investigation/affidavit.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Player := preload("res://tools/investigation_player.gd")
@@ -380,3 +381,22 @@ func _sources(from: Variant, person: String, into: Dictionary) -> void:
 	elif from is Array:
 		for value: Variant in from:
 			_sources(value, person, into)
+
+
+## A question about somebody's own statement never reads it back to them, and pinning it down gets an answer written for it.
+func test_investigation_pin_down_does_not_quote() -> void:
+	var data: Dictionary = Catalog.load_json("res://data/investigation/starlite.json")
+	var game := Investigation.new({"case": "starlite", "seed": 1, "detectives": ["cruz", "price"]})
+	for id: String in data["cards"]:
+		var info: Dictionary = data["cards"][id]
+		if info["kind"] not in ["statement", "evidence", "record"]:
+			continue
+		ok(data["words"].has(id), "%s has words to be spoken of" % id)
+		if info["kind"] != "statement":
+			continue
+		var words: Dictionary = data["words"][id]
+		ok(words["press"][0].ends_with("?") and words["press"][1] != "" and words["you"] != "", "%s has a question and an answer" % id)
+		for verb: String in ["ask", "pin", "confront"]:
+			var said := game.line("cruz", verb, id if verb != "confront" else "i_tape", id if verb == "confront" else "", info["by"])
+			ok(not said.contains(info["text"]) and not said.contains("How do you know that?"), "%s about %s doesn't read it back: %s" % [verb, id, said])
+			ok(not said.contains(words["press"][1].replace("\"", "")), "and doesn't answer itself")

@@ -1,0 +1,88 @@
+extends RefCounted
+## Turns moments of the investigation into comic pages. The case's own panels come from its data, and the shared ones are the same for every case.
+
+const Investigation := preload("res://src/investigation/investigation.gd")
+
+const ARRIVE := {"moment": "moment-arrive-day", "see": "A police car outside, seen across an empty parking lot"}
+const FORENSICS := {"moment": "moment-forensics", "see": "A row of paper evidence bags, sealed and labeled"}
+const LIGHTS_OFF := {"moment": "moment-lights-off", "see": "The empty place, with the last light going off"}
+const DAY := {"mood": "mood-city-day", "see": "Miami's skyline in the morning, behind palm trees"}
+const NIGHT := {"mood": "mood-city-night", "see": "Miami at night, all lit windows"}
+const KNOCK := {"moment": "moment-knock", "see": "A fist about to knock, and a folded paper"}
+const DOOR := {"moment": "moment-door", "see": "A door standing open"}
+const RECORDER := {"moment": "moment-recorder", "see": "A tape recorder on a table, both reels turning"}
+const LAWYER := {"moment": "moment-lawyer", "see": "A telephone, slid across a table"}
+const HANDCUFFS := {"moment": "moment-handcuffs", "see": "Handcuffs, closed"}
+const BACK_SEAT := {"moment": "moment-back-seat", "see": "The back seat of a police car, through the wire"}
+const STATION := {"moment": "moment-station", "see": "The station doors at night"}
+const DRAWER := {"moment": "moment-drawer", "see": "A file drawer, sliding shut on a folder"}
+const FILE_LANDS := {"moment": "moment-file-lands", "see": "A thick folder landing on a desk"}
+
+
+static func intro(data: Dictionary) -> Array:
+	return [{"title": data["title"], "note": "", "panels": data["intro"]}]
+
+
+static func arrival(inv: Investigation) -> Array:
+	var panels := [ARRIVE.merged({"words": "%s. %s." % [inv.time_name(), inv.data["places"][inv.data["scene"]["place"]]["name"]]})]
+	for by: String in inv.setup["detectives"]:
+		panels.append({"person": [by, "calm"], "see": inv.detective(by)["name"], "who": inv.detective(by)["name"], "says": inv.data["arrives"][by]})
+	return [{"title": "The scene", "note": "", "panels": panels}]
+
+
+static func release() -> Array:
+	return [{"title": "The scene is released", "note": "", "panels": [FORENSICS.merged({"words": "Forensics takes what has a marker."}), LIGHTS_OFF.merged({"words": "The rest is swept up and gone."})]}]
+
+
+static func shift(inv: Investigation) -> Array:
+	var morning: bool = inv.block % 2 == 0
+	var words: String = "%d half day%s left." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s"]
+	if inv.blocks_left() <= 0:
+		words = "The captain wants an affidavit tonight, or the case goes in a drawer."
+	return [{"title": inv.time_name(), "note": "", "panels": [(DAY if morning and inv.blocks_left() > 0 else NIGHT).merged({"words": words})]}]
+
+
+static func interrogation(inv: Investigation, person: String) -> Array:
+	return [{"title": "The interview room", "note": "", "panels": [RECORDER.merged({"words": "%s. %s has the right to remain silent, and signs the card that says so." % [inv.time_name(), inv.card(person)["title"]]})]}]
+
+
+static func wants_lawyer(inv: Investigation, person: String) -> Array:
+	return [{"title": "No more questions", "note": "", "panels": [LAWYER.merged({"words": "%s has asked for a lawyer. Nobody asks anything else." % inv.card(person)["title"]})]}]
+
+
+static func admission(inv: Investigation, person: String) -> Array:
+	return [{"title": "On tape", "note": "", "panels": [RECORDER.merged({"who": "%s's version" % inv.card(person)["title"], "words": "The reels keep turning. It's all on tape, and %s signs the statement." % inv.card(person)["title"]})]}]
+
+
+static func warrant(inv: Investigation, place: String) -> Array:
+	return [{"title": "The search warrant", "note": "", "panels": [KNOCK.merged({"words": "%s. The judge has signed." % inv.data["places"][place]["name"]}), DOOR.merged({"words": "\"Police. We have a warrant.\""})]}]
+
+
+static func arrest(inv: Investigation) -> Array:
+	var who: String = inv.card(inv.ending["arrested"])["title"]
+	return [
+		{"title": "The arrest", "note": "", "panels": [HANDCUFFS.merged({"words": "%s. %s is under arrest." % [inv.data["times"][inv.ending["block"]], who]}), BACK_SEAT.merged({"words": "Nobody says anything on the way in."}), STATION.merged({"words": "The report is typed by midnight."})]},
+		{"title": "The State Attorney", "note": "", "panels": [FILE_LANDS.merged({"words": "The file lands on a desk across town."}), {"room": "state-attorney-day", "see": "The State Attorney's Office: tall windows, law books, wood paneling", "words": "From here, somebody has to prove it."}]},
+	]
+
+
+static func unsolved(inv: Investigation) -> Array:
+	return [{"title": "Unsolved", "note": "", "panels": [DRAWER.merged({"words": "Nobody is charged. The file goes in a drawer, and stays open."})]}]
+
+
+## The newest thing a person has said in each part of their story: [statement, panel].
+static func story(inv: Investigation, person: String) -> Array:
+	var out := []
+	for part: Array in inv.data["versions"].get(person, []):
+		for entry: Array in part:
+			if entry[0] in inv.case_file and not inv.replaced.has(entry[0]):
+				out.append(entry)
+				break
+	return out
+
+
+## A person's version, drawn from what they have said. Black still means nobody has described it.
+static func version(inv: Investigation, entries: Array, changed: bool) -> Array:
+	var who: String = inv.card(inv.card(entries[0][0])["by"])["title"]
+	return [{"title": "%s, again" % who if changed else "%s's version" % who, "note": "", "panels": entries.map(func(entry: Array) -> Dictionary:
+		return (entry[1] as Dictionary).merged({"who": "%s says" % who, "says": inv.card(entry[0])["text"]}))}]

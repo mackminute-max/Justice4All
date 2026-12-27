@@ -47,6 +47,9 @@ var warned := {}  # person -> block in which they learned what the police have
 var submitted: Array[Dictionary] = []  # locked copies: {kind, place, block, draft, approved, words, unsupported}
 var court := {"witnesses": [], "threats": [], "bluffs": [], "overstated": [], "left_out": [], "searches": [], "custody": []}
 var ending := {}
+var first_words := {}  # statement -> {by, block, verb, asked, shown}: who asked, when, and what this person had been shown or told by then
+var told := {}  # person -> [{card, by, block, claimed}], in the order the detectives brought things up
+var replaced := {}  # statement -> the statement that took its place, when somebody changed their story
 
 
 func _init(run_setup: Dictionary) -> void:
@@ -85,10 +88,15 @@ func to_save() -> Dictionary:
 
 
 ## Applies a command. Returns a reason and changes nothing if the rules refuse it.
+## A command may carry "at", the number of commands before it. A second click on the same button then does nothing.
 func dispatch(command: Dictionary) -> String:
+	if command.has("at") and int(command["at"]) != commands.size():
+		return "that's already done"
 	var error := _apply(command)
 	if error == "":
-		commands.append(command.duplicate(true))
+		var kept := command.duplicate(true)
+		kept.erase("at")
+		commands.append(kept)
 	return error
 
 
@@ -221,6 +229,16 @@ func reading(by: String, person: String) -> Dictionary:
 	return out
 
 
+## How the case's own writing speaks of a card: {the, you: a statement told back in the second person, press: [a question about one detail, its answer]}.
+func words(id: String) -> Dictionary:
+	return data.get("words", {}).get(id, {})
+
+
+## What a detective calls something in the middle of a sentence.
+func about(id: String) -> String:
+	return words(id).get("the", "this: " + str(card(id)["title"]).left(1).to_lower() + str(card(id)["title"]).substr(1))
+
+
 ## The exact words the detective will say.
 func line(by: String, verb: String, id: String, statement := "", to := "") -> String:
 	var info := card(id)
@@ -230,19 +248,22 @@ func line(by: String, verb: String, id: String, statement := "", to := "") -> St
 				return info[verb]
 			if info["kind"] == "statement":
 				if info["by"] == to:
-					return "You said, \"%s\" %s" % [info["text"], "Go on." if verb == "ask" else "How do you know that?"]
-				return "%s told us this: \"%s\" %s" % [card(info["by"])["title"], info["text"], "What do you say to that?" if verb == "ask" else "Which part of that is wrong?"]
-			return "%s. What can you tell me about it?" % info["title"] if verb == "ask" else "%s. When did you last see it, or touch it?" % info["title"]
+					# Nobody wants their own words read back to them. Each statement has a question about one detail of it.
+					return "Let's go back to %s. Is there anything you left out?" % about(id) if verb == "ask" else str(words(id).get("press", ["How do you know that?"])[0])
+				return "%s told us this: \"%s\" %s" % [card(info["by"])["title"], info["text"], "What do you say to that?" if verb == "ask" else "What can you tell me about that, exactly?"]
+			if verb == "ask":
+				return "I'd like to show you something. What can you tell me about %s?" % about(id)
+			return "Take a good look at %s. %s" % [about(id), "Have you ever handled that, or moved it?" if info["kind"] == "evidence" else "Is there anything in there you can explain?"]
 		"confront":
-			var claim := "You're not telling me the truth." if statement == "" else "You said, \"%s\"" % card(statement)["text"]
+			var claim := "You're not telling me the truth." if statement == "" else "You told us %s." % words(statement)["you"] if words(statement).has("you") else "You said, \"%s\"" % card(statement)["text"]
 			match info["kind"]:
 				"topic", "person", "personal":
 					return "%s I don't believe you." % claim if statement != "" else claim
 				"statement":
 					if info["by"] == to:
-						return "%s But you also said, \"%s\"" % [claim, info["text"]]
+						return "%s You also told us %s. Which is it?" % [claim, words(id)["you"]] if words(id).has("you") else "%s But you also said, \"%s\"" % [claim, info["text"]]
 					return "%s %s says, \"%s\"" % [claim, card(info["by"])["title"], info["text"]]
-			return "%s Then explain this. %s." % [claim, info["title"]]
+			return "%s Then explain %s." % [claim, about(id)]
 		"bluff":
 			return data["items"].get(id, {}).get("bluff", "The lab found your prints on the %s." % info["title"].to_lower() if is_item(id) else "We've got somebody who saw you there.")
 		"intimidate":
@@ -543,10 +564,10 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 	var cost: Dictionary = rules["cost"]
 	var said := line(by, verb, id, statement, person)
 	# Threats and small talk are the same whatever the subject, unless something personal is behind them.
-	var about := id
+	var subject := id
 	if verb == "small" or verb == "intimidate" and card(id)["kind"] != "personal":
-		about = ""
-	var key := "%s:%s:%s" % [verb, about if about != "" else by, statement]
+		subject = ""
+	var key := "%s:%s:%s" % [verb, subject if subject != "" else by, statement]
 	var before := {"patience": dots(state["patience"]), "law": dots(state["law"])}
 	state["was"] = before
 	state["last"] = ""
@@ -563,7 +584,7 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 		if verb == "intimidate":
 			answer = {"text": info["misc"]["threat_again"]}
 			state["flags"]["threatened"] = true
-			court["threats"].append({"person": person, "by": by, "block": block, "personal": about != "", "gave": []})
+			court["threats"].append({"person": person, "by": by, "block": block, "personal": subject != "", "gave": []})
 	else:
 		state["played"][key] = true
 		match verb:
@@ -584,9 +605,28 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 	state["patience"] = maxi(0, state["patience"])
 	state["law"] = maxi(0, state["law"])
 	answer = _breaking_point(person, verb, answer)
+	_remember_words(person, by, verb, id, said, answer.get("gives", []))
+	if tag == "broke":
+		for new: String in answer["gives"]:
+			if data["cards"].get(new, {}).get("by", "") == person:
+				replaced[statement] = new
+				break
 	var gained := _gain(answer.get("gives", []))
 	state["log"].append({"by": by, "verb": verb, "card": id, "said": said, "text": answer["text"], "gives": gained, "tag": tag, "cue": _cue(person, before), "block": block, "face": expression(person)})
 	return ""
+
+
+## Keeps the first wording with who asked for it, and what the detectives had already given away. What they bring up now counts too.
+func _remember_words(person: String, by: String, verb: String, id: String, said: String, gives: Array) -> void:
+	var shows: bool = verb in ["ask", "pin", "confront", "bluff"] and (card(id)["kind"] in ["evidence", "record"] or card(id)["kind"] == "statement" and card(id)["by"] != person)
+	if shows and not told.get(person, []).any(func(entry: Dictionary) -> bool: return entry["card"] == id):
+		told[person] = told.get(person, []) + [{"card": id, "by": by, "block": block, "claimed": verb == "bluff"}]
+	for new: String in gives:
+		if data["cards"].get(new, {}).get("by", "") == person and new not in case_file and not first_words.has(new):
+			first_words[new] = {"by": by, "block": block, "verb": verb, "asked": said, "shown": told.get(person, []).map(func(entry: Dictionary) -> String: return entry["card"])}
+	for later: String in data.get("later", {}):
+		if later in gives and data["later"][later] in case_file:
+			replaced[data["later"][later]] = later
 
 
 func _answer(person: String, verb: String, id: String) -> Dictionary:
@@ -596,7 +636,11 @@ func _answer(person: String, verb: String, id: String) -> Dictionary:
 		return _choose(found, person)
 	var kind: String = card(id)["kind"]
 	if kind == "statement" and card(id)["by"] == person:
-		kind = "own"
+		if id in people[person]["broken"]:
+			return {"text": info["misc"].get("changed", info["misc"]["repeat"]), "waste": true}
+		if verb == "pin" and words(id).has("press"):
+			return {"text": words(id)["press"][1], "gives": []}
+		return {"text": info["misc"].get("more", info["misc"].get("own", "")), "waste": true}
 	elif verb == "pin":
 		kind = "pin"
 	return {"text": info["misc"][kind], "waste": true}
@@ -991,7 +1035,7 @@ func _include(index: int, on: bool) -> String:
 	return ""
 
 
-## An arrest goes to the DA and a search goes to a judge. A refusal costs one block.
+## An arrest goes to the State Attorney's Office and a search goes to a judge. A refusal costs one block.
 func _submit(kind: String, place: String) -> String:
 	if phase != "desk" or draft.is_empty():
 		return "commit a board first"
@@ -1022,7 +1066,7 @@ func _submit(kind: String, place: String) -> String:
 		_finish("")
 	else:
 		_next_block()
-		news.push_front({"title": "The %s: no" % ("DA" if kind == "arrest" else "judge"), "text": "\n".join(verdict["words"]), "gives": []})
+		news.push_front({"title": "The %s: no" % ("State Attorney's Office" if kind == "arrest" else "judge"), "text": "\n".join(verdict["words"]), "gives": []})
 	return ""
 
 
@@ -1060,7 +1104,8 @@ func record() -> Dictionary:
 	return {"case": setup["case"], "title": data["title"], "date": data["date"], "detectives": setup["detectives"], "seed": setup["seed"],
 		"arrested": ending.get("arrested", ""), "strength": last.get("strength", "") if ending.get("arrested", "") != "" else "",
 		"affidavits": submitted.duplicate(true), "court": court.duplicate(true), "stances": stances.duplicate(),
-		"marked": marked.keys(), "results": results.keys(), "missed": missed(), "case_file": case_file.duplicate(), "favors": favors_after(), "opened": false}
+		"marked": marked.keys(), "results": results.keys(), "missed": missed(), "case_file": case_file.duplicate(), "favors": favors_after(), "opened": false,
+		"first_words": first_words.duplicate(true), "told": told.duplicate(true), "replaced": replaced.duplicate()}
 
 
 ## Small, careful loads earn a favor for the next case. Flooding the lab costs one.
