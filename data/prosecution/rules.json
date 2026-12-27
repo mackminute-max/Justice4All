@@ -118,7 +118,27 @@
    "reads": "low",
    "profile": "Has never sat down after a closing argument and thought he'd lost.",
    "small": "You found the building all right?",
-   "small_theirs": "How's the traffic out there this morning?"
+   "small_theirs": "How's the traffic out there this morning?",
+   "lines": {
+    "first": "Before they do it, let's do this ourselves.",
+    "said": "You told the detectives {you}. Remember that?",
+    "back": "Back to {about}.",
+    "own": "You told the detectives {you}. Explain that.",
+    "raise": "Let's talk about {about}. What should they know?",
+    "claim": "They've also heard that {short}. Which is it?",
+    "held_own": "You told the detectives {you}. Pick one.",
+    "held_other": "{who} says something else about {about}. Somebody's wrong. Who?",
+    "held_thing": "This is {show}. Explain it.",
+    "show": "{name}, this is {show}. You know it?",
+    "look": "Look again. Is there anything you can tell us?",
+    "repair": "{name}, they cut you off on {about}. Finish it.",
+    "exact": [
+     "All of it. Slow.",
+     "From the top.",
+     "Exactly, please."
+    ],
+    "beside": "You put it next to {the}?"
+   }
   },
   "cole": {
    "name": "Nina Cole",
@@ -702,7 +722,9 @@
    "prep_threatened": "Every answer is right. They never once mention the detectives.",
    "motion_threat": "You write eleven pages about that interview: who was in the room, how long it took, and what was said before and after.",
    "motion_search": "You go back through the affidavit line by line, and write down what was known that day, and who knew it.",
-   "never_sent": "The defense was never shown it."
+   "never_sent": "The defense was never shown it.",
+   "motion_consent": "You find out who said yes, who was in the room, and how it was asked, and you put all of it on paper.",
+   "motion_photographs": "You write down how the six were chosen, who held them, and that nobody said a word until she'd finished."
   },
   "motions": {
    "threat": "The defense wants to keep out what {who} told {by} about {what}. It says those answers came after a threat.",
@@ -714,8 +736,14 @@
     "search_out": "A judge signed this without being told everything. I won't let you use what came out of it.",
     "threat_out": "I've read what was said to get these answers. The jury won't hear a word of it.",
     "threat_limited": "I don't care for how this was done. The jury may use it to decide who to believe, and for nothing else.",
-    "threat_in": "I've read your answer, counsel. It was a hard interview, and people can be asked hard questions. It comes in."
-   }
+    "threat_in": "I've read your answer, counsel. It was a hard interview, and people can be asked hard questions. It comes in.",
+    "consent_in": "People can open their own doors. I've read who was asked, and what they were told. The jury may hear it.",
+    "consent_out": "A person who has just been threatened doesn't invite the police in. They let them in. I'm keeping it out.",
+    "photo_in": "Six photographs, and nobody pointed. Whatever she knew before that, you can ask her about it in front of the jury.",
+    "photo_out": "She picked the one man she knew. That isn't recognizing a robber. The jury won't hear about it."
+   },
+   "consent": "The defense wants to throw out the search of {place}, and everything it turned up. That means {what}. It says {who} never understood that the answer could be no.",
+   "photographs": "The defense wants to keep out the photograph {by} picked. It says {by} already knew {who}, so it was never a fair test."
   },
   "plea": {
    "tries": 3,
@@ -879,5 +907,25 @@
    "mistrial": "A mistrial that the State caused.",
    "dropped": "A case the State dropped."
   }
+ },
+ "lines": {
+  "first": "Before we go on, there's something this jury should hear.",
+  "said": "You spoke to the detectives about this. You told them {you}. Do you remember that?",
+  "back": "Let's go back to {about}.",
+  "own": "I want the jury to hear this from you. You told the detectives {you}. Is there anything you want to add to that?",
+  "raise": "Before anybody else brings it up, I'd like to ask you about {about}. Is there something this jury ought to know?",
+  "claim": "But this jury has also been told {short}. How can both be true?",
+  "held_own": "But when the detectives asked, you told them {you}. Which is it?",
+  "held_other": "{who} was asked about {about}, and it doesn't sound like that. Can you explain it?",
+  "held_thing": "Then help us with this. I'm holding {show}. How do you explain it?",
+  "show": "{name}, I'm showing you {show}. Do you recognize it?",
+  "look": "Look at it again, please. Is there anything you can tell this jury about {about}?",
+  "repair": "{name}, let's go back to {about}. What didn't you get to say, just now?",
+  "beside": "Did you lay it next to {the}?",
+  "exact": [
+   "Take your time, and be as exact as you can.",
+   "I'd like the jury to have every detail.",
+   "Start at the beginning, please, and go slowly."
+  ]
  }
 }

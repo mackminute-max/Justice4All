@@ -15,6 +15,7 @@ const FIRST := ["i_tape", "i_shoe", "i_shards", "i_paint", "i_drawer", "i_fuse",
 var game: Investigation
 var style: String
 var skip: Array  # items never marked
+var only := ""  # the one person it goes after, whatever the file says
 var _dice: RngStream
 
 
@@ -147,7 +148,7 @@ func _question(by: String, person: String, asked: Dictionary) -> Dictionary:
 		var prints: Dictionary = fresh.call("ask", "t_prints")
 		if not prints.is_empty():
 			return prints
-	if style == "intimidate" and int(asked.get("threats", 0)) < 3 and game.talk_problem(by, "intimidate", "t_robbery") == "":
+	if style == "intimidate" and person != "nora" and int(asked.get("threats", 0)) < 3 and game.talk_problem(by, "intimidate", "t_robbery") == "":
 		asked["threats"] = int(asked.get("threats", 0)) + 1
 		return {"type": "talk", "by": by, "verb": "intimidate", "card": "t_robbery", "statement": ""}
 	if style == "confront_first":
@@ -270,12 +271,14 @@ func _file() -> bool:
 	var best := ""
 	var most := -1
 	for subject: String in game.data["support"]:
-		if subject in game.case_file:
+		if subject in game.case_file and only in ["", subject]:
 			_build(subject)
 			var total: int = int(Affidavit.weigh(game, Affidavit.draft(game, 0))["total"]) - _against(subject)
 			if total > most:
 				most = total
 				best = subject
+	if best == "":
+		return false
 	_build(best)
 	if not _do({"type": "commit", "board": 0}):
 		return false

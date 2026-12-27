@@ -70,6 +70,7 @@ func test_investigation_roles() -> void:
 	equal(game.interviews_left(), 3, "and there's time for four people")
 	# With nobody there, both of them search.
 	game = _game()
+	game.data = game.data.duplicate(true)
 	game.data["scene"]["people"] = []
 	ok(game.dispatch(ROLES) != "", "there's nobody to talk to")
 	_do(game, [{"type": "roles", "roles": {"cruz": "search", "price": "search"}}])

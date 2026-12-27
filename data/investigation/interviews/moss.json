@@ -42,7 +42,7 @@
     "gives": ["s_moss_print"],
     "lines": [
      ["q", "If I read you the size of a shoe print, could you tell me anything?", "cruz"],
-     ["q", "Size nine work boot. New heel. What's that tell you?", "price"],
+     ["q", "Work boot. New heel. What's that tell you?", "price"],
      ["a", "It tells me it isn't Mr. Rusk's. I'd tell you that in front of anyone."]
     ]
    }

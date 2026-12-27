@@ -80,7 +80,17 @@ func _init(run_setup: Dictionary) -> void:
 	boards = [_new_board()]
 
 
+static var _loaded := {}  # "case:version" -> its data. Every game reads the same copy, and nothing in play ever writes to it.
+
+
 static func load_case(id: String, version := "") -> Dictionary:
+	var name_ := "%s:%s" % [id, version]
+	if not _loaded.has(name_):
+		_loaded[name_] = _read_case(id, version)
+	return _loaded[name_]
+
+
+static func _read_case(id: String, version: String) -> Dictionary:
 	var loaded: Dictionary = Catalog.load_json("res://data/investigation/%s.json" % id)
 	var change: Dictionary = Catalog.load_json("res://data/investigation/%s_%s.json" % [id, version]) if version != "" else {}
 	overlay(loaded, change.get("case", {}))

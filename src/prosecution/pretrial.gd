@@ -441,10 +441,12 @@ func _errand(by: String, see: String, id: String) -> String:
 
 
 func _answer(who: String, verb: String, id: String) -> Dictionary:
-	for option: Dictionary in game.Investigation.Exchanges.answers(game.data["people"][who], who, verb, id):
-		var when_: Dictionary = option.get("when", {})
-		if not when_.has("flag") and not when_.get("lacks", []).any(func(c: String) -> bool: return c in game.case_file) and (not when_.has("has") or when_["has"].any(func(c: String) -> bool: return c in game.case_file)):
-			return option
+	var options: Array = game.Investigation.Exchanges.answers(game.data["people"][who], who, verb, id)
+	var said: Dictionary = game.inv.people.get(who, {}).get("played", {})
+	for i in options.size():
+		# Whatever they told the detectives before the arrest isn't told again.
+		if not said.has("%s:%s:%d" % [verb, id, i]) and game.would_say(options[i].get("when", {})):
+			return options[i]
 	return {}
 
 
@@ -453,7 +455,7 @@ func _answer(who: String, verb: String, id: String) -> Dictionary:
 
 ## Who the defense wants to question under oath: anybody else in the file who might be called.
 func to_depose() -> Array:
-	return words["depositions"].keys().filter(func(who: String) -> bool: return served and who != game.defendant and who in game.could_call())
+	return words["depositions"].keys().filter(func(who: String) -> bool: return served and who != game.defendant and who in game.could_call() and not deposition(who).is_empty())
 
 
 ## The defense's questions are the ones that matter to the version it means to tell. Nobody says why it asks them.
@@ -651,12 +653,30 @@ func _find_motions() -> void:
 		# Nobody fights over a search that found nothing against them.
 		if not cards.keys().any(func(id: String) -> bool: return game.data["support"][game.defendant].any(func(entry: Dictionary) -> bool: return entry["card"] == id and "exculpatory" not in entry["rel"])):
 			continue
+		if search.get("consent", "") != "":
+			_question_consent(search, cards)
+			continue
 		var left: Array = game.inv.court["left_out"].filter(func(id: String) -> bool: return game.points_away(id) and not unsent.has(id))
 		if game.warrant_strength(place) >= int(game.inv.rules["search"]["needs"]) + int(rules["margin"]) and left.is_empty():
 			continue
 		var why: String = rules["motions"]["left_out"].format({"the": game.about(left[0])}) if not left.is_empty() else rules["motions"]["thin"]
 		motions.append({"id": "search:" + place, "kind": "search", "cards": cards, "place": place, "answered": false, "ruling": "", "said": "",
 			"text": rules["motions"]["search"].format({"place": game.data["places"][place]["short"], "why": why, "what": _together(cards.keys().map(game.about))})})
+	var pick: Dictionary = words.get("photo_pick", {}).get(game.defendant, {})
+	if not pick.is_empty() and pick["card"] in game.case_file and not game.taken_back(pick["card"]):
+		motions.append({"id": "photographs", "kind": "photographs", "cards": {pick["card"]: "photographs"}, "place": "", "answered": false, "ruling": "", "said": "",
+			"text": rules["motions"]["photographs"].format({"by": game.title_of(pick["by"]), "who": game.title_of(game.defendant)})})
+
+
+## Anybody can let the police in. The defense only has an argument if they were frightened into it.
+func _question_consent(search: Dictionary, cards: Dictionary) -> void:
+	var who: String = search["consent"]
+	var threats: Array = game.inv.court["threats"].filter(func(threat: Dictionary) -> bool: return threat["person"] == who and threat["block"] <= search["block"])
+	if threats.is_empty():
+		return
+	motions.append({"id": "search:" + search["place"], "kind": "consent", "cards": cards, "place": search["place"], "answered": false, "ruling": "", "said": "",
+		"hard": threats.any(func(threat: Dictionary) -> bool: return threat["personal"]),
+		"text": rules["motions"]["consent"].format({"place": game.data["places"][search["place"]]["short"], "who": game.title_of(who), "what": _together(cards.keys().map(game.about))})})
 
 
 func _answer_motion(id: String) -> String:
@@ -666,7 +686,7 @@ func _answer_motion(id: String) -> String:
 		if motion["id"] == id and not motion["answered"]:
 			motion["answered"] = true
 			_tell("Your answer is filed", rules["words"]["motion_" + motion["kind"]])
-			_spend("motion", "The judge has your answer to the motion about %s." % ("the search" if motion["kind"] == "search" else "the interview"))
+			_spend("motion", "The judge has your answer to the motion about %s." % {"search": "the search", "consent": "the search", "photographs": "the photographs", "threat": "the interview"}[motion["kind"]])
 			return ""
 	return "there's nothing to answer"
 
@@ -695,6 +715,13 @@ func _rule(motion: Dictionary) -> String:
 		var holds: bool = game.warrant_strength(motion["place"]) >= needs
 		game.rule_on_search(motion["cards"].keys(), holds)
 		return "search_in" if holds else "search_out"
+	if motion["kind"] == "consent":
+		var agreed_to: bool = motion["answered"] and not motion["hard"]
+		game.rule_on_consent(motion["cards"].keys(), agreed_to)
+		return "consent_in" if agreed_to else "consent_out"
+	if motion["kind"] == "photographs":
+		game.rule_on_photographs(motion["cards"].keys()[0], motion["answered"])
+		return "photo_in" if motion["answered"] else "photo_out"
 	var worst := ""
 	for id: String in motion["cards"]:
 		var hard: bool = motion["cards"][id] == "hard"

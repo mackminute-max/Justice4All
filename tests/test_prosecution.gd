@@ -30,7 +30,7 @@ func _state(trial: Trial) -> String:
 
 func test_prosecution_plays_to_the_end() -> void:
 	var endings := {}
-	for which in 6:
+	for which in 10:
 		for skill: String in ["good", "plain", "random"]:
 			for run in 3:
 				var trial := _trial(which)
@@ -56,6 +56,7 @@ func test_prosecution_never_reads_the_truth() -> void:
 	# Turning the client's account around changes nothing.
 	var one := _trial(3)
 	var two := _trial(3)
+	two.court = two.court.duplicate(true)
 	two.court["defense"]["denny"]["account"]["true"] = not two.court["defense"]["denny"]["account"]["true"]
 	Player.new(one, "plain", 5).play()
 	Player.new(two, "plain", 5).play()
@@ -84,8 +85,11 @@ func test_prosecution_everyone_answers() -> void:
 	for which: int in [1, 3]:
 		var first := _trial(which)
 		for who: String in first.could_call():
+			var trial := _in_court(which, who)
 			for id: String in ["basic"] + first.case_file:
-				var trial := _in_court(which, who)
+				if trial.stage != "stand" or trial.nerves[who] < 3:
+					trial = _in_court(which, who)
+				trial.warnings = 0
 				for verb: String in ["ask", "pin", "small"]:
 					if trial.say_problem(verb, id) == "":
 						trial.dispatch({"type": "say", "verb": verb, "subject": id})
@@ -191,13 +195,14 @@ func test_prosecution_data_is_complete() -> void:
 
 ## A question never gives away its answer, and every subject has words of its own for whoever can tell it.
 func test_prosecution_questions_and_answers() -> void:
-	for which in 6:
+	for which in 10:
 		var first := _trial(which)
 		for who: String in first.could_call():
+			var trial := _in_court(which, who)
 			for id: String in first.case_file:
 				if not first.can_bring(who, id):
 					continue
-				var trial := _in_court(which, who)
+				trial.heard = {}
 				var words: Dictionary = trial.talk(who, id)
 				ok(["ask", "say", "pin", "firm"].all(func(part: String) -> bool: return words.get(part, "") != ""), "%s has words for %s" % [who, id])
 				trial.heard[id] = {"lab": true}
@@ -209,7 +214,7 @@ func test_prosecution_questions_and_answers() -> void:
 
 func test_prosecution_judge_excuses_the_witness() -> void:
 	var seen := [0]
-	for which in 6:
+	for which in 10:
 		var trial := _trial(which)
 		var on := [""]
 		Player.new(trial, "plain", which).play(func(_command: Dictionary) -> void:
@@ -224,7 +229,7 @@ func test_prosecution_judge_excuses_the_witness() -> void:
 
 ## Openings and closings stay in the courtroom.
 func test_prosecution_speeches_show_the_courtroom() -> void:
-	for which in 6:
+	for which in 10:
 		var trial := _trial(which)
 		Player.new(trial, "good", 1).play()
 		for page: Dictionary in Pages.openings(trial) + Pages.closings(trial):
