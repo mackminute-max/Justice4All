@@ -319,12 +319,12 @@ func _spend(task: String, text: String) -> void:
 ## Whatever the lab and Records still had at the arrest comes in during the first half day, for better or worse.
 func _results_come_in() -> void:
 	var known: Array = game.case_file.duplicate()
-	var back: Array = game.inv.lab.map(func(entry: Dictionary) -> String: return entry["item"])
+	var back: Array = game.inv.waiting_at_lab()
 	if game.catch_up() == 0:
 		return
 	var fresh: Array = game.case_file.filter(func(id: String) -> bool: return id not in known)
 	_gain(fresh)
-	var lines: Array = back.map(func(id: String) -> String: return "%s: %s" % [game.card(id)["title"], game.data["items"][id]["lab"]])
+	var lines: Array = back.map(func(id: String) -> String: return "%s: %s" % [game.card(id)["title"], game.lab_says(id)])
 	for id: String in fresh.filter(func(one: String) -> bool: return game.card(one)["kind"] == "record"):
 		lines.append(game.card(id)["text"])
 	_tell("The lab has finished" if not back.is_empty() else "Records has called back", "\n".join(lines), fresh)
@@ -432,7 +432,7 @@ func _errand(by: String, see: String, id: String) -> String:
 	if see == RECORDS:
 		text = "%s goes down to Records and waits. %s" % [name_, " ".join(papers.map(func(got: String) -> String: return game.card(got)["text"])) if not papers.is_empty() else "There's nothing on file that you don't have."]
 	else:
-		text = "%s goes back to see %s, and asks about %s.\n%s" % [name_, game.title_of(see), game.about(id) if is_paper(id) else game.card(id)["title"], "\n".join(said) if not said.is_empty() else str(game.data["people"][see]["misc"].get(game.card(id)["kind"], ""))]
+		text = "%s goes back to see %s, and asks about %s.\n%s" % [name_, game.title_of(see), game.about(id) if is_paper(id) else game.card(id)["title"], "\n".join(said) if not said.is_empty() else str(game.data["people"][see].get("misc", {}).get(game.card(id)["kind"], ""))]
 		if papers.is_empty():
 			text += "\nThere's nothing new in it."
 	_tell("%s calls in" % name_, text, papers)
@@ -441,12 +441,9 @@ func _errand(by: String, see: String, id: String) -> String:
 
 
 func _answer(who: String, verb: String, id: String) -> Dictionary:
-	var found: Variant = game.data["people"][who]["answers"].get(id, {}).get(verb)
-	if found == null:
-		return {}
-	for option: Dictionary in [found] if found is Dictionary else found:
+	for option: Dictionary in game.Investigation.Exchanges.answers(game.data["people"][who], who, verb, id):
 		var when_: Dictionary = option.get("when", {})
-		if not when_.has("flag") and (not when_.has("has") or when_["has"].any(func(c: String) -> bool: return c in game.case_file)):
+		if not when_.has("flag") and not when_.get("lacks", []).any(func(c: String) -> bool: return c in game.case_file) and (not when_.has("has") or when_["has"].any(func(c: String) -> bool: return c in game.case_file)):
 			return option
 	return {}
 

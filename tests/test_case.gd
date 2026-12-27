@@ -31,7 +31,7 @@ func test_case_first_words_stay_on_file() -> void:
 	var first: Dictionary = game.first_words["s_nora_tall"]
 	equal([first["by"], first["verb"], first["block"], first["shown"]], ["cruz", "ask", 0, []], "who asked, how and when")
 	equal(first["asked"], game.people["nora"]["log"][0]["said"], "and the exact question")
-	_do(game, [{"type": "look", "item": "i_drawer"}, _say("ask", "i_drawer"), _say("pin", "t_robber")])
+	_do(game, [{"type": "inventory", "area": "office"}, {"type": "look", "item": "i_drawer"}, _say("ask", "i_drawer"), _say("pin", "t_robber")])
 	equal(game.replaced["s_nora_tall"], "s_nora_kneeling", "a sharper answer takes over")
 	ok("s_nora_tall" in game.case_file and "s_nora_kneeling" in game.case_file, "and both stay on file")
 	equal(game.first_words["s_nora_kneeling"]["shown"], ["i_drawer"], "by then she had been shown the drawer")
@@ -112,7 +112,8 @@ func test_case_data_is_complete() -> void:
 		for by: String in rules["detectives"]:
 			ok(data["people"][person]["opinions"].has(by), "%s has a view of %s" % [by, person])
 	for later: String in data["later"]:
-		equal(data["cards"][later]["by"], data["cards"][data["later"][later]]["by"], "%s replaces their own words" % later)
+		for old: String in data["later"][later]:
+			equal(data["cards"][later]["by"], data["cards"][old]["by"], "%s replaces their own words" % later)
 
 
 ## The rules and the screens can't leak what they never read.

@@ -24,7 +24,7 @@ static func sentence(game: RefCounted, subject: String, line: Dictionary) -> Str
 			words = info["title"] + "."
 		"evidence":
 			words = "%s. %s" % [info["title"], words]
-			if game.is_item(line["card"]) and not game.results.has(line["card"]):
+			if game.is_item(line["card"]) and line["card"] in game.waiting_at_lab():
 				words += " The lab has not reported on it."
 	var to: String = line["to"]
 	var who := name_of(game, subject)
@@ -66,6 +66,15 @@ static func judge(game: RefCounted, draft_: Dictionary, kind: String, place: Str
 			out["words"].append(fill.call("empty"))
 		else:
 			out["words"].append(fill.call("no_tie" if weighed["tie"] < needs["tie"] else "thin"))
+	elif kind == "prints":
+		if subject == "":
+			out["words"] = [fill.call("no_prints_name")]
+			return out
+		if weighed["total"] >= game.rules["prints"]["needs"]:
+			out["approved"] = true
+			out["words"] = [fill.call("prints")]
+			return out
+		out["words"].append(fill.call("empty" if weighed["count"] == 0 else "thin_prints"))
 	else:
 		var strings: Array = draft_["lines"].filter(func(line: Dictionary) -> bool: return line["in"] and line["to"] == place and line["rel"] == "location")
 		var tied: bool = strings.any(func(line: Dictionary) -> bool: return leads_to(game, line["card"], place))
@@ -132,7 +141,7 @@ static func _worth(game: RefCounted, subject: String, line: Dictionary) -> Dicti
 				continue
 			if entry.has("needs") and not entry["needs"].any(func(id: String) -> bool: return id in game.case_file):
 				return none
-			var solid: bool = not game.is_item(line["card"]) or game.results.has(line["card"])
+			var solid: bool = not game.is_item(line["card"]) or game.results.has(line["card"]) or line["rel"] == "exculpatory" and game.cleared(line["card"], subject)
 			if not entry.has("seen") and not solid:
 				none["pending"] = true
 				return none
@@ -163,4 +172,4 @@ static func left_out(game: RefCounted, draft_: Dictionary) -> Array:
 	var said: Array = draft_["lines"].filter(func(line: Dictionary) -> bool: return line["in"] and line["rel"] == "exculpatory").map(func(line: Dictionary) -> String: return line["card"])
 	return game.data["support"].get(draft_["subject"], []).filter(func(entry: Dictionary) -> bool:
 		return "exculpatory" in entry["rel"] and entry["card"] in game.case_file and entry["card"] not in said \
-			and (entry.get("seen", 0) > 0 or game.results.has(entry["card"]))).map(func(entry: Dictionary) -> String: return entry["card"])
+			and (entry.get("seen", 0) > 0 or game.results.has(entry["card"]) or game.is_item(entry["card"]) and game.cleared(entry["card"], draft_["subject"]))).map(func(entry: Dictionary) -> String: return entry["card"])

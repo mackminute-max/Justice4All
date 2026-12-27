@@ -8,7 +8,6 @@ const DebriefScreen := preload("res://ui/debrief_screen.gd")
 const EndScreen := preload("res://ui/inquiry/end_screen.gd")
 const FieldScreen := preload("res://ui/field_screen.gd")
 const Inquiry := preload("res://src/inquiry/inquiry.gd")
-const InvestigationHost := preload("res://ui/investigation/host.gd")
 const CaseHost := preload("res://ui/case/host.gd")
 const CourtHost := preload("res://ui/court/host.gd")
 const Kit := preload("res://ui/kit.gd")
@@ -145,13 +144,6 @@ func refresh_inquiry(fresh := false) -> void:
 			_show(TrialScreen.new(self))
 		"debrief":
 			_show(EndScreen.new(self))
-
-
-## The test of the new investigation rules. It keeps its own save and its own screens.
-func show_investigation() -> void:
-	inquiry = null
-	run = null
-	_show(InvestigationHost.new(self))
 
 
 ## The whole game from its first page. Anything saved before is replaced.

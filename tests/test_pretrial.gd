@@ -8,7 +8,7 @@ const Trial := preload("res://src/prosecution/trial.gd")
 
 
 func _trial(which: int) -> Trial:
-	return Trial.new(Trial.Investigation.restore(Catalog.load_json("res://data/trial/starlite_ready.json")[which]))
+	return Trial.new(Trial.Investigation.restore(Catalog.load_json("res://data/prosecution/starlite_ready.json")[which]))
 
 
 ## A trial in the State Attorney's Office, with the charge filed.

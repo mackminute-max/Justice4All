@@ -6,7 +6,8 @@ extends RefCounted
 
 const Affidavit := preload("res://src/investigation/affidavit.gd")
 const Catalog := preload("res://src/io/catalog.gd")
-const RngStream := preload("res://src/core/rng_stream.gd")
+const Exchanges := preload("res://src/investigation/exchanges.gd")
+const Forensics := preload("res://src/investigation/forensics.gd")
 
 const VERBS := ["ask", "pin", "confront", "bluff", "intimidate", "small"]
 const STANCES := ["", "believed", "doubted", "contradicted"]
@@ -23,12 +24,16 @@ var block := 0  # index into data["times"]. The last one is the evening after th
 var roles := {}  # detective -> canvass or search
 var case_file: Array[String] = []
 var places: Array[String] = []
-var looked: Array[String] = []  # items somebody has looked at closely, in order
-var leads := {}  # item -> the card that opened it
-var marked := {}  # item -> its number, once the scene is released. Before that, true.
+var inventoried: Array[String] = []  # rooms somebody has made a list of
+var looked: Array[String] = []  # items somebody has examined, in order. Each one is photographed for the Case File.
+var marked := {}  # item -> its number, in the order the markers were put down
 var released := false
-var lab: Array[Dictionary] = []  # {item, due}. The player is never shown the order.
-var results := {}  # item -> block in which it came back
+var lab: Array[Dictionary] = []  # {item, test, with, due}. The player is never shown when.
+var reports := {}  # item -> [{test, with, block, text}]
+var results := {}  # item -> block in which the lab settled what it means
+var lifts := {}  # item -> whose prints are on it. The player only learns that from a comparison.
+var cards := {}  # person -> {how, due}: whose fingerprints are on file
+var matches := {}  # item -> {person: block}
 var requests: Array[Dictionary] = []  # {card, due}
 var requested := {}
 var requests_left := 0
@@ -50,6 +55,7 @@ var ending := {}
 var first_words := {}  # statement -> {by, block, verb, asked, shown}: who asked, when, and what this person had been shown or told by then
 var told := {}  # person -> [{card, by, block, claimed}], in the order the detectives brought things up
 var replaced := {}  # statement -> the statement that took its place, when somebody changed their story
+var _filed := {}  # a finished investigation kept as it was filed, for trying the courtroom by itself
 
 
 func _init(run_setup: Dictionary) -> void:
@@ -70,6 +76,9 @@ static func load_case(id: String) -> Dictionary:
 	# Items, warrant finds and cards share one set of ids.
 	for item: String in loaded["items"]:
 		loaded["cards"][item] = {"kind": "evidence", "title": loaded["items"][item]["title"], "text": loaded["items"][item]["text"]}
+	for person: String in loaded["people"]:
+		if loaded["people"][person].has("interview"):
+			loaded["people"][person].merge(Catalog.load_json("res://data/investigation/interviews/%s.json" % loaded["people"][person]["interview"]), true)
 	for item: String in loaded["finds"]:
 		loaded["cards"][item] = {"kind": "evidence", "title": loaded["finds"][item]["title"], "text": loaded["finds"][item]["text"], "find": true}
 	return loaded
@@ -77,14 +86,26 @@ static func load_case(id: String) -> Dictionary:
 
 static func restore(saved: Dictionary) -> RefCounted:
 	var game: RefCounted = load("res://src/investigation/investigation.gd").new(saved["setup"])
+	if saved.has("filed"):
+		game._open_filed(saved["filed"])
 	for command: Dictionary in saved["commands"]:
 		if game.dispatch(command) != "":
 			return null
 	return game
 
 
+func _open_filed(filed: Dictionary) -> void:
+	_filed = filed.duplicate(true)
+	for key: String in filed:
+		if get(key) is Array:
+			(get(key) as Array).assign(filed[key].duplicate(true))
+		else:
+			set(key, filed[key].duplicate(true) if filed[key] is Dictionary else filed[key])
+
+
 func to_save() -> Dictionary:
-	return {"setup": setup, "commands": commands}
+	var saved := {"setup": setup, "commands": commands}
+	return saved if _filed.is_empty() else saved.merged({"filed": _filed})
 
 
 ## Applies a command. Returns a reason and changes nothing if the rules refuse it.
@@ -105,18 +126,19 @@ func _apply(c: Dictionary) -> String:
 		return "the case is finished"
 	match c["type"]:
 		"roles": return _roles(c["roles"])
+		"inventory": return _inventory(c["area"])
 		"look": return _look(c["item"])
 		"mark": return _mark(c["item"], c["on"])
 		"approach": return _approach(c["detective"], c["person"])
 		"talk": return _talk(c["by"], c["verb"], c["card"], c.get("statement", ""))
 		"ability": return _ability(c["by"])
 		"end_talk": return _end_talk(c["person"], c["witness"])
-		"hold": return _leave_scene(true)
-		"release": return _leave_scene(false)
+		"release": return _release()
 		"go": return _go(c["plan"], c.get("custody", false))
 		"finish_talks": return _finish_talks()
 		"wait": return _wait()
 		"records": return _records(c["card"])
+		"lab": return Forensics.request(self, c["item"], c["tests"])
 		"favor": return _favor(c["desk"], c["card"])
 		"stance": return _stance(c["statement"], c["value"])
 		"board_new": return _board_new()
@@ -158,47 +180,66 @@ func shift() -> int:
 	return block / 2
 
 
-## Things a searcher can see now. The rest need a lead.
+## The things on the lists the detectives have made. Everything is there from the start, and nobody can tell them about something they haven't listed.
 func visible_items(area := "") -> Array:
 	return data["items"].keys().filter(func(id: String) -> bool:
-		return (area == "" or data["items"][id]["area"] == area) and (not data["items"][id].has("lead") or leads.has(id)))
+		return (area == "" or data["items"][id]["area"] == area) and (released or data["items"][id]["area"] in inventoried))
 
 
-## Everything there is to talk about: the Case File, and at the scene whatever has been looked at.
+## With nobody to interview, both partners search, and there's time for more.
+func alone() -> bool:
+	return data["scene"]["people"].is_empty()
+
+
+func looks_left() -> int:
+	return int(rules["scene"]["alone" if alone() else "looks"]) - looked.size()
+
+
+## How many more people there's time to interview at the scene.
+func interviews_left() -> int:
+	return int(rules["scene"]["interviews"]) - data["scene"]["people"].filter(func(id: String) -> bool: return people.has(id)).size()
+
+
+## Everything there is to talk about.
 func topics() -> Array:
-	var all := case_file.duplicate()
-	if not released:
-		for id in looked:
-			if id not in all:
-				all.append(id)
-	return all
+	return case_file.duplicate()
 
 
-## What the lab found is known, or the thing speaks for itself and is right there.
+## What the lab found is known, or the thing speaks for itself.
 func is_solid(id: String) -> bool:
-	if not is_item(id):
-		return true
-	return results.has(id) or not released and data["items"][id].get("plain", false)
+	return not is_item(id) or results.has(id) or data["items"][id].get("plain", false)
 
 
-## The number on the marker. It follows the order things were found in, and settles when the scene is released.
+## The number on the marker, in the order they were put down. It settles when the scene is released.
 func number(id: String) -> int:
 	if not marked.has(id):
 		return 0
-	return marked[id] if released else looked.filter(func(item: String) -> bool: return marked.has(item)).find(id) + 1
+	return marked[id] if released else marked.keys().find(id) + 1
 
 
 func text_of(id: String) -> String:
 	var info := card(id)
-	if is_item(id) and results.has(id):
-		return "%s %s" % [info["text"], data["items"][id]["lab"]]
+	if is_item(id) and lab_text(id) != "":
+		return "%s %s" % [info["text"], lab_text(id)]
 	return info["text"]
+
+
+## What the lab has said about something so far.
+func lab_text(id: String) -> String:
+	if reports.has(id):
+		return Forensics.text(self, id)
+	return data["items"][id]["lab"] if results.has(id) and data["items"][id].has("lab") else ""
+
+
+## The lab can show that something isn't this person's.
+func cleared(id: String, person: String) -> bool:
+	return Forensics.cleared(self, id, person)
 
 
 ## Statements this person has made and still stands by.
 func standing(person: String) -> Array:
 	return case_file.filter(func(id: String) -> bool:
-		return card(id).get("by", "") == person and id not in people.get(person, {}).get("broken", []))
+		return card(id).get("by", "") == person and not replaced.has(id) and id not in people.get(person, {}).get("broken", []))
 
 
 func is_silent(person: String) -> bool:
@@ -242,6 +283,10 @@ func about(id: String) -> String:
 ## The exact words the detective will say.
 func line(by: String, verb: String, id: String, statement := "", to := "") -> String:
 	var info := card(id)
+	if to != "" and people.has(to) and Exchanges.written_for(self, to):
+		var written := Exchanges.next(self, to, by, verb, id, statement)
+		if not written.is_empty() and written["lines"][0][0] == "q":
+			return Exchanges.spoken(written, by, "", to)[0][1]
 	match verb:
 		"ask", "pin":
 			if info["kind"] in ["topic", "person", "personal"]:
@@ -299,57 +344,67 @@ func ability_problem(by: String, person := "") -> String:
 	return "already used in this interview" if used.has("%s:%s:%s:%d" % [kind, by, person, block]) else ""
 
 
-## A rough wait for what is marked now. Nothing about what comes first.
-func lab_word() -> String:
-	for wait: Array in rules["lab"]["waits"]:
-		if marked.size() <= wait[0]:
-			return wait[1]
-	return ""
-
-
 func waiting_at_lab() -> Array:
-	return lab.map(func(entry: Dictionary) -> String: return entry["item"])
+	var waiting := []
+	for entry: Dictionary in lab:
+		if entry["item"] not in waiting:
+			waiting.append(entry["item"])
+	return waiting
 
 
-func favor_problem(desk: String) -> String:
+func favor_problem() -> String:
 	if favors <= 0:
 		return "no favors left"
-	if blocks_left() <= 0:
-		return "there is no time left for it to come back"
-	if desk == "lab" and marked.size() > rules["lab"]["flood"]:
-		return "the lab isn't taking favors after a load like that"
-	return ""
+	return "there is no time left for it to come back" if blocks_left() <= 0 else ""
 
 
 # --- The scene ---
 
 
+## One partner searches and the other talks to people. Where there's nobody to talk to, both of them search.
 func _roles(wanted: Dictionary) -> String:
-	if phase != "briefing" and not (phase == "scene" and roles.is_empty()):
+	if phase != "briefing":
 		return "not now"
 	for id: String in setup["detectives"]:
 		if wanted.get(id, "") not in ROLES:
 			return "give both of them a role"
+	var searching := wanted.values().count("search")
+	if searching != (setup["detectives"].size() if alone() else 1):
+		return "there's nobody here to talk to, so both of them search" if alone() else "one of them searches, and the other talks to people"
 	roles = wanted.duplicate()
 	phase = "scene"
 	return ""
 
 
-func _look(id: String) -> String:
-	if phase != "scene" or "search" not in roles.values():
+## The first thing in any room is a list of what's in it.
+func _inventory(area: String) -> String:
+	if phase != "scene":
 		return "nobody is working the scene"
-	if id not in visible_items():
-		return "you don't see that here"
-	if id in looked:
-		return "you've looked at it"
-	looked.append(id)
-	_open_leads([id])
+	if not data["scene"]["areas"].has(area) or area in inventoried:
+		return "that room has been listed"
+	inventoried.append(area)
 	return ""
 
 
+## Examining something takes time, and puts a photograph of it in the Case File.
+func _look(id: String) -> String:
+	if phase != "scene":
+		return "nobody is working the scene"
+	if id not in visible_items():
+		return "make a list of that room first"
+	if id in looked:
+		return "you've examined it"
+	if looks_left() <= 0:
+		return "there's no time to examine anything else"
+	looked.append(id)
+	_gain([id])
+	return ""
+
+
+## A marker costs nothing, and something can be collected without being examined first.
 func _mark(id: String, on: bool) -> String:
-	if phase != "scene" or id not in looked:
-		return "look at it first"
+	if phase != "scene" or id not in visible_items():
+		return "make a list of that room first"
 	if on == marked.has(id):
 		return "nothing changes"
 	if on:
@@ -366,53 +421,28 @@ func _approach(by: String, person: String) -> String:
 		return "they aren't here"
 	if person in closed:
 		return "that interview is over. Bring them back in later"
+	if not people.has(person) and interviews_left() <= 0:
+		return "there's no time to interview anybody else here"
 	talks[by] = person
 	_meet(person)
 	return ""
 
 
-## Holding the scene costs the next block. Releasing it sends what is marked to the lab, and the rest is gone.
-func _leave_scene(hold: bool) -> String:
-	if phase != "scene" or roles.is_empty():
+## Forensics collects whatever has a marker and takes it to the District. The rest stays behind. Nothing goes to the lab until the player asks for a test.
+func _release() -> String:
+	if phase != "scene":
 		return "not at the scene"
-	if hold and block % 2 == 1:
-		return "the scene can't be held overnight"
 	talks = {}
-	if hold:
-		roles = {}
-		_next_block()
-		phase = "scene"
-		return ""
 	released = true
-	var order := _lab_order()
 	var place := 0
-	for id: String in looked:
-		if marked.has(id):
-			place += 1
-			marked[id] = place
-			_gain([id])
-	var first := shift() + 1
-	for i in order.size():
-		var due_shift: int = first + i / int(rules["lab"]["group"])
-		if data["items"][order[i]].get("slow", false):
-			due_shift = maxi(due_shift, first + 1)
-		# The last evening is only for filing. Whatever isn't back by then comes too late, unless a favor moves it up.
-		lab.append({"item": order[i], "due": due_shift * 2 if due_shift * 2 < rules["blocks"] else NEVER})
+	for id: String in marked:
+		place += 1
+		marked[id] = place
+		_gain([id])
 	roles = {}
 	phase = "desk"
 	_next_block()
 	return ""
-
-
-## The case's seed sets the order, and slow work goes last. What else is marked doesn't change who is ahead of whom.
-func _lab_order() -> Array:
-	var stream := RngStream.new(int(setup["seed"]), "lab")
-	var rank := {}
-	for id: String in data["items"]:
-		rank[id] = stream.below(1 << 20) + ((1 << 21) if data["items"][id].get("slow", false) else 0)
-	var order := marked.keys()
-	order.sort_custom(func(a: String, b: String) -> bool: return rank[a] < rank[b])
-	return order
 
 
 # --- Time ---
@@ -438,15 +468,6 @@ func _next_block() -> void:
 
 
 func _deliver() -> void:
-	for entry: Dictionary in lab.duplicate():
-		if entry["due"] > block:
-			continue
-		lab.erase(entry)
-		var id: String = entry["item"]
-		results[id] = block
-		var gained := _gain(data["items"][id].get("lab_gives", []))
-		news.append({"title": "The lab: %s" % card(id)["title"], "text": data["items"][id]["lab"], "gives": [id] + gained})
-		_check_bluffs(id)
 	for entry: Dictionary in requests.duplicate():
 		if entry["due"] > block:
 			continue
@@ -454,15 +475,18 @@ func _deliver() -> void:
 		var gives: Array = data["records"].get(entry["card"], {}).get("gives", [])
 		var gained := _gain(gives)
 		news.append({"title": "Records: %s" % card(entry["card"])["title"], "text": "Nothing on file." if gives.is_empty() else "", "gives": gives if gained.is_empty() else gained})
+	Forensics.deliver(self)
+	_check_bluffs()
 
 
 ## A real result can prove a bluff right or wrong. Somebody who was lied to hears about it.
-func _check_bluffs(item: String) -> void:
+func _check_bluffs() -> void:
 	for bluff: Dictionary in court["bluffs"]:
-		if bluff["card"] != item or bluff["true"] != null:
-			continue
+		var item: String = bluff["card"]
 		var about: String = bluff["person"]
-		bluff["true"] = data["items"][item].get("points_to", "") == about
+		if bluff["true"] != null or not is_item(item) or not results.has(item) and not cleared(item, about):
+			continue
+		bluff["true"] = data["items"][item].get("points_to", "") == about and results.has(item)
 		if bluff["true"]:
 			news.append({"title": "What you told %s" % card(about)["short"], "text": "You said the lab had this on %s. Now it does." % card(about)["title"], "gives": [item, about]})
 		else:
@@ -551,6 +575,8 @@ func talk_problem(by: String, verb: String, id: String, statement := "") -> Stri
 		return "it isn't in the Case File"
 	if statement != "" and (verb != "confront" or statement not in standing(person)):
 		return "choose something they told you"
+	if Exchanges.written_for(self, person) and Exchanges.next(self, person, by, verb, id, statement).is_empty():
+		return "there's nothing more to ask about that" if verb in ["ask", "pin"] else "that has been tried"
 	return ""
 
 
@@ -563,6 +589,7 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 	var state: Dictionary = people[person]
 	var cost: Dictionary = rules["cost"]
 	var said := line(by, verb, id, statement, person)
+	var whole := Exchanges.next(self, person, by, verb, id, statement) if Exchanges.written_for(self, person) else {}
 	# Threats and small talk are the same whatever the subject, unless something personal is behind them.
 	var subject := id
 	if verb == "small" or verb == "intimidate" and card(id)["kind"] != "personal":
@@ -575,7 +602,7 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 		warned[person] = block
 	var answer := {}
 	var tag := ""
-	if state["played"].has(key):
+	if whole.is_empty() and state["played"].has(key):
 		answer = {"text": info["misc"]["repeat"]}
 		state["patience"] -= int(cost["waste"])
 		if verb in ["confront", "bluff", "intimidate"]:
@@ -587,21 +614,25 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 			court["threats"].append({"person": person, "by": by, "block": block, "personal": subject != "", "gave": []})
 	else:
 		state["played"][key] = true
+		if not whole.is_empty():
+			state["played"][whole["key"]] = true
 		match verb:
 			"ask", "pin":
-				answer = _answer(person, verb, id)
+				answer = whole if not whole.is_empty() else _answer(person, verb, id)
+				if answer.get("prints", false):
+					Forensics.take(self, person, "consent", block + 1)
 				state["patience"] -= int(cost["waste" if answer.get("waste", false) else "ask"])
 				if verb == "pin":
 					state["law"] -= int(cost["pin_law"])
 			"confront":
-				answer = _confront(person, statement, id)
+				answer = _confront(person, statement, id, whole)
 				tag = answer.get("tag", "")
 			"bluff":
-				answer = _bluff(person, by, id, said)
+				answer = _bluff(person, by, id, said, whole)
 			"intimidate":
-				answer = _match_reply(person, by, "intimidate", id)
+				answer = _match_reply(person, by, "intimidate", id, whole)
 			"small":
-				answer = _match_reply(person, by, "small", id)
+				answer = _match_reply(person, by, "small", id, whole)
 	state["patience"] = maxi(0, state["patience"])
 	state["law"] = maxi(0, state["law"])
 	answer = _breaking_point(person, verb, answer)
@@ -612,7 +643,16 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 				replaced[statement] = new
 				break
 	var gained := _gain(answer.get("gives", []))
-	state["log"].append({"by": by, "verb": verb, "card": id, "said": said, "text": answer["text"], "gives": gained, "tag": tag, "cue": _cue(person, before), "block": block, "face": expression(person)})
+	var lines := []
+	if answer.has("lines"):
+		var partner := ""
+		for other: String in talks:
+			if other != by and talks[other] == person:
+				partner = other
+		# An exchange that writes its own question starts with it. The rest answer the question every subject has.
+		lines = Exchanges.spoken(answer, by, partner, person, "" if answer["lines"][0][0] == "q" else said)
+		answer = answer.merged({"text": Exchanges.as_text(lines, person)}, true)
+	state["log"].append({"by": by, "verb": verb, "card": id, "said": said, "text": answer["text"], "lines": lines, "gives": gained, "tag": tag, "cue": _cue(person, before), "block": block, "face": expression(person)})
 	return ""
 
 
@@ -625,8 +665,10 @@ func _remember_words(person: String, by: String, verb: String, id: String, said:
 		if data["cards"].get(new, {}).get("by", "") == person and new not in case_file and not first_words.has(new):
 			first_words[new] = {"by": by, "block": block, "verb": verb, "asked": said, "shown": told.get(person, []).map(func(entry: Dictionary) -> String: return entry["card"])}
 	for later: String in data.get("later", {}):
-		if later in gives and data["later"][later] in case_file:
-			replaced[data["later"][later]] = later
+		if later in gives:
+			for old: String in data["later"][later]:
+				if old in case_file:
+					replaced[old] = later
 
 
 func _answer(person: String, verb: String, id: String) -> Dictionary:
@@ -651,46 +693,52 @@ func _choose(found: Variant, person: String) -> Dictionary:
 	if found is Dictionary:
 		return found
 	for option: Dictionary in found:
-		if _holds(option.get("when", {}), person):
+		if holds(option.get("when", {}), person):
 			return option
 	return {}
 
 
-func _holds(when: Dictionary, person: String) -> bool:
+func holds(when: Dictionary, person: String) -> bool:
 	if when.has("has") and not when["has"].any(func(id: String) -> bool: return id in case_file):
+		return false
+	if when.has("lacks") and when["lacks"].any(func(id: String) -> bool: return id in case_file):
 		return false
 	if when.has("flag") and not people[person]["flags"].has(when["flag"]):
 		return false
 	return not (when.has("not_flag") and people[person]["flags"].has(when["not_flag"]))
 
 
-func _confront(person: String, statement: String, id: String) -> Dictionary:
+func _confront(person: String, statement: String, id: String, whole: Dictionary) -> Dictionary:
 	var info: Dictionary = data["people"][person]
 	var state: Dictionary = people[person]
 	var weak: Dictionary = info["breaks"].get(statement, {})
-	if id in weak.get("cards", []) and is_solid(id):
+	if id in weak.get("cards", []) and is_solid(id) and (whole.is_empty() or whole.has("broke")):
 		state["broken"].append(statement)
 		state["last"] = "broke"
 		state["law"] -= int(rules["cost"]["break_law"])
 		state["patience"] -= 1
-		return {"text": weak["text"], "gives": weak["gives"], "tag": "broke"}
+		return whole.merged({"tag": "broke"}) if not whole.is_empty() else {"text": weak["text"], "gives": weak["gives"], "tag": "broke"}
 	state["last"] = "bad"
 	state["patience"] -= int(rules["cost"]["bad"])
 	state["law"] -= int(rules["cost"]["bad_law"])
 	state["pressure"] += 1
 	state["pressed"] += 1
+	if not whole.is_empty():
+		return whole
 	if info["explains"].has(id):
 		return info["explains"][id]
 	return {"text": info["misc"]["accuse" if card(id)["kind"] in ["topic", "person"] else "confront"]}
 
 
-func _bluff(person: String, by: String, id: String, said: String) -> Dictionary:
+func _bluff(person: String, by: String, id: String, said: String, whole: Dictionary) -> Dictionary:
 	var info: Dictionary = data["people"][person]
 	var state: Dictionary = people[person]
-	var answer := _choose(info["bluffs"].get(id, info["bluff_other"]), person)
+	var answer := whole if not whole.is_empty() else _choose(info["bluffs"].get(id, info["bluff_other"]), person)
 	var known: Variant = null
 	if is_item(id) and results.has(id):
 		known = data["items"][id].get("points_to", "") == person
+	elif cleared(id, person):
+		known = false
 	court["bluffs"].append({"person": person, "by": by, "card": id, "said": said, "block": block, "true": known})
 	state["pressure"] += 1
 	if answer["believed"]:
@@ -713,12 +761,12 @@ func outcome(by: String, person: String, verb: String) -> String:
 	return row.get(info["type"], row.get("default", "weak"))
 
 
-func _match_reply(person: String, by: String, verb: String, id: String) -> Dictionary:
+func _match_reply(person: String, by: String, verb: String, id: String, whole: Dictionary) -> Dictionary:
 	var info: Dictionary = data["people"][person]
 	var state: Dictionary = people[person]
 	var cost: Dictionary = rules["cost"]
 	var how := outcome(by, person, verb)
-	var answer: Dictionary = info[verb][how]
+	var answer: Dictionary = whole if not whole.is_empty() else info[verb][how]
 	if verb == "small":
 		if how == "strong":
 			state["last"] = "calmed"
@@ -754,13 +802,15 @@ func _breaking_point(person: String, verb: String, answer: Dictionary) -> Dictio
 	if verb in ["confront", "bluff", "intimidate"] and state["last"] != "broke" and not false_.is_empty() and state["flags"].has("threatened") \
 			and state["pressure"] >= rules["false_confession_pressure"] and not state["flags"].has("confessed") and state["law"] > 0:
 		state["flags"]["confessed"] = true
-		return {"text": false_["text"], "gives": answer.get("gives", []) + false_["gives"]}
+		return false_.merged({"gives": answer.get("gives", []) + false_["gives"]}, true)
 	return answer
 
 
 ## The person's own words always follow the true count. A lower count wins over a higher one.
 func _cue(person: String, before: Dictionary) -> String:
 	var state: Dictionary = people[person]
+	if data["people"][person].has("cues"):
+		return _own_cue(person, before)
 	var words: Dictionary = rules["types"][data["people"][person]["type"]]
 	if state["law"] <= 0:
 		state["lawyer"] = true
@@ -777,6 +827,33 @@ func _cue(person: String, before: Dictionary) -> String:
 	return words["patience"][patience - 1] if patience_says else ""
 
 
+## The same, for somebody whose cues are written for them. They have several for each count, and never say one twice.
+func _own_cue(person: String, before: Dictionary) -> String:
+	var state: Dictionary = people[person]
+	var words: Dictionary = data["people"][person]["cues"]
+	var now := {"law": dots(state["law"]), "patience": dots(state["patience"])}
+	var kind := ""
+	if state["law"] <= 0:
+		state["lawyer"] = true
+		state["lawyer_block"] = block
+		kind = "lawyer"
+	elif state["patience"] <= 0:
+		kind = "done"
+	else:
+		var falling: Array = ["law", "patience"].filter(func(key: String) -> bool: return now[key] <= words[key].size() and now[key] < before[key])
+		falling.sort_custom(func(a: String, b: String) -> bool: return now[a] < now[b])
+		if falling.is_empty():
+			return ""
+		kind = falling[0]
+	var options: Array = words[kind] if kind in ["lawyer", "done"] else words[kind][now[kind] - 1]
+	for i in options.size():
+		var name_ := "cue:%s:%d:%d" % [kind, now.get(kind, 0), i]
+		if not state["played"].has(name_):
+			state["played"][name_] = true
+			return "\"%s\"" % options[i]
+	return "\"%s\"" % options.back() if kind in ["lawyer", "done"] else ""
+
+
 ## Takes half dots away outside a conversation, but never the last ones.
 func _lower(person: String, key: String, by: int, floor_: int) -> void:
 	people[person][key] = maxi(mini(floor_, people[person][key]), people[person][key] - by)
@@ -790,7 +867,7 @@ func _ability(by: String) -> String:
 	if problem != "":
 		return problem
 	if kind == "sharp_eye":
-		var odd: Array = data["sharp_eye"].filter(func(id: String) -> bool: return id in visible_items() and not marked.has(id))
+		var odd: Array = data["sharp_eye"].filter(func(id: String) -> bool: return id in visible_items() and id not in looked and not marked.has(id))
 		if odd.is_empty():
 			return "nothing stands out"
 		flagged["scene"] = [odd[0]]
@@ -864,20 +941,10 @@ func _gain(ids: Array) -> Array:
 		elif id not in case_file:
 			case_file.append(id)
 			gained.append(id)
-	_open_leads(gained)
+			# Somebody who has been booked before has fingerprints on file.
+			if card(id).has("prints_on_file"):
+				Forensics.take(self, card(id)["prints_on_file"], "an earlier arrest", block)
 	return gained
-
-
-func _open_leads(ids: Array) -> void:
-	if released:
-		return
-	for item: String in data["items"]:
-		if leads.has(item):
-			continue
-		for id: String in ids:
-			if id in data["items"][item].get("lead", []):
-				leads[item] = id
-				break
 
 
 func _records(id: String) -> String:
@@ -900,17 +967,19 @@ func _records(id: String) -> String:
 func _favor(desk: String, id: String) -> String:
 	if phase != "desk":
 		return "ask from the detectives' desk"
-	var problem := favor_problem(desk)
+	var problem := favor_problem()
 	if problem != "":
 		return problem
+	var hurried := false
 	for entry: Dictionary in lab if desk == "lab" else requests:
 		if entry.get("item", entry.get("card")) == id:
 			# It may have been next in line anyway. The player can't know that, so the favor is still spent.
 			entry["due"] = mini(entry["due"], block + 1)
-			entry["favor"] = true
-			favors -= 1
-			return ""
-	return "it isn't waiting there"
+			hurried = true
+	if not hurried:
+		return "it isn't waiting there"
+	favors -= 1
+	return ""
 
 
 func _stance(id: String, value: String) -> String:
@@ -1035,12 +1104,17 @@ func _include(index: int, on: bool) -> String:
 	return ""
 
 
-## An arrest goes to the State Attorney's Office and a search goes to a judge. A refusal costs one block.
+## An arrest goes to the State Attorney's Office. A search, or an order to take somebody's fingerprints, goes to a judge. A refusal costs one block.
 func _submit(kind: String, place: String) -> String:
 	if phase != "desk" or draft.is_empty():
 		return "commit a board first"
-	if kind not in ["arrest", "search"]:
+	if kind not in ["arrest", "search", "prints"]:
 		return "choose where it goes"
+	if kind == "prints":
+		if cards.has(draft["subject"]):
+			return "their fingerprints are already on file"
+		if blocks_left() <= 0:
+			return "there is no time left to take them"
 	if kind == "search":
 		if place not in places or not data["places"][place]["search"]:
 			return "choose a place to search"
@@ -1062,6 +1136,10 @@ func _submit(kind: String, place: String) -> String:
 		_finish(locked["subject"])
 	elif kind == "search" and verdict["approved"]:
 		_serve(place, verdict["words"])
+	elif kind == "prints" and verdict["approved"]:
+		Forensics.take(self, locked["subject"], "a judge's order", block + 1)
+		_next_block()
+		news.push_front({"title": "Fingerprints: %s" % card(locked["subject"])["title"], "text": "\n".join(verdict["words"]), "gives": []})
 	elif blocks_left() <= 0:
 		_finish("")
 	else:
@@ -1091,6 +1169,11 @@ func _close() -> String:
 func _finish(subject: String) -> void:
 	phase = "over"
 	ending = {"arrested": subject, "block": block}
+	# Everybody who is booked is fingerprinted, and the lab lays the set beside what it has.
+	if subject != "":
+		Forensics.take(self, subject, "the arrest", block)
+		cards[subject]["due"] = mini(cards[subject]["due"], block)
+		Forensics._compare(self)
 
 
 ## What was left behind when the scene was released.
@@ -1104,12 +1187,13 @@ func record() -> Dictionary:
 	return {"case": setup["case"], "title": data["title"], "date": data["date"], "detectives": setup["detectives"], "seed": setup["seed"],
 		"arrested": ending.get("arrested", ""), "strength": last.get("strength", "") if ending.get("arrested", "") != "" else "",
 		"affidavits": submitted.duplicate(true), "court": court.duplicate(true), "stances": stances.duplicate(),
-		"marked": marked.keys(), "results": results.keys(), "missed": missed(), "case_file": case_file.duplicate(), "favors": favors_after(), "opened": false,
+		"inventoried": inventoried.duplicate(), "looked": looked.duplicate(), "marked": marked.keys(), "prints": cards.duplicate(true), "results": results.keys(), "missed": missed(), "case_file": case_file.duplicate(), "favors": favors_after(), "opened": false,
 		"first_words": first_words.duplicate(true), "told": told.duplicate(true), "replaced": replaced.duplicate()}
 
 
-## Small, careful loads earn a favor for the next case. Flooding the lab costs one.
+## Asking the lab for a little earns a favor for the next case. Asking for everything costs one.
 func favors_after() -> int:
-	if marked.size() > rules["lab"]["flood"]:
+	var asked: int = reports.values().reduce(func(sum: int, done: Array) -> int: return sum + done.size(), lab.size())
+	if asked > int(rules["lab"]["many"]):
 		return maxi(0, favors - 1)
-	return favors + (1 if marked.size() > 0 and marked.size() <= 2 * int(rules["lab"]["group"]) else 0)
+	return favors + (1 if asked > 0 and asked <= int(rules["lab"]["few"]) else 0)

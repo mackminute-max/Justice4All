@@ -12,7 +12,7 @@ func _initialize() -> void:
 	var runs := int(args[0]) if not args.is_empty() else 20
 	var full := "court" not in args
 	var deals := "fair" if "fair" in args else "cheap" if "cheap" in args else "never"
-	var cases: Array = Catalog.load_json("res://data/trial/starlite_ready.json")
+	var cases: Array = Catalog.load_json("res://data/prosecution/starlite_ready.json")
 	for number in cases.size():
 		var game := Trial.new(Trial.Investigation.restore(cases[number]))
 		game.dispatch({"type": "begin", "team": ["cole", "grant"]})

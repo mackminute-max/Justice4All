@@ -27,19 +27,20 @@ func _run() -> void:
 		await _use("New Game", how)
 		if _main._screen.has_method("has_note") and _main._screen.has_note():
 			await _use("New Game", how)  # yes, start over
-		var panels := 0
-		while _find("Roll call") == null and panels < 60:
-			await _use("Next page" if _find("Next page") != null else "Next", how)
-			panels += 1
-		_check(panels == 24, "the opening has 25 panels by %s, and took %d turns" % [how, panels])
+		_check(_main._screen.screen._shown == 1, "a page starts with one panel")
+		if i == 0:
+			await create_timer(1.1).timeout
+			_check(_main._screen.screen._shown == 2, "and the next one comes by itself")
+		var presses := 0
+		while _find("Roll call") == null and presses < 60:
+			await _use("Next", how)
+			presses += 1
+		_check(presses == 9, "one press fills a page and one turns it, five times, by %s: %d" % [how, presses])
 		await _use("Roll call", how)
 		_check(_where().ends_with("roll_call_screen.gd"), "roll call follows the opening by %s" % how)
 		await _use("Dismissed", how)
 		await _use("Skip", how)
 		_check(_where().ends_with("report_screen.gd"), "the report follows the crime by %s" % how)
-		await _use("Pick detectives", how)
-		await _use("Elena Cruz", how)
-		await _use("Jo Bell", how)
 		await _use("Send them out", how)
 		_check(_main._screen.inv != null, "two detectives are sent out by %s" % how)
 		await _use("Skip", how)

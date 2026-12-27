@@ -105,7 +105,8 @@ func _init(investigation: Investigation) -> void:
 		data["cards"][id] = {"kind": "person", "title": court["special"][id]["title"], "short": court["special"][id]["title"], "text": court["special"][id]["text"]}
 	for id: String in court["claims"]:
 		data["cards"][id] = {"kind": "claim", "title": court["claims"][id]["title"], "text": court["claims"][id]["text"]}
-	case_file = inv.case_file.duplicate()
+	# Clutter from the scene that nobody has written courtroom questions for stays in the box.
+	case_file = inv.case_file.filter(func(id: String) -> bool: return not is_item(id) or court["talk"]["things"].has(id))
 	minds = Jury.new(self)
 	attention = rules["attention"]
 	attention_before = attention
@@ -240,7 +241,11 @@ func lawyer() -> Dictionary:
 func text_of(id: String) -> String:
 	if is_item(id) and still_out(id):
 		return "%s It's still at the lab." % card(id)["text"]
-	return "%s %s" % [card(id)["text"], data["items"][id]["lab"]] if is_item(id) else card(id)["text"]
+	return ("%s %s" % [card(id)["text"], lab_says(id)]).strip_edges() if is_item(id) else card(id)["text"]
+
+
+func lab_says(id: String) -> String:
+	return Investigation.Forensics.text(inv, id, true) if _caught_up and id in inv.waiting_at_lab() else inv.lab_text(id)
 
 
 ## Sent to the lab before the arrest, and not back yet.
@@ -321,7 +326,7 @@ func can_bring(who: String, id: String) -> bool:
 				return not taken_back(id)
 			return is_detective(who) and info["by"] == defendant
 		"evidence":
-			return who == LAB and is_item(id) or is_detective(who)
+			return who == LAB and is_item(id) and (inv.results.has(id) or Investigation.Forensics.will_finish(inv, id)) or is_detective(who)
 		"record":
 			return is_detective(who)
 	return false
@@ -513,9 +518,7 @@ func catch_up() -> int:
 		return 0
 	_caught_up = true
 	var back := []
-	for entry: Dictionary in inv.lab:
-		back.append(entry["item"])
-		learn(data["items"][entry["item"]].get("lab_gives", []))
+	back.append_array(inv.waiting_at_lab())
 	for entry: Dictionary in inv.requests:
 		back.append_array(learn(data["records"].get(entry["card"], {}).get("gives", [])))
 	if not back.is_empty():
@@ -951,7 +954,7 @@ func _testimony(id: String) -> String:
 	if not written.is_empty():
 		return written["say"]
 	var info := card(id)
-	return "\"%s\"" % (data["items"][id]["lab"] if is_item(id) and witness == LAB else info["text"])
+	return "\"%s\"" % (lab_says(id) if is_item(id) and witness == LAB else info["text"])
 
 
 ## Several answers in one breath.
@@ -966,13 +969,10 @@ func _unsure(id: String) -> bool:
 
 ## What this person would say on a subject. It comes from the same answers they would give a detective.
 func _knows(verb: String, id: String) -> Array:
-	var found: Variant = data["people"].get(witness, {"answers": {}})["answers"].get(id, {}).get(verb)
-	if found == null:
-		return []
 	var gives := []
-	for option: Dictionary in [found] if found is Dictionary else found:
+	for option: Dictionary in Investigation.Exchanges.answers(data["people"].get(witness, {}), witness, verb, id):
 		var when: Dictionary = option.get("when", {})
-		if when.has("flag") or when.has("has") and not when["has"].any(func(c: String) -> bool: return c in case_file):
+		if when.has("flag") or when.has("has") and not when["has"].any(func(c: String) -> bool: return c in case_file) or when.get("lacks", []).any(func(c: String) -> bool: return c in case_file):
 			continue
 		gives = option["gives"]
 		break

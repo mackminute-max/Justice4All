@@ -9,7 +9,7 @@ const Trial := preload("res://src/prosecution/trial.gd")
 
 
 func _cases() -> Array:
-	return Catalog.load_json("res://data/trial/starlite_ready.json")
+	return Catalog.load_json("res://data/prosecution/starlite_ready.json")
 
 
 func _trial(which: int) -> Trial:

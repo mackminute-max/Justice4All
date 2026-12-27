@@ -3,6 +3,8 @@ extends "res://tests/suite.gd"
 
 const Catalog := preload("res://src/io/catalog.gd")
 const Affidavit := preload("res://src/investigation/affidavit.gd")
+const Exchanges := preload("res://src/investigation/exchanges.gd")
+const Forensics := preload("res://src/investigation/forensics.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Player := preload("res://tools/investigation_player.gd")
 
@@ -20,6 +22,18 @@ func _say(by: String, verb: String, card: String, statement := "") -> Dictionary
 	return {"type": "talk", "by": by, "verb": verb, "card": card, "statement": statement}
 
 
+const ROLES := {"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}
+
+
+func _list(game: Investigation) -> Array:
+	return game.data["scene"]["areas"].keys().filter(func(area: String) -> bool: return area not in game.inventoried).map(func(area: String) -> Dictionary: return {"type": "inventory", "area": area})
+
+
+## The best test for each thing, one form each.
+func _forms(tests: Dictionary) -> Array:
+	return tests.keys().map(func(item: String) -> Dictionary: return {"type": "lab", "item": item, "tests": [{"test": tests[item]}]})
+
+
 func _look(items: Array, mark := true) -> Array:
 	var steps := []
 	for item: String in items:
@@ -34,7 +48,7 @@ func _past_scene(items := ["i_shards"], squad := ["cruz", "price"], seed_ := 1) 
 	var game := _game(squad, seed_)
 	_do(game, [{"type": "roles", "roles": {squad[0]: "canvass", squad[1]: "search"}}, {"type": "approach", "detective": squad[0], "person": "nora"},
 		_say(squad[0], "ask", "t_robbery"), _say(squad[0], "pin", "t_money"), _say(squad[0], "ask", "t_closing"), _say(squad[0], "ask", "t_door"), {"type": "end_talk", "person": "nora", "witness": true}])
-	_do(game, _look(items) + [{"type": "release"}])
+	_do(game, _list(game) + _look(items) + [{"type": "release"}])
 	return game
 
 
@@ -44,72 +58,285 @@ func _to_dutton(items := ["i_shards"], squad := ["cruz", "price"], custody := fa
 	return game
 
 
-func test_investigation_roles_and_leads() -> void:
+func test_investigation_roles() -> void:
 	var game := _game()
-	ok(game.dispatch({"type": "roles", "roles": {"cruz": "canvass"}}) != "", "both partners need a role")
-	_do(game, [{"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}])
-	ok("i_shoe" not in game.visible_items(), "the shoe print needs a lead")
-	ok(game.dispatch({"type": "look", "item": "i_shoe"}) != "", "it can't be looked at yet")
+	for wrong: Dictionary in [{"cruz": "canvass"}, {"cruz": "canvass", "price": "canvass"}, {"cruz": "search", "price": "search"}]:
+		ok(game.dispatch({"type": "roles", "roles": wrong}) != "", "one searches and one talks: %s" % wrong)
+	_do(game, [ROLES])
 	ok(game.dispatch({"type": "approach", "detective": "price", "person": "nora"}) != "", "the searcher doesn't interview")
-	_do(game, [{"type": "approach", "detective": "cruz", "person": "nora"}, _say("cruz", "ask", "t_closing")])
-	ok("i_shoe" in game.visible_items(), "an answer opens the shoe print")
-	ok("i_fuse" not in game.topics(), "nobody can ask about a thing nobody has found")
-	_do(game, _look(["i_fuse"], false) + [_say("cruz", "ask", "i_fuse")])
-	ok("dutton" in game.case_file, "a find opens a question that names somebody")
-	_do(game, [{"type": "end_talk", "person": "nora", "witness": false}])
+	_do(game, [{"type": "approach", "detective": "cruz", "person": "nora"}, {"type": "end_talk", "person": "nora", "witness": false}])
 	ok(game.dispatch({"type": "approach", "detective": "cruz", "person": "nora"}) != "", "an interview that is over stays over")
+	equal(game.looks_left(), 20, "one searcher has time for twenty things")
+	equal(game.interviews_left(), 3, "and there's time for four people")
+	# With nobody there, both of them search.
+	game = _game()
+	game.data["scene"]["people"] = []
+	ok(game.dispatch(ROLES) != "", "there's nobody to talk to")
+	_do(game, [{"type": "roles", "roles": {"cruz": "search", "price": "search"}}])
+	equal(game.looks_left(), 25, "two searchers have time for more")
 
 
-func test_investigation_both_roles_the_same() -> void:
+## A list first, then twenty things. Markers cost nothing, and nothing depends on an interview.
+func test_investigation_searching() -> void:
 	var game := _game()
-	_do(game, [{"type": "roles", "roles": {"cruz": "canvass", "price": "canvass"}}, {"type": "approach", "detective": "cruz", "person": "nora"}, {"type": "approach", "detective": "price", "person": "denny"}])
-	ok(game.dispatch({"type": "look", "item": "i_fuse"}) != "", "nobody is searching")
-	_do(game, [{"type": "hold"}])
-	equal([game.block, game.phase], [1, "scene"], "holding the scene costs the afternoon")
-	_do(game, [{"type": "roles", "roles": {"cruz": "search", "price": "search"}}, {"type": "look", "item": "i_fuse"}])
-	ok(game.dispatch({"type": "hold"}) != "", "it can't be held overnight")
+	_do(game, [ROLES])
+	equal(game.visible_items(), [], "nothing can be chosen before there's a list")
+	ok(game.dispatch({"type": "look", "item": "i_fuse"}) != "", "or examined")
+	_do(game, [{"type": "inventory", "area": "office"}])
+	ok(game.dispatch({"type": "inventory", "area": "office"}) != "", "a room is listed once")
+	ok("i_fuse" in game.visible_items() and "i_tape" not in game.visible_items(), "only that room's things are on it")
+	_do(game, _list(game))
+	equal(game.visible_items().size(), 58, "everything is there from the start")
+	_do(game, _look(["i_fuse", "i_mug"], false) + [{"type": "mark", "item": "i_mug", "on": true}, {"type": "mark", "item": "i_gum", "on": true}, {"type": "mark", "item": "i_fuse", "on": true}])
+	equal([game.number("i_mug"), game.number("i_gum"), game.number("i_fuse")], [1, 2, 3], "markers count in the order they're put down")
+	ok("i_fuse" in game.case_file and "i_gum" not in game.case_file, "examining something photographs it")
+	_do(game, [{"type": "mark", "item": "i_mug", "on": false}])
+	equal([game.number("i_mug"), game.number("i_gum")], [0, 1], "and close up when one is taken away")
+	for id: String in game.visible_items():
+		if id not in game.looked and game.looks_left() > 0:
+			_do(game, [{"type": "look", "item": id}])
+	var left: String = game.visible_items().filter(func(id: String) -> bool: return id not in game.looked)[0]
+	ok(game.dispatch({"type": "look", "item": left}) != "", "there isn't time for a twenty-first")
+	_do(game, [{"type": "mark", "item": left, "on": true}, {"type": "release"}])
+	ok("i_gum" in game.case_file and left in game.case_file, "whatever has a marker is collected")
+	ok("i_mug" in game.missed() and "i_mug" in game.case_file, "the rest stays behind, but a photograph doesn't")
+	equal(game.lab, [], "nothing goes to the lab until somebody asks")
 
 
-func test_investigation_lab_groups() -> void:
-	var items := ["i_tray", "i_mug", "i_ash", "i_fuse", "i_shards", "i_tape", "i_paint"]
-	var game := _past_scene(items)
-	equal(game.lab.size(), 7, "everything marked goes to the lab")
-	var by_block := {}
-	while game.blocks_left() > 0:
-		_do(game, [{"type": "wait"}])
-		by_block[game.block] = game.results.size()
-	equal([by_block[2], by_block[4]], [3, 6], "three things come back each shift")
-	ok(not game.results.has("i_tape"), "slow work comes last")
-	equal(_past_scene(items).lab, _past_scene(items).lab, "the same seed gives the same order")
-	var orders := {}
-	for seed_ in 12:
-		orders[str(_past_scene(items, ["cruz", "price"], seed_).lab)] = true
-	ok(orders.size() > 6, "another seed gives another order")
-	ok("i_fuse" in _past_scene(["i_shards"]).missed(), "what wasn't marked is missed")
+func test_investigation_lab_forms() -> void:
+	var game := _past_scene(["i_shoe", "i_shards", "i_slip", "i_tape", "i_mug"])
+	var form := func(item: String, tests: Array) -> Dictionary: return {"type": "lab", "item": item, "tests": tests}
+	ok(game.dispatch(form.call("i_tray", [{"test": "powder"}])) != "", "only something that was collected")
+	ok(game.dispatch(form.call("i_mug", [])) != "", "a form needs a tick")
+	ok(game.dispatch(form.call("i_mug", [{"test": "fit"}])) != "", "a comparison needs two things")
+	ok(game.dispatch(form.call("i_mug", [{"test": "powder"}, {"test": "powder"}])) != "", "not the same test twice")
+	_do(game, [form.call("i_shoe", [{"test": "cast"}]), form.call("i_shards", [{"test": "materials"}]), form.call("i_mug", [{"test": "drugs"}]), form.call("i_slip", [{"test": "ninhydrin"}, {"test": "handwriting"}])])
+	ok(game.dispatch(form.call("i_shoe", [{"test": "cast"}])) != "", "or once it's been asked for")
+	equal(game.lab.size(), 5, "every tick is a job")
+	_do(game, [{"type": "wait"}])
+	ok(game.is_solid("i_shoe") and not game.is_solid("i_shards"), "some sections are slower")
+	ok(game.lab_text("i_mug").contains("No controlled substances"), "a pointless test gets an honest answer")
+	equal(game.reports["i_slip"].size(), 1, "tests on one thing are done one after another")
+	_do(game, [{"type": "wait"}])
+	equal(game.reports["i_slip"][1]["text"], Forensics.info(game, "ninhydrin")["spoiled"], "and the first can spoil the second")
+	ok(game.is_solid("i_shards"), "the slow one is back")
+	var alone := _past_scene(["i_shoe"])
+	_do(alone, [form.call("i_shoe", [{"test": "cast"}])])
+	equal(alone.lab[0]["due"], 2, "a quiet section answers in half a day")
+	var pile := _past_scene(["i_tray", "i_mug", "i_drawer", "i_chair", "i_ext", "i_shoe"])
+	_do(pile, _forms({"i_tray": "powder", "i_mug": "powder", "i_drawer": "powder", "i_chair": "powder", "i_ext": "powder", "i_shoe": "cast"}))
+	equal(pile.lab.map(func(entry: Dictionary) -> int: return entry["due"]), [2, 2, 2, 2, 3, 2], "a pile slows down its own section and no other")
 
 
 func test_investigation_favors() -> void:
-	var game := _past_scene(["i_tape"])
-	_do(game, [{"type": "favor", "desk": "lab", "card": "i_tape"}, {"type": "wait"}])
-	ok(game.results.has("i_tape"), "a favor brings one thing back in the next block")
+	var game := _past_scene(["i_shards"])
+	_do(game, _forms({"i_shards": "materials"}) + [{"type": "favor", "desk": "lab", "card": "i_shards"}, {"type": "wait"}])
+	ok(game.results.has("i_shards"), "a favor brings one thing back in the next block")
 	equal(game.favors, 1, "and costs one")
 	_do(game, [{"type": "records", "card": "nora"}, {"type": "favor", "desk": "records", "card": "nora"}, {"type": "wait"}])
 	ok("r_nora" in game.case_file, "Records shares the same favors")
-	equal(game.favor_problem("lab"), "no favors left", "and they run out")
-	var flooded := _game()
-	_do(flooded, [{"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}] + _look(flooded.visible_items()) + [{"type": "release"}])
-	ok(flooded.favor_problem("lab") != "" and flooded.favor_problem("records") == "", "a flooded lab does no favors")
+	equal(game.favor_problem(), "no favors left", "and they run out")
+
+
+## The lab has a print from the start, and says whose it is only once that person's fingerprints are on file.
+func test_investigation_fingerprints() -> void:
+	var game := _past_scene(["i_tape", "i_bulb"])
+	_do(game, _forms({"i_tape": "violet", "i_bulb": "powder"}) + [{"type": "go", "plan": {"cruz": "denny"}}, _say("cruz", "ask", "t_prints"), {"type": "end_talk", "person": "denny", "witness": false}, {"type": "finish_talks"}])
+	equal(game.cards["denny"]["how"], "consent", "Denny agrees to it")
+	ok(game.lab_text("i_bulb").contains("Denny Rusk's prints are on it"), "so his can be named")
+	ok(not game.results.has("i_tape") and not game.lab_text("i_tape").contains("Dutton") and game.lab_text("i_tape").contains("aren't Denny Rusk's"), "the tape is somebody else's, and nobody knows whose")
+	ok(game.cleared("i_tape", "denny") and not game.cleared("i_tape", "dutton"), "that clears one of them")
+	_do(game, [{"type": "go", "plan": {"cruz": "dutton"}}, _say("cruz", "ask", "t_prints"), {"type": "end_talk", "person": "dutton", "witness": false}, {"type": "finish_talks"}])
+	ok(not game.cards.has("dutton"), "somebody can say no")
+	_do(game, [{"type": "board_subject", "board": 0, "subject": "dutton"}, {"type": "pin", "board": 0, "card": "s_nora_knew", "to": "subject", "rel": "knowledge"}, {"type": "commit", "board": 0}, {"type": "submit", "kind": "prints"}])
+	ok(not game.submitted.back()["approved"], "a judge wants a reason")
+	game = _to_dutton(["i_tape"])
+	_do(game, [_say("cruz", "pin", "t_robbery"), _say("cruz", "ask", "t_van"), {"type": "end_talk", "person": "dutton", "witness": false}, {"type": "finish_talks"}] + _forms({"i_tape": "violet"}) + [
+		{"type": "board_subject", "board": 0, "subject": "dutton"}, {"type": "pin", "board": 0, "card": "s_dutton_closet", "to": "subject", "rel": "knowledge"},
+		{"type": "pin", "board": 0, "card": "s_nora_knew", "to": "subject", "rel": "knowledge"}, {"type": "commit", "board": 0}, {"type": "submit", "kind": "prints"}])
+	ok(game.submitted.back()["approved"], "a small reason will do")
+	ok(game.results.has("i_tape") and game.lab_text("i_tape").contains("Cal Dutton's prints are on it"), "and then the lab can name him")
+	equal(game.phase, "desk", "an order isn't an arrest")
+	ok(game.dispatch({"type": "submit", "kind": "prints"}) != "", "nobody is printed twice")
+
+
+## An earlier arrest leaves a card behind, and so does this one.
+func test_investigation_fingerprints_on_file() -> void:
+	var game := _past_scene(["i_bulb"])
+	_do(game, [{"type": "records", "card": "denny"}, {"type": "wait"}])
+	equal(game.cards["denny"]["how"], "an earlier arrest", "Records sends his old set")
+	game = Player.new(_game(["cruz", "price"], 3), "careful").play()
+	if game.ending["arrested"] != "":
+		equal(game.cards.has(game.ending["arrested"]), true, "everybody who is booked is fingerprinted")
+	ok(true, "")
 
 
 func test_investigation_solid_only_with_a_result() -> void:
 	var game := _to_dutton(["i_tape"])
 	_do(game, [_say("cruz", "pin", "t_door"), _say("cruz", "confront", "i_tape", "s_dutton_gone")])
-	ok("s_dutton_gone" in game.standing("dutton"), "the lab hasn't reported, so the story holds")
+	ok("s_dutton_gone" in game.standing("dutton"), "nobody has matched it, so the story holds")
 	ok("s_dutton_excuse" in game.case_file, "and he has explained it away")
-	game = _past_scene(["i_tape"])
-	_do(game, [{"type": "favor", "desk": "lab", "card": "i_tape"}, {"type": "wait"}, {"type": "go", "plan": {"cruz": "dutton", "price": "dutton"}},
-		_say("cruz", "pin", "t_door"), _say("cruz", "confront", "i_tape", "s_dutton_gone")])
-	ok("s_dutton_cracked" in game.case_file, "with the result and the story pinned down, it breaks")
+	game = _with_his_prints()
+	_do(game, [_say("cruz", "pin", "t_door"), _say("cruz", "confront", "i_tape", "s_dutton_gone")])
+	ok("s_dutton_cracked" in game.case_file, "with the match and the story pinned down, it breaks")
+
+
+## The lab has matched the tape to Dutton, and the partners are at his shop.
+func _with_his_prints(custody := false, before := []) -> Investigation:
+	var game := _past_scene(["i_tape"])
+	_do(game, _forms({"i_tape": "violet"}))
+	Forensics.take(game, "dutton", "a judge's order", 2)
+	_do(game, before if not before.is_empty() else [{"type": "wait"}])
+	_do(game, [{"type": "go", "plan": {"cruz": "dutton", "price": "dutton"}, "custody": custody}])
+	return game
+
+
+func test_investigation_every_action_always_answers() -> void:
+	# Whatever the game lets somebody say gets an answer or ends the conversation.
+	for squad: Array in [["cruz", "bell"], ["price", "vega"]]:
+		for person: String in ["nora", "denny"]:
+			for verb: String in Investigation.VERBS:
+				var game := _game(squad)
+				_do(game, [{"type": "roles", "roles": {squad[0]: "canvass", squad[1]: "search"}}])
+				_do(game, _list(game) + _look(["i_fuse", "i_skates", "i_tires"], false) + [{"type": "approach", "detective": squad[0], "person": person}])
+				var said := 0
+				for id: String in game.topics():
+					if game.is_silent(person):
+						break
+					ok(game.line(squad[0], verb, id, "", person) != "", "%s has a line" % verb)
+					if game.talk_problem(squad[0], verb, id) != "":
+						continue
+					said += 1
+					_do(game, [_say(squad[0], verb, id)])
+					ok(game.people[person]["log"].back()["text"] != "", "%s gets an answer" % verb)
+				ok(said > 0, "%s can be tried on %s" % [verb, person])
+
+
+func test_investigation_bluff_and_its_result() -> void:
+	for person: String in ["denny", "dutton"]:
+		var game := _past_scene(["i_tape"])
+		_do(game, _forms({"i_tape": "violet"}))
+		Forensics.take(game, person, "consent", 2)
+		_do(game, [{"type": "go", "plan": {"cruz": person}}, _say("cruz", "bluff", "i_tape")])
+		equal(game.court["bluffs"][0]["true"], null, "nobody knows yet")
+		var law: int = game.people[person]["law"]
+		_do(game, [{"type": "end_talk", "person": person, "witness": false}, {"type": "finish_talks"}])
+		equal(game.court["bluffs"][0]["true"], person == "dutton", "the result proves it right or wrong")
+		equal(game.people[person]["law"] < law, person == "denny", "a false claim costs trust")
+	var game := _to_dutton(["i_drawer"])
+	_do(game, [_say("cruz", "bluff", "i_drawer")])
+	ok(not game.data["people"]["dutton"]["bluffs"]["i_drawer"]["believed"], "somebody who wore gloves knows it's false")
+	equal(game.people["dutton"]["law"], 7, "and it costs more")
+
+
+func test_investigation_false_confession() -> void:
+	var push := [_say("price", "intimidate", "t_night"), _say("price", "bluff", "t_robbery"), _say("price", "bluff", "t_night")]
+	var game := _past_scene([])
+	_do(game, [{"type": "go", "plan": {"cruz": "denny", "price": "denny"}, "custody": true}] + push)
+	ok("s_denny_confess" in game.case_file, "a scared innocent person can be pushed into it")
+	ok(not game.people["denny"]["lawyer"], "before asking for a lawyer")
+	_do(game, [_say("price", "pin", "t_details")])
+	ok("s_denny_wrong" in game.case_file, "and gets the details wrong")
+	game = _past_scene([])
+	_do(game, [{"type": "go", "plan": {"cruz": "denny", "price": "denny"}}] + push)
+	ok("s_denny_confess" not in game.case_file, "only in custody")
+	var rare := 0
+	for seed_ in 40:
+		if "s_denny_confess" in Player.new(_game(["cruz", "price"], seed_), "random").play().case_file:
+			rare += 1
+	ok(rare < 8, "it's rare: %d of 40 random games" % rare)
+
+
+func test_investigation_real_confession() -> void:
+	var game := _with_his_prints(true, [{"type": "go", "plan": {"cruz": "dutton", "price": "dutton"}},
+		_say("cruz", "pin", "t_door"), _say("cruz", "pin", "t_night"), _say("cruz", "pin", "t_games"),
+		{"type": "end_talk", "person": "dutton", "witness": false}, {"type": "finish_talks"},
+		{"type": "records", "card": "s_dutton_lodge"}, {"type": "records", "card": "dutton"}, {"type": "wait"}, {"type": "wait"}])
+	_do(game, [_say("cruz", "confront", "r_lodge", "s_dutton_lodge"), _say("cruz", "confront", "r_dutton_debt", "s_dutton_fine")])
+	ok("s_dutton_admit" not in game.case_file, "two broken stories aren't enough")
+	_do(game, [_say("cruz", "confront", "i_tape", "s_dutton_gone")])
+	ok("s_dutton_admit" in game.case_file, "the third one ends it")
+
+
+func test_investigation_abilities() -> void:
+	var game := _game(["price", "bell"])
+	_do(game, [{"type": "roles", "roles": {"price": "search", "bell": "canvass"}}])
+	ok(game.dispatch({"type": "ability", "by": "price"}) != "", "Sharp eye needs a room that has been listed")
+	_do(game, _list(game) + [{"type": "ability", "by": "price"}])
+	equal(game.flagged["scene"].size(), 1, "Sharp eye points at one thing")
+	ok(game.dispatch({"type": "ability", "by": "price"}) != "", "once")
+	_do(game, [{"type": "approach", "detective": "bell", "person": "denny"}, _say("bell", "ask", "t_night")])
+	ok(game.dispatch({"type": "ability", "by": "bell"}) != "", "Good ear isn't used up when there's nothing to hear")
+	_do(game, [{"type": "end_talk", "person": "denny", "witness": false}, {"type": "approach", "detective": "bell", "person": "nora"},
+		_say("bell", "ask", "t_robber"), _say("bell", "ask", "t_closing"), _say("bell", "ask", "t_door")] + _look(["i_tape"]) + [{"type": "ability", "by": "bell"}])
+	equal(game.flagged["nora"], ["s_nora_door", "i_tape"], "Good ear finds the two that don't fit")
+	game = _to_dutton(["i_shards"], ["cruz", "vega"])
+	_do(game, [_say("cruz", "pin", "t_night"), _say("cruz", "pin", "t_games")])
+	var law: int = game.people["dutton"]["law"]
+	_do(game, [{"type": "ability", "by": "cruz"}, {"type": "ability", "by": "vega"}])
+	ok(game.people["dutton"]["law"] > law, "Reassure gives some back")
+	equal(game.flagged["dutton"], ["t_night"], "Read picks out the uneasy subject")
+	for person: Dictionary in game.data["people"].values():
+		ok(not person["uneasy"].is_empty(), "everybody is uneasy about something")
+
+
+func test_investigation_two_ways_to_every_fact() -> void:
+	var data := _game().data
+	var sources := {}
+	for person: String in data["people"]:
+		_sources(data["people"][person], person, sources)
+	for id: String in ["dutton", "s_denny_van", "s_denny_stayed"]:
+		ok(sources.get(id, 0) >= 2, "%s can be learned in two ways" % id)
+	for id: String in data["cards"]:
+		var kind: String = data["cards"][id]["kind"]
+		if kind in ["statement", "personal"]:
+			ok(sources.get(id, 0) >= 1, "%s can be learned" % id)
+
+
+## Everything on the lists has a name that gives nothing away, a description, something to call it by, and tests the lab does.
+func test_investigation_things_are_complete() -> void:
+	var game := _game()
+	for id: String in game.data["items"]:
+		var info: Dictionary = game.data["items"][id]
+		ok(info["seen"] != "" and info["title"] != "" and info["text"] != "" and game.words(id).has("the"), "%s is described" % id)
+		ok(info["area"] in game.data["scene"]["areas"] and info["box"].size() == 4 and info["box"][0] + info["box"][2] <= 1 and info["box"][1] + info["box"][3] <= 1, "%s is in a room" % id)
+		for test: String in info["tests"]:
+			ok(not Forensics.section_of(game, test).is_empty(), "the lab does %s" % test)
+		for other: String in game.data["items"]:
+			if other > id and game.data["items"][other]["area"] == info["area"]:
+				var a := Rect2(info["box"][0], info["box"][1], info["box"][2], info["box"][3])
+				var there: Array = game.data["items"][other]["box"]
+				ok(a.intersection(Rect2(there[0], there[1], there[2], there[3])).get_area() < 0.0002, "%s and %s can both be pressed" % [id, other])
+
+
+## Denny has something to say about every last thing, to either detective, and says nothing twice.
+func test_investigation_written_interviews() -> void:
+	var data := Investigation.load_case("starlite")
+	for person: String in data["people"]:
+		var info: Dictionary = data["people"][person]
+		if not info.has("exchanges"):
+			continue
+		var said := {}
+		var all := []
+		for id: String in info["exchanges"]:
+			ok(data["cards"].has(id), "%s is something to ask about" % id)
+			all.append_array(info["exchanges"][id])
+		for part: String in ["explains", "denials", "bluffs", "intimidate"]:
+			for list: Array in info[part].values():
+				all.append_array(list)
+		all += info["accuse"] + info["bluff_other"] + info["personal_threat"] + info["breaks"].values() + [info["false_confession"]]
+		for id: String in data["items"]:
+			ok(info["exchanges"].has(id), "%s can be asked about %s" % [person, id])
+		for exchange: Dictionary in all:
+			for who: String in ["cruz", "price"]:
+				var lines := Exchanges.spoken(exchange, who, "", person)
+				ok(lines.any(func(line: Array) -> bool: return line[0] != who), "%s gets an answer: %s" % [who, exchange["lines"][0][1]])
+				if exchange["lines"][0][0] == "q":
+					ok(lines[0][0] == who, "and speaks first: %s" % exchange["lines"][0][1])
+			for line: Array in exchange["lines"]:
+				if line[0] == "a" and line[1].length() > 12:
+					ok(not said.has(line[1]) , "said twice: %s" % line[1])
+					said[line[1]] = true
 
 
 func test_investigation_dots() -> void:
@@ -148,22 +375,6 @@ func test_investigation_repeats_cost_and_give_nothing() -> void:
 	equal([game.case_file.size(), patience - game.people["dutton"]["patience"]], [size, 2], "a repeated question")
 
 
-func test_investigation_every_action_always_answers() -> void:
-	# All six actions, on everything, give an answer or end the conversation.
-	for squad: Array in [["cruz", "bell"], ["price", "vega"]]:
-		for person: String in ["nora", "denny"]:
-			for verb: String in Investigation.VERBS:
-				var game := _game(squad)
-				_do(game, [{"type": "roles", "roles": {squad[0]: "canvass", squad[1]: "search"}}])
-				_do(game, _look(["i_fuse", "i_skates", "i_tires"], false) + [{"type": "approach", "detective": squad[0], "person": person}])
-				for id: String in game.topics():
-					if game.is_silent(person):
-						break
-					ok(game.line(squad[0], verb, id, "", person) != "", "%s has a line" % verb)
-					_do(game, [_say(squad[0], verb, id)])
-					ok(game.people[person]["log"].back()["text"] != "", "%s gets an answer" % verb)
-
-
 func test_investigation_lawyer() -> void:
 	var game := _to_dutton()
 	for i in 6:
@@ -176,27 +387,12 @@ func test_investigation_lawyer() -> void:
 	equal(game.court["threats"].size() > 0, true, "threats are kept for court")
 	game = _past_scene([])
 	_do(game, [{"type": "go", "plan": {"price": "denny"}}])
-	for i in 8:
+	for verb: String in ["confront", "intimidate", "confront", "intimidate", "confront", "intimidate"]:
 		if not game.is_silent("denny"):
-			_do(game, [_say("price", "confront", "t_night")])
+			_do(game, [_say("price", verb, "t_night")])
 	ok(game.people["denny"]["lawyer"], "somebody scared can ask too")
 	_do(game, [{"type": "end_talk", "person": "denny", "witness": false}, {"type": "finish_talks"}])
 	ok("denny" in game.reachable(), "but may choose to talk again")
-
-
-func test_investigation_bluff_and_its_result() -> void:
-	for person: String in ["denny", "dutton"]:
-		var game := _past_scene(["i_tape"])
-		_do(game, [{"type": "favor", "desk": "lab", "card": "i_tape"}, {"type": "go", "plan": {"cruz": person}}, _say("cruz", "bluff", "i_tape")])
-		equal(game.court["bluffs"][0]["true"], null, "nobody knows yet")
-		var law: int = game.people[person]["law"]
-		_do(game, [{"type": "end_talk", "person": person, "witness": false}, {"type": "finish_talks"}])
-		equal(game.court["bluffs"][0]["true"], person == "dutton", "the result proves it right or wrong")
-		equal(game.people[person]["law"] < law, person == "denny", "a false claim costs trust")
-	var game := _to_dutton(["i_drawer"])
-	_do(game, [_say("cruz", "bluff", "i_drawer")])
-	ok(not game.data["people"]["dutton"]["bluffs"]["i_drawer"]["believed"], "somebody who wore gloves knows it's false")
-	equal(game.people["dutton"]["law"], 7, "and it costs more")
 
 
 func test_investigation_personalities_decide() -> void:
@@ -208,57 +404,6 @@ func test_investigation_personalities_decide() -> void:
 	equal(game.outcome("bell", "dutton", "small"), "strong", "smooth on the cocky")
 	equal(game.outcome("cruz", "denny", "small"), "strong", "warm on the scared")
 	equal(game.outcome("cruz", "dutton", "intimidate"), "weak", "a warm threat")
-
-
-func test_investigation_false_confession() -> void:
-	var push := [_say("price", "intimidate", "t_night"), _say("price", "bluff", "t_robbery"), _say("price", "bluff", "t_night")]
-	var game := _past_scene([])
-	_do(game, [{"type": "go", "plan": {"cruz": "denny", "price": "denny"}, "custody": true}] + push)
-	ok("s_denny_confess" in game.case_file, "a scared innocent person can be pushed into it")
-	ok(not game.people["denny"]["lawyer"], "before asking for a lawyer")
-	_do(game, [_say("price", "pin", "t_details")])
-	ok("s_denny_wrong" in game.case_file, "and gets the details wrong")
-	game = _past_scene([])
-	_do(game, [{"type": "go", "plan": {"cruz": "denny", "price": "denny"}}] + push)
-	ok("s_denny_confess" not in game.case_file, "only in custody")
-	var rare := 0
-	for seed_ in 40:
-		if "s_denny_confess" in Player.new(_game(["cruz", "price"], seed_), "random").play().case_file:
-			rare += 1
-	ok(rare < 8, "it's rare: %d of 40 random games" % rare)
-
-
-func test_investigation_real_confession() -> void:
-	var game := _past_scene(["i_tape"])
-	_do(game, [{"type": "favor", "desk": "lab", "card": "i_tape"}, {"type": "go", "plan": {"cruz": "dutton", "price": "dutton"}},
-		_say("cruz", "pin", "t_door"), _say("cruz", "pin", "t_night"), _say("cruz", "pin", "t_games"),
-		{"type": "end_talk", "person": "dutton", "witness": false}, {"type": "finish_talks"},
-		{"type": "records", "card": "s_dutton_lodge"}, {"type": "records", "card": "dutton"}, {"type": "wait"}, {"type": "wait"},
-		{"type": "go", "plan": {"cruz": "dutton", "price": "dutton"}, "custody": true},
-		_say("cruz", "confront", "r_lodge", "s_dutton_lodge"), _say("cruz", "confront", "r_dutton_debt", "s_dutton_fine")])
-	ok("s_dutton_admit" not in game.case_file, "two broken stories aren't enough")
-	_do(game, [_say("cruz", "confront", "i_tape", "s_dutton_gone")])
-	ok("s_dutton_admit" in game.case_file, "the third one ends it")
-
-
-func test_investigation_abilities() -> void:
-	var game := _game(["price", "bell"])
-	_do(game, [{"type": "roles", "roles": {"price": "search", "bell": "canvass"}}, {"type": "ability", "by": "price"}])
-	equal(game.flagged["scene"].size(), 1, "Sharp eye points at one thing")
-	ok(game.dispatch({"type": "ability", "by": "price"}) != "", "once")
-	_do(game, [{"type": "approach", "detective": "bell", "person": "denny"}, _say("bell", "ask", "t_night")])
-	ok(game.dispatch({"type": "ability", "by": "bell"}) != "", "Good ear isn't used up when there's nothing to hear")
-	_do(game, [{"type": "end_talk", "person": "denny", "witness": false}, {"type": "approach", "detective": "bell", "person": "nora"},
-		_say("bell", "ask", "t_robber"), _say("bell", "pin", "t_robber"), {"type": "ability", "by": "bell"}])
-	equal(game.flagged["nora"], ["s_nora_tall", "s_nora_kneeling"], "Good ear finds the two lines")
-	game = _to_dutton(["i_shards"], ["cruz", "vega"])
-	_do(game, [_say("cruz", "pin", "t_night"), _say("cruz", "pin", "t_games")])
-	var law: int = game.people["dutton"]["law"]
-	_do(game, [{"type": "ability", "by": "cruz"}, {"type": "ability", "by": "vega"}])
-	ok(game.people["dutton"]["law"] > law, "Reassure gives some back")
-	equal(game.flagged["dutton"], ["t_night"], "Read picks out the uneasy subject")
-	for person: Dictionary in game.data["people"].values():
-		ok(not person["uneasy"].is_empty(), "everybody is uneasy about something")
 
 
 func test_investigation_board() -> void:
@@ -300,7 +445,7 @@ func test_investigation_affidavit() -> void:
 
 func test_investigation_many_strings_are_not_enough() -> void:
 	var game := _past_scene(["i_tray", "i_mug", "i_ash", "i_gum", "i_ext"])
-	_do(game, [{"type": "wait"}, {"type": "wait"}, {"type": "board_subject", "board": 0, "subject": "dutton"}])
+	_do(game, _forms({"i_tray": "powder", "i_mug": "powder", "i_ash": "saliva", "i_gum": "ninhydrin", "i_ext": "powder"}) + [{"type": "wait"}, {"type": "wait"}, {"type": "board_subject", "board": 0, "subject": "dutton"}])
 	for item: String in ["i_tray", "i_mug", "i_ash", "i_gum", "i_ext"]:
 		_do(game, [{"type": "pin", "board": 0, "card": item, "to": "subject", "rel": "scene"}])
 	_do(game, [{"type": "commit", "board": 0}, {"type": "submit", "kind": "arrest"}])
@@ -309,7 +454,8 @@ func test_investigation_many_strings_are_not_enough() -> void:
 
 func test_investigation_a_warning_changes_the_search() -> void:
 	for warned: bool in [true, false]:
-		var game := _to_dutton()
+		var game := _past_scene()
+		_do(game, _forms({"i_shards": "materials"}) + [{"type": "wait"}, {"type": "go", "plan": {"cruz": "dutton", "price": "dutton"}}])
 		_do(game, [_say("cruz", "pin", "t_robbery"), _say("cruz", "ask", "t_van"), _say("cruz", "ask", "t_money")])
 		if warned:
 			_do(game, [_say("cruz", "ask", "i_shards")])
@@ -324,24 +470,13 @@ func test_investigation_a_warning_changes_the_search() -> void:
 func test_investigation_the_wrong_person_can_be_charged() -> void:
 	var game := _game()
 	_do(game, [{"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}, {"type": "approach", "detective": "cruz", "person": "nora"},
-		_say("cruz", "ask", "t_robber"), _say("cruz", "ask", "denny"), _say("cruz", "pin", "denny")] + _look(["i_sleep", "i_cash"]) + [{"type": "release"}, {"type": "records", "card": "denny"},
+		_say("cruz", "ask", "t_robber"), _say("cruz", "ask", "denny"), _say("cruz", "pin", "denny")] + _list(game) + _look(["i_sleep", "i_cash"]) + [{"type": "release"}, {"type": "records", "card": "denny"}] + _forms({"i_sleep": "fibers", "i_cash": "ninhydrin"}) + [
 		{"type": "wait"}, {"type": "board_subject", "board": 0, "subject": "denny"}])
 	for pin: Array in [["s_nora_tall", "id"], ["s_nora_keys", "means"], ["i_sleep", "scene"], ["i_cash", "possession"], ["r_denny_evict", "motive"]]:
 		_do(game, [{"type": "pin", "board": 0, "card": pin[0], "to": "subject", "rel": pin[1]}])
 	_do(game, [{"type": "commit", "board": 0}, {"type": "submit", "kind": "arrest"}])
 	equal([game.phase, game.ending.get("arrested")], ["over", "denny"], "the DA takes it")
 	ok("s_nora_tall" not in game.court["left_out"], "nothing false is recorded")
-
-
-func test_investigation_solved_without_the_slow_result() -> void:
-	var solved := 0
-	for seed_ in 10:
-		var player := Player.new(_game(["cruz", "price"], seed_), "careful", ["i_tape"])
-		var game := player.play()
-		ok(not game.results.has("i_tape"), "the slow result never came")
-		if game.ending["arrested"] == "dutton":
-			solved += 1
-	ok(solved >= 9, "careful play solves it anyway: %d of 10" % solved)
 
 
 func test_investigation_saves_and_random_play() -> void:
@@ -353,23 +488,6 @@ func test_investigation_saves_and_random_play() -> void:
 		var again: Investigation = Investigation.restore(saved)
 		ok(again != null, "random game %d loads" % seed_)
 		equal(JSON.stringify(again.record()), JSON.stringify(game.record()), "random game %d is the same after loading" % seed_)
-
-
-func test_investigation_two_ways_to_every_lead() -> void:
-	var data := _game().data
-	var sources := {}
-	for person: String in data["people"]:
-		_sources(data["people"][person], person, sources)
-	for item: String in data["items"]:
-		var info: Dictionary = data["items"][item]
-		if info.has("lead") and item != "i_cash":
-			ok(info["lead"].size() >= 2, "%s has two leads" % item)
-	for id: String in ["dutton", "s_denny_van", "s_denny_stayed"]:
-		ok(sources.get(id, 0) >= 2, "%s can be learned in two ways" % id)
-	for id: String in data["cards"]:
-		var kind: String = data["cards"][id]["kind"]
-		if kind in ["statement", "personal"]:
-			ok(sources.get(id, 0) >= 1, "%s can be learned" % id)
 
 
 func _sources(from: Variant, person: String, into: Dictionary) -> void:
@@ -396,6 +514,7 @@ func test_investigation_pin_down_does_not_quote() -> void:
 			continue
 		var words: Dictionary = data["words"][id]
 		ok(words["press"][0].ends_with("?") and words["press"][1] != "" and words["you"] != "", "%s has a question and an answer" % id)
+		# Somebody with a written interview has their own questions, checked with the rest of it.
 		for verb: String in ["ask", "pin", "confront"]:
 			var said := game.line("cruz", verb, id if verb != "confront" else "i_tape", id if verb == "confront" else "", info["by"])
 			ok(not said.contains(info["text"]) and not said.contains("How do you know that?"), "%s about %s doesn't read it back: %s" % [verb, id, said])
