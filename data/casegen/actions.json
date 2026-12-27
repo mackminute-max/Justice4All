@@ -1,0 +1,302 @@
+{
+	"mind_shop": {"text": "{P} is on duty at {site}.", "claim": "behind the counter"},
+	"stay_in": {"text": "{P} is at home.", "claim": "at home", "traces": [{"in": "records", "office": "neighbor", "text": ["The neighbor heard {P}'s television the whole time.", "The lights were on at {P}'s and somebody was cooking, the neighbor says.", "A neighbor borrowed a ladder from {P} {around}."], "label": "the neighbor", "puts": true}]},
+	"watch": {"text": "{P} is {doing}. (The spot: {place}.)", "claim": "{doing}"},
+	"fall_behind": {
+		"text": "{P} is {need}.",
+		"traces": [
+			{"in": "records", "office": "debts", "text": "{need_record}", "label": "the money trouble", "shows": ["reason"], "strength": 1},
+			{"in": "records", "if": ["asked_around"], "office": "coworker", "text": ["Somebody who works with {P} at {firm}: {he}'s been asking everybody for a loan.", "A coworker at {firm} says {P} has talked about nothing but money for two weeks."], "label": "what a coworker says", "shows": ["reason"], "strength": 1}
+		]
+	},
+	"work": {
+		"text": "{P} works a shift at {firm}.",
+		"claim": "at work"
+	},
+	"look_over": {
+		"why": "I went in {errand}",
+		"text": "{P} comes into {site}, asks for {asked} and takes a slow look around.",
+		"lasts": 6, "visible": true, "seen": "come in and look around", "seen_shows": ["reason"], "says": "earlier"
+	},
+	"drive_past": {
+		"why": "I was on that street {errand}",
+		"text": "{P} walks by the house twice and looks at the side windows.",
+		"lasts": 12, "visible": true, "seen": "walk past the house twice, looking at the windows", "seen_shows": ["reason"], "says": "earlier"
+	},
+	"set_out": {"text": "{P} leaves home."},
+	"drive_up": {"text": "{P} parks the {vehicle} near {site}.", "lasts": 1, "visible": true, "vehicle": true, "notice": 2, "seen": "get out of a car", "seen_shows": ["there", "when"]},
+	"walk_up": {"text": "{P} walks up to {site}.", "lasts": 1, "visible": true, "notice": 2, "seen": "walk up", "seen_shows": ["there", "when"]},
+	"wait_outside": {
+		"text": "{P} waits outside and watches.",
+		"lasts": 6, "visible": true, "notice": 1, "seen": "hang around outside", "seen_shows": ["there", "when"],
+		"traces": [{"in": "place", "if": ["smokes"], "text": "Three {smoke} butts on the ground outside, close together and still clean.", "label": "the cigarette butts", "fits": ["smoke"], "shows": ["there"], "compare": {"attr": "smoke", "yes": "{P} smokes {smoke}s.", "no": "{P} doesn't smoke {mark}s."}}]
+	},
+	"walk_in": {
+		"text": "{P} pushes open {door}.",
+		"traces": [{"in": "place", "if": ["bare", "door_print"], "text": "Fingerprints on {door}, a dozen of them, one on top of another.", "label": "the prints on {door}", "lab": {"text": "One set on {door} is on top of all the others."}, "compare": {"attr": "print", "yes": "The top set of prints on {door} is {P}'s.", "no": "The top set of prints on {door} isn't {P}'s."}, "shows": ["there"]}]
+	},
+	"lean": {
+		"text": "{P} puts a hand flat on {counter}.",
+		"traces": [
+			{"in": "place", "if": ["bare"], "text": ["A palm print on {counter}, on the customer's side.", "On {counter}, a whole palm print where somebody leaned.", "Somebody put a bare hand flat on {counter}. The print is still there."], "label": "the palm print", "lab": {"text": "The palm print is clear enough to compare. Give the lab a name."}, "compare": {"attr": "print", "yes": "The palm print on {counter} is {P}'s.", "no": "The palm print on {counter} isn't {P}'s."}, "shows": ["there"]},
+			{"in": "place", "if": ["!bare"], "text": "A smear on {counter}, where somebody leaned in gloves.", "label": "the glove smear", "lab": {"text": "The smear has no ridges in it. A glove, and nothing more to say."}}
+		]
+	},
+	"threaten": {
+		"text": "{P} shows {weapon} and says: \"{demand}\"",
+		"notice": 1,
+		"traces": [{"in": "talk", "who": "with", "kind": "robbed", "label": "the victim's account", "shows": ["force"], "strength": 1, "gives": ["thing"]}]
+	},
+	"empty_drawer": {
+		"text": "{P} takes ${cash} in cash and puts it in {container}.",
+		"traces": [{"in": "place", "text": "The register tape stops at {clock}. The drawer is ${drawer} short.", "label": "the register tape"}]
+	},
+	"take_item": {
+		"text": "{P} takes {item} as well.",
+		"traces": [{"in": "place", "text": ["In a drawer: {item_id}.", "The {item_short} {item_is} gone, but the paperwork isn't: {item_id}.", "Among the bills and receipts, {item_id}."], "label": "the description of the {item_short}", "gives": ["thing"]}]
+	},
+	"empty_house": {
+		"text": "{P} takes the {item_short} and ${cash} in cash, and puts it all in {container}.",
+		"traces": [{"in": "place", "text": ["In a kitchen drawer: {item_id}.", "The {item_short} {item_is} gone, but the paperwork isn't: {item_id}.", "Filed with the bills, {item_id}."], "label": "the description of the {item_short}", "gives": ["thing"]}]
+	},
+	"go_straight": {
+		"text": "{P} goes straight to {hides}, where the money is kept.",
+		"sets": ["hoard"],
+		"traces": [
+			{"in": "talk", "who": "victim", "kind": "only_knew", "label": "what was known about the hiding place"},
+			{"in": "place", "text": ["{Hides} is empty. There was ${hoard} in it.", "Nothing left in {hides}. It held ${hoard}."], "label": "the empty hiding place"}
+		]
+	},
+	"cut_phone": {
+		"text": "{P} rips the phone cord out of the wall.",
+		"sets": ["phone_out"],
+		"traces": [{"in": "place", "text": ["The phone cord has been torn out of the wall.", "The phone is dead. The cord is lying on the floor, wall plate and all."], "label": "the torn phone cord", "shows": ["force"], "strength": 1}]
+	},
+	"shut_in": {
+		"text": "{P} makes {W} get into the back room and wedges the door.",
+		"traces": [{"in": "place", "text": ["A chair is wedged under the handle of the back room door. The inside of the door is scuffed. {freed}", "The back room was shut from the outside with a broom through the handle. {freed}"], "label": "the wedged door", "shows": ["force"], "strength": 1}]
+	},
+	"drop_stub": {
+		"text": "{P} drops a torn pay envelope.",
+		"sets": ["left_stub"],
+		"traces": [{"in": "place", "text": ["A torn pay envelope on the floor, from {firm}. The name is torn off.", "Under {floor}, half a pay envelope from {firm}. It isn't the half with the name."], "label": "the pay envelope", "fits": ["firm"], "shows": ["there"], "lookup": {"attr": "firm", "text": "{Firm} has {firm_has}. {names} is one of them.", "label": "the staff list"}}]
+	},
+	"drop_ticket": {
+		"text": "{P} drops a dry-cleaning ticket.",
+		"sets": ["left_ticket"],
+		"traces": [{"in": "place", "text": ["A dry-cleaning ticket on the floor, with the initials {initials}.", "Caught under {floor}, a dry-cleaning ticket marked {initials}."], "label": "the dry-cleaning ticket", "fits": ["initials"], "shows": ["there"], "lookup": {"attr": "initials", "text": "The cleaner can't find the other half of the ticket. One customer with those initials comes to mind: {names}.", "label": "the cleaner's memory"}}]
+	},
+	"drop_matches": {
+		"text": "{P} drops a matchbook.",
+		"sets": ["left_matches"],
+		"traces": [{"in": "place", "text": ["A matchbook from {haunt}, half used, that nobody here recognizes.", "On the floor, a new matchbook from {haunt}."], "label": "the matchbook", "fits": ["haunt"], "shows": ["there"], "lookup": {"attr": "haunt", "text": "{haunt_staff} at {haunt} gives you a few regulars. {names} is on the list.", "label": "the regulars"}}]
+	},
+	"knock_over": {
+		"text": "{P} knocks over {floor} and cuts a hand.",
+		"sets": ["cut"],
+		"traces": [{"in": "place", "text": ["{Floor}, knocked flat. There's a little blood on one edge.", "Blood on the floor, a few drops, next to {floor}. It's been knocked over."], "label": "the blood", "lab": {"text": "The blood is type {blood}.", "fits": ["blood"]}, "compare": {"attr": "blood", "yes": "{P} is type {blood}, the same as the blood. So are a lot of people.", "no": "{P} is type {blood}. The blood at the scene is type {mark}."}, "shows": ["there"]}]
+	},
+	"run_out": {"text": "{P} comes out with {the_container} and hurries off.", "lasts": 1, "visible": true, "notice": 5, "seen": "come out fast with {container}", "seen_shows": ["there", "when"]},
+	"drive_off": {"text": "{P} drives off in the {vehicle}.", "lasts": 1, "visible": true, "vehicle": true, "notice": 3, "seen": "drive away", "seen_shows": ["there", "when"]},
+
+	"leave_home": {"text": "{P} locks up and leaves for the day.", "claim": "at work"},
+	"come_back": {
+		"text": "{P} comes home and finds the house turned over.",
+		"traces": [{"in": "talk", "who": "actor", "kind": "burgled", "label": "the victim's account", "shows": ["entry"], "strength": 1, "gives": ["thing"]}]
+	},
+	"break_pane": {
+		"text": "{P} breaks {opening}.",
+		"loud": "glass breaking",
+		"traces": [{"in": "place", "text": ["{Opening} is broken. The glass is on the inside.", "Glass on the floor under {opening}, and more on the sill."], "label": "the broken window", "shows": ["entry"], "strength": 1}]
+	},
+	"pry": {
+		"text": "{P} pries {opening} out of its frame.",
+		"sets": ["pried"],
+		"loud": "metal scraping, and then a bang",
+		"traces": [{"in": "place", "text": ["{Opening} has been pried out. Two fresh tool marks, an inch wide.", "The frame around {opening} is bent, with bright metal showing."], "label": "the pry marks", "shows": ["entry"], "strength": 1, "lab": {"text": "The marks are from a flat bar an inch wide. Every hardware store in the county sells one."}}]
+	},
+	"climb_in": {
+		"text": "{P} steps up to {opening} and climbs in.",
+		"traces": [
+			{"in": "place", "if": ["soft_ground"], "text": ["In {bed} below {opening}: one deep shoe print, {shoe}.", "Somebody stood in {bed} under {opening}. The shoe print is {shoe}."], "label": "the shoe print", "fits": ["shoe"], "shows": ["there"], "compare": {"attr": "shoe", "yes": "{P} has a pair of shoes like the print: {shoe}.", "no": "{P} wears {shoe}. The print is {mark}."}},
+			{"in": "place", "if": ["!soft_ground"], "text": "The ground under {opening} is baked hard. No prints.", "label": "the ground outside"}
+		]
+	},
+	"cut_on_glass": {
+		"text": "{P} catches a hand on the frame.",
+		"sets": ["cut"],
+		"traces": [{"in": "place", "text": ["A smear of blood on the frame of {opening}.", "Blood on the curtain beside {opening}, in the shape of the side of a hand."], "label": "the blood", "lab": {"text": "The blood is type {blood}.", "fits": ["blood"]}, "compare": {"attr": "blood", "yes": "{P} is type {blood}, the same as the blood. So are a lot of people.", "no": "{P} is type {blood}. The blood at the scene is type {mark}."}, "shows": ["there"]}]
+	},
+	"go_through": {
+		"text": "{P} goes through {inside}.",
+		"traces": [
+			{"in": "place", "if": ["bare"], "text": ["Fingerprints on {inside}, fresh, on top of the dust.", "Four clean fingerprints on {inside}, all from one hand."], "label": "the prints on {inside}", "lab": {"text": "The prints from {inside} don't belong to anybody in the house. Give the lab a name to compare."}, "compare": {"attr": "print", "yes": "The prints on {inside} are {P}'s.", "no": "The prints on {inside} aren't {P}'s."}, "shows": ["there"]},
+			{"in": "place", "if": ["!bare"], "text": "Somebody has been all over {inside} and left nothing but smooth smudges. Gloves.", "label": "the glove smudges", "lab": {"text": "The smudges are from gloves. Cloth, probably."}}
+		]
+	},
+	"stop_clock": {
+		"text": "{P} pulls a plug out of the wall, and the electric clock on the shelf stops.",
+		"traces": [{"in": "place", "text": ["An electric clock, unplugged. It stopped at {short_clock}.", "The plug behind the shelf has been pulled. The clock on it reads {short_clock}."], "label": "the stopped clock", "shows": ["when"], "strength": 1}]
+	},
+	"knock_phone": {
+		"text": "{P} knocks the telephone off its table.",
+		"traces": [{"in": "records", "general": true, "office": "phone company", "text": "Southern Bell: a caller complained that the line at the house was off the hook. The operator logged it at {clock_after}.", "label": "the operator's log", "shows": ["when"], "strength": 1}]
+	},
+	"carry_out": {
+		"text": "{P} comes out of the side door with {the_container}, full.",
+		"lasts": 2, "visible": true, "notice": 5, "seen": "come around the side of the house with {container}", "seen_shows": ["there", "when"],
+		"traces": [{"in": "place", "text": "The side door is unlocked from the inside. That's how the {item_short} went out.", "label": "the side door"}]
+	},
+
+	"dump": {
+		"text": "{P} throws {the_container} away at {place}.",
+		"traces": [
+			{"in": "place", "if": ["bare"], "text": ["Patrol found {container} at {dump}. {container_proof}", "A patrol car stopped at {dump} and came back with {container}. {container_proof}"], "label": "what was found at {dump}", "lab": {"text": "The {proof_short} inside {the_container} took a good print."}, "compare": {"attr": "print", "yes": "The print on the {proof_short} is {P}'s.", "no": "The print on the {proof_short} isn't {P}'s."}, "shows": ["goods"]},
+			{"in": "place", "if": ["!bare", "gloves_off"], "text": ["Patrol found {container} at {dump}. {container_proof}", "A patrol car stopped at {dump} and came back with {container}. {container_proof}"], "label": "what was found at {dump}", "lab": {"text": "One good print on the {proof_short} inside {the_container}. Whoever it was took the gloves off to count the money."}, "compare": {"attr": "print", "yes": "The print on the {proof_short} is {P}'s.", "no": "The print on the {proof_short} isn't {P}'s."}, "shows": ["goods"]},
+			{"in": "place", "if": ["!bare", "!gloves_off"], "text": ["Patrol found {container} at {dump}. {container_proof}", "A patrol car stopped at {dump} and came back with {container}. {container_proof}"], "label": "what was found at {dump}", "lab": {"text": "Nothing on the {proof_short} but the smudges of a glove."}}
+		]
+	},
+	"come_home": {
+		"text": "{P} gets home.",
+		"traces": [
+			{"in": "talk", "who": "with", "if": ["!covered_for"], "kind": "came_in", "label": "when {P} came home", "shows": ["there"], "strength": 1},
+			{"in": "records", "if": ["nosy", "!tie_offender"], "office": "neighbor", "text": ["The neighbor on the other side of the wall heard {P} come in {around}.", "Somebody walking a dog saw {P} get home {around}, in a hurry."], "label": "the neighbor", "shows": ["there"], "strength": 1},
+			{"in": "talk", "who": "with", "if": ["covered_for"], "kind": "vouch", "label": "the word of somebody at home", "lie": true},
+			{"in": "talk", "who": "with", "if": ["covered_for"], "kind": "press_cover", "label": "when {P} really came home", "shows": ["there"], "strength": 1, "breaks_on": ["there", "goods"]}
+		]
+	},
+	"stash": {
+		"text": "{P} hides what's left in the {room}.",
+		"traces": [{"in": "search", "text": "In the {room}: {stash}.", "label": "what was hidden in the {room}", "shows": ["goods"], "strength": 2}, {"in": "talk", "who": "associate", "if": ["tie_offender"], "kind": "not_mine", "label": "whose things they were", "needs": ["grounds:offender"], "shows": ["goods"], "strength": 1}]
+	},
+	"keep_item": {
+		"text": "{P} keeps the {item_short} and hides {item_them} in the {room}.",
+		"traces": [{"in": "search", "text": "In the {room}: the {item_short}, exactly as described.", "label": "the {item_short}", "needs": ["thing"], "shows": ["goods"], "strength": 2}]
+	},
+	"pawn": {
+		"text": "{P} pawns the {item_short} at {pawnshop} under the name {alias}.",
+		"lasts": 10, "visible": true, "seen": "bring in the {item_short}", "seen_shows": ["goods"],
+		"traces": [
+			{"in": "records", "general": true, "office": "pawn detail", "text": "Pawn detail: the {item_short} {item_was} taken in at {pawnshop} on {weekday} at {clock}. The seller signed as {alias}. No such person at the address.", "label": "the pawn slip", "needs": ["thing"], "gives": ["place:shop"], "source": "shop", "compare": {"attr": "hand", "yes": "The signature on the pawn slip is in {P}'s handwriting.", "no": "The signature on the pawn slip isn't {P}'s handwriting."}, "shows": ["goods"]}
+		]
+	},
+	"pass_orders": {
+		"text": "{P} fills in one of the money orders and cashes it at {casher} under the name {alias}.",
+		"lasts": 8, "visible": true, "seen": "cash the money order", "seen_shows": ["goods"],
+		"traces": [
+			{"in": "records", "general": true, "office": "money order company", "text": "The money order company: one of the missing numbers was cashed at {casher} on {weekday} at {clock}. It's made out to {alias}.", "label": "the cashed money order", "needs": ["thing"], "gives": ["place:shop"], "source": "shop", "compare": {"attr": "hand", "yes": "The writing on the money order is {P}'s.", "no": "The writing on the money order isn't {P}'s."}, "shows": ["goods"]}
+		]
+	},
+	"give": {
+		"text": "{P} gives the {item_short} to {W} and says it came from a friend.",
+		"traces": [{"in": "talk", "who": "with", "kind": "gift", "label": "the {item_short} that was a present", "needs": ["thing"], "shows": ["goods"], "strength": 2}]
+	},
+	"pay": {
+		"text": "{P} {need_does}.",
+		"traces": [{"in": "records", "office": "payment", "text": "{need_paid}", "label": "the cash payment", "shows": ["goods"], "strength": 1}]
+	},
+
+	"quarrel": {
+		"why": "I went to have it out with {V}, and that's all I did",
+		"text": "{P} and {W} have {quarrel}.",
+		"traces": [{"in": "talk", "who": "with", "kind": "quarrel", "label": "the argument", "names": true}]
+	},
+	"shift_work": {
+		"text": "{P} works a shift at {firm}.",
+		"claim": "at work", "secret": "an extra shift {he}'d promised {his} family {he} wouldn't take",
+		"traces": [
+			{"in": "records", "office": "timecard", "text": "{Firm}: {P}'s timecard is punched in at {clock} and out at {end_clock}.", "label": "the timecard", "puts": true},
+			{"in": "records", "office": "foreman", "text": "The supervisor at {firm} saw {P} there from start to finish.", "label": "the supervisor", "puts": true}
+		]
+	},
+	"stitches": {
+		"text": "{P} is in the emergency room, getting a foot stitched.",
+		"claim": "at the emergency room", "secret": "a fight {he} lost and didn't want to explain",
+		"traces": [
+			{"in": "records", "office": "hospital", "text": "Emergency room log: {P}, a cut foot, in at {clock}, out at {end_clock}.", "label": "the emergency room log", "puts": true},
+			{"in": "records", "office": "papers", "text": "{P} still has the hospital bill. The times are typed on it, {clock} to {end_clock}.", "label": "the hospital bill", "puts": true}
+		]
+	},
+	"night_out": {
+		"text": "{P} spends the time at {place}.",
+		"claim": "at {haunt}", "secret": "a night out after {he}'d sworn to the family that was over",
+		"traces": [
+			{"in": "records", "office": "staff", "text": "{haunt_staff} at {haunt} remembers {P} there from {clock} to {end_clock}, and complaining most of it.", "label": "the staff at {haunt}", "puts": true},
+			{"in": "records", "office": "papers", "text": "{P} kept two stamped slips from {haunt}: {clock} and {end_clock}.", "label": "the stamped slips", "puts": true}
+		]
+	},
+	"return_home": {
+		"text": "{P} gets home.",
+		"traces": [
+			{"in": "talk", "who": "with", "kind": "came_in", "label": "when {P} came home"},
+			{"in": "records", "if": ["!tie_wrong"], "office": "neighbor", "text": ["The neighbor on the other side of the wall heard {P} come in {around}.", "Somebody walking a dog saw {P} get home {around}, in a hurry."], "label": "the neighbor"}
+		]
+	},
+	"class": {
+		"text": "{P} is in a reading class at the adult center.",
+		"claim": "at the adult center, in a class", "secret": "a reading class {he} was ashamed to mention",
+		"traces": [
+			{"in": "records", "office": "sheet", "text": "The adult center's sign-in sheet has {P} in at {clock} and out at {end_clock}.", "label": "the sign-in sheet", "puts": true},
+			{"in": "records", "office": "teacher", "text": "The teacher at the adult center sat with {P} for most of the class.", "label": "the teacher", "puts": true}
+		]
+	},
+	"long_call": {
+		"text": "{P} is at home, on a long-distance call.",
+		"claim": "at home, on the telephone", "secret": "a long call to somebody the family doesn't know about",
+		"traces": [
+			{"in": "talk", "who": "associate", "if": ["tie_wrong"], "kind": "vouch", "label": "the word of somebody at home"},
+			{"in": "records", "office": "toll", "text": "Southern Bell toll record: a call from {P}'s number to Tampa, from {clock} to {end_clock}.", "label": "the toll record", "puts": true},
+			{"in": "records", "office": "other end", "text": "The number in Tampa answers. They were talking to {P} the whole time, and it wasn't a happy call.", "label": "the other end of the call", "puts": true}
+		]
+	},
+
+	"touch": {
+		"text": "{P} leans on {counter}, bare-handed.",
+		"sets": ["left_palm"],
+		"traces": [{"in": "place", "text": ["A palm print on {counter}, on the customer's side.", "On {counter}, a whole palm print where somebody leaned.", "Somebody put a bare hand flat on {counter}. The print is still there."], "label": "the palm print", "lab": {"text": "The palm print is clear enough to compare. Give the lab a name."}, "compare": {"attr": "print", "yes": "The palm print on {counter} is {P}'s.", "no": "The palm print on {counter} isn't {P}'s."}, "shows": ["there"]}]
+	},
+	"look_in": {
+		"text": "{P} steps into {bed} and looks in at {opening}.",
+		"traces": [{"in": "place", "if": ["soft_ground"], "text": ["In {bed} below {opening}: one deep shoe print, {shoe}.", "Somebody stood in {bed} under {opening}. The shoe print is {shoe}."], "label": "the shoe print", "fits": ["shoe"], "shows": ["there"], "compare": {"attr": "shoe", "yes": "{P} has a pair of shoes like the print: {shoe}.", "no": "{P} wears {shoe}. The print is {mark}."}}]
+	},
+	"own_weapon": {
+		"text": "{P} has {weapon} at home, and has had it for years.",
+		"traces": [{"in": "search", "text": "In the {room}: {weapon}. It could be the one. So could a thousand others.", "label": "the weapon at {P}'s home", "shows": ["there"], "strength": 1}]
+	},
+	"put_away_weapon": {
+		"text": "{P} puts the weapon in the {room}.",
+		"traces": [{"in": "search", "text": "In the {room}: {weapon}. It could be the one. So could a thousand others.", "label": "the weapon at {P}'s home", "shows": ["there"], "strength": 1}]
+	},
+	"put_away_bar": {
+		"text": "{P} puts a flat bar away in the {room}.",
+		"traces": [{"in": "search", "text": "In the {room}: a flat bar an inch wide, with fresh paint on the edge.", "label": "the flat bar", "shows": ["there"], "strength": 1}]
+	},
+	"put_away_clothes": {
+		"text": "{P} takes off {clothes} and leaves it on a hook.",
+		"traces": [{"in": "search", "text": "On a hook by the door: {clothes}.", "label": "the {garment} on the hook", "shows": ["there"], "strength": 1}]
+	},
+	"sell_own": {
+		"text": "{P} sells {his} own {own_thing} at {pawnshop} for ${own_price}.",
+		"lasts": 5,
+		"traces": [{"in": "records", "office": "own sale", "text": "{Pawnshop}: {P} sold {his} own {own_thing} for ${own_price} at {clock} on {weekday}, and signed {his} own name.", "label": "the {own_thing} {P} sold"}]
+	},
+	"stay_away": {
+		"text": "{P} doesn't go to work at {firm}.",
+		"traces": [{"in": "records", "office": "employer", "text": ["{Firm}: {P} called in sick that day.", "{Firm}: {P} asked for the day off, and didn't say why.", "{Firm}: {P} was down for that shift and traded it away."], "label": "the day off work", "shows": ["there"], "strength": 1}]
+	},
+
+	"meet": {
+		"text": "{P} meets {W} at {haunt}. {W} tells {him} where the money is and when to come.",
+		"traces": [
+			{"in": "records", "office": "meeting", "text": "{haunt_staff} at {haunt} saw {P} there on {weekday} night at a table with {W}.", "label": "the meeting at {haunt}", "about": "with", "shows": ["inside"], "strength": 1},
+			{"in": "search", "text": "On a matchbook: {W}'s telephone number.", "label": "the telephone number", "about": "with", "shows": ["inside"], "strength": 1}
+		]
+	},
+	"split": {
+		"text": "{P} meets {W} and hands over ${share}.",
+		"traces": [
+			{"in": "records", "of": "with", "office": "bank", "text": "{W}'s bank: ${share} deposited on {weekday}, all of it cash.", "label": "the cash deposit", "about": "with", "shows": ["inside"], "strength": 1},
+			{"in": "talk", "who": "with", "of": "with", "kind": "press_insider", "label": "what {W} says when pressed", "about": "with", "shows": ["inside"], "strength": 1, "breaks_on": ["inside"]}
+		]
+	}
+}

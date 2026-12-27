@@ -1,0 +1,581 @@
+{
+	"shops": [
+		{
+			"id": "market",
+			"names": [
+				"Lucky Seven Market",
+				"Ocean Breeze Market",
+				"Three Palms Grocery"
+			],
+			"job": "runs the market",
+			"closes": "ten",
+			"counter": "the counter by the register",
+			"door": "the glass door",
+			"asked": "a pack of gum",
+			"hides": "a cigar box behind the coffee filters",
+			"floor": "a rack of plantain chips",
+			"goods": [
+				"orders",
+				"watch",
+				"radio"
+			]
+		},
+		{
+			"id": "liquor",
+			"names": [
+				"Red Rooster Liquors",
+				"Causeway Liquors",
+				"Trade Winds Package Store"
+			],
+			"job": "runs the liquor store",
+			"closes": "eleven",
+			"counter": "the glass counter over the miniatures",
+			"door": "the barred front door",
+			"asked": "a half pint of rum",
+			"hides": "an empty crate marked RETURNS",
+			"floor": "a display of wine coolers",
+			"goods": [
+				"watch",
+				"gun",
+				"radio"
+			]
+		},
+		{
+			"id": "laundry",
+			"names": [
+				"Suds City",
+				"Bird Road Coin Laundry",
+				"Wash-O-Rama"
+			],
+			"job": "minds the coin laundry",
+			"closes": "eleven",
+			"counter": "the change counter",
+			"door": "the glass door",
+			"asked": "change for a dollar",
+			"hides": "a detergent box on the top shelf",
+			"floor": "a cart of folded sheets",
+			"goods": [
+				"radio",
+				"watch",
+				"typewriter"
+			]
+		},
+		{
+			"id": "pharmacy",
+			"names": [
+				"Sunniland Drugs",
+				"Keystone Pharmacy",
+				"Galloway Drugs"
+			],
+			"job": "runs the pharmacy",
+			"closes": "ten",
+			"counter": "the prescription counter",
+			"door": "the glass door",
+			"asked": "a tin of aspirin",
+			"hides": "a drawer marked EXPIRED",
+			"floor": "a rack of sunglasses",
+			"goods": [
+				"orders",
+				"camera",
+				"typewriter"
+			]
+		},
+		{
+			"id": "video",
+			"names": [
+				"Video Reef",
+				"Showtime Video Rentals",
+				"Video Corral"
+			],
+			"job": "runs the video store",
+			"closes": "ten",
+			"counter": "the membership counter",
+			"door": "the glass door",
+			"asked": "the price of a membership",
+			"hides": "an empty tape box on the bottom shelf",
+			"floor": "a cardboard movie display",
+			"goods": [
+				"recorder",
+				"camera"
+			]
+		},
+		{
+			"id": "bait",
+			"names": [
+				"Captain Bill's Bait and Tackle",
+				"Black Point Tackle",
+				"The Tackle Box"
+			],
+			"job": "runs the bait shop",
+			"closes": "ten",
+			"counter": "the scratched glass counter",
+			"door": "the screen door",
+			"asked": "a bag of ice",
+			"hides": "a coffee can under the live well",
+			"floor": "a rack of fishing rods",
+			"goods": [
+				"reel",
+				"watch",
+				"motor"
+			]
+		},
+		{
+			"id": "motel",
+			"names": [
+				"Sea Grape Motel",
+				"Star-Lite Motor Lodge",
+				"Flamingo Court Motel"
+			],
+			"job": "runs the motel desk",
+			"closes": "midnight",
+			"counter": "the front desk",
+			"door": "the office door",
+			"asked": "the weekly rate",
+			"hides": "a hollow Bible on the key rack",
+			"floor": "a stand of tourist brochures",
+			"goods": [
+				"orders",
+				"radio",
+				"typewriter"
+			]
+		},
+		{
+			"id": "records",
+			"names": [
+				"Platter Shack",
+				"Spin City Records",
+				"Round Sound Records"
+			],
+			"job": "runs the record store",
+			"closes": "ten",
+			"counter": "the counter by the turntable",
+			"door": "the glass door",
+			"asked": "a blank cassette",
+			"hides": "an album sleeve filed under POLKA",
+			"floor": "a bin of 45s",
+			"goods": [
+				"radio",
+				"camera",
+				"guitar"
+			]
+		},
+		{
+			"id": "shoes",
+			"names": [
+				"Dade Shoe Repair",
+				"Heel and Toe",
+				"Quick Cobbler"
+			],
+			"job": "repairs shoes and runs the shop",
+			"closes": "nine",
+			"counter": "the wooden counter",
+			"door": "the front door",
+			"asked": "the price of new heels",
+			"hides": "a boot on the finished rack",
+			"floor": "a shelf of finished shoes",
+			"goods": [
+				"watch",
+				"radio"
+			]
+		},
+		{
+			"id": "station",
+			"names": [
+				"Tropical Service Station",
+				"Ludlam Gas and Go",
+				"Coral Reef Service"
+			],
+			"job": "works nights at the filling station",
+			"closes": "midnight",
+			"counter": "the counter by the pump switches",
+			"door": "the office door",
+			"asked": "a road map",
+			"hides": "an oil can with a false bottom",
+			"floor": "a pyramid of motor oil",
+			"goods": [
+				"watch",
+				"gun"
+			]
+		}
+	],
+	"houses": [
+		{
+			"id": "ranch",
+			"names": [
+				"a ranch house"
+			],
+			"opening": "the jalousie window over the sink",
+			"bed": "a bed of crotons",
+			"inside": "the bedroom dresser",
+			"hides": "a flour tin on the top shelf",
+			"goods": [
+				"recorder",
+				"silver",
+				"camera",
+				"coins",
+				"guitar"
+			],
+			"called": "the house"
+		},
+		{
+			"id": "duplex",
+			"names": [
+				"the left half of a duplex"
+			],
+			"opening": "the jalousie window in the bathroom",
+			"bed": "a strip of soft dirt",
+			"inside": "the hall closet shelf",
+			"hides": "a suitcase under the bed",
+			"goods": [
+				"recorder",
+				"watch",
+				"radio",
+				"camera",
+				"typewriter"
+			],
+			"called": "the house"
+		},
+		{
+			"id": "bungalow",
+			"names": [
+				"a stucco bungalow"
+			],
+			"opening": "the back bedroom window",
+			"bed": "a row of ferns",
+			"inside": "the jewelry box",
+			"hides": "a hatbox in the closet",
+			"goods": [
+				"silver",
+				"watch",
+				"coins",
+				"camera"
+			],
+			"called": "the house"
+		},
+		{
+			"id": "canal",
+			"names": [
+				"a house on the canal"
+			],
+			"opening": "the sliding door on the screened porch",
+			"bed": "wet sand by the porch step",
+			"inside": "the desk in the den",
+			"hides": "a tackle box in the garage",
+			"goods": [
+				"reel",
+				"recorder",
+				"gun",
+				"coins",
+				"motor"
+			],
+			"called": "the house"
+		},
+		{
+			"id": "trailer",
+			"names": [
+				"a double-wide trailer"
+			],
+			"opening": "the crank window at the side",
+			"bed": "a patch of raked gravel and mud",
+			"inside": "the bedroom drawers",
+			"hides": "a cereal box in the pantry",
+			"goods": [
+				"radio",
+				"gun",
+				"watch",
+				"recorder",
+				"guitar"
+			],
+			"called": "the house"
+		},
+		{
+			"id": "townhouse",
+			"names": [
+				"an end townhouse"
+			],
+			"opening": "the dining room window",
+			"bed": "a damp flower bed",
+			"inside": "the linen closet",
+			"hides": "an ice bucket in the bar cabinet",
+			"goods": [
+				"silver",
+				"camera",
+				"coins",
+				"recorder"
+			],
+			"called": "the house"
+		}
+	],
+	"shop_views": [
+		{
+			"id": "bench",
+			"name": "the bus bench across the street",
+			"doing": "waiting for a bus",
+			"poor": "From the bench, the streetlight outside the shop is dead. Somebody standing at the door is an outline and a jacket, no more."
+		},
+		{
+			"id": "coffee",
+			"name": "the coffee window across the street",
+			"doing": "having a coffee",
+			"poor": "From the coffee window, a neon sign glares off everything across the street. Faces wash out. Colors don't."
+		},
+		{
+			"id": "phone",
+			"name": "the pay phone on the corner",
+			"doing": "on the pay phone",
+			"poor": "From the pay phone, the shop door is seventy paces off and half behind a parked truck. You can tell a jacket from a coat. You can't tell a face."
+		},
+		{
+			"id": "balcony",
+			"name": "a second-floor balcony over the street",
+			"doing": "out on the balcony for some air",
+			"poor": "From the balcony you look straight down on the sidewalk. What you see of anybody is hair and shoulders."
+		},
+		{
+			"id": "tacos",
+			"name": "the lunch truck in the lot opposite",
+			"doing": "closing up the lunch truck",
+			"poor": "Behind the lunch truck's steamed-up window, the shop front is a smear of light."
+		},
+		{
+			"id": "hood",
+			"name": "the parking lot next door",
+			"doing": "looking under the hood of a car that wouldn't start",
+			"poor": "The next lot is unlit, and a hedge covers the shop door except for a gap a foot wide."
+		}
+	],
+	"house_views": [
+		{
+			"id": "porch",
+			"name": "the porch across the street",
+			"doing": "on the porch, shelling peas",
+			"poor": "From the porch, a sea grape hides most of the driveway. You'd see a jacket go by, not who was in it."
+		},
+		{
+			"id": "kitchen",
+			"name": "the kitchen next door",
+			"doing": "in the kitchen with the radio on",
+			"poor": "The kitchen next door looks out through a fine screen and the glare off the driveway. Shapes and colors, no faces."
+		},
+		{
+			"id": "drive",
+			"name": "the driveway next door",
+			"doing": "washing the car",
+			"poor": "Over the hedge from the next driveway, you see the top half of anybody passing, for about two steps."
+		},
+		{
+			"id": "carport",
+			"name": "the carport opposite",
+			"doing": "sorting tools in the carport",
+			"poor": "The carport is deep and dark, and the street outside is white with sun. Your eyes never settle."
+		}
+	],
+	"homes": [
+		{
+			"id": "apartment",
+			"name": "apartment",
+			"room": "bedroom closet"
+		},
+		{
+			"id": "trailer",
+			"name": "trailer",
+			"room": "cupboard under the sink"
+		},
+		{
+			"id": "efficiency",
+			"name": "efficiency behind a garage",
+			"room": "space behind the water heater"
+		},
+		{
+			"id": "duplex",
+			"name": "half of a duplex",
+			"room": "laundry basket"
+		},
+		{
+			"id": "motel",
+			"name": "motel room, rented by the week",
+			"room": "box spring"
+		},
+		{
+			"id": "house",
+			"name": "rented house",
+			"room": "utility shed"
+		}
+	],
+	"dumps": [
+		{
+			"id": "dumpster",
+			"name": "a Dumpster behind a muffler shop"
+		},
+		{
+			"id": "canal",
+			"name": "the bank of a drainage canal"
+		},
+		{
+			"id": "church",
+			"name": "a trash barrel behind a church hall"
+		},
+		{
+			"id": "lot",
+			"name": "a vacant lot behind a billboard"
+		},
+		{
+			"id": "ramp",
+			"name": "a weedy lot under an expressway ramp"
+		}
+	],
+	"pawnshops": [
+		{
+			"id": "pawn1",
+			"name": "Trail Pawn and Loan",
+			"staff": "The pawnbroker"
+		},
+		{
+			"id": "pawn2",
+			"name": "Honest Al's Pawn",
+			"staff": "The pawnbroker"
+		},
+		{
+			"id": "pawn3",
+			"name": "Seventh Avenue Jewelry and Loan",
+			"staff": "The clerk"
+		},
+		{
+			"id": "pawn4",
+			"name": "Gold Coast Pawn",
+			"staff": "The clerk"
+		}
+	],
+	"cashers": [
+		{
+			"id": "cash1",
+			"name": "Quick Check Cashing",
+			"staff": "The teller"
+		},
+		{
+			"id": "cash2",
+			"name": "Allapattah Check and Money Order",
+			"staff": "The teller"
+		},
+		{
+			"id": "cash3",
+			"name": "Sunshine Checks Cashed",
+			"staff": "The teller"
+		}
+	],
+	"haunts": [
+		{
+			"id": "jai",
+			"name": "the jai-alai fronton",
+			"staff": "An usher"
+		},
+		{
+			"id": "dogs",
+			"name": "the dog track",
+			"staff": "A mutuel clerk"
+		},
+		{
+			"id": "pool",
+			"name": "Corky's Billiards",
+			"staff": "The rack man"
+		},
+		{
+			"id": "bar1",
+			"name": "the Pelican Lounge",
+			"staff": "The bartender"
+		},
+		{
+			"id": "bar2",
+			"name": "the Blue Note Bar",
+			"staff": "The bartender"
+		},
+		{
+			"id": "lanes",
+			"name": "Bird Bowl Annex",
+			"staff": "The shoe clerk"
+		},
+		{
+			"id": "bar3",
+			"name": "Tito's Tavern",
+			"staff": "The bartender"
+		}
+	],
+	"streets": [
+		{
+			"name": "Southwest 72nd Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 97th Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 27th Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 137th Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 103rd Street",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 184th Street",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 79th Street",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 107th Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 54th Street",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 56th Street",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 119th Street",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 152nd Street",
+			"to": 1399
+		},
+		{
+			"name": "Northwest 7th Avenue",
+			"to": 1399
+		},
+		{
+			"name": "Southwest 40th Street",
+			"to": 1399
+		},
+		{
+			"name": "Northeast 163rd Street",
+			"to": 390
+		},
+		{
+			"name": "Southwest 216th Street",
+			"to": 1399
+		}
+	],
+	"shop_fair": [
+		"From {view}, the shop door is thirty paces off under a good streetlight. You can count the people inside.",
+		"Standing at {view}, you have a straight line to the door and the shop's own lights behind it.",
+		"{View} is close enough to read the hours painted on the shop door.",
+		"At the same hour, from {view}, two people walking past the shop are easy to tell apart."
+	],
+	"house_fair": [
+		"From {view}, you can see the front walk and one side of the house.",
+		"{View} has a clean view of the house, with nothing planted in between.",
+		"From {view}, you can read the numbers on the mailbox.",
+		"Standing at {view}, you can see anybody who comes or goes by the front."
+	]
+}

@@ -1,0 +1,210 @@
+{
+	"goods": {
+		"orders": {
+			"name": "a pad of blank money orders",
+			"short": "money orders",
+			"id_text": "the stub book, with the numbers of the missing money orders",
+			"fate": "pass",
+			"tags": [
+				"paper"
+			],
+			"plural": true
+		},
+		"watch": {
+			"name": "an engraved gold watch",
+			"short": "gold watch",
+			"id_text": "a jeweler's receipt with the engraving written out",
+			"fate": "pawn",
+			"tags": [
+				"wearable"
+			]
+		},
+		"gun": {
+			"name": "a .38 revolver",
+			"short": "revolver",
+			"id_text": "a bill of sale with the revolver's serial number",
+			"fate": "pawn",
+			"tags": []
+		},
+		"radio": {
+			"name": "a big two-speaker radio",
+			"short": "radio",
+			"id_text": "a warranty card with the radio's serial number",
+			"fate": "pawn",
+			"tags": [
+				"wearable"
+			],
+			"big": true
+		},
+		"camera": {
+			"name": "a 35mm camera",
+			"short": "camera",
+			"id_text": "a warranty card with the camera's serial number",
+			"fate": "pawn",
+			"tags": [
+				"wearable"
+			]
+		},
+		"recorder": {
+			"name": "a video recorder",
+			"short": "video recorder",
+			"id_text": "the empty carton, with the video recorder's serial number",
+			"fate": "pawn",
+			"tags": [],
+			"big": true
+		},
+		"reel": {
+			"name": "a gold-plated fishing reel",
+			"short": "fishing reel",
+			"id_text": "a photograph of the reel, with initials scratched on the foot",
+			"fate": "pawn",
+			"tags": [
+				"wearable"
+			]
+		},
+		"silver": {
+			"name": "a six-place set of silver",
+			"short": "silver",
+			"id_text": "insurance papers with a drawing of the monogram",
+			"fate": "pawn",
+			"tags": [],
+			"big": true
+		},
+		"coins": {
+			"name": "an album of silver dollars",
+			"short": "silver dollars",
+			"id_text": "a list of the coins, date by date",
+			"fate": "pawn",
+			"tags": [],
+			"plural": true
+		},
+		"typewriter": {
+			"name": "an electric typewriter",
+			"short": "typewriter",
+			"id_text": "a service tag with the typewriter's serial number",
+			"fate": "pawn",
+			"tags": [],
+			"big": true
+		},
+		"guitar": {
+			"name": "a twelve-string guitar",
+			"short": "guitar",
+			"id_text": "a photograph of somebody's father playing the guitar",
+			"fate": "pawn",
+			"tags": [
+				"wearable"
+			],
+			"big": true
+		},
+		"motor": {
+			"name": "a small outboard motor",
+			"short": "outboard motor",
+			"id_text": "the registration card for the motor",
+			"fate": "pawn",
+			"tags": [],
+			"big": true
+		}
+	},
+	"weapons": [
+		{
+			"text": "a revolver",
+			"seen": "a gun"
+		},
+		{
+			"text": "a hunting knife",
+			"seen": "a knife"
+		},
+		{
+			"text": "a sawed-off bat",
+			"seen": "a short bat"
+		},
+		{
+			"text": "a tire iron",
+			"seen": "a tire iron"
+		},
+		{
+			"text": "a small automatic",
+			"seen": "a gun"
+		}
+	],
+	"demands": [
+		"Everything in the drawer. Now.",
+		"Put it in the bag and look at the floor.",
+		"You know what this is. Hurry up.",
+		"Don't be brave. It's not your money.",
+		"Count of ten. One.",
+		"Open it. Slow.",
+		"Nobody gets hurt over a cash drawer."
+	],
+	"covers": [
+		{
+			"text": "a nylon stocking",
+			"hides": [
+				"hair",
+				"face"
+			],
+			"says": "with a stocking pulled over the face"
+		},
+		{
+			"text": "a ball cap and dark glasses",
+			"hides": [
+				"hair"
+			],
+			"says": "wearing a ball cap and dark glasses"
+		},
+		{
+			"text": "a bandanna",
+			"hides": [
+				"face"
+			],
+			"says": "with a bandanna up to the eyes"
+		},
+		{
+			"text": "",
+			"hides": [],
+			"says": ""
+		},
+		{
+			"text": "",
+			"hides": [],
+			"says": ""
+		}
+	],
+	"containers": [
+		{
+			"text": "a canvas bag"
+		},
+		{
+			"text": "a blue gym bag"
+		},
+		{
+			"text": "a pillowcase"
+		},
+		{
+			"text": "a green trash bag"
+		},
+		{
+			"text": "an army duffel bag"
+		},
+		{
+			"text": "a brown paper sack",
+			"small": true
+		},
+		{
+			"text": "a plastic shopping bag",
+			"small": true
+		}
+	],
+	"own_things": [
+		"guitar",
+		"outboard motor",
+		"set of wrenches",
+		"sewing machine",
+		"wedding ring"
+	],
+	"freed": [
+		"A customer heard the banging and let {V} out.",
+		"{V} got out by putting a shoulder to it until it gave.",
+		"{Wt} heard the banging, came over and let {V} out."
+	]
+}

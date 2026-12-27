@@ -1,6 +1,7 @@
 extends Control
 ## Owns the current run, the save file and which screen is showing.
 
+const CasegenScreen := preload("res://ui/casegen/casegen_screen.gd")
 const Catalog := preload("res://src/io/catalog.gd")
 const CourtScreen := preload("res://ui/court_screen.gd")
 const DebriefScreen := preload("res://ui/debrief_screen.gd")
@@ -141,6 +142,10 @@ func refresh_inquiry(fresh := false) -> void:
 			_show(TrialScreen.new(self))
 		"debrief":
 			_show(EndScreen.new(self))
+
+
+func show_casegen() -> void:
+	_show(CasegenScreen.new(self))
 
 
 # --- Version 2: the full game, crime scene to verdict ---
