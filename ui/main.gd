@@ -11,18 +11,24 @@ const Kit := preload("res://ui/kit.gd")
 const OfficeScreen := preload("res://ui/inquiry/office_screen.gd")
 const ReviewScreen := preload("res://ui/review_screen.gd")
 const Run := preload("res://src/run/run.gd")
+const RecordsScreen := preload("res://ui/inquiry/records_screen.gd")
 const SetupScreen := preload("res://ui/setup_screen.gd")
+const Tips := preload("res://ui/inquiry/tips.gd")
 const TitleScreen := preload("res://ui/title_screen.gd")
 const TrialScreen := preload("res://ui/inquiry/trial_screen.gd")
 const VisitScreen := preload("res://ui/inquiry/visit_screen.gd")
 
 const SAVE_PATH := "user://run.json"
 const CAREER_PATH := "user://career.json"
-const INQUIRY_PATH := "user://inquiry.json"
+const INQUIRY_PATH := "user://dade84.json"
+const RECORDS_PATH := "user://dade84_records.json"
 
 var run: Run
 var inquiry: Inquiry
 var desk := {}  # what the player has open in the squad room
+var seen := {}  # Case File pages the player has opened
+var records: Array = []  # one per finished case, for the closed door and a later campaign
+var tips: Tips
 var career := {"cards": [], "rewarded": {}}  # rewarded: case key -> cards already taken for it
 var _screen: Control
 
@@ -33,13 +39,18 @@ func _ready() -> void:
 	backdrop.color = Kit.NIGHT
 	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(backdrop)
+	tips = Tips.new()
+	add_child(tips)
 	var saved: Variant = _read(CAREER_PATH)
 	if saved is Dictionary and saved.has("cards") and saved.has("rewarded"):
 		career = Catalog.integers(saved)
+	var kept: Variant = _read(RECORDS_PATH)
+	if kept is Array:
+		records = Catalog.integers(kept)
 	show_title()
 
 
-# --- The investigation prototype ---
+# --- The Blue Marlin case, from the scene to the verdict ---
 
 
 func show_title() -> void:
@@ -50,16 +61,35 @@ func show_title() -> void:
 
 func start_inquiry(setup: Dictionary) -> void:
 	inquiry = Inquiry.new(setup)
+	seen = {}
 	_write(INQUIRY_PATH, inquiry.to_save())
 	refresh_inquiry(true)
 
 
-## For testing the trial: plays a finished investigation and opens at the charge.
+## For testing the trial: opens at the charge, with one of three finished investigations. It doesn't say if the arrest is right.
 func start_in_court() -> void:
 	var setup := {"case": "blue_marlin", "detectives": ["cruz", "price"], "panel": randi() % 1000}
-	inquiry = Inquiry.restore({"setup": setup, "commands": Catalog.load_json("res://data/inquiry/blue_marlin_solved.json")})
+	inquiry = Inquiry.restore({"setup": setup, "commands": Catalog.load_json("res://data/inquiry/blue_marlin_solved.json").pick_random()})
+	_see_everything()
 	save_inquiry()
 	refresh_inquiry(true)
+
+
+func show_records() -> void:
+	inquiry = null
+	_show(RecordsScreen.new(self))
+
+
+## The player looked at the truth of this case.
+func open_record(index: int) -> void:
+	records[index]["opened"] = true
+	_write(RECORDS_PATH, records)
+
+
+func _see_everything() -> void:
+	seen = {}
+	for id: String in inquiry.case_file:
+		seen[id] = true
 
 
 func has_inquiry() -> bool:
@@ -73,6 +103,7 @@ func resume_inquiry() -> void:
 		DirAccess.remove_absolute(INQUIRY_PATH)
 		show_title()
 	else:
+		_see_everything()
 		refresh_inquiry(true)
 
 
@@ -87,13 +118,20 @@ func send_inquiry(command: Dictionary, redraw := true) -> bool:
 	return true
 
 
+## Saves the case. A finished one moves to the records.
 func save_inquiry() -> void:
-	_write(INQUIRY_PATH, inquiry.to_save())
+	if inquiry.phase == "debrief":
+		records.append(inquiry.record())
+		_write(RECORDS_PATH, records)
+		DirAccess.remove_absolute(INQUIRY_PATH)
+	else:
+		_write(INQUIRY_PATH, inquiry.to_save())
 
 
 func refresh_inquiry(fresh := false) -> void:
 	if fresh:
-		desk = {"tab": "places", "filter": "all", "detective": "", "request": "", "target": "", "grounds": [], "slot": "who", "shift": 0, "news": 0}
+		desk = {"book": {"section": "place", "id": ""}, "shift": 0, "news": 0, "search": "", "grounds": [], "returned": false}
+		tips.entries = Tips.Entries.new(inquiry)
 	match inquiry.phase:
 		"office":
 			_show(OfficeScreen.new(self))
@@ -158,11 +196,13 @@ func refresh() -> void:
 
 
 func _show(screen: Control) -> void:
+	tips.clear()
 	if _screen != null:
 		_screen.queue_free()
 	_screen = screen
 	_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_screen)
+	move_child(tips, -1)
 
 
 ## Career cards still owed for the finished case. Each case number pays out once.
@@ -193,7 +233,7 @@ func _save() -> void:
 	_write(SAVE_PATH, run.to_save())
 
 
-func _write(path: String, data: Dictionary) -> void:
+func _write(path: String, data: Variant) -> void:
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(data))

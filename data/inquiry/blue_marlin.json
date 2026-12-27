@@ -1,392 +1,3825 @@
 {
-"title": "The Blue Marlin Payroll",
-"briefing": "At 3:10 this afternoon a man leaned in at the cashier's window of the Blue Marlin Hotel, said he had a gun, and left with $18,400 in payroll. A blue sedan tore away from the front drive moments later.\n\nYou have six shifts, until Thursday evening, to decide who did it.",
-"shifts": ["Tuesday evening", "Wednesday morning", "Wednesday afternoon", "Wednesday evening", "Thursday morning", "Thursday afternoon"],
-"start_cards": ["t_robbery", "t_time", "t_robber", "t_envelope"],
-"start_places": ["p_lobby", "p_drive", "p_dock"],
-"suspects": ["dana", "leo"],
-"culprit": "joey",
-"cards": {
-"t_robbery": {"kind": "topic", "title": "The robbery", "text": "A man took the hotel payroll at the cashier's window.", "ask": "Tell me what happened.", "pin": "What did you see with your own eyes?"},
-"t_time": {"kind": "topic", "title": "Tuesday, 3:10", "text": "The minute it happened.", "ask": "Tell me about your afternoon.", "pin": "Where were you at ten past three? Exactly."},
-"t_robber": {"kind": "topic", "title": "The man at the window", "text": "Nobody has named him yet.", "ask": "Tell me about the man at the window.", "pin": "What part of him did you get a good look at?"},
-"t_envelope": {"kind": "topic", "title": "The payroll envelope", "text": "$18,400 in cash. It goes out every Tuesday.", "ask": "Tell me about the envelope.", "pin": "Who knew it would be there at ten past three?"},
-"t_sedan": {"kind": "topic", "title": "The blue sedan", "text": "It left the front drive straight after the robbery.", "ask": "Tell me about the blue sedan.", "pin": "Who had the keys to it on Tuesday?"},
-"t_cap": {"kind": "topic", "title": "A blue cap", "text": "The robber wore one, pulled low.", "ask": "Tell me about a blue cap.", "pin": "When did you last see it, and who had it?"},
-"t_keys": {"kind": "topic", "title": "Valet parking", "text": "The hotel parks its guests' cars. The keys stay at the booth.", "ask": "How does the valet parking work?", "pin": "What has to happen before a car goes back to someone?"},
-"t_courier": {"kind": "topic", "title": "The Gulfway pickup", "text": "Gulfway Couriers collects the payroll every Tuesday at three.", "ask": "Tell me about the Tuesday pickup.", "pin": "Who knew the pickup was running late?"},
-"t_ink": {"kind": "topic", "title": "Blue fingers", "text": "The robber had blue on his fingertips.", "ask": "Tell me about blue stains on the fingers.", "pin": "Show me your hands. Where does that come from?"},
-"t_bell": {"kind": "topic", "title": "The valet bell", "text": "A push button on the front desk, wired to the valet booth outside.", "ask": "Tell me about the valet bell.", "pin": "Did anyone answer it around ten past three?"},
-
-"rosa": {"kind": "person", "title": "Rosa Delgado", "text": "Cashier at the Blue Marlin."},
-"walter": {"kind": "person", "title": "Walter Nims", "text": "Desk clerk at the Blue Marlin."},
-"otis": {"kind": "person", "title": "Otis Greene", "text": "Doorman at the Blue Marlin."},
-"joey": {"kind": "person", "title": "Joey Pardo", "text": "Valet at the Blue Marlin."},
-"pruitt": {"kind": "person", "title": "Hal Pruitt", "text": "Dock hand at the Blue Marlin."},
-"dana": {"kind": "person", "title": "Dana Reed", "text": "Used to work at the Blue Marlin."},
-"marge": {"kind": "person", "title": "Marge Tully", "text": "Runs the floor at Tully's Cannery."},
-"ines": {"kind": "person", "title": "Ines Calder", "text": "The courier on the Blue Marlin route."},
-"abrams": {"kind": "person", "title": "Sol Abrams", "text": "Photographed Tuesday's banquet at the hotel."},
-"leo": {"kind": "person", "title": "Leo Marsh", "text": "Used to drive for Gulfway Couriers."},
-
-"e_smudge": {"kind": "evidence", "title": "Smudge from the counter", "text": "Blue, greasy, on the marble where the robber leaned. You lifted a sample."},
-"e_tag": {"kind": "evidence", "title": "Torn valet tag", "text": "Number 114. Found wet by the kerb where the sedan stood. There was writing on it."},
-"e_carbon": {"kind": "evidence", "title": "Valet book, ticket 114", "text": "Blue sedan, in at 2:40. Signed L. Marsh. Nothing is written in the space for when it went out."},
-"e_spike": {"kind": "evidence", "title": "The stub spike", "text": "Tuesday's used claim stubs, in order: 111, 112, 113, 115, 116."},
-"e_pad": {"kind": "evidence", "title": "Booth message pad", "text": "The top sheet is gone. Pencil it over and you can read: \"Gulfway late, flat tire, 3:20.\""},
-"e_cap": {"kind": "evidence", "title": "Gulfway cap", "text": "Blue, dry, lying on top of the lunch waste. \"L.M.\" is inked inside the band."},
-"e_film": {"kind": "evidence", "title": "Banquet negatives", "text": "One roll, marked 3:00 to 3:15. Too small to make out by eye."},
-"e_timecard": {"kind": "evidence", "title": "Dana Reed's timecard", "text": "Tuesday. In 12:00, out 8:00."},
-"e_letter": {"kind": "evidence", "title": "Stamped wage claim", "text": "Dana Reed against the Blue Marlin Hotel. County labor office stamp: received in person, Tuesday, 3:05 PM."},
-"e_stub": {"kind": "evidence", "title": "Claim stub 114", "text": "The guest's half of the ticket. Leo Marsh still had it."},
-"e_envelope": {"kind": "evidence", "title": "The payroll", "text": "The Gulfway envelope and $17,900, inside a red jacket in the valet booth locker."},
-"o_seat": {"kind": "evidence", "title": "The sedan's front seat", "text": "The driver's seat is pushed back to the last notch."},
-"o_mat": {"kind": "evidence", "title": "Keys under the mat", "text": "The sedan's keys, wiped clean. A scrap of string where the tag was tied."},
-"o_alley": {"kind": "evidence", "title": "The alley", "text": "It runs from the theater lot, past the dock, to the front drive. You walked it in three minutes."},
-"o_leo": {"kind": "evidence", "title": "Leo Marsh, in person", "text": "About five foot five. His jacket sleeves are turned up twice."},
-"o_joey": {"kind": "evidence", "title": "Joey's hands", "text": "Blue at the fingertips, from the carbon paper in the ticket book."},
-
-"l_smudge": {"kind": "evidence", "title": "Lab: the smudge", "text": "Ink from carbon paper, the sort used in duplicate forms. No usable print."},
-"l_tag": {"kind": "evidence", "title": "Lab: the torn tag", "text": "The writing comes up under the lamp: \"L. Marsh, blue sedan, 2:40.\""},
-"l_cap": {"kind": "evidence", "title": "Lab: the cap", "text": "Two people's hair in it. One short and black, on the band. One long and fair, on top."},
-"l_window": {"kind": "evidence", "title": "Frame 22", "text": "A man in a blue cap at the cashier's window, back to the camera. His head is level with the top of the brass grille, six feet from the floor."},
-"l_bar": {"kind": "evidence", "title": "Frame 23, the bar mirror", "text": "Seconds after frame 22. The mirror shows a small man alone at the bar, no hat, and the bar clock at 3:11."},
-"r_sedan": {"kind": "evidence", "title": "Records: the sedan", "text": "Registered to Dana Reed. Patrol found it at 5:30 on Tuesday in the lot behind the Colony Theater, two blocks from the hotel."},
-"r_dana": {"kind": "evidence", "title": "Records: Dana Reed", "text": "No arrests. The county labor office took a wage claim from him in person on Tuesday, stamped 3:05 PM."},
-"r_leo": {"kind": "evidence", "title": "Records: Leo Marsh", "text": "Five foot five, black hair. License suspended in March. Let go by Gulfway two weeks ago. Barred from the Blue Marlin after an argument over a short envelope."},
-"r_joey": {"kind": "evidence", "title": "Records: Joseph Pardo", "text": "Six foot two, fair hair. Two weeks at the hotel. A dog track is suing him over $3,100."},
-"r_gulfway": {"kind": "evidence", "title": "Records: Gulfway", "text": "The hotel route: Leo Marsh until two weeks ago, then Ines Calder."},
-
-"s_rosa_robber": {"kind": "statement", "by": "rosa", "title": "Rosa on the robber", "text": "\"Cap down low. He whispered the whole time. Who whispers in a robbery?\""},
-"s_rosa_stoop": {"kind": "statement", "by": "rosa", "title": "Rosa on his height", "text": "\"He had to stoop to see under the grille. People don't, usually.\""},
-"s_rosa_gulfway": {"kind": "statement", "by": "rosa", "title": "Rosa on what he said", "text": "\"He asked for the Gulfway envelope. That's what the couriers call it.\""},
-"s_rosa_joey": {"kind": "statement", "by": "rosa", "title": "Rosa on the valet", "text": "\"Joey gets his coffee by my window. He's there most Tuesdays when the courier comes.\""},
-"s_walter_threat": {"kind": "statement", "by": "walter", "title": "Walter on the robbery", "text": "\"I saw her pass the envelope over. She'd gone white. He went out by the front.\""},
-"s_walter_bell": {"kind": "statement", "by": "walter", "title": "Walter on the valet bell", "text": "\"A guest wanted his car. I rang the booth from ten past three until nearly half past. Nobody came.\""},
-"s_walter_grudge": {"kind": "statement", "by": "walter", "title": "Walter on Dana Reed", "text": "\"Reed told the manager he'd get his money one way or another.\""},
-"s_walter_leo": {"kind": "statement", "by": "walter", "title": "Walter on Leo Marsh", "text": "\"He's barred, but he was in the bar from about a quarter to three. I let it go.\""},
-"s_otis_reed": {"kind": "statement", "by": "otis", "title": "Otis on the driver", "text": "\"That was Dana Reed, driving off in that blue sedan.\""},
-"s_otis_face": {"kind": "statement", "by": "otis", "title": "Otis, asked again", "text": "\"It's Reed's car. I saw a blue cap and the back of a head. No, I didn't see a face.\""},
-"s_otis_lost": {"kind": "statement", "by": "otis", "title": "Otis on lost stubs", "text": "\"No stub, no car, unless they sign the book in front of me. Nobody signed on Tuesday.\""},
-"s_otis_leo": {"kind": "statement", "by": "otis", "title": "Otis on Leo Marsh", "text": "\"He came out a while after, looking lost. Asked me where his car was.\""},
-"s_pruitt_reed": {"kind": "statement", "by": "pruitt", "title": "Hal on the driver", "text": "\"Reed. Came past me in his blue car like the devil was behind him.\""},
-"s_pruitt_sun": {"kind": "statement", "by": "pruitt", "title": "Hal, asked again", "text": "\"Sun's right in your eyes that time of day. I saw the car. I figured it was Reed.\""},
-"s_pruitt_jacket": {"kind": "statement", "by": "pruitt", "title": "Hal on the alley", "text": "\"Few minutes after, a tall kid came back up the alley on foot with a red jacket over his arm. Hotel staff, I guess.\""},
-"s_joey_cap": {"kind": "statement", "by": "joey", "title": "Joey on the driver", "text": "\"Same guy who dropped it off came back for it about three. Blue cap. Not Reed. Reed tips.\""},
-"s_joey_stub": {"kind": "statement", "by": "joey", "title": "Joey on the stub", "text": "\"He gave me his stub, I gave him the keys. That's how it works.\""},
-"s_joey_lost": {"kind": "statement", "by": "joey", "title": "Joey on the missing stub", "text": "\"He said he'd lost his stub. I felt bad for the guy, so I gave him the keys.\""},
-"s_joey_booth": {"kind": "statement", "by": "joey", "title": "Joey on his afternoon", "text": "\"I was in the booth all afternoon. Never left.\""},
-"s_joey_break": {"kind": "statement", "by": "joey", "title": "Joey changes his afternoon", "text": "\"Okay, I stepped out. Five minutes. I was in the men's room.\""},
-"s_joey_late": {"kind": "statement", "by": "joey", "title": "Joey on the pickup", "text": "\"The courier was late? First I've heard of it.\""},
-"s_joey_call": {"kind": "statement", "by": "joey", "title": "Joey on the phone call", "text": "\"Yeah, the courier called to say she was late. I forgot to pass it on.\""},
-"s_joey_none": {"kind": "statement", "by": "joey", "title": "Joey runs out of answers", "text": "\"Maybe nobody came for it. I don't know who had the keys. I want to stop now.\""},
-"s_dana_work": {"kind": "statement", "by": "dana", "title": "Dana on his afternoon", "text": "\"I was at work. Tully's Cannery, noon to eight. I never left the line.\""},
-"s_dana_nobody": {"kind": "statement", "by": "dana", "title": "Dana on his car", "text": "\"Nobody drives that car but me.\""},
-"s_dana_loan": {"kind": "statement", "by": "dana", "title": "Dana lent the car", "text": "\"I lent it to Leo Marsh at half past twelve. My lease says nobody else drives it. I could lose the car.\""},
-"s_dana_labor": {"kind": "statement", "by": "dana", "title": "Dana on leaving work", "text": "\"I went to the labor office to file on the hotel. Marge would fire me for walking off the line.\""},
-"s_marge_gap": {"kind": "statement", "by": "marge", "title": "Marge on Dana's shift", "text": "\"Reed was off the line from two until almost four. His station was empty. I counted.\""},
-"s_marge_cards": {"kind": "statement", "by": "marge", "title": "Marge on timecards", "text": "\"A card tells you when somebody came in and went home. It doesn't tell you where they were in between.\""},
-"s_ines_late": {"kind": "statement", "by": "ines", "title": "Ines on the pickup", "text": "\"I had a flat. I didn't get there until twenty past three. I called ahead to say so.\""},
-"s_ines_call": {"kind": "statement", "by": "ines", "title": "Ines on her phone call", "text": "\"The front desk was busy, so I got put through to the valet booth. The kid there said he'd pass it on.\""},
-"s_ines_leo": {"kind": "statement", "by": "ines", "title": "Ines saw Leo", "text": "\"I saw Leo Marsh at the Blue Marlin on Tuesday. I don't want to make trouble for him.\""},
-"s_ines_kerb": {"kind": "statement", "by": "ines", "title": "Ines, asked again", "text": "\"Twenty past three, on the front drive. He was looking for his car. There was nobody in the booth to ask.\""},
-"s_ines_cap": {"kind": "statement", "by": "ines", "title": "Ines on the cap", "text": "\"Leo never gave his cap back. He wrote his initials in it.\""},
-"s_ines_printed": {"kind": "statement", "by": "ines", "title": "Ines on the envelope", "text": "\"It says GULFWAY on it in letters an inch high. Anyone who's watched me collect it knows what it's called.\""},
-"s_abrams_roll": {"kind": "statement", "by": "abrams", "title": "Abrams on his film", "text": "\"I was shooting the arch. The cashier's window is on one side of it, the bar on the other. I developed the roll myself.\""},
-"s_leo_room": {"kind": "statement", "by": "leo", "title": "Leo on his afternoon", "text": "\"I was here all afternoon, watching the ball game.\""},
-"s_leo_car": {"kind": "statement", "by": "leo", "title": "Leo on the sedan", "text": "\"Dana's car? I haven't been in that thing in weeks.\""},
-"s_leo_parked": {"kind": "statement", "by": "leo", "title": "Leo blames Dana", "text": "\"Sure, I parked it, as a favor. Dana was picking it up himself. Ask him where he took it.\""},
-"s_leo_bar": {"kind": "statement", "by": "leo", "title": "Leo admits he was there", "text": "\"I was in the hotel bar. I'm barred from the place, and I'm not supposed to drive. I heard the shouting about the payroll and got scared.\""},
-"s_leo_slip": {"kind": "statement", "by": "leo", "title": "Leo says too much", "text": "\"I never touched that payroll.\" You hadn't mentioned a payroll."},
-"s_leo_gone": {"kind": "statement", "by": "leo", "title": "Leo on the missing car", "text": "\"I came out about twenty past three and the car was gone. My cap was on the back seat.\""}
-},
-"places": {
-"p_lobby": {"name": "The Blue Marlin lobby", "text": "Terrazzo, ceiling fans, a brass grille over the cashier's window. Banquet guests are still being asked to wait.", "finds": ["e_smudge", "rosa", "walter"], "people": ["rosa", "walter"],
-  "eye": {"bell": ["t_bell"], "price": ["t_bell"]}, "eye_text": "There's a push button on the front desk marked VALET.",
-  "look": {"text": "You work along the front desk and find a push button marked VALET. The brass is worn from use.", "gives": ["t_bell"]},
-  "street": {"text": "A bellhop on his break says Leo Marsh was in the bar this afternoon, and he isn't supposed to be. \"Used to drive for Gulfway.\"", "gives": ["leo"]}},
-"p_drive": {"name": "The front drive", "text": "Palms, a red carpet, and a valet booth with a key board and a dented locker. Tire marks curve away toward the alley.", "finds": ["e_tag", "t_sedan", "t_keys", "otis", "joey"], "people": ["otis", "joey"],
-  "eye": {"price": ["e_spike"], "foster": ["e_spike"]}, "eye_text": "Used claim stubs are stuck on a spike inside the booth, in number order.",
-  "look": {"text": "Inside the booth, a spike of used claim stubs and a message pad with the top sheet torn off. Something was written hard enough to mark the page below.", "gives": ["e_spike", "e_pad"]},
-  "street": {"text": "A cab driver at the rank says the kid in the booth is always asking for dog track tips. \"Bad ones, from what I hear.\"", "gives": []}},
-"p_dock": {"name": "The loading dock", "text": "The alley behind the kitchens. The low sun is straight down it, and you have to put a hand up to see who's talking.", "finds": ["e_cap", "t_cap", "pruitt"], "people": ["pruitt"], "last_shift": 2, "gone_text": "The dock hand's contract ended and the trash has been collected.",
-  "eye": {"bell": ["o_alley"], "vega": ["o_alley"]}, "eye_text": "The alley goes somewhere, so you walk it.",
-  "look": {"text": "You walk the alley both ways with a watch.", "gives": ["o_alley"]},
-  "street": {"text": "A dishwasher smoking by the bins says a tall kid in shirtsleeves came through after the shouting and threw something in the dumpster. \"Red jacket over his arm. Staff.\"", "gives": ["s_pruitt_jacket"]}},
-"p_reed": {"name": "Dana Reed's apartment", "text": "Second floor, no elevator. A calendar with every shift marked, an empty hook by the door, a stack of letters to the hotel.", "finds": ["dana"], "people": ["dana"],
-  "eye": {"foster": ["e_letter"]}, "eye_text": "The top letter has a county stamp on it.",
-  "look": {"text": "The top letter on the stack is a wage claim with a county stamp.", "gives": ["e_letter"]},
-  "street": {"text": "The neighbor says a small fellow borrowed Reed's car around lunch. \"Leo something. Drove off grinding the gears.\"", "gives": ["leo"]}},
-"p_cannery": {"name": "Tully's Cannery", "text": "Across town, loud, and smelling of brine. Everyone punches the same clock.", "finds": ["e_timecard", "marge"], "people": ["marge"],
-  "eye": {"cruz": ["s_marge_cards"]}, "eye_text": "Marge snorts when you pick up the timecard.",
-  "look": {"text": "The line sheet for Tuesday has Reed's station blank from two until four.", "gives": ["s_marge_gap"]},
-  "street": {"text": "Two men on the loading ramp say Reed went to \"file his papers\" on Tuesday and asked them to keep quiet about it.", "gives": []}},
-"p_gulfway": {"name": "Gulfway Couriers", "text": "Vans, bicycles, a dispatcher writing out carbon sheets with two phones ringing. Blue caps hang by the door.", "finds": ["ines", "t_courier", "t_cap"], "people": ["ines"],
-  "eye": {"bell": ["r_gulfway"], "cruz": ["leo"]}, "eye_text": "One cap hook still has a name under it: L. Marsh.",
-  "look": {"text": "The roster shows who has carried the hotel route.", "gives": ["r_gulfway", "leo"]},
-  "street": {"text": "The drivers say Leo was all talk. \"He couldn't rob a gumball machine.\"", "gives": ["leo"]}},
-"p_studio": {"name": "Abrams Photography", "text": "Red light, wet prints on a line, a suitcase by the door.", "finds": ["abrams", "e_film"], "people": ["abrams"], "last_shift": 4, "gone_text": "Abrams has left for Key West and taken his negatives.",
-  "eye": {"price": ["s_abrams_roll"]}, "eye_text": "You ask how the roll was handled before you touch it.",
-  "look": {"text": "Abrams shows you on his floor plan what the camera could see.", "gives": ["s_abrams_roll"]},
-  "street": {"text": "Nobody on this block was near the hotel.", "gives": []}},
-"p_marsh": {"name": "Leo Marsh's motel room", "text": "A weekly-rate motel off the causeway. The curtain moves when you pull in. There's no television in the room.", "finds": ["leo", "o_leo"], "people": ["leo"],
-  "eye": {"cruz": [], "vega": []}, "eye_text": "",
-  "look": {"text": "A bus transfer in the wastebasket, punched Tuesday, 3:40, at the stop outside the Blue Marlin.", "gives": []},
-  "street": {"text": "The motel clerk saw him come home on the bus around four on Tuesday, \"white as a sheet\".", "gives": []}},
-"p_lot": {"name": "The theater lot", "text": "Gravel and weeds behind the Colony Theater, two blocks from the hotel. Dana Reed's sedan sits where patrol found it.", "finds": ["o_seat"], "people": [],
-  "eye": {"price": ["o_mat"], "bell": ["o_alley"], "vega": ["o_alley"]}, "eye_text": "You look at more than the car.",
-  "look": {"text": "Under the mat, the keys. Behind the lot, an alley that leads back toward the hotel.", "gives": ["o_mat", "o_alley"]},
-  "street": {"text": "The theater's ticket girl saw the car pull in on Tuesday. \"A tall guy got out and took off his cap. He walked away up the alley.\"", "gives": ["o_alley"]}}
-},
-"people": {
-"rosa": {"patience": 7, "back": 4, "look": "Still gripping the counter. She wants to help and doesn't trust her own memory.",
-  "misc": {"topic": "\"I'm sorry, I don't know anything about that.\"", "person": "\"I know the name. That's about all.\"", "evidence": "She studies it. \"I've never seen that before.\"", "statement": "\"If they say so. I was looking at the envelope.\"", "pin": "\"I couldn't swear to it. I'm sorry.\"", "stand": "\"Because I was there. I can still hear it.\"", "bad": "Her eyes fill. \"I'm telling you the truth. I thought you were here to help.\""},
-  "silence": {"text": "You let it go quiet. \"He had to bend down,\" she says at last. \"To see me. Most people don't have to bend.\"", "gives": ["s_rosa_stoop"]},
-  "answers": {
-   "t_robbery": {"ask": {"text": "\"He said, 'The envelope, or I use this.' His hand was in his jacket. I just gave it to him. He had a cap down low and he whispered the whole time.\"", "gives": ["s_rosa_robber", "t_cap"]}, "pin": {"text": "\"The envelope going under the grille. His hands. I kept looking at his hands, because of the gun. There was blue on his fingers.\"", "gives": ["t_ink"]}},
-   "t_time": {"ask": {"text": "\"A normal Tuesday. I had the envelope ready for three, but the courier didn't come. She's never late.\"", "gives": ["t_courier"]}, "pin": {"text": "\"Right here. The clock over the bar said ten past.\"", "gives": []}},
-   "t_robber": {"ask": {"text": "\"The cap was down over his face. And he whispered. Who whispers in a robbery?\"", "gives": ["s_rosa_robber", "t_cap"]}, "pin": {"text": "\"His hands. I kept watching for the gun. His fingertips were blue, like a leaky pen.\"", "gives": ["t_ink"]}},
-   "t_envelope": {"ask": {"text": "\"He asked for 'the Gulfway envelope'. That's what the couriers call it. Gulfway comes for it every Tuesday.\"", "gives": ["s_rosa_gulfway", "t_courier", "p_gulfway"]}, "pin": {"text": "\"It should have been gone by three. Nobody should have known it was still here.\"", "gives": ["t_courier", "p_gulfway"]}},
-   "t_courier": {"ask": {"text": "\"Ines, from Gulfway. Three o'clock on the dot. Not this week.\"", "gives": ["ines", "p_gulfway"]}, "pin": {"text": "\"I didn't, and I had the envelope in my hand. Nobody told me.\"", "gives": ["ines", "p_gulfway"]}},
-   "t_cap": {"ask": {"text": "\"Blue. The couriers wear them.\"", "gives": ["p_gulfway"]}, "pin": {"text": "\"On him. I didn't see it after.\"", "gives": []}},
-   "t_ink": {"ask": {"text": "\"Right on the tips. He left some on my counter.\"", "gives": []}},
-   "s_rosa_robber": {"pin": {"text": "\"Because I had to lean in to hear him, and he had to stoop to see me under the grille. As if I'd know his voice.\"", "gives": ["s_rosa_stoop"]}},
-   "e_smudge": {"ask": {"text": "\"That's where he put his hand.\"", "gives": ["t_ink"]}},
-   "joey": {"ask": {"text": "\"The new valet? Sweet boy. He gets his coffee by my window. He's there most Tuesdays when Ines comes.\"", "gives": ["s_rosa_joey"]}, "pin": {"text": "\"This morning, for his coffee. He said I looked tired.\"", "gives": ["s_rosa_joey"]}},
-   "ines": {"ask": {"text": "\"She'd never. She cried when she got here.\"", "gives": []}, "pin": {"text": "\"She came in after it was over. Twenty past, maybe.\"", "gives": []}},
-   "leo": {"ask": {"text": "\"The courier before Ines. There was trouble about a short envelope. He's such a little fellow, I felt sorry for him.\"", "gives": []}, "pin": {"text": "\"Two weeks ago. I'd know Leo.\"", "gives": []}},
-   "dana": {"ask": {"text": "\"The hotel owes him money. He was always polite to me.\"", "gives": []}, "pin": {"text": "\"Not since spring. It wasn't Dana, was it?\"", "gives": []}}
-  }, "breaks": {}},
-"walter": {"patience": 6, "back": 3, "look": "Precise, and a little pleased to be asked.",
-  "misc": {"topic": "\"I'm afraid that's outside the front desk's concern.\"", "person": "\"I couldn't tell you much about that person.\"", "evidence": "He holds it by the edge. \"Not something I've handled.\"", "statement": "\"I can only speak to what I saw myself.\"", "pin": "\"I wouldn't care to guess.\"", "stand": "\"I was ten feet away, Detective. I have excellent eyesight.\"", "bad": "He straightens his tie. \"I don't see how that contradicts me. Do you?\""},
-  "silence": {"text": "He fills the silence. \"And the valet bell. I rang and rang for a guest's car. It's been bothering me all day.\"", "gives": ["s_walter_bell", "t_bell"]},
-  "answers": {
-   "t_robbery": {"ask": {"text": "\"I looked up when her voice changed. She passed him the envelope and he walked out by the front. The photographer was right there and never noticed a thing.\"", "gives": ["s_walter_threat", "abrams", "p_studio"]}, "pin": {"text": "\"Her hands, the envelope, a blue cap going out through the front doors.\"", "gives": ["s_walter_threat", "t_cap"]}},
-   "t_time": {"ask": {"text": "\"The banquet guests were arriving. Mr. Abrams was taking photographs. I had a guest waiting on his car.\"", "gives": ["abrams", "p_studio", "t_bell"]}, "pin": {"text": "\"Here, with my finger on the valet bell. A guest wanted his car, and nobody came. It rang until nearly half past.\"", "gives": ["s_walter_bell", "t_bell"]}},
-   "t_robber": {"ask": {"text": "\"Tall, I thought. But I saw him from behind.\"", "gives": []}, "pin": {"text": "\"The back of him.\"", "gives": []}},
-   "t_keys": {"ask": {"text": "\"I ring, the valet brings the car round. In theory. On Tuesday I rang for a quarter of an hour.\"", "gives": ["s_walter_bell", "t_bell"]}, "pin": {"text": "\"Ask Mr. Greene. He's particular about it.\"", "gives": []}},
-   "t_bell": {"ask": {"text": "\"It rings in the valet booth. On Tuesday I might as well have been ringing the moon.\"", "gives": ["s_walter_bell"]}, "pin": {"text": "\"No. From ten past until nearly half past. I had a guest standing in front of me the whole time.\"", "gives": ["s_walter_bell"]}},
-   "t_courier": {"ask": {"text": "\"Tuesdays at three. Our line was tied up with the banquet, so if they called, I didn't hear about it.\"", "gives": ["p_gulfway"]}, "pin": {"text": "\"Nobody told the desk.\"", "gives": []}},
-   "t_sedan": {"ask": {"text": "\"I heard tires. I didn't go out to look.\"", "gives": []}},
-   "joey": {"ask": {"text": "\"Two weeks with us, and not at his post when he's wanted.\"", "gives": ["t_bell"]}, "pin": {"text": "\"Around half past three, back in the booth. Out of breath, I'd have said. Not before that, and I'd been ringing.\"", "gives": ["s_walter_bell", "t_bell"]}},
-   "dana": {"ask": {"text": "\"He was let go in the spring and says he's owed wages. He told the manager he'd get his money one way or another. We have his address.\"", "gives": ["s_walter_grudge", "p_reed"]}, "pin": {"text": "\"In April, shouting. We have an address for him.\"", "gives": ["p_reed"]}},
-   "leo": {"ask": {"text": "\"He's barred. He was in the bar on Tuesday all the same. I let it go.\"", "gives": ["s_walter_leo"]}, "pin": {"text": "\"In the bar, from about a quarter to three. He hadn't moved when I last looked, and that was after the shouting.\"", "gives": ["s_walter_leo"]}},
-   "abrams": {"ask": {"text": "\"The banquet photographer. His card's right here.\"", "gives": ["p_studio"]}, "pin": {"text": "\"Standing under the arch at ten past three, blocking my view.\"", "gives": ["p_studio"]}}
-  }, "breaks": {}},
-"otis": {"patience": 6, "back": 3, "look": "White gloves, thirty years on this door, and sure of what he saw.",
-  "misc": {"topic": "\"Not my department. I do the door.\"", "person": "\"Don't believe I know them well enough to say.\"", "evidence": "\"Means nothing to me.\"", "statement": "\"Folks see what they see.\"", "pin": "\"Couldn't tell you exactly.\"", "stand": "\"I've stood on this door thirty years.\"", "bad": "\"Son, I'm trying to help you. Don't get clever.\""},
-  "silence": {"text": "He looks down the drive. \"Truth is, I never saw his face. I saw Reed's car and I filled in Reed.\"", "gives": ["s_otis_face"]},
-  "answers": {
-   "t_robbery": {"ask": {"text": "\"I heard Rosa yell. Then that blue sedan went off like a rocket. That was Dana Reed driving.\"", "gives": ["s_otis_reed", "dana"]}, "pin": {"text": "\"The sedan. A blue cap. That's what I saw.\"", "gives": ["t_cap"]}},
-   "t_time": {"ask": {"text": "\"Banquet day. Cars two deep. Then Reed's sedan nearly took my foot off.\"", "gives": ["s_otis_reed", "dana"]}, "pin": {"text": "\"Holding the front door for a lady with a hat box.\"", "gives": []}},
-   "t_robber": {"ask": {"text": "\"Came right by me. Dana Reed, had to be. He got in Reed's car.\"", "gives": ["s_otis_reed", "dana"]}, "pin": {"text": "\"The cap. The back of him.\"", "gives": ["t_cap"]}},
-   "t_sedan": {"ask": {"text": "\"That's Dana Reed's car. He used to park it round back when he worked here. That was him driving off.\"", "gives": ["s_otis_reed", "dana"]}, "pin": {"text": "\"If it was parked here, the keys were in the booth.\"", "gives": ["t_keys"]}},
-   "s_otis_reed": {"pin": {"text": "He takes a while. \"It's Reed's car. I saw a cap and the back of a head.\" Another pause. \"No. I didn't see his face.\"", "gives": ["s_otis_face"]}},
-   "t_keys": {"ask": {"text": "\"Guest gets a stub. Tag goes on the keys, carbon stays in the book. When he comes back, the kid takes the stub and sticks it on the spike.\"", "gives": ["e_carbon", "leo"]}, "pin": {"text": "\"His stub. If he's lost it, he signs the book in front of me. Nobody signed on Tuesday.\"", "gives": ["s_otis_lost"]}},
-   "e_tag": {"ask": {"text": "\"That's off a set of keys. 114.\" He opens the valet book. \"Blue sedan. L. Marsh.\"", "gives": ["e_carbon", "leo"]}},
-   "e_carbon": {"ask": {"text": "\"Leo Marsh. Used to be the courier. Funny, there's no time written for when it went out.\"", "gives": []}},
-   "s_joey_stub": {"ask": {"text": "\"Then it'll be on the spike.\" He runs a glove down it. \"One thirteen. One fifteen.\" He frowns.", "gives": ["e_spike"]}},
-   "s_joey_lost": {"ask": {"text": "\"Then he'd have signed the book in front of me. Nobody signed on Tuesday.\"", "gives": ["s_otis_lost"]}},
-   "e_spike": {"ask": {"text": "\"Every car that goes out leaves a stub on there.\"", "gives": []}},
-   "dana": {"ask": {"text": "\"Worked the desk here. Hotel did him wrong on his pay.\"", "gives": []}, "pin": {"text": "\"Tuesday, in that car. Well. In the spring, to speak to.\"", "gives": []}},
-   "joey": {"ask": {"text": "\"The new kid. He's quick. Always on the phone to the dog track.\"", "gives": []}, "pin": {"text": "\"He'd stepped away when Rosa yelled. I had the door, so I couldn't tell you where.\"", "gives": []}},
-   "leo": {"ask": {"text": "\"Little fellow, used to drive for Gulfway. Barred from the bar.\"", "gives": []}, "pin": {"text": "\"He came out after, looking lost. Asked me where his car was.\"", "gives": ["s_otis_leo"]}},
-   "t_cap": {"ask": {"text": "\"Like the couriers wear.\"", "gives": ["p_gulfway"]}}
-  }, "breaks": {"s_otis_reed": {"cards": ["e_carbon", "l_tag", "s_dana_loan", "r_dana", "e_letter", "s_pruitt_sun", "s_joey_cap"], "text": "He reads it twice. \"Then I saw the car and filled in the rest. I never saw a face.\"", "gives": ["s_otis_face"]}}},
-"joey": {"patience": 5, "back": 3, "lawyer": true, "look": "Long legs folded onto a stool. He wipes his fingers on a rag before he shakes your hand.",
-  "misc": {"topic": "\"I just park cars, man.\"", "person": "\"Don't really know them. I'm new.\"", "evidence": "He gives it a glance. \"Huh. No idea.\"", "statement": "\"People say all kinds of things.\"", "pin": "\"I'd have to think about it.\"", "stand": "\"Because I was here. What else do you want?\"", "bad": "He smiles. \"That's it? I don't see what that's got to do with me.\""},
-  "silence": {"text": "You wait. He starts tidying the key board. \"Look, I was busy. The phone was ringing, the couriers were calling...\" He stops. \"Whoever.\"", "gives": ["t_courier"]},
-  "answers": {
-   "t_robbery": {"ask": {"text": "\"I heard yelling, that's all. I was in the booth all afternoon.\"", "gives": ["s_joey_booth"]}, "pin": {"text": "\"Nothing. I was in here.\"", "gives": ["s_joey_booth"]}},
-   "t_time": {"ask": {"text": "\"Cars, cars, cars. I was in the booth all afternoon.\"", "gives": ["s_joey_booth"]}, "pin": {"text": "\"In the booth. Never left.\"", "gives": ["s_joey_booth"]}},
-   "t_robber": {"ask": {"text": "\"Has to be the guy with the sedan, right? Blue cap. Came back for it about three.\"", "gives": ["s_joey_cap", "t_cap"]}, "pin": {"text": "\"The cap.\"", "gives": ["t_cap"]}},
-   "t_sedan": {"ask": {"text": "\"Guy dropped it off at twenty to three. Same guy came back for it about three. Blue cap. Not Reed, Reed tips.\"", "gives": ["s_joey_cap", "t_cap"]}, "pin": [
-      {"when": {"shown": ["e_spike", "e_stub"]}, "text": "\"The guy. He'd lost his stub, so I gave him a break.\" He's already looking past you.", "gives": ["s_joey_lost"]},
-      {"text": "\"Him. He gave me his stub, I gave him his keys. That's how it works.\"", "gives": ["s_joey_stub"]}]},
-   "t_keys": {"ask": {"text": "\"You get a stub. You bring back the stub, you get your car.\"", "gives": []}, "pin": [
-      {"when": {"shown": ["e_spike", "e_stub"]}, "text": "\"The stub. But this guy lost his. I felt bad for him.\"", "gives": ["s_joey_lost"]},
-      {"text": "\"The stub. Always. The sedan guy gave me his, same as everybody.\"", "gives": ["s_joey_stub"]}]},
-   "t_cap": {"ask": {"text": "\"The sedan guy had one on.\"", "gives": ["s_joey_cap"]}, "pin": {"text": "\"On his head, driving off.\"", "gives": ["s_joey_cap"]}},
-   "t_courier": {"ask": {"text": "\"Tuesdays, right? I don't pay attention.\"", "gives": []}, "pin": [
-      {"when": {"shown": ["e_pad", "s_ines_call"]}, "text": "\"Yeah, she called. I forgot to pass it on. It was busy.\"", "gives": ["s_joey_call"]},
-      {"text": "\"It was late? First I've heard of it.\"", "gives": ["s_joey_late"]}]},
-   "t_envelope": {"ask": {"text": "\"Never seen it.\"", "gives": []}, "pin": {"text": "\"How would I know?\"", "gives": []}},
-   "t_ink": {"ask": {"text": "\"What, this? It's the carbon paper. It gets on everything.\" He puts the rag away.", "gives": ["o_joey"]}, "pin": {"text": "He turns them over. Blue at the tips. \"Carbon paper. From the tickets.\"", "gives": ["o_joey"]}},
-   "t_bell": {"ask": {"text": "\"It sticks.\"", "gives": []}, "pin": {"text": "\"Didn't hear it. I was right here.\"", "gives": ["s_joey_booth"]}},
-   "l_smudge": {"ask": {"text": "He looks at his own hands before he can stop himself. \"Everybody uses carbon paper.\"", "gives": ["o_joey"]}},
-   "e_tag": {"ask": {"text": "\"Off a key ring. Must have come loose.\" He slides the book over. \"114, L. Marsh. There's your guy.\"", "gives": ["e_carbon", "leo"]}},
-   "e_carbon": {"ask": {"text": "\"L. Marsh. That's your guy.\"", "gives": []}},
-   "e_spike": {"ask": {"text": "He counts the numbers. \"He lost his stub. He was upset, so I let him have it.\"", "gives": ["s_joey_lost"]}},
-   "e_stub": {"ask": {"text": "\"See, he told me he'd lost it.\"", "gives": ["s_joey_lost"]}},
-   "e_pad": {"ask": {"text": "\"Yeah, she called. I forgot to pass it on.\" He doesn't look sorry.", "gives": ["s_joey_call"]}},
-   "s_ines_call": {"ask": {"text": "\"Oh. Yeah, I forgot to pass it on.\"", "gives": ["s_joey_call"]}},
-   "s_walter_bell": {"ask": {"text": "\"The bell sticks. And I had to use the men's room.\"", "gives": ["s_joey_break"]}},
-   "e_cap": {"ask": {"text": "\"That's the sedan guy's.\"", "gives": ["s_joey_cap"]}},
-   "leo": {"ask": {"text": "\"Is that the sedan guy? Then yeah, he came back for it.\"", "gives": ["s_joey_cap"]}, "pin": {"text": "\"About three, when he came for the car.\"", "gives": ["s_joey_cap"]}},
-   "dana": {"ask": {"text": "\"Reed? I know him. He tips. It wasn't him.\"", "gives": []}, "pin": {"text": "\"Couple of weeks back.\"", "gives": []}},
-   "ines": {"ask": {"text": "\"The courier lady? Never talked to her.\"", "gives": ["s_joey_late"]}, "pin": {"text": "\"I see her go in on Tuesdays. We don't talk.\"", "gives": ["s_joey_late"]}}
-  }, "breaks": {
-   "s_joey_stub": {"cards": ["e_spike", "e_stub", "s_ines_kerb", "s_leo_gone", "l_bar"], "text": "His knee stops bouncing. \"Okay. He said he'd lost his stub, and I felt bad for the guy. I could get fired for that.\"", "gives": ["s_joey_lost"]},
-   "s_joey_lost": {"cards": ["s_otis_lost", "s_ines_kerb", "l_bar", "s_leo_gone", "s_walter_leo", "e_carbon"], "text": "He opens his mouth and nothing comes. \"Maybe nobody came for it. I don't know who had the keys. I want to stop now.\"", "gives": ["s_joey_none"]},
-   "s_joey_booth": {"cards": ["s_walter_bell", "s_ines_kerb", "s_pruitt_jacket"], "text": "\"Okay, I stepped out. Five minutes.\" Nobody said how long.", "gives": ["s_joey_break"]},
-   "s_joey_break": {"cards": ["s_pruitt_jacket", "s_walter_bell"], "text": "\"Then it was longer than five minutes. I don't wear a watch.\" He's wearing a watch.", "gives": ["s_joey_none"]},
-   "s_joey_late": {"cards": ["s_ines_call", "e_pad"], "text": "\"Oh. That. Yeah, she called.\" He swallows. \"I forgot to tell Rosa.\"", "gives": ["s_joey_call"]},
-   "s_joey_cap": {"cards": ["s_otis_leo", "o_leo", "r_leo", "s_walter_leo", "l_bar", "e_stub", "s_ines_kerb", "s_leo_gone"], "text": "\"I see a hundred people a day. Maybe it was a different guy in the cap.\"", "gives": ["s_joey_none"]}
-  }},
-"pruitt": {"patience": 5, "back": 3, "look": "\"I already told the other cop. I saw him.\"",
-  "misc": {"topic": "\"I load trucks. I don't know about that.\"", "person": "\"Don't know them.\"", "evidence": "\"Not mine.\"", "statement": "\"Good for them. I know what I saw.\"", "pin": "\"I was working. I wasn't taking notes.\"", "stand": "\"I've got eyes.\"", "bad": "\"You calling me a liar? I've got a truck to load.\""},
-  "silence": {"text": "He scuffs the concrete. \"Only other one through here was a tall kid on foot, a few minutes after. Red jacket over his arm.\"", "gives": ["s_pruitt_jacket"]},
-  "answers": {
-   "t_robbery": {"ask": {"text": "\"I heard shouting. Then Reed came by in that blue car of his.\"", "gives": ["s_pruitt_reed", "dana", "t_sedan"]}, "pin": {"text": "\"The car. Blue sedan, right through here.\"", "gives": ["t_sedan"]}},
-   "t_time": {"ask": {"text": "\"Unloading fish. Then Reed nearly ran me down.\"", "gives": ["s_pruitt_reed", "dana", "t_sedan"]}, "pin": {"text": "\"Right on this spot. After that car it went quiet. Just one of the hotel kids walking back up the alley, tall, jacket over his arm.\"", "gives": ["s_pruitt_jacket"]}},
-   "t_robber": {"ask": {"text": "\"Reed. In the blue car.\"", "gives": ["s_pruitt_reed", "dana", "t_sedan"]}, "pin": {"text": "\"A cap. The sun was right behind him.\"", "gives": ["t_cap", "s_pruitt_sun"]}},
-   "t_sedan": {"ask": {"text": "\"Dana Reed's. He used to work here. That was him.\"", "gives": ["s_pruitt_reed", "dana"]}, "pin": {"text": "\"Reed, I guess. It's his car.\"", "gives": ["dana"]}},
-   "s_pruitt_reed": {"pin": {"text": "He turns to point and has to shade his eyes. \"Huh. Well. I saw the car. I figured it was Reed.\"", "gives": ["s_pruitt_sun"]}},
-   "t_cap": {"ask": {"text": "\"Driver had one on.\"", "gives": []}, "pin": {"text": "\"In the dumpster, same as you.\"", "gives": []}},
-   "e_cap": {"ask": {"text": "\"Wasn't there at lunch. I dumped the lunch trash myself.\"", "gives": []}},
-   "joey": {"ask": {"text": "\"The valet? Tall kid. He cut back through here on Tuesday, jacket over his arm.\"", "gives": ["s_pruitt_jacket"]}, "pin": {"text": "\"Tuesday, few minutes after the car. Walking.\"", "gives": ["s_pruitt_jacket"]}},
-   "dana": {"ask": {"text": "\"Hotel stiffed him. I'd be mad too.\"", "gives": []}, "pin": {"text": "\"In the car. If that was him.\"", "gives": ["s_pruitt_sun"]}}
-  }, "breaks": {"s_pruitt_reed": {"cards": ["s_otis_face", "e_carbon", "l_tag", "s_dana_loan", "r_dana", "e_letter", "s_joey_cap"], "text": "He looks down the alley with a hand over his eyes. \"I saw the car. I figured the rest.\"", "gives": ["s_pruitt_sun"]}}},
-"dana": {"patience": 4, "back": 3, "lawyer": true, "look": "Arms folded. Tired, angry, and leaving something out.",
-  "misc": {"topic": "\"Ask the hotel. They know everything.\"", "person": "\"What about them?\"", "evidence": "\"So?\"", "statement": "\"That's what they say.\"", "pin": "\"I don't have to answer that.\"", "stand": "\"Because I said so.\"", "bad": "\"You people come to my door for this? Try the ones who stole my wages.\""},
-  "silence": {"text": "He looks at the empty hook by the door. You look at it too. \"I lent it out,\" he says. \"To Leo. Leo Marsh.\"", "gives": ["s_dana_loan", "leo", "p_marsh"]},
-  "answers": {
-   "t_robbery": {"ask": {"text": "\"I heard. Couldn't happen to nicer people. I was at work.\"", "gives": ["s_dana_work", "p_cannery"]}, "pin": {"text": "\"Nothing. I was at work.\"", "gives": ["s_dana_work", "p_cannery"]}},
-   "t_time": {"ask": {"text": "\"At work. Tully's Cannery, noon to eight. I never left the line.\"", "gives": ["s_dana_work", "p_cannery"]}, "pin": {"text": "\"On the line at Tully's. Check my card.\"", "gives": ["s_dana_work", "p_cannery"]}},
-   "t_sedan": {"ask": {"text": "\"It's my car. What about it?\" He glances at the hook by the door.", "gives": []}, "pin": [
-      {"when": {"shown": ["e_carbon", "l_tag"]}, "text": "\"You already know. Leo Marsh. I lent it to him.\"", "gives": ["s_dana_loan", "leo", "p_marsh"]},
-      {"text": "\"Me. Nobody drives that car but me.\"", "gives": ["s_dana_nobody"]}]},
-   "leo": {"ask": [
-      {"when": {"has": ["s_dana_loan"]}, "text": "\"He's not a thief. He can hardly work the clutch.\"", "gives": []},
-      {"text": "\"What's Leo got to do with it?\" He says it too quickly. \"He's at the motel on the causeway, if you want him.\"", "gives": ["p_marsh"]}], "pin": {"text": "\"Around lunch on Tuesday. Here.\" He doesn't say why.", "gives": ["p_marsh"]}},
-   "e_carbon": {"ask": {"text": "He sits down. \"I lent it to Leo. My lease says nobody else drives it.\"", "gives": ["s_dana_loan", "p_marsh"]}},
-   "l_tag": {"ask": {"text": "\"Yeah. I lent it to Leo. I could lose the car over that.\"", "gives": ["s_dana_loan", "p_marsh"]}},
-   "e_letter": {"ask": {"text": "\"I went in person, so they couldn't lose it. Don't tell Marge I walked off the line.\"", "gives": ["s_dana_labor"]}},
-   "r_dana": {"ask": {"text": "\"Fine. I left the line to file it. Marge would fire me.\"", "gives": ["s_dana_labor", "e_letter"]}},
-   "s_marge_gap": {"ask": {"text": "\"Okay. I went to the labor office. Here, it's stamped.\"", "gives": ["s_dana_labor", "e_letter"]}},
-   "s_walter_grudge": {"ask": {"text": "\"One way or another, yeah. The other way's a lawyer.\"", "gives": []}},
-   "joey": {"ask": {"text": "\"The new kid at the booth? I tip him, that's all.\"", "gives": []}}
-  }, "breaks": {
-   "s_dana_nobody": {"cards": ["e_carbon", "l_tag", "s_joey_cap", "e_stub"], "text": "He sits down. \"I lent it to Leo Marsh. Half past twelve. My lease says nobody else drives it, so I kept my mouth shut.\"", "gives": ["s_dana_loan", "leo", "p_marsh"]},
-   "s_dana_work": {"cards": ["s_marge_gap", "r_dana", "e_letter", "s_marge_cards"], "text": "\"Don't tell Marge.\" He takes a letter off the stack. \"I went to the labor office to file on the hotel. In person. It's stamped.\"", "gives": ["s_dana_labor", "e_letter"]}}},
-"marge": {"patience": 5, "back": 3, "look": "She answers questions the way she runs the line.",
-  "misc": {"topic": "\"I can fish. I don't know anything about hotels.\"", "person": "\"Doesn't work here.\"", "evidence": "\"What am I looking at?\"", "statement": "\"I wasn't there.\"", "pin": "\"No idea.\"", "stand": "\"It's my floor. I know who's on it.\"", "bad": "\"I've got sixty people on this floor. Are we done?\""},
-  "silence": {"text": "She checks her clipboard. \"All right. Reed walked off for two hours on Tuesday. I was going to let it slide.\"", "gives": ["s_marge_gap"]},
-  "answers": {
-   "t_time": {"ask": {"text": "\"Running a short line, because Reed went missing on me at two.\"", "gives": ["s_marge_gap"]}, "pin": {"text": "\"Covering Reed's station. He was gone from two until almost four.\"", "gives": ["s_marge_gap"]}},
-   "dana": {"ask": {"text": "\"Good worker. Got a temper about that hotel.\"", "gives": []}, "pin": {"text": "\"He was off the line from two until almost four on Tuesday. After that, station six.\"", "gives": ["s_marge_gap"]}},
-   "e_timecard": {"ask": {"text": "\"A card tells you when somebody came and went home. It doesn't tell you what they did in between.\"", "gives": ["s_marge_cards"]}},
-   "s_dana_work": {"ask": {"text": "\"Never left the line? His station was empty from two until almost four.\"", "gives": ["s_marge_gap"]}},
-   "t_sedan": {"ask": {"text": "\"Reed drives one. He came on the bus on Tuesday.\"", "gives": []}},
-   "t_robbery": {"ask": {"text": "\"I heard it on the radio. You think it's Reed? He won't even take home a dented can.\"", "gives": []}}
-  }, "breaks": {}},
-"ines": {"patience": 5, "back": 3, "look": "She worked beside Leo Marsh for three years and picks her words.",
-  "misc": {"topic": "\"I don't know about that. I just drive.\"", "person": "\"I don't really know them.\"", "evidence": "She shakes her head.", "statement": "\"I didn't hear that.\"", "pin": "\"I don't want to guess.\"", "stand": "\"I wrote my times down. I always do.\"", "bad": "\"I came forward. Why are you talking to me like this?\""},
-  "silence": {"text": "She turns her keys over. \"I did call ahead. The desk was busy, so I told the kid in the valet booth.\"", "gives": ["s_ines_call"]},
-  "answers": {
-   "t_robbery": {"ask": {"text": "\"I got there after. I saw somebody I knew.\" She stops. \"Leo Marsh. I don't want to make trouble for him.\"", "gives": ["s_ines_leo", "leo"]}, "pin": {"text": "\"Nothing. It was over. Rosa was crying.\"", "gives": []}},
-   "t_time": {"ask": {"text": "\"I was on the side of the road with a flat. I got to the hotel at twenty past.\"", "gives": ["s_ines_late"]}, "pin": {"text": "\"Fitting the spare on 7th Avenue.\"", "gives": []}},
-   "t_courier": {"ask": {"text": "\"Three o'clock, every Tuesday. This week I had a flat, so I got there at twenty past. I called ahead to say so.\"", "gives": ["s_ines_late"]}, "pin": {"text": "\"Whoever took my call. The desk was busy, so I got the valet booth. The kid there said he'd pass it on.\"", "gives": ["s_ines_call"]}},
-   "s_ines_late": {"pin": {"text": "\"I called at five to three. The desk was busy and I got the valet booth. I told the kid twenty past.\"", "gives": ["s_ines_call"]}},
-   "s_ines_leo": {"pin": {"text": "\"Twenty past three, when I pulled in. He was standing on the drive looking for his car. There was nobody in the booth to ask.\"", "gives": ["s_ines_kerb"]}},
-   "t_envelope": {"ask": {"text": "\"It says GULFWAY on it in letters an inch high.\"", "gives": ["s_ines_printed"]}, "pin": {"text": "\"Anyone I told I was running late.\"", "gives": ["s_ines_late"]}},
-   "s_rosa_gulfway": {"ask": {"text": "\"It's printed on the front an inch high. Anyone who's watched me collect it would call it that.\"", "gives": ["s_ines_printed"]}},
-   "t_cap": {"ask": {"text": "\"We all have one. Leo never gave his back.\"", "gives": ["s_ines_cap", "leo"]}, "pin": {"text": "\"Leo's? He kept it. He wrote his initials inside.\"", "gives": ["s_ines_cap", "leo"]}},
-   "e_cap": {"ask": {"text": "She turns the band over. \"L.M. That's Leo's.\"", "gives": ["s_ines_cap", "leo"]}},
-   "t_ink": {"ask": {"text": "\"It's the carbon sheets. Dispatch gets it on their hands. So does anyone who writes tickets.\"", "gives": []}, "pin": {"text": "Hers are clean. \"That's the dispatcher. I only sign.\"", "gives": []}},
-   "leo": {"ask": {"text": "\"He got me this job. He was at the hotel on Tuesday. I don't want to make trouble for him. He rents by the week at the causeway motel.\"", "gives": ["s_ines_leo", "p_marsh"]}, "pin": {"text": "\"Twenty past three on Tuesday, on the front drive. He was looking for his car, and there was nobody in the booth to ask.\"", "gives": ["s_ines_leo", "s_ines_kerb"]}},
-   "joey": {"ask": {"text": "\"The kid in the booth? He took my message about the flat. He can't have passed it on, because Rosa had no idea.\"", "gives": ["s_ines_call"]}, "pin": {"text": "\"I spoke to him on the phone at five to three. When I got there at twenty past, he wasn't in the booth.\"", "gives": ["s_ines_call"]}},
-   "s_joey_late": {"ask": {"text": "\"That's not true. I told him myself.\"", "gives": ["s_ines_call"]}}
-  }, "breaks": {}},
-"abrams": {"patience": 5, "back": 3, "look": "Packing for Key West. Happy to talk if you hold this.",
-  "misc": {"topic": "\"I look at the light, not the people.\"", "person": "\"I only know them if they paid for a print.\"", "evidence": "\"Nicely lit. No idea.\"", "statement": "\"I'll take their word for it.\"", "pin": "\"It'd be on the film if I saw it.\"", "stand": "\"It's on the film.\"", "bad": "\"I've got a bus to catch.\""},
-  "silence": {"text": "\"You'll want both ends of that arch,\" he says. \"The mirror behind the bar picks up more than you'd think.\"", "gives": ["s_abrams_roll"]},
-  "answers": {
-   "t_robbery": {"ask": {"text": "\"I missed it. I was looking through the viewfinder. But the camera might not have.\"", "gives": ["s_abrams_roll"]}, "pin": {"text": "\"The arch. Only the arch.\"", "gives": []}},
-   "t_time": {"ask": {"text": "\"Shooting the arch. The window's on one side, the bar on the other.\"", "gives": ["s_abrams_roll"]}, "pin": {"text": "\"Under the arch, on that roll there.\"", "gives": ["s_abrams_roll"]}},
-   "e_film": {"ask": {"text": "\"Shot it, developed it, slept next to it. It needs enlarging, and your lab has better gear than I do.\"", "gives": ["s_abrams_roll"]}},
-   "t_robber": {"ask": {"text": "\"If he was at the window, he's on that roll.\"", "gives": []}}
-  }, "breaks": {}},
-"leo": {"patience": 4, "back": 3, "lawyer": true, "look": "Small, friendly, too friendly. He stands so you can't see past him.",
-  "misc": {"topic": "\"Wouldn't know anything about that.\"", "person": "\"Don't think I know them.\"", "evidence": "\"Never seen it.\"", "statement": "\"People get mixed up.\"", "pin": "\"Hard to say.\"", "stand": "\"That's just how it was.\"", "bad": "\"I don't follow you.\" The smile gets wider. \"Should I be calling somebody?\""},
-  "silence": {"text": "The smile lasts about ten seconds. \"I never touched that payroll,\" he says. You hadn't mentioned a payroll.", "gives": ["s_leo_slip"]},
-  "answers": {
-   "t_robbery": {"ask": [{"when": {"has": ["s_leo_bar"]}, "text": "\"I heard Rosa yell and a lot of people running. I finished my drink. I'm barred. I thought they'd come for me.\"", "gives": []},
-      {"text": "\"What robbery?\" He's a bad actor. \"I was here all afternoon. Watching the ball game.\"", "gives": ["s_leo_room"]}], "pin": {"text": "\"Nothing. I was here.\"", "gives": ["s_leo_room"]}},
-   "t_time": {"ask": [{"when": {"has": ["s_leo_bar"]}, "text": "\"In the bar until about twenty past. Then I came out and the car was gone.\"", "gives": ["s_leo_gone"]},
-      {"when": {"shown": ["e_carbon", "l_tag"]}, "text": "\"I dropped the car off for Dana and took the bus home. That's all.\"", "gives": ["s_leo_parked"]},
-      {"text": "\"Right here. Watching the ball game.\"", "gives": ["s_leo_room"]}], "pin": [{"when": {"has": ["s_leo_bar"]}, "text": "\"On a stool, looking at a soda.\"", "gives": []}, {"text": "\"Here. In that chair.\"", "gives": ["s_leo_room"]}]},
-   "t_sedan": {"ask": [{"when": {"has": ["s_leo_bar"]}, "text": "\"Gone. I came out at twenty past and it was gone, and nobody in the booth. I took the bus. My cap was on the back seat.\"", "gives": ["s_leo_gone"]},
-      {"when": {"shown": ["e_carbon", "l_tag"]}, "text": "\"I parked it for Dana. He was picking it up himself.\"", "gives": ["s_leo_parked"]},
-      {"text": "\"Lots of blue sedans.\"", "gives": []}], "pin": [{"when": {"has": ["s_leo_bar"]}, "text": "\"The booth had them. I never got them back. Look.\" He digs in his jacket and holds out a claim stub.", "gives": ["e_stub", "s_leo_gone"]},
-      {"when": {"shown": ["e_carbon", "l_tag"]}, "text": "\"The valet, then Dana, I guess.\"", "gives": ["s_leo_parked"]},
-      {"text": "\"Dana's? I haven't been in that thing in weeks.\"", "gives": ["s_leo_car"]}]},
-   "t_keys": {"ask": [{"when": {"has": ["s_leo_bar", "s_leo_parked"]}, "text": "\"They give you a stub.\" He feels in his jacket and finds it. He looks as surprised as you are.", "gives": ["e_stub"]}, {"text": "\"I take the bus.\"", "gives": []}],
-      "pin": [{"when": {"has": ["s_leo_bar", "s_leo_parked"]}, "text": "\"You hand in your stub. I never did.\" He puts it on the table.", "gives": ["e_stub"]}, {"text": "\"How would I know?\"", "gives": []}]},
-   "t_cap": {"ask": [{"when": {"has": ["s_leo_bar", "s_leo_parked"]}, "text": "\"Mine was in the car. On the back seat.\"", "gives": ["s_leo_gone"]}, {"text": "\"I handed mine in when they let me go.\"", "gives": []}], "pin": {"text": "\"It's around somewhere.\"", "gives": []}},
-   "t_ink": {"ask": {"text": "He holds up both hands. They're clean, and shaking.", "gives": []}, "pin": {"text": "Clean. \"I haven't written a ticket in two weeks.\"", "gives": []}},
-   "t_envelope": {"ask": {"text": "\"I carried it for three years and never opened it.\"", "gives": []}, "pin": {"text": "\"Three o'clock it goes. It should have been gone.\"", "gives": []}},
-   "t_courier": {"ask": {"text": "\"Three o'clock sharp. By ten past, the envelope's gone. Everyone at Gulfway knows that.\"", "gives": []}, "pin": {"text": "\"It was late? It's never late.\"", "gives": []}},
-   "e_carbon": {"ask": {"text": "\"Sure, I parked it, as a favor. Dana was picking it up himself. Ask him where he took it.\"", "gives": ["s_leo_parked"]}},
-   "l_tag": {"ask": {"text": "\"Sure, I parked it, as a favor. Dana was picking it up himself.\"", "gives": ["s_leo_parked"]}},
-   "e_cap": {"ask": {"text": "He goes gray. \"That was in the car.\" Then he hears himself. \"I mean, I lost it.\"", "gives": []}},
-   "s_dana_loan": {"ask": {"text": "\"He told you?\" The smile goes. \"Okay. I had the car. I was in the hotel bar. I'm barred, and I'm not supposed to drive.\"", "gives": ["s_leo_bar"]}},
-   "dana": {"ask": {"text": "\"Good guy. Works too hard.\"", "gives": []}, "pin": {"text": "\"Been a while.\"", "gives": []}},
-   "ines": {"ask": {"text": "\"She's got my old route. She's all right.\"", "gives": []}, "pin": {"text": "\"Couple of weeks.\"", "gives": []}},
-   "joey": {"ask": [{"when": {"has": ["s_leo_bar", "s_leo_gone"]}, "text": "\"The valet? He took the keys off me. When I came back out he wasn't there.\"", "gives": []}, {"text": "\"Who?\"", "gives": []}]}
-  }, "breaks": {
-   "s_leo_slip": {"cards": ["e_carbon", "l_tag", "s_walter_leo", "s_ines_leo", "s_otis_leo"], "text": "\"I heard them shouting about it. I was in the hotel bar. I'm barred, so I kept quiet.\"", "gives": ["s_leo_bar"]},
-   "s_leo_room": {"cards": ["s_otis_leo", "e_carbon", "l_tag", "s_ines_leo", "s_ines_kerb", "s_walter_leo", "l_bar", "s_dana_loan", "s_joey_cap"], "text": "The smile goes. \"Okay. I was in the hotel bar. I'm barred, and I'm not supposed to drive. I heard them shouting about the payroll and I got scared.\"", "gives": ["s_leo_bar"]},
-   "s_leo_car": {"cards": ["s_otis_leo", "e_carbon", "l_tag", "s_dana_loan", "s_ines_kerb", "s_joey_cap"], "text": "The smile goes. \"Dana lent it to me. I parked it and sat in the bar. When I came out it was gone. I still have the stub.\" He puts it on the table.", "gives": ["s_leo_bar", "s_leo_gone", "e_stub"]},
-   "s_leo_parked": {"cards": ["s_dana_loan", "e_letter", "r_dana", "s_walter_leo", "l_bar", "s_ines_kerb", "s_ines_leo", "s_dana_labor"], "text": "\"Okay, that's not how it was. I was in the bar. When I came out, the car was gone.\"", "gives": ["s_leo_bar", "s_leo_gone"]}}}
-},
-"requests": {
-"lab": {"none": "The lab has nothing useful to say about it.", "cards": {"e_smudge": {"gives": ["l_smudge"]}, "e_tag": {"gives": ["l_tag", "leo"]}, "e_cap": {"gives": ["l_cap"]}, "e_film": {"gives": ["l_window", "l_bar"], "wait": 2}, "e_pad": {"gives": []}, "o_mat": {"gives": []}}},
-"records": {"none": "Records has nothing that helps.", "cards": {"t_sedan": {"gives": ["r_sedan", "dana", "p_reed", "p_lot"]}, "dana": {"gives": ["r_dana", "p_reed"]}, "leo": {"gives": ["r_leo", "p_marsh"]}, "joey": {"gives": ["r_joey"]}, "t_courier": {"gives": ["r_gulfway", "leo", "ines", "p_gulfway"]}, "ines": {"gives": ["p_gulfway"]}, "abrams": {"gives": ["p_studio"]}, "e_timecard": {"gives": ["p_cannery"]}, "s_dana_work": {"gives": ["p_cannery"]}}}
-},
-"warrants": {
-"p_lobby": {"name": "The lobby and the back offices", "needs": 2, "grounds": ["s_rosa_joey", "s_walter_bell", "e_smudge"], "refused_by": [], "text": "You search the front desk and the offices behind it. Nothing but paperwork and a box of lost umbrellas.", "gives": []},
-"p_dock": {"name": "The loading dock", "needs": 2, "grounds": ["e_cap", "s_pruitt_jacket", "s_pruitt_reed", "o_alley"], "refused_by": [], "text": "You search the dock and the storeroom behind it. No money.", "gives": []},
-"p_gulfway": {"name": "Gulfway Couriers", "needs": 2, "grounds": ["e_cap", "s_rosa_gulfway", "l_smudge", "s_ines_late", "r_gulfway"], "refused_by": [], "text": "You search the lockers at Gulfway. No money, and a dispatcher who won't forget it.", "gives": []},
-"p_reed": {"name": "Dana Reed's apartment", "needs": 2, "grounds": ["s_otis_reed", "s_pruitt_reed", "r_sedan", "s_walter_grudge", "s_marge_gap", "s_dana_nobody"], "refused_by": ["r_dana", "e_letter"], "text": "You search Reed's apartment. No money. A drawer of unpaid bills, and a wage claim with a county stamp on it.", "gives": ["e_letter"]},
-"p_marsh": {"name": "Leo Marsh's motel room", "needs": 2, "grounds": ["e_carbon", "l_tag", "e_cap", "s_ines_cap", "s_ines_leo", "s_dana_loan", "s_joey_cap", "s_joey_stub", "s_rosa_gulfway", "r_leo"], "refused_by": [], "text": "You search Marsh's room. No money. In his jacket there's a valet claim stub.", "gives": ["e_stub"]},
-"p_drive": {"name": "The front drive", "needs": 2, "grounds": ["e_stub", "e_spike", "s_walter_bell", "s_ines_call", "e_pad", "s_pruitt_jacket", "o_joey", "s_joey_none", "s_otis_lost", "s_ines_kerb", "r_joey", "s_joey_break"], "refused_by": [], "text": "You have the booth locker opened. Inside a folded red jacket is an envelope marked GULFWAY.", "gives": ["e_envelope"]}
-},
-"board": {
-"window": {"name": "What puts them at the window?", "size": 4, "empty": "Nothing here puts anyone at that window. What do I tell the jury?", "weak": "I can feel you reaching on the window. What else is there?"},
-"car": {"name": "How did they come to be in the sedan?", "size": 3, "empty": "How did they get hold of that car?", "weak": "I still don't see how they got the car."},
-"others": {"name": "Why couldn't it have been someone else?", "size": 4, "empty": "", "weak": ""}
-},
-"support": {
-"dana": {"window": {"s_otis_reed": 1, "s_pruitt_reed": 1, "s_walter_grudge": 1, "s_marge_gap": 1}, "car": {"r_sedan": 2, "s_dana_nobody": 1, "s_otis_reed": 1, "s_pruitt_reed": 1}},
-"leo": {"window": {"e_cap": 2, "s_ines_leo": 1, "s_ines_cap": 1, "s_rosa_gulfway": 1, "l_smudge": 1, "r_leo": 1, "s_leo_room": 1, "s_leo_slip": 1, "r_gulfway": 1, "s_leo_bar": 1}, "car": {"e_carbon": 2, "l_tag": 2, "s_dana_loan": 2, "s_joey_cap": 1, "s_joey_stub": 1, "s_leo_car": 1, "s_leo_parked": 1}},
-"joey": {"window": {"e_envelope": 4, "o_joey": 2, "l_smudge": 1, "s_ines_call": 2, "e_pad": 2, "s_walter_bell": 2, "s_pruitt_jacket": 2, "s_rosa_stoop": 1, "l_window": 1, "r_joey": 1, "s_rosa_robber": 1, "s_rosa_joey": 1, "s_joey_booth": 1, "s_joey_break": 1, "s_joey_late": 1, "s_joey_call": 2, "l_cap": 1}, "car": {"e_stub": 2, "e_spike": 2, "s_otis_lost": 2, "s_ines_kerb": 1, "o_seat": 1, "s_joey_none": 2, "s_joey_stub": 1, "s_joey_lost": 1, "o_mat": 1, "o_alley": 1, "e_carbon": 1, "s_leo_gone": 1, "s_walter_bell": 1}}
-},
-"clears": {
-"dana": {"e_letter": 2, "r_dana": 2, "s_dana_loan": 2, "s_dana_labor": 1, "e_carbon": 1, "l_tag": 1, "s_otis_face": 1, "s_pruitt_sun": 1, "s_joey_cap": 1, "e_timecard": 1},
-"leo": {"e_stub": 2, "l_bar": 2, "s_ines_kerb": 2, "s_walter_leo": 2, "e_spike": 1, "o_leo": 1, "o_seat": 1, "r_leo": 1, "s_rosa_stoop": 1, "l_window": 1, "l_cap": 1, "s_leo_bar": 1, "s_leo_gone": 1, "s_otis_leo": 1}
-},
-"raises": {"dana": ["s_otis_reed", "s_pruitt_reed", "r_sedan", "s_walter_grudge"], "leo": ["e_carbon", "l_tag", "s_ines_leo", "e_cap", "s_dana_loan"]},
-"other_question": {"dana": "Dana Reed's name is all over your file. How do you know it wasn't him?", "leo": "Leo Marsh was tied to that car the same afternoon. How do you know it wasn't him?"},
-"who_question": {"leo": "He leaves his getaway car with a valet, robs the place, then waits for the valet to bring it back? Walk me through that.", "dana": "He robs the one hotel where everyone knows his face and his car. Why?", "joey": "He's one of the hotel's own people. Why didn't anyone at that window recognize him?"},
-"who_answers": {"leo": [], "dana": [], "joey": ["s_rosa_robber", "t_ink", "l_window", "s_rosa_stoop"]},
-"doubts": {
-"s_otis_reed": {"text": "Your doorman says it was Reed. Did he see a face, or a car?", "until": ["s_otis_face"], "after": "Your own notes say the doorman never saw a face. The defense will read them out."},
-"s_pruitt_reed": {"text": "The dock hand was looking down that alley at three in the afternoon. What could he see?", "until": ["s_pruitt_sun"], "after": "Your dock hand admits the sun was in his eyes. I can't use him to name anyone."},
-"s_marge_gap": {"text": "So Reed left work. Where did he go?", "until": ["e_letter", "r_dana"], "after": "The labor office stamped Reed's claim at 3:05. That hurts this theory badly."},
-"s_joey_stub": {"text": "The valet says he took a stub. Did anyone look for it?", "until": ["e_spike", "e_stub"], "after": "The valet says he took a stub, and your own file says he didn't. Which is it?"},
-"e_cap": {"text": "A cap with initials in it tells me who owned the cap. Who was wearing it?", "until": ["l_cap", "s_leo_gone"], "after": "Marsh says the cap was in the car, and someone else's hair is in it."},
-"s_rosa_gulfway": {"text": "He called it the Gulfway envelope. Who besides a courier would call it that?", "until": ["s_ines_printed"], "after": "The name is printed on the envelope. Anyone could have said it."},
-"l_smudge": {"text": "Carbon ink. Who in this case works with carbon paper?", "until": ["o_joey"], "after": ""},
-"s_ines_leo": {"text": "She saw Marsh at the hotel. When, exactly, and where?", "until": ["s_ines_kerb"], "after": "She saw Marsh out front ten minutes after the robbery, still looking for his car."},
-"s_leo_room": {"text": "Marsh lied to you. People lie for all sorts of reasons. What was his?", "until": ["s_leo_bar"], "after": "He's told you why he lied. A jury may believe him."}
-},
-"debrief": {
-"truth": "Joey Pardo owed a dog track $3,100. At five to three on Tuesday he took a phone message in the valet booth: the Gulfway courier had a flat tire and wouldn't collect the payroll until twenty past. He told nobody.\n\nLeo Marsh had left Dana Reed's sedan with him at 2:40 and gone to sit in the bar. Joey took off his red jacket, put on the cap from the back seat, and whispered at the window so that Rosa wouldn't know his voice. He left the sedan two blocks away, dropped the cap in the dumpster and walked back up the alley. He was in the booth again before half past three.\n\nHe forgot that Leo still had the claim stub.",
-"leo": {"title": "The wrong man", "text": "Leo Marsh spends eleven days in jail. Then his lawyer puts a valet claim stub on the table. If he collected the car, why does he still have it?"},
-"dana": {"title": "The wrong man", "text": "Dana Reed's lawyer asks for one document: a wage claim, handed in across town and stamped at 3:05. The charge is dropped the same day."},
-"other": {"title": "The wrong person", "text": "The file never tied this person to the window, and the judge says so before lunch. The charge is dropped."},
-"none": {"title": "No arrest", "text": "Thursday evening comes and nobody is charged. The hotel's insurers pay the staff. The file goes in a drawer."}
-},
-"key_cards": [["s_rosa_stoop", "l_window"], ["t_ink", "o_joey"], ["s_walter_bell"], ["s_ines_call", "e_pad", "s_joey_call"], ["s_pruitt_jacket"], ["e_stub", "e_spike"], ["s_otis_lost"], ["l_bar", "s_walter_leo"], ["s_ines_kerb"], ["r_dana", "e_letter"], ["e_envelope"]]
+ "title": "The Blue Marlin Payroll",
+ "briefing": "At 3:10 this afternoon a man leaned in at the cashier's window of the Blue Marlin Hotel, said he had a gun, and left with $18,400 in payroll. A blue sedan tore away from the front drive moments later.\n\nYou have six shifts, until Thursday evening, to decide who did it.",
+ "shifts": [
+  "Tuesday evening",
+  "Wednesday morning",
+  "Wednesday afternoon",
+  "Wednesday evening",
+  "Thursday morning",
+  "Thursday afternoon"
+ ],
+ "start_cards": [
+  "t_robbery",
+  "t_time",
+  "t_robber",
+  "t_envelope"
+ ],
+ "start_places": [
+  "p_lobby",
+  "p_drive",
+  "p_dock"
+ ],
+ "suspects": [
+  "dana",
+  "leo",
+  "joey"
+ ],
+ "cards": {
+  "t_robbery": {
+   "kind": "topic",
+   "title": "The robbery",
+   "text": "A man took the hotel payroll at the cashier's window.",
+   "ask": "Tell me what happened.",
+   "pin": "What did you see with your own eyes?"
+  },
+  "t_time": {
+   "kind": "topic",
+   "title": "Tuesday, 3:10",
+   "text": "The minute it happened.",
+   "ask": "Tell me about your afternoon.",
+   "pin": "Where were you at ten past three? Exactly."
+  },
+  "t_robber": {
+   "kind": "topic",
+   "title": "The man at the window",
+   "text": "Nobody has named him yet.",
+   "ask": "Tell me about the man at the window.",
+   "pin": "What part of him did you get a good look at?"
+  },
+  "t_envelope": {
+   "kind": "topic",
+   "title": "The payroll envelope",
+   "text": "$18,400 in cash. It goes out every Tuesday.",
+   "ask": "Tell me about the envelope.",
+   "pin": "Who knew it would be there at ten past three?"
+  },
+  "t_sedan": {
+   "kind": "topic",
+   "title": "The blue sedan",
+   "text": "It left the front drive straight after the robbery.",
+   "ask": "Tell me about the blue sedan.",
+   "pin": "Who had the keys to it on Tuesday?"
+  },
+  "t_cap": {
+   "kind": "topic",
+   "title": "A blue cap",
+   "text": "The robber wore one, pulled low.",
+   "ask": "Tell me about a blue cap.",
+   "pin": "When did you last see it, and who had it?"
+  },
+  "t_keys": {
+   "kind": "topic",
+   "title": "Valet parking",
+   "text": "The hotel parks its guests' cars. The keys stay at the booth.",
+   "ask": "How does the valet parking work?",
+   "pin": "What has to happen before a car goes back to someone?"
+  },
+  "t_courier": {
+   "kind": "topic",
+   "title": "The Gulfway pickup",
+   "text": "Gulfway Couriers collects the payroll every Tuesday at three.",
+   "ask": "Tell me about the Tuesday pickup.",
+   "pin": "Who knew the pickup was running late?"
+  },
+  "t_ink": {
+   "kind": "topic",
+   "title": "Blue fingers",
+   "text": "The robber had blue on his fingertips.",
+   "ask": "Tell me about blue stains on the fingers.",
+   "pin": "Show me your hands. Where does that come from?"
+  },
+  "t_bell": {
+   "kind": "topic",
+   "title": "The valet bell",
+   "text": "A push button on the front desk, wired to the valet booth outside.",
+   "ask": "Tell me about the valet bell.",
+   "pin": "Did anyone answer it around ten past three?"
+  },
+  "rosa": {
+   "kind": "person",
+   "title": "Rosa Delgado",
+   "text": "Cashier at the Blue Marlin."
+  },
+  "walter": {
+   "kind": "person",
+   "title": "Walter Nims",
+   "text": "Desk clerk at the Blue Marlin."
+  },
+  "otis": {
+   "kind": "person",
+   "title": "Otis Greene",
+   "text": "Doorman at the Blue Marlin."
+  },
+  "joey": {
+   "kind": "person",
+   "title": "Joey Pardo",
+   "text": "Valet at the Blue Marlin."
+  },
+  "pruitt": {
+   "kind": "person",
+   "title": "Hal Pruitt",
+   "text": "Dock hand at the Blue Marlin."
+  },
+  "dana": {
+   "kind": "person",
+   "title": "Dana Reed",
+   "text": "Used to work at the Blue Marlin."
+  },
+  "marge": {
+   "kind": "person",
+   "title": "Marge Tully",
+   "text": "Runs the floor at Tully's Cannery."
+  },
+  "ines": {
+   "kind": "person",
+   "title": "Ines Calder",
+   "text": "The courier on the Blue Marlin route."
+  },
+  "abrams": {
+   "kind": "person",
+   "title": "Sol Abrams",
+   "text": "Photographed Tuesday's banquet at the hotel."
+  },
+  "leo": {
+   "kind": "person",
+   "title": "Leo Marsh",
+   "text": "Used to drive for Gulfway Couriers."
+  },
+  "e_smudge": {
+   "kind": "evidence",
+   "title": "Smudge from the counter",
+   "text": "Blue, greasy, on the marble where the robber leaned."
+  },
+  "e_tag": {
+   "kind": "evidence",
+   "title": "Torn valet tag",
+   "text": "Number 114. Found wet by the kerb where the sedan stood. There was writing on it."
+  },
+  "e_carbon": {
+   "kind": "evidence",
+   "title": "Valet book, ticket 114",
+   "text": "Blue sedan, in at 2:40. Signed L. Marsh. Nothing is written in the space for when it went out."
+  },
+  "e_spike": {
+   "kind": "evidence",
+   "title": "The stub spike",
+   "text": "Tuesday's used claim stubs, in order: 111, 112, 113, 115, 116."
+  },
+  "e_pad": {
+   "kind": "evidence",
+   "title": "Booth message pad",
+   "text": "The top sheet is gone. Pencil it over and you can read: \"Gulfway late, flat tire, 3:20.\""
+  },
+  "e_cap": {
+   "kind": "evidence",
+   "title": "Gulfway cap",
+   "text": "Blue, dry, lying on top of the lunch waste. \"L.M.\" is inked inside the band."
+  },
+  "e_film": {
+   "kind": "evidence",
+   "title": "Banquet negatives",
+   "text": "One roll, marked 3:00 to 3:15. Too small to make out by eye."
+  },
+  "e_timecard": {
+   "kind": "evidence",
+   "title": "Dana Reed's timecard",
+   "text": "Tuesday. In 12:00, out 8:00."
+  },
+  "e_letter": {
+   "kind": "evidence",
+   "title": "Stamped wage claim",
+   "text": "Dana Reed against the Blue Marlin Hotel. County labor office stamp: received in person, Tuesday, 3:05 PM."
+  },
+  "e_stub": {
+   "kind": "evidence",
+   "title": "Claim stub 114",
+   "text": "The guest's half of the ticket. Leo Marsh still had it."
+  },
+  "e_envelope": {
+   "kind": "evidence",
+   "title": "The payroll",
+   "text": "The Gulfway envelope and $17,900, inside a red jacket in the valet booth locker."
+  },
+  "o_seat": {
+   "kind": "evidence",
+   "title": "The sedan's front seat",
+   "text": "The driver's seat is pushed back to the last notch."
+  },
+  "o_mat": {
+   "kind": "evidence",
+   "title": "Keys under the mat",
+   "text": "The sedan's keys, wiped clean. A scrap of string where the tag was tied."
+  },
+  "o_alley": {
+   "kind": "evidence",
+   "title": "The alley",
+   "text": "It runs from the theater lot, past the dock, to the front drive. You walked it in three minutes."
+  },
+  "o_leo": {
+   "kind": "evidence",
+   "title": "Leo Marsh, in person",
+   "text": "About five foot five. His jacket sleeves are turned up twice."
+  },
+  "o_joey": {
+   "kind": "evidence",
+   "title": "Joey's hands",
+   "text": "Blue at the fingertips, from the carbon paper in the ticket book."
+  },
+  "l_smudge": {
+   "kind": "evidence",
+   "title": "Lab: the smudge",
+   "text": "Ink from carbon paper, the sort used in duplicate forms. No usable print."
+  },
+  "l_tag": {
+   "kind": "evidence",
+   "title": "Lab: the torn tag",
+   "text": "The writing comes up under the lamp: \"L. Marsh, blue sedan, 2:40.\""
+  },
+  "l_cap": {
+   "kind": "evidence",
+   "title": "Lab: the cap",
+   "text": "Two people's hair in it. One short and black, on the band. One long and fair, on top."
+  },
+  "l_window": {
+   "kind": "evidence",
+   "title": "Frame 22",
+   "text": "A man in a blue cap at the cashier's window, back to the camera. His head is level with the top of the brass grille, six feet from the floor."
+  },
+  "l_bar": {
+   "kind": "evidence",
+   "title": "Frame 23, the bar mirror",
+   "text": "Seconds after frame 22. The mirror shows a small man alone at the bar, no hat, and the bar clock at 3:11."
+  },
+  "r_sedan": {
+   "kind": "evidence",
+   "title": "Records: the sedan",
+   "text": "Registered to Dana Reed. Patrol found it at 5:30 on Tuesday in the lot behind the Colony Theater, two blocks from the hotel."
+  },
+  "r_dana": {
+   "kind": "evidence",
+   "title": "Records: Dana Reed",
+   "text": "No arrests. The county labor office took a wage claim from him in person on Tuesday, stamped 3:05 PM."
+  },
+  "r_leo": {
+   "kind": "evidence",
+   "title": "Records: Leo Marsh",
+   "text": "Five foot five, black hair. License suspended in March. Let go by Gulfway two weeks ago. Barred from the Blue Marlin after an argument over a short envelope."
+  },
+  "r_joey": {
+   "kind": "evidence",
+   "title": "Records: Joseph Pardo",
+   "text": "Six foot two, fair hair. Two weeks at the hotel. A dog track is suing him over $3,100."
+  },
+  "r_gulfway": {
+   "kind": "evidence",
+   "title": "Records: Gulfway",
+   "text": "The hotel route: Leo Marsh until two weeks ago, then Ines Calder."
+  },
+  "s_rosa_robber": {
+   "kind": "statement",
+   "by": "rosa",
+   "title": "Rosa on the robber",
+   "text": "\"Cap down low. He whispered the whole time. Who whispers in a robbery?\""
+  },
+  "s_rosa_stoop": {
+   "kind": "statement",
+   "by": "rosa",
+   "title": "Rosa on his height",
+   "text": "\"He had to stoop to see under the grille. People don't, usually.\""
+  },
+  "s_rosa_gulfway": {
+   "kind": "statement",
+   "by": "rosa",
+   "title": "Rosa on what he said",
+   "text": "\"He asked for the Gulfway envelope. That's what the couriers call it.\""
+  },
+  "s_rosa_joey": {
+   "kind": "statement",
+   "by": "rosa",
+   "title": "Rosa on the valet",
+   "text": "\"Joey gets his coffee by my window. He's there most Tuesdays when the courier comes.\""
+  },
+  "s_walter_threat": {
+   "kind": "statement",
+   "by": "walter",
+   "title": "Walter on the robbery",
+   "text": "\"I saw her pass the envelope over. She'd gone white. He went out by the front.\""
+  },
+  "s_walter_bell": {
+   "kind": "statement",
+   "by": "walter",
+   "title": "Walter on the valet bell",
+   "text": "\"A guest wanted his car. I rang the booth from ten past three until nearly half past. Nobody came.\""
+  },
+  "s_walter_grudge": {
+   "kind": "statement",
+   "by": "walter",
+   "title": "Walter on Dana Reed",
+   "text": "\"Reed told the manager he'd get his money one way or another.\""
+  },
+  "s_walter_leo": {
+   "kind": "statement",
+   "by": "walter",
+   "title": "Walter on Leo Marsh",
+   "text": "\"He's barred, but he was in the bar from about a quarter to three. I let it go.\""
+  },
+  "s_otis_reed": {
+   "kind": "statement",
+   "by": "otis",
+   "title": "Otis on the driver",
+   "text": "\"That was Dana Reed, driving off in that blue sedan.\""
+  },
+  "s_otis_face": {
+   "kind": "statement",
+   "by": "otis",
+   "title": "Otis, asked again",
+   "text": "\"It's Reed's car. I saw a blue cap and the back of a head. No, I didn't see a face.\""
+  },
+  "s_otis_lost": {
+   "kind": "statement",
+   "by": "otis",
+   "title": "Otis on lost stubs",
+   "text": "\"No stub, no car, unless they sign the book in front of me. Nobody signed on Tuesday.\""
+  },
+  "s_otis_leo": {
+   "kind": "statement",
+   "by": "otis",
+   "title": "Otis on Leo Marsh",
+   "text": "\"He came out a while after, looking lost. Asked me where his car was.\""
+  },
+  "s_pruitt_reed": {
+   "kind": "statement",
+   "by": "pruitt",
+   "title": "Hal on the driver",
+   "text": "\"Reed. Came past me in his blue car like the devil was behind him.\""
+  },
+  "s_pruitt_sun": {
+   "kind": "statement",
+   "by": "pruitt",
+   "title": "Hal, asked again",
+   "text": "\"Sun's right in your eyes that time of day. I saw the car. I figured it was Reed.\""
+  },
+  "s_pruitt_jacket": {
+   "kind": "statement",
+   "by": "pruitt",
+   "title": "Hal on the alley",
+   "text": "\"Few minutes after, a tall kid came back up the alley on foot with a red jacket over his arm. Hotel staff, I guess.\""
+  },
+  "s_joey_cap": {
+   "kind": "statement",
+   "by": "joey",
+   "title": "Joey on the driver",
+   "text": "\"Same guy who dropped it off came back for it about three. Blue cap. Not Reed. Reed tips.\""
+  },
+  "s_joey_stub": {
+   "kind": "statement",
+   "by": "joey",
+   "title": "Joey on the stub",
+   "text": "\"He gave me his stub, I gave him the keys. That's how it works.\""
+  },
+  "s_joey_lost": {
+   "kind": "statement",
+   "by": "joey",
+   "title": "Joey on the missing stub",
+   "text": "\"He said he'd lost his stub. I felt bad for the guy, so I gave him the keys.\""
+  },
+  "s_joey_booth": {
+   "kind": "statement",
+   "by": "joey",
+   "title": "Joey on his afternoon",
+   "text": "\"I was in the booth all afternoon. Never left.\""
+  },
+  "s_joey_break": {
+   "kind": "statement",
+   "by": "joey",
+   "title": "Joey changes his afternoon",
+   "text": "\"Okay, I stepped out. Five minutes. I was in the men's room.\""
+  },
+  "s_joey_late": {
+   "kind": "statement",
+   "by": "joey",
+   "title": "Joey on the pickup",
+   "text": "\"The courier was late? First I've heard of it.\""
+  },
+  "s_joey_call": {
+   "kind": "statement",
+   "by": "joey",
+   "title": "Joey on the phone call",
+   "text": "\"Yeah, the courier called to say she was late. I forgot to pass it on.\""
+  },
+  "s_joey_none": {
+   "kind": "statement",
+   "by": "joey",
+   "title": "Joey runs out of answers",
+   "text": "\"Maybe nobody came for it. I don't know who had the keys. I want to stop now.\""
+  },
+  "s_dana_work": {
+   "kind": "statement",
+   "by": "dana",
+   "title": "Dana on his afternoon",
+   "text": "\"I was at work. Tully's Cannery, noon to eight. I never left the line.\""
+  },
+  "s_dana_nobody": {
+   "kind": "statement",
+   "by": "dana",
+   "title": "Dana on his car",
+   "text": "\"Nobody drives that car but me.\""
+  },
+  "s_dana_loan": {
+   "kind": "statement",
+   "by": "dana",
+   "title": "Dana lent the car",
+   "text": "\"I lent it to Leo Marsh at half past twelve. My lease says nobody else drives it. I could lose the car.\""
+  },
+  "s_dana_labor": {
+   "kind": "statement",
+   "by": "dana",
+   "title": "Dana on leaving work",
+   "text": "\"I went to the labor office to file on the hotel. Marge would fire me for walking off the line.\""
+  },
+  "s_marge_gap": {
+   "kind": "statement",
+   "by": "marge",
+   "title": "Marge on Dana's shift",
+   "text": "\"Reed was off the line from two until almost four. His station was empty. I counted.\""
+  },
+  "s_marge_cards": {
+   "kind": "statement",
+   "by": "marge",
+   "title": "Marge on timecards",
+   "text": "\"A card tells you when somebody came in and went home. It doesn't tell you where they were in between.\""
+  },
+  "s_ines_late": {
+   "kind": "statement",
+   "by": "ines",
+   "title": "Ines on the pickup",
+   "text": "\"I had a flat. I didn't get there until twenty past three. I called ahead to say so.\""
+  },
+  "s_ines_call": {
+   "kind": "statement",
+   "by": "ines",
+   "title": "Ines on her phone call",
+   "text": "\"The front desk was busy, so I got put through to the valet booth. The kid there said he'd pass it on.\""
+  },
+  "s_ines_leo": {
+   "kind": "statement",
+   "by": "ines",
+   "title": "Ines saw Leo",
+   "text": "\"I saw Leo Marsh at the Blue Marlin on Tuesday. I don't want to make trouble for him.\""
+  },
+  "s_ines_kerb": {
+   "kind": "statement",
+   "by": "ines",
+   "title": "Ines, asked again",
+   "text": "\"Twenty past three, on the front drive. He was looking for his car. There was nobody in the booth to ask.\""
+  },
+  "s_ines_cap": {
+   "kind": "statement",
+   "by": "ines",
+   "title": "Ines on the cap",
+   "text": "\"Leo never gave his cap back. He wrote his initials in it.\""
+  },
+  "s_ines_printed": {
+   "kind": "statement",
+   "by": "ines",
+   "title": "Ines on the envelope",
+   "text": "\"It says GULFWAY on it in letters an inch high. Anyone who's watched me collect it knows what it's called.\""
+  },
+  "s_abrams_roll": {
+   "kind": "statement",
+   "by": "abrams",
+   "title": "Abrams on his film",
+   "text": "\"I was shooting the arch. The cashier's window is on one side of it, the bar on the other. I developed the roll myself.\""
+  },
+  "s_leo_room": {
+   "kind": "statement",
+   "by": "leo",
+   "title": "Leo on his afternoon",
+   "text": "\"I was here all afternoon, watching the ball game.\""
+  },
+  "s_leo_car": {
+   "kind": "statement",
+   "by": "leo",
+   "title": "Leo on the sedan",
+   "text": "\"Dana's car? I haven't been in that thing in weeks.\""
+  },
+  "s_leo_parked": {
+   "kind": "statement",
+   "by": "leo",
+   "title": "Leo blames Dana",
+   "text": "\"Sure, I parked it, as a favor. Dana was picking it up himself. Ask him where he took it.\""
+  },
+  "s_leo_bar": {
+   "kind": "statement",
+   "by": "leo",
+   "title": "Leo admits he was there",
+   "text": "\"I was in the hotel bar. I'm barred from the place, and I'm not supposed to drive. I heard the shouting about the payroll and got scared.\""
+  },
+  "s_leo_slip": {
+   "kind": "statement",
+   "by": "leo",
+   "title": "Leo says too much",
+   "text": "\"I never touched that payroll.\" You hadn't mentioned a payroll."
+  },
+  "s_leo_gone": {
+   "kind": "statement",
+   "by": "leo",
+   "title": "Leo on the missing car",
+   "text": "\"I came out about twenty past three and the car was gone. My cap was on the back seat.\""
+  },
+  "n_coffee_cup": {
+   "kind": "evidence",
+   "title": "Coffee cup, half full",
+   "text": "Cold, with milk. It was sitting beside the cashier's window."
+  },
+  "n_ashtray": {
+   "kind": "evidence",
+   "title": "Ashtray, full",
+   "text": "Four brands of cigarette, two shades of lipstick."
+  },
+  "n_banquet_card": {
+   "kind": "evidence",
+   "title": "Banquet place card",
+   "text": "\"Table 6.\" It has a shoe print across it."
+  },
+  "n_potted_palm": {
+   "kind": "evidence",
+   "title": "Potted palm, tipped over",
+   "text": "Soil on the terrazzo. The guests left in a hurry."
+  },
+  "n_wall_clock": {
+   "kind": "evidence",
+   "title": "Clock over the bar",
+   "text": "It agrees with your watch."
+  },
+  "n_tire_marks": {
+   "kind": "evidence",
+   "title": "Tire marks",
+   "text": "Two dark curves from the kerb toward the alley."
+  },
+  "n_cigarette_end": {
+   "kind": "evidence",
+   "title": "Cigarette end",
+   "text": "Filter tip, wet through."
+  },
+  "n_racing_form": {
+   "kind": "evidence",
+   "title": "Dog track program",
+   "text": "Last Friday's races, folded small. Pencil marks beside two of the dogs."
+  },
+  "n_fish_crates": {
+   "kind": "evidence",
+   "title": "Stack of fish crates",
+   "text": "Still packed in ice. Delivered at half past two, says the docket."
+  },
+  "n_broken_bottle": {
+   "kind": "evidence",
+   "title": "Broken bottle",
+   "text": "Brown glass with dust in it. It has been here a while."
+  },
+  "n_work_glove": {
+   "kind": "evidence",
+   "title": "Work glove, left hand",
+   "text": "Canvas, stiff with salt."
+  },
+  "n_key_hook": {
+   "kind": "evidence",
+   "title": "Empty hook by the door",
+   "text": "There's a clean patch on the paint where keys usually hang."
+  },
+  "n_shift_calendar": {
+   "kind": "evidence",
+   "title": "Calendar",
+   "text": "Every cannery shift is marked. Tuesday says noon to eight."
+  },
+  "n_bill_stack": {
+   "kind": "evidence",
+   "title": "Stack of bills",
+   "text": "Rent, electric, a car payment. Two are second notices."
+  },
+  "n_time_clock": {
+   "kind": "evidence",
+   "title": "Time clock",
+   "text": "It punches in and out. Nothing else."
+  },
+  "n_rubber_apron": {
+   "kind": "evidence",
+   "title": "Rubber apron, station six",
+   "text": "Hung up dry."
+  },
+  "n_cap_hooks": {
+   "kind": "evidence",
+   "title": "Row of blue caps",
+   "text": "A dozen, all alike. One hook is bare."
+  },
+  "n_carbon_sheets": {
+   "kind": "evidence",
+   "title": "Carbon sheets",
+   "text": "Dispatch slips in duplicate. They come off blue on your fingers."
+  },
+  "n_flat_tire": {
+   "kind": "evidence",
+   "title": "Flat tire",
+   "text": "A roofing nail through the tread."
+  },
+  "n_wet_prints": {
+   "kind": "evidence",
+   "title": "Wet prints on a line",
+   "text": "Bridesmaids, from another job."
+  },
+  "n_packed_suitcase": {
+   "kind": "evidence",
+   "title": "Suitcase, packed",
+   "text": "Shirts, sandals and a bus ticket to Key West."
+  },
+  "n_bus_transfer": {
+   "kind": "evidence",
+   "title": "Bus transfer in the wastebasket",
+   "text": "Punched Tuesday, 3:40, at the stop outside the Blue Marlin."
+  },
+  "n_job_ads": {
+   "kind": "evidence",
+   "title": "Newspaper, open at the job ads",
+   "text": "Three delivery jobs circled. \"License required\" is underlined twice."
+  },
+  "n_tv_stand": {
+   "kind": "evidence",
+   "title": "Television stand, empty",
+   "text": "A clean square in the dust. The clerk says the set was sold in September."
+  },
+  "n_gulfway_jacket": {
+   "kind": "evidence",
+   "title": "Blue work jacket",
+   "text": "A paler patch on the chest where a name was sewn."
+  },
+  "n_gas_receipt": {
+   "kind": "evidence",
+   "title": "Gas receipt on the dash",
+   "text": "Last Saturday, four dollars."
+  },
+  "n_hubcap": {
+   "kind": "evidence",
+   "title": "Loose hubcap",
+   "text": "It doesn't match the sedan."
+  }
+ },
+ "places": {
+  "p_lobby": {
+   "name": "The Blue Marlin lobby",
+   "text": "Terrazzo and ceiling fans. Banquet guests are still being asked to wait.",
+   "finds": [
+    "e_smudge",
+    "rosa",
+    "walter"
+   ],
+   "people": [
+    "rosa",
+    "walter"
+   ],
+   "eye": {
+    "bell": [
+     "t_bell"
+    ],
+    "price": [
+     "t_bell"
+    ]
+   },
+   "eye_text": "There's a push button on the front desk marked VALET.",
+   "look": {
+    "text": "You work along the front desk and find a push button marked VALET. The brass is worn from use.",
+    "gives": [
+     "t_bell"
+    ]
+   },
+   "street": {
+    "text": "A bellhop on his break says Leo Marsh was in the bar this afternoon, and he isn't supposed to be. \"Used to drive for Gulfway.\"",
+    "gives": [
+     "leo"
+    ]
+   },
+   "room": {
+    "base": "hotel_lobby",
+    "people": {
+     "rosa": "person_1",
+     "walter": "person_2"
+    },
+    "released": 1,
+    "released_text": "The lobby has been handed back to the hotel. The night crew has cleaned it.",
+    "props": [
+     {
+      "id": "counter_smudge",
+      "name": "Smudge on the marble",
+      "spot": "counter_1",
+      "card": "e_smudge",
+      "swept": true
+     },
+     {
+      "id": "coffee_cup",
+      "name": "Coffee cup, half full",
+      "spot": "counter_2",
+      "card": "n_coffee_cup",
+      "swept": true
+     },
+     {
+      "id": "ashtray",
+      "name": "Ashtray, full",
+      "spot": "table_1",
+      "state": "full",
+      "card": "n_ashtray",
+      "swept": true
+     },
+     {
+      "id": "banquet_card",
+      "name": "Banquet place card",
+      "spot": "floor_1",
+      "card": "n_banquet_card",
+      "swept": true
+     },
+     {
+      "id": "potted_palm",
+      "name": "Potted palm, tipped over",
+      "spot": "floor_2",
+      "state": "tipped",
+      "card": "n_potted_palm",
+      "swept": true
+     },
+     {
+      "id": "wall_clock",
+      "name": "Clock over the bar",
+      "spot": "wall_1",
+      "card": "n_wall_clock"
+     }
+    ]
+   }
+  },
+  "p_drive": {
+   "name": "The front drive",
+   "text": "Palms, a red carpet and a valet booth. A sedan was parked here until ten past three.",
+   "finds": [
+    "e_tag",
+    "t_sedan",
+    "t_keys",
+    "otis",
+    "joey"
+   ],
+   "people": [
+    "otis",
+    "joey"
+   ],
+   "eye": {
+    "price": [
+     "e_spike"
+    ],
+    "foster": [
+     "e_spike"
+    ]
+   },
+   "eye_text": "Used claim stubs are stuck on a spike inside the booth, in number order.",
+   "look": {
+    "text": "Inside the booth, a spike of used claim stubs and a message pad with the top sheet torn off. Something was written hard enough to mark the page below.",
+    "gives": [
+     "e_spike",
+     "e_pad"
+    ]
+   },
+   "street": {
+    "text": "A cab driver at the rank says the kid in the booth is always asking for dog track tips. \"Bad ones, from what I hear.\"",
+    "gives": []
+   },
+   "room": {
+    "base": "hotel_drive",
+    "people": {
+     "otis": "person_1",
+     "joey": "person_2"
+    },
+    "released": 1,
+    "released_text": "The front drive is open to traffic again, and somebody has hosed it down.",
+    "props": [
+     {
+      "id": "key_tag",
+      "name": "Torn paper tag, wet",
+      "spot": "floor_1",
+      "state": "torn",
+      "card": "e_tag",
+      "swept": true
+     },
+     {
+      "id": "tire_marks",
+      "name": "Tire marks",
+      "spot": "floor_2",
+      "card": "n_tire_marks",
+      "swept": true
+     },
+     {
+      "id": "cigarette_end",
+      "name": "Cigarette end",
+      "spot": "floor_3",
+      "card": "n_cigarette_end",
+      "swept": true
+     },
+     {
+      "id": "stub_spike",
+      "name": "Spike of claim stubs",
+      "spot": "booth_1",
+      "card": "e_spike",
+      "hidden": true
+     },
+     {
+      "id": "message_pad",
+      "name": "Message pad, top sheet gone",
+      "spot": "booth_2",
+      "state": "torn",
+      "card": "e_pad",
+      "hidden": true
+     },
+     {
+      "id": "racing_form",
+      "name": "Dog track program",
+      "spot": "booth_3",
+      "card": "n_racing_form"
+     }
+    ]
+   }
+  },
+  "p_dock": {
+   "name": "The loading dock",
+   "text": "The alley behind the kitchens. The low sun is straight down it, and you have to put a hand up to see who's talking.",
+   "finds": [
+    "e_cap",
+    "t_cap",
+    "pruitt"
+   ],
+   "people": [
+    "pruitt"
+   ],
+   "last_shift": 2,
+   "gone_text": "The dock hand's contract ended and the trash has been collected.",
+   "eye": {
+    "bell": [
+     "o_alley"
+    ],
+    "vega": [
+     "o_alley"
+    ]
+   },
+   "eye_text": "The alley goes somewhere, so you walk it.",
+   "look": {
+    "text": "You walk the alley both ways with a watch.",
+    "gives": [
+     "o_alley"
+    ]
+   },
+   "street": {
+    "text": "A dishwasher smoking by the bins says a tall kid in shirtsleeves came through after the shouting and threw something in the dumpster. \"Red jacket over his arm. Staff.\"",
+    "gives": [
+     "s_pruitt_jacket"
+    ]
+   },
+   "room": {
+    "base": "loading_dock",
+    "people": {
+     "pruitt": "person_1"
+    },
+    "props": [
+     {
+      "id": "blue_cap",
+      "name": "Blue cap in the dumpster",
+      "spot": "bin_1",
+      "card": "e_cap"
+     },
+     {
+      "id": "fish_crates",
+      "name": "Stack of fish crates",
+      "spot": "floor_2",
+      "card": "n_fish_crates"
+     },
+     {
+      "id": "broken_bottle",
+      "name": "Broken bottle",
+      "spot": "floor_1",
+      "state": "broken",
+      "card": "n_broken_bottle"
+     },
+     {
+      "id": "work_glove",
+      "name": "Work glove, left hand",
+      "spot": "floor_3",
+      "card": "n_work_glove"
+     }
+    ]
+   }
+  },
+  "p_reed": {
+   "name": "Dana Reed's apartment",
+   "text": "Second floor, no elevator.",
+   "finds": [
+    "dana"
+   ],
+   "people": [
+    "dana"
+   ],
+   "eye": {
+    "foster": [
+     "e_letter"
+    ]
+   },
+   "eye_text": "The top letter has a county stamp on it.",
+   "look": {
+    "text": "The top letter on the stack is a wage claim with a county stamp.",
+    "gives": [
+     "e_letter"
+    ]
+   },
+   "street": {
+    "text": "The neighbor says a small fellow borrowed Reed's car around lunch. \"Leo something. Drove off grinding the gears.\"",
+    "gives": [
+     "leo"
+    ]
+   },
+   "room": {
+    "base": "apartment",
+    "people": {
+     "dana": "person_1"
+    },
+    "props": [
+     {
+      "id": "stamped_letter",
+      "name": "Letter with a county stamp",
+      "spot": "table_1",
+      "card": "e_letter",
+      "hidden": true
+     },
+     {
+      "id": "key_hook",
+      "name": "Empty hook by the door",
+      "spot": "wall_1",
+      "state": "empty",
+      "card": "n_key_hook"
+     },
+     {
+      "id": "shift_calendar",
+      "name": "Calendar",
+      "spot": "wall_2",
+      "card": "n_shift_calendar"
+     },
+     {
+      "id": "bill_stack",
+      "name": "Stack of bills",
+      "spot": "table_2",
+      "card": "n_bill_stack"
+     }
+    ]
+   }
+  },
+  "p_cannery": {
+   "name": "Tully's Cannery",
+   "text": "Across town, loud, and smelling of brine.",
+   "finds": [
+    "e_timecard",
+    "marge"
+   ],
+   "people": [
+    "marge"
+   ],
+   "eye": {
+    "cruz": [
+     "s_marge_cards"
+    ]
+   },
+   "eye_text": "Marge snorts when you pick up the timecard.",
+   "look": {
+    "text": "The line sheet for Tuesday has Reed's station blank from two until four.",
+    "gives": [
+     "s_marge_gap"
+    ]
+   },
+   "street": {
+    "text": "Two men on the loading ramp say Reed went to \"file his papers\" on Tuesday and asked them to keep quiet about it.",
+    "gives": []
+   },
+   "room": {
+    "base": "factory_floor",
+    "people": {
+     "marge": "person_1"
+    },
+    "props": [
+     {
+      "id": "time_card",
+      "name": "Timecard, D. Reed",
+      "spot": "wall_1",
+      "card": "e_timecard"
+     },
+     {
+      "id": "time_clock",
+      "name": "Time clock",
+      "spot": "wall_2",
+      "card": "n_time_clock"
+     },
+     {
+      "id": "rubber_apron",
+      "name": "Rubber apron, station six",
+      "spot": "floor_1",
+      "card": "n_rubber_apron"
+     }
+    ]
+   }
+  },
+  "p_gulfway": {
+   "name": "Gulfway Couriers",
+   "text": "Two phones ringing, and one dispatcher to answer them.",
+   "finds": [
+    "ines",
+    "t_courier",
+    "t_cap"
+   ],
+   "people": [
+    "ines"
+   ],
+   "eye": {
+    "bell": [
+     "r_gulfway"
+    ],
+    "cruz": [
+     "leo"
+    ]
+   },
+   "eye_text": "One cap hook still has a name under it: L. Marsh.",
+   "look": {
+    "text": "The roster shows who has carried the hotel route.",
+    "gives": [
+     "r_gulfway",
+     "leo"
+    ]
+   },
+   "street": {
+    "text": "The drivers say Leo was all talk. \"He couldn't rob a gumball machine.\"",
+    "gives": [
+     "leo"
+    ]
+   },
+   "room": {
+    "base": "back_office",
+    "people": {
+     "ines": "person_1"
+    },
+    "props": [
+     {
+      "id": "cap_hooks",
+      "name": "Row of blue caps",
+      "spot": "wall_1",
+      "card": "n_cap_hooks"
+     },
+     {
+      "id": "carbon_sheets",
+      "name": "Carbon sheets",
+      "spot": "table_1",
+      "card": "n_carbon_sheets"
+     },
+     {
+      "id": "flat_tire",
+      "name": "Flat tire",
+      "spot": "floor_1",
+      "state": "flat",
+      "card": "n_flat_tire"
+     }
+    ]
+   }
+  },
+  "p_studio": {
+   "name": "Abrams Photography",
+   "text": "Red light, and the smell of fixer. He's packing.",
+   "finds": [
+    "abrams",
+    "e_film"
+   ],
+   "people": [
+    "abrams"
+   ],
+   "last_shift": 4,
+   "gone_text": "Abrams has left for Key West and taken his negatives.",
+   "eye": {
+    "price": [
+     "s_abrams_roll"
+    ]
+   },
+   "eye_text": "You ask how the roll was handled before you touch it.",
+   "look": {
+    "text": "Abrams shows you on his floor plan what the camera could see.",
+    "gives": [
+     "s_abrams_roll"
+    ]
+   },
+   "street": {
+    "text": "Nobody on this block was near the hotel.",
+    "gives": []
+   },
+   "room": {
+    "base": "photo_studio",
+    "people": {
+     "abrams": "person_1"
+    },
+    "props": [
+     {
+      "id": "negatives",
+      "name": "Strip of negatives",
+      "spot": "table_1",
+      "card": "e_film"
+     },
+     {
+      "id": "wet_prints",
+      "name": "Wet prints on a line",
+      "spot": "wall_1",
+      "card": "n_wet_prints"
+     },
+     {
+      "id": "packed_suitcase",
+      "name": "Suitcase, packed",
+      "spot": "floor_1",
+      "state": "closed",
+      "card": "n_packed_suitcase"
+     }
+    ]
+   }
+  },
+  "p_marsh": {
+   "name": "Leo Marsh's motel room",
+   "text": "A weekly-rate motel off the causeway. The curtain moved when you pulled in.",
+   "finds": [
+    "leo",
+    "o_leo"
+   ],
+   "people": [
+    "leo"
+   ],
+   "eye": {
+    "cruz": [],
+    "vega": []
+   },
+   "eye_text": "",
+   "look": {
+    "text": "A bus transfer in the wastebasket.",
+    "gives": [
+     "n_bus_transfer"
+    ]
+   },
+   "street": {
+    "text": "The motel clerk saw him come home on the bus around four on Tuesday, \"white as a sheet\".",
+    "gives": []
+   },
+   "room": {
+    "base": "motel_room",
+    "people": {
+     "leo": "person_1"
+    },
+    "props": [
+     {
+      "id": "bus_transfer",
+      "name": "Bus transfer in the wastebasket",
+      "spot": "floor_1",
+      "state": "punched",
+      "card": "n_bus_transfer",
+      "hidden": true
+     },
+     {
+      "id": "job_ads",
+      "name": "Newspaper, open at the job ads",
+      "spot": "bed_1",
+      "card": "n_job_ads"
+     },
+     {
+      "id": "tv_stand",
+      "name": "Television stand, empty",
+      "spot": "nightstand_1",
+      "state": "empty",
+      "card": "n_tv_stand"
+     },
+     {
+      "id": "gulfway_jacket",
+      "name": "Blue work jacket",
+      "spot": "wall_1",
+      "card": "n_gulfway_jacket"
+     }
+    ]
+   }
+  },
+  "p_lot": {
+   "name": "The theater lot",
+   "text": "Behind the Colony Theater, two blocks from the hotel. The sedan sits where patrol found it.",
+   "finds": [
+    "o_seat"
+   ],
+   "people": [],
+   "eye": {
+    "price": [
+     "o_mat"
+    ],
+    "bell": [
+     "o_alley"
+    ],
+    "vega": [
+     "o_alley"
+    ]
+   },
+   "eye_text": "You look at more than the car.",
+   "look": {
+    "text": "Under the mat, the keys. Behind the lot, an alley that leads back toward the hotel.",
+    "gives": [
+     "o_mat",
+     "o_alley"
+    ]
+   },
+   "street": {
+    "text": "The theater's ticket girl saw the car pull in on Tuesday. \"A tall guy got out and took off his cap. He walked away up the alley.\"",
+    "gives": [
+     "o_alley"
+    ]
+   },
+   "room": {
+    "base": "parking_lot",
+    "people": {},
+    "props": [
+     {
+      "id": "driver_seat",
+      "name": "Driver's seat, pushed back",
+      "spot": "car_1",
+      "card": "o_seat"
+     },
+     {
+      "id": "floor_mat",
+      "name": "Driver's floor mat",
+      "spot": "car_2",
+      "card": "o_mat",
+      "hidden": true
+     },
+     {
+      "id": "gas_receipt",
+      "name": "Gas receipt on the dash",
+      "spot": "car_3",
+      "card": "n_gas_receipt"
+     },
+     {
+      "id": "hubcap",
+      "name": "Loose hubcap",
+      "spot": "floor_1",
+      "card": "n_hubcap"
+     }
+    ]
+   }
+  }
+ },
+ "people": {
+  "rosa": {
+   "patience": 7,
+   "back": 4,
+   "look": "Still gripping the counter. She wants to help and doesn't trust her own memory.",
+   "misc": {
+    "topic": "\"I'm sorry, I don't know anything about that.\"",
+    "person": "\"I know the name. That's about all.\"",
+    "evidence": "She studies it. \"I've never seen that before.\"",
+    "statement": "\"If they say so. I was looking at the envelope.\"",
+    "pin": "\"I couldn't swear to it. I'm sorry.\"",
+    "stand": "\"Because I was there. I can still hear it.\"",
+    "bad": "Her eyes fill. \"I'm telling you the truth. I thought you were here to help.\""
+   },
+   "silence": {
+    "text": "You let it go quiet. \"He had to bend down,\" she says at last. \"To see me. Most people don't have to bend.\"",
+    "gives": [
+     "s_rosa_stoop"
+    ]
+   },
+   "answers": {
+    "t_robbery": {
+     "ask": {
+      "text": "\"He said, 'The envelope, or I use this.' His hand was in his jacket. I just gave it to him. He had a cap down low and he whispered the whole time.\"",
+      "gives": [
+       "s_rosa_robber",
+       "t_cap"
+      ]
+     },
+     "pin": {
+      "text": "\"The envelope going under the grille. His hands. I kept looking at his hands, because of the gun. There was blue on his fingers.\"",
+      "gives": [
+       "t_ink"
+      ]
+     }
+    },
+    "t_time": {
+     "ask": {
+      "text": "\"A normal Tuesday. I had the envelope ready for three, but the courier didn't come. She's never late.\"",
+      "gives": [
+       "t_courier"
+      ]
+     },
+     "pin": {
+      "text": "\"Right here. The clock over the bar said ten past.\"",
+      "gives": []
+     }
+    },
+    "t_robber": {
+     "ask": {
+      "text": "\"The cap was down over his face. And he whispered. Who whispers in a robbery?\"",
+      "gives": [
+       "s_rosa_robber",
+       "t_cap"
+      ]
+     },
+     "pin": {
+      "text": "\"His hands. I kept watching for the gun. His fingertips were blue, like a leaky pen.\"",
+      "gives": [
+       "t_ink"
+      ]
+     }
+    },
+    "t_envelope": {
+     "ask": {
+      "text": "\"He asked for 'the Gulfway envelope'. That's what the couriers call it. Gulfway comes for it every Tuesday.\"",
+      "gives": [
+       "s_rosa_gulfway",
+       "t_courier",
+       "p_gulfway"
+      ]
+     },
+     "pin": {
+      "text": "\"It should have been gone by three. Nobody should have known it was still here.\"",
+      "gives": [
+       "t_courier",
+       "p_gulfway"
+      ]
+     }
+    },
+    "t_courier": {
+     "ask": {
+      "text": "\"Ines, from Gulfway. Three o'clock on the dot. Not this week.\"",
+      "gives": [
+       "ines",
+       "p_gulfway"
+      ]
+     },
+     "pin": {
+      "text": "\"I didn't, and I had the envelope in my hand. Nobody told me.\"",
+      "gives": [
+       "ines",
+       "p_gulfway"
+      ]
+     }
+    },
+    "t_cap": {
+     "ask": {
+      "text": "\"Blue. The couriers wear them.\"",
+      "gives": [
+       "p_gulfway"
+      ]
+     },
+     "pin": {
+      "text": "\"On him. I didn't see it after.\"",
+      "gives": []
+     }
+    },
+    "t_ink": {
+     "ask": {
+      "text": "\"Right on the tips. He left some on my counter.\"",
+      "gives": []
+     }
+    },
+    "s_rosa_robber": {
+     "pin": {
+      "text": "\"Because I had to lean in to hear him, and he had to stoop to see me under the grille. As if I'd know his voice.\"",
+      "gives": [
+       "s_rosa_stoop"
+      ]
+     }
+    },
+    "e_smudge": {
+     "ask": {
+      "text": "\"That's where he put his hand.\"",
+      "gives": [
+       "t_ink"
+      ]
+     }
+    },
+    "joey": {
+     "ask": {
+      "text": "\"The new valet? Sweet boy. He gets his coffee by my window. He's there most Tuesdays when Ines comes.\"",
+      "gives": [
+       "s_rosa_joey"
+      ]
+     },
+     "pin": {
+      "text": "\"This morning, for his coffee. He said I looked tired.\"",
+      "gives": [
+       "s_rosa_joey"
+      ]
+     }
+    },
+    "ines": {
+     "ask": {
+      "text": "\"She'd never. She cried when she got here.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"She came in after it was over. Twenty past, maybe.\"",
+      "gives": []
+     }
+    },
+    "leo": {
+     "ask": {
+      "text": "\"The courier before Ines. There was trouble about a short envelope. He's such a little fellow, I felt sorry for him.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"Two weeks ago. I'd know Leo.\"",
+      "gives": []
+     }
+    },
+    "dana": {
+     "ask": {
+      "text": "\"The hotel owes him money. He was always polite to me.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"Not since spring. It wasn't Dana, was it?\"",
+      "gives": []
+     }
+    }
+   },
+   "breaks": {},
+   "mood": "nervous",
+   "pressed": "upset"
+  },
+  "walter": {
+   "patience": 6,
+   "back": 3,
+   "look": "Precise, and a little pleased to be asked.",
+   "misc": {
+    "topic": "\"I'm afraid that's outside the front desk's concern.\"",
+    "person": "\"I couldn't tell you much about that person.\"",
+    "evidence": "He holds it by the edge. \"Not something I've handled.\"",
+    "statement": "\"I can only speak to what I saw myself.\"",
+    "pin": "\"I wouldn't care to guess.\"",
+    "stand": "\"I was ten feet away, Detective. I have excellent eyesight.\"",
+    "bad": "He straightens his tie. \"I don't see how that contradicts me. Do you?\""
+   },
+   "silence": {
+    "text": "He fills the silence. \"And the valet bell. I rang and rang for a guest's car. It's been bothering me all day.\"",
+    "gives": [
+     "s_walter_bell",
+     "t_bell"
+    ]
+   },
+   "answers": {
+    "t_robbery": {
+     "ask": {
+      "text": "\"I looked up when her voice changed. She passed him the envelope and he walked out by the front. The photographer was right there and never noticed a thing.\"",
+      "gives": [
+       "s_walter_threat",
+       "abrams",
+       "p_studio"
+      ]
+     },
+     "pin": {
+      "text": "\"Her hands, the envelope, a blue cap going out through the front doors.\"",
+      "gives": [
+       "s_walter_threat",
+       "t_cap"
+      ]
+     }
+    },
+    "t_time": {
+     "ask": {
+      "text": "\"The banquet guests were arriving. Mr. Abrams was taking photographs. I had a guest waiting on his car.\"",
+      "gives": [
+       "abrams",
+       "p_studio",
+       "t_bell"
+      ]
+     },
+     "pin": {
+      "text": "\"Here, with my finger on the valet bell. A guest wanted his car, and nobody came. It rang until nearly half past.\"",
+      "gives": [
+       "s_walter_bell",
+       "t_bell"
+      ]
+     }
+    },
+    "t_robber": {
+     "ask": {
+      "text": "\"Tall, I thought. But I saw him from behind.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"The back of him.\"",
+      "gives": []
+     }
+    },
+    "t_keys": {
+     "ask": {
+      "text": "\"I ring, the valet brings the car round. In theory. On Tuesday I rang for a quarter of an hour.\"",
+      "gives": [
+       "s_walter_bell",
+       "t_bell"
+      ]
+     },
+     "pin": {
+      "text": "\"Ask Mr. Greene. He's particular about it.\"",
+      "gives": []
+     }
+    },
+    "t_bell": {
+     "ask": {
+      "text": "\"It rings in the valet booth. On Tuesday I might as well have been ringing the moon.\"",
+      "gives": [
+       "s_walter_bell"
+      ]
+     },
+     "pin": {
+      "text": "\"No. From ten past until nearly half past. I had a guest standing in front of me the whole time.\"",
+      "gives": [
+       "s_walter_bell"
+      ]
+     }
+    },
+    "t_courier": {
+     "ask": {
+      "text": "\"Tuesdays at three. Our line was tied up with the banquet, so if they called, I didn't hear about it.\"",
+      "gives": [
+       "p_gulfway"
+      ]
+     },
+     "pin": {
+      "text": "\"Nobody told the desk.\"",
+      "gives": []
+     }
+    },
+    "t_sedan": {
+     "ask": {
+      "text": "\"I heard tires. I didn't go out to look.\"",
+      "gives": []
+     }
+    },
+    "joey": {
+     "ask": {
+      "text": "\"Two weeks with us, and not at his post when he's wanted.\"",
+      "gives": [
+       "t_bell"
+      ]
+     },
+     "pin": {
+      "text": "\"Around half past three, back in the booth. Out of breath, I'd have said. Not before that, and I'd been ringing.\"",
+      "gives": [
+       "s_walter_bell",
+       "t_bell"
+      ]
+     }
+    },
+    "dana": {
+     "ask": {
+      "text": "\"He was let go in the spring and says he's owed wages. He told the manager he'd get his money one way or another. We have his address.\"",
+      "gives": [
+       "s_walter_grudge",
+       "p_reed"
+      ]
+     },
+     "pin": {
+      "text": "\"In April, shouting. We have an address for him.\"",
+      "gives": [
+       "p_reed"
+      ]
+     }
+    },
+    "leo": {
+     "ask": {
+      "text": "\"He's barred. He was in the bar on Tuesday all the same. I let it go.\"",
+      "gives": [
+       "s_walter_leo"
+      ]
+     },
+     "pin": {
+      "text": "\"In the bar, from about a quarter to three. He hadn't moved when I last looked, and that was after the shouting.\"",
+      "gives": [
+       "s_walter_leo"
+      ]
+     }
+    },
+    "abrams": {
+     "ask": {
+      "text": "\"The banquet photographer. His card's right here.\"",
+      "gives": [
+       "p_studio"
+      ]
+     },
+     "pin": {
+      "text": "\"Standing under the arch at ten past three, blocking my view.\"",
+      "gives": [
+       "p_studio"
+      ]
+     }
+    }
+   },
+   "breaks": {},
+   "mood": "calm",
+   "pressed": "guarded"
+  },
+  "otis": {
+   "patience": 6,
+   "back": 3,
+   "look": "White gloves, thirty years on this door, and sure of what he saw.",
+   "misc": {
+    "topic": "\"Not my department. I do the door.\"",
+    "person": "\"Don't believe I know them well enough to say.\"",
+    "evidence": "\"Means nothing to me.\"",
+    "statement": "\"Folks see what they see.\"",
+    "pin": "\"Couldn't tell you exactly.\"",
+    "stand": "\"I've stood on this door thirty years.\"",
+    "bad": "\"Son, I'm trying to help you. Don't get clever.\""
+   },
+   "silence": {
+    "text": "He looks down the drive. \"Truth is, I never saw his face. I saw Reed's car and I filled in Reed.\"",
+    "gives": [
+     "s_otis_face"
+    ]
+   },
+   "answers": {
+    "t_robbery": {
+     "ask": {
+      "text": "\"I heard Rosa yell. Then that blue sedan went off like a rocket. That was Dana Reed driving.\"",
+      "gives": [
+       "s_otis_reed",
+       "dana"
+      ]
+     },
+     "pin": {
+      "text": "\"The sedan. A blue cap. That's what I saw.\"",
+      "gives": [
+       "t_cap"
+      ]
+     }
+    },
+    "t_time": {
+     "ask": {
+      "text": "\"Banquet day. Cars two deep. Then Reed's sedan nearly took my foot off.\"",
+      "gives": [
+       "s_otis_reed",
+       "dana"
+      ]
+     },
+     "pin": {
+      "text": "\"Holding the front door for a lady with a hat box.\"",
+      "gives": []
+     }
+    },
+    "t_robber": {
+     "ask": {
+      "text": "\"Came right by me. Dana Reed, had to be. He got in Reed's car.\"",
+      "gives": [
+       "s_otis_reed",
+       "dana"
+      ]
+     },
+     "pin": {
+      "text": "\"The cap. The back of him.\"",
+      "gives": [
+       "t_cap"
+      ]
+     }
+    },
+    "t_sedan": {
+     "ask": {
+      "text": "\"That's Dana Reed's car. He used to park it round back when he worked here. That was him driving off.\"",
+      "gives": [
+       "s_otis_reed",
+       "dana"
+      ]
+     },
+     "pin": {
+      "text": "\"If it was parked here, the keys were in the booth.\"",
+      "gives": [
+       "t_keys"
+      ]
+     }
+    },
+    "s_otis_reed": {
+     "pin": {
+      "text": "He takes a while. \"It's Reed's car. I saw a cap and the back of a head.\" Another pause. \"No. I didn't see his face.\"",
+      "gives": [
+       "s_otis_face"
+      ]
+     }
+    },
+    "t_keys": {
+     "ask": {
+      "text": "\"Guest gets a stub. Tag goes on the keys, carbon stays in the book. When he comes back, the kid takes the stub and sticks it on the spike.\"",
+      "gives": [
+       "e_carbon",
+       "leo"
+      ]
+     },
+     "pin": {
+      "text": "\"His stub. If he's lost it, he signs the book in front of me. Nobody signed on Tuesday.\"",
+      "gives": [
+       "s_otis_lost"
+      ]
+     }
+    },
+    "e_tag": {
+     "ask": {
+      "text": "\"That's off a set of keys. 114.\" He opens the valet book. \"Blue sedan. L. Marsh.\"",
+      "gives": [
+       "e_carbon",
+       "leo"
+      ]
+     }
+    },
+    "e_carbon": {
+     "ask": {
+      "text": "\"Leo Marsh. Used to be the courier. Funny, there's no time written for when it went out.\"",
+      "gives": []
+     }
+    },
+    "s_joey_stub": {
+     "ask": {
+      "text": "\"Then it'll be on the spike.\" He runs a glove down it. \"One thirteen. One fifteen.\" He frowns.",
+      "gives": [
+       "e_spike"
+      ]
+     }
+    },
+    "s_joey_lost": {
+     "ask": {
+      "text": "\"Then he'd have signed the book in front of me. Nobody signed on Tuesday.\"",
+      "gives": [
+       "s_otis_lost"
+      ]
+     }
+    },
+    "e_spike": {
+     "ask": {
+      "text": "\"Every car that goes out leaves a stub on there.\"",
+      "gives": []
+     }
+    },
+    "dana": {
+     "ask": {
+      "text": "\"Worked the desk here. Hotel did him wrong on his pay.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"Tuesday, in that car. Well. In the spring, to speak to.\"",
+      "gives": []
+     }
+    },
+    "joey": {
+     "ask": {
+      "text": "\"The new kid. He's quick. Always on the phone to the dog track.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"He'd stepped away when Rosa yelled. I had the door, so I couldn't tell you where.\"",
+      "gives": []
+     }
+    },
+    "leo": {
+     "ask": {
+      "text": "\"Little fellow, used to drive for Gulfway. Barred from the bar.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"He came out after, looking lost. Asked me where his car was.\"",
+      "gives": [
+       "s_otis_leo"
+      ]
+     }
+    },
+    "t_cap": {
+     "ask": {
+      "text": "\"Like the couriers wear.\"",
+      "gives": [
+       "p_gulfway"
+      ]
+     }
+    }
+   },
+   "breaks": {
+    "s_otis_reed": {
+     "cards": [
+      "e_carbon",
+      "l_tag",
+      "s_dana_loan",
+      "r_dana",
+      "e_letter",
+      "s_pruitt_sun",
+      "s_joey_cap"
+     ],
+     "text": "He reads it twice. \"Then I saw the car and filled in the rest. I never saw a face.\"",
+     "gives": [
+      "s_otis_face"
+     ]
+    }
+   },
+   "mood": "calm",
+   "pressed": "angry"
+  },
+  "joey": {
+   "patience": 5,
+   "back": 3,
+   "lawyer": true,
+   "look": "Long legs folded onto a stool. He wipes his fingers on a rag before he shakes your hand.",
+   "misc": {
+    "topic": "\"I just park cars, man.\"",
+    "person": "\"Don't really know them. I'm new.\"",
+    "evidence": "He gives it a glance. \"Huh. No idea.\"",
+    "statement": "\"People say all kinds of things.\"",
+    "pin": "\"I'd have to think about it.\"",
+    "stand": "\"Because I was here. What else do you want?\"",
+    "bad": "He smiles. \"That's it? I don't see what that's got to do with me.\""
+   },
+   "silence": {
+    "text": "You wait. He starts tidying the key board. \"Look, I was busy. The phone was ringing, the couriers were calling...\" He stops. \"Whoever.\"",
+    "gives": [
+     "t_courier"
+    ]
+   },
+   "answers": {
+    "t_robbery": {
+     "ask": {
+      "text": "\"I heard yelling, that's all. I was in the booth all afternoon.\"",
+      "gives": [
+       "s_joey_booth"
+      ]
+     },
+     "pin": {
+      "text": "\"Nothing. I was in here.\"",
+      "gives": [
+       "s_joey_booth"
+      ]
+     }
+    },
+    "t_time": {
+     "ask": {
+      "text": "\"Cars, cars, cars. I was in the booth all afternoon.\"",
+      "gives": [
+       "s_joey_booth"
+      ]
+     },
+     "pin": {
+      "text": "\"In the booth. Never left.\"",
+      "gives": [
+       "s_joey_booth"
+      ]
+     }
+    },
+    "t_robber": {
+     "ask": {
+      "text": "\"Has to be the guy with the sedan, right? Blue cap. Came back for it about three.\"",
+      "gives": [
+       "s_joey_cap",
+       "t_cap"
+      ]
+     },
+     "pin": {
+      "text": "\"The cap.\"",
+      "gives": [
+       "t_cap"
+      ]
+     }
+    },
+    "t_sedan": {
+     "ask": {
+      "text": "\"Guy dropped it off at twenty to three. Same guy came back for it about three. Blue cap. Not Reed, Reed tips.\"",
+      "gives": [
+       "s_joey_cap",
+       "t_cap"
+      ]
+     },
+     "pin": [
+      {
+       "when": {
+        "shown": [
+         "e_spike",
+         "e_stub"
+        ]
+       },
+       "text": "\"The guy. He'd lost his stub, so I gave him a break.\" He's already looking past you.",
+       "gives": [
+        "s_joey_lost"
+       ]
+      },
+      {
+       "text": "\"Him. He gave me his stub, I gave him his keys. That's how it works.\"",
+       "gives": [
+        "s_joey_stub"
+       ]
+      }
+     ]
+    },
+    "t_keys": {
+     "ask": {
+      "text": "\"You get a stub. You bring back the stub, you get your car.\"",
+      "gives": []
+     },
+     "pin": [
+      {
+       "when": {
+        "shown": [
+         "e_spike",
+         "e_stub"
+        ]
+       },
+       "text": "\"The stub. But this guy lost his. I felt bad for him.\"",
+       "gives": [
+        "s_joey_lost"
+       ]
+      },
+      {
+       "text": "\"The stub. Always. The sedan guy gave me his, same as everybody.\"",
+       "gives": [
+        "s_joey_stub"
+       ]
+      }
+     ]
+    },
+    "t_cap": {
+     "ask": {
+      "text": "\"The sedan guy had one on.\"",
+      "gives": [
+       "s_joey_cap"
+      ]
+     },
+     "pin": {
+      "text": "\"On his head, driving off.\"",
+      "gives": [
+       "s_joey_cap"
+      ]
+     }
+    },
+    "t_courier": {
+     "ask": {
+      "text": "\"Tuesdays, right? I don't pay attention.\"",
+      "gives": []
+     },
+     "pin": [
+      {
+       "when": {
+        "shown": [
+         "e_pad",
+         "s_ines_call"
+        ]
+       },
+       "text": "\"Yeah, she called. I forgot to pass it on. It was busy.\"",
+       "gives": [
+        "s_joey_call"
+       ]
+      },
+      {
+       "text": "\"It was late? First I've heard of it.\"",
+       "gives": [
+        "s_joey_late"
+       ]
+      }
+     ]
+    },
+    "t_envelope": {
+     "ask": {
+      "text": "\"Never seen it.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"How would I know?\"",
+      "gives": []
+     }
+    },
+    "t_ink": {
+     "ask": {
+      "text": "\"What, this? It's the carbon paper. It gets on everything.\" He puts the rag away.",
+      "gives": [
+       "o_joey"
+      ]
+     },
+     "pin": {
+      "text": "He turns them over. Blue at the tips. \"Carbon paper. From the tickets.\"",
+      "gives": [
+       "o_joey"
+      ]
+     }
+    },
+    "t_bell": {
+     "ask": {
+      "text": "\"It sticks.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"Didn't hear it. I was right here.\"",
+      "gives": [
+       "s_joey_booth"
+      ]
+     }
+    },
+    "l_smudge": {
+     "ask": {
+      "text": "He looks at his own hands before he can stop himself. \"Everybody uses carbon paper.\"",
+      "gives": [
+       "o_joey"
+      ]
+     }
+    },
+    "e_tag": {
+     "ask": {
+      "text": "\"Off a key ring. Must have come loose.\" He slides the book over. \"114, L. Marsh. There's your guy.\"",
+      "gives": [
+       "e_carbon",
+       "leo"
+      ]
+     }
+    },
+    "e_carbon": {
+     "ask": {
+      "text": "\"L. Marsh. That's your guy.\"",
+      "gives": []
+     }
+    },
+    "e_spike": {
+     "ask": {
+      "text": "He counts the numbers. \"He lost his stub. He was upset, so I let him have it.\"",
+      "gives": [
+       "s_joey_lost"
+      ]
+     }
+    },
+    "e_stub": {
+     "ask": {
+      "text": "\"See, he told me he'd lost it.\"",
+      "gives": [
+       "s_joey_lost"
+      ]
+     }
+    },
+    "e_pad": {
+     "ask": {
+      "text": "\"Yeah, she called. I forgot to pass it on.\" He doesn't look sorry.",
+      "gives": [
+       "s_joey_call"
+      ]
+     }
+    },
+    "s_ines_call": {
+     "ask": {
+      "text": "\"Oh. Yeah, I forgot to pass it on.\"",
+      "gives": [
+       "s_joey_call"
+      ]
+     }
+    },
+    "s_walter_bell": {
+     "ask": {
+      "text": "\"The bell sticks. And I had to use the men's room.\"",
+      "gives": [
+       "s_joey_break"
+      ]
+     }
+    },
+    "e_cap": {
+     "ask": {
+      "text": "\"That's the sedan guy's.\"",
+      "gives": [
+       "s_joey_cap"
+      ]
+     }
+    },
+    "leo": {
+     "ask": {
+      "text": "\"Is that the sedan guy? Then yeah, he came back for it.\"",
+      "gives": [
+       "s_joey_cap"
+      ]
+     },
+     "pin": {
+      "text": "\"About three, when he came for the car.\"",
+      "gives": [
+       "s_joey_cap"
+      ]
+     }
+    },
+    "dana": {
+     "ask": {
+      "text": "\"Reed? I know him. He tips. It wasn't him.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"Couple of weeks back.\"",
+      "gives": []
+     }
+    },
+    "ines": {
+     "ask": {
+      "text": "\"The courier lady? Never talked to her.\"",
+      "gives": [
+       "s_joey_late"
+      ]
+     },
+     "pin": {
+      "text": "\"I see her go in on Tuesdays. We don't talk.\"",
+      "gives": [
+       "s_joey_late"
+      ]
+     }
+    }
+   },
+   "breaks": {
+    "s_joey_stub": {
+     "cards": [
+      "e_spike",
+      "e_stub",
+      "s_ines_kerb",
+      "s_leo_gone",
+      "l_bar"
+     ],
+     "text": "His knee stops bouncing. \"Okay. He said he'd lost his stub, and I felt bad for the guy. I could get fired for that.\"",
+     "gives": [
+      "s_joey_lost"
+     ]
+    },
+    "s_joey_lost": {
+     "cards": [
+      "s_otis_lost",
+      "s_ines_kerb",
+      "l_bar",
+      "s_leo_gone",
+      "s_walter_leo",
+      "e_carbon"
+     ],
+     "text": "He opens his mouth and nothing comes. \"Maybe nobody came for it. I don't know who had the keys. I want to stop now.\"",
+     "gives": [
+      "s_joey_none"
+     ]
+    },
+    "s_joey_booth": {
+     "cards": [
+      "s_walter_bell",
+      "s_ines_kerb",
+      "s_pruitt_jacket"
+     ],
+     "text": "\"Okay, I stepped out. Five minutes.\" Nobody said how long.",
+     "gives": [
+      "s_joey_break"
+     ]
+    },
+    "s_joey_break": {
+     "cards": [
+      "s_pruitt_jacket",
+      "s_walter_bell"
+     ],
+     "text": "\"Then it was longer than five minutes. I don't wear a watch.\" He's wearing a watch.",
+     "gives": [
+      "s_joey_none"
+     ]
+    },
+    "s_joey_late": {
+     "cards": [
+      "s_ines_call",
+      "e_pad"
+     ],
+     "text": "\"Oh. That. Yeah, she called.\" He swallows. \"I forgot to tell Rosa.\"",
+     "gives": [
+      "s_joey_call"
+     ]
+    },
+    "s_joey_cap": {
+     "cards": [
+      "s_otis_leo",
+      "o_leo",
+      "r_leo",
+      "s_walter_leo",
+      "l_bar",
+      "e_stub",
+      "s_ines_kerb",
+      "s_leo_gone"
+     ],
+     "text": "\"I see a hundred people a day. Maybe it was a different guy in the cap.\"",
+     "gives": [
+      "s_joey_none"
+     ]
+    }
+   },
+   "mood": "calm",
+   "pressed": "calm"
+  },
+  "pruitt": {
+   "patience": 5,
+   "back": 3,
+   "look": "\"I already told the other cop. I saw him.\"",
+   "misc": {
+    "topic": "\"I load trucks. I don't know about that.\"",
+    "person": "\"Don't know them.\"",
+    "evidence": "\"Not mine.\"",
+    "statement": "\"Good for them. I know what I saw.\"",
+    "pin": "\"I was working. I wasn't taking notes.\"",
+    "stand": "\"I've got eyes.\"",
+    "bad": "\"You calling me a liar? I've got a truck to load.\""
+   },
+   "silence": {
+    "text": "He scuffs the concrete. \"Only other one through here was a tall kid on foot, a few minutes after. Red jacket over his arm.\"",
+    "gives": [
+     "s_pruitt_jacket"
+    ]
+   },
+   "answers": {
+    "t_robbery": {
+     "ask": {
+      "text": "\"I heard shouting. Then Reed came by in that blue car of his.\"",
+      "gives": [
+       "s_pruitt_reed",
+       "dana",
+       "t_sedan"
+      ]
+     },
+     "pin": {
+      "text": "\"The car. Blue sedan, right through here.\"",
+      "gives": [
+       "t_sedan"
+      ]
+     }
+    },
+    "t_time": {
+     "ask": {
+      "text": "\"Unloading fish. Then Reed nearly ran me down.\"",
+      "gives": [
+       "s_pruitt_reed",
+       "dana",
+       "t_sedan"
+      ]
+     },
+     "pin": {
+      "text": "\"Right on this spot. After that car it went quiet. Just one of the hotel kids walking back up the alley, tall, jacket over his arm.\"",
+      "gives": [
+       "s_pruitt_jacket"
+      ]
+     }
+    },
+    "t_robber": {
+     "ask": {
+      "text": "\"Reed. In the blue car.\"",
+      "gives": [
+       "s_pruitt_reed",
+       "dana",
+       "t_sedan"
+      ]
+     },
+     "pin": {
+      "text": "\"A cap. The sun was right behind him.\"",
+      "gives": [
+       "t_cap",
+       "s_pruitt_sun"
+      ]
+     }
+    },
+    "t_sedan": {
+     "ask": {
+      "text": "\"Dana Reed's. He used to work here. That was him.\"",
+      "gives": [
+       "s_pruitt_reed",
+       "dana"
+      ]
+     },
+     "pin": {
+      "text": "\"Reed, I guess. It's his car.\"",
+      "gives": [
+       "dana"
+      ]
+     }
+    },
+    "s_pruitt_reed": {
+     "pin": {
+      "text": "He turns to point and has to shade his eyes. \"Huh. Well. I saw the car. I figured it was Reed.\"",
+      "gives": [
+       "s_pruitt_sun"
+      ]
+     }
+    },
+    "t_cap": {
+     "ask": {
+      "text": "\"Driver had one on.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"In the dumpster, same as you.\"",
+      "gives": []
+     }
+    },
+    "e_cap": {
+     "ask": {
+      "text": "\"Wasn't there at lunch. I dumped the lunch trash myself.\"",
+      "gives": []
+     }
+    },
+    "joey": {
+     "ask": {
+      "text": "\"The valet? Tall kid. He cut back through here on Tuesday, jacket over his arm.\"",
+      "gives": [
+       "s_pruitt_jacket"
+      ]
+     },
+     "pin": {
+      "text": "\"Tuesday, few minutes after the car. Walking.\"",
+      "gives": [
+       "s_pruitt_jacket"
+      ]
+     }
+    },
+    "dana": {
+     "ask": {
+      "text": "\"Hotel stiffed him. I'd be mad too.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"In the car. If that was him.\"",
+      "gives": [
+       "s_pruitt_sun"
+      ]
+     }
+    }
+   },
+   "breaks": {
+    "s_pruitt_reed": {
+     "cards": [
+      "s_otis_face",
+      "e_carbon",
+      "l_tag",
+      "s_dana_loan",
+      "r_dana",
+      "e_letter",
+      "s_joey_cap"
+     ],
+     "text": "He looks down the alley with a hand over his eyes. \"I saw the car. I figured the rest.\"",
+     "gives": [
+      "s_pruitt_sun"
+     ]
+    }
+   },
+   "mood": "angry",
+   "pressed": "angry"
+  },
+  "dana": {
+   "patience": 4,
+   "back": 3,
+   "lawyer": true,
+   "look": "Arms folded. Tired, angry, and leaving something out.",
+   "misc": {
+    "topic": "\"Ask the hotel. They know everything.\"",
+    "person": "\"What about them?\"",
+    "evidence": "\"So?\"",
+    "statement": "\"That's what they say.\"",
+    "pin": "\"I don't have to answer that.\"",
+    "stand": "\"Because I said so.\"",
+    "bad": "\"You people come to my door for this? Try the ones who stole my wages.\""
+   },
+   "silence": {
+    "text": "He looks at the empty hook by the door. You look at it too. \"I lent it out,\" he says. \"To Leo. Leo Marsh.\"",
+    "gives": [
+     "s_dana_loan",
+     "leo",
+     "p_marsh"
+    ]
+   },
+   "answers": {
+    "t_robbery": {
+     "ask": {
+      "text": "\"I heard. Couldn't happen to nicer people. I was at work.\"",
+      "gives": [
+       "s_dana_work",
+       "p_cannery"
+      ]
+     },
+     "pin": {
+      "text": "\"Nothing. I was at work.\"",
+      "gives": [
+       "s_dana_work",
+       "p_cannery"
+      ]
+     }
+    },
+    "t_time": {
+     "ask": {
+      "text": "\"At work. Tully's Cannery, noon to eight. I never left the line.\"",
+      "gives": [
+       "s_dana_work",
+       "p_cannery"
+      ]
+     },
+     "pin": {
+      "text": "\"On the line at Tully's. Check my card.\"",
+      "gives": [
+       "s_dana_work",
+       "p_cannery"
+      ]
+     }
+    },
+    "t_sedan": {
+     "ask": {
+      "text": "\"It's my car. What about it?\" He glances at the hook by the door.",
+      "gives": []
+     },
+     "pin": [
+      {
+       "when": {
+        "shown": [
+         "e_carbon",
+         "l_tag"
+        ]
+       },
+       "text": "\"You already know. Leo Marsh. I lent it to him.\"",
+       "gives": [
+        "s_dana_loan",
+        "leo",
+        "p_marsh"
+       ]
+      },
+      {
+       "text": "\"Me. Nobody drives that car but me.\"",
+       "gives": [
+        "s_dana_nobody"
+       ]
+      }
+     ]
+    },
+    "leo": {
+     "ask": [
+      {
+       "when": {
+        "has": [
+         "s_dana_loan"
+        ]
+       },
+       "text": "\"He's not a thief. He can hardly work the clutch.\"",
+       "gives": []
+      },
+      {
+       "text": "\"What's Leo got to do with it?\" He says it too quickly. \"He's at the motel on the causeway, if you want him.\"",
+       "gives": [
+        "p_marsh"
+       ]
+      }
+     ],
+     "pin": {
+      "text": "\"Around lunch on Tuesday. Here.\" He doesn't say why.",
+      "gives": [
+       "p_marsh"
+      ]
+     }
+    },
+    "e_carbon": {
+     "ask": {
+      "text": "He sits down. \"I lent it to Leo. My lease says nobody else drives it.\"",
+      "gives": [
+       "s_dana_loan",
+       "p_marsh"
+      ]
+     }
+    },
+    "l_tag": {
+     "ask": {
+      "text": "\"Yeah. I lent it to Leo. I could lose the car over that.\"",
+      "gives": [
+       "s_dana_loan",
+       "p_marsh"
+      ]
+     }
+    },
+    "e_letter": {
+     "ask": {
+      "text": "\"I went in person, so they couldn't lose it. Don't tell Marge I walked off the line.\"",
+      "gives": [
+       "s_dana_labor"
+      ]
+     }
+    },
+    "r_dana": {
+     "ask": {
+      "text": "\"Fine. I left the line to file it. Marge would fire me.\"",
+      "gives": [
+       "s_dana_labor",
+       "e_letter"
+      ]
+     }
+    },
+    "s_marge_gap": {
+     "ask": {
+      "text": "\"Okay. I went to the labor office. Here, it's stamped.\"",
+      "gives": [
+       "s_dana_labor",
+       "e_letter"
+      ]
+     }
+    },
+    "s_walter_grudge": {
+     "ask": {
+      "text": "\"One way or another, yeah. The other way's a lawyer.\"",
+      "gives": []
+     }
+    },
+    "joey": {
+     "ask": {
+      "text": "\"The new kid at the booth? I tip him, that's all.\"",
+      "gives": []
+     }
+    }
+   },
+   "breaks": {
+    "s_dana_nobody": {
+     "cards": [
+      "e_carbon",
+      "l_tag",
+      "s_joey_cap",
+      "e_stub"
+     ],
+     "text": "He sits down. \"I lent it to Leo Marsh. Half past twelve. My lease says nobody else drives it, so I kept my mouth shut.\"",
+     "gives": [
+      "s_dana_loan",
+      "leo",
+      "p_marsh"
+     ]
+    },
+    "s_dana_work": {
+     "cards": [
+      "s_marge_gap",
+      "r_dana",
+      "e_letter",
+      "s_marge_cards"
+     ],
+     "text": "\"Don't tell Marge.\" He takes a letter off the stack. \"I went to the labor office to file on the hotel. In person. It's stamped.\"",
+     "gives": [
+      "s_dana_labor",
+      "e_letter"
+     ]
+    }
+   },
+   "mood": "guarded",
+   "pressed": "angry"
+  },
+  "marge": {
+   "patience": 5,
+   "back": 3,
+   "look": "She answers questions the way she runs the line.",
+   "misc": {
+    "topic": "\"I can fish. I don't know anything about hotels.\"",
+    "person": "\"Doesn't work here.\"",
+    "evidence": "\"What am I looking at?\"",
+    "statement": "\"I wasn't there.\"",
+    "pin": "\"No idea.\"",
+    "stand": "\"It's my floor. I know who's on it.\"",
+    "bad": "\"I've got sixty people on this floor. Are we done?\""
+   },
+   "silence": {
+    "text": "She checks her clipboard. \"All right. Reed walked off for two hours on Tuesday. I was going to let it slide.\"",
+    "gives": [
+     "s_marge_gap"
+    ]
+   },
+   "answers": {
+    "t_time": {
+     "ask": {
+      "text": "\"Running a short line, because Reed went missing on me at two.\"",
+      "gives": [
+       "s_marge_gap"
+      ]
+     },
+     "pin": {
+      "text": "\"Covering Reed's station. He was gone from two until almost four.\"",
+      "gives": [
+       "s_marge_gap"
+      ]
+     }
+    },
+    "dana": {
+     "ask": {
+      "text": "\"Good worker. Got a temper about that hotel.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"He was off the line from two until almost four on Tuesday. After that, station six.\"",
+      "gives": [
+       "s_marge_gap"
+      ]
+     }
+    },
+    "e_timecard": {
+     "ask": {
+      "text": "\"A card tells you when somebody came and went home. It doesn't tell you what they did in between.\"",
+      "gives": [
+       "s_marge_cards"
+      ]
+     }
+    },
+    "s_dana_work": {
+     "ask": {
+      "text": "\"Never left the line? His station was empty from two until almost four.\"",
+      "gives": [
+       "s_marge_gap"
+      ]
+     }
+    },
+    "t_sedan": {
+     "ask": {
+      "text": "\"Reed drives one. He came on the bus on Tuesday.\"",
+      "gives": []
+     }
+    },
+    "t_robbery": {
+     "ask": {
+      "text": "\"I heard it on the radio. You think it's Reed? He won't even take home a dented can.\"",
+      "gives": []
+     }
+    }
+   },
+   "breaks": {},
+   "mood": "calm",
+   "pressed": "angry"
+  },
+  "ines": {
+   "patience": 5,
+   "back": 3,
+   "look": "She worked beside Leo Marsh for three years and picks her words.",
+   "misc": {
+    "topic": "\"I don't know about that. I just drive.\"",
+    "person": "\"I don't really know them.\"",
+    "evidence": "She shakes her head.",
+    "statement": "\"I didn't hear that.\"",
+    "pin": "\"I don't want to guess.\"",
+    "stand": "\"I wrote my times down. I always do.\"",
+    "bad": "\"I came forward. Why are you talking to me like this?\""
+   },
+   "silence": {
+    "text": "She turns her keys over. \"I did call ahead. The desk was busy, so I told the kid in the valet booth.\"",
+    "gives": [
+     "s_ines_call"
+    ]
+   },
+   "answers": {
+    "t_robbery": {
+     "ask": {
+      "text": "\"I got there after. I saw somebody I knew.\" She stops. \"Leo Marsh. I don't want to make trouble for him.\"",
+      "gives": [
+       "s_ines_leo",
+       "leo"
+      ]
+     },
+     "pin": {
+      "text": "\"Nothing. It was over. Rosa was crying.\"",
+      "gives": []
+     }
+    },
+    "t_time": {
+     "ask": {
+      "text": "\"I was on the side of the road with a flat. I got to the hotel at twenty past.\"",
+      "gives": [
+       "s_ines_late"
+      ]
+     },
+     "pin": {
+      "text": "\"Fitting the spare on 7th Avenue.\"",
+      "gives": []
+     }
+    },
+    "t_courier": {
+     "ask": {
+      "text": "\"Three o'clock, every Tuesday. This week I had a flat, so I got there at twenty past. I called ahead to say so.\"",
+      "gives": [
+       "s_ines_late"
+      ]
+     },
+     "pin": {
+      "text": "\"Whoever took my call. The desk was busy, so I got the valet booth. The kid there said he'd pass it on.\"",
+      "gives": [
+       "s_ines_call"
+      ]
+     }
+    },
+    "s_ines_late": {
+     "pin": {
+      "text": "\"I called at five to three. The desk was busy and I got the valet booth. I told the kid twenty past.\"",
+      "gives": [
+       "s_ines_call"
+      ]
+     }
+    },
+    "s_ines_leo": {
+     "pin": {
+      "text": "\"Twenty past three, when I pulled in. He was standing on the drive looking for his car. There was nobody in the booth to ask.\"",
+      "gives": [
+       "s_ines_kerb"
+      ]
+     }
+    },
+    "t_envelope": {
+     "ask": {
+      "text": "\"It says GULFWAY on it in letters an inch high.\"",
+      "gives": [
+       "s_ines_printed"
+      ]
+     },
+     "pin": {
+      "text": "\"Anyone I told I was running late.\"",
+      "gives": [
+       "s_ines_late"
+      ]
+     }
+    },
+    "s_rosa_gulfway": {
+     "ask": {
+      "text": "\"It's printed on the front an inch high. Anyone who's watched me collect it would call it that.\"",
+      "gives": [
+       "s_ines_printed"
+      ]
+     }
+    },
+    "t_cap": {
+     "ask": {
+      "text": "\"We all have one. Leo never gave his back.\"",
+      "gives": [
+       "s_ines_cap",
+       "leo"
+      ]
+     },
+     "pin": {
+      "text": "\"Leo's? He kept it. He wrote his initials inside.\"",
+      "gives": [
+       "s_ines_cap",
+       "leo"
+      ]
+     }
+    },
+    "e_cap": {
+     "ask": {
+      "text": "She turns the band over. \"L.M. That's Leo's.\"",
+      "gives": [
+       "s_ines_cap",
+       "leo"
+      ]
+     }
+    },
+    "t_ink": {
+     "ask": {
+      "text": "\"It's the carbon sheets. Dispatch gets it on their hands. So does anyone who writes tickets.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "Hers are clean. \"That's the dispatcher. I only sign.\"",
+      "gives": []
+     }
+    },
+    "leo": {
+     "ask": {
+      "text": "\"He got me this job. He was at the hotel on Tuesday. I don't want to make trouble for him. He rents by the week at the causeway motel.\"",
+      "gives": [
+       "s_ines_leo",
+       "p_marsh"
+      ]
+     },
+     "pin": {
+      "text": "\"Twenty past three on Tuesday, on the front drive. He was looking for his car, and there was nobody in the booth to ask.\"",
+      "gives": [
+       "s_ines_leo",
+       "s_ines_kerb"
+      ]
+     }
+    },
+    "joey": {
+     "ask": {
+      "text": "\"The kid in the booth? He took my message about the flat. He can't have passed it on, because Rosa had no idea.\"",
+      "gives": [
+       "s_ines_call"
+      ]
+     },
+     "pin": {
+      "text": "\"I spoke to him on the phone at five to three. When I got there at twenty past, he wasn't in the booth.\"",
+      "gives": [
+       "s_ines_call"
+      ]
+     }
+    },
+    "s_joey_late": {
+     "ask": {
+      "text": "\"That's not true. I told him myself.\"",
+      "gives": [
+       "s_ines_call"
+      ]
+     }
+    }
+   },
+   "breaks": {},
+   "mood": "nervous",
+   "pressed": "upset"
+  },
+  "abrams": {
+   "patience": 5,
+   "back": 3,
+   "look": "Packing for Key West. Happy to talk if you hold this.",
+   "misc": {
+    "topic": "\"I look at the light, not the people.\"",
+    "person": "\"I only know them if they paid for a print.\"",
+    "evidence": "\"Nicely lit. No idea.\"",
+    "statement": "\"I'll take their word for it.\"",
+    "pin": "\"It'd be on the film if I saw it.\"",
+    "stand": "\"It's on the film.\"",
+    "bad": "\"I've got a bus to catch.\""
+   },
+   "silence": {
+    "text": "\"You'll want both ends of that arch,\" he says. \"The mirror behind the bar picks up more than you'd think.\"",
+    "gives": [
+     "s_abrams_roll"
+    ]
+   },
+   "answers": {
+    "t_robbery": {
+     "ask": {
+      "text": "\"I missed it. I was looking through the viewfinder. But the camera might not have.\"",
+      "gives": [
+       "s_abrams_roll"
+      ]
+     },
+     "pin": {
+      "text": "\"The arch. Only the arch.\"",
+      "gives": []
+     }
+    },
+    "t_time": {
+     "ask": {
+      "text": "\"Shooting the arch. The window's on one side, the bar on the other.\"",
+      "gives": [
+       "s_abrams_roll"
+      ]
+     },
+     "pin": {
+      "text": "\"Under the arch, on that roll there.\"",
+      "gives": [
+       "s_abrams_roll"
+      ]
+     }
+    },
+    "e_film": {
+     "ask": {
+      "text": "\"Shot it, developed it, slept next to it. It needs enlarging, and your lab has better gear than I do.\"",
+      "gives": [
+       "s_abrams_roll"
+      ]
+     }
+    },
+    "t_robber": {
+     "ask": {
+      "text": "\"If he was at the window, he's on that roll.\"",
+      "gives": []
+     }
+    }
+   },
+   "breaks": {},
+   "mood": "calm",
+   "pressed": "angry"
+  },
+  "leo": {
+   "patience": 4,
+   "back": 3,
+   "lawyer": true,
+   "look": "Small, friendly, too friendly. He stands so you can't see past him.",
+   "misc": {
+    "topic": "\"Wouldn't know anything about that.\"",
+    "person": "\"Don't think I know them.\"",
+    "evidence": "\"Never seen it.\"",
+    "statement": "\"People get mixed up.\"",
+    "pin": "\"Hard to say.\"",
+    "stand": "\"That's just how it was.\"",
+    "bad": "\"I don't follow you.\" The smile gets wider. \"Should I be calling somebody?\""
+   },
+   "silence": {
+    "text": "The smile lasts about ten seconds. \"I never touched that payroll,\" he says. You hadn't mentioned a payroll.",
+    "gives": [
+     "s_leo_slip"
+    ]
+   },
+   "answers": {
+    "t_robbery": {
+     "ask": [
+      {
+       "when": {
+        "has": [
+         "s_leo_bar"
+        ]
+       },
+       "text": "\"I heard Rosa yell and a lot of people running. I finished my drink. I'm barred. I thought they'd come for me.\"",
+       "gives": []
+      },
+      {
+       "text": "\"What robbery?\" He's a bad actor. \"I was here all afternoon. Watching the ball game.\"",
+       "gives": [
+        "s_leo_room"
+       ]
+      }
+     ],
+     "pin": {
+      "text": "\"Nothing. I was here.\"",
+      "gives": [
+       "s_leo_room"
+      ]
+     }
+    },
+    "t_time": {
+     "ask": [
+      {
+       "when": {
+        "has": [
+         "s_leo_bar"
+        ]
+       },
+       "text": "\"In the bar until about twenty past. Then I came out and the car was gone.\"",
+       "gives": [
+        "s_leo_gone"
+       ]
+      },
+      {
+       "when": {
+        "shown": [
+         "e_carbon",
+         "l_tag"
+        ]
+       },
+       "text": "\"I dropped the car off for Dana and took the bus home. That's all.\"",
+       "gives": [
+        "s_leo_parked"
+       ]
+      },
+      {
+       "text": "\"Right here. Watching the ball game.\"",
+       "gives": [
+        "s_leo_room"
+       ]
+      }
+     ],
+     "pin": [
+      {
+       "when": {
+        "has": [
+         "s_leo_bar"
+        ]
+       },
+       "text": "\"On a stool, looking at a soda.\"",
+       "gives": []
+      },
+      {
+       "text": "\"Here. In that chair.\"",
+       "gives": [
+        "s_leo_room"
+       ]
+      }
+     ]
+    },
+    "t_sedan": {
+     "ask": [
+      {
+       "when": {
+        "has": [
+         "s_leo_bar"
+        ]
+       },
+       "text": "\"Gone. I came out at twenty past and it was gone, and nobody in the booth. I took the bus. My cap was on the back seat.\"",
+       "gives": [
+        "s_leo_gone"
+       ]
+      },
+      {
+       "when": {
+        "shown": [
+         "e_carbon",
+         "l_tag"
+        ]
+       },
+       "text": "\"I parked it for Dana. He was picking it up himself.\"",
+       "gives": [
+        "s_leo_parked"
+       ]
+      },
+      {
+       "text": "\"Lots of blue sedans.\"",
+       "gives": []
+      }
+     ],
+     "pin": [
+      {
+       "when": {
+        "has": [
+         "s_leo_bar"
+        ]
+       },
+       "text": "\"The booth had them. I never got them back. Look.\" He digs in his jacket and holds out a claim stub.",
+       "gives": [
+        "e_stub",
+        "s_leo_gone"
+       ]
+      },
+      {
+       "when": {
+        "shown": [
+         "e_carbon",
+         "l_tag"
+        ]
+       },
+       "text": "\"The valet, then Dana, I guess.\"",
+       "gives": [
+        "s_leo_parked"
+       ]
+      },
+      {
+       "text": "\"Dana's? I haven't been in that thing in weeks.\"",
+       "gives": [
+        "s_leo_car"
+       ]
+      }
+     ]
+    },
+    "t_keys": {
+     "ask": [
+      {
+       "when": {
+        "has": [
+         "s_leo_bar",
+         "s_leo_parked"
+        ]
+       },
+       "text": "\"They give you a stub.\" He feels in his jacket and finds it. He looks as surprised as you are.",
+       "gives": [
+        "e_stub"
+       ]
+      },
+      {
+       "text": "\"I take the bus.\"",
+       "gives": []
+      }
+     ],
+     "pin": [
+      {
+       "when": {
+        "has": [
+         "s_leo_bar",
+         "s_leo_parked"
+        ]
+       },
+       "text": "\"You hand in your stub. I never did.\" He puts it on the table.",
+       "gives": [
+        "e_stub"
+       ]
+      },
+      {
+       "text": "\"How would I know?\"",
+       "gives": []
+      }
+     ]
+    },
+    "t_cap": {
+     "ask": [
+      {
+       "when": {
+        "has": [
+         "s_leo_bar",
+         "s_leo_parked"
+        ]
+       },
+       "text": "\"Mine was in the car. On the back seat.\"",
+       "gives": [
+        "s_leo_gone"
+       ]
+      },
+      {
+       "text": "\"I handed mine in when they let me go.\"",
+       "gives": []
+      }
+     ],
+     "pin": {
+      "text": "\"It's around somewhere.\"",
+      "gives": []
+     }
+    },
+    "t_ink": {
+     "ask": {
+      "text": "He holds up both hands. They're clean, and shaking.",
+      "gives": []
+     },
+     "pin": {
+      "text": "Clean. \"I haven't written a ticket in two weeks.\"",
+      "gives": []
+     }
+    },
+    "t_envelope": {
+     "ask": {
+      "text": "\"I carried it for three years and never opened it.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"Three o'clock it goes. It should have been gone.\"",
+      "gives": []
+     }
+    },
+    "t_courier": {
+     "ask": {
+      "text": "\"Three o'clock sharp. By ten past, the envelope's gone. Everyone at Gulfway knows that.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"It was late? It's never late.\"",
+      "gives": []
+     }
+    },
+    "e_carbon": {
+     "ask": {
+      "text": "\"Sure, I parked it, as a favor. Dana was picking it up himself. Ask him where he took it.\"",
+      "gives": [
+       "s_leo_parked"
+      ]
+     }
+    },
+    "l_tag": {
+     "ask": {
+      "text": "\"Sure, I parked it, as a favor. Dana was picking it up himself.\"",
+      "gives": [
+       "s_leo_parked"
+      ]
+     }
+    },
+    "e_cap": {
+     "ask": {
+      "text": "He goes gray. \"That was in the car.\" Then he hears himself. \"I mean, I lost it.\"",
+      "gives": []
+     }
+    },
+    "s_dana_loan": {
+     "ask": {
+      "text": "\"He told you?\" The smile goes. \"Okay. I had the car. I was in the hotel bar. I'm barred, and I'm not supposed to drive.\"",
+      "gives": [
+       "s_leo_bar"
+      ]
+     }
+    },
+    "dana": {
+     "ask": {
+      "text": "\"Good guy. Works too hard.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"Been a while.\"",
+      "gives": []
+     }
+    },
+    "ines": {
+     "ask": {
+      "text": "\"She's got my old route. She's all right.\"",
+      "gives": []
+     },
+     "pin": {
+      "text": "\"Couple of weeks.\"",
+      "gives": []
+     }
+    },
+    "joey": {
+     "ask": [
+      {
+       "when": {
+        "has": [
+         "s_leo_bar",
+         "s_leo_gone"
+        ]
+       },
+       "text": "\"The valet? He took the keys off me. When I came back out he wasn't there.\"",
+       "gives": []
+      },
+      {
+       "text": "\"Who?\"",
+       "gives": []
+      }
+     ]
+    }
+   },
+   "breaks": {
+    "s_leo_slip": {
+     "cards": [
+      "e_carbon",
+      "l_tag",
+      "s_walter_leo",
+      "s_ines_leo",
+      "s_otis_leo"
+     ],
+     "text": "\"I heard them shouting about it. I was in the hotel bar. I'm barred, so I kept quiet.\"",
+     "gives": [
+      "s_leo_bar"
+     ]
+    },
+    "s_leo_room": {
+     "cards": [
+      "s_otis_leo",
+      "e_carbon",
+      "l_tag",
+      "s_ines_leo",
+      "s_ines_kerb",
+      "s_walter_leo",
+      "l_bar",
+      "s_dana_loan",
+      "s_joey_cap",
+      "n_tv_stand",
+      "n_bus_transfer"
+     ],
+     "text": "The smile goes. \"Okay. I was in the hotel bar. I'm barred, and I'm not supposed to drive. I heard them shouting about the payroll and I got scared.\"",
+     "gives": [
+      "s_leo_bar"
+     ]
+    },
+    "s_leo_car": {
+     "cards": [
+      "s_otis_leo",
+      "e_carbon",
+      "l_tag",
+      "s_dana_loan",
+      "s_ines_kerb",
+      "s_joey_cap"
+     ],
+     "text": "The smile goes. \"Dana lent it to me. I parked it and sat in the bar. When I came out it was gone. I still have the stub.\" He puts it on the table.",
+     "gives": [
+      "s_leo_bar",
+      "s_leo_gone",
+      "e_stub"
+     ]
+    },
+    "s_leo_parked": {
+     "cards": [
+      "s_dana_loan",
+      "e_letter",
+      "r_dana",
+      "s_walter_leo",
+      "l_bar",
+      "s_ines_kerb",
+      "s_ines_leo",
+      "s_dana_labor"
+     ],
+     "text": "\"Okay, that's not how it was. I was in the bar. When I came out, the car was gone.\"",
+     "gives": [
+      "s_leo_bar",
+      "s_leo_gone"
+     ]
+    }
+   },
+   "mood": "nervous",
+   "pressed": "guarded"
+  }
+ },
+ "requests": {
+  "lab": {
+   "none": "The lab has nothing useful to say about it.",
+   "cards": {
+    "e_smudge": {
+     "gives": [
+      "l_smudge"
+     ]
+    },
+    "e_tag": {
+     "gives": [
+      "l_tag",
+      "leo"
+     ]
+    },
+    "e_cap": {
+     "gives": [
+      "l_cap"
+     ]
+    },
+    "e_film": {
+     "gives": [
+      "l_window",
+      "l_bar"
+     ],
+     "wait": 2
+    },
+    "e_pad": {
+     "gives": []
+    },
+    "o_mat": {
+     "gives": []
+    }
+   }
+  },
+  "records": {
+   "none": "Records has nothing that helps.",
+   "cards": {
+    "t_sedan": {
+     "gives": [
+      "r_sedan",
+      "dana",
+      "p_reed",
+      "p_lot"
+     ]
+    },
+    "dana": {
+     "gives": [
+      "r_dana",
+      "p_reed"
+     ]
+    },
+    "leo": {
+     "gives": [
+      "r_leo",
+      "p_marsh"
+     ]
+    },
+    "joey": {
+     "gives": [
+      "r_joey"
+     ]
+    },
+    "t_courier": {
+     "gives": [
+      "r_gulfway",
+      "leo",
+      "ines",
+      "p_gulfway"
+     ]
+    },
+    "ines": {
+     "gives": [
+      "p_gulfway"
+     ]
+    },
+    "abrams": {
+     "gives": [
+      "p_studio"
+     ]
+    },
+    "e_timecard": {
+     "gives": [
+      "p_cannery"
+     ]
+    },
+    "s_dana_work": {
+     "gives": [
+      "p_cannery"
+     ]
+    }
+   }
+  }
+ },
+ "warrants": {
+  "p_lobby": {
+   "name": "The lobby and the back offices",
+   "needs": 2,
+   "grounds": [
+    "s_rosa_joey",
+    "s_walter_bell",
+    "e_smudge"
+   ],
+   "refused_by": [],
+   "text": "You search the front desk and the offices behind it. Nothing but paperwork and a box of lost umbrellas.",
+   "gives": []
+  },
+  "p_dock": {
+   "name": "The loading dock",
+   "needs": 2,
+   "grounds": [
+    "e_cap",
+    "s_pruitt_jacket",
+    "s_pruitt_reed",
+    "o_alley"
+   ],
+   "refused_by": [],
+   "text": "You search the dock and the storeroom behind it. No money.",
+   "gives": []
+  },
+  "p_gulfway": {
+   "name": "Gulfway Couriers",
+   "needs": 2,
+   "grounds": [
+    "e_cap",
+    "s_rosa_gulfway",
+    "l_smudge",
+    "s_ines_late",
+    "r_gulfway"
+   ],
+   "refused_by": [],
+   "text": "You search the lockers at Gulfway. No money, and a dispatcher who won't forget it.",
+   "gives": []
+  },
+  "p_reed": {
+   "name": "Dana Reed's apartment",
+   "needs": 2,
+   "grounds": [
+    "s_otis_reed",
+    "s_pruitt_reed",
+    "r_sedan",
+    "s_walter_grudge",
+    "s_marge_gap",
+    "s_dana_nobody"
+   ],
+   "refused_by": [
+    "r_dana",
+    "e_letter"
+   ],
+   "text": "You search Reed's apartment. No money. A drawer of unpaid bills, and a wage claim with a county stamp on it.",
+   "gives": [
+    "e_letter"
+   ]
+  },
+  "p_marsh": {
+   "name": "Leo Marsh's motel room",
+   "needs": 2,
+   "grounds": [
+    "e_carbon",
+    "l_tag",
+    "e_cap",
+    "s_ines_cap",
+    "s_ines_leo",
+    "s_dana_loan",
+    "s_joey_cap",
+    "s_joey_stub",
+    "s_rosa_gulfway",
+    "r_leo"
+   ],
+   "refused_by": [],
+   "text": "You search Marsh's room. No money. In his jacket there's a valet claim stub.",
+   "gives": [
+    "e_stub"
+   ]
+  },
+  "p_drive": {
+   "name": "The front drive",
+   "needs": 2,
+   "grounds": [
+    "e_stub",
+    "e_spike",
+    "s_walter_bell",
+    "s_ines_call",
+    "e_pad",
+    "s_pruitt_jacket",
+    "o_joey",
+    "s_joey_none",
+    "s_otis_lost",
+    "s_ines_kerb",
+    "r_joey",
+    "s_joey_break"
+   ],
+   "refused_by": [],
+   "text": "You have the booth locker opened. Inside a folded red jacket is an envelope marked GULFWAY.",
+   "gives": [
+    "e_envelope"
+   ]
+  }
+ },
+ "board": {
+  "window": {
+   "name": "What puts them at the window?",
+   "size": 4,
+   "empty": "Nothing here puts anyone at that window. What do I tell the jury?",
+   "weak": "I can feel you reaching on the window. What else is there?"
+  },
+  "car": {
+   "name": "How did they come to be in the sedan?",
+   "size": 3,
+   "empty": "How did they get hold of that car?",
+   "weak": "I still don't see how they got the car."
+  },
+  "others": {
+   "name": "Why couldn't it have been someone else?",
+   "size": 4,
+   "empty": "",
+   "weak": ""
+  }
+ },
+ "support": {
+  "dana": {
+   "window": {
+    "s_otis_reed": 1,
+    "s_pruitt_reed": 1,
+    "s_walter_grudge": 1,
+    "s_marge_gap": 1
+   },
+   "car": {
+    "r_sedan": 2,
+    "s_dana_nobody": 1,
+    "s_otis_reed": 1,
+    "s_pruitt_reed": 1
+   }
+  },
+  "leo": {
+   "window": {
+    "e_cap": 2,
+    "s_ines_leo": 1,
+    "s_ines_cap": 1,
+    "s_rosa_gulfway": 1,
+    "l_smudge": 1,
+    "r_leo": 1,
+    "s_leo_room": 1,
+    "s_leo_slip": 1,
+    "r_gulfway": 1,
+    "s_leo_bar": 1
+   },
+   "car": {
+    "e_carbon": 2,
+    "l_tag": 2,
+    "s_dana_loan": 2,
+    "s_joey_cap": 1,
+    "s_joey_stub": 1,
+    "s_leo_car": 1,
+    "s_leo_parked": 1
+   }
+  },
+  "joey": {
+   "window": {
+    "e_envelope": 4,
+    "o_joey": 2,
+    "l_smudge": 1,
+    "s_ines_call": 2,
+    "e_pad": 2,
+    "s_walter_bell": 2,
+    "s_pruitt_jacket": 2,
+    "s_rosa_stoop": 1,
+    "l_window": 1,
+    "r_joey": 1,
+    "s_rosa_robber": 1,
+    "s_rosa_joey": 1,
+    "s_joey_booth": 1,
+    "s_joey_break": 1,
+    "s_joey_late": 1,
+    "s_joey_call": 2,
+    "l_cap": 1
+   },
+   "car": {
+    "e_stub": 2,
+    "e_spike": 2,
+    "s_otis_lost": 2,
+    "s_ines_kerb": 1,
+    "o_seat": 1,
+    "s_joey_none": 2,
+    "s_joey_stub": 1,
+    "s_joey_lost": 1,
+    "o_mat": 1,
+    "o_alley": 1,
+    "e_carbon": 1,
+    "s_leo_gone": 1,
+    "s_walter_bell": 1
+   }
+  }
+ },
+ "clears": {
+  "dana": {
+   "e_letter": 2,
+   "r_dana": 2,
+   "s_dana_loan": 2,
+   "s_dana_labor": 1,
+   "e_carbon": 1,
+   "l_tag": 1,
+   "s_otis_face": 1,
+   "s_pruitt_sun": 1,
+   "s_joey_cap": 1,
+   "e_timecard": 1
+  },
+  "leo": {
+   "e_stub": 2,
+   "l_bar": 2,
+   "s_ines_kerb": 2,
+   "s_walter_leo": 2,
+   "e_spike": 1,
+   "o_leo": 1,
+   "o_seat": 1,
+   "r_leo": 1,
+   "s_rosa_stoop": 1,
+   "l_window": 1,
+   "l_cap": 1,
+   "s_leo_bar": 1,
+   "s_leo_gone": 1,
+   "s_otis_leo": 1,
+   "n_bus_transfer": 1
+  },
+  "joey": {
+   "s_joey_booth": 1,
+   "s_joey_stub": 1,
+   "s_joey_cap": 1,
+   "s_joey_late": 1
+  }
+ },
+ "raises": {
+  "dana": [
+   "s_otis_reed",
+   "s_pruitt_reed",
+   "r_sedan",
+   "s_walter_grudge"
+  ],
+  "leo": [
+   "e_carbon",
+   "l_tag",
+   "s_ines_leo",
+   "e_cap",
+   "s_dana_loan"
+  ],
+  "joey": [
+   "e_envelope",
+   "s_joey_none",
+   "s_joey_lost",
+   "s_joey_call"
+  ]
+ },
+ "other_question": {
+  "dana": "Dana Reed's name is all over your file. How do you know it wasn't him?",
+  "leo": "Leo Marsh was tied to that car the same afternoon. How do you know it wasn't him?",
+  "joey": "The valet had the keys, and his story moves around. How do you know it wasn't him?"
+ },
+ "who_question": {
+  "leo": "The car was with a valet at ten to three. How does he have it at ten past?",
+  "dana": "He robs the one hotel where everyone knows his face and his car. Why?",
+  "joey": "He's one of the hotel's own people. Why didn't anyone at that window recognize him?"
+ },
+ "who_answers": {
+  "leo": [
+   "s_joey_cap",
+   "s_joey_stub",
+   "s_joey_lost"
+  ],
+  "dana": [
+   "s_walter_grudge",
+   "s_rosa_robber"
+  ],
+  "joey": [
+   "s_rosa_robber",
+   "t_ink",
+   "l_window",
+   "s_rosa_stoop"
+  ]
+ },
+ "doubts": {
+  "s_otis_reed": {
+   "text": "Your doorman says it was Reed. Did he see a face, or a car?",
+   "until": [
+    "s_otis_face"
+   ],
+   "after": "Your own notes say the doorman never saw a face. The defense will read them out."
+  },
+  "s_pruitt_reed": {
+   "text": "The dock hand was looking down that alley at three in the afternoon. What could he see?",
+   "until": [
+    "s_pruitt_sun"
+   ],
+   "after": "Your dock hand admits the sun was in his eyes. I can't use him to name anyone."
+  },
+  "s_marge_gap": {
+   "text": "So Reed left work. Where did he go?",
+   "until": [
+    "e_letter",
+    "r_dana"
+   ],
+   "after": "The labor office stamped Reed's claim at 3:05. That hurts this theory badly."
+  },
+  "s_joey_stub": {
+   "text": "The valet says he took a stub. Did anyone look for it?",
+   "until": [
+    "e_spike",
+    "e_stub"
+   ],
+   "after": "The valet says he took a stub, and your own file says he didn't. Which is it?"
+  },
+  "e_cap": {
+   "text": "A cap with initials in it tells me who owned the cap. Who was wearing it?",
+   "until": [
+    "l_cap"
+   ],
+   "after": "Two people's hair is in that cap. The defense will start there."
+  },
+  "s_rosa_gulfway": {
+   "text": "He called it the Gulfway envelope. Who besides a courier would call it that?",
+   "until": [
+    "s_ines_printed"
+   ],
+   "after": "The name is printed on the envelope. Anyone could have said it."
+  },
+  "l_smudge": {
+   "text": "Carbon ink. Who in this case works with carbon paper?",
+   "until": [
+    "o_joey"
+   ],
+   "after": ""
+  },
+  "s_ines_leo": {
+   "text": "She saw Marsh at the hotel. When, exactly, and where?",
+   "until": [
+    "s_ines_kerb"
+   ],
+   "after": "She saw Marsh out front ten minutes after the robbery, still looking for his car."
+  },
+  "s_leo_room": {
+   "text": "Marsh lied to you. People lie for all sorts of reasons. What was his?",
+   "until": [
+    "s_leo_bar"
+   ],
+   "after": "He's told you why he lied. A jury may believe him."
+  }
+ },
+ "debrief": {
+  "none": {
+   "title": "No arrest",
+   "text": "Thursday evening comes and nobody is charged. The hotel's insurers pay the staff. The file goes in a drawer."
+  }
+ },
+ "date": "1984-10-30",
+ "units": {
+  "department": "Robbery",
+  "office": "State Attorney"
+ },
+ "terms": {
+  "blue sedan": "t_sedan",
+  "sedan": "t_sedan",
+  "blue cap": "t_cap",
+  "valet bell": "t_bell",
+  "payroll": "t_envelope",
+  "envelope": "t_envelope",
+  "claim stub": "e_stub",
+  "valet book": "e_carbon",
+  "stub spike": "e_spike",
+  "carbon paper": "t_ink",
+  "ink": "t_ink",
+  "alley": "o_alley",
+  "negatives": "e_film",
+  "roll": "e_film",
+  "courier": "t_courier",
+  "pickup": "t_courier",
+  "Gulfway": "p_gulfway",
+  "cannery": "p_cannery",
+  "motel": "p_marsh",
+  "lobby": "p_lobby",
+  "front drive": "p_drive",
+  "valet booth": "p_drive",
+  "booth": "p_drive",
+  "loading dock": "p_dock",
+  "dumpster": "p_dock",
+  "Rosa": "rosa",
+  "Walter": "walter",
+  "Otis": "otis",
+  "doorman": "otis",
+  "Joey": "joey",
+  "Pardo": "joey",
+  "Hal": "pruitt",
+  "Pruitt": "pruitt",
+  "dock hand": "pruitt",
+  "Dana": "dana",
+  "Reed": "dana",
+  "Marge": "marge",
+  "Tully": "marge",
+  "Ines": "ines",
+  "Abrams": "abrams",
+  "Leo": "leo",
+  "Marsh": "leo"
+ },
+ "arrest": {
+  "window": 2,
+  "car": 1,
+  "words": {
+   "none": "There's nothing here I can take to a judge.",
+   "short": "A judge would hand this back to me before I sat down.",
+   "enough": "It's enough for an arrest. It isn't enough to sleep on.",
+   "solid": "I'd put this in front of a jury."
+  }
+ },
+ "truth": {
+  "culprit": "joey",
+  "text": "Joey Pardo owed a dog track $3,100. At five to three on Tuesday he took a phone message in the valet booth: the Gulfway courier had a flat tire and wouldn't collect the payroll until twenty past. He told nobody.\n\nLeo Marsh had left Dana Reed's sedan with him at 2:40 and gone to sit in the bar. Joey took off his red jacket, put on the cap from the back seat, and whispered at the window so that Rosa wouldn't know his voice. He left the sedan two blocks away, dropped the cap in the dumpster and walked back up the alley. He was in the booth again before half past three.\n\nHe forgot that Leo still had the claim stub.",
+  "key_cards": [
+   [
+    "s_rosa_stoop",
+    "l_window"
+   ],
+   [
+    "t_ink",
+    "o_joey"
+   ],
+   [
+    "s_walter_bell"
+   ],
+   [
+    "s_ines_call",
+    "e_pad",
+    "s_joey_call"
+   ],
+   [
+    "s_pruitt_jacket"
+   ],
+   [
+    "e_stub",
+    "e_spike"
+   ],
+   [
+    "s_otis_lost"
+   ],
+   [
+    "l_bar",
+    "s_walter_leo"
+   ],
+   [
+    "s_ines_kerb"
+   ],
+   [
+    "r_dana",
+    "e_letter"
+   ],
+   [
+    "e_envelope"
+   ]
+  ]
+ }
 }

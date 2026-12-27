@@ -22,13 +22,16 @@ const TRUST := 2
 const PROVED := 2  # points that make a strand count as proved
 const FULL := 3
 const TESTIFIES_AT := 4  # proved strands that force the defendant to explain himself
+const GOOD_FAITH_FROM := "1984-07-05"  # US v. Leon. Before this, evidence from a faulty warrant is lost.
 const CONCERN := 2  # what a juror's own question is worth, answered or not
 const SWAY := 2  # how far five jurors can move the sixth
 
 var data: Dictionary
-var file: Dictionary  # what the investigation handed over: setup, cards, hand, people, grounds
+var file: Dictionary  # what the investigation handed over: setup, defendant, date, cards, case_file, people, grounds, numbers
+var defendant := ""
+var numbers := {}  # evidence -> exhibit number, the same as in the Case File
 var stage := "charge"  # charge, pretrial, jury, opening, state, witness, cross, redirect, ruling, defense, closing, verdict, hung, over
-var hand: Array = []
+var case_file: Array = []
 var charge := ""
 var plan := {}  # part of the charge -> card
 var prosecutors: Array = []
@@ -70,9 +73,25 @@ var log: Array[Dictionary] = []
 
 func _init(investigation: Dictionary) -> void:
 	file = investigation
-	data = Catalog.load_json("res://data/inquiry/%s_court.json" % file["setup"]["case"])
-	hand = file["hand"].duplicate()
-	_note("The State's file", "%s is in the county jail. %s will defend, and %s has the case." % [card(data["defendant"])["title"], data["defense"], data["judge"]])
+	defendant = file["defendant"]
+	numbers = file["numbers"]
+	data = _brief(Catalog.load_json("res://data/inquiry/%s_court.json" % file["setup"]["case"]), defendant)
+	case_file = file["case_file"].duplicate()
+	_note("The State's file", "%s is in the county jail. %s will defend, and %s has the case." % [card(defendant)["title"], data["defense"], data["judge"]])
+
+
+## Joins what every trial in this case shares with what changes from one defendant to the next.
+static func _brief(court: Dictionary, who: String) -> Dictionary:
+	var own: Dictionary = court["defendants"][who]
+	court.erase("defendants")
+	for key: String in own:
+		if key == "foundation":
+			court[key].merge(own[key], true)
+		else:
+			court[key] = own[key]
+	for info: Dictionary in court["jurors"]:
+		info.merge(own["juror_notes"].get(info["id"], {}), true)
+	return court
 
 
 func dispatch(command: Dictionary) -> String:
@@ -121,6 +140,15 @@ func witness_title(id: String) -> String:
 	return data["defense_witnesses"][id]["title"] if data["defense_witnesses"].has(id) else card(id)["title"]
 
 
+func part_title(id: String) -> String:
+	return data["parts"][id]["name"].replace("%s", card(defendant)["title"])
+
+
+## Witnesses who can identify an exhibit. Anything else marked at a scene can come in through the detective.
+func foundation(id: String) -> Array:
+	return data["foundation"].get(id, ["det"] if id.begins_with("n_") else [])
+
+
 func juror(id: String) -> Dictionary:
 	for info: Dictionary in data["jurors"]:
 		if info["id"] == id:
@@ -132,8 +160,8 @@ func juror(id: String) -> Dictionary:
 func witnesses() -> Array:
 	return data["witnesses"].keys().filter(func(id: String) -> bool:
 		if id == "lab":
-			return hand.any(func(c: String) -> bool: return "lab" in data["foundation"].get(c, []))
-		return id == "det" or (id in hand and (file["people"].has(id) or not data["unreachable"].has(id))))
+			return case_file.any(func(c: String) -> bool: return "lab" in foundation(c))
+		return id == "det" or (id in case_file and (file["people"].has(id) or not data["unreachable"].has(id))))
 
 
 func has_technique(id: String) -> bool:
@@ -142,12 +170,22 @@ func has_technique(id: String) -> bool:
 
 ## The search can be challenged only if it found something.
 func motion_pending() -> bool:
-	return "e_envelope" in hand
+	return data.has("search") and data["search"]["card"] in case_file
+
+
+## The judge has kept this out.
+func is_out(id: String) -> bool:
+	return suppressed and id == data["search"]["card"]
+
+
+## From July 5, 1984, police who relied honestly on a signed warrant can keep what it found, if the State argues it.
+func good_faith() -> bool:
+	return file["date"] >= GOOD_FAITH_FROM
 
 
 ## Cards the defense is entitled to see, because they help its side.
 func must_disclose() -> Array:
-	return hand.filter(func(id: String) -> bool: return id in data["helps_defense"])
+	return case_file.filter(func(id: String) -> bool: return id in data["helps_defense"])
 
 
 func seated_so_far() -> Array:
@@ -159,19 +197,19 @@ func question_problem(id: String) -> String:
 		return "no witness is on the stand"
 	if questions <= 0:
 		return "no questions left for this witness"
-	if id not in hand:
-		return "you don't have that card"
+	if id not in case_file:
+		return "it isn't in the Case File"
 	if tried.has("%s:%s" % [witness, id]):
 		return "you've already asked them that"
 	if id in admitted:
 		return "the jury has already heard it"
-	if id == "e_envelope" and suppressed:
+	if is_out(id):
 		return "the judge has kept this out"
 	return ""
 
 
 func repair_problem(id: String) -> String:
-	return "" if stage == "redirect" and id in hand else "choose a card"
+	return "" if stage == "redirect" and id in case_file else "choose something"
 
 
 func challenge_problem(line: String, id: String) -> String:
@@ -181,7 +219,7 @@ func challenge_problem(line: String, id: String) -> String:
 		return "no questions left for this witness"
 	if lines[line] in ["broken", "slipped"]:
 		return "that's as far as it goes"
-	if id not in hand or card(id)["kind"] not in ["evidence", "statement"]:
+	if id not in case_file or card(id)["kind"] not in ["evidence", "statement"]:
 		return "choose evidence or a statement"
 	if id in data["forbidden"]:
 		return "the judge won't allow that one"
@@ -195,11 +233,9 @@ func challenge_problem(line: String, id: String) -> String:
 ## Points the Case File says something about. Only these can be promised in the opening.
 func promisable() -> Array:
 	return data["strands"].keys().filter(func(id: String) -> bool:
-		if id == "money" and suppressed:
-			return false
 		if id == "lies":
-			return data["lie_pairs"].any(func(pair: Array) -> bool: return pair[0] in hand)
-		return data["strands"][id]["worth"].keys().any(func(c: String) -> bool: return c in hand))
+			return data["lie_pairs"].any(func(pair: Array) -> bool: return pair[0] in case_file)
+		return data["strands"][id]["worth"].keys().any(func(c: String) -> bool: return c in case_file and not is_out(c)))
 
 
 func part_heard(part: String) -> bool:
@@ -265,8 +301,8 @@ func _charge(id: String, pins: Dictionary, team: Array) -> String:
 	if team.size() != 2 or team[0] == team[1] or not team.all(func(p: String) -> bool: return data["prosecutors"].has(p)):
 		return "choose two prosecutors"
 	for part: String in data["charges"][id]["parts"]:
-		if pins.get(part, "") not in hand:
-			return "pin a card to every part of the charge"
+		if pins.get(part, "") not in case_file:
+			return "say how you'll prove every part of the charge"
 	charge = id
 	plan = pins.duplicate()
 	prosecutors = team.duplicate()
@@ -274,7 +310,7 @@ func _charge(id: String, pins: Dictionary, team: Array) -> String:
 	stage = "pretrial"
 	_note("Charge filed: %s" % data["charges"][id]["name"], data["alibi"]["notice"])
 	if motion_pending():
-		_note("Motion to suppress", "%s wants the payroll kept out. He says the search warrant should never have been signed." % data["defense"])
+		_note("Motion to suppress", data["search"]["motion"] % data["defense"])
 	return ""
 
 
@@ -312,7 +348,7 @@ func _check_alibi() -> String:
 	var problem := _spend_week()
 	if problem == "":
 		alibi_checked = true
-		hand.append(data["alibi"]["card"])
+		case_file.append(data["alibi"]["card"])
 		_note("Checked: %s" % data["alibi"]["name"], card(data["alibi"]["card"])["text"])
 	return problem
 
@@ -323,7 +359,8 @@ func _answer_motion() -> String:
 	var problem := _spend_week()
 	if problem == "":
 		motion_answered = true
-		_note("Motion answered", "You write that the detectives took what they had to a judge and relied on the warrant the judge signed.")
+		_note("Motion answered", "You write that the detectives took what they had to a judge and relied on the warrant the judge signed." if good_faith()
+				else "You write that the warrant was sound. If it wasn't, no argument will save what it found.")
 	return problem
 
 
@@ -338,7 +375,7 @@ func _offer(id: String) -> String:
 	for strand: String in data["strands"]:
 		var total := 0
 		for c: String in data["strands"][strand]["worth"]:
-			total += int(data["strands"][strand]["worth"][c]) if c in hand else 0
+			total += int(data["strands"][strand]["worth"][c]) if c in case_file else 0
 		strong += int(total >= PROVED)
 	if strong >= (6 if id == "robbery" else 5):
 		charge = id
@@ -355,7 +392,7 @@ func _disclose(kept: Array) -> String:
 		return "you can only hold back what's on the list"
 	hidden = kept.duplicate()
 	disclosed = true
-	_note("The file goes to the defense", "Everything is in the box." if hidden.is_empty() else "You leave %d page%s out of the box." % [hidden.size(), "" if hidden.size() == 1 else "s"])
+	_note("The file goes to the defense", "Everything is in the box." if hidden.is_empty() else "Something stays behind in your drawer.")
 	return ""
 
 
@@ -365,13 +402,14 @@ func _go_to_trial() -> String:
 	if not disclosed:
 		return "send the defense its copy of the file first"
 	if motion_pending():
-		var grounds: Array = file["grounds"].get("p_drive", [])
-		var strong := grounds.filter(func(id: String) -> bool: return id in data["strong_grounds"]).size()
-		suppressed = strong == 0 or (strong == 1 and not motion_answered)
+		var search: Dictionary = data["search"]
+		var grounds: Array = file["grounds"].get(search["place"], [])
+		var strong := grounds.filter(func(id: String) -> bool: return id in search["strong"]).size()
+		suppressed = strong == 0 or (strong == 1 and not (motion_answered and good_faith()))
 		if suppressed:
-			_note("The payroll is out", "\"This warrant rested on very little,\" %s says. The jury will never hear about the envelope in the locker." % data["judge"], "Your grounds: %s" % _titles(grounds), "bad")
+			_note(search["title_out"], search["out"] % data["judge"], "Your grounds: %s" % _titles(grounds), "bad")
 		else:
-			_note("The payroll is in", "%s reads the warrant and denies the motion." % data["judge"], "Your grounds: %s" % _titles(grounds))
+			_note(search["title_in"], search["in"] % data["judge"], "Your grounds: %s" % _titles(grounds))
 	_draw_panel()
 	return ""
 
@@ -420,7 +458,7 @@ func _seat() -> String:
 	defense_struck = left[0]
 	for id: String in left:
 		var want: Dictionary = juror(id)["want"]
-		if want.has("strand") and data["strands"][want["strand"]]["worth"].keys().any(func(c: String) -> bool: return c in hand and not (c == "e_envelope" and suppressed)):
+		if want.has("strand") and data["strands"][want["strand"]]["worth"].keys().any(func(c: String) -> bool: return c in case_file and not is_out(c)):
 			defense_struck = id
 			break
 	left.erase(defense_struck)
@@ -452,7 +490,7 @@ func _call(id: String) -> String:
 	if id not in witnesses() or id in called:
 		return "you can't call them"
 	if called.size() >= WITNESSES:
-		return "the judge has allowed you %d witnesses" % WITNESSES
+		return "the judge won't give you any more witnesses"
 	called.append(id)
 	witness = id
 	questions = QUESTIONS
@@ -477,7 +515,7 @@ func _question(id: String) -> String:
 		_note(said, "%s is on his feet before you finish. The judge sends the jury out. \"A man's decision to stop talking is not evidence, counsel. Do that again and we start over.\"" % data["defense"], "He asked to stop, and the jury can't be told that. It cost you", "bad")
 	elif known.has(id):
 		_note(said, known[id]["text"], _admit(known[id]["gives"]), "good")
-	elif info["kind"] == "statement" and (info["by"] == witness or (witness == "det" and info["by"] == data["defendant"])):
+	elif info["kind"] == "statement" and (info["by"] == witness or (witness == "det" and info["by"] == defendant)):
 		var text: String = data["fronts"].get(id, info["text"])
 		if witness == "det":
 			text = "The detective reads from the notebook. \"He said, %s\"" % info["text"].trim_prefix("\"")
@@ -485,9 +523,9 @@ func _question(id: String) -> String:
 	elif info["kind"] == "statement":
 		judge = maxi(0, judge - 1)
 		_note(said, "\"Hearsay.\" \"Sustained. If %s has something to say, counsel, call %s.\"" % [card(info["by"])["title"], card(info["by"])["title"]], "A witness can't repeat what somebody else told them", "bad")
-	elif info["kind"] == "evidence" and witness in data["foundation"].get(id, []):
+	elif info["kind"] == "evidence" and witness in foundation(id):
 		_note(said, "%s looks it over and tells the jury what it is. %s" % [witness_title(witness), info["text"]], _admit([id]), "good")
-	elif info["kind"] == "evidence" and data["foundation"].get(id, []).is_empty():
+	elif info["kind"] == "evidence" and foundation(id).is_empty():
 		_note(said, "\"Objection. That's about what sort of person he is, not what happened.\" \"Sustained.\"", "The judge won't let this in through anyone", "bad")
 	elif info["kind"] == "evidence":
 		_note(said, "\"I've never seen that before.\" The judge waits. You put it back on the table.", "Someone who can identify it has to bring it in", "bad")
@@ -500,8 +538,8 @@ func _admit(ids: Array) -> String:
 	var fresh := ids.filter(func(id: String) -> bool: return id not in admitted)
 	for id: String in fresh:
 		admitted.append(id)
-		if id not in hand:
-			hand.append(id)
+		if id not in case_file:
+			case_file.append(id)
 	return "In evidence: %s" % _titles(fresh) if not fresh.is_empty() else ""
 
 
@@ -516,9 +554,9 @@ func _more_time() -> String:
 func _stipulate(id: String) -> String:
 	if stage != "state" or not has_technique("cole"):
 		return "you can't do that now"
-	if id not in hand or id in admitted or card(id)["kind"] != "evidence" or data["foundation"].get(id, []).is_empty():
+	if id not in case_file or id in admitted or card(id)["kind"] != "evidence" or foundation(id).is_empty():
 		return "choose an exhibit the jury hasn't seen"
-	if id == "e_envelope":
+	if data.has("search") and id == data["search"]["card"]:
 		return "the defense will never agree to that one"
 	techniques.erase("cole")
 	_note("Both sides agree", "%s is read to the jury. %s" % [card(id)["title"], card(id)["text"]], _admit([id]), "good")
@@ -555,11 +593,13 @@ func _pass() -> String:
 func _attack_ready(when: Dictionary) -> bool:
 	if when.has("charge") and when["charge"] != charge:
 		return false
-	if when.has("hand") and not ([when["hand"]] + when.get("or", [])).any(func(id: String) -> bool: return id in hand and id not in hidden):
+	if when.has("known") and not ([when["known"]] + when.get("or", [])).any(func(id: String) -> bool: return id in case_file and id not in hidden):
+		return false
+	if when.has("lacks") and when["lacks"] in case_file:
 		return false
 	if when.has("admitted") and when["admitted"] not in admitted:
 		return false
-	return not when.has("bad") or file["people"].get(data["defendant"], {"bad": 0})["bad"] >= int(when["bad"])
+	return not when.has("bad") or file["people"].get(defendant, {"bad": 0})["bad"] >= int(when["bad"])
 
 
 func _attack_blunted(attack: Dictionary) -> bool:
@@ -678,9 +718,8 @@ func _rest() -> String:
 func _go_on() -> String:
 	if stage != "ruling":
 		return "not yet"
-	defense_queue = ["dutra"]
-	if proved().size() >= TESTIFIES_AT:
-		defense_queue.append("joey")
+	defense_queue = data["defense_witnesses"].keys().filter(func(id: String) -> bool:
+		return id != defendant or proved().size() >= TESTIFIES_AT)
 	_next_defense()
 	return ""
 
@@ -744,7 +783,7 @@ func _challenge(line: String, id: String) -> String:
 		if data["extra_cards"].has(id):
 			_admit([id])
 		bonus[info["strand"]] = int(bonus.get(info["strand"], 0)) + 1
-		bonus["lies"] = int(bonus.get("lies", 0)) + (2 if witness == data["defendant"] else 1)
+		bonus["lies"] = int(bonus.get("lies", 0)) + (2 if witness == defendant else 1)
 		_note(said, info["broken"], "Their story breaks in front of the jury", "good")
 	return ""
 
@@ -768,7 +807,7 @@ func _close_case(cards: Array) -> String:
 	if stage != "closing":
 		return "it isn't time to close"
 	if cards.is_empty() or cards.size() > closing_size():
-		return "choose up to %d cards" % closing_size()
+		return "that's more than the jury will follow"
 	if not cards.all(func(id: String) -> bool: return id in admitted and cards.count(id) == 1):
 		return "you can only argue what the jury has heard"
 	argued = cards.duplicate()
@@ -830,7 +869,7 @@ func _satisfied(want: Dictionary) -> bool:
 	if want.has("strand"):
 		return level(want["strand"]) >= PROVED
 	if want.has("police"):
-		return not suppressed and file["people"].get(data["defendant"], {"bad": 0})["bad"] == 0 and not admitted_forbidden()
+		return not suppressed and file["people"].get(defendant, {"bad": 0})["bad"] == 0 and not admitted_forbidden()
 	if want.has("rivals"):
 		return open_rivals().is_empty()
 	if want.has("promises"):
@@ -852,19 +891,24 @@ func _reason(vote: Dictionary) -> String:
 		# Jurors who weren't answered on their own question each settle on a different strong point.
 		var strong := proved()
 		strong.sort_custom(func(a: String, b: String) -> bool: return level(a) > level(b))
+		if strong.is_empty():
+			return data["fallback"]
 		var place := jury.filter(func(id: String) -> bool: return votes.any(func(v: Dictionary) -> bool: return v["juror"] == id and v["final"] and v["first"] and not v["met"])).find(vote["juror"])
 		return data["strands"][strong[place % strong.size()]]["convinced"]
 	if vote["first"]:
 		return "I'd have convicted. The others kept asking me questions I couldn't answer."
 	if not vote["met"]:
 		return info["no"]
-	return data["rivals"][open_rivals()[0]] if not open_rivals().is_empty() else data["strands"][_weakest()]["missing"]
+	return data["rivals"][open_rivals()[0]] if not open_rivals().is_empty() else _missing(vote["juror"])
 
 
-func _weakest() -> String:
-	var ids: Array = data["strands"].keys()
-	ids.sort_custom(func(a: String, b: String) -> bool: return level(a) < level(b))
-	return ids[0]
+## Jurors who weren't convinced each name a different gap, worst first.
+func _missing(id: String) -> String:
+	var gaps: Array = data["strands"].keys().filter(func(strand: String) -> bool: return level(strand) < PROVED)
+	if gaps.is_empty():
+		gaps = data["strands"].keys()
+	gaps.sort_custom(func(a: String, b: String) -> bool: return level(a) < level(b))
+	return data["strands"][gaps[jury.find(id) % gaps.size()]]["missing"]
 
 
 ## Reads the verdict, or sends a hung jury home.
@@ -884,7 +928,7 @@ func _retry() -> String:
 		return "there's no new trial"
 	attempt += 1
 	outcome = ""
-	hand = hand.filter(func(id: String) -> bool: return id in file["hand"] or data["extra_cards"].has(id))
+	case_file = case_file.filter(func(id: String) -> bool: return id in file["case_file"] or data["extra_cards"].has(id))
 	called = []
 	admitted = []
 	shaken = {}
@@ -908,11 +952,11 @@ func _end(result: String) -> String:
 
 ## What the investigation did to the trial, for the last screen: {good, text}.
 func links() -> Array:
-	var suspect: Dictionary = file["people"].get(data["defendant"], {"shown": [], "lawyer": false, "bad": 0})
+	var suspect: Dictionary = file["people"].get(defendant, {"shown": [], "lawyer": false, "bad": 0})
 	return data["links"].filter(func(link: Dictionary) -> bool:
-		if link.has("has") and not link["has"].any(func(id: String) -> bool: return id in file["hand"]):
+		if link.has("has") and not link["has"].any(func(id: String) -> bool: return id in file["case_file"]):
 			return false
-		if link.has("lacks") and link["lacks"].any(func(id: String) -> bool: return id in file["hand"]):
+		if link.has("lacks") and link["lacks"].any(func(id: String) -> bool: return id in file["case_file"]):
 			return false
 		if link.has("shown") and not link["shown"].any(func(id: String) -> bool: return id in suspect["shown"]):
 			return false
@@ -927,3 +971,16 @@ func _titles(ids: Array) -> String:
 
 func _note(title: String, text: String, tag := "", tone := "") -> void:
 	log.append({"title": title, "text": text, "tag": tag, "tone": tone})
+
+
+## The trial's part of the case record.
+func record() -> Dictionary:
+	var convicted := outcome in ["guilty", "overturned", "plea"]
+	return {"arrested": defendant, "charge": charge, "outcome": outcome, "arrests": 1, "convictions": int(convicted),
+		"votes": votes.map(func(vote: Dictionary) -> Dictionary: return {"juror": vote["juror"], "guilty": vote["final"]}),
+		"proved": proved(), "lost": lost(), "hidden": hidden.duplicate(), "attempts": attempt}
+
+
+## What the jury heard and stopped believing, or never got to hear.
+func lost() -> Array:
+	return case_file.filter(func(id: String) -> bool: return shaken.has(id) or is_out(id))

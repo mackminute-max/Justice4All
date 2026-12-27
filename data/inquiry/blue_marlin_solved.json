@@ -1,191 +1,492 @@
 [
- {
-  "detective": "cruz",
-  "place": "p_lobby",
-  "type": "visit"
- },
- {
-  "card": "t_robber",
-  "person": "rosa",
-  "type": "ask"
- },
- {
-  "card": "t_robber",
-  "person": "rosa",
-  "type": "pin"
- },
- {
-  "card": "t_envelope",
-  "person": "rosa",
-  "type": "ask"
- },
- {
-  "card": "t_time",
-  "person": "walter",
-  "type": "pin"
- },
- {
-  "type": "leave"
- },
- {
-  "detective": "price",
-  "place": "p_drive",
-  "type": "visit"
- },
- {
-  "card": "t_sedan",
-  "person": "otis",
-  "type": "ask"
- },
- {
-  "card": "s_otis_reed",
-  "person": "otis",
-  "type": "pin"
- },
- {
-  "card": "t_keys",
-  "person": "otis",
-  "type": "ask"
- },
- {
-  "card": "t_keys",
-  "person": "otis",
-  "type": "pin"
- },
- {
-  "card": "t_time",
-  "person": "joey",
-  "type": "pin"
- },
- {
-  "card": "t_sedan",
-  "person": "joey",
-  "type": "pin"
- },
- {
-  "type": "leave"
- },
- {
-  "card": "dana",
-  "desk": "records",
-  "type": "request"
- },
- {
-  "card": "leo",
-  "desk": "records",
-  "type": "request"
- },
- {
-  "type": "end_shift"
- },
- {
-  "detective": "cruz",
-  "place": "p_gulfway",
-  "type": "visit"
- },
- {
-  "card": "t_courier",
-  "person": "ines",
-  "type": "pin"
- },
- {
-  "card": "leo",
-  "person": "ines",
-  "type": "pin"
- },
- {
-  "type": "leave"
- },
- {
-  "detective": "price",
-  "place": "p_marsh",
-  "type": "visit"
- },
- {
-  "card": "t_time",
-  "person": "leo",
-  "type": "ask"
- },
- {
-  "card": "e_carbon",
-  "person": "leo",
-  "statement": "s_leo_room",
-  "type": "confront"
- },
- {
-  "card": "t_keys",
-  "person": "leo",
-  "type": "pin"
- },
- {
-  "type": "leave"
- },
- {
-  "type": "end_shift"
- },
- {
-  "detective": "cruz",
-  "place": "p_drive",
-  "type": "visit"
- },
- {
-  "card": "e_stub",
-  "person": "joey",
-  "statement": "s_joey_stub",
-  "type": "confront"
- },
- {
-  "card": "s_otis_lost",
-  "person": "joey",
-  "statement": "s_joey_lost",
-  "type": "confront"
- },
- {
-  "type": "leave"
- },
- {
-  "cards": [
-   "e_stub",
-   "s_walter_bell"
-  ],
-  "place": "p_drive",
-  "type": "warrant"
- },
- {
-  "slot": "who",
-  "type": "board",
-  "value": "joey"
- },
- {
-  "slot": "window",
-  "type": "board",
-  "value": [
-   "e_envelope",
-   "s_ines_call",
-   "s_walter_bell",
-   "s_rosa_robber"
-  ]
- },
- {
-  "slot": "car",
-  "type": "board",
-  "value": [
-   "e_stub",
-   "s_otis_lost"
-  ]
- },
- {
-  "slot": "others",
-  "type": "board",
-  "value": [
-   "r_dana",
-   "s_ines_kerb"
-  ]
- },
- {
-  "type": "review"
- },
- {
-  "type": "arrest"
- }
+ [
+  {
+   "detective": "cruz",
+   "place": "p_lobby",
+   "type": "visit"
+  },
+  {
+   "card": "t_robber",
+   "person": "rosa",
+   "type": "ask"
+  },
+  {
+   "card": "t_envelope",
+   "person": "rosa",
+   "type": "ask"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "detective": "price",
+   "place": "p_drive",
+   "type": "visit"
+  },
+  {
+   "card": "t_sedan",
+   "person": "otis",
+   "type": "ask"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "card": "t_sedan",
+   "desk": "records",
+   "type": "request"
+  },
+  {
+   "type": "end_shift"
+  },
+  {
+   "detective": "cruz",
+   "place": "p_lobby",
+   "type": "visit"
+  },
+  {
+   "card": "dana",
+   "person": "walter",
+   "type": "ask"
+  },
+  {
+   "card": "t_robbery",
+   "person": "walter",
+   "type": "ask"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "detective": "price",
+   "place": "p_dock",
+   "type": "visit"
+  },
+  {
+   "card": "t_sedan",
+   "person": "pruitt",
+   "type": "ask"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "type": "end_shift"
+  },
+  {
+   "detective": "cruz",
+   "place": "p_reed",
+   "type": "visit"
+  },
+  {
+   "card": "t_time",
+   "person": "dana",
+   "type": "ask"
+  },
+  {
+   "card": "t_sedan",
+   "person": "dana",
+   "type": "pin"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "detective": "price",
+   "place": "p_cannery",
+   "type": "visit"
+  },
+  {
+   "prop": "time_card",
+   "type": "mark"
+  },
+  {
+   "card": "dana",
+   "person": "marge",
+   "type": "pin"
+  },
+  {
+   "card": "e_timecard",
+   "person": "marge",
+   "type": "ask"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "slot": "who",
+   "type": "board",
+   "value": "dana"
+  },
+  {
+   "slot": "window",
+   "type": "board",
+   "value": [
+    "s_otis_reed",
+    "s_pruitt_reed",
+    "s_walter_grudge",
+    "s_marge_gap"
+   ]
+  },
+  {
+   "slot": "car",
+   "type": "board",
+   "value": [
+    "r_sedan",
+    "s_dana_nobody"
+   ]
+  },
+  {
+   "type": "arrest"
+  }
+ ],
+ [
+  {
+   "detective": "cruz",
+   "place": "p_lobby",
+   "type": "visit"
+  },
+  {
+   "card": "t_robber",
+   "person": "rosa",
+   "type": "ask"
+  },
+  {
+   "card": "t_robber",
+   "person": "rosa",
+   "type": "pin"
+  },
+  {
+   "card": "t_envelope",
+   "person": "rosa",
+   "type": "ask"
+  },
+  {
+   "card": "t_time",
+   "person": "walter",
+   "type": "pin"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "detective": "price",
+   "place": "p_drive",
+   "type": "visit"
+  },
+  {
+   "card": "t_sedan",
+   "person": "otis",
+   "type": "ask"
+  },
+  {
+   "card": "s_otis_reed",
+   "person": "otis",
+   "type": "pin"
+  },
+  {
+   "card": "t_keys",
+   "person": "otis",
+   "type": "ask"
+  },
+  {
+   "card": "t_keys",
+   "person": "otis",
+   "type": "pin"
+  },
+  {
+   "card": "t_time",
+   "person": "joey",
+   "type": "pin"
+  },
+  {
+   "card": "t_sedan",
+   "person": "joey",
+   "type": "pin"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "card": "dana",
+   "desk": "records",
+   "type": "request"
+  },
+  {
+   "card": "leo",
+   "desk": "records",
+   "type": "request"
+  },
+  {
+   "type": "end_shift"
+  },
+  {
+   "detective": "cruz",
+   "place": "p_gulfway",
+   "type": "visit"
+  },
+  {
+   "card": "t_courier",
+   "person": "ines",
+   "type": "pin"
+  },
+  {
+   "card": "leo",
+   "person": "ines",
+   "type": "pin"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "detective": "price",
+   "place": "p_marsh",
+   "type": "visit"
+  },
+  {
+   "card": "t_time",
+   "person": "leo",
+   "type": "ask"
+  },
+  {
+   "card": "e_carbon",
+   "person": "leo",
+   "statement": "s_leo_room",
+   "type": "confront"
+  },
+  {
+   "card": "t_keys",
+   "person": "leo",
+   "type": "pin"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "type": "end_shift"
+  },
+  {
+   "detective": "cruz",
+   "place": "p_drive",
+   "type": "visit"
+  },
+  {
+   "card": "e_stub",
+   "person": "joey",
+   "statement": "s_joey_stub",
+   "type": "confront"
+  },
+  {
+   "card": "s_otis_lost",
+   "person": "joey",
+   "statement": "s_joey_lost",
+   "type": "confront"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "cards": [
+    "e_stub",
+    "s_walter_bell"
+   ],
+   "place": "p_drive",
+   "type": "warrant"
+  },
+  {
+   "slot": "who",
+   "type": "board",
+   "value": "joey"
+  },
+  {
+   "slot": "window",
+   "type": "board",
+   "value": [
+    "e_envelope",
+    "s_ines_call",
+    "s_walter_bell",
+    "s_rosa_robber"
+   ]
+  },
+  {
+   "slot": "car",
+   "type": "board",
+   "value": [
+    "e_stub",
+    "s_otis_lost"
+   ]
+  },
+  {
+   "slot": "others",
+   "type": "board",
+   "value": [
+    "r_dana",
+    "s_ines_kerb"
+   ]
+  },
+  {
+   "type": "review"
+  },
+  {
+   "type": "arrest"
+  }
+ ],
+ [
+  {
+   "detective": "cruz",
+   "place": "p_lobby",
+   "type": "visit"
+  },
+  {
+   "card": "t_robber",
+   "person": "rosa",
+   "type": "ask"
+  },
+  {
+   "card": "t_envelope",
+   "person": "rosa",
+   "type": "ask"
+  },
+  {
+   "card": "t_robbery",
+   "person": "walter",
+   "type": "ask"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "detective": "price",
+   "place": "p_drive",
+   "type": "visit"
+  },
+  {
+   "card": "t_keys",
+   "person": "otis",
+   "type": "ask"
+  },
+  {
+   "card": "t_sedan",
+   "person": "joey",
+   "type": "ask"
+  },
+  {
+   "card": "t_keys",
+   "person": "joey",
+   "type": "pin"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "card": "leo",
+   "desk": "records",
+   "type": "request"
+  },
+  {
+   "card": "t_sedan",
+   "desk": "records",
+   "type": "request"
+  },
+  {
+   "type": "end_shift"
+  },
+  {
+   "detective": "cruz",
+   "place": "p_dock",
+   "type": "visit"
+  },
+  {
+   "prop": "blue_cap",
+   "type": "mark"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "detective": "price",
+   "place": "p_gulfway",
+   "type": "visit"
+  },
+  {
+   "card": "e_cap",
+   "person": "ines",
+   "type": "ask"
+  },
+  {
+   "card": "t_robbery",
+   "person": "ines",
+   "type": "ask"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "type": "end_shift"
+  },
+  {
+   "detective": "cruz",
+   "place": "p_marsh",
+   "type": "visit"
+  },
+  {
+   "card": "t_time",
+   "person": "leo",
+   "type": "ask"
+  },
+  {
+   "card": "t_sedan",
+   "person": "leo",
+   "type": "pin"
+  },
+  {
+   "card": "e_carbon",
+   "person": "leo",
+   "statement": "s_leo_car",
+   "type": "confront"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "detective": "price",
+   "place": "p_reed",
+   "type": "visit"
+  },
+  {
+   "card": "e_carbon",
+   "person": "dana",
+   "type": "ask"
+  },
+  {
+   "type": "leave"
+  },
+  {
+   "slot": "who",
+   "type": "board",
+   "value": "leo"
+  },
+  {
+   "slot": "window",
+   "type": "board",
+   "value": [
+    "e_cap",
+    "s_ines_cap",
+    "s_ines_leo",
+    "s_rosa_gulfway"
+   ]
+  },
+  {
+   "slot": "car",
+   "type": "board",
+   "value": [
+    "e_carbon",
+    "s_joey_cap",
+    "s_dana_loan"
+   ]
+  },
+  {
+   "type": "arrest"
+  }
+ ]
 ]

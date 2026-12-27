@@ -1,6 +1,7 @@
 extends SceneTree
 ## Runs every test. Exits with code 1 if anything fails.
 ## godot --headless --path . --script res://tests/run_all.gd
+## Add "-- trial" to run only the tests with that word in their name.
 
 const SUITES := [
 	preload("res://tests/test_core.gd"),
@@ -14,12 +15,13 @@ const SUITES := [
 
 
 func _initialize() -> void:
+	var words := OS.get_cmdline_user_args()
 	var total := 0
 	var failed := 0
 	for script: GDScript in SUITES:
 		for method in script.get_script_method_list():
 			var test: String = method["name"]
-			if not test.begins_with("test_"):
+			if not test.begins_with("test_") or not words.is_empty() and not Array(words).any(func(word: String) -> bool: return test.contains(word)):
 				continue
 			var suite: Object = script.new()
 			suite.call(test)
