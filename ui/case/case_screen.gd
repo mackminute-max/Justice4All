@@ -1,5 +1,5 @@
 extends "res://ui/look/talking.gd"
-## What the scene and the interviews share: the partners at the top, and the clipboard at the bottom right.
+## What the scene and the interviews share: the partners at the top right, and the clipboard at the bottom right.
 
 const LIFTED := Vector2(924, 234)
 const LOWERED := Vector2(924, 616)
@@ -22,23 +22,39 @@ func _clear() -> void:
 	_focus = null
 
 
-## Both partners. The one the player is working with is teal, and a click on the other switches.
-func _partners() -> void:
-	var x := 284.0
-	for by: String in inv.setup["detectives"]:
-		if inv.phase == "talk" and not inv.talks.has(by):
-			continue
-		var words := Look.column([Look.label(host.title_of(by).to_upper(), 19 / Look.text_scale, Look.TITLE), Look.fitted(_doing(by), 11.5 / Look.text_scale, Vector2(180, 27))], 0)
-		var card := Look.card(Look.row([Look.portrait(by, "calm", host.title_of(by), Vector2(38, 42)), words], 8), _switch.bind(by), Look.TEAL if by == view["who"] else Look.PAPER, 6)
+## Both partners, beside the paper buttons. The one the player is working with is larger, and a click on the other switches.
+## `right` is how far the buttons reach from the right edge.
+func _partners(right: float) -> void:
+	var x := Look.STAGE.x - right - 5
+	var here: Array = inv.setup["detectives"].filter(func(by: String) -> bool: return inv.phase != "talk" or inv.talks.has(by))
+	here.reverse()
+	for by: String in here:
+		var area := Vector2(64, 70) if by == view["who"] else Vector2(46, 50)
+		var face := Look.picture(Look.texture("res://art/people/%s_calm.png" % by), host.title_of(by), area - Vector2(12, 12), Rect2(0.2, 0, 0.6, 0.8))
+		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var card := Look.button("", _switch.bind(by), Look.PAPER)
+		card.add_child(Look.place(face, 6, 6))
 		card.accessibility_name = "%s. %s" % [host.title_of(by), _doing(by)]
-		add_child(Look.place(card, x, 14, 236, 62))
-		x += 246
+		card.tooltip_text = host.title_of(by)
+		x -= area.x
+		add_child(Look.place(card, x, 10, area.x, area.y))
+		if _has_news(by):
+			var star := Look.box(Look.symbol("star", 14), Look.GOLD, 3, 0, 2)
+			star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(Look.place(star, x - 9, 8))
+		x -= 13
 
 
+## The search has turned up something this one hasn't asked anybody about.
+func _has_news(by: String) -> bool:
+	return by != view["who"] and inv.phase == "scene" and inv.roles.get(by, "") != "search" and inv.looked.any(func(item: String) -> bool: return not view["finds"].has(item))
+
+
+## Said aloud by a screen reader, now that the portraits have no words.
 func _doing(by: String) -> String:
 	if inv.phase == "scene" and inv.roles[by] == "search":
 		return "Working the Scene"
-	if by != view["who"] and inv.phase == "scene" and inv.looked.any(func(item: String) -> bool: return not view["finds"].has(item)):
+	if _has_news(by):
 		return "Something new to ask about"
 	var person: String = inv.talks.get(by, "")
 	if person == "":

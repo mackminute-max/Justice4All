@@ -72,8 +72,7 @@ func _choose_roles() -> void:
 func _map() -> void:
 	add_child(_behind("lot" if inv.data["rooms"].has("lot") else inv.data["scene"]["areas"].keys()[0]))
 	add_child(Look.title_card("The %s" % _place_name(), "Working the Scene", host.when()))
-	_partners()
-	host.signs(self, "Release the scene", _leave, "done")
+	_partners(host.signs(self, "Release the scene", _leave, "done"))
 	add_child(Look.place(FloorPlan.new(inv, view.get("last_area", ""), _enter), 284, 86))
 	_time_left()
 	var list := Look.column([], 7)
@@ -126,10 +125,9 @@ func _room() -> void:
 	var listed: bool = area in inv.inventoried
 	add_child(RoomView.new(inv, area, _pointed() + ([_item] if _item != "" else []), inv.visible_items(area) if listed else [], host.title_of, _pick))
 	add_child(Look.title_card(inv.data["scene"]["areas"][area]["name"], "Working the Scene", host.when()))
-	_partners()
-	host.signs(self, "Floor plan", func() -> void:
+	_partners(host.signs(self, "Floor plan", func() -> void:
 		view["area"] = ""
-		_build(), "back")
+		_build(), "back"))
 	_time_left()
 	if not listed:
 		var take := Look.button("Take inventory", func() -> void:
@@ -210,8 +208,7 @@ func _close_up() -> void:
 func _choose_person() -> void:
 	add_child(_behind("snackbar" if inv.data["rooms"].has("snackbar") else inv.data["scene"]["areas"].keys()[0]))
 	add_child(Look.title_card("The %s" % _place_name(), "Canvassing Witnesses", host.when()))
-	_partners()
-	host.signs(self, "Release the scene", _leave, "done")
+	_partners(host.signs(self, "Release the scene", _leave, "done"))
 	var over := func(id: String) -> bool: return id in inv.closed or inv.people.has(id) and inv.people[id]["lawyer"] or not inv.people.has(id) and inv.interviews_left() <= 0
 	var left: bool = inv.data["scene"]["people"].any(func(id: String) -> bool: return not over.call(id))
 	add_child(Look.place(Look.box(Look.wrapped("WHO DOES %s TALK TO?" % host.first_name(view["who"]).to_upper() if left else "THERE'S NOBODY LEFT TO TALK TO", 24 / Look.text_scale, Look.TITLE), Look.PAPER, 12), 284, 92, 482, 48))
@@ -265,12 +262,10 @@ func _release() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not host.has_note() and (_item != "" or _leaving or view["area"] != "") and not inv.roles.is_empty():
+	if event.is_action_pressed("ui_cancel") and not host.has_note() and (_item != "" or _leaving):
 		get_viewport().set_input_as_handled()
 		if _leaving:
 			_leaving = false
-		elif _item != "":
-			_item = ""
 		else:
-			view["area"] = ""
+			_item = ""
 		_build()

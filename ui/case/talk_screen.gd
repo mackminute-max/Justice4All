@@ -29,8 +29,7 @@ func _build() -> void:
 	view["read"][_person] = true
 	add_child(_place())
 	add_child(Look.title_card(_where(), "Interrogation" if inv.custody else "Canvassing Witnesses" if inv.phase == "scene" else "Interview", host.when()))
-	_partners()
-	host.signs(self, "End interview", _finish, "done")
+	_partners(host.signs(self, "End interview", _finish, "done"))
 	_readings()
 	_speaker(_person, inv.expression(_person), host.title_of(_person))
 	var heard := _exchange()
@@ -58,8 +57,11 @@ func _where() -> String:
 
 
 func _readings() -> void:
-	var y := 146.0
-	for by: String in inv.talks:
+	# They stand on top of the words about to be said, so they're near the actions that change them.
+	var y := 490.0
+	var here: Array = inv.talks.keys()
+	here.reverse()
+	for by: String in here:
 		if inv.talks[by] != _person:
 			continue
 		var read: Dictionary = inv.reading(by, _person)
@@ -76,8 +78,9 @@ func _readings() -> void:
 		paper.custom_minimum_size.x = 256
 		add_child(paper)
 		paper.reset_size()
+		y -= paper.size.y
 		paper.position = Vector2(16, y)
-		y += paper.size.y + 10
+		y -= 10
 
 
 # --- What was said ---

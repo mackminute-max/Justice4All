@@ -94,8 +94,12 @@ func resume() -> bool:
 	return true
 
 
-func save() -> void:
-	saves.write(inv.to_save().merged({"view": view}))
+func can_save() -> bool:
+	return inv != null
+
+
+func save() -> bool:
+	return saves.write(inv.to_save().merged({"view": view}))
 
 
 ## Sends a command and saves. A second click on the same button carries the same count and is refused.

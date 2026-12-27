@@ -320,10 +320,6 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 		"back": stroke.call([[16, 4], [7, 12], [16, 20]])
 		"up": stroke.call([[4, 15], [12, 7], [20, 15]])
 		"down": stroke.call([[4, 8], [12, 16], [20, 8]])
-		"letters":
-			stroke.call([[2, 20], [8, 4], [14, 20]])
-			stroke.call([[4.5, 14], [11.5, 14]])
-			stroke.call([[15, 20], [18.5, 11], [22, 20]])
 		"talk": stroke.call([[3, 4], [21, 4], [21, 16], [11, 16], [6, 21], [6, 16], [3, 16], [3, 4]])
 		"pin":
 			on.draw_circle(Vector2(12, 8) * k, 5.5 * k, color)

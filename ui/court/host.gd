@@ -65,8 +65,12 @@ func resume() -> bool:
 	return true
 
 
-func save() -> void:
-	saves.write(trial.to_save().merged({"number": number}))
+func can_save() -> bool:
+	return trial != null
+
+
+func save() -> bool:
+	return saves.write(trial.to_save().merged({"number": number}))
 
 
 ## Sends a command and saves. A second click on the same button carries the same count and is refused.

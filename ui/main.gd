@@ -10,6 +10,7 @@ const FieldScreen := preload("res://ui/field_screen.gd")
 const Inquiry := preload("res://src/inquiry/inquiry.gd")
 const CaseHost := preload("res://ui/case/host.gd")
 const CourtHost := preload("res://ui/court/host.gd")
+const Options := preload("res://ui/look/options.gd")
 const Kit := preload("res://ui/kit.gd")
 const OfficeScreen := preload("res://ui/inquiry/office_screen.gd")
 const ReviewScreen := preload("res://ui/review_screen.gd")
@@ -38,6 +39,7 @@ var _screen: Control
 
 func _ready() -> void:
 	theme = Kit.theme()
+	Options.restore()
 	var backdrop := ColorRect.new()
 	backdrop.color = Kit.NIGHT
 	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)

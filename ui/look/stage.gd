@@ -12,6 +12,7 @@ static var by_touch := false
 
 var screen: Control
 var sheet: Control
+var _kept: Control  # a sheet that waits while the Case File is open over it
 var _center: Control
 var _note: Control
 var _clicked := Vector2.ZERO
@@ -73,7 +74,9 @@ func _keys(on: bool) -> void:
 
 
 func show_screen(next: Control) -> void:
-	close_sheet()
+	while sheet != null:
+		close_sheet()
+	close_note()
 	if screen != null:
 		_center.remove_child(screen)
 		screen.queue_free()
@@ -83,7 +86,10 @@ func show_screen(next: Control) -> void:
 
 
 func open_sheet(next: Control) -> void:
+	var under := _kept
+	_kept = null
 	close_sheet()
+	_kept = under
 	sheet = next
 	sheet.size = Look.STAGE
 	_center.add_child(sheet)
@@ -92,12 +98,30 @@ func open_sheet(next: Control) -> void:
 	screen.visible = false
 
 
+## Puts the open sheet aside, so the next one goes over it and gives it back.
+func keep_sheet() -> void:
+	if sheet == null:
+		return
+	_kept = sheet
+	sheet = null
+	_kept.visible = false
+	_kept.process_mode = Node.PROCESS_MODE_DISABLED
+
+
 func close_sheet() -> void:
 	close_note()
 	if sheet != null:
 		_center.remove_child(sheet)
 		sheet.queue_free()
 		sheet = null
+	if _kept != null:
+		sheet = _kept
+		_kept = null
+		sheet.visible = true
+		sheet.process_mode = Node.PROCESS_MODE_INHERIT
+		if sheet.has_method("_build"):
+			sheet._build()
+		return
 	if screen != null:
 		screen.process_mode = Node.PROCESS_MODE_INHERIT
 		screen.visible = true

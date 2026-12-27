@@ -24,6 +24,7 @@ func _init(on: Control, start_at := "") -> void:
 	inv = host.inv
 	_start = start_at
 	size = Look.STAGE
+	set_meta("file", true)
 
 
 func _ready() -> void:
@@ -42,14 +43,6 @@ func _build() -> void:
 	add_child(Look.place(Look.label("%s / %s" % [inv.data["number"], inv.time_name()], 14 / Look.text_scale, Look.TYPED, Look.PAPER), 34, 62))
 	var close := Look.sign_button("Close" if not picked.is_valid() else "Never mind", "back", closed.emit, Look.CORAL, 26)
 	add_child(close)
-	if not picked.is_valid():
-		var letters := Look.button("", func() -> void:
-			host.bigger()
-			_build(), Look.PAPER)
-		letters.tooltip_text = "Larger text"
-		letters.accessibility_name = "Larger text"
-		letters.add_child(Look.place(Look.symbol("letters", 28), 10, 10))
-		add_child(Look.place(letters, close.position.x - 57, 15, 48, 49))
 	var things: Array = inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] in ["evidence", "record"] and _may(id))
 	var left := Look.column([], 4)
 	left.add_child(_heading("Things", Look.PRICE_HAND, 27))

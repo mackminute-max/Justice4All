@@ -30,6 +30,7 @@ var _open := ""
 
 func _init() -> void:
 	size = Look.STAGE
+	set_meta("file", true)
 
 
 func show_tab(index: int, id := "") -> void:
