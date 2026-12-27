@@ -104,7 +104,8 @@ func close_sheet() -> void:
 
 
 ## A small paper note that explains something, or asks one question. Any click outside closes it.
-func note(title: String, text: String, choices: Array = []) -> void:
+## `aloud` is for words somebody is saying, which get the comic lettering wherever they're in quotes.
+func note(title: String, text: String, choices: Array = [], aloud := false) -> void:
 	close_note()
 	_note = Control.new()
 	_note.size = Look.STAGE
@@ -115,7 +116,7 @@ func note(title: String, text: String, choices: Array = []) -> void:
 	_center.add_child(_note)
 	var body := Look.column([Look.wrapped(title.to_upper(), 28, Look.TITLE)], 12)
 	if text != "":
-		body.add_child(Look.wrapped(text, 16))
+		body.add_child(Look.Speech.lines(text) if aloud else Look.wrapped(text, 16))
 	var foot := HFlowContainer.new()
 	foot.add_theme_constant_override("h_separation", 12)
 	foot.add_theme_constant_override("v_separation", 12)

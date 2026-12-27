@@ -25,10 +25,10 @@ func _build() -> void:
 	add_child(Look.title_card("Motions", "Before the trial", host.when(), Look.GOLD))
 	host.signs(self)
 	add_child(Look.place(Look.portrait(trial.lawyer()["art"], "calm", trial.lawyer()["name"], Vector2(170, 235)), 60, 170))
-	add_child(Look.place(Look.balloon(motion["text"], 640, Vector2(-1, 0), 17), 260, 176))
+	add_child(Look.place(Look.balloon(motion["text"], 640, Vector2(-1, 0)), 260, 176))
 	add_child(Look.place(Look.portrait(trial.court["judge_id"], "calm", trial.court["judge"], Vector2(170, 235)), 1050, 330))
 	var ruling := "%s%s" % ["" if not motion["answered"] else "I have the State's answer. ", motion["said"]]
-	add_child(Look.place(Look.balloon(ruling, 640, Vector2(1, 0), 18), 380, 386))
+	add_child(Look.place(Look.balloon(ruling, 640, Vector2(1, 0)), 380, 386))
 	var names: Array = motion["cards"].keys().filter(func(id: String) -> bool: return trial.kept_out.has(id)).map(func(id: String) -> String: return trial.card(id)["title"])
 	var some: Array = motion["cards"].keys().filter(func(id: String) -> bool: return trial.limited.has(id)).map(func(id: String) -> String: return trial.card(id)["title"])
 	var lines := []

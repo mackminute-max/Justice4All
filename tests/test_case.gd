@@ -5,6 +5,7 @@ const Catalog := preload("res://src/io/catalog.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Pages := preload("res://ui/case/pages.gd")
 const Player := preload("res://tools/investigation_player.gd")
+const Look := preload("res://ui/look/look.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 
 const CASE := "starlite"
@@ -144,3 +145,50 @@ func test_case_every_arrest_reaches_court() -> void:
 			ok(not charges.is_empty(), "and there's something to charge")
 			equal(trial.dispatch({"type": "charge", "charge": charges[0]}), "", "which can be filed")
 	ok(tried.size() >= 1, "somebody was arrested")
+
+
+## Words go in balloons, and what somebody does is told outside them.
+func test_case_speech_is_told_from_gestures() -> void:
+	for told: Array in [
+		["\"Red,\" the detective says. \"It's blue.\"", [[true, "Red. It's blue."]]],
+		["\"It was a Wednesday,\" he says, and gets a little red.", [[true, "It was a Wednesday."], [false, "He gets a little red."]]],
+		["\"He laughed,\" Mr. Salas says. \"So do I.\"", [[true, "He laughed. So do I."]]],
+		["\"Taped?\" She closes her eyes. \"I heard it shut.\"", [[true, "Taped?"], [false, "She closes her eyes."], [true, "I heard it shut."]]],
+		["He has said \"yes, sir\" four times.", [[false, "He has said \"yes, sir\" four times."]]],
+		["She stops.", [[false, "She stops."]]],
+	]:
+		equal(Look.Speech.pieces(told[0]), told[1], told[0])
+
+
+## Nothing said in an interview or on the stand needs a scroll bar, at any text size, and no words are lost between the pages.
+func test_case_every_answer_fits_its_pages() -> void:
+	var all := []
+	for file: String in ["investigation/starlite", "investigation/interviews/denny", "prosecution/starlite", "prosecution/rules"]:
+		_texts(JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % file)), all)
+	ok(all.size() > 500, "there's plenty to say")
+	var size_ := Look.text_scale
+	for scale_: float in Look.SIZES:
+		Look.text_scale = scale_
+		for text: String in all:
+			var parts := Look.Speech.portions(text, Look.Speech.LETTERS, 308, 330)
+			equal(" ".join(parts), text, "nothing is lost")
+			var answer: Array = Look.Speech.voice("Elena", text, 366, 360) + Look.Speech.shown(text, 366, 360)
+			var pieces := answer.size()
+			var pages: Array = Look.Speech.pages([answer], 360)
+			equal(pages.reduce(func(sum: int, page: Array) -> int: return sum + page.size(), 0), pieces, "every piece is on a page")
+			for page: Array in pages:
+				ok(Look.Speech.height(page) <= 360, "it fits: %s" % text)
+				for piece: Control in page:
+					piece.free()
+	Look.text_scale = size_
+
+
+func _texts(from: Variant, into: Array) -> void:
+	if from is Dictionary:
+		for key: String in from:
+			_texts(from[key], into)
+	elif from is Array:
+		for one: Variant in from:
+			_texts(one, into)
+	elif from is String and " " in from:
+		into.append(from)

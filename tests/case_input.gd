@@ -42,11 +42,16 @@ func _run() -> void:
 	_check(inv.commands.size() == before + 1, "a double click says it once")
 	_check(inv.people["nora"]["log"][-1]["said"] == shown, "and says what was shown")
 
+	# A long answer has a way on, and the actions come back after the last of it.
+	await _hear_out(host)
+
 	# The keyboard: focus shows the words, and Enter says them.
 	before = inv.commands.size()
 	_key(KEY_ENTER)
 	await _wait()
 	_check(inv.commands.size() == before + 1, "Enter says what's in focus: %s" % host.screen._verb)
+
+	await _hear_out(host)
 
 	# A finger: the first tap shows the words and the second says them.
 	before = inv.commands.size()
@@ -59,6 +64,19 @@ func _run() -> void:
 	await _wait()
 	_check(inv.commands.size() == before + 1, "the second tap says them")
 
+	# What a subject is shows only while it's being pointed at.
+	await _hear_out(host)
+	host.by_touch = false
+	host.screen._build()
+	await _wait()
+	_check(not is_instance_valid(host.screen._popup), "nothing about the subject shows by itself")
+	_move(Vector2(1090, 400))
+	await _wait()
+	_check(is_instance_valid(host.screen._popup), "pointing at a subject says what it is")
+	_move(Vector2(700, 60))
+	await _wait()
+	_check(not is_instance_valid(host.screen._popup), "and it goes away again")
+
 	# The Case File opens and closes without touching the case.
 	before = inv.commands.size()
 	host.open_file()
@@ -68,6 +86,16 @@ func _run() -> void:
 	_check(host.sheet == null and inv.commands.size() == before, "Escape closes the Case File")
 	print("%d problems" % _failed)
 	quit(1 if _failed > 0 else 0)
+
+
+func _hear_out(host: Control) -> void:
+	for i in 8:
+		if host.screen._heard:
+			break
+		_check(host.screen._buttons.values().all(func(button: Variant) -> bool: return not is_instance_valid(button)), "nothing else can be said before the end of the answer")
+		_key(KEY_ENTER)
+		await _wait()
+	_check(host.screen._heard, "Enter goes through the whole answer")
 
 
 func _action(index: int) -> Vector2:

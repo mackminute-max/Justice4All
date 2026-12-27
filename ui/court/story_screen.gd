@@ -78,7 +78,7 @@ func _open(id: String) -> void:
 	choices.append({"text": "Move it", "fill": Look.PAPER, "call": _move.bind(id)})
 	choices.append({"text": "Take it out", "fill": Look.PAPER, "call": func() -> void: host.send({"type": "unplace", "card": id})})
 	var words: String = trial.text_of(id) if trial.card(id)["kind"] != "statement" else "%s: \"%s\"" % [trial.title_of(trial.card(id)["by"]), trial.card(id)["text"]]
-	host.note(trial.card(id)["title"], "%s\n\n%s" % [words, "Who should tell the jury?" if now == "" else "%s tells the jury." % trial.title_of(now)], choices)
+	host.note(trial.card(id)["title"], "%s\n\n%s" % [words, "Who should tell the jury?" if now == "" else "%s tells the jury." % trial.title_of(now)], choices, trial.card(id)["kind"] == "statement")
 
 
 func _move(id: String) -> void:
@@ -112,7 +112,7 @@ func _opening() -> void:
 	if trial.promises.is_empty():
 		host.note("Your opening", "You haven't promised the jury anything yet. Choose up to three parts, in the order you want to say them. Whatever you promise, you have to prove.")
 		return
-	host.note("Your opening", "\n\n".join(trial.promises.map(func(part: String) -> String: return "\"%s\"" % trial.pre.promise_line(part))) + "\n\nWhatever you promise, you have to prove.")
+	host.note("Your opening", "\n\n".join(trial.promises.map(func(part: String) -> String: return "\"%s\"" % trial.pre.promise_line(part))) + "\n\nWhatever you promise, you have to prove.", [], true)
 
 
 ## Three chairs. Whoever was asked to bring something in takes the next one.

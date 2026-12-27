@@ -93,7 +93,7 @@ func _side() -> Control:
 		list.add_child(Look.title("Already sworn", 24))
 		for old: Dictionary in inv.submitted:
 			var what := "%s %s" % ["Arrest" if old["kind"] == "arrest" else "Fingerprint", Affidavit.name_of(inv, old["draft"]["subject"])] if old["kind"] != "search" else "Search %s" % inv.data["places"][old["place"]]["short"]
-			list.add_child(Look.wrapped("%s. %s: %s. %s" % [inv.data["times"][old["block"]], what, "approved" if old["approved"] else "refused", " ".join(old["words"])], 13))
+			list.add_child(Look.Speech.lines("%s. %s: %s. %s" % [inv.data["times"][old["block"]], what, "approved" if old["approved"] else "refused", " ".join(old["words"])], 13))
 	return list
 
 

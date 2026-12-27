@@ -7,7 +7,7 @@ const STORY := "story:"  # an action's name, when the player is choosing which s
 
 var _person := ""
 var _picking := false
-var _earlier := false
+var _popup: Control  # what the subject being pointed at is
 var _scroller: Control  # the list of subjects, and how far down it is
 var _at := 0
 
@@ -33,11 +33,10 @@ func _build() -> void:
 	host.signs(self, "End interview", _finish, "done")
 	_readings()
 	_speaker(_person, inv.expression(_person), host.title_of(_person))
-	_exchange()
-	if inv.is_silent(_person):
+	var heard := _exchange()
+	if heard and inv.is_silent(_person):
 		_say_caption("", "They've said all they're going to say for now.")
-	else:
-		_about()
+	elif heard:
 		_subjects()
 		_actions()
 	if _focus != null:
@@ -84,63 +83,64 @@ func _readings() -> void:
 # --- What was said ---
 
 
-func _exchange() -> void:
-	var talk := Look.column([], 10)
+func _exchange() -> bool:
+	const AREA := Rect2(536, 84, 382, 408)
+	var most := AREA.size.y - 48
 	var log: Array = inv.people[_person]["log"].filter(func(entry: Dictionary) -> bool: return entry["block"] == inv.block)
-	if log.is_empty():
-		if inv.custody:
-			talk.add_child(Look.box(Look.wrapped("%s reads them their rights, one line at a time. They sign the card." % host.first_name(inv.talks.keys()[0]), 14), Look.PAPER, 10, 0, 2))
-		talk.add_child(_spoken(inv.data["people"][_person]["look_custody" if inv.custody else "look"]))
-	else:
-		for entry: Dictionary in log if _earlier else [log.back()]:
-			_entry(talk, entry)
-	if log.size() > 1:
-		talk.add_child(Look.row([Look.button("Only the latest" if _earlier else "Earlier answers", func() -> void:
-			_earlier = not _earlier
-			_build(), Look.PAPER, 16)]))
-	var scroller := Look.scroll(talk)
-	add_child(Look.place(scroller, 536, 84, 382, 408))
-	if _earlier:
-		await get_tree().process_frame
-		if is_instance_valid(scroller):
-			scroller.scroll_vertical = 100000
+	var first := []
+	if inv.custody:
+		first.append(Look.Speech.told("%s reads them their rights, one line at a time. They sign the card." % host.first_name(inv.talks.keys()[0]), 366))
+	first.append_array(Look.Speech.shown(inv.data["people"][_person]["look_custody" if inv.custody else "look"], 366, most))
+	return _talk([first] + log.map(_answer.bind(most)), AREA)
 
 
-func _entry(talk: VBoxContainer, entry: Dictionary) -> void:
-	if entry.get("lines", []).is_empty():
+func _answer(entry: Dictionary, most: float) -> Array:
+	var out := []
+	var lines: Array = entry.get("lines", [])
+	if lines.is_empty():
 		if entry["said"] != "":
-			talk.add_child(_asked(entry["by"], entry["said"]))
-		talk.add_child(_spoken(entry["text"]))
-	for line: Array in entry.get("lines", []):
-		talk.add_child(_asked(line[0], line[1]) if inv.rules["detectives"].has(line[0]) else _spoken("\"%s\"" % line[1] if line[0] == _person else line[1]))
+			out.append_array(_asked(entry["by"], entry["said"], most))
+		out.append_array(Look.Speech.shown(entry["text"], 366, most))
+	for line: Array in lines:
+		out.append_array(_asked(line[0], line[1], most) if inv.rules["detectives"].has(line[0]) else Look.Speech.says(line[1], 366, most) if line[0] == _person else [Look.Speech.told(line[1], 366)])
 	if entry["cue"] != "":
-		talk.add_child(_spoken(entry["cue"]))
+		out.append_array(Look.Speech.shown(entry["cue"], 366, most))
 	if entry["tag"] == "broke":
-		talk.add_child(Look.box(Look.wrapped("THEY'VE CHANGED THEIR STORY", 18, Look.TITLE), Look.PAPER, 9, 0, 3))
+		out.append(Look.box(Look.title("They've changed their story", 18), Look.PAPER, 9, 0, 3))
 	if not entry["gives"].is_empty():
 		var chips := Look.column([Look.title("Worth asking about" if entry["tag"] == "ability" else "New in the %s" % host.file_name(), 16)], 6)
 		for id: String in entry["gives"]:
-			chips.add_child(Look.card(Look.wrapped(host.title_of(id), 13), host.peek.bind(id) if inv.data["places"].has(id) else _take.bind(id), Look.PAPER, 7))
-		talk.add_child(Look.box(chips, Look.TEAL, 9, 0, 3))
+			var name_: String = host.title_of(id)
+			var words := Look.fitted(name_, 13, Vector2(322, Look.measure(name_, 13, 322).y))
+			chips.add_child(Look.card(words, host.peek.bind(id) if inv.data["places"].has(id) else _take.bind(id), Look.PAPER, 7))
+		out.append(Look.box(chips, Look.TEAL, 9, 0, 3))
+	return out
 
 
-## What a detective said, out of the picture, so the balloon has a name instead of a tail.
-func _asked(by: String, words: String) -> Control:
-	return Look.column([Look.row([Look.box(Look.title(host.first_name(by), 14), Look.PAPER, 5, 0, 2)]), Look.balloon(words, 330, Vector2.ZERO, 14.5, 400)], 1)
+func _asked(by: String, words: String, most: float) -> Array:
+	return Look.Speech.voice(host.first_name(by), words, 366, most)
 
 
 # --- What to ask about ---
 
 
-## The words of what is being asked about, so nobody has to remember them.
-func _about() -> void:
-	var id: String = view["topic"]
+## What a subject is, while it's being pointed at. With a finger it shows once the subject is chosen, and stays until the next thing happens.
+func _about(id: String) -> void:
+	_hide_about()
 	var info: Dictionary = inv.card(id)
 	var words := "\"%s\"" % info["text"] if info["kind"] == "statement" else str(inv.text_of(id))
 	var head := Look.row([Look.wrapped(info["title"].to_upper(), 21 / Look.text_scale, Look.TITLE)], 8)
 	if inv.number(id) > 0:
 		head.add_child(Look.marker(inv.number(id), 24))
-	add_child(Look.place(Look.box(Look.column([head, Look.fitted(words, 13.5, Vector2(306, 86))], 3), Look.PAPER, 12), 930, 80, 334, 142))
+	_popup = Look.box(Look.column([head, Look.fitted(words, 13.5, Vector2(306, 86))], 3), Look.PAPER, 12)
+	_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(Look.place(_popup, 930, 80, 334, 142))
+
+
+func _hide_about() -> void:
+	if is_instance_valid(_popup):
+		_popup.queue_free()
+	_popup = null
 
 
 func _subjects() -> void:
@@ -174,10 +174,14 @@ func _subjects() -> void:
 			elif ["ask", "pin"].all(func(verb: String) -> bool: return _used_up(verb, id)):
 				words.add_child(Look.symbol("check", 16))
 			var card := Look.card(words, _take.bind(id), Look.TEAL if id == view["topic"] else Look.PAPER, 9)
+			card.mouse_entered.connect(_about.bind(id))
+			card.focus_entered.connect(_about.bind(id))
+			card.mouse_exited.connect(_hide_about)
+			card.focus_exited.connect(_hide_about)
 			list.add_child(card)
 			if id == view["topic"]:
 				_stay(card, _at)
-	add_child(Look.place(Look.clipboard("Which doesn't fit?" if _picking else "Questions", list, Vector2(340, 486), 352 if _picking else 300), 924, 234))
+	add_child(Look.place(Look.clipboard("Which doesn't fit?" if _picking else "Subjects", list, Vector2(340, 486), 352 if _picking else 300), 924, 234))
 	if not _picking:
 		var more := Look.button("Something else", func() -> void:
 			host.choose("Ask about", func(id: String) -> bool: return not inv.data["places"].has(id) and id != _person, "Ask about this", _take, view["topic"]), Look.PAPER, 19 / Look.text_scale)
@@ -218,6 +222,8 @@ func _take(id: String) -> void:
 	_picking = false
 	_verb = "ask"
 	_build()
+	if host.by_touch:
+		_about(id)
 
 
 # --- Saying it ---
@@ -262,11 +268,12 @@ func _arm(verb: String) -> void:
 		return
 	var words: String = inv.line(view["who"], action, view["topic"], verb.trim_prefix(STORY) if verb.begins_with(STORY) else "", _person)
 	if verb == "confront" and not _stories().is_empty():
-		words = "Choose which of the things they've said this doesn't fit."
+		_say_caption(host.title_of(view["who"]), "Choose which of the things they've said this doesn't fit.", inv.rules["verbs"][action]["text"])
+		return
 	var help: String = inv.rules["verbs"][action]["text"]
 	if not inv.Exchanges.written_for(inv, _person) and inv.people[_person]["played"].has("%s:%s:" % [action, view["topic"]]):
 		help = "You've already said this to them. Saying it again only wears them out."
-	_say_caption(host.title_of(view["who"]), words, help)
+	_say_caption(host.title_of(view["who"]), words, help, 128, true)
 
 
 func _press(verb: String) -> void:
@@ -278,10 +285,10 @@ func _press(verb: String) -> void:
 		_build()
 		return
 	_picking = false
-	_earlier = false
 	var story := verb.begins_with(STORY)
 	if host.send({"type": "talk", "by": view["who"], "verb": "confront" if story else verb, "card": view["topic"], "statement": verb.trim_prefix(STORY) if story else ""}, true):
 		_verb = "" if story else verb
+		_hear()
 		_build()
 
 
@@ -292,7 +299,7 @@ func _finish() -> void:
 		if inv.talks[by] == _person:
 			words.append("%s: %s" % [host.first_name(by), inv.data["people"][_person]["opinions"][by]])
 	words.append("Put %s on the witness list? They'd be told to expect a follow-up. The defense can question anyone on the list before a trial." % host.title_of(_person))
-	host.note(host.title_of(_person), "\n\n".join(words), [{"text": "List them", "call": _end.bind(true)}, {"text": "Leave them off", "fill": Look.PAPER, "call": _end.bind(false)}])
+	host.note(host.title_of(_person), "\n\n".join(words), [{"text": "List them", "call": _end.bind(true)}, {"text": "Leave them off", "fill": Look.PAPER, "call": _end.bind(false)}], true)
 
 
 func _end(witness: bool) -> void:

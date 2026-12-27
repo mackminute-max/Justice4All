@@ -10,7 +10,7 @@ static func fill(on: Control, page: VBoxContainer, foot: HBoxContainer) -> void:
 	var pre = trial.pre
 	var words: Dictionary = pre.rules["plea"]
 	for old: Dictionary in pre.talks:
-		var side := Look.column([Look.wrapped("You: \"%s\"" % pre.offer_line(old["offer"]["charge"], old["offer"]["rec"]), 13.5), Look.wrapped(old["text"], 15.5)], 4)
+		var side := Look.column([Look.Speech.lines("You: \"%s\"" % pre.offer_line(old["offer"]["charge"], old["offer"]["rec"]), 13.5), Look.Speech.lines(old["text"], 15.5)], 4)
 		page.add_child(Look.row([Look.portrait(trial.lawyer()["art"], "calm", trial.lawyer()["name"], Vector2(58, 74)), side], 12))
 		page.add_child(Look.line())
 	if not pre.agreed.is_empty():

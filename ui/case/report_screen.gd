@@ -35,6 +35,6 @@ func _build() -> void:
 		var skill: Dictionary = host._rules()["abilities"][info["ability"]]
 		page.add_child(Look.row([Look.portrait(id, "calm", info["name"], Vector2(76, 100)),
 			Look.column([Look.wrapped(info["name"].to_upper(), 27, Look.TITLE), Look.wrapped(info["profile"], 14), Look.wrapped("%s. %s" % [skill["name"], skill["text"]], 13)], 5)], 14))
-	add_child(Look.place(Look.balloon(from["says"], 256, Vector2(0, 1), 17), 30, 172))
+	add_child(Look.place(Look.balloon(from["says"], 256, Vector2(0, 1)), 30, 172))
 	add_child(Look.place(Look.portrait(from["lieutenant"], "calm", from["name"], Vector2(220, 300)), 48, 330))
 	add_child(Look.place(Look.box(Look.scroll(page), Look.PAPER, 22, 8), 330, 92, 680, 612))

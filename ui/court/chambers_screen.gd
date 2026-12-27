@@ -29,16 +29,16 @@ func _build() -> void:
 	var raised: bool = chamber["from"] == "lawyer"
 	add_child(Look.place(Look.portrait(lawyer["art"], "calm", lawyer["name"], Vector2(170, 235)), 60, 160))
 	add_child(Look.place(Look.portrait(judge, "calm", trial.court["judge"], Vector2(170, 235)), 1050, 330))
-	add_child(Look.place(Look.balloon(chamber["said"], 640, Vector2(-1, 0) if raised else Vector2(1, 0), 18), 260 if raised else 380, 166))
+	add_child(Look.place(Look.balloon(chamber["said"], 640, Vector2(-1, 0) if raised else Vector2(1, 0)), 260 if raised else 380, 166))
 	if chamber["ruling"] == "":
-		add_child(Look.place(Look.balloon(chamber["judge"], 640, Vector2(1, 0), 18), 380, 350))
+		add_child(Look.place(Look.balloon(chamber["judge"], 640, Vector2(1, 0)), 380, 350))
 		var ask := Look.button("Point to something the jury heard", func() -> void:
 			host.choose("Your answer", func(id: String) -> bool: return trial.heard.has(id), "Point to this", _answer), Look.CORAL, 24)
 		add_child(Look.place(ask, 380, 520, 470, 58))
 		add_child(Look.place(Look.button("Say nothing", _answer.bind(""), Look.PAPER, 22), 380, 594, 470, 50))
 		Look.focus(ask)
 		return
-	add_child(Look.place(Look.balloon(chamber["ruling"], 640, Vector2(1, 0), 18), 380, 350))
+	add_child(Look.place(Look.balloon(chamber["ruling"], 640, Vector2(1, 0)), 380, 350))
 	var next := Look.button("Proceed", host.send.bind({"type": "leave_chambers"}), Look.CORAL, 26)
 	add_child(Look.place(next, 1050, 600, 212, 58))
 	Look.focus(next)

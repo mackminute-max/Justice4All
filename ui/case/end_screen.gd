@@ -34,7 +34,7 @@ func _build() -> void:
 		_lines(one, [inv.data["closed_text"]])
 	else:
 		var last: Dictionary = inv.submitted.back()
-		one.add_child(Look.wrapped("%s: %s" % [inv.rules["decisions"]["da"], " ".join(last["words"])], 15))
+		one.add_child(Look.Speech.lines("%s: %s" % [inv.rules["decisions"]["da"], " ".join(last["words"])], 15))
 		one.add_child(Look.title("What you swore to", 21))
 		_lines(one, last["draft"]["lines"].filter(func(line: Dictionary) -> bool: return line["in"]).map(func(line: Dictionary) -> String: return Affidavit.sentence(inv, last["draft"]["subject"], line)))
 		one.add_child(Look.wrapped("Nobody has told you if you're right.", 15))

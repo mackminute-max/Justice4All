@@ -12,6 +12,8 @@ var _tapped := ""  # the action whose words were showing when the finger came do
 var _caption: Control
 var _focus: Control
 var _buttons := {}  # the actions along the bottom
+var _page := -1  # which page of the talk is showing, or -1 for the start of the latest answer
+var _heard := true  # the player has seen all of the latest answer
 
 
 func _init(on: Control) -> void:
@@ -78,24 +80,59 @@ func _action(verb: String, icon: String, name_: String, open: bool, hot: bool, p
 	return button
 
 
-## Only spoken words get a balloon. Anything with a gesture in it is told on square paper.
-func _spoken(text: String) -> Control:
-	if text.count("\"") == 2 and text.begins_with("\"") and text.ends_with("\""):
-		var balloon := Look.balloon(text.trim_prefix("\"").trim_suffix("\""), 344, Vector2(-1, 0), 17, 400)
-		var margin := MarginContainer.new()
-		margin.add_theme_constant_override("margin_left", 22)
-		margin.add_child(balloon)
-		return margin
-	return Look.box(Look.wrapped(text, 16), Look.PAPER, 14, 4, 3)
+## A new answer is about to be shown, from its beginning.
+func _hear() -> void:
+	_page = -1
+	_heard = false
 
 
-func _say_caption(who: String, words: String, below := "", tall := 128.0) -> void:
+## Shows one page of what was said, with a way on to the rest and a way back. Nothing here scrolls.
+## Each answer is a list of balloons and papers. True once the player has seen all of the last one.
+func _talk(answers: Array, area: Rect2) -> bool:
+	const FOOT := 48.0
+	var pages: Array = Look.Speech.pages(answers, area.size.y)
+	if pages.size() > 1:
+		pages = Look.Speech.pages(answers, area.size.y - FOOT)
+	var last: Array = Look.Speech.pages([answers.back()], area.size.y - (FOOT if pages.size() > 1 else 0.0)) if not answers.is_empty() else []
+	if _page < 0 or _page >= pages.size():
+		_page = maxi(0, pages.size() - last.size())
+	_heard = _heard or _page >= pages.size() - 1
+	for i in pages.size():
+		if i != _page:
+			for piece: Control in pages[i]:
+				piece.free()
+	if pages.is_empty():
+		return true
+	add_child(Look.place(Look.column(pages[_page], int(Look.Speech.GAP)), area.position.x, area.position.y, area.size.x))
+	var y := area.end.y - 40
+	if _page > 0:
+		add_child(Look.place(Look.button("Earlier", _turn.bind(-1), Look.PAPER, 18 / Look.text_scale), area.position.x + 22, y, 120, 38))
+	if _page < pages.size() - 1:
+		var on := Look.button("Next", _turn.bind(1), Look.CORAL, 20 / Look.text_scale)
+		add_child(Look.place(on, area.end.x - 142, y, 120, 38))
+		if not _heard:
+			_focus = on
+	return _heard
+
+
+func _turn(by: int) -> void:
+	_page = maxi(0, _page + by)
+	_build()
+
+
+## Each screen draws itself its own way.
+func _build() -> void:
+	pass
+
+
+## What is about to be said, or a word to the player, which stays typed.
+func _say_caption(who: String, words: String, below := "", tall := 128.0, aloud := false) -> void:
 	if _caption != null and is_instance_valid(_caption) and _caption.get_parent() == self:
 		remove_child(_caption)
 		_caption.queue_free()
 	var inside := Control.new()
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var text := Look.fitted(words, 18, Vector2(860, tall - 54 if who != "" else tall - 32))
+	var text := Look.fitted(words, Look.Speech.LETTERS if aloud else 18.0, Vector2(860, tall - 54 if who != "" else tall - 32), Look.LETTERER if aloud else Look.TYPED)
 	if who != "":
 		inside.add_child(Look.place(Look.title(who, 18 / Look.text_scale), 14, 5))
 		inside.add_child(Look.place(text, 14, 27))

@@ -26,6 +26,7 @@ func _send(command: Dictionary) -> void:
 		return
 	_with = ""
 	_verb = ""
+	_hear()
 	var trial = host.trial
 	if trial.stage in ["over", "chambers", "split"]:
 		_after = true
@@ -74,11 +75,12 @@ func _build() -> void:
 	else:
 		host.signs(self)
 	_witness()
-	_exchange()
+	var heard := _exchange()
 	_prosecutors()
 	_jury()
-	_list()
-	_bottom()
+	if heard:
+		_list()
+		_bottom()
 	if _focus != null:
 		Look.focus(_focus)
 
@@ -92,28 +94,29 @@ func _witness() -> void:
 	_speaker(art, trial.expression(_who), trial.title_of(_who))
 
 
-## What was just said: the question on a strip of paper, and the answer beside the witness.
-func _exchange() -> void:
+## What was just said: the question from somebody out of the picture, and the answer beside the witness.
+func _exchange() -> bool:
 	var trial = host.trial
-	var talk := Look.column([], 10)
+	var area := Rect2(536, 78, 382, 560 if _after else 414)
+	var most := area.size.y - 48
+	var talk := []
 	for entry: Dictionary in trial.log:
 		if entry["said"] != "":
-			var from := "%s: " % ("THE JUDGE" if entry["from"] == "judge" else trial.title_of(entry["from"]).get_slice(" ", 1).to_upper())
-			talk.add_child(Look.box(Look.wrapped(from + str(entry["said"]).trim_prefix("\"").trim_suffix("\""), 13), Look.PAPER, 10, 0, 2))
+			talk.append_array(Look.Speech.voice("The judge" if entry["from"] == "judge" else trial.title_of(entry["from"]).get_slice(" ", 1), str(entry["said"]).trim_prefix("\"").trim_suffix("\""), 366, most))
 		if entry["text"] != "":
-			talk.add_child(_spoken(entry["text"]))
+			talk.append_array(Look.Speech.shown(entry["text"], 366, most))
 		if entry["tag"] != "":
-			var words := Look.row([Look.wrapped(entry["tag"].to_upper(), 17, Look.TITLE)], 8)
+			var tag: String = entry["tag"].to_upper()
+			var words := Look.row([Look.fitted(tag, 17, Vector2(290, Look.measure(tag, 17, 290, Look.TITLE).y), Look.TITLE)], 8)
 			if entry["tone"] != "":
 				words.add_child(Look.symbol("check" if entry["tone"] == "good" else "no", 18))
-			talk.add_child(Look.box(words, Look.PAPER, 9, 0, 3))
-	if _after:
-		# The witness has gone, so the talk has the whole height, and the way on comes right after the last word.
-		var on := Look.button("Proceed", host.refresh, Look.CORAL, 26)
-		on.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		talk.add_child(on)
-		_focus = on
-	add_child(Look.place(Look.scroll(talk), 536, 78, 382, 626 if _after else 414))
+			talk.append(Look.box(words, Look.PAPER, 9, 0, 3))
+	var heard := _talk([talk] if not talk.is_empty() else [], area)
+	if _after and heard:
+		# The witness has gone, so the talk has the whole height, and the way on comes after the last word.
+		_focus = Look.button("Proceed", host.refresh, Look.CORAL, 26)
+		add_child(Look.place(_focus, 558, 650, 212, 56))
+	return heard
 
 
 func _prosecutors() -> void:
@@ -139,7 +142,7 @@ func _side_card(id: String, name_: String, what: String, dots: Control, term: St
 	inside.add_child(help)
 	inside.add_child(dots)
 	if whisper != "":
-		inside.add_child(Look.fitted("\"%s\"" % whisper, 12.5, Vector2(226, 34)))
+		inside.add_child(Look.fitted(whisper, 16, Vector2(226, 36), Look.LETTERER))
 	add_child(Look.place(Look.box(inside, Look.PAPER, 10), 16, y, 256, tall))
 
 
@@ -148,7 +151,7 @@ func _jury() -> void:
 	for i in trial.jury.size():
 		var info: Dictionary = trial.jury[i]
 		var face: String = trial.juror_face(info["id"])
-		var tell := func() -> void: host.note(info["name"], "\n\n".join(["%s. When the lawyers asked: %s" % [info["job"], info["asked"]]] + trial.said_in_selection(info["id"]).map(func(question: String) -> String: return "%s: %s" % [trial.rules["selection"]["short"][question], info["answers"][question]])))
+		var tell := func() -> void: host.note(info["name"], "\n\n".join(["%s. When the lawyers asked: %s" % [info["job"], info["asked"]]] + trial.said_in_selection(info["id"]).map(func(question: String) -> String: return "%s: %s" % [trial.rules["selection"]["short"][question], info["answers"][question]])), [], true)
 		var at := Vector2(928 + (i % 3) * 112, 80 + (i / 3) * 110)
 		add_child(Look.place(Look.portrait(info["id"], face, info["name"].get_slice(" ", 0), Vector2(106, 104)), at.x, at.y))
 		var hit := Look.hotspot(info["name"], tell)
@@ -162,12 +165,12 @@ func _jury() -> void:
 func _list() -> void:
 	var trial = host.trial
 	var list := Look.column([], 7)
-	var title := "Questions"
+	var title := "Subjects"
 	if _after:
 		title = "Notes"
 		list.add_child(Look.wrapped("The jury is sent out for a while." if trial.stage == "chambers" else "%s has left the stand." % trial.title_of(_who), 14))
 	elif trial.stage in ["stand", "theirs"]:
-		title = "Questions" if trial.stage == "stand" else "What they've said"
+		title = "Subjects" if trial.stage == "stand" else "What they've said"
 		var ids := _clipboard()
 		if _subject not in ids and _subject != "":
 			ids = ids + [_subject]
@@ -184,7 +187,7 @@ func _list() -> void:
 	else:
 		title = "What they raised"
 		for ask: Dictionary in trial.landed:
-			list.add_child(Look.box(Look.wrapped(ask["text"], 13), Look.PAPER, 9, 0, 2))
+			list.add_child(Look.box(Look.wrapped(ask["text"].trim_prefix("\"").trim_suffix("\""), 17, Look.LETTERER), Look.PAPER, 9, 0, 2))
 		if trial.landed.is_empty():
 			list.add_child(Look.wrapped("Nothing yet. An objection comes before the answer.", 14))
 	add_child(Look.place(Look.clipboard(title, list, Vector2(340, 486), 300), 924, 306))
@@ -264,7 +267,7 @@ func _arm(verb: String) -> void:
 	var trial = host.trial
 	_now(verb)
 	var words := "Choose something to hold up." if verb == "confront" and _with == "" else str(trial.line(verb, _subject, _with if verb == "confront" else ""))
-	_say_caption(trial.title_of(trial.by), words, trial.rules["verb_help"]["ours" if trial.stage == "stand" else "theirs"][verb])
+	_say_caption(trial.title_of(trial.by), words, trial.rules["verb_help"]["ours" if trial.stage == "stand" else "theirs"][verb], 128, words != "Choose something to hold up.")
 
 
 func _press(verb: String) -> void:
@@ -296,7 +299,7 @@ func _done() -> void:
 ## The defense has asked something. It hasn't been answered yet.
 func _objections() -> void:
 	var trial = host.trial
-	_say_caption(trial.lawyer()["name"], trial.pending()["text"], "Nobody has answered yet.", 106)
+	_say_caption(trial.lawyer()["name"], trial.pending()["text"], "Nobody has answered yet.", 106, true)
 	var allow := Look.card(_two_lines("Let them answer", ""), func() -> void: _send({"type": "allow"}), Look.CORAL, 8)
 	add_child(Look.place(allow, 16, 618, 160, 90))
 	_focus = allow
@@ -316,7 +319,7 @@ func _two_lines(name_: String, text: String) -> Control:
 
 func _repair() -> void:
 	var trial = host.trial
-	_say_caption(trial.title_of(trial.by) if _with != "" else "", trial.repair_line(_with) if _with != "" else "You get one more question, about something they just raised.")
+	_say_caption(trial.title_of(trial.by) if _with != "" else "", trial.repair_line(_with) if _with != "" else "You get one more question, about something they just raised.", "", 128, _with != "")
 	var pick := Look.button("Choose what to ask about" if _with == "" else "Choose something else", func() -> void:
 		host.choose("One more question", func(id: String) -> bool: return not trial.is_claim(id) and not trial.kept_out.has(id) and trial.card(id)["kind"] in ["evidence", "statement", "record"], "Ask about this", func(id: String) -> void:
 			_with = id

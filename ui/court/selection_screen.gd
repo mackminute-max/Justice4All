@@ -68,36 +68,44 @@ func _tally() -> void:
 	add_child(Look.place(Look.box(rows, Look.PAPER, 10), 584, 408, 278, 192))
 
 
-## What just happened, out loud.
+## What just happened, out loud. It's made to fit, so nothing scrolls.
 func _last_words() -> void:
 	var trial = host.trial
-	var talk := Look.column([], 6)
+	var told := []
 	for entry: Dictionary in trial.log:
 		if entry["said"] != "":
-			talk.add_child(Look.wrapped("%s: %s" % [trial.title_of(entry["from"]), entry["said"]], 13))
-			talk.add_child(Look.wrapped("%s: %s" % [trial.title_of(entry["who"]), entry["text"]], 14))
+			told.append([trial.title_of(entry["from"]), entry["said"]])
+			told.append([trial.title_of(entry["who"]), entry["text"]])
 		else:
-			talk.add_child(Look.wrapped(entry["text"], 14))
+			told.append(["", entry["text"]])
 	if trial.log.is_empty():
-		talk.add_child(Look.wrapped("Each side may ask five questions and send three people home. Neither has to say why.", 14))
-	add_child(Look.place(Look.box(Look.scroll(talk), Look.PAPER, 9), 16, 610, 846, 96))
+		told.append(["", "Each side may ask five questions and send three people home. Neither has to say why."])
+	var talk := Look.column([], 2)
+	var each := 74.0 / told.size() - 2
+	for one: Array in told:
+		if one[0] == "":
+			talk.add_child(Look.fitted(one[1], 14, Vector2(812, each)))
+			continue
+		var name_ := Look.fitted(one[0].to_upper(), 17, Vector2(150, each), Look.TITLE)
+		talk.add_child(Look.row([name_, Look.fitted(str(one[1]).trim_prefix("\"").trim_suffix("\""), 19, Vector2(652, each), Look.LETTERER)], 10))
+	add_child(Look.place(Look.box(talk, Look.PAPER, 9), 16, 610, 846, 96))
 
 
 func _person() -> void:
 	var trial = host.trial
 	var picking = trial.selection
 	var info: Dictionary = picking.info(_who)
-	var page := Look.column([Look.wrapped(info["name"].to_upper(), 28, Look.TITLE), Look.wrapped(info["job"], 14), Look.wrapped(info["asked"], 15), Look.line()], 8)
+	var page := Look.column([Look.wrapped(info["name"].to_upper(), 28, Look.TITLE), Look.wrapped(info["job"], 14), Look.Speech.lines(info["asked"], 15), Look.line()], 8)
 	var said: Array = picking.answers.get(_who, [])
 	for question: String in said:
 		page.add_child(Look.wrapped(trial.rules["selection"]["short"][question], 12.5))
-		page.add_child(Look.wrapped(info["answers"][question], 15))
+		page.add_child(Look.Speech.lines(info["answers"][question], 15))
 	if said.is_empty():
 		page.add_child(Look.wrapped("Nobody has asked them anything yet.", 13))
 	var foot := Look.column([], 7)
 	for question: String in trial.rules["selection"]["ask"]:
 		if question not in said:
-			var ask := Look.card(Look.wrapped("\"%s\"" % trial.rules["selection"]["ask"][question], 13), _ask.bind(question), Look.PAPER, 8, picking.asks["state"] > 0)
+			var ask := Look.card(Look.wrapped(trial.rules["selection"]["ask"][question], 17, Look.LETTERER), _ask.bind(question), Look.PAPER, 8, picking.asks["state"] > 0)
 			foot.add_child(ask)
 	var home := Look.button("Send them home", _send_home, Look.PAPER, 20 / Look.text_scale)
 	home.disabled = picking.strikes["state"] <= 0

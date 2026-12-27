@@ -341,7 +341,7 @@ func _motions(page: VBoxContainer) -> void:
 	for motion: Dictionary in pre.motions:
 		_say(page, motion["text"], 16)
 		if pre.ruled:
-			_say(page, "The judge: \"%s\"" % motion["said"], 15)
+			page.add_child(Look.Speech.lines("The judge: \"%s\"" % motion["said"], 15))
 		elif motion["answered"]:
 			page.add_child(Look.row([Look.symbol("check", 18), Look.wrapped("Your answer is filed.", 15)], 9))
 		elif pre.half_days() > 0:
@@ -370,7 +370,7 @@ func _news(page: VBoxContainer) -> void:
 		all.reverse()
 	for item: Dictionary in all:
 		page.add_child(Look.wrapped(item["title"].to_upper(), 23, Look.TITLE))
-		_say(page, item["text"], 15.5)
+		page.add_child(Look.Speech.lines(item["text"], 15.5))
 		var papers: Array = item["gives"].filter(pre.is_paper)
 		if not papers.is_empty():
 			_say(page, "New in the Case File: %s." % ", ".join(papers.map(func(id: String) -> String: return host.trial.card(id)["title"])), 14)

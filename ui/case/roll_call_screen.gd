@@ -24,7 +24,7 @@ func _build() -> void:
 	add_child(Look.title_card("Roll Call", _sheet["station"], "Wednesday / AM"))
 	host.signs(self, "Dismissed", host.start, "next")
 	add_child(Look.place(Look.portrait(_sheet["lieutenant"], "calm", _sheet["name"], Vector2(220, 300)), 34, 330))
-	add_child(Look.place(Look.balloon(_sheet["says"], 256, Vector2(0, 1), 17), 16, 172))
+	add_child(Look.place(Look.balloon(_sheet["says"], 256, Vector2(0, 1)), 16, 172))
 	var page := Look.column([
 		Look.label("METRO-DADE POLICE / %s" % str(_sheet["station"]).to_upper(), 13), Look.line(),
 		Look.wrapped(str(_sheet["date"]).to_upper(), 34, Look.TITLE),
