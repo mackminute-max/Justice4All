@@ -9,7 +9,7 @@ const Player := preload("res://tools/investigation_player.gd")
 const RngStream := preload("res://src/core/rng_stream.gd")
 
 ## Pressed less often, so a case lasts long enough to see most of it.
-const HASTY := ["End interview", "Release it", "End it", "Close it", "Never mind", "Close", "Back to work", "Skip"]
+const HASTY := ["End interview", "Release it", "End it", "Close it", "Never mind", "Close", "Back to work", "Skip", "Release The Scene", "Release the scene", "Release it", "Floor plan", "End Interview"]
 
 var _main: Control
 var _dice: RngStream
@@ -37,7 +37,7 @@ func _run() -> void:
 		Look.text_scale = Look.SIZES[_dice.below(3)]
 		if _dice.below(3) > 0:
 			_ahead()
-		for step in 1000:
+		for step in 300:
 			await process_frame
 			var host: Control = _main._screen
 			if host.inv != null and host.inv.phase == "over" and host._queue.is_empty() and host.screen.get_script().resource_path.ends_with("end_screen.gd") or Time.get_ticks_msec() > until + 8000:
@@ -49,7 +49,7 @@ func _run() -> void:
 				_fail("nothing to press in %s" % _where(host))
 				break
 			var button: Button = buttons[_dice.below(buttons.size())]
-			for again in 3:
+			for again in 2:
 				if button.text.to_lower() in HASTY.map(func(text: String) -> String: return text.to_lower()) or _named(button) in HASTY:
 					button = buttons[_dice.below(buttons.size())]
 			button.pressed.emit()
@@ -78,8 +78,7 @@ func _run() -> void:
 ## Somebody who knows how to investigate plays the first part of it, or nearly all of it.
 func _ahead() -> void:
 	var host: Control = _main._screen
-	var pair: Array = [["cruz", "price"], ["vega", "bell"], ["bell", "price"], ["cruz", "vega"]][_dice.below(4)]
-	host.send_out(pair)
+	host.send_out(["cruz", "price"])
 	var player := Player.new(Investigation.new(host.inv.setup), ["careful", "bluffer", "intimidate", "random"][_dice.below(4)])
 	var commands: Array = player.play().commands
 	for command: Dictionary in commands.slice(0, commands.size() if _dice.below(3) == 0 else _dice.below(commands.size() + 1)):

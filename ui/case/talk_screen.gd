@@ -107,18 +107,26 @@ func _exchange() -> void:
 
 
 func _entry(talk: VBoxContainer, entry: Dictionary) -> void:
-	if entry["said"] != "":
-		talk.add_child(Look.box(Look.wrapped("%s: %s" % [host.first_name(entry["by"]).to_upper(), entry["said"]], 13), Look.PAPER, 10, 0, 2))
-	talk.add_child(_spoken(entry["text"]))
+	if entry.get("lines", []).is_empty():
+		if entry["said"] != "":
+			talk.add_child(_asked(entry["by"], entry["said"]))
+		talk.add_child(_spoken(entry["text"]))
+	for line: Array in entry.get("lines", []):
+		talk.add_child(_asked(line[0], line[1]) if inv.rules["detectives"].has(line[0]) else _spoken("\"%s\"" % line[1] if line[0] == _person else line[1]))
 	if entry["cue"] != "":
 		talk.add_child(_spoken(entry["cue"]))
 	if entry["tag"] == "broke":
 		talk.add_child(Look.box(Look.wrapped("THEY'VE CHANGED THEIR STORY", 18, Look.TITLE), Look.PAPER, 9, 0, 3))
 	if not entry["gives"].is_empty():
-		var chips := Look.column([Look.title("Worth asking about" if entry["tag"] == "ability" else "New in the Case File", 16)], 6)
+		var chips := Look.column([Look.title("Worth asking about" if entry["tag"] == "ability" else "New in the %s" % host.file_name(), 16)], 6)
 		for id: String in entry["gives"]:
 			chips.add_child(Look.card(Look.wrapped(host.title_of(id), 13), host.peek.bind(id) if inv.data["places"].has(id) else _take.bind(id), Look.PAPER, 7))
 		talk.add_child(Look.box(chips, Look.TEAL, 9, 0, 3))
+
+
+## What a detective said, out of the picture, so the balloon has a name instead of a tail.
+func _asked(by: String, words: String) -> Control:
+	return Look.column([Look.row([Look.box(Look.title(host.first_name(by), 14), Look.PAPER, 5, 0, 2)]), Look.balloon(words, 330, Vector2.ZERO, 14.5, 400)], 1)
 
 
 # --- What to ask about ---
@@ -139,9 +147,10 @@ func _subjects() -> void:
 	_lifted = true
 	var list := Look.column([], 7)
 	if _picking:
-		for id: String in inv.standing(_person):
+		for id: String in _stories():
 			list.add_child(_story_card(inv.card(id)["text"], id))
-		list.add_child(_story_card("Nothing in particular. Just tell them it isn't true.", ""))
+		if inv.talk_problem(view["who"], "confront", view["topic"]) == "":
+			list.add_child(_story_card("Nothing in particular. Just tell them it isn't true.", ""))
 		list.add_child(Look.button("Never mind", func() -> void:
 			_picking = false
 			_verb = ""
@@ -162,7 +171,7 @@ func _subjects() -> void:
 			words.add_child(Look.wrapped(inv.card(id)["title"], 13.5))
 			if id in flagged:
 				words.add_child(Look.symbol("star", 16))
-			elif ["ask", "pin"].all(func(verb: String) -> bool: return inv.people[_person]["played"].has("%s:%s:" % [verb, id])):
+			elif ["ask", "pin"].all(func(verb: String) -> bool: return _used_up(verb, id)):
 				words.add_child(Look.symbol("check", 16))
 			var card := Look.card(words, _take.bind(id), Look.TEAL if id == view["topic"] else Look.PAPER, 9)
 			list.add_child(card)
@@ -216,23 +225,46 @@ func _take(id: String) -> void:
 
 func _actions() -> void:
 	var x := 16.0
+	var open: Array = inv.VERBS.filter(func(verb: String) -> bool: return _problem(verb) == "")
+	var first: String = _verb if _verb in open else "ask" if "ask" in open or open.is_empty() else open[0]
 	for verb: String in inv.VERBS:
-		var button := _action(verb, VERBS[verb], inv.rules["verbs"][verb]["name"], true, verb == "confront" and _picking, 19)
+		var button := _action(verb, VERBS[verb], inv.rules["verbs"][verb]["name"], verb in open, verb == "confront" and _picking, 19)
 		add_child(Look.place(button, x, 640, 142, 62))
 		x += 150
-		if not _picking and verb == (_verb if _verb in inv.VERBS else "ask"):
+		if not _picking and verb == first and verb in open:
 			_focus = button
-	_arm(STORY + str(inv.standing(_person)[0]) if _picking else _verb if _verb in inv.VERBS else "ask")
+	_arm(STORY + str((_stories() + [""])[0]) if _picking else first)
+
+
+## Why an action can't be used on this subject, or nothing.
+func _problem(verb: String) -> String:
+	if verb == "confront" and not _stories().is_empty():
+		return ""
+	return inv.talk_problem(view["who"], verb, view["topic"])
+
+
+## What they've said that the subject can still be held up against.
+func _stories() -> Array:
+	return inv.standing(_person).filter(func(id: String) -> bool: return inv.talk_problem(view["who"], "confront", view["topic"], id) == "")
+
+
+## Nothing new comes of saying this again.
+func _used_up(verb: String, id: String) -> bool:
+	return inv.talk_problem(view["who"], verb, id) != "" or not inv.Exchanges.written_for(inv, _person) and inv.people[_person]["played"].has("%s:%s:" % [verb, id])
 
 
 func _arm(verb: String) -> void:
 	_now(verb)
 	var action := "confront" if verb.begins_with(STORY) else verb
+	if not verb.begins_with(STORY) and _problem(verb) != "":
+		var why := _problem(verb)
+		_say_caption(host.title_of(view["who"]), why.left(1).to_upper() + why.substr(1) + ".")
+		return
 	var words: String = inv.line(view["who"], action, view["topic"], verb.trim_prefix(STORY) if verb.begins_with(STORY) else "", _person)
-	if verb == "confront" and not inv.standing(_person).is_empty():
+	if verb == "confront" and not _stories().is_empty():
 		words = "Choose which of the things they've said this doesn't fit."
 	var help: String = inv.rules["verbs"][action]["text"]
-	if inv.people[_person]["played"].has("%s:%s:" % [action, view["topic"]]):
+	if not inv.Exchanges.written_for(inv, _person) and inv.people[_person]["played"].has("%s:%s:" % [action, view["topic"]]):
 		help = "You've already said this to them. Saying it again only wears them out."
 	_say_caption(host.title_of(view["who"]), words, help)
 
@@ -240,7 +272,7 @@ func _arm(verb: String) -> void:
 func _press(verb: String) -> void:
 	if _only_shown(verb):
 		return
-	if verb == "confront" and not inv.standing(_person).is_empty():
+	if verb == "confront" and not _stories().is_empty():
 		_picking = not _picking
 		_verb = ""
 		_build()

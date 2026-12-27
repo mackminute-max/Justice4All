@@ -29,7 +29,6 @@ static func opening(campaign: Dictionary) -> Array:
 	var pages: Array = campaign["pages"].duplicate(true)
 	for page: Dictionary in pages:
 		for panel: Dictionary in page["panels"]:
-			panel["top"] = true
 			if panel.has("front_page"):
 				panel["front_page"] = campaign["front_pages"][panel["front_page"]]
 	return pages
@@ -45,7 +44,7 @@ static func arrival(inv: Investigation) -> Array:
 
 
 static func release() -> Array:
-	return [{"title": "The scene is released", "note": "", "panels": [FORENSICS.merged({"words": "Forensics takes what has a marker."}), LIGHTS_OFF.merged({"words": "The rest is swept up and gone."})]}]
+	return [{"title": "The scene is released", "note": "", "panels": [FORENSICS.merged({"words": "Forensics takes what has a marker to the District."}), LIGHTS_OFF.merged({"words": "The rest is swept up and gone."})]}]
 
 
 static func shift(inv: Investigation) -> Array:

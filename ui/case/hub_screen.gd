@@ -70,6 +70,9 @@ func _open(what: String) -> void:
 	if what == "affidavit":
 		host.open_sheet(host.AffidavitSheet.new(host))
 		return
+	if what == "lab":
+		host.open_sheet(host.LabSheet.new(host))
+		return
 	view["open"] = what
 	_plan = {}
 	_build()
@@ -80,7 +83,7 @@ func _roll_call() -> void:
 	var list := Look.column([], 7)
 	var pending := []
 	if not inv.lab.is_empty():
-		pending.append("%d at the lab" % inv.lab.size())
+		pending.append("%d test%s at the lab" % [inv.lab.size(), "" if inv.lab.size() == 1 else "s"])
 	if not inv.requests.is_empty():
 		pending.append("%d at Records" % inv.requests.size())
 	list.add_child(Look.wrapped("%s\n%s\n%s\n%d favor%s with the lab and Records." % [" and ".join(inv.setup["detectives"].map(func(by: String) -> String: return host.title_of(by))) + ".", host._left(),
@@ -117,7 +120,6 @@ func _sheet(what: String) -> void:
 		"go": title = _go(page, foot)
 		"bring": title = _bring(page)
 		"records": title = _records(page)
-		"lab": title = _lab(page)
 		"news": title = _news(page)
 	var back := Look.button("Close" if what != "news" else "Back to work", func() -> void:
 		view["open"] = ""
@@ -196,23 +198,6 @@ func _records(page: VBoxContainer) -> String:
 			host.send({"type": "records", "card": id}, true)
 			_build(), Look.PAPER, 10, inv.requests_left > 0))
 	return "Records"
-
-
-func _lab(page: VBoxContainer) -> String:
-	if inv.lab.is_empty():
-		_nothing(page, "Nothing is waiting at the lab.")
-	else:
-		page.add_child(Look.wrapped("%s Nobody will say what comes first." % inv.lab_word(), 14))
-		# In the order of the markers. The lab's own order is its business.
-		var waiting: Array = inv.waiting_at_lab()
-		waiting.sort_custom(func(a: String, b: String) -> bool: return inv.number(a) < inv.number(b))
-		for id: String in waiting:
-			page.add_child(_waiting(id, "lab"))
-	if not inv.results.is_empty():
-		page.add_child(Look.title("What they've found", 22))
-		for id: String in inv.results:
-			page.add_child(Look.card(Look.row([Look.marker(inv.number(id), 26), Look.column([Look.wrapped(host.title_of(id), 14), Look.wrapped(inv.data["items"][id]["lab"], 13)], 2)], 10), host.file_at.bind(id), Look.PAPER, 10))
-	return "Forensics"
 
 
 ## Something that hasn't come back yet, with the favor that would hurry it.

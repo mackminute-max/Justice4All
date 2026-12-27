@@ -1,54 +1,57 @@
 extends Control
-## One room of the scene, full screen. Until its picture is drawn, a gray room shows labeled boxes where things stand.
+## One room of the scene, full screen. The picture of the scene shows everything that is there.
+## Until that picture is drawn, labeled gray boxes stand where things are, over the empty room or a gray one.
 ## Things in the room can be reached with the mouse, a finger or the keyboard, in the order they're listed.
 
 const Look := preload("res://ui/look/look.gd")
 
 const DARK := Color("8F8C87")
 const LIGHT := Color("C4C1BB")
-const SEEN := Color("DBD8D1")  # somebody has looked at it closely
+const SEEN := Color("DBD8D1")  # somebody has examined it
 
 
-## "pick" gets an item. "outlined" are things somebody has pointed out. Leave "pick" empty for a photo nobody can touch.
-func _init(inv: RefCounted, area: String, chosen: String, outlined: Array, items: Array, pick: Callable) -> void:
+## "names" gives an item's name, and "pick" gets an item. Leave "items" empty for a room nobody has listed yet.
+func _init(inv: RefCounted, area: String, outlined: Array, items: Array, names: Callable, pick: Callable) -> void:
 	size = Look.STAGE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var room: Array = inv.data["rooms"][area]
-	var drawn := Look.texture("res://art/rooms/%s.png" % room[0]) != null
-	add_child(Look.backdrop("res://art/rooms/%s.png" % room[0], ""))
-	if not drawn:
-		for fixture: Array in inv.data["scene"]["areas"][area]["fixtures"]:
-			_block(fixture[0], fixture.slice(1), DARK, true)
+	var scene := scene_picture(inv, area)
+	var room := "res://art/rooms/%s.png" % inv.data["rooms"][area][0]
+	if scene != null:
+		add_child(Look.picture(scene, "", Look.STAGE))
+	else:
+		add_child(Look.backdrop(room, ""))
+		if Look.texture(room) == null:
+			for fixture: Array in inv.data["scene"]["areas"][area]["fixtures"]:
+				_block(fixture[0], fixture.slice(1), DARK, true)
 	for id: String in items:
 		var info: Dictionary = inv.data["items"][id]
 		if info["area"] != area:
 			continue
-		var prop := Look.texture("res://art/props/%s.png" % id.trim_prefix("i_"))
-		if prop != null:
-			var where := _where(info["box"])
-			add_child(Look.place(_prop(prop, where.size), where.position.x, where.position.y))
-		else:
-			_block(info["title"], info["box"], LIGHT if id not in inv.looked else SEEN, false)
+		if scene == null:
+			_block(names.call(id), info["box"], LIGHT if id not in inv.looked else SEEN, false)
 		if pick.is_valid():
-			_hit(info["title"], info["box"], pick.bind(id), id == chosen or id in outlined, prop != null)
+			_hit(names.call(id), info["box"], pick.bind(id), id in outlined, scene != null)
 		if inv.number(id) > 0:
 			var corner := _where(info["box"])
-			add_child(Look.place(Look.marker(inv.number(id), 28), corner.end.x - 14, corner.position.y - 14))
+			add_child(Look.place(Look.marker(inv.number(id), 28), minf(corner.end.x - 14, Look.STAGE.x - 32), maxf(corner.position.y - 14, 4)))
+
+
+static func scene_picture(inv: RefCounted, area: String) -> Texture2D:
+	return Look.texture("res://art/rooms/%s-scene.png" % inv.data["rooms"][area][0])
+
+
+## The photograph a detective took of something: its own picture, or that part of the scene, or a gray box until either is drawn.
+static func photo(inv: RefCounted, id: String, name_: String, area: Vector2) -> Control:
+	var own := Look.texture("res://art/photos/%s.png" % id.trim_prefix("i_"))
+	var scene: Texture2D = scene_picture(inv, inv.data["items"][id]["area"]) if own == null and inv.is_item(id) else null
+	if scene != null:
+		var box: Array = inv.data["items"][id]["box"]
+		return Look.picture(scene, "", area, Rect2(box[0], box[1], box[2], box[3]).grow(0.03).intersection(Rect2(0, 0, 1, 1)))
+	return Look.picture(own, "Photograph\n%s" % name_, area)
 
 
 static func _where(box: Array) -> Rect2:
 	return Rect2(Vector2(box[0], box[1]) * Look.STAGE, Vector2(box[2], box[3]) * Look.STAGE)
-
-
-func _prop(image: Texture2D, area: Vector2) -> TextureRect:
-	var node := TextureRect.new()
-	node.texture = image
-	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	node.custom_minimum_size = area
-	return node
 
 
 func _block(text: String, box: Array, fill: Color, high: bool) -> void:
@@ -75,7 +78,8 @@ func _hit(title: String, box: Array, action: Callable, outlined: bool, named: bo
 		tag.visible = outlined
 		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(tag)
-		tag.position = Vector2(where.position.x, where.end.y + 4)
+		tag.reset_size()
+		tag.position = Vector2(minf(where.position.x, Look.STAGE.x - tag.size.x - 8), minf(where.end.y + 4, Look.STAGE.y - tag.size.y - 8))
 		for on: Signal in [hit.mouse_entered, hit.focus_entered]:
 			on.connect(tag.show)
 		for off: Signal in [hit.mouse_exited, hit.focus_exited]:

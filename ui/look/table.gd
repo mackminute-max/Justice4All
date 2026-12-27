@@ -12,6 +12,11 @@ func open_file() -> void:
 	pass
 
 
+## What that is called where the player is now.
+func file_name() -> String:
+	return "Case File"
+
+
 ## The two paper buttons at the top right of every screen, and the text size.
 func signs(on: Control, main := "", action := Callable(), icon := "done") -> void:
 	var right := 19.0
@@ -19,7 +24,7 @@ func signs(on: Control, main := "", action := Callable(), icon := "done") -> voi
 		var big := Look.sign_button(main, icon, action, Look.CORAL, right)
 		on.add_child(big)
 		right += big.custom_minimum_size.x + 9
-	var file := Look.sign_button("Case File", "file", open_file, Look.TEAL, right)
+	var file := Look.sign_button(file_name(), "file", open_file, Look.TEAL, right)
 	on.add_child(file)
 	right += file.custom_minimum_size.x + 9
 	var letters := Look.button("", bigger, Look.PAPER)

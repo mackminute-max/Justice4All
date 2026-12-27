@@ -3,11 +3,12 @@ extends RefCounted
 ##
 ## {room | mood | moment: a picture's name, crop: [x, y, width, height] from 0 to 1, figure: a silhouette's pose, at: [x, height] from 0 to 1,
 ##  prop: a thing shown large, color: a flat color for a panel with no picture, see: what the picture is meant to show,
-##  person: [id, expression] for a portrait, cast: several people side by side until the panel has its picture, top: its words go at the top, beside: how wide a balloon at the left can be before it covers the speaker, front_page: a newspaper set in type, words: a caption, says: somebody's own words, who: whose version it is}
+##  person: [id, expression] for a portrait, cast: several people side by side until the panel has its picture, balloon: [x, y, the widest its words can be], tip: [x, y] the balloon points at, front_page: a newspaper set in type, words: a caption, says: somebody's own words, who: whose version it is}
 
 const FrontPage := preload("res://ui/look/front_page.gd")
 const Look := preload("res://ui/look/look.gd")
 
+const LETTERS := 21.0
 const BEHIND := Color("CFCAC0")  # behind somebody drawn without a room
 
 
@@ -26,7 +27,7 @@ static func make(spec: Dictionary, area: Vector2) -> Control:
 		inside.add_child(Look.place(tag, 0, 0))
 	var said: String = spec.get("says", spec.get("words", ""))
 	if said != "":
-		_words(inside, said, spec.has("says"), area, spec.get("top", false), spec.get("beside", 0))
+		_words(inside, said, spec, area)
 	return frame
 
 
@@ -43,7 +44,7 @@ static func _scene(spec: Dictionary, area: Vector2) -> Control:
 	var prop := Look.texture("res://art/props/%s.png" % spec["prop"]) if spec.has("prop") else null
 	# A flat color can stand behind a figure or a thing. Otherwise the panel waits for its picture.
 	if picture == null and figure == null and prop == null:
-		return Look.picture(null, spec.get("see", ""), area, Rect2(0, 0, 1, 1), 0.6 if area.y > 200 and not spec.get("top", false) else 1.0)
+		return Look.picture(null, spec.get("see", ""), area)
 	var node: Control
 	if picture != null:
 		var crop: Array = spec.get("crop", [0, 0, 1, 1])
@@ -123,19 +124,55 @@ static func _piece(image: Texture2D, where: Rect2) -> TextureRect:
 	return node
 
 
-## Captions sit in a square corner box. Somebody's own words get a balloon with a tail.
-static func _words(inside: Control, said: String, spoken: bool, area: Vector2, top := false, beside := 0) -> void:
-	var wide := minf(area.x - 28, beside if beside > 0 else 460)
-	# Words at the top stay above the faces. Large text shrinks before it covers one.
-	var tallest := area.y * (0.2 if top and beside == 0 else 0.55)
-	var points := 16.0
-	# A box at the top is only as wide as its words, so it covers as little of the picture as it can.
-	if top:
-		wide = minf(wide, Look.measure(said, points, wide - 40).x + 44)
-	if spoken:
-		var balloon := Look.balloon(said, wide, Vector2(1, 0) if beside > 0 else Vector2(0, 1), points, tallest)
-		inside.add_child(Look.place(balloon, 12 if top else area.x - wide - 14, 10 if top else area.y - balloon.size.y - 40))
-		return
-	var tall := minf(Look.measure(said, points, wide - 24).y + 4, tallest)
-	var strip := Look.box(Look.fitted(said, points, Vector2(wide - 24, tall)), Look.PAPER, 12, 0, 3)
-	inside.add_child(Look.place(strip, 8 if top else area.x - wide - 6, 8 if top else area.y - tall - 23))
+## Captions sit in a square box. Somebody's own words get a round balloon, no bigger than its words, with a short pointer toward them.
+## A panel can say where its balloon goes and what the pointer aims at. Beside a portrait it hangs next to the face, and anywhere else at the top left.
+static func _words(inside: Control, said: String, spec: Dictionary, area: Vector2) -> void:
+	var spoken: bool = spec.has("says")
+	var placed: Array = spec.get("balloon", [])
+	var tip: Array = spec.get("tip", [54, area.y])
+	# Somebody in a wide panel stands at the left, and there's room beside them.
+	if spec.has("person") and area.x > area.y * 1.4:
+		placed = [area.y * 1.05, 14, 300]
+		tip = [area.y * 0.9, area.y * 0.5]
+	var side := 18.0 if spoken else 12.0
+	var left: float = placed[0] if not placed.is_empty() else 8.0
+	var room: float = minf(placed[2] * Look.text_scale, area.x - left - 8 - side * 2) if not placed.is_empty() else minf(area.x - 28, 460) - side * 2
+	# Large text shrinks before it covers the picture.
+	var points := roundi(LETTERS * Look.text_scale)
+	var tallest := area.y * (0.4 if placed.is_empty() else 0.6)
+	while points > 12 and _measure(said, points, room).y > tallest:
+		points -= 1
+	var words := Look.wrapped(said, points, Look.LETTERER)
+	words.add_theme_font_size_override("font_size", points)
+	words.size = _measure(said, points, room) + Vector2(3, 0)
+	words.custom_minimum_size = words.size
+	var box := words.size + Vector2(side * 2, 28 if spoken else 24)
+	# A name in the corner stays readable above the words.
+	var at := Vector2(left, placed[1] if not placed.is_empty() else 34 if spec.get("who", "") != "" else 8)
+	var shape := StyleBoxFlat.new()
+	shape.bg_color = Look.PAPER
+	shape.border_color = Look.INK
+	shape.set_border_width_all(3)
+	shape.set_corner_radius_all(18 if spoken else 0)
+	var paper := Control.new()
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	paper.size = box
+	paper.draw.connect(func() -> void:
+		paper.draw_style_box(shape, Rect2(Vector2.ZERO, box))
+		if spoken:
+			_pointer(paper, box, Vector2(tip[0], tip[1]) - at))
+	paper.add_child(Look.place(words, side, 14 if spoken else 12))
+	inside.add_child(Look.place(paper, at.x, at.y))
+
+
+## At most 18 long and 22 wide, so it points at the speaker and stops well short of them.
+static func _pointer(on: Control, box: Vector2, aim: Vector2) -> void:
+	var from := clampf(aim.x + (36 if aim.x < 0 else -36), 30, maxf(30, box.x - 30))
+	var way := (aim - Vector2(from, box.y)).limit_length(18)
+	var shape := PackedVector2Array([Vector2(from - 11, box.y - 3), Vector2(from + way.x, box.y + maxf(way.y, 11)), Vector2(from + 11, box.y - 3)])
+	on.draw_colored_polygon(shape, Look.PAPER)
+	on.draw_polyline(shape, Look.INK, 3, true)
+
+
+static func _measure(said: String, points: int, room: float) -> Vector2:
+	return Look.LETTERER.get_multiline_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, room, points)

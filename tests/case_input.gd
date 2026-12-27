@@ -20,8 +20,8 @@ func _run() -> void:
 	await _wait()
 	_main.start_case()
 	var host: Control = _main._screen
-	host.send_out(["cruz", "bell"])
-	for command: Dictionary in [{"type": "roles", "roles": {"cruz": "canvass", "bell": "search"}}, {"type": "approach", "detective": "cruz", "person": "nora"}]:
+	host.send_out(["cruz", "price"])
+	for command: Dictionary in [{"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}, {"type": "approach", "detective": "cruz", "person": "nora"}]:
 		host.send(command)
 	host._queue = []
 	host.refresh()

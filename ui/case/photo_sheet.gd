@@ -25,8 +25,8 @@ func _build() -> void:
 		remove_child(child)
 		child.queue_free()
 	var inv = host.inv
-	add_child(RoomView.new(inv, _area, "", [], inv.visible_items(), func(id: String) -> void:
-		host.note(host.title_of(id), inv.card(id)["text"] if id in inv.looked else "It's in the photo. Nobody looked at it closely.")))
+	add_child(RoomView.new(inv, _area, [], inv.visible_items(_area), host.title_of, func(id: String) -> void:
+		host.note(host.title_of(id), inv.card(id)["text"] if id in inv.case_file else "It's in the photo. Nobody examined it, and nobody collected it.")))
 	add_child(Look.title_card(inv.data["scene"]["areas"][_area]["name"], "Scene photos", inv.data["times"][0]))
 	var y := 144.0
 	for id: String in inv.data["scene"]["areas"]:

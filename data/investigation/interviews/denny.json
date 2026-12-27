@@ -1016,6 +1016,7 @@
   ],
   "i_sleep": [
    {
+    "instead": true,
     "gives": [],
     "when": {"has": ["s_denny_stayed"]},
     "lines": [

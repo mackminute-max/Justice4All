@@ -38,8 +38,12 @@ static func next(game: RefCounted, person: String, by: String, verb: String, id:
 
 
 static func _first(game: RefCounted, person: String, key: String, options: Array) -> Dictionary:
+	var asked: bool = range(options.size()).any(func(i: int) -> bool: return game.people[person]["played"].has("%s:%d" % [key, i]))
 	for i in options.size():
 		var name_ := "%s:%d" % [key, i]
+		# Some questions only make sense if nothing else about the same thing was asked.
+		if asked and options[i].get("instead", false):
+			continue
 		if not game.people[person]["played"].has(name_) and game.holds(options[i].get("when", {}), person):
 			return options[i].merged({"key": name_})
 	return {}

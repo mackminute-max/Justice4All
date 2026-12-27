@@ -37,9 +37,6 @@ func _partners() -> void:
 
 func _doing(by: String) -> String:
 	if inv.phase == "scene" and inv.roles[by] == "search":
-		var fresh: Array = inv.leads.keys().filter(func(item: String) -> bool: return item not in inv.looked and not view["leads"].has(item))
-		if not fresh.is_empty() and by != view["who"]:
-			return "Somewhere new to look: %s" % inv.data["items"][fresh.back()]["where"]
 		return "Working the Scene"
 	if by != view["who"] and inv.phase == "scene" and inv.looked.any(func(item: String) -> bool: return not view["finds"].has(item)):
 		return "Something new to ask about"

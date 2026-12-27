@@ -16,6 +16,12 @@ const GRAY := Color("A9A6A1")  # where a picture is still missing
 const TITLE := preload("res://ui/fonts/barlow-condensed-italic.woff2")
 const TYPED := preload("res://ui/fonts/courier-prime-bold.woff2")
 
+## Comic pages: balloons and captions.
+const LETTERER := preload("res://ui/fonts/vtc-letterer-pro.ttf")
+## The detectives' handwriting, only in their notebook.
+const CRUZ_HAND := preload("res://ui/fonts/caveat.woff2")
+const PRICE_HAND := preload("res://ui/fonts/architects-daughter.woff2")
+
 const STAGE := Vector2(1280, 720)
 const SIZES := [1.0, 1.15, 1.3]
 
@@ -387,7 +393,7 @@ static func dots(filled: int, most := 6, side := 15.0) -> Control:
 	return node
 
 
-## What somebody says out loud. The tail points at the speaker.
+## What somebody says out loud. The tail points at the speaker, or is left off for somebody who isn't in the picture.
 static func balloon(text: String, width: float, tail := Vector2(-1, 0), points := 17.0, tallest := 260.0) -> Control:
 	var inner := width - 36
 	var tall := minf(measure(text, points, inner).y + 4, tallest)
@@ -407,6 +413,8 @@ static func balloon(text: String, width: float, tail := Vector2(-1, 0), points :
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	node.add_child(inside)
 	inside.add_child(place(fitted(text, points, Vector2(inner, tall)), 18, 14))
+	if tail == Vector2.ZERO:
+		return node
 	var point := Control.new()
 	point.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	point.draw.connect(func() -> void:

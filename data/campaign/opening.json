@@ -7,19 +7,19 @@
    {"moment": "open-1-4-driveway", "see": "A ring of car keys on a wet, empty driveway"},
    {"moment": "open-1-5-ambulance", "see": "A doctor and an EMT race a stretcher inside. An orderly smokes by the wall"}]},
   {"title": "The county", "frames": [[24, 66, 500, 285], [536, 66, 354, 285], [902, 66, 354, 285], [24, 363, 760, 285], [796, 363, 460, 285]], "panels": [
-   {"moment": "open-2-1-pruitt", "see": "Odessa Pruitt behind her shop counter, arms folded. There are three new locks on the door beside her", "says": "I see the locksmith more than I see my sister."},
+   {"moment": "open-2-1-pruitt", "balloon": [172, 9, 230], "tip": [158, 108], "see": "Odessa Pruitt behind her shop counter, arms folded. There are three new locks on the door beside her", "says": "I see the locksmith more than I see my sister."},
    {"moment": "open-2-2-bus-stop", "see": "A man alone at a bus stop at night, looking back at a small, dark figure"},
    {"moment": "open-2-3-tape", "see": "A mother walks two children past police tape. The youngest drags a teddy bear"},
    {"moment": "open-2-4-meeting", "see": "A packed public meeting. The County Manager stands at a podium, hands up, under the county's sign"},
-   {"moment": "open-2-5-microphone", "see": "A man in a work shirt at a microphone, holding his hat", "says": "When did anybody last see a policeman on Bird Road?"}]},
+   {"moment": "open-2-5-microphone", "balloon": [84, 9, 300], "tip": [196, 115], "see": "A man in a work shirt at a microphone, holding his hat", "says": "When did anybody last see a policeman on Bird Road?"}]},
   {"title": "The headline", "frames": [[24, 66, 390, 285], [24, 363, 390, 285], [426, 66, 428, 582], [866, 66, 390, 285], [866, 363, 390, 285]], "panels": [
    {"moment": "open-3-1-typing", "see": "Frances Dunne typing in a dark newsroom, with one lamp on. Court papers, and a coffee cup on its side"},
    {"moment": "open-3-2-press", "see": "A printing press at full speed"},
    {"front_page": "opening", "see": "The front page of the Dade Courier"},
-   {"moment": "open-3-4-hale", "see": "Walter Hale at his desk before dawn, on the phone. On the wall is a photo of him in a police uniform", "says": "Get me Director Akers over at Metro-Dade."},
+   {"moment": "open-3-4-hale", "balloon": [10, 9, 270], "tip": [82, 102], "see": "Walter Hale at his desk before dawn, on the phone. On the wall is a photo of him in a police uniform", "says": "Get me Director Akers over at Metro-Dade."},
    {"moment": "open-3-5-lamar", "see": "Vivian Lamar at her kitchen table, circling a line in the same paper. On the wall is a photo of her beside Hale"}]},
   {"title": "Tamiami", "frames": [[24, 66, 740, 285], [776, 66, 480, 285], [24, 363, 440, 285], [476, 363, 380, 285], [868, 363, 388, 285]], "panels": [
-   {"moment": "open-4-1-podium", "crop": [0, 0, 1, 0.8], "beside": 240, "see": "Walter Hale at a podium outside the old District building. Three officials stand behind him, not smiling", "says": "I used to command this building. It opens again Monday."},
+   {"moment": "open-4-1-podium", "balloon": [10, 9, 200], "tip": [257, 122], "crop": [0, 0, 1, 0.8], "see": "Walter Hale at a podium outside the old District building. Three officials stand behind him, not smiling", "says": "I used to command this building. It opens again Monday."},
    {"moment": "open-4-2-chain", "see": "Bolt cutters closing on a heavy chain, on a pair of dusty glass doors", "words": "Shuttered in 1981. Dope missing from the evidence room cost lives."},
    {"moment": "open-4-3-dust-sheets", "see": "Two workers pull a dust sheet off a desk in the squad room"},
    {"moment": "open-4-4-basement", "see": "A basement aisle of old case boxes. At the end, an evidence cage stands open and bare", "words": "No one paid."},
@@ -28,7 +28,7 @@
    {"moment": "open-5-1-keough", "see": "Major Keough walks past pictures of the District's commanders. The one in focus is a young Walter Hale, 1961-1966"},
    {"moment": "open-5-2-lieutenants", "see": "Lieutenants Park, Brooks and Lozano wait in a conference room. Major Keough is coming in", "words": "Park has Robbery. Brooks has Homicide. Lozano has Narcotics."},
    {"moment": "open-5-3-detectives", "see": "Four detectives walk in with boxes. Price is the only one who isn't looking around", "cast": ["cruz", "price", "bell", "vega"]},
-   {"moment": "open-5-4-park", "see": "Lieutenant Park at the front of the squad room, clipboard in hand, eyes on us", "says": "Listen up! We have our first case."},
+   {"moment": "open-5-4-park", "balloon": [8, 9, 230], "tip": [124, 117], "see": "Lieutenant Park at the front of the squad room, clipboard in hand, eyes on us", "says": "Listen up! We have our first case."},
    {"moment": "open-5-5-sheet", "see": "A roll call sheet on a clipboard, close"}]}
  ],
  "front_pages": {
@@ -52,5 +52,5 @@
    "The coffee machine upstairs takes dimes. It doesn't give them back."
   ]
  },
- "report": {"lieutenant": "park", "name": "Lt. Ruth Park", "says": "This came in overnight. It's yours. Cruz and Price, you're up."}
+ "report": {"lieutenant": "park", "name": "Lt. Ruth Park", "detectives": ["cruz", "price"], "says": "This came in overnight. It's yours. Cruz and Price, you're up."}
 }
