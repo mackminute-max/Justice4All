@@ -17,6 +17,10 @@ func card(id: String) -> Dictionary:
 	return game.card(id)
 
 
+func at_lab(id: String) -> bool:
+	return game.is_item(id) and game.released and not game.results.has(id)
+
+
 func number(id: String) -> int:
 	return game.number(id)
 
@@ -43,7 +47,7 @@ func summary(id: String) -> Dictionary:
 			if id in game.people.get(info["by"], {}).get("broken", []):
 				rows.append("%s has taken this back." % card(info["by"])["title"])
 		"evidence":
-			if game.is_item(id) and game.released and not game.results.has(id):
+			if at_lab(id):
 				rows.append("The lab has it.")
 	return {"kind": SECTION.get(info["kind"], info["kind"]), "title": info["title"], "text": game.text_of(id), "rows": rows, "ids": ids}
 

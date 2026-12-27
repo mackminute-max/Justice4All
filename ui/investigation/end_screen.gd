@@ -1,5 +1,5 @@
 extends "res://ui/investigation/base_screen.gd"
-## How it ended, what was left at the scene, and what a trial would inherit. The truth waits behind a door.
+## How it ended, what was left at the scene, and what a trial inherits. The truth waits behind a door.
 
 const Affidavit := preload("res://src/investigation/affidavit.gd")
 const Catalog := preload("res://src/io/catalog.gd")
@@ -25,6 +25,10 @@ func _page() -> Control:
 		tab.set_meta("key", "tab:" + id)
 		tabs.append(tab)
 	tabs.append(Kit.button("Back to the start", _main.show_start, false, 16))
+	if who != "":
+		var court := Kit.button("Go to court", _main.go_to_court, true, 16)
+		court.set_meta("key", "court")
+		tabs.append(court)
 	var body: Control
 	match _tab:
 		"photos": body = _photos()
@@ -44,7 +48,7 @@ func _result(who: String) -> Control:
 		for line: Dictionary in last["draft"]["lines"]:
 			if line["in"]:
 				parts.append(_text(Affidavit.sentence(_game, last["draft"]["subject"], line), 15))
-	parts.append(Kit.wrapped("This is where the test stops. Nobody has told you if you were right.", 16, Kit.INK_SOFT))
+	parts.append(Kit.wrapped("Nobody has told you if you were right." + ("" if who == "" else " The case goes to court from here, whoever it is."), 16, Kit.INK_SOFT))
 	return _long_sheet(parts)
 
 
@@ -79,7 +83,7 @@ func _photos() -> Control:
 
 func _court() -> Control:
 	var court: Dictionary = _game.court
-	var parts := [Kit.wrapped("What a trial would inherit", 26, Kit.INK, Kit.HEAD)]
+	var parts := [Kit.wrapped("What the trial inherits", 26, Kit.INK, Kit.HEAD)]
 	var add := func(title: String, lines: Array) -> void:
 		if not lines.is_empty():
 			parts.append(Kit.column([Kit.wrapped(title, 17, Kit.INK, Kit.BOLD)] + lines.map(func(line: String) -> Control: return _text(line, 16, Kit.INK, Kit.BODY)), 3))

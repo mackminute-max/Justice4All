@@ -1,6 +1,6 @@
 # The investigation test
 
-One small robbery, from the call to an affidavit, played with the newer investigation design. It exists to answer one question: are marking, waiting on the lab and dots that can be misread fun? There is no trial. Blue Marlin and the case generator still use the older rules.
+One small robbery, from the call to an affidavit, played with the newer investigation design. It exists to answer one question: are marking, waiting on the lab and dots that can be misread fun? The trial that follows it is in [court.md](court.md). Blue Marlin and the case generator still use the older rules.
 
 This page has no spoilers. `data/investigation/starlite.json` and `starlite_truth.json` do.
 
@@ -33,7 +33,7 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 
 **The board.** The subject, or John Doe, is at the top. The player pins things and picks the relationship. A string shows its color even if the connection is wrong.
 
-**The affidavit.** It is blank until a board is committed. Lines can be left out. An arrest goes to the DA and a search to a judge. Each needs enough support, and something that ties the person to the scene or the place. Claiming more than a thing shows, or a result the lab hasn't given, counts against it. An approved arrest ends the case, whoever it is.
+**The affidavit.** It is blank until a board is committed. Lines can be left out. An arrest goes to the DA and a search to a judge. Each needs enough support, and something that ties the person to the scene or the place. Claiming more than a thing shows, or a result the lab hasn't given, counts against it. An approved arrest ends the investigation, whoever it is.
 
 **No random rolls.** The seed only sets the lab's order. The same choices always give the same case.
 
@@ -50,7 +50,7 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 
 The engine takes commands through `dispatch()`, which returns an empty string or the reason it refused. A save is the setup and the list of commands. After a rule or case change, an old save may not replay to the same place.
 
-`court` in the record holds what a trial would need: threats, bluffs and whether they were true, lost evidence, the submitted affidavit and what was left out of it.
+`court` in the record holds what the trial needs: threats, bluffs and whether they were true, lost evidence, the submitted affidavit and what was left out of it.
 
 ## Case data
 
