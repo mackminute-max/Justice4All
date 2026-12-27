@@ -7,7 +7,7 @@ Everything between the arrest and the first witness: who tries the case, the cha
 | `src/prosecution/pretrial.gd` | The rules. `trial.gd` passes it every command first, so there is one list of commands and one save |
 | `pretrial` in `data/prosecution/rules.json` | Half days, plea terms, rulings and shared wording |
 | `pretrial` in `data/prosecution/<case>.json` | Dates, the handoff, depositions, how witnesses prepare, and what each defendant would accept |
-| `ui/court/office_screen.gd` | Choosing the two prosecutors |
+| `ui/court/office_screen.gd` | Choosing which of the case's two prosecutors asks the questions |
 | `ui/court/charge_screen.gd` | The charge sheets |
 | `ui/court/hub_screen.gd` | The State Attorney's Office, with its papers: the defense, preparation, plea talks, motions and news |
 | `ui/court/story_screen.gd` | The easel pad |
@@ -30,6 +30,9 @@ Everything between the arrest and the first witness: who tries the case, the cha
 - After a hung jury or a mistrial they hear one more offer. How the jury split counts, and if they name a figure the State can take that or leave it.
 - The judge won't go to the low end when the charge has come down two steps, and says so before the offer is made. The defendant can then take the plea back.
 - A search is judged by what was true and known when it was sworn. An answer to the motion makes the judge easier to convince.
+- A search somebody agreed to is only challenged if they had been threatened first. An answer to the motion saves it, unless the threat was personal.
+- If a witness picked the defendant's photograph and already knew the defendant, the defense asks to keep the pick out. `photo_pick` in the case names who and which statement. An answer to the motion keeps it in.
+- Somebody a detective goes back to never repeats an answer they gave before the arrest.
 - Nothing is random, and nothing here reads what really happened.
 
 ## Checks

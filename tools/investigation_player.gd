@@ -5,12 +5,17 @@ extends RefCounted
 ## Styles: careful, random, mark_all, mark_nothing, intimidate, confront_first, no_bluff, bluffer, scene_first.
 
 const Affidavit := preload("res://src/investigation/affidavit.gd")
+const Forensics := preload("res://src/investigation/forensics.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const RngStream := preload("res://src/core/rng_stream.gd")
+
+## What an experienced detective would look at first, from the plain names on the lists.
+const FIRST := ["i_tape", "i_shoe", "i_shards", "i_paint", "i_drawer", "i_fuse", "i_sleep", "i_cash", "i_skates", "i_bulb", "i_chair", "i_keys"]
 
 var game: Investigation
 var style: String
 var skip: Array  # items never marked
+var only := ""  # the one person it goes after, whatever the file says
 var _dice: RngStream
 
 
@@ -24,11 +29,13 @@ func _init(new_game: Investigation, new_style: String, new_skip: Array = []) -> 
 func play() -> Investigation:
 	if style == "random":
 		return _random()
-	_scene()
-	for step in 40:
-		if game.phase != "desk":
+	for step in 60:
+		if game.phase in ["briefing", "scene"]:
+			_scene()
+		elif game.phase == "desk":
+			_desk()
+		else:
 			break
-		_desk()
 	return game
 
 
@@ -41,37 +48,54 @@ func _do(command: Dictionary) -> bool:
 
 func _scene() -> void:
 	var squad: Array = game.setup["detectives"]
-	if style == "scene_first":
-		_do({"type": "roles", "roles": {squad[0]: "search", squad[1]: "search"}})
-		_search()
-		_do({"type": "release"})
-		return
-	_do({"type": "roles", "roles": {squad[0]: "canvass", squad[1]: "search"}})
-	_search()
-	for person: String in game.data["scene"]["people"]:
-		_do({"type": "approach", "detective": squad[0], "person": person})
-		_interview(person, [squad[0]], true)
-		_search()
+	var first := not game.released
+	_do({"type": "roles", "roles": {squad[0]: "search" if game.alone() else "canvass", squad[1]: "search"}})
+	for area: String in game.scene()["areas"]:
+		_do({"type": "inventory", "area": area})
+	var ids: Array = (FIRST if first else []) + game.visible_items().filter(func(id: String) -> bool: return id not in FIRST)
+	for id: String in ids:
+		_do({"type": "look", "item": id})
+		if id not in skip and _worth_marking(id):
+			_do({"type": "mark", "item": id, "on": true})
+	if style != "scene_first" or not first:
+		for person: String in _order(game.here()):
+			if _do({"type": "approach", "detective": squad[0], "person": person}):
+				_interview(person, [squad[0]], true)
 	_do({"type": "release"})
+	_to_the_lab()
 
 
-func _search() -> void:
-	var found := true
-	while found:
-		found = false
-		for id: String in game.visible_items():
-			if id not in game.looked:
-				_do({"type": "look", "item": id})
-				found = true
-				if id not in skip and _worth_marking(id):
-					_do({"type": "mark", "item": id, "on": true})
+## The manager and the attendant first. Who else there's time for changes from game to game.
+func _order(there: Array) -> Array:
+	var rest := there.filter(func(id: String) -> bool: return id not in ["nora", "denny"])
+	for i in int(game.setup["seed"]) % maxi(1, rest.size()):
+		rest.push_back(rest.pop_front())
+	return there.filter(func(id: String) -> bool: return id in ["nora", "denny"]) + rest
 
 
-## A sensible guess from the plain description. Anything that needed a lead, was broken off, or could be measured.
 func _worth_marking(id: String) -> bool:
 	if style == "mark_nothing":
 		return false
-	return style == "mark_all" or id in ["i_shoe", "i_tape", "i_shards", "i_fuse", "i_sleep", "i_cash"]
+	return style == "mark_all" or id in FIRST or game.data["items"][id].get("plain", false)
+
+
+## One form for each thing worth it, with the test that suits it. Somebody who marks everything asks about everything.
+func _to_the_lab() -> void:
+	for id: String in game.marked:
+		if game.reports.has(id) or id in game.waiting_at_lab():
+			continue
+		var tests: Dictionary = game.data["items"][id].get("tests", {})
+		var best := ""
+		for test: String in tests:
+			if best == "" or tests[test].get("solid", false) and not tests[best].get("solid", false) or game.data["items"][id].get("points_to", "?") in tests[test].get("prints", []):
+				best = test
+		if best != "":
+			_do({"type": "lab", "item": id, "tests": [{"test": best}]})
+	# Something from the scene beside something from a search, wherever the two could be from the same thing.
+	for pair: Dictionary in game.data["compares"]:
+		var two: Array = pair["cards"]
+		if two.all(func(id: String) -> bool: return game.marked.has(id)) and not two.all(func(id: String) -> bool: return game.site_of(game.data["items"][id]["area"]) == game.data["scene"]["place"]):
+			_do({"type": "lab", "item": two[0], "tests": [{"test": pair["test"], "with": two[1]}]})
 
 
 # --- Talking ---
@@ -90,7 +114,6 @@ func _interview(person: String, by: Array, witness: bool) -> void:
 		if not _do(next):
 			break
 		_calm(by, person)
-		_search_if_opened()
 	_do({"type": "end_talk", "person": person, "witness": witness})
 
 
@@ -111,19 +134,21 @@ func _calm(by: Array, person: String) -> void:
 				_do({"type": "ability", "by": id})
 
 
-func _search_if_opened() -> void:
-	if game.phase == "scene" and "search" in game.roles.values():
-		_search()
-
-
 func _question(by: String, person: String, asked: Dictionary) -> Dictionary:
 	var fresh := func(verb: String, id: String, statement := "") -> Dictionary:
 		if asked.has("%s:%s:%s" % [verb, id, statement]) or game.people[person]["played"].has("%s:%s:%s" % [verb, id, statement]):
 			return {}
+		if game.talk_problem(by, verb, id, statement) != "":
+			return {}
 		return {"type": "talk", "by": by, "verb": verb, "card": id, "statement": statement}
 	var seen := game.reading(by, person)
 	# Everyone stops short of the lawyer, except the player who only knows how to push.
-	if style == "intimidate" and int(asked.get("threats", 0)) < 3:
+	if not game.cards.has(person) and not asked.has("prints") and "t_prints" in game.topics():
+		asked["prints"] = true
+		var prints: Dictionary = fresh.call("ask", "t_prints")
+		if not prints.is_empty():
+			return prints
+	if style == "intimidate" and person != "nora" and int(asked.get("threats", 0)) < 3 and game.talk_problem(by, "intimidate", "t_robbery") == "":
 		asked["threats"] = int(asked.get("threats", 0)) + 1
 		return {"type": "talk", "by": by, "verb": "intimidate", "card": "t_robbery", "statement": ""}
 	if style == "confront_first":
@@ -133,13 +158,13 @@ func _question(by: String, person: String, asked: Dictionary) -> Dictionary:
 				if not early.is_empty():
 					asked["early"] = int(asked.get("early", 0)) + 1
 					return early
-	if game.case_file.all(func(id: String) -> bool: return game.card(id).get("about", "") != person) and not asked.has("small"):
+	if game.case_file.all(func(id: String) -> bool: return game.card(id).get("about", "") != person) and not asked.has("small") and game.talk_problem(by, "small", "t_robbery") == "":
 		asked["small"] = true
 		return {"type": "talk", "by": by, "verb": "small", "card": "t_robbery", "statement": ""}
 	# Proof first, once there is a story to hold it against.
 	for statement: String in game.standing(person):
-		for id: String in game.data["people"][person]["breaks"].get(statement, {}).get("cards", []):
-			if id in game.topics() and game.is_solid(id) and (id in game.results or game.card(id)["kind"] != "evidence" or not game.released):
+		for id: String in game.data["people"][person].get("breaks", {}).get(statement, {}).get("cards", []):
+			if id in game.topics() and game.is_solid(id) and (id in game.results or game.card(id)["kind"] != "evidence" or game.data["items"].get(id, {}).get("plain", false)):
 				var proof: Dictionary = fresh.call("confront", id, statement)
 				if not proof.is_empty():
 					return proof
@@ -153,14 +178,14 @@ func _question(by: String, person: String, asked: Dictionary) -> Dictionary:
 	if style == "careful" and not asked.has("bluffs"):
 		for statement: String in game.standing(person):
 			for id: String in game.waiting_at_lab():
-				if id in game.data["people"][person]["breaks"].get(statement, {}).get("cards", []):
+				if id in game.data["people"][person].get("breaks", {}).get(statement, {}).get("cards", []):
 					var claim: Dictionary = fresh.call("bluff", id)
 					if not claim.is_empty():
 						asked["bluffs"] = 1
 						return claim
 	if seen["law"] <= 1 and person != "nora":
 		return {}
-	var order := game.topics().filter(func(id: String) -> bool: return game.card(id)["kind"] in ["topic", "person", "personal"] and id != person or not game.released and game.is_item(id))
+	var order := game.topics().filter(func(id: String) -> bool: return game.card(id)["kind"] in ["topic", "person", "personal", "statement", "record"] and id != person or not game.released and id in FIRST)
 	# With odd seeds the player asks about the door and the night first, because results depend a lot on what is asked early.
 	for id: String in ["t_night", "t_door"]:
 		if int(game.setup["seed"]) % 2 == 1 and id in order:
@@ -170,7 +195,7 @@ func _question(by: String, person: String, asked: Dictionary) -> Dictionary:
 		if id in game.data["people"][person].get("warned_by", []) or game.card(id).get("about", person) != person:
 			continue
 		for verb: String in ["pin", "ask"] if game.data["people"][person]["type"] == "cocky" else ["ask", "pin"]:
-			if game.data["people"][person]["answers"].get(id, {}).has(verb):
+			if not Investigation.Exchanges.answers(game.data["people"][person], person, verb, id).is_empty():
 				var ask: Dictionary = fresh.call(verb, id)
 				if not ask.is_empty():
 					return ask
@@ -183,7 +208,9 @@ func _question(by: String, person: String, asked: Dictionary) -> Dictionary:
 func _desk() -> void:
 	if game.phase != "desk":
 		return
-	for id: String in ["denny", "dutton", "s_dutton_lodge", "s_denny_address", "s_dutton_clip"]:
+	if game.press_waiting():
+		_do({"type": "press", "answer": ["nothing", "confirm", "trade"][int(game.setup["seed"]) % 3]})
+	for id: String in ["denny", "dutton", "skip", "s_dutton_lodge", "s_denny_address", "s_dutton_hialeah", "s_dutton_clip", "s_skip_station", "s_whit_dutton", "s_skip_truck", "s_tina_home"]:
 		if id in game.case_file:
 			_do({"type": "records", "card": id})
 	if style != "mark_all" and game.block >= 2:
@@ -191,13 +218,23 @@ func _desk() -> void:
 			_do({"type": "favor", "desk": "lab", "card": id})
 	if _file():
 		return
+	for person: String in game.callable():
+		if not game.people.has(person) and game.calls_left > 0 and _do({"type": "call", "by": game.setup["detectives"][1], "person": person}):
+			_interview(person, [game.setup["detectives"][1]], true)
+			_do({"type": "finish_talks"})
+	_order_prints()
+	if game.phase != "desk":
+		return
 	if game.blocks_left() <= 0:
 		_do({"type": "close"})
 		return
 	var squad: Array = game.setup["detectives"]
 	var last := {}
-	for person: String in game.reachable():
-		if person != "nora" or style == "scene_first" and not game.people.has("nora"):
+	var known := game.reachable()
+	if int(game.setup["seed"]) % 4 >= 2:
+		known.reverse()
+	for person: String in known:
+		if person not in ["nora", "marek"] and not game.data["people"][person].get("minor", false) or style == "scene_first" and not game.people.has("nora"):
 			last[person] = game.people[person]["block"] if game.people.has(person) else -1
 	if style == "scene_first" and not game.people.has("nora"):
 		_visit("nora", squad, false)
@@ -209,7 +246,16 @@ func _desk() -> void:
 	for person: String in last:
 		if last[person] < last[next]:
 			next = person
-	_visit(next, squad, game.block >= 4)
+	_visit(next, squad, game.block >= 5)
+
+
+## A judge's order for the fingerprints of whoever the file supports best, once the lab has a print to compare.
+func _order_prints() -> void:
+	var subject: String = game.boards[0]["subject"]
+	if subject == "" or game.cards.has(subject) or game.lifts.is_empty() or game.blocks_left() <= 1:
+		return
+	if _do({"type": "commit", "board": 0}) and Affidavit.judge(game, game.draft, "prints", "")["approved"]:
+		_do({"type": "submit", "kind": "prints"})
 
 
 func _visit(person: String, squad: Array, custody: bool) -> void:
@@ -225,12 +271,14 @@ func _file() -> bool:
 	var best := ""
 	var most := -1
 	for subject: String in game.data["support"]:
-		if subject in game.case_file:
+		if subject in game.case_file and only in ["", subject]:
 			_build(subject)
-			var total: int = Affidavit.weigh(game, Affidavit.draft(game, 0))["total"]
+			var total: int = int(Affidavit.weigh(game, Affidavit.draft(game, 0))["total"]) - _against(subject)
 			if total > most:
 				most = total
 				best = subject
+	if best == "":
+		return false
 	_build(best)
 	if not _do({"type": "commit", "board": 0}):
 		return false
@@ -247,6 +295,13 @@ func _file() -> bool:
 				if Affidavit.judge(game, game.draft, "search", place)["approved"] and _do({"type": "submit", "kind": "search", "place": place}):
 					return true
 	return false
+
+
+## What the file has that points away from somebody. A careful detective minds that before choosing who to go after.
+func _against(subject: String) -> int:
+	if style in ["mark_nothing", "confront_first", "intimidate"]:
+		return 0
+	return Affidavit.omitted(game, Affidavit.draft(game, 0))
 
 
 ## Everything in the file that supports this person having done it, tied the way the evidence allows.
@@ -274,7 +329,7 @@ func _random() -> Investigation:
 			_do({"type": "end_talk", "person": person, "witness": false})
 		_do({"type": "finish_talks"})
 	elif game.phase in ["briefing", "scene"]:
-		_do({"type": "roles", "roles": {game.setup["detectives"][0]: "search", game.setup["detectives"][1]: "canvass"}})
+		_do({"type": "roles", "roles": {game.setup["detectives"][0]: "search", game.setup["detectives"][1]: "search" if game.alone() else "canvass"}})
 		_do({"type": "release"})
 	_do({"type": "close"})
 	return game
@@ -291,10 +346,12 @@ func _anything() -> Array:
 		"briefing", "scene":
 			if game.roles.is_empty():
 				return [{"type": "roles", "roles": {squad[0]: _pick(["canvass", "search"]), squad[1]: _pick(["canvass", "search"])}}]
-			var out := [{"type": "look", "item": _pick(game.visible_items())}, {"type": "look", "item": _pick(game.visible_items())}, {"type": "mark", "item": _pick(game.visible_items()), "on": _dice.below(4) > 0},
-				{"type": "approach", "detective": by, "person": _pick(game.data["scene"]["people"])}, {"type": "ability", "by": by}] + _anything_said(by) + _anything_said(by)
-			if _dice.below(8) == 0:
-				out = [{"type": _pick(["hold", "release"])}]
+			var out := [{"type": "inventory", "area": _pick(game.scene()["areas"].keys())}, {"type": "ability", "by": by}] + game.here().slice(0, 1).map(func(_p: String) -> Dictionary: return {"type": "approach", "detective": by, "person": _pick(game.here())}) + _anything_said(by) + _anything_said(by)
+			for i in 3 if not game.visible_items().is_empty() else 0:
+				out.append({"type": "look", "item": _pick(game.visible_items())})
+				out.append({"type": "mark", "item": _pick(game.visible_items()), "on": _dice.below(4) > 0})
+			if _dice.below(12) == 0:
+				out = [{"type": "release"}]
 			return out
 		"talk":
 			var person: String = game.talks.values()[0]
@@ -305,9 +362,12 @@ func _anything() -> Array:
 	var card: String = _pick(game.case_file)
 	var to: String = _pick(["subject"] + game.places)
 	var person: String = _pick(game.reachable()) if not game.reachable().is_empty() else ""
-	return [{"type": "records", "card": card}, {"type": "favor", "desk": _pick(["lab", "records"]), "card": card}, {"type": "stance", "statement": card, "value": _pick(Investigation.STANCES)},
+	var tests: Array = Forensics.sections(game).reduce(func(all: Array, section: Dictionary) -> Array: return all + section["tests"].keys(), [])
+	var form := {"type": "lab", "item": _pick(game.marked.keys()), "tests": [{"test": _pick(tests)}, {"test": _pick(tests), "with": card}].slice(0, 1 + _dice.below(2))} if not game.marked.is_empty() else {"type": "wait"}
+	var phone: Array = [] if game.callable().is_empty() else [{"type": "call", "by": by, "person": _pick(game.callable())}]
+	return phone + [form, form, {"type": "press", "answer": _pick(["nothing", "confirm", "trade"])}, {"type": "consent_search", "place": _pick(game.data["sites"].keys())}, {"type": "records", "card": card}, {"type": "favor", "desk": _pick(["lab", "records"]), "card": card}, {"type": "stance", "statement": card, "value": _pick(Investigation.STANCES)},
 		{"type": "pin", "board": 0, "card": card, "to": to, "rel": _pick(game.relations_to(to))}, {"type": "pin", "board": 0, "card": card, "to": "subject", "rel": _pick(game.relations_to("subject"))},
-		{"type": "board_subject", "board": 0, "subject": person}, {"type": "commit", "board": 0}, {"type": "submit", "kind": _pick(["arrest", "search"]), "place": _pick(game.places)},
+		{"type": "board_subject", "board": 0, "subject": person}, {"type": "commit", "board": 0}, {"type": "submit", "kind": _pick(["arrest", "search", "prints"]), "place": _pick(game.places)},
 		{"type": "go", "plan": {squad[0]: person, squad[1]: person}, "custody": _dice.below(2) == 0} if person != "" else {"type": "wait"}, {"type": "go", "plan": {by: person}} if person != "" else {"type": "wait"}]
 
 

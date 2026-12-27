@@ -12,6 +12,7 @@ static var by_touch := false
 
 var screen: Control
 var sheet: Control
+var _kept: Control  # a sheet that waits while the Case File is open over it
 var _center: Control
 var _note: Control
 var _clicked := Vector2.ZERO
@@ -73,7 +74,9 @@ func _keys(on: bool) -> void:
 
 
 func show_screen(next: Control) -> void:
-	close_sheet()
+	while sheet != null:
+		close_sheet()
+	close_note()
 	if screen != null:
 		_center.remove_child(screen)
 		screen.queue_free()
@@ -83,7 +86,10 @@ func show_screen(next: Control) -> void:
 
 
 func open_sheet(next: Control) -> void:
+	var under := _kept
+	_kept = null
 	close_sheet()
+	_kept = under
 	sheet = next
 	sheet.size = Look.STAGE
 	_center.add_child(sheet)
@@ -92,19 +98,38 @@ func open_sheet(next: Control) -> void:
 	screen.visible = false
 
 
+## Puts the open sheet aside, so the next one goes over it and gives it back.
+func keep_sheet() -> void:
+	if sheet == null:
+		return
+	_kept = sheet
+	sheet = null
+	_kept.visible = false
+	_kept.process_mode = Node.PROCESS_MODE_DISABLED
+
+
 func close_sheet() -> void:
 	close_note()
 	if sheet != null:
 		_center.remove_child(sheet)
 		sheet.queue_free()
 		sheet = null
+	if _kept != null:
+		sheet = _kept
+		_kept = null
+		sheet.visible = true
+		sheet.process_mode = Node.PROCESS_MODE_INHERIT
+		if sheet.has_method("_build"):
+			sheet._build()
+		return
 	if screen != null:
 		screen.process_mode = Node.PROCESS_MODE_INHERIT
 		screen.visible = true
 
 
 ## A small paper note that explains something, or asks one question. Any click outside closes it.
-func note(title: String, text: String, choices: Array = []) -> void:
+## `aloud` is for words somebody is saying, which get the comic lettering wherever they're in quotes.
+func note(title: String, text: String, choices: Array = [], aloud := false) -> void:
 	close_note()
 	_note = Control.new()
 	_note.size = Look.STAGE
@@ -115,7 +140,7 @@ func note(title: String, text: String, choices: Array = []) -> void:
 	_center.add_child(_note)
 	var body := Look.column([Look.wrapped(title.to_upper(), 28, Look.TITLE)], 12)
 	if text != "":
-		body.add_child(Look.wrapped(text, 16))
+		body.add_child(Look.Speech.lines(text) if aloud else Look.wrapped(text, 16))
 	var foot := HFlowContainer.new()
 	foot.add_theme_constant_override("h_separation", 12)
 	foot.add_theme_constant_override("v_separation", 12)

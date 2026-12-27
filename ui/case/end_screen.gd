@@ -34,18 +34,26 @@ func _build() -> void:
 		_lines(one, [inv.data["closed_text"]])
 	else:
 		var last: Dictionary = inv.submitted.back()
-		one.add_child(Look.wrapped("%s: %s" % [inv.rules["decisions"]["da"], " ".join(last["words"])], 15))
+		one.add_child(Look.Speech.lines("%s: %s" % [inv.rules["decisions"]["da"], " ".join(last["words"])], 15))
 		one.add_child(Look.title("What you swore to", 21))
 		_lines(one, last["draft"]["lines"].filter(func(line: Dictionary) -> bool: return line["in"]).map(func(line: Dictionary) -> String: return Affidavit.sentence(inv, last["draft"]["subject"], line)))
 		one.add_child(Look.wrapped("Nobody has told you if you're right.", 15))
 	var two := _page("Left at the scene", 1)
 	two.add_child(Look.wrapped("It's in the photos, for you and for the defense.", 14))
-	two.add_child(Look.row([Look.button("Scene photos", func() -> void: host.open_sheet(host.PhotoSheet.new(host, host.close_sheet)), Look.TEAL, 19)]))
+	var photos := HFlowContainer.new()
+	photos.add_theme_constant_override("h_separation", 10)
+	photos.add_theme_constant_override("v_separation", 8)
+	for place: String in [inv.data["scene"]["place"]] + inv.finished:
+		photos.add_child(Look.button("Scene photos" if place == inv.data["scene"]["place"] else "Photos of %s" % inv.data["places"][place]["short"], func() -> void: host.open_sheet(host.PhotoSheet.new(host, host.close_sheet, place)), Look.TEAL, 19))
+	two.add_child(photos)
 	for area: String in inv.data["scene"]["areas"]:
-		var left: Array = inv.missed().filter(func(id: String) -> bool: return inv.data["items"][id]["area"] == area and id in inv.visible_items())
-		if not left.is_empty():
+		var left: Array = inv.missed().filter(func(id: String) -> bool: return inv.data["items"][id]["area"] == area)
+		if area not in inv.inventoried:
 			two.add_child(Look.title(inv.data["scene"]["areas"][area]["name"], 21))
-			_lines(two, left.map(func(id: String) -> String: return "%s%s" % [host.title_of(id), "" if id in inv.looked else ". Nobody looked at it closely"]))
+			two.add_child(Look.wrapped("Nobody went in.", 14.5))
+		elif not left.is_empty():
+			two.add_child(Look.title(inv.data["scene"]["areas"][area]["name"], 21))
+			_lines(two, left.map(func(id: String) -> String: return "%s%s" % [host.title_of(id), "" if id in inv.looked else ". Nobody examined it"]))
 	var three := _page("What goes with the file", 2)
 	_court(three)
 

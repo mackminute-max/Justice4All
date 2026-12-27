@@ -77,4 +77,4 @@ func _toggle(id: String) -> void:
 
 func _go(task: Dictionary) -> void:
 	if host.send({"type": "recess"}.merged(task)):
-		host.note("Court is back in session", " ".join(host.trial.log.map(func(entry: Dictionary) -> String: return entry["text"])))
+		host.note("Court is back in session", " ".join(host.trial.log.map(func(entry: Dictionary) -> String: return entry["text"])), [], true)

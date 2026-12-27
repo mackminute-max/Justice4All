@@ -8,7 +8,9 @@ The Starlite robbery from jury selection to the record that goes in the drawer. 
 | `src/prosecution/selection.gd` | Ten people, five questions and three to send home for each side |
 | `src/prosecution/defense.gd` | What the defense promises, asks and calls. It uses the investigation's own record: threats, bluffs, sworn mistakes, missed evidence |
 | `src/prosecution/jury.gd` | What six jurors believe and how they talk it out |
-| `data/prosecution/starlite.json` | Six finished investigations and every line of testimony |
+| `data/prosecution/starlite.json` | Every line of testimony, each defendant's defense, and what the lawyers ask |
+| `data/prosecution/starlite_b.json` | Only what is different in the second telling of the case. It is laid over the first |
+| `data/prosecution/starlite_ready.json` | Ten finished investigations to try the courtroom with. `tools/make_ready.gd` plays and files them again |
 | `data/prosecution/rules.json` | Costs, jurors, prosecutors, objections and shared lines |
 | `ui/look` | Shared by every new screen: paper boxes, buttons, portraits, comic panels, the Case File |
 | `ui/court` | The courtroom's screens |
@@ -51,6 +53,10 @@ The second checks mouse, touch and keyboard. The third presses random buttons fo
 - Pinning down something the jury hasn't heard asks the plain question first, so the words still make sense.
 - An objection is the question, the objection and the ruling, each in its own box. Only a witness gets a balloon. Only the judge excuses a witness.
 - `tests/test_prosecution.gd` checks that everything a witness can tell has all of these.
+
+- Each prosecutor asks in their own way. `grant` beside a question holds Paul Grant's version of it, and `lines` under a prosecutor in `rules.json` holds the shorter shared lines. Whatever isn't written for somebody falls back to the usual wording, which is Ana Robles's.
+- `voices` is what each witness says when a question goes nowhere. They run through their own lines before the shared ones in `rules.json`.
+- If the lab has finished a comparison that settled something, Dr. Voss is asked about it when she is pinned down on either half.
 
 ## Colors and buttons
 

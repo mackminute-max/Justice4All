@@ -44,5 +44,5 @@ Changes 1 to 8 are settings in `data/court_rules.json`, which also keeps the ori
 - These are computer players. A person may do better or worse.
 - The case files in the first table are set by hand.
 - Attorney specialties, expert witnesses, Limit Inference, Establish Alternative, Defend Procedure and Reassess Charge are not built yet.
-- Ana Reyes is on every one of the three best prosecutor pairs, so attorneys need their own balance pass.
+- Ana Robles is on every one of the three best prosecutor pairs, so attorneys need their own balance pass.
 - Story mode convicts an innocent person with an available alibi in about 16% of trials. That is above the document's 5% review line.

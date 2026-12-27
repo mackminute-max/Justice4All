@@ -2,7 +2,7 @@ extends Control
 ## The Case File, laid out as in the mockup: a big sheet on the left, the open folder in the middle and the list on the right.
 ## It draws whatever it's given, so the investigation and the courtroom share it.
 ##
-## lines: three typed lines for the header. tabs: [{name, ids}]. entry: id -> {kicker, title, number, panel, text, notes: [String], from: a few words under its name in the list}.
+## lines: three typed lines for the header. tabs: [{name, ids}]. entry: id -> {kicker, title, number, panel, picture: area -> a Control, text, notes: [String], from: a few words under its name in the list}.
 ## mark: id -> "" or a symbol's name. actions: id -> [{text, fill, call, why}], where a reason means it can't be used. left: a Control about 600 by 570.
 
 signal closed
@@ -30,6 +30,7 @@ var _open := ""
 
 func _init() -> void:
 	size = Look.STAGE
+	set_meta("file", true)
 
 
 func show_tab(index: int, id := "") -> void:
@@ -110,6 +111,8 @@ func _folder() -> void:
 	page.add_child(head)
 	if not info.get("panel", {}).is_empty():
 		page.add_child(Panel_.make(info["panel"], Vector2(331, 170)))
+	if info.has("picture"):
+		page.add_child(info["picture"].call(Vector2(331, 170)))
 	page.add_child(words.call(_open, info["text"]) if words.is_valid() else Look.wrapped(info["text"], 15))
 	for note: String in info.get("notes", []):
 		if note != "":

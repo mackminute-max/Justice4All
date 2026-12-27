@@ -175,7 +175,7 @@ func _answer(id: String) -> void:
 		host.note("Who tells the jury?", "", can.call(with).map(func(who: String) -> Dictionary: return {"text": trial.title_of(who), "call": func() -> void:
 			if host.send({"type": "rebut", "claim": id, "card": with, "witness": who}):
 				var entry: Dictionary = trial.log[0]
-				host.note(trial.title_of(who), "%s: %s\n\n%s\n\n%s." % [trial.title_of(entry["from"]), entry["said"], entry["text"], entry["tag"]])})))
+				host.note(trial.title_of(who), "%s: %s\n\n%s\n\n%s." % [trial.title_of(entry["from"]), entry["said"], entry["text"], entry["tag"]], [], true)})))
 
 
 # --- The closing argument ---

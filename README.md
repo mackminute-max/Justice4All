@@ -6,7 +6,7 @@ A single-player game set in Miami in 1984. You are a county police district and 
 
 **Status:** the whole game is being rebuilt around one robbery at the Starlite roller rink. The investigation is playable from the crime to the arrest ([docs/investigation.md](docs/investigation.md)), and an arrest leads to the State Attorney's Office ([docs/pretrial.md](docs/pretrial.md)) and then the courtroom ([docs/courtroom.md](docs/courtroom.md)). Both can also be tried by themselves, with six finished case files. Most pictures are gray placeholders; [art/README.md](art/README.md) says how to replace them.
 
-**Older parts, still here:** the first test of the Starlite case ([docs/court.md](docs/court.md)), Blue Marlin ([docs/inquiry.md](docs/inquiry.md), [docs/trial.md](docs/trial.md)) and version 2, the design with dice, are no longer on the title page.
+**Older parts, still here:** Blue Marlin ([docs/inquiry.md](docs/inquiry.md), [docs/trial.md](docs/trial.md)) and version 2, the design with dice, are no longer on the title page.
 
 ## Play it
 
@@ -57,7 +57,7 @@ Trial simulator options:
 | `src/field` | Investigation scene, arrest support, scene rewards |
 | `src/court` | Trial state machine, verdict, computer-controlled lawyer |
 | `src/inquiry`, `data/inquiry`, `ui/inquiry` | The current structure: rules, case and screens |
-| `src/investigation`, `data/investigation`, `ui/case` | The investigation: rules, case and screens. `ui/investigation` holds the first test's screens |
+| `src/investigation`, `data/investigation`, `ui/case` | The investigation: rules, case and screens. |
 | `src/prosecution`, `data/prosecution`, `ui/court`, `ui/look` | The rebuilt courtroom, and the look every new screen shares |
 | `src/casegen`, `data/casegen`, `ui/casegen` | The case generator and its test screen |
 | `art` | Pictures, found by file name |

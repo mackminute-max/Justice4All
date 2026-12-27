@@ -24,7 +24,7 @@ static func sentence(game: RefCounted, subject: String, line: Dictionary) -> Str
 			words = info["title"] + "."
 		"evidence":
 			words = "%s. %s" % [info["title"], words]
-			if game.is_item(line["card"]) and not game.results.has(line["card"]):
+			if game.is_item(line["card"]) and line["card"] in game.waiting_at_lab():
 				words += " The lab has not reported on it."
 	var to: String = line["to"]
 	var who := name_of(game, subject)
@@ -59,13 +59,23 @@ static func judge(game: RefCounted, draft_: Dictionary, kind: String, place: Str
 			return out
 		if weighed["total"] >= needs["needs"] and weighed["tie"] >= needs["tie"]:
 			out["approved"] = true
-			out["strength"] = "strong" if weighed["total"] >= needs["strong"] else "enough"
+			# A case that leaves out what points the other way isn't as strong as it reads.
+			out["strength"] = "strong" if weighed["total"] - omitted(game, draft_) >= needs["strong"] else "enough"
 			out["words"] = [fill.call("arrest_strong" if out["strength"] == "strong" else "arrest")]
 			return out
 		if weighed["count"] == 0:
 			out["words"].append(fill.call("empty"))
 		else:
 			out["words"].append(fill.call("no_tie" if weighed["tie"] < needs["tie"] else "thin"))
+	elif kind == "prints":
+		if subject == "":
+			out["words"] = [fill.call("no_prints_name")]
+			return out
+		if weighed["total"] >= game.rules["prints"]["needs"]:
+			out["approved"] = true
+			out["words"] = [fill.call("prints")]
+			return out
+		out["words"].append(fill.call("empty" if weighed["count"] == 0 else "thin_prints"))
 	else:
 		var strings: Array = draft_["lines"].filter(func(line: Dictionary) -> bool: return line["in"] and line["to"] == place and line["rel"] == "location")
 		var tied: bool = strings.any(func(line: Dictionary) -> bool: return leads_to(game, line["card"], place))
@@ -132,7 +142,7 @@ static func _worth(game: RefCounted, subject: String, line: Dictionary) -> Dicti
 				continue
 			if entry.has("needs") and not entry["needs"].any(func(id: String) -> bool: return id in game.case_file):
 				return none
-			var solid: bool = not game.is_item(line["card"]) or game.results.has(line["card"])
+			var solid: bool = not game.is_item(line["card"]) or game.results.has(line["card"]) or line["rel"] == "exculpatory" and game.cleared(line["card"], subject)
 			if not entry.has("seen") and not solid:
 				none["pending"] = true
 				return none
@@ -158,9 +168,15 @@ static func leads_to(game: RefCounted, id: String, place: String) -> bool:
 		return entry["card"] == id and (not entry.get("lab", false) or game.results.has(id)))
 
 
+## How much the left out things weigh, counted the way the lines are.
+static func omitted(game: RefCounted, draft_: Dictionary) -> int:
+	var lines := left_out(game, draft_).map(func(id: String) -> Dictionary: return {"card": id, "to": "subject", "rel": "exculpatory", "in": true})
+	return -int(weigh(game, {"subject": draft_["subject"], "lines": lines})["total"])
+
+
 ## Things in the Case File that point away from the subject, and that the affidavit doesn't mention.
 static func left_out(game: RefCounted, draft_: Dictionary) -> Array:
 	var said: Array = draft_["lines"].filter(func(line: Dictionary) -> bool: return line["in"] and line["rel"] == "exculpatory").map(func(line: Dictionary) -> String: return line["card"])
 	return game.data["support"].get(draft_["subject"], []).filter(func(entry: Dictionary) -> bool:
 		return "exculpatory" in entry["rel"] and entry["card"] in game.case_file and entry["card"] not in said \
-			and (entry.get("seen", 0) > 0 or game.results.has(entry["card"]))).map(func(entry: Dictionary) -> String: return entry["card"])
+			and (entry.get("seen", 0) > 0 or game.results.has(entry["card"]) or game.is_item(entry["card"]) and game.cleared(entry["card"], draft_["subject"]))).map(func(entry: Dictionary) -> String: return entry["card"])

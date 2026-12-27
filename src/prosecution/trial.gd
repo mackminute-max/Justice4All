@@ -90,6 +90,7 @@ var log: Array[Dictionary] = []  # what just happened: {who, said, text, tag, to
 var face := ""  # what the second prosecutor noticed
 var moments: Array[Dictionary] = []  # {text, by, card}: how far each thing moved the jury
 var links: Array[Dictionary] = []  # {good, text}: what the investigation did here
+var _replies := {}  # "witness:kind" -> how many of those answers they have used
 var _caught_up := false  # the lab and Records have sent everything they still had
 var _moment := ""
 var _leans_before := {}
@@ -98,14 +99,19 @@ var _leans_before := {}
 func _init(investigation: Investigation) -> void:
 	inv = investigation
 	defendant = inv.ending["arrested"]
-	court = Catalog.load_json("res://data/prosecution/%s.json" % inv.setup["case"])
-	rules = Catalog.load_json("res://data/prosecution/rules.json")
-	data = inv.data.duplicate(true)
+	court = load_court(inv.setup["case"], inv.setup.get("version", ""))
+	rules = load_court("rules", "")
+	# Only the cards are this trial's own. Everything else in the case file is the same for everybody, and is never written to.
+	data = inv.data.duplicate()
+	data["cards"] = inv.data["cards"].duplicate()
 	for id: String in court["special"]:
+		if data["cards"].has(id):
+			continue
 		data["cards"][id] = {"kind": "person", "title": court["special"][id]["title"], "short": court["special"][id]["title"], "text": court["special"][id]["text"]}
 	for id: String in court["claims"]:
 		data["cards"][id] = {"kind": "claim", "title": court["claims"][id]["title"], "text": court["claims"][id]["text"]}
-	case_file = inv.case_file.duplicate()
+	# Clutter from the scene that nobody has written courtroom questions for stays in the box.
+	case_file = inv.case_file.filter(func(id: String) -> bool: return not is_item(id) or court["talk"]["things"].has(id))
 	minds = Jury.new(self)
 	attention = rules["attention"]
 	attention_before = attention
@@ -115,6 +121,20 @@ func _init(investigation: Investigation) -> void:
 		if id in case_file:
 			kept_out[id] = court["forbidden"][id]
 	pre = Pretrial.new(self)
+
+
+static var _loaded := {}  # what has been read from disk, shared by every trial. Nothing in play ever writes to it.
+
+
+## A case that can be told more than one way has a second file for what is different about the trial.
+static func load_court(id: String, version: String) -> Dictionary:
+	var name_ := id if version == "" else "%s_%s" % [id, version]
+	if not _loaded.has(name_):
+		var read: Dictionary = Catalog.load_json("res://data/prosecution/%s.json" % id)
+		if version != "":
+			Investigation.overlay(read, Catalog.load_json("res://data/prosecution/%s.json" % name_))
+		_loaded[name_] = read
+	return _loaded[name_]
 
 
 static func restore(saved: Dictionary) -> RefCounted:
@@ -240,7 +260,11 @@ func lawyer() -> Dictionary:
 func text_of(id: String) -> String:
 	if is_item(id) and still_out(id):
 		return "%s It's still at the lab." % card(id)["text"]
-	return "%s %s" % [card(id)["text"], data["items"][id]["lab"]] if is_item(id) else card(id)["text"]
+	return ("%s %s" % [card(id)["text"], lab_says(id)]).strip_edges() if is_item(id) else card(id)["text"]
+
+
+func lab_says(id: String) -> String:
+	return Investigation.Forensics.text(inv, id, true) if _caught_up and id in inv.waiting_at_lab() else inv.lab_text(id)
 
 
 ## Sent to the lab before the arrest, and not back yet.
@@ -321,7 +345,7 @@ func can_bring(who: String, id: String) -> bool:
 				return not taken_back(id)
 			return is_detective(who) and info["by"] == defendant
 		"evidence":
-			return who == LAB and is_item(id) or is_detective(who)
+			return who == LAB and is_item(id) and (inv.results.has(id) or Investigation.Forensics.will_finish(inv, id)) or is_detective(who)
 		"record":
 			return is_detective(who)
 	return false
@@ -382,13 +406,53 @@ func subject_name(id: String) -> String:
 func talk(who: String, id: String) -> Dictionary:
 	var written: Dictionary = court["talk"]
 	if written["things"].has(id):
-		return written["things"][id].get("lab" if who == LAB else "police" if is_detective(who) else "", {})
+		var words := _in_their_way(written["things"][id].get("lab" if who == LAB else "police" if is_detective(who) else "", {}))
+		if who == LAB and words.has("matched") and not inv.matches.get(id, {}).is_empty():
+			var names: Array = inv.matches[id].keys().map(func(person: String) -> String: return title_of(person) + "'s")
+			words = words.merged({"firm": str(words["matched"]).format({"who": " and ".join(names)})}, true)
+		var beside := _compared(id) if who == LAB else {}
+		return words if beside.is_empty() or words.is_empty() else words.merged({"pin": _phrase("beside", {"the": about(beside["with"])}), "firm": "\"%s\"" % beside["text"]}, true)
 	if card(id).get("by", "") == who:
-		return written["own"].get(id, {})
+		return _in_their_way(written["own"].get(id, {}))
 	if is_detective(who) and card(id).get("by", "") == defendant and written["told"].has(id):
 		# A detective is only repeating what they wrote down, so the follow-up is about the notes.
-		var follow: Array = rules["replies"]["wrote"][absi(id.hash()) % 3]
-		return written["told"][id].merged({"pin": follow[0], "firm": follow[1]})
+		var follow: Array = rules["replies"]["wrote"][written["told"].keys().find(id) % rules["replies"]["wrote"].size()]
+		return _in_their_way(written["told"][id]).merged({"pin": follow[0], "firm": follow[1]})
+	return {}
+
+
+## Every prosecutor has their own way of asking. Somebody without words of their own for a question asks it the usual way.
+func _in_their_way(words: Dictionary) -> Dictionary:
+	return words.merged(words[by], true) if by != "" and words.has(by) else words
+
+
+## One of the things a prosecutor says about any subject, in their own words if they have them.
+func _phrase(kind: String, fill := {}) -> String:
+	return str(rules["prosecutors"].get(by, {}).get("lines", {}).get(kind, rules["lines"][kind])).format(fill)
+
+
+## Something a witness says when a question goes nowhere. They have their own ways of saying it, and don't use the same one twice until they run out.
+func _reply(kind: String) -> String:
+	var ways: Array = court["voices"].get("detective" if is_detective(witness) else witness, {}).get(kind, []) + rules["replies"][kind]
+	var key := "%s:%s" % [witness, kind]
+	_replies[key] = _replies.get(key, -1) + 1
+	return ways[_replies[key] % ways.size()]
+
+
+func _exactly(id: String) -> String:
+	var ways: Array = rules["prosecutors"].get(by, {}).get("lines", {}).get("exact", rules["lines"]["exact"])
+	return ways[absi(id.hash()) % ways.size()]
+
+
+## A finished comparison that settled something, for the lab to tell the jury about: {with, text}. Nothing if the other half has been kept out.
+func _compared(id: String) -> Dictionary:
+	for item: String in inv.reports:
+		for report: Dictionary in inv.reports[item]:
+			if report["with"] == "" or id not in [item, report["with"]]:
+				continue
+			var other: String = report["with"] if id == item else item
+			if not kept_out.has(other) and Investigation.Forensics.finding(inv, item, report["test"], report["with"]).get("solid", false):
+				return {"with": other, "text": report["text"]}
 	return {}
 
 
@@ -398,24 +462,26 @@ func line(verb: String, id: String, with := "") -> String:
 	if verb == "small":
 		return rules["prosecutors"][by]["small" if ours else "small_theirs"]
 	if id == "basic" and verb != "confront":
-		return court["basic"]["detective" if is_detective(witness) else witness]["q" if verb == "ask" else "pin"]
+		return _in_their_way(court["basic"]["detective" if is_detective(witness) else witness])["q" if verb == "ask" else "pin"]
 	if is_claim(id):
+		var own: Array = claim(id).get(by, [])  # an open question, and then one for each way out
 		match verb:
-			"ask": return claim(id)["open"][0]
+			"ask": return own[0] if not own.is_empty() else claim(id)["open"][0]
 			"pin":
 				var open: Array = claim(id)["outs"]
-				return open[mini(open.size() - int(outs.get(id, 0)), open.size() - 1)][0]
+				var at := mini(open.size() - int(outs.get(id, 0)), open.size() - 1)
+				return own[at + 1] if own.size() > at + 1 else open[at][0]
 			"confront":
 				return "You told this jury %s. %s" % [claim(id)["recall"], _held_up(with)] if with != "" else "You told this jury %s." % claim(id)["recall"]
 	if verb != "confront":
 		return _asking(verb, id)
 	if with == "":
-		return "Before we go on, there's something this jury should hear."
+		return _phrase("first")
 	if with == id:
-		return "You spoke to the detectives about this. You told them %s. Do you remember that?" % court["talk"]["own"][id]["you"] if court["talk"]["own"].has(id) and card(id)["by"] == witness else "Let's go back to %s." % about(id)
+		return _phrase("said", {"you": court["talk"]["own"][id]["you"]}) if court["talk"]["own"].has(id) and card(id)["by"] == witness else _phrase("back", {"about": about(id)})
 	if card(with).get("by", "") == witness:
-		return "I want the jury to hear this from you. You told the detectives %s. Is there anything you want to add to that?" % court["talk"]["own"][with]["you"]
-	return "Before anybody else brings it up, I'd like to ask you about %s. Is there something this jury ought to know?" % about(with)
+		return _phrase("own", {"you": court["talk"]["own"][with]["you"]})
+	return _phrase("raise", {"about": about(with)})
 
 
 func _asking(verb: String, id: String) -> String:
@@ -424,20 +490,18 @@ func _asking(verb: String, id: String) -> String:
 	if not words.is_empty() and can_bring(witness, id):
 		if verb == "ask":
 			return words["ask"]
-		return words["pin"] if heard.has(id) else "%s %s" % [words["ask"], rules["replies"]["exact"][absi(id.hash()) % 3]]
+		return words["pin"] if heard.has(id) else "%s %s" % [words["ask"], _exactly(id)]
 	if not words.is_empty():
 		return words[verb]
 	if court["talk"]["topics"].has(id):
 		if id == witness:
 			return "Tell the jury a little about yourself." if verb == "ask" else "Is there anything else the jury should know about you?"
-		return court["talk"]["topics"][id][verb]
+		return _in_their_way(court["talk"]["topics"][id])[verb]
 	if info["kind"] == "statement":
 		return ("What did %s tell you about %s?" if verb == "ask" else "Can you remember exactly what %s said about %s?") % [title_of(info["by"]), about(id)]
 	if info["kind"] == "person":
 		return "How do you know %s?" % info["title"] if verb == "ask" else "When did you last speak to %s?" % info["title"]
-	if verb == "ask":
-		return "%s, I'm showing you %s. Do you recognize it?" % [address(witness), shown(id)]
-	return "Look at it again, please. Is there anything you can tell this jury about %s?" % about(id)
+	return _phrase("show", {"name": address(witness), "show": shown(id)}) if verb == "ask" else _phrase("look", {"about": about(id)})
 
 
 ## What a thing looks like to somebody seeing it for the first time.
@@ -447,15 +511,15 @@ func shown(id: String) -> String:
 
 func _held_up(id: String) -> String:
 	if is_claim(id):
-		return "But this jury has also been told %s. How can both be true?" % claim(id)["short"]
+		return _phrase("claim", {"short": claim(id)["short"]})
 	var info := card(id)
 	match info["kind"]:
 		"statement":
 			if info["by"] == witness:
-				return "But when the detectives asked, you told them %s. Which is it?" % court["talk"]["own"][id]["you"]
-			return "%s was asked about %s, and it doesn't sound like that. Can you explain it?" % [title_of(info["by"]), about(id)]
+				return _phrase("held_own", {"you": court["talk"]["own"][id]["you"]})
+			return _phrase("held_other", {"who": title_of(info["by"]), "about": about(id)})
 		"evidence", "record":
-			return "Then help us with this. I'm holding %s. How do you explain it?" % shown(id)
+			return _phrase("held_thing", {"show": shown(id)})
 	return "Then what about %s?" % about(id)
 
 
@@ -513,9 +577,7 @@ func catch_up() -> int:
 		return 0
 	_caught_up = true
 	var back := []
-	for entry: Dictionary in inv.lab:
-		back.append(entry["item"])
-		learn(data["items"][entry["item"]].get("lab_gives", []))
+	back.append_array(inv.waiting_at_lab())
 	for entry: Dictionary in inv.requests:
 		back.append_array(learn(data["records"].get(entry["card"], {}).get("gives", [])))
 	if not back.is_empty():
@@ -572,6 +634,25 @@ func rule_on_statement(id: String, ruling: String) -> void:
 				_link(false, "After a threat, the judge let the jury use some of what %s said only to decide if a witness could be believed." % title_of(defendant))
 		"threat_in":
 			_link(true, "The defense tried to keep out what %s said, and the judge let the jury hear it." % title_of(defendant))
+
+
+## A search somebody agreed to. It was only as good as their reason for saying yes.
+func rule_on_consent(finds: Array, holds: bool) -> void:
+	if holds:
+		_link(true, "The search was made with permission, and the judge let the jury hear what it found.")
+		return
+	for id: String in finds:
+		kept_out[id] = "The permission for that search followed a threat."
+	_link(false, "The search was thrown out. The person who agreed to it had just been threatened.")
+
+
+## Somebody picked a face they already knew.
+func rule_on_photographs(id: String, holds: bool) -> void:
+	if holds:
+		_link(true, "The defense tried to keep out the photograph %s picked, and the judge let the jury hear about it." % title_of(card(id)["by"]))
+		return
+	kept_out[id] = "She already knew the face she picked."
+	_link(false, "The judge kept out the photograph %s picked. It was a face they already knew." % title_of(card(id)["by"]))
 
 
 ## A search loses what it found if its affidavit wouldn't stand up without its mistakes.
@@ -844,7 +925,7 @@ func already(verb: String, id: String, with := "") -> bool:
 
 
 func repair_line(id: String) -> String:
-	return "%s, let's go back to %s. What didn't you get to say, just now?" % [address(witness), about(id)]
+	return _phrase("repair", {"name": address(witness), "about": about(id)})
 
 
 ## The question for a rebuttal witness, who hasn't been sworn in yet while the player is still choosing.
@@ -935,7 +1016,7 @@ func _question(verb: String, id: String, said: String) -> void:
 	var gives := _knows(verb, id)
 	if gives.is_empty():
 		_shake_nerves("loose")
-		_note(witness, said, words["not_theirs" if info["kind"] in ["evidence", "record"] else "nothing"])
+		_note(witness, said, _reply("not_theirs" if info["kind"] in ["evidence", "record"] else "nothing"))
 		return
 	var fresh: Array = gives.filter(func(got: String) -> bool: return got not in case_file)
 	for got: String in gives:
@@ -951,7 +1032,7 @@ func _testimony(id: String) -> String:
 	if not written.is_empty():
 		return written["say"]
 	var info := card(id)
-	return "\"%s\"" % (data["items"][id]["lab"] if is_item(id) and witness == LAB else info["text"])
+	return "\"%s\"" % (lab_says(id) if is_item(id) and witness == LAB else info["text"])
 
 
 ## Several answers in one breath.
@@ -966,17 +1047,22 @@ func _unsure(id: String) -> bool:
 
 ## What this person would say on a subject. It comes from the same answers they would give a detective.
 func _knows(verb: String, id: String) -> Array:
-	var found: Variant = data["people"].get(witness, {"answers": {}})["answers"].get(id, {}).get(verb)
-	if found == null:
-		return []
 	var gives := []
-	for option: Dictionary in [found] if found is Dictionary else found:
-		var when: Dictionary = option.get("when", {})
-		if when.has("flag") or when.has("has") and not when["has"].any(func(c: String) -> bool: return c in case_file):
+	for option: Dictionary in Investigation.Exchanges.answers(data["people"].get(witness, {}), witness, verb, id):
+		if not would_say(option.get("when", {})):
 			continue
 		gives = option["gives"]
 		break
-	return gives.filter(func(c: String) -> bool: return card(c).get("by", "") == witness and not taken_back(c) and not heard.has(c) and not kept_out.has(c))
+	return gives.filter(func(c: String) -> bool: return data["cards"].has(c) and card(c).get("by", "") == witness and not taken_back(c) and not heard.has(c) and not kept_out.has(c))
+
+
+## Whether an answer written for the detectives still fits once there has been an arrest. Nobody is in custody or on the telephone, and nobody is counting visits.
+func would_say(when: Dictionary) -> bool:
+	if when.has("flag") or when.get("custody", false) or when.get("phone", false):
+		return false
+	if when.has("has") and not when["has"].any(func(id: String) -> bool: return id in case_file):
+		return false
+	return when.get("all", []).all(func(id: String) -> bool: return id in case_file) and not when.get("lacks", []).any(func(id: String) -> bool: return id in case_file)
 
 
 ## An answer changes only for a reason: a threat, or a hard subject nobody prepared them for.
@@ -1002,7 +1088,7 @@ func _pin_down(id: String, said: String) -> void:
 	heard[id]["pinned"] = true
 	heard[id].erase("shaken")
 	_moment = "%s stood by it: %s" % [title_of(witness), card(id)["title"]]
-	_note(witness, said, talk(witness, id).get("firm", rules["replies"]["pinned"][asked.size() % 3]), "It's exact now, and hard to shake", "good")
+	_note(witness, said, talk(witness, id).get("firm", rules["replies"]["pinned"][0]), "It's exact now, and hard to shake", "good")
 
 
 ## Confront your own witness: with what they said before, if they've changed it, or with a weak spot, before the defense gets to it.
@@ -1026,7 +1112,7 @@ func _raise_first(id: String, with: String, said: String) -> void:
 			return
 	trust -= 1
 	_moment = "You challenged your own witness, and nobody could see why"
-	_note(witness, said, rules["replies"]["own_miss"], "The jury wonders whose side you're on", "bad")
+	_note(witness, said, _reply("own_miss"), "The jury wonders whose side you're on", "bad")
 
 
 func _chat(said: String) -> void:
@@ -1048,7 +1134,7 @@ func _chat(said: String) -> void:
 				settled[change["id"]] = true
 				asked.erase("%s:ask:%s:" % [who, changed[who]])
 		changed.erase(who)
-	_note(who, said, rules["replies"]["soothed" if how != "weak" else "stiff"])
+	_note(who, said, _reply("soothed" if how != "weak" else "stiff"))
 
 
 ## Something the judge has kept out: a warning the first time, and no jury the second.
@@ -1237,7 +1323,7 @@ func _repair(id: String) -> String:
 		_witness_leaves()
 		return ""
 	_moment = ""
-	_note(witness, said, rules["replies"]["no_answer"], "It doesn't answer what the defense raised", "bad")
+	_note(witness, said, _reply("no_answer"), "It doesn't answer what the defense raised", "bad")
 	_witness_leaves()
 	return ""
 
@@ -1559,7 +1645,7 @@ func _put_to(id: String, with: String, said: String) -> void:
 		return
 	trust -= 1
 	_moment = "You confronted %s with something that didn't contradict them" % title_of(witness)
-	_note(witness, said, rules["replies"]["miss"], "It didn't contradict them", "bad")
+	_note(witness, said, _reply("miss"), "It didn't contradict them", "bad")
 
 
 # --- One rebuttal witness ---

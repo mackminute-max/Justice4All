@@ -16,6 +16,13 @@ const GRAY := Color("A9A6A1")  # where a picture is still missing
 const TITLE := preload("res://ui/fonts/barlow-condensed-italic.woff2")
 const TYPED := preload("res://ui/fonts/courier-prime-bold.woff2")
 
+## Comic pages: balloons and captions.
+const LETTERER := preload("res://ui/fonts/vtc-letterer-pro.ttf")
+## The detectives' handwriting, only in their notebook.
+const CRUZ_HAND := preload("res://ui/fonts/caveat.woff2")
+const PRICE_HAND := preload("res://ui/fonts/architects-daughter.woff2")
+
+const Speech := preload("res://ui/look/speech.gd")
 const STAGE := Vector2(1280, 720)
 const SIZES := [1.0, 1.15, 1.3]
 
@@ -313,10 +320,6 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 		"back": stroke.call([[16, 4], [7, 12], [16, 20]])
 		"up": stroke.call([[4, 15], [12, 7], [20, 15]])
 		"down": stroke.call([[4, 8], [12, 16], [20, 8]])
-		"letters":
-			stroke.call([[2, 20], [8, 4], [14, 20]])
-			stroke.call([[4.5, 14], [11.5, 14]])
-			stroke.call([[15, 20], [18.5, 11], [22, 20]])
 		"talk": stroke.call([[3, 4], [21, 4], [21, 16], [11, 16], [6, 21], [6, 16], [3, 16], [3, 4]])
 		"pin":
 			on.draw_circle(Vector2(12, 8) * k, 5.5 * k, color)
@@ -387,26 +390,40 @@ static func dots(filled: int, most := 6, side := 15.0) -> Control:
 	return node
 
 
-## What somebody says out loud. The tail points at the speaker.
-static func balloon(text: String, width: float, tail := Vector2(-1, 0), points := 17.0, tallest := 260.0) -> Control:
+## What somebody says out loud, in the comic lettering. The tail points at the speaker, or is left off for somebody who isn't in the picture.
+## `width` is the most it may take. A short line gets a smaller balloon, unless the tail is on the right, where the balloon has to reach the speaker.
+static func balloon(text: String, width: float, tail := Vector2(-1, 0), points := 21.0, tallest := 260.0) -> Control:
+	var words := measure(text, points, width - 36, LETTERER)
+	if tail.x <= 0 and words.y <= tallest:
+		width = clampf(words.x + 39, 86, width)
 	var inner := width - 36
-	var tall := minf(measure(text, points, inner).y + 4, tallest)
-	var node := box(null, PAPER, 0)
+	var tall := minf(words.y + 4, tallest)
+	# Round corners tell somebody's own words from a caption, which has square ones.
+	var shape := StyleBoxFlat.new()
+	shape.bg_color = PAPER
+	shape.border_color = INK
+	shape.set_border_width_all(3)
+	shape.set_corner_radius_all(18)
+	shape.set_content_margin_all(0)
+	var node := PanelContainer.new()
+	node.add_theme_stylebox_override("panel", shape)
 	node.custom_minimum_size = Vector2(width, tall + 28)
 	node.size = node.custom_minimum_size
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var inside := Control.new()
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	node.add_child(inside)
-	inside.add_child(place(fitted(text, points, Vector2(inner, tall)), 18, 14))
+	inside.add_child(place(fitted(text, points, Vector2(inner, tall), LETTERER), 18, 14))
+	if tail == Vector2.ZERO:
+		return node
 	var point := Control.new()
 	point.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	point.draw.connect(func() -> void:
-		var tip := PackedVector2Array([Vector2(3, 26), Vector2(-26, 48), Vector2(3, 54)])
+		var tip := PackedVector2Array([Vector2(3, 14), Vector2(-18, 30), Vector2(3, 36)])
 		if tail.x > 0:
-			tip = PackedVector2Array([Vector2(width - 3, 26), Vector2(width + 26, 48), Vector2(width - 3, 54)])
+			tip = PackedVector2Array([Vector2(width - 3, 14), Vector2(width + 18, 30), Vector2(width - 3, 36)])
 		elif tail.y > 0:
-			tip = PackedVector2Array([Vector2(40, tall + 25), Vector2(54, tall + 54), Vector2(68, tall + 25)])
+			tip = PackedVector2Array([Vector2(40, tall + 25), Vector2(54, tall + 46), Vector2(62, tall + 25)])
 		point.draw_colored_polygon(tip, PAPER)
 		point.draw_polyline(tip, INK, 3, true))
 	inside.add_child(point)
@@ -463,7 +480,7 @@ static func portrait(id: String, expression: String, name_: String, area: Vector
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var inside := Control.new()
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inside.add_child(place(picture(image, missing, area - Vector2(6, 6), Rect2(0, 0, 1, 0.8)), 3, 3))
+	inside.add_child(place(picture(image, missing, area - Vector2(6, 6), Rect2(0.2, 0, 0.6, 0.8)), 3, 3))
 	frame.add_child(inside)
 	return frame
 

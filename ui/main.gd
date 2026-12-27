@@ -8,9 +8,9 @@ const DebriefScreen := preload("res://ui/debrief_screen.gd")
 const EndScreen := preload("res://ui/inquiry/end_screen.gd")
 const FieldScreen := preload("res://ui/field_screen.gd")
 const Inquiry := preload("res://src/inquiry/inquiry.gd")
-const InvestigationHost := preload("res://ui/investigation/host.gd")
 const CaseHost := preload("res://ui/case/host.gd")
 const CourtHost := preload("res://ui/court/host.gd")
+const Options := preload("res://ui/look/options.gd")
 const Kit := preload("res://ui/kit.gd")
 const OfficeScreen := preload("res://ui/inquiry/office_screen.gd")
 const ReviewScreen := preload("res://ui/review_screen.gd")
@@ -39,6 +39,7 @@ var _screen: Control
 
 func _ready() -> void:
 	theme = Kit.theme()
+	Options.restore()
 	var backdrop := ColorRect.new()
 	backdrop.color = Kit.NIGHT
 	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -147,16 +148,19 @@ func refresh_inquiry(fresh := false) -> void:
 			_show(EndScreen.new(self))
 
 
-## The test of the new investigation rules. It keeps its own save and its own screens.
-func show_investigation() -> void:
-	inquiry = null
-	run = null
-	_show(InvestigationHost.new(self))
+## The whole game from its first page. Anything saved before is replaced.
+func new_game() -> void:
+	CourtHost.new().saves.clear()
+	var case := _case()
+	case.saves.clear()
+	case.open_game()
 
 
 ## The rebuilt game: the Starlite robbery from the crime to the arrest, and then straight into court.
-func start_case() -> void:
-	_case().start()
+func start_case(telling := "any") -> void:
+	var case := _case()
+	case.telling = telling
+	case.start()
 
 
 func resume_case() -> void:

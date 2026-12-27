@@ -1,6 +1,6 @@
 extends Control
 ## The form in the typewriter. A committed board becomes sworn lines, and the player decides which ones stay.
-## An arrest goes to the State Attorney's Office, and a search goes to a judge.
+## An arrest goes to the State Attorney's Office. A search, or an order for somebody's fingerprints, goes to a judge.
 
 const Affidavit := preload("res://src/investigation/affidavit.gd")
 const Look := preload("res://ui/look/look.gd")
@@ -68,11 +68,14 @@ func _side() -> Control:
 		list.add_child(host.linked("The page is locked once it goes in, and the defense can use every word of it.", 13))
 		list.add_child(_wide("Arrest %s" % who, func() -> void:
 			host.note("Arrest %s?" % who, "%s reads it for the State Attorney. If the answer is yes, the investigation ends here. If it's no, you lose half a day." % inv.rules["decisions"]["da"], [{"text": "Send it", "call": _submit.bind("arrest", "")}]), Look.CORAL))
+		if inv.blocks_left() > 0 and draft["subject"] != "" and not inv.cards.has(draft["subject"]):
+			list.add_child(_wide("Fingerprint %s" % who, func() -> void:
+				host.note("Fingerprint %s?" % who, "%s reads it. A judge asks for less here than for an arrest. Either way it takes half a day." % inv.rules["decisions"]["judge"], [{"text": "Take it to the judge", "call": _submit.bind("prints", "")}]), Look.PAPER))
 		if inv.blocks_left() > 0:
 			for place: String in inv.places:
-				if inv.data["places"][place]["search"] and not inv.submitted.any(func(old: Dictionary) -> bool: return old["place"] == place and old["approved"]):
+				if inv.data["places"][place]["search"] and place not in inv.finished:
 					list.add_child(_wide("Search %s" % inv.data["places"][place]["short"], func() -> void:
-						host.note("Search %s?" % inv.data["places"][place]["name"], "%s reads it. Either way it takes half a day." % inv.rules["decisions"]["judge"], [{"text": "Take it to the judge", "call": _submit.bind("search", place)}]), Look.PAPER))
+						host.note("Search %s?" % inv.data["places"][place]["name"], "%s reads it. If the answer is yes, you go the same half day, and the place is worked like the first scene. If it's no, you lose the half day." % inv.rules["decisions"]["judge"], [{"text": "Take it to the judge", "call": _submit.bind("search", place)}]), Look.PAPER))
 		list.add_child(Look.line())
 	list.add_child(Look.title("Boards", 24))
 	var any := false
@@ -89,8 +92,8 @@ func _side() -> Control:
 		list.add_child(Look.line())
 		list.add_child(Look.title("Already sworn", 24))
 		for old: Dictionary in inv.submitted:
-			var what := "Arrest %s" % Affidavit.name_of(inv, old["draft"]["subject"]) if old["kind"] == "arrest" else "Search %s" % inv.data["places"][old["place"]]["short"]
-			list.add_child(Look.wrapped("%s. %s: %s. %s" % [inv.data["times"][old["block"]], what, "approved" if old["approved"] else "refused", " ".join(old["words"])], 13))
+			var what := "%s %s" % ["Arrest" if old["kind"] == "arrest" else "Fingerprint", Affidavit.name_of(inv, old["draft"]["subject"])] if old["kind"] != "search" else "Search %s" % inv.data["places"][old["place"]]["short"]
+			list.add_child(Look.Speech.lines("%s. %s: %s. %s" % [inv.data["times"][old["block"]], what, "approved" if old["approved"] else "refused", " ".join(old["words"])], 13))
 	return list
 
 

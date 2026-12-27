@@ -103,7 +103,7 @@
   },
   "walter": {
    "kind": "person",
-   "title": "Walter Nims",
+   "title": "Edwin Nims",
    "text": "Desk clerk at the Blue Marlin."
   },
   "otis": {
@@ -118,7 +118,7 @@
   },
   "pruitt": {
    "kind": "person",
-   "title": "Hal Pruitt",
+   "title": "Hal Stroud",
    "text": "Dock hand at the Blue Marlin."
   },
   "dana": {
@@ -303,25 +303,25 @@
   "s_walter_threat": {
    "kind": "statement",
    "by": "walter",
-   "title": "Walter on the robbery",
+   "title": "Edwin on the robbery",
    "text": "\"I saw her pass the envelope over. She'd gone white. He went out by the front.\""
   },
   "s_walter_bell": {
    "kind": "statement",
    "by": "walter",
-   "title": "Walter on the valet bell",
+   "title": "Edwin on the valet bell",
    "text": "\"A guest wanted his car. I rang the booth from ten past three until nearly half past. Nobody came.\""
   },
   "s_walter_grudge": {
    "kind": "statement",
    "by": "walter",
-   "title": "Walter on Dana Reed",
+   "title": "Edwin on Dana Reed",
    "text": "\"Reed told the manager he'd get his money one way or another.\""
   },
   "s_walter_leo": {
    "kind": "statement",
    "by": "walter",
-   "title": "Walter on Leo Marsh",
+   "title": "Edwin on Leo Marsh",
    "text": "\"He's barred, but he was in the bar from about a quarter to three. I let it go.\""
   },
   "s_otis_reed": {
@@ -3749,13 +3749,13 @@
   "loading dock": "p_dock",
   "dumpster": "p_dock",
   "Rosa": "rosa",
-  "Walter": "walter",
+  "Edwin": "walter",
   "Otis": "otis",
   "doorman": "otis",
   "Joey": "joey",
   "Pardo": "joey",
   "Hal": "pruitt",
-  "Pruitt": "pruitt",
+  "Stroud": "pruitt",
   "dock hand": "pruitt",
   "Dana": "dana",
   "Reed": "dana",

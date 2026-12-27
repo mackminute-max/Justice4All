@@ -12,15 +12,15 @@ func _slot(number: int) -> String:
 	return "%s.%d.save" % [path, number]
 
 
-func write(data: Dictionary) -> void:
+func write(data: Dictionary) -> bool:
 	var newest := _best()
 	var text := JSON.stringify(data)
 	# The older slot is replaced, so a write that fails never touches the save before it.
 	var file := FileAccess.open(_slot(1 - int(newest.get("slot", 1))), FileAccess.WRITE)
 	if file == null:
 		push_warning("could not save")
-		return
-	file.store_string(JSON.stringify({"turn": int(newest.get("turn", 0)) + 1, "check": text.md5_text(), "data": text}))
+		return false
+	return file.store_string(JSON.stringify({"turn": int(newest.get("turn", 0)) + 1, "check": text.md5_text(), "data": text}))
 
 
 ## The newest save that is whole and that `opens` accepts, turned into a game. Null if there is none.

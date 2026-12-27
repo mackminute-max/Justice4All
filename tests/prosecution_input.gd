@@ -40,11 +40,16 @@ func _run() -> void:
 	_check(trial.commands.size() == before + 1, "a double click says it once")
 	_check(trial.log[0]["said"] == shown, "and says what was shown")
 
+	# A long answer has a way on, and the actions come back after the last of it.
+	await _hear_out(host)
+
 	# The keyboard: focus shows the words, and Enter says them.
 	before = trial.commands.size()
 	_key(KEY_ENTER)
 	await _wait()
 	_check(trial.commands.size() == before + 1, "Enter says what's in focus: %s" % host.screen._verb)
+
+	await _hear_out(host)
 
 	# A finger: the first tap shows the words and the second says them.
 	before = trial.commands.size()
@@ -66,6 +71,16 @@ func _run() -> void:
 	_check(host.sheet == null and trial.commands.size() == before, "Escape closes the Case File")
 	print("%d problems" % _failed)
 	quit(1 if _failed > 0 else 0)
+
+
+func _hear_out(host: Control) -> void:
+	for i in 8:
+		if host.screen._heard:
+			break
+		_check(host.screen._buttons.values().all(func(button: Variant) -> bool: return not is_instance_valid(button)), "nothing else can be said before the end of the answer")
+		_key(KEY_ENTER)
+		await _wait()
+	_check(host.screen._heard, "Enter goes through the whole answer")
 
 
 func _action(index: int) -> Vector2:

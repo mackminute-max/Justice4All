@@ -5,6 +5,7 @@ const Catalog := preload("res://src/io/catalog.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Pages := preload("res://ui/case/pages.gd")
 const Player := preload("res://tools/investigation_player.gd")
+const Look := preload("res://ui/look/look.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 
 const CASE := "starlite"
@@ -31,7 +32,7 @@ func test_case_first_words_stay_on_file() -> void:
 	var first: Dictionary = game.first_words["s_nora_tall"]
 	equal([first["by"], first["verb"], first["block"], first["shown"]], ["cruz", "ask", 0, []], "who asked, how and when")
 	equal(first["asked"], game.people["nora"]["log"][0]["said"], "and the exact question")
-	_do(game, [{"type": "look", "item": "i_drawer"}, _say("ask", "i_drawer"), _say("pin", "t_robber")])
+	_do(game, [{"type": "inventory", "area": "office"}, {"type": "look", "item": "i_drawer"}, _say("ask", "i_drawer"), _say("pin", "t_robber")])
 	equal(game.replaced["s_nora_tall"], "s_nora_kneeling", "a sharper answer takes over")
 	ok("s_nora_tall" in game.case_file and "s_nora_kneeling" in game.case_file, "and both stay on file")
 	equal(game.first_words["s_nora_kneeling"]["shown"], ["i_drawer"], "by then she had been shown the drawer")
@@ -65,20 +66,38 @@ func test_case_versions_follow_the_file() -> void:
 func test_case_panels_follow_the_rules() -> void:
 	var data := Investigation.load_case(CASE)
 	var banned := RegEx.create_from_string("(?i)\\b(hands?|gloves?|shoes?|cars?|vans?|doors?|afraid|angry|scared|sad)\\b")
-	ok(data["intro"].size() >= 4 and data["intro"].size() <= 6, "four to six panels")
+	ok(data["intro"].size() == 8, "two pages of four panels")
 	for panel: Dictionary in data["intro"]:
 		ok(banned.search(panel["see"] + " " + panel["words"]) == null, "the intro gives something away: %s" % panel["see"])
 	var names := []
 	for id: String in data["people"]:
 		names.append(str(data["cards"][id]["title"]).get_slice(" ", 1))
 	for person: String in data["versions"]:
-		equal(data["versions"][person].size(), 3, "%s has three parts" % person)
+		ok(data["versions"][person].size() in [2, 3], "%s has two or three parts" % person)
 		for part: Array in data["versions"][person]:
 			for entry: Array in part:
 				equal(data["cards"].get(entry[0], {}).get("by", ""), person, "%s is theirs" % entry[0])
 				ok(entry[1].get("see", "") != "" and (entry[1].has("room") or entry[1].has("mood") or entry[1].has("moment") or entry[1].has("prop")), "%s has a picture and says what it is" % entry[0])
 				for name_: String in names:
 					ok(name_ not in entry[1]["see"], "%s names somebody the figure can't be known to be" % entry[0])
+
+
+func test_case_opening_is_complete() -> void:
+	var opening: Dictionary = Catalog.load_json("res://data/campaign/opening.json")
+	equal(opening["pages"].size(), 5, "five pages")
+	for page: Dictionary in Pages.opening(opening):
+		equal(page["panels"].size(), 5, "five panels on %s" % page["title"])
+		equal(page["frames"].size(), 5, "a frame for every panel on %s" % page["title"])
+		for i in page["frames"].size():
+			var at := Rect2(page["frames"][i][0], page["frames"][i][1], page["frames"][i][2], page["frames"][i][3])
+			ok(Rect2(0, 60, 1280, 594).encloses(at), "frame %d of %s is on the page and clear of the buttons" % [i + 1, page["title"]])
+			for j in i:
+				ok(not at.intersects(Rect2(page["frames"][j][0], page["frames"][j][1], page["frames"][j][2], page["frames"][j][3])), "frames %d and %d of %s don't overlap" % [j + 1, i + 1, page["title"]])
+		for panel: Dictionary in page["panels"]:
+			ok(panel.get("see", "") != "" and (panel.has("moment") or panel.has("cast") or panel.get("front_page") is Dictionary), "every panel has a picture and says what it is")
+	var detectives: Dictionary = Catalog.load_json("res://data/investigation/rules.json")["detectives"]
+	for id: String in opening["roll_call"]["on_duty"]:
+		ok(detectives.has(id), "%s is on the roll" % id)
 
 
 func test_case_data_is_complete() -> void:
@@ -90,11 +109,12 @@ func test_case_data_is_complete() -> void:
 		equal(data["rooms"].get(area, []).size(), 2, "%s has a picture" % area)
 	for person: String in data["people"]:
 		equal(data["sits"].get(person, []).size(), 2, "%s sits somewhere" % person)
-		ok(data["versions"].has(person), "%s has a version" % person)
+		ok(data["versions"].has(person) or data["people"][person].get("minor", false), "%s has a version" % person)
 		for by: String in rules["detectives"]:
 			ok(data["people"][person]["opinions"].has(by), "%s has a view of %s" % [by, person])
 	for later: String in data["later"]:
-		equal(data["cards"][later]["by"], data["cards"][data["later"][later]]["by"], "%s replaces their own words" % later)
+		for old: String in data["later"][later]:
+			equal(data["cards"][later]["by"], data["cards"][old]["by"], "%s replaces their own words" % later)
 
 
 ## The rules and the screens can't leak what they never read.
@@ -125,3 +145,50 @@ func test_case_every_arrest_reaches_court() -> void:
 			ok(not charges.is_empty(), "and there's something to charge")
 			equal(trial.dispatch({"type": "charge", "charge": charges[0]}), "", "which can be filed")
 	ok(tried.size() >= 1, "somebody was arrested")
+
+
+## Words go in balloons, and what somebody does is told outside them.
+func test_case_speech_is_told_from_gestures() -> void:
+	for told: Array in [
+		["\"Red,\" the detective says. \"It's blue.\"", [[true, "Red. It's blue."]]],
+		["\"It was a Wednesday,\" he says, and gets a little red.", [[true, "It was a Wednesday."], [false, "He gets a little red."]]],
+		["\"He laughed,\" Mr. Salas says. \"So do I.\"", [[true, "He laughed. So do I."]]],
+		["\"Taped?\" She closes her eyes. \"I heard it shut.\"", [[true, "Taped?"], [false, "She closes her eyes."], [true, "I heard it shut."]]],
+		["He has said \"yes, sir\" four times.", [[false, "He has said \"yes, sir\" four times."]]],
+		["She stops.", [[false, "She stops."]]],
+	]:
+		equal(Look.Speech.pieces(told[0]), told[1], told[0])
+
+
+## Nothing said in an interview or on the stand needs a scroll bar, at any text size, and no words are lost between the pages.
+func test_case_every_answer_fits_its_pages() -> void:
+	var all := []
+	for file: String in ["investigation/starlite", "investigation/interviews/denny", "investigation/interviews/nora", "investigation/interviews/skip", "investigation/interviews/tina", "investigation/starlite_b", "prosecution/starlite", "prosecution/rules"]:
+		_texts(JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % file)), all)
+	ok(all.size() > 500, "there's plenty to say")
+	var size_ := Look.text_scale
+	for scale_: float in Look.SIZES:
+		Look.text_scale = scale_
+		for text: String in all:
+			var parts := Look.Speech.portions(text, Look.Speech.LETTERS, 308, 330)
+			equal(" ".join(parts), text, "nothing is lost")
+			var answer: Array = Look.Speech.voice("Elena", text, 366, 360) + Look.Speech.shown(text, 366, 360)
+			var pieces := answer.size()
+			var pages: Array = Look.Speech.pages([answer], 360)
+			equal(pages.reduce(func(sum: int, page: Array) -> int: return sum + page.size(), 0), pieces, "every piece is on a page")
+			for page: Array in pages:
+				ok(Look.Speech.height(page) <= 360, "it fits: %s" % text)
+				for piece: Control in page:
+					piece.free()
+	Look.text_scale = size_
+
+
+func _texts(from: Variant, into: Array) -> void:
+	if from is Dictionary:
+		for key: String in from:
+			_texts(from[key], into)
+	elif from is Array:
+		for one: Variant in from:
+			_texts(one, into)
+	elif from is String and " " in from:
+		into.append(from)

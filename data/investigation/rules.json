@@ -1,22 +1,113 @@
 {
- "blocks": 6,
+ "blocks": 8,
+ "calls": 2,
  "favors": 2,
  "lab": {
-  "group": 3,
-  "flood": 12,
-  "waits": [
-   [0, "Nothing is marked, so nothing goes to the lab."],
-   [3, "\"That's a light load,\" the lab says. \"A day or so. Anything fiddly takes longer.\""],
-   [6, "\"Couple of days for all of it,\" the lab says. \"It comes when it comes.\""],
-   [12, "\"We're busy,\" the lab says. \"You'll have some of it this week. Not all.\""],
-   [99, "\"You sent us the whole building,\" the lab says. \"You'll get what you get. And don't call asking for favors.\""]
+  "few": 6,
+  "many": 20,
+  "moods": ["Quiet today.", "Busy. It could be a while.", "Backed up."],
+  "sections": [
+   {
+    "id": "prints",
+    "name": "Latent Prints",
+    "wait": 1,
+    "load": 4,
+    "tests": {
+     "powder": {"name": "Powder and lift", "text": "For hard, smooth surfaces.", "none": "No usable prints."},
+     "ninhydrin": {
+      "name": "Ninhydrin",
+      "text": "For paper. It stains the page purple.",
+      "none": "Nothing came up.",
+      "spoils": ["handwriting", "match_hand", "indented"],
+      "spoiled": "The paper has already been through ninhydrin. The writing has run, and we can't give an opinion."
+     },
+     "superglue": {"name": "Superglue fuming", "text": "For plastic, glass and metal.", "none": "Nothing came up in the fumes."},
+     "violet": {"name": "Gentian violet", "text": "For the sticky side of tape.", "none": "There's no glue on this to stain."}
+    }
+   },
+   {
+    "id": "impressions",
+    "name": "Shoes and Tires",
+    "wait": 1,
+    "load": 2,
+    "tests": {
+     "cast": {"name": "Photograph and cast", "text": "For a print or a track.", "none": "There's no print or track here to cast."},
+     "match_tread": {"name": "Compare with a shoe or tire", "text": "Pick the other one.", "none": "There's nothing on these two to compare.", "with": true}
+    }
+   },
+   {
+    "id": "trace",
+    "name": "Trace Evidence",
+    "wait": 2,
+    "load": 2,
+    "tests": {
+     "fibers": {"name": "Hair and fibers", "text": "Under the microscope.", "none": "Lint. Nothing worth mounting."},
+     "materials": {"name": "Paint, glass and plastic", "text": "What it's made of, and what uses it.", "none": "No loose paint, glass or plastic on it."},
+     "residue": {"name": "Soil and residue", "text": "Dirt, dust, grease and wax.", "none": "Ordinary dust."},
+     "gunshot": {"name": "Gunshot residue", "text": "What a fired gun leaves behind.", "none": "No gunshot residue."},
+     "match_material": {"name": "Compare paint or plastic", "text": "Pick the other sample.", "none": "They aren't the same material.", "with": true}
+    }
+   },
+   {
+    "id": "tools",
+    "name": "Toolmarks and Firearms",
+    "wait": 1,
+    "load": 2,
+    "tests": {
+     "toolmarks": {"name": "Tool marks", "text": "Scratches, cuts and pry marks.", "none": "No tool marks."},
+     "fit": {"name": "Fit torn or broken edges", "text": "Pick the other piece.", "none": "The edges don't meet. These were never one piece.", "with": true}
+    }
+   },
+   {
+    "id": "serology",
+    "name": "Serology",
+    "wait": 2,
+    "load": 2,
+    "tests": {
+     "blood": {"name": "Look for blood", "text": "And type it, if there is any.", "none": "No blood."},
+     "saliva": {"name": "Saliva", "text": "And the blood type behind it.", "none": "No saliva."}
+    }
+   },
+   {
+    "id": "documents",
+    "name": "Questioned Documents",
+    "wait": 1,
+    "load": 2,
+    "tests": {
+     "handwriting": {"name": "Handwriting", "text": "Who may have written it.", "none": "There's no handwriting on it."},
+     "indented": {"name": "Indented writing", "text": "What was written on the page above.", "none": "Nothing was pressed into it."},
+     "match_hand": {"name": "Compare handwriting", "text": "Pick the other sample.", "none": "Two different writers, or too little writing to say.", "with": true}
+    }
+   },
+   {
+    "id": "chemistry",
+    "name": "Chemistry",
+    "wait": 1,
+    "load": 2,
+    "tests": {
+     "drugs": {"name": "Controlled substances", "text": "Spot tests, then the instruments.", "none": "No controlled substances."},
+     "accelerant": {"name": "Fire accelerants", "text": "Gasoline, kerosene, paint thinner.", "none": "No accelerants."}
+    }
+   }
   ]
  },
  "records_per_shift": 2,
  "cost": {
-  "ask": 1, "waste": 2, "pin": 1, "pin_law": 1, "break_law": 1, "bad": 2, "bad_law": 2,
-  "bluff_law": 1, "bluff_bad": 1, "bluff_bad_law": 3, "threat_law": 2, "backfire": 3, "backfire_law": 3,
-  "caught_law": 4, "custody_law": 2
+  "ask": 1,
+  "waste": 2,
+  "pin": 1,
+  "pin_law": 1,
+  "break_law": 1,
+  "bad": 2,
+  "bad_law": 2,
+  "bluff_law": 1,
+  "bluff_bad": 1,
+  "bluff_bad_law": 3,
+  "threat_law": 2,
+  "backfire": 3,
+  "backfire_law": 3,
+  "caught_law": 4,
+  "custody_law": 2
  },
  "reassure": {"patience": 4, "law": 3},
  "rest_law": 2,
@@ -63,7 +154,7 @@
   "location": "{it} Evidence is likely to be found at {to}."
  },
  "decisions": {
-  "da": "Assistant State Attorney Ana Reyes",
+  "da": "Assistant State Attorney Ana Robles",
   "judge": "Judge Harold Whitcomb",
   "no_name": "\"I can't arrest a John Doe. Bring me a name.\"",
   "empty": "\"There's nothing on this page about {who}.\"",
@@ -78,7 +169,10 @@
   "no_place": "\"You're asking me to open a door,\" the judge says. \"Nothing here tells me what's behind it.\"",
   "no_tie_search": "\"You suspect {who},\" the judge says. \"Nothing here puts {who} there that night.\"",
   "bad_place": "\"I don't see how any of this leads to {place},\" the judge says.",
-  "thin_search": "\"You may be right about {who},\" the judge says. \"A search needs more than a maybe.\""
+  "thin_search": "\"You may be right about {who},\" the judge says. \"A search needs more than a maybe.\"",
+  "no_prints_name": "\"Whose fingers?\" the judge says. \"I can't order a John Doe to do anything.\"",
+  "prints": "The judge signs. {who} comes in with the order in hand, and holds out both hands without a word.",
+  "thin_prints": "\"It's a small thing to ask of {who},\" the judge says. \"It still takes a reason, and I don't have one yet.\""
  },
  "types": {
   "scared": {
@@ -118,25 +212,37 @@
  },
  "detectives": {
   "cruz": {
-   "name": "Elena Cruz", "personality": "warm", "ability": "reassure", "reads": "low",
+   "name": "Elena Cruz",
+   "personality": "warm",
+   "ability": "reassure",
+   "reads": "low",
    "profile": "People tell her things. Drives home wondering if she pushed too hard.",
    "threat": "I'd hate for this to go badly for you. It could, you know.",
    "small": "Before we go on. How are you holding up?"
   },
   "price": {
-   "name": "Martin Price", "personality": "hard-nosed", "ability": "sharp_eye", "reads": "high",
+   "name": "Martin Price",
+   "personality": "hard-nosed",
+   "ability": "sharp_eye",
+   "reads": "high",
    "profile": "Twenty years in. Has never met a witness he couldn't get one more answer out of. Ask him.",
    "threat": "You can tell me now, or you can tell me from a cell. Pick.",
    "small": "So. Dolphins had a good year."
   },
   "vega": {
-   "name": "Luis Vega", "personality": "streetwise", "ability": "read", "reads": "late",
+   "name": "Luis Vega",
+   "personality": "streetwise",
+   "ability": "read",
+   "reads": "late",
    "profile": "Grew up four streets from half the people he arrests. Always has one ear on the radio.",
    "threat": "You know how this goes. You know what it's like in there. Don't make me take you.",
    "small": "You from around here? I know that corner. Who's your people?"
   },
   "bell": {
-   "name": "Jo Bell", "personality": "smooth", "ability": "good_ear", "reads": "true",
+   "name": "Jo Bell",
+   "personality": "smooth",
+   "ability": "good_ear",
+   "reads": "true",
    "profile": "Lets other people fill the silence. Writes down what they said, not what she thinks.",
    "threat": "It would be a shame if somebody else told us first. That's all I'm saying.",
    "small": "You've clearly got a handle on this place. How long did that take you?"
@@ -151,10 +257,15 @@
   "small": {"name": "Small Talk", "icon": "person", "text": "Talk about something else. You may learn something personal, or waste their time."}
  },
  "abilities": {
-  "reassure": {"name": "Reassure", "text": "Settles someone down. They'll talk longer, and feel less accused. Once in each interview.", "at": "person", "line": "Nobody's in trouble for talking to us. Take your time."},
+  "reassure": {
+   "name": "Reassure",
+   "text": "Settles someone down. They'll talk longer, and feel less accused. Once in each interview.",
+   "at": "person",
+   "line": "Nobody's in trouble for talking to us. Take your time."
+  },
   "read": {"name": "Read", "text": "Picks out the subject this person is uneasy about. Uneasy isn't guilty. Once in each interview.", "at": "person"},
   "good_ear": {"name": "Good ear", "text": "Catches one thing that conflicts with something they said. Once in each interview.", "at": "person"},
-  "sharp_eye": {"name": "Sharp eye", "text": "Points out one thing that doesn't belong. Once at each scene.", "at": "scene"}
+  "sharp_eye": {"name": "Sharp eye", "text": "Points out one thing that doesn't belong, in a room that has been listed. Once at each scene.", "at": "scene"}
  },
  "terms": {
   "exculpatory": ["Exculpatory", "Evidence that points away from a suspect. The State must hand it to the defense. Leaving it out of an affidavit doesn't make it go away."],
@@ -167,7 +278,16 @@
   "patience": ["Patience", "How long they'll keep talking, as your detective sees it. Every question uses a little. Repeating yourself uses more."],
   "lawyer threshold": ["Lawyer threshold", "How accused they feel, as your detective sees it. When it runs out they ask for a lawyer and the questions stop."],
   "rights": ["Rights", "In custody a suspect must be told they can stay silent and have a lawyer. Without that, what they say can't be used."],
-  "favor": ["Favor", "The lab or Records moves one thing to the front. It comes back in the next block of the day. Favors belong to the District, and the next case may need them more."],
-  "mo": ["MO", "Modus operandi. The way somebody does it."]
- }
+  "favor": [
+   "Favor",
+   "The lab or Records moves one thing to the front. It comes back in the next block of the day. Favors belong to the District, and the next case may need them more."
+  ],
+  "mo": ["MO", "Modus operandi. The way somebody does it."],
+  "fingerprints": [
+   "Fingerprints",
+   "The lab can compare a print from the scene only with somebody whose fingerprints are on file. That takes their permission, an earlier arrest, a judge's order, or an arrest in this case."
+  ]
+ },
+ "scene": {"looks": 20, "alone": 25, "interviews": 4},
+ "prints": {"needs": 4}
 }

@@ -6,12 +6,12 @@ const TalksSheet := preload("res://ui/court/talks_sheet.gd")
 
 ## What each thing opens: name, what to draw while the picture is missing, and where it is.
 const SPOTS := [
-	["go", "The courthouse", "A door, half open, to the courthouse hall", Rect2(560, 150, 170, 250)],
-	["story", "The State's story", "A wide easel pad, five columns ruled on it", Rect2(890, 146, 360, 400)],
-	["talks", "The phone", "A desk phone with a row of lit buttons", Rect2(346, 440, 170, 120)],
-	["motions", "The typewriter", "An electric typewriter with a sheet in it", Rect2(530, 440, 170, 120)],
-	["defense", "The defense's boxes", "Three filing boxes, tied with string", Rect2(714, 420, 160, 140)],
-	["prep", "Getting ready", "A clipboard with a calendar page on it", Rect2(346, 576, 170, 126)],
+	["go", "The courthouse", "A door, half open, to the courthouse hall", Rect2(752, 236, 180, 276)],
+	["story", "The State's story", "A wide easel pad, five columns ruled on it", Rect2(1030, 250, 190, 390)],
+	["talks", "The phone", "A desk phone with a row of lit buttons", Rect2(370, 512, 118, 92)],
+	["motions", "The typewriter", "An electric typewriter with a sheet in it", Rect2(490, 500, 190, 100)],
+	["defense", "The defense's boxes", "Three filing boxes, tied with string", Rect2(540, 430, 210, 72)],
+	["prep", "Getting ready", "A clipboard with a calendar page on it", Rect2(346, 612, 200, 90)],
 ]
 const NAMES := {"story": "The State's story", "defense": "The defense", "talks": "Plea talks", "motions": "Motions", "prep": "Getting ready", "news": "What has come in", "go": "Go to court"}
 const ROOM := "res://art/rooms/state-attorney-day.png"
@@ -341,7 +341,7 @@ func _motions(page: VBoxContainer) -> void:
 	for motion: Dictionary in pre.motions:
 		_say(page, motion["text"], 16)
 		if pre.ruled:
-			_say(page, "The judge: \"%s\"" % motion["said"], 15)
+			page.add_child(Look.Speech.lines("The judge: \"%s\"" % motion["said"], 15))
 		elif motion["answered"]:
 			page.add_child(Look.row([Look.symbol("check", 18), Look.wrapped("Your answer is filed.", 15)], 9))
 		elif pre.half_days() > 0:
@@ -370,7 +370,7 @@ func _news(page: VBoxContainer) -> void:
 		all.reverse()
 	for item: Dictionary in all:
 		page.add_child(Look.wrapped(item["title"].to_upper(), 23, Look.TITLE))
-		_say(page, item["text"], 15.5)
+		page.add_child(Look.Speech.lines(item["text"], 15.5))
 		var papers: Array = item["gives"].filter(pre.is_paper)
 		if not papers.is_empty():
 			_say(page, "New in the Case File: %s." % ", ".join(papers.map(func(id: String) -> String: return host.trial.card(id)["title"])), 14)

@@ -72,7 +72,7 @@ func _begin(file: int) -> void:
 	await _wait()
 	_key(KEY_ENTER)
 	await _wait()
-	await _press(["Nina Cole", "Paul Grant", "Take the case", "File this charge", "File it"])
+	await _press(["Ana Robles", "Paul Grant", "Take the case", "File this charge", "File it"])
 	_check(_trial().stage == "office" and _trial().charge == "armed", "the charge is filed")
 
 

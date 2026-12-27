@@ -18,7 +18,7 @@ const StoryScreen := preload("res://ui/court/story_screen.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 const WrapScreen := preload("res://ui/court/wrap_screen.gd")
 
-const READY_PATH := "res://data/trial/starlite_ready.json"
+const READY_PATH := "res://data/prosecution/starlite_ready.json"
 const MINE := -1
 const IN_COURT := ["stand", "cross", "repair", "direct", "theirs"]
 
@@ -65,8 +65,12 @@ func resume() -> bool:
 	return true
 
 
-func save() -> void:
-	saves.write(trial.to_save().merged({"number": number}))
+func can_save() -> bool:
+	return trial != null
+
+
+func save() -> bool:
+	return saves.write(trial.to_save().merged({"number": number}))
 
 
 ## Sends a command and saves. A second click on the same button carries the same count and is refused.
