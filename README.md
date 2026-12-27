@@ -6,6 +6,8 @@ A single-player game set in Miami in 1984. You are a county police district and 
 
 **Status:** the page opens on the Blue Marlin case in the current structure. It runs from the first visit to the verdict without dice, and any suspect can be tried. The pictures are gray placeholders. [art/README.md](art/README.md) says how to replace them. The rules are in [docs/inquiry.md](docs/inquiry.md) and [docs/trial.md](docs/trial.md). Version 2, the older design with dice, is still there: two cases, a hotel robbery and a motel homicide, are playable from the crime scene to the verdict.
 
+**Newest:** a test of the newer investigation design, one small robbery with no trial. It is the first button on the title page. The rules and the case format are in [docs/investigation.md](docs/investigation.md).
+
 ## Play it
 
 Build the test page with `tools/build_html.sh`, then open `export/dade-84.html` in a browser. It is one file and works offline. You can also open the project in Godot and press F5.
@@ -55,6 +57,7 @@ Trial simulator options:
 | `src/field` | Investigation scene, arrest support, scene rewards |
 | `src/court` | Trial state machine, verdict, computer-controlled lawyer |
 | `src/inquiry`, `data/inquiry`, `ui/inquiry` | The current structure: rules, case and screens |
+| `src/investigation`, `data/investigation`, `ui/investigation` | The investigation test: rules, case and screens |
 | `src/casegen`, `data/casegen`, `ui/casegen` | The case generator and its test screen |
 | `art` | Pictures, found by file name |
 | `src/run` | A whole playthrough: case, leads, saves and scoring |

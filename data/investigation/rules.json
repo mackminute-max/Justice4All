@@ -1,0 +1,172 @@
+{
+ "blocks": 6,
+ "favors": 2,
+ "lab": {
+  "group": 3,
+  "flood": 12,
+  "waits": [
+   [0, "Nothing is marked, so nothing goes to the lab."],
+   [3, "\"That's a light load,\" the lab says. \"A day or so. Anything fiddly takes longer.\""],
+   [6, "\"Couple of days for all of it,\" the lab says. \"It comes when it comes.\""],
+   [12, "\"We're busy,\" the lab says. \"You'll have some of it this week. Not all.\""],
+   [99, "\"You sent us the whole building,\" the lab says. \"You'll get what you get. And don't call asking for favors.\""]
+  ]
+ },
+ "records_per_shift": 2,
+ "cost": {
+  "ask": 1, "waste": 2, "pin": 1, "pin_law": 1, "break_law": 1, "bad": 2, "bad_law": 2,
+  "bluff_law": 1, "bluff_bad": 1, "bluff_bad_law": 3, "threat_law": 2, "backfire": 3, "backfire_law": 3,
+  "caught_law": 4, "custody_law": 2
+ },
+ "reassure": {"patience": 4, "law": 3},
+ "rest_law": 2,
+ "false_confession_pressure": 3,
+ "arrest": {"needs": 8, "tie": 2, "strong": 14},
+ "search": {"needs": 7, "tie": 2},
+ "tie_relations": ["id", "scene", "possession", "confessed"],
+ "relations": {
+  "witnessed": {"name": "Witnessed the crime", "to": "person", "color": "de282c", "text": "This witness saw it happen."},
+  "id": {"name": "Positive ID", "to": "person", "color": "fffbf0", "text": "A witness or record names them."},
+  "scene": {"name": "Places at the scene", "to": "person", "color": "ee8189", "text": "They were there."},
+  "motive": {"name": "Gives motive", "to": "person", "color": "852987", "text": "Why they would do it."},
+  "means": {"name": "Had the means", "to": "person", "color": "0c82c0", "text": "They had the weapon, key or skill."},
+  "knowledge": {"name": "Shows prior knowledge", "to": "person", "color": "3a348c", "text": "They knew something they shouldn't, or knew it beforehand."},
+  "possession": {"name": "Had in their possession", "to": "person", "color": "75c7e1", "text": "They had stolen goods, a weapon or drugs."},
+  "tampered": {"name": "Tampered / fled", "to": "person", "color": "3a3234", "text": "They hid evidence or ran."},
+  "confessed": {"name": "Confessed to / during", "to": "person", "color": "e21a80", "text": "A witness heard it, or it is in a transcript."},
+  "mo": {"name": "Fits their MO", "to": "person", "color": "832e31", "text": "A past crime was done the same way."},
+  "history": {"name": "Has history with", "to": "person", "color": "ffe814", "text": "These two people know each other."},
+  "accomplice": {"name": "Accomplice", "to": "person", "color": "bad780", "text": "These two people did it together."},
+  "contradicts": {"name": "Contradicts them", "to": "person", "color": "ec7f22", "text": "It doesn't match what they said."},
+  "exculpatory": {"name": "Exculpatory", "to": "person", "color": "009654", "text": "It points away from them."},
+  "corroborates": {"name": "Corroborates", "to": "item", "color": "b8accb", "text": "It supports the other item."},
+  "contradicts_it": {"name": "Contradicts it", "to": "item", "color": "ec7f22", "text": "Both can't be true."},
+  "location": {"name": "Evidence at location", "to": "place", "color": "206170", "text": "What we're looking for is likely there."}
+ },
+ "sentences": {
+  "witnessed": "{it} The witness saw the crime.",
+  "id": "{it} This identifies {who}.",
+  "scene": "{it} This places {who} at the scene.",
+  "motive": "{it} This gives {who} a motive.",
+  "means": "{it} {who} had the means.",
+  "knowledge": "{it} This shows {who} had knowledge of the crime.",
+  "possession": "{it} {who} had it.",
+  "tampered": "{it} {who} hid evidence or fled.",
+  "confessed": "{it} This is an admission by {who}.",
+  "mo": "{it} It fits the way {who} has offended before.",
+  "history": "{it} There is history with {who}.",
+  "accomplice": "{it} {who} was an accomplice.",
+  "contradicts": "{it} This contradicts {who}.",
+  "exculpatory": "{it} This points away from {who}.",
+  "corroborates": "{it} This supports: {to}",
+  "contradicts_it": "{it} This can't be squared with: {to}",
+  "location": "{it} Evidence is likely to be found at {to}."
+ },
+ "decisions": {
+  "da": "Assistant State Attorney Ana Reyes",
+  "judge": "Judge Harold Whitcomb",
+  "no_name": "\"I can't arrest a John Doe. Bring me a name.\"",
+  "empty": "\"There's nothing on this page about {who}.\"",
+  "no_tie": "\"You've told me about {who}. You haven't put {who} in that building when it happened.\"",
+  "thin": "\"This is suspicion. I need probable cause. Give me more that holds {who} to it.\"",
+  "unsupported": "\"You also swear that {title} means '{relation}'. I read it twice. It doesn't say that.\"",
+  "pending": "\"And you're leaning on {title}, which the lab hasn't finished with.\"",
+  "away": "\"And {title} points the other way. You wrote that yourself.\"",
+  "arrest_strong": "\"This holds together. Pick {who} up.\"",
+  "arrest": "\"It's enough for an arrest. A jury will want more. Pick {who} up.\"",
+  "search": "The judge reads it twice and signs. You serve the warrant the same day.",
+  "no_place": "\"You're asking me to open a door,\" the judge says. \"Nothing here tells me what's behind it.\"",
+  "no_tie_search": "\"You suspect {who},\" the judge says. \"Nothing here puts {who} there that night.\"",
+  "bad_place": "\"I don't see how any of this leads to {place},\" the judge says.",
+  "thin_search": "\"You may be right about {who},\" the judge says. \"A search needs more than a maybe.\""
+ },
+ "types": {
+  "scared": {
+   "patience": ["\"Can I go? Please. I really have to go.\"", "\"Is this going to take much longer?\"", "Fingers drum on a knee. \"I've got work.\""],
+   "law": ["\"I think I want somebody here. Do I need somebody?\"", "\"You think I did it. You do, don't you?\"", "\"Why are you asking me like that?\""],
+   "done": "\"I can't. I'm sorry. I can't talk any more.\"",
+   "lawyer": "\"I want a lawyer. I'm allowed one, aren't I? I want one.\""
+  },
+  "cocky": {
+   "patience": ["\"One more, and I'm back to work.\"", "A look at the clock. \"You fellas get paid by the hour?\"", "\"We about done with this part?\""],
+   "law": ["\"You're one question away from my attorney.\"", "\"Careful. That sounded like an accusation.\"", "The smile stays, but smaller. \"What are you getting at?\""],
+   "done": "\"That's it, I've got a business to run. Door's over there.\"",
+   "lawyer": "\"You know what? Call my attorney. I'm all talked out.\""
+  },
+  "hothead": {
+   "patience": ["\"One more stupid question and you can see yourself out.\"", "\"You asked for my time. You're wasting it.\"", "\"Are you writing this down or not?\""],
+   "law": ["\"Say what you mean, or I call my brother-in-law. He's an attorney.\"", "\"Are you calling me a liar?\"", "\"I'm the one who got robbed. Remember that.\""],
+   "done": "\"Out. Come back when you've got some manners.\"",
+   "lawyer": "\"That's it. Talk to my lawyer.\""
+  }
+ },
+ "match": {
+  "intimidate": {
+   "hard-nosed": {"scared": "strong", "cocky": "backfire", "hothead": "backfire", "remorseful": "backfire", "lawyers up": "backfire", "calculating": "weak"},
+   "warm": {"default": "weak"},
+   "smooth": {"default": "fair", "hothead": "weak"},
+   "by the book": {"default": "weak"},
+   "streetwise": {"record": "strong", "default": "weak"}
+  },
+  "small": {
+   "hard-nosed": {"default": "weak"},
+   "warm": {"scared": "strong", "remorseful": "strong", "default": "fair"},
+   "smooth": {"cocky": "strong", "calculating": "weak", "default": "fair"},
+   "by the book": {"default": "fair"},
+   "streetwise": {"professional": "weak", "local": "strong", "default": "fair"}
+  }
+ },
+ "detectives": {
+  "cruz": {
+   "name": "Elena Cruz", "personality": "warm", "ability": "reassure", "reads": "low",
+   "profile": "People tell her things. Drives home wondering if she pushed too hard.",
+   "threat": "I'd hate for this to go badly for you. It could, you know.",
+   "small": "Before we go on. How are you holding up?"
+  },
+  "price": {
+   "name": "Martin Price", "personality": "hard-nosed", "ability": "sharp_eye", "reads": "high",
+   "profile": "Twenty years in. Has never met a witness he couldn't get one more answer out of. Ask him.",
+   "threat": "You can tell me now, or you can tell me from a cell. Pick.",
+   "small": "So. Dolphins had a good year."
+  },
+  "vega": {
+   "name": "Luis Vega", "personality": "streetwise", "ability": "read", "reads": "late",
+   "profile": "Grew up four streets from half the people he arrests. Always has one ear on the radio.",
+   "threat": "You know how this goes. You know what it's like in there. Don't make me take you.",
+   "small": "You from around here? I know that corner. Who's your people?"
+  },
+  "bell": {
+   "name": "Jo Bell", "personality": "smooth", "ability": "good_ear", "reads": "true",
+   "profile": "Lets other people fill the silence. Writes down what they said, not what she thinks.",
+   "threat": "It would be a shame if somebody else told us first. That's all I'm saying.",
+   "small": "You've clearly got a handle on this place. How long did that take you?"
+  }
+ },
+ "verbs": {
+  "ask": {"name": "Ask", "icon": "talk", "text": "An open question. It uses a little patience."},
+  "pin": {"name": "Pin Down", "icon": "pinned", "text": "Get them to commit to a detail, so a lie can be caught later. Some people feel accused."},
+  "confront": {"name": "Confront", "icon": "broken", "text": "Show them something that contradicts what they said. Too early, and they can explain it away."},
+  "bluff": {"name": "Bluff", "icon": "shown", "text": "Claim something you don't have. They may know it's false, and the lab may prove it wrong."},
+  "intimidate": {"name": "Intimidate", "icon": "judge", "text": "Lean on them. Some people talk and some people fight back. A judge may throw out what a threat got you."},
+  "small": {"name": "Small Talk", "icon": "person", "text": "Talk about something else. You may learn something personal, or waste their time."}
+ },
+ "abilities": {
+  "reassure": {"name": "Reassure", "text": "Settles someone down. They'll talk longer, and feel less accused. Once in each interview.", "at": "person", "line": "Nobody's in trouble for talking to us. Take your time."},
+  "read": {"name": "Read", "text": "Picks out the subject this person is uneasy about. Uneasy isn't guilty. Once in each interview.", "at": "person"},
+  "good_ear": {"name": "Good ear", "text": "Catches one thing that conflicts with something they said. Once in each interview.", "at": "person"},
+  "sharp_eye": {"name": "Sharp eye", "text": "Points out one thing that doesn't belong. Once at each scene.", "at": "scene"}
+ },
+ "terms": {
+  "exculpatory": ["Exculpatory", "Evidence that points away from a suspect. The State must hand it to the defense. Leaving it out of an affidavit doesn't make it go away."],
+  "probable cause": ["Probable cause", "Good reason to believe this person did it. More than a hunch, less than what a jury needs."],
+  "affidavit": ["Affidavit", "A sworn statement of what the police know. The DA reads one before an arrest, and a judge reads one before a search."],
+  "warrant": ["Search warrant", "A judge's permission to search a place. The affidavit has to tie the place to the crime."],
+  "canvass": ["Canvassing Witnesses", "Finding the people who were there, and talking to them."],
+  "held back": ["Held back", "A detail the police keep out of the news. Only the people who were there should know it."],
+  "patience": ["Patience", "How long they'll keep talking, as your detective sees it. Every question uses a little. Repeating yourself uses more."],
+  "lawyer threshold": ["Lawyer threshold", "How accused they feel, as your detective sees it. When it runs out they ask for a lawyer and the questions stop."],
+  "rights": ["Rights", "In custody a suspect must be told they can stay silent and have a lawyer. Without that, what they say can't be used."],
+  "favor": ["Favor", "The lab or Records moves one thing to the front. It comes back in the next block of the day. Favors belong to the District, and the next case may need them more."],
+  "mo": ["MO", "Modus operandi. The way somebody does it."]
+ }
+}
