@@ -54,8 +54,14 @@ func _only_shown(verb: String) -> bool:
 	return true
 
 
+## On the telephone there's nobody to look at, only the phone with its receiver up.
 func _speaker(art: String, expression: String, name_: String) -> void:
-	add_child(Look.place(Look.portrait(art, expression, name_, Vector2(240, 352)), 290, 84))
+	var phone := Look.texture("res://art/interface/telephone-in-use.png") if art == "telephone" else null
+	if phone != null:
+		# A black telephone needs something pale behind it.
+		add_child(Look.place(Look.box(Look.drawing(phone, Vector2(220, 332)), Look.TEAL, 10, 4), 290, 84, 240, 352))
+	else:
+		add_child(Look.place(Look.portrait(art, expression, name_, Vector2(240, 352)), 290, 84))
 	var sign_ := Look.box(Look.title(name_, 25 / Look.text_scale), Look.PAPER, 10, 4)
 	add_child(sign_)
 	sign_.reset_size()

@@ -197,7 +197,7 @@ func _subject_card(id: String) -> Control:
 	var trial = host.trial
 	var words := Look.row([], 8)
 	if id != "basic" and trial.inv.number(id) > 0:
-		words.add_child(Look.marker(trial.inv.number(id), 24))
+		words.add_child(Look.tag(trial.inv, id, 24))
 	words.add_child(Look.wrapped(trial.subject_name(id), 13.5))
 	if id != "basic":
 		if trial.broken.has(id):

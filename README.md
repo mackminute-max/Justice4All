@@ -12,6 +12,10 @@ A single-player game set in Miami in 1984. You are a county police district and 
 
 Build the test page with `tools/build_html.sh`, then open `export/dade-84.html` in a browser. It is one file and works offline. You can also open the project in Godot and press F5.
 
+## Saves, music and controls
+
+The game saves after every action. Esc opens the pause menu, which has three save slots of its own (save, load, delete all), text size, full screen, music volume and mute, and a stand-in radio. Space opens the notebook when the detectives are out, and the Case File at the District and in court. The theme (`audio/dade-84-theme.ogg`) starts with a new game and repeats after a three second pause. Tracks are listed in `ui/look/music.gd`.
+
 ## Run it
 
 With `godot` on the PATH, from this folder:

@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/cruz_calm.png-7595a8066d607ce43057b0411be48ca
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.9
+compress/lossy_quality=0.75
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

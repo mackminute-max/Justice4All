@@ -256,8 +256,8 @@
    {
     "gives": ["s_dutton_clip", "s_dutton_van"],
     "lines": [
-     ["q", "You've got it parked very close to that wall.", "cruz"],
-     ["q", "How come it's backed up so tight?", "price"],
+     ["q", "You've got it parked right against the yard wall.", "cruz"],
+     ["q", "How come you've got it around back like that?", "price"],
      ["a", "Somebody clipped me in a parking lot last week. I don't like looking at it."],
      ["q", "Did you report it?", "cruz"],
      ["q", "You call that in?", "price"],

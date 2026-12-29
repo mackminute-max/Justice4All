@@ -29,7 +29,7 @@ func _run() -> void:
 			await _use("New Game", how)  # yes, start over
 		_check(_main._screen.screen._shown == 1, "a page starts with one panel")
 		if i == 0:
-			await create_timer(1.1).timeout
+			await create_timer(2.1).timeout
 			_check(_main._screen.screen._shown == 2, "and the next one comes by itself")
 		var presses := 0
 		while _find("Roll call") == null and presses < 60:

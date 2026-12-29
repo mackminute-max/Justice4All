@@ -1861,7 +1861,7 @@
      "s_whit_dutton",
      "r_dunne"
     ],
-    "text": "\"Three payments? On fourteen machines?\" It takes him a moment. \"He never said a word to me.\""
+    "text": "\"Three payments? On ten machines?\" It takes him a moment. \"He never said a word to me.\""
    },
    "counter": [
     "s_nora_out"
@@ -8668,10 +8668,10 @@
    },
    "r_dutton_debt": {
     "the": "the bank note",
-    "show": "a bank note on Cal Dutton's fourteen game machines",
+    "show": "a bank note on Cal Dutton's ten game machines",
     "police": {
      "ask": "Did you look into Cal Dutton's finances?",
-     "say": "\"We found a bank note on his machines, all fourteen of them. He was three payments behind.\"",
+     "say": "\"We found a bank note on his machines, all ten of them. He was three payments behind.\"",
      "pin": "When was the bank going to act?",
      "firm": "\"December fifteenth. Eight days after the robbery.\"",
      "grant": {
@@ -8679,7 +8679,7 @@
       "pin": "And when were they coming?"
      }
     },
-    "close": "Three payments behind, on fourteen machines, and the bank was coming on the fifteenth. The rink was robbed on the seventh."
+    "close": "Three payments behind, on ten machines, and the bank was coming on the fifteenth. The rink was robbed on the seventh."
    },
    "r_dutton_van": {
     "the": "the van registration",
@@ -9269,7 +9269,7 @@
    },
    "w_machines": {
     "the": "the pinball machines",
-    "show": "fourteen pinball machines in Cal Dutton's shop",
+    "show": "eight pinball machines in Cal Dutton's shop",
     "police": {
      "ask": "What was in the shop?",
      "say": "\"Pinball machines, fourteen of them. They were all plugged in, and none of them was on.\"",

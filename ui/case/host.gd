@@ -107,6 +107,10 @@ func save() -> bool:
 	return saves.write(inv.to_save().merged({"view": view}))
 
 
+func snapshot() -> Dictionary:
+	return {"kind": "case", "data": inv.to_save().merged({"view": view}), "label": "%s. %s" % [inv.data["title"], inv.time_name()]}
+
+
 ## Sends a command and saves. A second click on the same button carries the same count and is refused.
 func send(command: Dictionary, stay := false) -> bool:
 	var before := {"phase": inv.phase, "block": inv.block, "commands": inv.commands.size(), "site": inv.site}
@@ -422,7 +426,7 @@ func _entry(id: String) -> Dictionary:
 				elif inv.released and not inv.marked.has(id):
 					notes.append("Only the photograph. It stayed where it was.")
 	return entry.merged({"kicker": {"person": "Person", "evidence": "Evidence", "statement": "Statement", "record": "Record", "personal": "Something personal"}.get(info["kind"], "Subject"),
-		"title": info["title"], "from": from, "number": inv.number(id), "text": words, "notes": notes})
+		"title": info["title"], "from": from, "number": inv.number(id), "floor": inv.data["items"].get(id, {}).get("floor", false), "text": words, "notes": notes})
 
 
 ## Who asked, when, what this person had been shown by then, and what became of the statement.

@@ -1,5 +1,5 @@
 extends Control
-## A page of comic panels. They come by themselves, one each second. The button, or a click anywhere, shows the rest of the page at once, and then turns it.
+## A page of comic panels. They come by themselves, one every two seconds. The button, or a click anywhere, shows the rest of the page at once, and then turns it.
 ## The whole thing can be skipped, and played again from the Case File.
 
 signal finished
@@ -13,7 +13,7 @@ const LAYOUTS := {
 	5: [[1.0, 1.0, 1.0], [1.0, 1.3]], 6: [[1.0, 1.2, 1.0], [1.15, 1.0, 1.0]],
 }
 
-const PACE := 1.0  # seconds between panels
+const PACE := 2.0  # seconds between panels
 const SETTLE := 0.35  # a press this soon after the last panel arrived was meant to bring it up, not to turn the page
 
 var _pages: Array  # {title, note, panels, frames: only if the usual layout won't do. A [x, y, width, height] on the screen for each panel}

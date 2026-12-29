@@ -8,7 +8,11 @@ signal closed
 const Look := preload("res://ui/look/look.gd")
 
 const LINE := Color("A9C9C4")
-const PAGE := Vector2(604, 606)
+## Where the drawn notebook sits, and where its two pages are on it.
+const BOOK := Rect2(77, 76, 1126, 640)
+const PAGE := Vector2(462, 590)
+const LEFT_PAGE := Vector2(116, 98)
+const RIGHT_PAGE := Vector2(696, 98)
 
 var host: Control
 var inv: RefCounted
@@ -61,9 +65,9 @@ func _build() -> void:
 	if not picked.is_valid():
 		_group(right, "Places", inv.places)
 		_group(right, "Something personal", inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == "personal"))
-	_page(left, 30)
-	_page(right, 646)
-	_rings()
+	_book()
+	_page(left, LEFT_PAGE)
+	_page(right, RIGHT_PAGE)
 	Look.focus(_start_row if _start_row != null else close)
 
 
@@ -71,30 +75,32 @@ func _may(id: String) -> bool:
 	return not fits.is_valid() or fits.call(id)
 
 
-func _page(content: Control, x: float) -> void:
-	var paper := ColorRect.new()
-	paper.color = Look.PAPER
-	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(Look.place(paper, x, 94, PAGE.x, PAGE.y))
+func _book() -> void:
+	var image := Look.texture("res://art/interface/notebook.png")
+	if image == null:
+		for x: float in [LEFT_PAGE.x, RIGHT_PAGE.x]:
+			var paper := ColorRect.new()
+			paper.color = Look.PAPER
+			paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(Look.place(paper, x, 94, PAGE.x, PAGE.y))
+		return
+	var back := TextureRect.new()
+	back.texture = image
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(Look.place(back, BOOK.position.x, BOOK.position.y, BOOK.size.x, BOOK.size.y))
+
+
+## The ruled lines and the writing on one page.
+func _page(content: Control, at: Vector2) -> void:
 	var lines := Control.new()
 	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lines.draw.connect(func() -> void:
 		for y in range(62, int(PAGE.y), 30):
 			lines.draw_line(Vector2(0, y), Vector2(PAGE.x, y), LINE, 1.5))
-	paper.add_child(lines)
-	add_child(Look.place(Look.scroll(content), x + 22, 104, PAGE.x - 44, PAGE.y - 20))
-
-
-## The wire that holds the two pages together.
-func _rings() -> void:
-	var wire := Control.new()
-	wire.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	wire.draw.connect(func() -> void:
-		for y in range(122, 690, 34):
-			wire.draw_circle(Vector2(626, y), 5, Look.INK)
-			wire.draw_circle(Vector2(654, y), 5, Look.INK)
-			wire.draw_line(Vector2(626, y), Vector2(654, y - 4), Look.GRAY, 4, true))
-	add_child(wire)
+	add_child(Look.place(lines, at.x, at.y, PAGE.x, PAGE.y))
+	add_child(Look.place(Look.scroll(content), at.x, at.y + 6, PAGE.x, PAGE.y - 8))
 
 
 func _hand(text: String, points: float, font: Font) -> Label:
@@ -122,7 +128,7 @@ func _written(id: String, inside: Control) -> Control:
 
 
 func _thing(id: String) -> Control:
-	var head := Look.row([Look.marker(inv.number(id), 22)] if inv.number(id) > 0 else [], 8)
+	var head := Look.row([Look.tag(inv, id, 22)] if inv.number(id) > 0 else [], 8)
 	head.add_child(_hand(host.title_of(id), 20, Look.PRICE_HAND))
 	return _written(id, Look.column([head, _hand(inv.text_of(id), 17, Look.PRICE_HAND)], 0))
 

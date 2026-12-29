@@ -73,6 +73,10 @@ func save() -> bool:
 	return saves.write(trial.to_save().merged({"number": number}))
 
 
+func snapshot() -> Dictionary:
+	return {"kind": "court", "data": trial.to_save().merged({"number": number}), "label": "In court: State v. %s. %s" % [trial.title_of(trial.defendant) if trial.defendant != "" else "nobody yet", when()]}
+
+
 ## Sends a command and saves. A second click on the same button carries the same count and is refused.
 func send(command: Dictionary, stay := false) -> bool:
 	command["at"] = trial.commands.size()
@@ -193,7 +197,7 @@ func _entry(id: String) -> Dictionary:
 		if not said.is_empty():
 			notes.append("What they've said: %s." % ", ".join(said.map(func(other: String) -> String: return trial.card(other)["title"])))
 	return {"kicker": {"person": "Person", "evidence": "Evidence", "statement": "Statement", "record": "Record", "claim": "Heard from the defense"}.get(info["kind"], "Subject"),
-		"title": info["title"], "from": trial.title_of(info["by"]) if info["kind"] == "statement" else "", "number": trial.inv.number(id), "panel": Pages.picture(trial, id), "text": words, "notes": notes}
+		"title": info["title"], "from": trial.title_of(info["by"]) if info["kind"] == "statement" else "", "number": trial.inv.number(id), "floor": trial.inv.data["items"].get(id, {}).get("floor", false), "panel": Pages.picture(trial, id), "text": words, "notes": notes}
 
 
 ## What the player has put on the pad.

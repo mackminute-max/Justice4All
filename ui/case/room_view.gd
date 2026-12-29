@@ -33,16 +33,32 @@ func _init(inv: RefCounted, area: String, outlined: Array, items: Array, names: 
 			_hit(names.call(id), info["box"], pick.bind(id), id in outlined, scene != null)
 		if inv.number(id) > 0:
 			var corner := _where(info["box"])
-			add_child(Look.place(Look.marker(inv.number(id), 28), minf(corner.end.x - 14, Look.STAGE.x - 32), maxf(corner.position.y - 14, 4)))
+			add_child(Look.place(Look.tag(inv, id, 28), minf(corner.end.x - 14, Look.STAGE.x - 32), maxf(corner.position.y - 14, 4)))
 
 
+## Somebody who was warned has cleaned up, and in the second telling a few things differ. Both have pictures of their own.
 static func scene_picture(inv: RefCounted, area: String) -> Texture2D:
-	return Look.texture("res://art/rooms/%s-scene.png" % inv.data["rooms"][area][0])
+	var room: String = "res://art/rooms/%s-scene" % inv.data["rooms"][area][0]
+	if inv.site_of(area) in inv.cleaned and Look.texture(room + "-warned.png") != null:
+		return Look.texture(room + "-warned.png")
+	if inv.setup.get("version", "") == "b" and Look.texture(room + "-b.png") != null:
+		return Look.texture(room + "-b.png")
+	return Look.texture(room + ".png")
+
+
+## A drawn photograph of an item, if there is one. "i_ash" is ash.png and "w_ash" is w-ash.png, and the second telling may have its own.
+static func own_photo(id: String, second := false) -> Texture2D:
+	var name_ := id.trim_prefix("i_")
+	if id.begins_with("w_"):
+		name_ = "w-" + id.trim_prefix("w_") if id in ["w_ash", "w_tape"] else id.trim_prefix("w_")
+	if second and Look.texture("res://art/photos/%s-b.png" % name_) != null:
+		return Look.texture("res://art/photos/%s-b.png" % name_)
+	return Look.texture("res://art/photos/%s.png" % name_)
 
 
 ## The photograph a detective took of something: its own picture, or that part of the scene, or a gray box until either is drawn.
 static func photo(inv: RefCounted, id: String, name_: String, area: Vector2) -> Control:
-	var own := Look.texture("res://art/photos/%s.png" % id.trim_prefix("i_").trim_prefix("w_"))
+	var own := own_photo(id, inv.setup.get("version", "") == "b")
 	var scene: Texture2D = scene_picture(inv, inv.data["items"][id]["area"]) if own == null and inv.is_item(id) else null
 	if scene != null:
 		var box: Array = inv.data["items"][id]["box"]

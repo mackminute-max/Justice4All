@@ -173,6 +173,11 @@ func _call(page: VBoxContainer) -> String:
 	if inv.blocks_left() <= 0:
 		_nothing(page, "It's too late to call anybody.")
 		return "The telephone"
+	var rest := Look.texture("res://art/interface/telephone-hung-up.png")
+	if rest != null:
+		var set_down := Look.drawing(rest, Vector2(150, 96))
+		set_down.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		page.add_child(set_down)
 	page.add_child(Look.wrapped("A call takes no time off the clock, but nobody can be shown anything. %s" % ("There's time for %d more before the next half day." % inv.calls_left if inv.calls_left > 0 else "There's no time for another one until the next half day."), 14))
 	var any := false
 	for id: String in inv.callable():
@@ -233,7 +238,7 @@ func _records(page: VBoxContainer) -> String:
 func _waiting(id: String, desk: String) -> Control:
 	var words := Look.row([], 10)
 	if inv.number(id) > 0:
-		words.add_child(Look.marker(inv.number(id), 26))
+		words.add_child(Look.tag(inv, id, 26))
 	else:
 		words.add_child(Look.symbol("clock", 22))
 	var info: Dictionary = host.favor(desk, id, _build)[0]

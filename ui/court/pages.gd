@@ -1,6 +1,7 @@
 extends RefCounted
 ## Turns moments of the trial into comic pages. Each panel comes from the case's own data, so nothing here is about one case.
 
+const RoomView := preload("res://ui/case/room_view.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 
 
@@ -174,6 +175,11 @@ static func _charged(trial: Trial) -> String:
 ## The picture for a card in the Case File.
 static func picture(trial: Trial, id: String) -> Dictionary:
 	var panels: Dictionary = trial.court["panels"]
+	# A thing is shown by its photograph, the one the detectives took or the drawn one.
+	if trial.is_item(id) and trial.card(id)["kind"] == "evidence" and not (panels.get(id, {}).has("room") or panels.get(id, {}).has("moment")):
+		var shot := _photograph(trial, id)
+		if not shot.is_empty():
+			return shot.merged({"see": trial.card(id)["title"]})
 	if panels.has(id):
 		return panels[id]
 	if trial.card(id)["kind"] == "evidence":
@@ -181,6 +187,19 @@ static func picture(trial: Trial, id: String) -> Dictionary:
 	if trial.card(id)["kind"] == "person":
 		return {"person": [trial.court["special"].get(id, {"art": id})["art"], "calm"], "see": trial.card(id)["title"]}
 	return {}
+
+
+static func _photograph(trial: Trial, id: String) -> Dictionary:
+	var own := RoomView.own_photo(id, trial.inv.setup.get("version", "") == "b")
+	if own != null:
+		return {"image": own}
+	var info: Dictionary = trial.inv.data["items"].get(id, {})
+	var scene := RoomView.scene_picture(trial.inv, info["area"]) if info.has("area") else null
+	if scene == null:
+		return {}
+	var box: Array = info["box"]
+	var crop := Rect2(box[0], box[1], box[2], box[3]).grow(0.03).intersection(Rect2(0, 0, 1, 1))
+	return {"image": scene, "crop": [crop.position.x, crop.position.y, crop.size.x, crop.size.y]}
 
 
 static func _theirs(trial: Trial, part: String) -> Dictionary:

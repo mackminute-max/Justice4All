@@ -65,7 +65,7 @@ func _shelf() -> void:
 	for id: String in Forensics.collected(inv) if _pairing != "" else _sendable():
 		if _pairing != "" and id == _item:
 			continue
-		var words := Look.row([Look.marker(inv.number(id), 24)] if inv.number(id) > 0 else [], 8)
+		var words := Look.row([Look.tag(inv, id, 24)] if inv.number(id) > 0 else [], 8)
 		words.add_child(Look.wrapped(host.title_of(id), 13))
 		if _pairing == "" and id in inv.waiting_at_lab():
 			words.add_child(Look.symbol("clock", 16))
@@ -91,7 +91,7 @@ func _choose(id: String) -> void:
 
 func _request() -> void:
 	var page := Look.column([Look.label("METRO-DADE CRIME LAB / REQUEST FOR EXAMINATION", 13), Look.line()], 9)
-	var head := Look.row([Look.marker(inv.number(_item), 32), Look.wrapped(str(host.title_of(_item)).to_upper(), 30, Look.TITLE)], 10)
+	var head := Look.row([Look.tag(inv, _item, 32), Look.wrapped(str(host.title_of(_item)).to_upper(), 30, Look.TITLE)], 10)
 	page.add_child(Look.row([RoomView.photo(inv, _item, host.title_of(_item), Vector2(190, 116)), Look.column([head, Look.wrapped(inv.card(_item)["text"], 14)], 4)], 14))
 	var open: bool = inv.phase == "desk" and inv.blocks_left() > 0
 	if not open:
@@ -111,7 +111,7 @@ func _request() -> void:
 		foot.add_child(send)
 		if _ticks.size() > 1:
 			foot.add_child(Look.wrapped("They'll do them in this order.", 13))
-	add_child(Look.place(Look.box(Look.column([_form, foot], 10), Look.PAPER, 18, 8), 292, 84, 640, 620))
+	add_child(Look.place(Look.sheet_of(Look.column([_form, foot], 10), "res://art/interface/form-sheet.png", 34, 80, 56), 292, 84, 640, 620))
 
 
 ## A line on the form: a box that takes a number when it's ticked, and what the test is for.

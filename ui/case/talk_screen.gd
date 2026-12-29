@@ -48,6 +48,8 @@ func _place() -> Control:
 	if inv.phoning:
 		return Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 else "night"), "")
 	var at: Array = inv.data["sits"][_person]
+	if inv.setup.get("version", "") == "b" and Look.texture("res://art/rooms/%s-scene-b.png" % at[0]) != null and str(at[0]).begins_with("lanier"):
+		return Look.backdrop("res://art/rooms/%s-scene-b.png" % at[0], "")
 	return Look.backdrop("res://art/rooms/%s.png" % at[0], "")
 
 
@@ -144,7 +146,7 @@ func _about(id: String) -> void:
 	var words := "\"%s\"" % info["text"] if info["kind"] == "statement" else str(inv.text_of(id))
 	var head := Look.row([Look.wrapped(info["title"].to_upper(), 21 / Look.text_scale, Look.TITLE)], 8)
 	if inv.number(id) > 0:
-		head.add_child(Look.marker(inv.number(id), 24))
+		head.add_child(Look.tag(inv, id, 24))
 	_popup = Look.box(Look.column([head, Look.fitted(words, 13.5, Vector2(306, 86))], 3), Look.PAPER, 12)
 	_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(Look.place(_popup, 930, 80, 334, 142))
@@ -180,7 +182,7 @@ func _subjects() -> void:
 		for id: String in ids:
 			var words := Look.row([], 8)
 			if inv.number(id) > 0:
-				words.add_child(Look.marker(inv.number(id), 24))
+				words.add_child(Look.tag(inv, id, 24))
 			words.add_child(Look.wrapped(inv.card(id)["title"], 13.5))
 			if id in flagged:
 				words.add_child(Look.symbol("star", 16))

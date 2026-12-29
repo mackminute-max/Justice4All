@@ -29,7 +29,7 @@ func _build(from := 0) -> void:
 	add_child(close)
 	Look.focus(close)
 	var form := Look.scroll(_form())
-	add_child(Look.place(Look.box(form, Look.PAPER, 20, 8), 290, 84, 640, 620))
+	add_child(Look.place(Look.sheet_of(form, "res://art/interface/form-sheet.png", 34, 80, 56), 290, 84, 640, 620))
 	add_child(Look.place(Look.box(Look.scroll(_side()), Look.PAPER, 12), 946, 84, 318, 620))
 	if from > 0:
 		await get_tree().process_frame

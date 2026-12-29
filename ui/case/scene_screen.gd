@@ -159,7 +159,7 @@ func _room() -> void:
 
 ## A line on the clipboard: the marker, the name, and a check once it has been examined.
 func _line(id: String, action: Callable) -> Button:
-	var words := Look.row([Look.marker(inv.number(id), 24)] if inv.marked.has(id) else [], 8)
+	var words := Look.row([Look.tag(inv, id, 24)] if inv.marked.has(id) else [], 8)
 	words.add_child(Look.wrapped(host.title_of(id), 13.5))
 	if id in inv.looked:
 		words.add_child(Look.symbol("check", 16))
@@ -179,7 +179,7 @@ func _close_up() -> void:
 	var box: Array = inv.data["items"][_item]["box"]
 	var head := Look.row([Look.wrapped(str(host.title_of(_item)).to_upper(), 30, Look.TITLE)], 8)
 	if on:
-		head.add_child(Look.marker(inv.number(_item), 32))
+		head.add_child(Look.tag(inv, _item, 32))
 	var back := func() -> void:
 		_item = ""
 		_build()
@@ -254,7 +254,7 @@ func _release() -> void:
 		flags.add_theme_constant_override("v_separation", 6)
 		for id: String in inv.marked:
 			if inv.data["items"][id]["area"] == area:
-				flags.add_child(Look.row([Look.marker(inv.number(id), 24), Look.label(host.title_of(id), 14)], 7))
+				flags.add_child(Look.row([Look.tag(inv, id, 24), Look.label(host.title_of(id), 14)], 7))
 		if flags.get_child_count() == 0:
 			page.add_child(Look.wrapped("Nobody has been in here." if area not in inv.inventoried else "Nothing has a marker.", 14))
 		else:

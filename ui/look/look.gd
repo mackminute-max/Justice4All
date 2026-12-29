@@ -100,6 +100,22 @@ static func box(content: Control, fill := PAPER, padding := 12.0, shadow := 5.0,
 	return node
 
 
+## A drawn sheet of paper behind something, with its corners kept and its middle stretched. Plain paper stands in if it's missing.
+static func sheet_of(content: Control, path: String, padding: float, edge: float, top := 0.0) -> PanelContainer:
+	var image := texture(path)
+	var node := box(content, PAPER, padding)
+	if image == null:
+		return node
+	var paper := StyleBoxTexture.new()
+	paper.texture = image
+	paper.set_texture_margin_all(edge)
+	paper.set_content_margin_all(padding)
+	paper.content_margin_top = top if top > 0 else padding
+	node.add_theme_stylebox_override("panel", paper)
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	return node
+
+
 static func button(text: String, action: Callable, fill := PAPER, points := 20.0, font: Font = TITLE) -> Button:
 	var node := Button.new()
 	node.text = text.to_upper() if font == TITLE else text
@@ -346,34 +362,55 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 
 
 ## The yellow clipboard with a title and something on it. "tall" is how much of the page can be seen.
+## The drawing keeps its own shape, so its bottom edge runs off the screen. Its clip reaches well down, and the words start under it.
 static func clipboard(title_: String, content: Control, area: Vector2, tall: float) -> Control:
 	var node := Control.new()
 	node.custom_minimum_size = area
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var image := texture("res://art/interface/clipboard.png")
 	var back := TextureRect.new()
-	back.texture = texture("res://art/interface/clipboard.png")
+	back.texture = image
 	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	back.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	node.add_child(place(back, 0, 0, area.x, area.y))
+	node.add_child(place(back, 0, 0, area.x, area.x * image.get_height() / image.get_width() if image != null else area.y))
 	var k := area.x / 340.0
-	node.add_child(place(title(title_, 25 / text_scale), 36 * k, 78 * k))
-	node.add_child(place(scroll(content), 24 * k, 78 * k + 32, area.x - 46 * k, tall))
+	node.add_child(place(title(title_, 25 / text_scale), 36 * k, 106 * k))
+	var top := 106 * k + 32
+	node.add_child(place(scroll(content), 24 * k, top, area.x - 46 * k, minf(tall, 486 * k - top + 8)))
 	return node
 
 
-## A yellow evidence marker with its number.
-static func marker(number: int, side := 26.0) -> Control:
-	var node := box(null, MARKER, 0, 0, 2)
+## A yellow evidence marker with its number: a standing tent for something on the floor, and a flat square for everything else.
+## The squares are taken in turn, one of five drawings.
+static func marker(number: int, side := 26.0, floor_ := false) -> Control:
+	var node := Control.new()
 	node.custom_minimum_size = Vector2(side, side)
+	node.size = node.custom_minimum_size
+	node.clip_contents = true
 	node.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	node.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var text := label(str(number), side * 0.72 / text_scale, TITLE)
+	var image := texture("res://art/interface/evidence-marker.png" if floor_ else "res://art/interface/evidence-marker-c-%d.png" % (posmod(number - 1, 5) + 1))
+	if image != null:
+		var tall := side * image.get_height() / image.get_width()
+		var show_ := TextureRect.new()
+		show_.texture = image
+		show_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		show_.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		show_.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		node.add_child(place(show_, 0, (side - tall) / 2, side, tall))
+	var text := label(str(number), side * 0.66 / text_scale, TITLE)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	node.add_child(text)
+	# The tent's front face sits a little left of its middle.
+	node.add_child(place(text, -side * 0.09 if floor_ else 0.0, 0, side, side))
 	return node
+
+
+## The marker of one item in an investigation.
+static func tag(inv: RefCounted, id: String, side := 26.0) -> Control:
+	return marker(inv.number(id), side, inv.data["items"].get(id, {}).get("floor", false))
 
 
 ## Six dots, some of them filled.
@@ -483,6 +520,19 @@ static func portrait(id: String, expression: String, name_: String, area: Vector
 	inside.add_child(place(picture(image, missing, area - Vector2(6, 6), Rect2(0.2, 0, 0.6, 0.8)), 3, 3))
 	frame.add_child(inside)
 	return frame
+
+
+## A cut-out drawing, shown whole inside an area.
+static func drawing(image: Texture2D, area: Vector2) -> TextureRect:
+	var node := TextureRect.new()
+	node.texture = image
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.custom_minimum_size = area
+	node.size = area
+	return node
 
 
 ## A picture that fills the stage behind everything else.
