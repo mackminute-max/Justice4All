@@ -22,7 +22,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 | `ui/case/notebook_sheet.gd` | What the partners share while they're away from the District |
 | `ui/case/lab_sheet.gd` | The lab's request form and its answers |
 | `ui/case/talk_screen.gd` | Interviews and interrogations |
-| `ui/case/hub_screen.gd` | The District, where each object in the room opens something |
+| `ui/case/hub_screen.gd` | The District desk: one button with a picture for every station action |
 | `ui/case/board_side.gd`, `affidavit_sheet.gd` | The board inside the Case File, and the form in the typewriter |
 | `ui/case/end_screen.gd` | The arrest, or nobody charged |
 | `ui/look` | Shared with the courtroom |
@@ -36,7 +36,19 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 ## Rules
 
-**Time.** The case has eight four-hour blocks. The first scene, each trip to talk, each wait and each refused affidavit costs one. Reading and pinning are free.
+**Time.** The case has eight four-hour blocks. The first scene, each trip to talk, each wait, each in-person lineup, each polygraph and each refused affidavit costs one. Reading and pinning are free. A trip always takes both detectives. When more than one person is at the place, each detective picks who to talk to there.
+
+**The desk.** Every action can always be pressed. A request for something that doesn't exist gets a plain no.
+
+| Action | Cost and limit | Comes back |
+|---|---|---|
+| Photo lineup | Free. Records must have sent a booking record for that person | At once, as a card to show in interviews |
+| In-person lineup | A block, if the suspect will stand in it | Same block |
+| Patrol broadcast | Free | Next block, or at once for a favor |
+| Subpoena phone or bank records | One a block | Two blocks later |
+| Polygraph | A phone call the block before, then a whole block. Never goes to court | When the test ends |
+| Call an informant | A phone call. A favor too, if their detective isn't on the case | At once. Never goes to court |
+| Old case files | One of Records' two a day | Next morning |
 
 **The scene.** One partner searches and the other talks to up to four people. If nobody is there, both search. A room is listed first, and everything in it is there from the start, under a plain name. There is time to examine 20 things, or 25 with both searching. Examining something photographs it for the Case File. Markers are free, on anything listed. On release, Forensics takes what has a marker to the District and the rest is gone, except in the photographs. Interviews never add things to a room.
 
@@ -106,13 +118,15 @@ Everything about a case is in its JSON file. The code never names a person or an
 | `people` | See below |
 | `words` | How each statement, thing and record is spoken of: `the` in the middle of a sentence, `you` for a statement told back to its speaker, and `press`, the Pin Down question about one detail of it with its answer. A question never reads somebody's words back to them, and never holds the answer |
 | `records` | What Records returns for a person or statement |
+| `pictures`, `lineups`, `showups`, `lineup_refusals` | Which record gives a booking photo, and what each witness makes of each face |
+| `broadcasts`, `subpoenas`, `old_files`, `tips`, `polygraph` | What the other desk requests turn up. Anything not listed gets a negative answer |
 | `searches`, `finds` | What a search turns up. `finds_warned` is used if the owner saw it coming |
 | `conflicts` | Pairs that don't agree |
 | `support` | For each possible subject, what each card is worth and for which relationships. `lab` is the extra worth of the result, `needs` lists what it depends on, `same` stops two cards from counting twice, `undercut` lowers it |
 | `pairs` | Worth of a string between two things |
 | `nexus`, `place_of` | What ties a search to a place, and whose place it is |
 
-A person has `type`, `patience` and `law` (in half dots), `answers` by card and action, `breaks` (which cards break which statement), `explains`, `bluffs`, `intimidate` and `small` by how it lands, and optionally `false_confession` and `confession`. A person with `interview` has a file of short conversations instead, and none of them is said twice. An answer can be a list, where the first entry whose `when` holds is used.
+A person has `at` (people with the same one are seen on the same trip), `type`, `patience` and `law` (in half dots), `answers` by card and action, `breaks` (which cards break which statement), `explains`, `bluffs`, `intimidate` and `small` by how it lands, and optionally `false_confession` and `confession`. A person with `interview` has a file of short conversations instead, and none of them is said twice. An answer can be a list, where the first entry whose `when` holds is used.
 
 To add a case, write its two files. `ui/case/host.gd` names the one that is played.
 

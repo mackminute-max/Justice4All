@@ -621,3 +621,26 @@ func test_investigation_the_other_telling() -> void:
 	for i in 3:
 		var played := Player.new(Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": i, "version": "b"}), "random").play()
 		equal(JSON.stringify(Investigation.restore(Catalog.integers(JSON.parse_string(JSON.stringify(played.to_save())))).record()), JSON.stringify(played.record()), "and a save opens the same telling")
+
+
+## Every request the desk can make, and it all replays.
+func test_investigation_desk_actions() -> void:
+	var game := _past_scene(["i_tape"])
+	game._gain(["dutton", "skip", "denny", "r_denny_1981"])
+	equal(game.dispatch({"type": "lineup", "person": "nora"}), "Records has no booking photograph of Nora Pell on your desk", "no picture, no lineup")
+	_do(game, [{"type": "lineup", "person": "denny"}, {"type": "subpoena", "target": "dutton", "kind": "bank"}])
+	ok(game.dispatch({"type": "subpoena", "target": "dutton", "kind": "phone"}) != "", "one subpoena a half day")
+	_do(game, [{"type": "broadcast", "target": "dutton", "favor": false}, {"type": "old_files", "target": "nora"}, {"type": "informant", "informant": "lottie", "about": "denny"}])
+	equal(game.calls_left, 1, "an informant takes a call")
+	ok("tip_lottie_denny" in game.case_file, "and answers right away")
+	_do(game, [{"type": "book_polygraph"}])
+	ok(game.dispatch({"type": "polygraph", "person": "denny"}) != "", "not until the next half day")
+	_do(game, [{"type": "wait"}])
+	ok("shop" in game.places, "patrol reports the next half day")
+	ok(not "r_dutton_debt" in game.case_file, "a subpoena takes two")
+	equal(game.dispatch({"type": "polygraph", "person": "dutton"}).get_slice(":", 0), "Cal Dutton won't sit for it", "somebody can refuse")
+	_do(game, [{"type": "polygraph", "person": "denny"}, {"type": "end_talk", "person": "denny", "witness": false}, {"type": "finish_talks"}])
+	ok("poly_denny" in game.case_file, "the chart is filed")
+	ok("r_dutton_debt" in game.case_file, "and the bank has answered")
+	_do(game, [{"type": "go", "plan": {"cruz": "nora"}}])
+	equal(game.talks.size(), 2, "a trip takes both of them")

@@ -92,6 +92,13 @@
   ]
  },
  "records_per_shift": 2,
+ "subpoenas_per_block": 1,
+ "informants": {
+  "snooks": {"name": "Snooks", "handler": "vega", "text": "A regular at the Low Tide. Stolen goods, and who's suddenly spending.", "nothing": "\"Nothing on that. I'd remember it better if I'd had lunch.\""},
+  "lottie": {"name": "Lottie Crews", "handler": "price", "text": "Runs a laundromat off Bird Road. Who's moved out, who's back, whose car that is.", "nothing": "\"I don't carry tales, and I haven't got one.\""},
+  "desi": {"name": "Desi Fuentes", "handler": "duarte", "text": "Doorman at the Flamenco. Who came in with whom.", "nothing": "\"Not through my door.\""},
+  "manny": {"name": "Manny Ocampo", "handler": "kowal", "text": "Engine mechanic at the marina. Which boats go out empty and come back low.", "nothing": "\"Nothing on the water about that. You didn't call.\""}
+ },
  "cost": {
   "ask": 1,
   "waste": 2,
@@ -107,7 +114,8 @@
   "backfire": 3,
   "backfire_law": 3,
   "caught_law": 4,
-  "custody_law": 2
+  "custody_law": 2,
+  "polygraph_law": 1
  },
  "reassure": {"patience": 4, "law": 3},
  "rest_law": 2,

@@ -63,7 +63,7 @@ func start() -> void:
 
 
 static func _fresh() -> Dictionary:
-	return {"who": "", "area": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}}
+	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}}
 
 
 ## The case begins when two detectives have been picked.
@@ -419,7 +419,9 @@ func _entry(id: String) -> Dictionary:
 			words = "\"%s\"" % info["text"]
 			notes.append_array(_wording(id))
 		"evidence":
-			if inv.is_item(id):
+			if info.has("lineup"):
+				entry["picture"] = func(area: Vector2) -> Control: return _six(info["lineup"], area)
+			elif inv.is_item(id):
 				entry["picture"] = func(area: Vector2) -> Control: return RoomView.photo(inv, id, info["title"], area)
 				if id in inv.waiting_at_lab():
 					notes.append("The lab has it.")
@@ -427,6 +429,19 @@ func _entry(id: String) -> Dictionary:
 					notes.append("Only the photograph. It stayed where it was.")
 	return entry.merged({"kicker": {"person": "Person", "evidence": "Evidence", "statement": "Statement", "record": "Record", "personal": "Something personal"}.get(info["kind"], "Subject"),
 		"title": info["title"], "from": from, "number": inv.number(id), "floor": inv.data["items"].get(id, {}).get("floor", false), "text": words, "notes": notes})
+
+
+## Six faces on a card, with the one in question somewhere among them.
+func _six(person: String, area: Vector2) -> Control:
+	var others: Array = ["dolan", "grant", "salas", "ortega", "blake"]
+	others.insert(absi(person.hash()) % 6, person)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	var cell := Vector2((area.x - 8) / 3, (area.y - 4) / 2)
+	for i in others.size():
+		grid.add_child(Look.portrait(others[i], "calm", "Number %d" % (i + 1), cell))
+	grid.custom_minimum_size = area
+	return grid
 
 
 ## Who asked, when, what this person had been shown by then, and what became of the statement.
@@ -460,7 +475,8 @@ func _actions(id: String) -> Array:
 		out.append({"text": "Search it", "fill": Look.CORAL, "call": func() -> void: send({"type": "consent_search", "place": id})})
 	if kind == "person" and inv.phase == "desk" and inv.blocks_left() > 0 and id in inv.reachable():
 		out.append({"text": "Go and talk", "fill": Look.PAPER, "call": func() -> void:
-			view["open"] = "go"
+			view["open"] = "arrive"
+			view["at"] = inv.where_is(id)
 			view["plan"] = {}
 			for by: String in inv.setup["detectives"]:
 				view["plan"][by] = id

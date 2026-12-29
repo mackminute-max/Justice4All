@@ -111,7 +111,8 @@ func _init(investigation: Investigation) -> void:
 	for id: String in court["claims"]:
 		data["cards"][id] = {"kind": "claim", "title": court["claims"][id]["title"], "text": court["claims"][id]["text"]}
 	# Clutter from the scene that nobody has written courtroom questions for stays in the box.
-	case_file = inv.case_file.filter(func(id: String) -> bool: return not is_item(id) or court["talk"]["things"].has(id))
+	# A lineup card, a polygraph chart and an informant's word stay with the police. What a witness said about them doesn't.
+	case_file = inv.case_file.filter(func(id: String) -> bool: return not inv.data["cards"].get(id, {}).get("no_court", false) and (not is_item(id) or court["talk"]["things"].has(id)))
 	minds = Jury.new(self)
 	attention = rules["attention"]
 	attention_before = attention

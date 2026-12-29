@@ -1,0 +1,197 @@
+extends SceneTree
+## Opens every action on the District desk, and uses the ones that answer there.
+## godot --headless --path . --script res://tests/desk_walk.gd
+## Add "-- shots <folder>" under xvfb-run to save a picture of each.
+
+const Look := preload("res://ui/look/look.gd")
+
+var _main: Control
+var _failed := 0
+var _shots := ""
+
+
+func _initialize() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() > 1 and args[0] == "shots":
+		_shots = args[1]
+	_main = load("res://ui/main.tscn").instantiate()
+	root.add_child(_main)
+	_run.call_deferred()
+
+
+func _run() -> void:
+	root.size = Vector2i(1280, 720)
+	await process_frame
+	_main.start_case("")
+	await _wait()
+	var host: Control = _main._screen
+	host.send_out(["cruz", "price"])
+	host.send({"type": "roles", "roles": {"cruz": "canvass", "price": "search"}})
+	for person: String in ["pruitt", "nora"]:
+		host.send({"type": "approach", "detective": "cruz", "person": person})
+		host.send({"type": "end_talk", "person": person, "witness": false})
+	host.send({"type": "release"})
+	_clear(host)
+	var inv = host.inv
+	# Enough in the file for every request to have something to ask about.
+	inv._gain(["dutton", "skip", "denny", "shop", "r_denny_1981", "r_skip_record", "t_van"])
+	host.view["open"] = ""
+	host.refresh()
+	await _wait()
+	var hub: Control = host.screen
+	await _shot("desk")
+	_check(_tiles(hub).size() == 18, "eighteen actions on the desk")
+	_check(_tiles(hub).all(func(tile: Button) -> bool: return not tile.disabled), "none of them grayed out")
+	for action: Array in hub.ACTIONS:
+		var id: String = action[0]
+		if id in ["file", "lab", "affidavit", "shift"]:
+			hub._open(id)
+			await _wait()
+			_check(host.sheet != null or host.has_note(), "%s opens" % id)
+			await _shot(id)
+			host.close_sheet()
+			host.close_note()
+			continue
+		hub._open(id)
+		await _wait()
+		_check(host.view["open"] == id, "%s opens" % id)
+		_inside(hub, id)
+		await _shot(id)
+		host.view["open"] = ""
+		hub._build()
+
+	# Requests, each pressed the way the player would.
+	await _press(host, "lineup", "Build one")
+	_check("denny" in inv.pictured or "skip" in inv.pictured or host.has_note(), "a lineup is built, or the desk says why not")
+	host.close_note()
+	hub._ask({"type": "lineup", "person": "denny"}) if "denny" not in inv.pictured else null
+	host.close_note()
+	_check("lineup_denny" in inv.case_file, "the lineup is in the Case File")
+	await _press(host, "broadcast", "Send now")
+	_check(inv.favors == 1, "a favor gets patrol's answer at once")
+	host.close_note()
+	await _press(host, "subpoena", "Bank")
+	_check(inv.subpoenas_left == 0 and inv.requests.any(func(entry: Dictionary) -> bool: return entry.has("title")), "a subpoena goes out")
+	host.close_note()
+	await _press(host, "subpoena", "Phone")
+	_check(host.has_note(), "a second one in the same half day gets a no")
+	host.close_note()
+	await _press(host, "oldfiles", "Pull the file")
+	_check(inv.requests_left == 1, "an old file is one of Records' two")
+	await _press(host, "informant", "Ring")
+	await _press(host, "informant", "Cal Dutton", false)
+	_check(host.has_note(), "the informant answers")
+	host.close_note()
+	await _press(host, "polygraph", "Call the examiner")
+	_check(inv.booked == inv.block + 1 and inv.calls_left == 0, "the examiner is booked, on a phone call")
+	host.close_note()
+	await _press(host, "call", "calls")
+	_check(host.has_note(), "with no calls left, the desk says so")
+	host.close_note()
+	host.send({"type": "wait"})
+	_clear(host)
+	host.refresh()
+	await _wait()
+	await _shot("news")
+	await _press(host, "polygraph", "Test them")
+	_clear(host)
+	await _wait()
+	_check(inv.phase == "talk" and inv.testing != "", "the test is an interview")
+	var tested: String = inv.testing
+	host.send({"type": "end_talk", "person": tested, "witness": false})
+	host.send({"type": "finish_talks"})
+	_clear(host)
+	host.refresh()
+	await _wait()
+	_check("poly_" + tested in inv.case_file, "and its chart is filed")
+
+	# A lineup shown to the woman across the road.
+	host.send({"type": "go", "plan": {"cruz": "pruitt"}})
+	_clear(host)
+	await _wait()
+	_check(inv.talks.size() == 2, "both of them go")
+	host.send({"type": "talk", "by": "cruz", "verb": "ask", "card": "lineup_denny"})
+	await _wait()
+	_check("s_pruitt_pick" in inv.case_file, "she picks him out")
+	await _shot("talk_lineup")
+	host.send({"type": "end_talk", "person": "pruitt", "witness": false})
+	host.send({"type": "finish_talks"})
+	_clear(host)
+	host.refresh()
+	await _wait()
+	await _press(host, "showup", "Pruitt")
+	await _press(host, "showup", "Denny", false, true)
+	await _shot("showup_ready")
+	var block: int = inv.block
+	await _press(host, "showup", "Line them up", false)
+	_clear(host)
+	await _wait()
+	_check(inv.block == block + 1, "a lineup takes the half day")
+	host.open_file()
+	await _wait()
+	host.close_sheet()
+	host.file_at("lineup_denny")
+	await _wait()
+	await _shot("lineup_card")
+	host.close_sheet()
+
+	# A trip to the rink, where there's more than one of them to see.
+	host.view["open"] = ""
+	host.refresh()
+	await _wait()
+	await _press(host, "go", "Go")
+	await _shot("arrive_or_talk")
+	print("%d problems" % _failed)
+	quit(1 if _failed > 0 else 0)
+
+
+## Past any comic pages.
+func _clear(host: Control) -> void:
+	host._queue = []
+	host.close_note()
+	host.refresh()
+
+
+func _tiles(hub: Control) -> Array:
+	var names: Array = hub.ACTIONS.map(func(action: Array) -> String: return action[1])
+	return hub.find_children("*", "Button", true, false).filter(func(node: Node) -> bool: return (node as Button).accessibility_name in names)
+
+
+## Opens a sheet and presses the first button on it that reads this way.
+func _press(host: Control, sheet: String, text: String, fresh := true, last := false) -> void:
+	var hub: Control = host.screen
+	if fresh:
+		hub._open(sheet)
+		await _wait()
+	var found: Array = hub.find_children("*", "Button", true, false).filter(func(node: Node) -> bool: return (node as Button).text.to_lower().contains(text.to_lower()))
+	_check(not found.is_empty(), "%s has \"%s\"" % [sheet, text])
+	if not found.is_empty():
+		found[-1 if last else 0].pressed.emit()
+		await _wait()
+
+
+func _inside(hub: Control, id: String) -> void:
+	var stage := Rect2(Vector2.ZERO, Look.STAGE).grow(2)
+	for button: Button in hub.find_children("*", "Button", true, false):
+		var up: Node = button
+		while up != null and up is not ScrollContainer:
+			up = up.get_parent()
+		if up == null and button.is_visible_in_tree() and not stage.encloses(button.get_global_rect()):
+			_check(false, "a button is off the stage in %s: %s" % [id, button.text])
+
+
+func _shot(name_: String) -> void:
+	if _shots == "":
+		return
+	await create_timer(0.3).timeout
+	root.get_texture().get_image().save_png("%s/%s.png" % [_shots, name_])
+
+
+func _wait() -> void:
+	for i in 4:
+		await process_frame
+
+
+func _check(good: bool, what: String) -> void:
+	print("%s %s" % ["ok  " if good else "FAIL", what])
+	_failed += 0 if good else 1

@@ -354,6 +354,77 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 		"small":
 			stroke.call([[4, 8], [4, 19], [16, 19], [16, 8], [4, 8]])
 			stroke.call([[16, 10], [21, 10], [21, 16], [16, 16]])
+		"car":
+			stroke.call([[2, 17], [2, 12], [5, 11], [8, 6], [16, 6], [19, 11], [22, 12], [22, 17], [2, 17]])
+			on.draw_circle(Vector2(7, 18) * k, 2.6 * k, color)
+			on.draw_circle(Vector2(17, 18) * k, 2.6 * k, color)
+		"cuffs":
+			on.draw_arc(Vector2(7, 15) * k, 5 * k, 0, TAU, 24, color, 2.4 * k, true)
+			on.draw_arc(Vector2(17, 9) * k, 5 * k, 0, TAU, 24, color, 2.4 * k, true)
+			stroke.call([[10, 12.5], [14, 11.5]])
+		"search":
+			on.draw_arc(Vector2(10, 10) * k, 6.5 * k, 0, TAU, 28, color, 2.6 * k, true)
+			stroke.call([[15, 15], [21, 21]])
+		"showup":
+			for x: float in [5.0, 12.0, 19.0]:
+				on.draw_circle(Vector2(x, 9) * k, 2.6 * k, color)
+				stroke.call([[x - 2.5, 21], [x - 2.5, 14], [x + 2.5, 14], [x + 2.5, 21]])
+		"polygraph":
+			stroke.call([[1, 12], [5, 12], [7, 4], [10, 20], [13, 8], [15, 16], [17, 12], [23, 12]])
+		"lineup":
+			for x: float in [2.0, 9.0, 16.0]:
+				for y: float in [4.0, 13.0]:
+					stroke.call([[x, y], [x + 5, y], [x + 5, y + 7], [x, y + 7], [x, y]])
+		"phone":
+			stroke.call([[3, 9], [6, 5], [18, 5], [21, 9], [18, 11], [16, 8], [8, 8], [6, 11], [3, 9]])
+			stroke.call([[8, 11], [4, 20], [20, 20], [16, 11]])
+			on.draw_circle(Vector2(12, 15.5) * k, 2.4 * k, color)
+		"hat":
+			stroke.call([[2, 16], [22, 16]])
+			stroke.call([[6, 16], [7, 6], [10, 8], [14, 8], [17, 6], [18, 16]])
+			stroke.call([[6.5, 13], [17.5, 13]])
+		"radio":
+			stroke.call([[12, 10], [8, 22]])
+			stroke.call([[12, 10], [16, 22]])
+			on.draw_circle(Vector2(12, 9) * k, 2.2 * k, color)
+			for r: float in [5.5, 9.0]:
+				on.draw_arc(Vector2(12, 9) * k, r * k, -0.7, 0.7, 10, color, 2.0 * k, true)
+				on.draw_arc(Vector2(12, 9) * k, r * k, PI - 0.7, PI + 0.7, 10, color, 2.0 * k, true)
+		"paper":
+			stroke.call([[3, 4], [21, 4], [21, 20], [3, 20], [3, 4]])
+			stroke.call([[6, 8], [18, 8]])
+			stroke.call([[6, 12], [11, 12]])
+			stroke.call([[14, 12], [18, 12], [18, 16], [14, 16], [14, 12]])
+			stroke.call([[6, 16], [11, 16]])
+		"drawer":
+			stroke.call([[4, 2], [20, 2], [20, 22], [4, 22], [4, 2]])
+			stroke.call([[4, 12], [20, 12]])
+			stroke.call([[9, 7], [15, 7]])
+			stroke.call([[9, 17], [15, 17]])
+		"box":
+			stroke.call([[2, 8], [22, 8], [22, 4], [2, 4], [2, 8]])
+			stroke.call([[4, 8], [4, 21], [20, 21], [20, 8]])
+			stroke.call([[9, 12], [15, 12]])
+		"seal":
+			stroke.call([[4, 2], [18, 2], [18, 11]])
+			stroke.call([[4, 2], [4, 22], [11, 22]])
+			stroke.call([[7, 7], [15, 7]])
+			stroke.call([[7, 11], [13, 11]])
+			on.draw_circle(Vector2(17, 16) * k, 3.6 * k, color)
+			stroke.call([[15, 18], [14, 23]])
+			stroke.call([[19, 18], [20, 23]])
+		"flask":
+			stroke.call([[9, 2], [15, 2]])
+			stroke.call([[10, 2], [10, 9], [3, 21], [21, 21], [14, 9], [14, 2]])
+			stroke.call([[7, 15], [17, 15]])
+		"form":
+			stroke.call([[5, 12], [5, 2], [19, 2], [19, 12]])
+			stroke.call([[2, 12], [22, 12], [22, 19], [2, 19], [2, 12]])
+			for x: float in [6.0, 10.0, 14.0, 18.0]:
+				on.draw_circle(Vector2(x, 15.5) * k, 1.2 * k, color)
+		"envelope":
+			stroke.call([[2, 5], [22, 5], [22, 19], [2, 19], [2, 5]])
+			stroke.call([[2, 6], [12, 14], [22, 6]])
 		"star":
 			var points := PackedVector2Array()
 			for i in 10:

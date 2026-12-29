@@ -1,5 +1,7 @@
 {
  "case": {
+  "polygraph": {"dutton": {"refuses": null, "text": "No deception about the robbery. Deception indicated on where he was on Wednesday night."}, "skip": {"text": "Deception indicated on the drawer, and on the gun."}},
+  "lineup_refusals": {"dutton": null, "skip": "\"I've stood in a row. Never again.\""},
   "cards": {
    "s_skip_closet": {"kind": "statement", "by": "skip", "title": "How Skip tells it", "text": "Guy in a mask, a gun, some money. And he puts her in with the mops and walks."},
    "s_skip_told": {"kind": "statement", "by": "skip", "title": "Tina told him, he says", "text": "Tina told me about the closet."},
