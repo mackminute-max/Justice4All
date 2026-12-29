@@ -43,7 +43,7 @@ func _tabs() -> void:
 		tabs.add_child(Look.button(_end_name("subject", i).get_slice(" ", 1) if inv.boards.size() > 2 else _end_name("subject", i), func() -> void:
 			host.view["board"] = i
 			host.file_at(_chosen), Look.TEAL if i == _index else Look.PAPER, 16 / Look.text_scale))
-	if inv.boards.size() < 4 and inv.phase == "desk":
+	if inv.boards.size() < 4 and inv.phase in ["desk", "warrant"]:
 		tabs.add_child(Look.button("New board", func() -> void:
 			host.view["board"] = inv.boards.size()
 			host.file_send({"type": "board_new"}, _chosen), Look.PAPER, 16 / Look.text_scale))
@@ -67,7 +67,15 @@ func _board() -> void:
 	add_child(Look.place(_cork, 0, 6, AREA.x, AREA.y - 6))
 	var picture := Look.texture("res://art/interface/corkboard.png")
 	if picture != null:
-		_cork.add_child(Look.picture(picture, "", _cork.size))
+		# The wooden frame keeps its width, and only the cork stretches.
+		var frame := NinePatchRect.new()
+		frame.texture = picture
+		frame.patch_margin_left = 24
+		frame.patch_margin_right = 24
+		frame.patch_margin_top = 24
+		frame.patch_margin_bottom = 24
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_cork.add_child(Look.place(frame, 0, 0, _cork.size.x, _cork.size.y))
 	var strings := Control.new()
 	strings.size = _cork.size
 	strings.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -80,7 +88,7 @@ func _board() -> void:
 			if not _nodes.has(id):
 				_add(id, _card(id))
 	if board["pins"].is_empty():
-		var hint := "Open something on the right and pin it here. Then say how it connects." if inv.phase == "desk" else "The board is back at the District. You can start on it once the scene is released."
+		var hint := "Open something on the right and pin it here. Then say how it connects." if inv.phase in ["desk", "warrant"] else "The board is back at the District. You can start on it once the scene is released."
 		_cork.add_child(Look.place(Look.box(Look.wrapped(hint, 14), Look.PAPER, 12, 4), 146, 300, 300, 80))
 	await get_tree().process_frame
 	if is_inside_tree():
@@ -88,7 +96,21 @@ func _board() -> void:
 
 
 func _add(id: String, content: Control) -> void:
-	var node := Look.box(content, Look.PAPER, 6, 3, 4 if id == _chosen or id == "subject" and _chosen == inv.boards[_index]["subject"] else 2)
+	var chosen: bool = id == _chosen or id == "subject" and _chosen == inv.boards[_index]["subject"]
+	var node := Look.sheet_of(content, "res://art/interface/index-card.png", 9, 16)
+	if chosen:
+		var ring := Panel.new()
+		var line := StyleBoxFlat.new()
+		line.draw_center = false
+		line.border_color = Look.HOVER
+		line.set_border_width_all(4)
+		ring.add_theme_stylebox_override("panel", line)
+		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		node.add_child(ring)
+	var pin := Look.texture("res://art/interface/pushpin.png")
+	if pin != null:
+		# The pin is drawn over the card, which lays out only its words.
+		node.draw.connect(func() -> void: node.draw_texture_rect(pin, Rect2(node.size.x / 2 - 9, -8, 18, 24), false))
 	node.custom_minimum_size.x = CARD
 	node.mouse_filter = Control.MOUSE_FILTER_STOP
 	node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -109,7 +131,7 @@ func _subject(id: String) -> Control:
 func _card(id: String) -> Control:
 	var line := Look.row([], 5)
 	if inv.number(id) > 0:
-		line.add_child(Look.marker(inv.number(id), 20))
+		line.add_child(Look.tag(inv, id, 20))
 	line.add_child(Look.fitted(host.title_of(id), 12 / Look.text_scale, Vector2(108 if inv.number(id) > 0 else 134, 28)))
 	var parts := Look.column([line], 3)
 	for entry: Dictionary in inv.boards[_index]["pins"]:

@@ -2,6 +2,7 @@ extends SceneTree
 ## Uses the mouse, the keyboard and a finger in an interview.
 ## godot --headless --path . --script res://tests/case_input.gd
 
+const Slots := preload("res://src/io/slots.gd")
 const Look := preload("res://ui/look/look.gd")
 
 var _main: Control
@@ -70,7 +71,7 @@ func _run() -> void:
 	host.screen._build()
 	await _wait()
 	_check(not is_instance_valid(host.screen._popup), "nothing about the subject shows by itself")
-	var cards: Array = host.screen.find_children("*", "Button", true, false).filter(func(node: Node) -> bool: return node.get_global_rect().has_point(Vector2(1090, node.get_global_rect().get_center().y)) and node.get_global_rect().position.y > 330)
+	var cards: Array = host.screen.find_children("*", "Button", true, false).filter(func(node: Node) -> bool: return node.get_global_rect().has_point(Vector2(1090, node.get_global_rect().get_center().y)) and node.get_global_rect().position.y > 374)
 	_move(cards[0].get_global_rect().get_center())
 	await _wait()
 	_check(is_instance_valid(host.screen._popup), "pointing at a subject says what it is")
@@ -86,8 +87,16 @@ func _run() -> void:
 	_key(KEY_SPACE)
 	await _wait()
 	_check(host.sheet == null, "nothing opens behind the menu")
-	host._pause._save()
-	_check(host._pause._word == "Saved.", "the game can be saved from the menu")
+	Slots.delete_all()
+	host.save()
+	host._pause._save(0)
+	_check(host._pause._word == "Saved in slot 1.", "the game can be saved from the menu")
+	_check(Slots.read(0)["kind"] == "case", "into a slot of its own")
+	host._pause._save(0)
+	_check(not host._pause._ask.is_empty(), "and a full slot is only replaced after asking")
+	host._pause._ask = {}
+	Slots.delete_all()
+	_check(not Slots.any(), "and every save can be deleted")
 	host._pause._size(2)
 	await _wait()
 	_check(Look.text_scale == Look.SIZES[2], "and the text made larger")

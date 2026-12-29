@@ -53,13 +53,22 @@ func _behind(area: String) -> Control:
 # --- The roles ---
 
 
+## Somebody who is in a cell, or who has said all they're going to, isn't there to open the door.
+func _arrival() -> String:
+	var words: String = inv.scene()["arrival"] if inv.present() == inv.scene()["people"] else inv.scene().get("arrival_empty", "Nobody's home. The landlord has a key.")
+	for search: Dictionary in inv.court["searches"]:
+		if search["place"] == inv.site and not search["wants"].is_empty():
+			words += "\n\nThe warrant covers: %s." % ", ".join(search["wants"].map(func(thing: String) -> String: return str(inv.data["wants"][thing]["name"]).to_lower()))
+	return words
+
+
 ## One of them searches and the other talks, so choosing for one chooses for both.
 func _choose_roles() -> void:
 	add_child(_behind("floor" if inv.scene()["areas"].has("floor") else inv.scene()["areas"].keys()[0]))
 	add_child(Look.title_card("The %s" % _place_name(), "Robbery Division", host.when()))
 	var squad: Array = inv.setup["detectives"]
 	host.signs(self, "Go in" if _roles.size() == 2 else "", func() -> void: host.send({"type": "roles", "roles": _roles.duplicate()}), "next")
-	var page := Look.column([Look.wrapped(inv.scene()["arrival"], 17), Look.line(),
+	var page := Look.column([Look.wrapped(_arrival(), 17), Look.line(),
 		Look.wrapped("There's nobody here to talk to. You both have the %s to go over the place." % _half() if inv.alone() else "You have the %s. One of you goes over the place, and the other talks to the people in it." % _half(), 15)], 10)
 	for by: String in squad:
 		var other: String = squad[1 - squad.find(by)]
@@ -82,7 +91,7 @@ func _choose_roles() -> void:
 func _map() -> void:
 	add_child(_behind("lot" if inv.scene()["areas"].has("lot") else inv.scene()["areas"].keys()[0]))
 	add_child(Look.title_card("The %s" % _place_name(), "Working the Scene", host.when()))
-	_partners(host.signs(self, _done(), _leave, "done"))
+	_partners(_radio(host.signs(self, _done(), _leave, "done")))
 	add_child(Look.place(FloorPlan.new(inv, view.get("last_area", ""), _enter), 284, 86))
 	_time_left()
 	var list := Look.column([], 7)
@@ -159,7 +168,7 @@ func _room() -> void:
 
 ## A line on the clipboard: the marker, the name, and a check once it has been examined.
 func _line(id: String, action: Callable) -> Button:
-	var words := Look.row([Look.marker(inv.number(id), 24)] if inv.marked.has(id) else [], 8)
+	var words := Look.row([Look.tag(inv, id, 24)] if inv.marked.has(id) else [], 8)
 	words.add_child(Look.wrapped(host.title_of(id), 13.5))
 	if id in inv.looked:
 		words.add_child(Look.symbol("check", 16))
@@ -179,11 +188,16 @@ func _close_up() -> void:
 	var box: Array = inv.data["items"][_item]["box"]
 	var head := Look.row([Look.wrapped(str(host.title_of(_item)).to_upper(), 30, Look.TITLE)], 8)
 	if on:
-		head.add_child(Look.marker(inv.number(_item), 32))
+		head.add_child(Look.tag(inv, _item, 32))
 	var back := func() -> void:
 		_item = ""
 		_build()
 	var body := Look.column([head], 12)
+	if inv.outside(_item):
+		var off := Look.row([Look.symbol("no", 16), Look.wrapped("Not on the warrant.", 13.5), Look.button("?", host.explain.bind("plain view"), Look.PAPER, 11 / Look.text_scale, Look.TYPED)], 7)
+		off.get_child(1).size_flags_horizontal = Control.SIZE_FILL
+		off.get_child(1).autowrap_mode = TextServer.AUTOWRAP_OFF
+		body.add_child(off)
 	if seen:
 		body.add_child(RoomView.photo(inv, _item, host.title_of(_item), Vector2(372, 190)))
 		body.add_child(Look.wrapped(inv.card(_item)["text"], 17))
@@ -218,12 +232,12 @@ func _close_up() -> void:
 func _choose_person() -> void:
 	add_child(_behind("snackbar" if inv.scene()["areas"].has("snackbar") else inv.scene()["areas"].keys()[0]))
 	add_child(Look.title_card("The %s" % _place_name(), "Canvassing Witnesses", host.when()))
-	_partners(host.signs(self, _done(), _leave, "done"))
+	_partners(_radio(host.signs(self, _done(), _leave, "done")))
 	var over := func(id: String) -> bool: return id in inv.closed or inv.people.has(id) and inv.people[id]["lawyer"] or not inv.people.has(id) and inv.interviews_left() <= 0
-	var left: bool = inv.scene()["people"].any(func(id: String) -> bool: return not over.call(id))
+	var left: bool = inv.present().any(func(id: String) -> bool: return not over.call(id))
 	add_child(Look.place(Look.box(Look.wrapped("WHO DOES %s TALK TO?" % host.first_name(view["who"]).to_upper() if left else "THERE'S NOBODY LEFT TO TALK TO", 24 / Look.text_scale, Look.TITLE), Look.PAPER, 12), 284, 92, 482, 48))
 	var index := 0
-	for id: String in inv.scene()["people"]:
+	for id: String in inv.present():
 		var words := Look.column([Look.wrapped(host.title_of(id).to_upper(), 24, Look.TITLE), Look.wrapped(inv.card(id)["text"], 14), Look.wrapped("" if not over.call(id) else "You've finished with them for now." if inv.people.has(id) else "They can be found later.", 13)], 5)
 		var card := Look.card(Look.row([Look.portrait(id, inv.expression(id), host.title_of(id), Vector2(108, 146)), words], 12), func() -> void:
 			view["topic"] = ""
@@ -254,13 +268,13 @@ func _release() -> void:
 		flags.add_theme_constant_override("v_separation", 6)
 		for id: String in inv.marked:
 			if inv.data["items"][id]["area"] == area:
-				flags.add_child(Look.row([Look.marker(inv.number(id), 24), Look.label(host.title_of(id), 14)], 7))
+				flags.add_child(Look.row([Look.tag(inv, id, 24), Look.label(host.title_of(id), 14)], 7))
 		if flags.get_child_count() == 0:
 			page.add_child(Look.wrapped("Nobody has been in here." if area not in inv.inventoried else "Nothing has a marker.", 14))
 		else:
 			page.add_child(flags)
 		page.add_child(Look.line())
-	for person: String in inv.scene()["people"]:
+	for person: String in inv.present():
 		if not inv.people.has(person):
 			page.add_child(Look.wrapped("Nobody has talked to %s." % host.title_of(person), 14))
 		elif person in inv.talks.values() and person not in inv.closed:

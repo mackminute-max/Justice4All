@@ -28,7 +28,7 @@ var minds: Jury
 var pre: Pretrial
 var selection: Selection  # null until ten people are called in
 
-var stage := "handoff"  # handoff, charge, office, hearing, plea, selection, openings, state, stand, cross, repair, recess, chambers, their_opening, direct, theirs, rebuttal, closing, closings, deliberation, verdict, split, over
+var stage := "charge"  # charge, handoff, office, hearing, plea, selection, openings, state, stand, cross, repair, recess, chambers, their_opening, direct, theirs, rebuttal, closing, closings, deliberation, verdict, split, over
 var charge := ""
 var filed := ""  # the charge at the start, in case the judge lowers it
 var case_file: Array[String] = []
@@ -111,7 +111,8 @@ func _init(investigation: Investigation) -> void:
 	for id: String in court["claims"]:
 		data["cards"][id] = {"kind": "claim", "title": court["claims"][id]["title"], "text": court["claims"][id]["text"]}
 	# Clutter from the scene that nobody has written courtroom questions for stays in the box.
-	case_file = inv.case_file.filter(func(id: String) -> bool: return not is_item(id) or court["talk"]["things"].has(id))
+	# A lineup card, a polygraph chart and an informant's word stay with the police. What a witness said about them doesn't.
+	case_file = inv.case_file.filter(func(id: String) -> bool: return not inv.data["cards"].get(id, {}).get("no_court", false) and (not is_item(id) or court["talk"]["things"].has(id)))
 	minds = Jury.new(self)
 	attention = rules["attention"]
 	attention_before = attention
@@ -646,6 +647,19 @@ func rule_on_consent(finds: Array, holds: bool) -> void:
 	_link(false, "The search was thrown out. The person who agreed to it had just been threatened.")
 
 
+## What was taken without being on the warrant. A search that has already been thrown out takes everything with it.
+func rule_on_plain_view(finds: Array, stays: Array) -> void:
+	var out: Array = finds.filter(func(id: String) -> bool: return id not in stays)
+	for id: String in out:
+		if not kept_out.has(id):
+			kept_out[id] = "It wasn't on the warrant, and it wasn't in plain view."
+	if out.is_empty():
+		if finds.any(func(id: String) -> bool: return not kept_out.has(id)):
+			_link(true, "Something the detectives took wasn't on the warrant. It was in plain view, and the judge let the jury hear about it.")
+	else:
+		_link(false, "The judge kept out something the detectives took. It wasn't on the warrant, and it wasn't in plain view.")
+
+
 ## Somebody picked a face they already knew.
 func rule_on_photographs(id: String, holds: bool) -> void:
 	if holds:
@@ -688,10 +702,10 @@ func warrant_strength(place: String) -> int:
 	return total
 
 
-## The most serious charge the file supports, a place in the story for everything worth showing, three witnesses, and two subjects ready for each.
+## The most serious charge the file supports if none has been filed, a place in the story for everything worth showing, three witnesses, and two subjects ready for each.
 func _lay_out() -> void:
-	charge = "theft"
-	for id: String in ["robbery", "armed"]:
+	charge = filed if filed != "" else "theft"
+	for id: String in ["robbery", "armed"] if filed == "" else []:
 		if rules["charges"][id]["parts"].all(func(part: String) -> bool: return part == "identity" or court["parts_of_charge"][part].any(func(c: String) -> bool: return c in case_file and not kept_out.has(c))):
 			charge = id
 	filed = charge
@@ -762,10 +776,13 @@ func seat_jury(pick := false) -> void:
 
 ## Straight into court, without the pretrial stages.
 func _begin(two: Array, choose: bool) -> String:
-	if stage != "handoff":
+	if stage not in ["charge", "handoff"]:
 		return "the trial has begun"
+	var was := stage
+	stage = "handoff"
 	var error: String = pre.apply({"type": "team", "team": two})
 	if error != "":
+		stage = was
 		return error
 	catch_up()
 	pre.skip()
@@ -1971,7 +1988,7 @@ func record() -> Dictionary:
 			people[id] = "defendant" if id == defendant else "testified" if id in called or witnesses_of_theirs().has(id) else "in the file"
 	return {"case": inv.setup["case"], "number": data["number"], "defendant": defendant, "filed": filed, "charge": charge, "outcome": outcome, "conviction": convicted(), "split": split, "deal": pre.deal.duplicate(), "prepared": pre.spent.duplicate(true),
 		"sentence": pre.deal["sentence"] if outcome == "plea" else sentence() if outcome in ["guilty", "lesser"] else "",
-		"arrested": inv.ending["block"], "shifts": int(inv.ending["block"]) + 1, "detectives": inv.setup["detectives"].duplicate(), "people": people, "jury": jury.map(func(info: Dictionary) -> String: return info["id"]),
+		"arrested": inv.ending["when"], "handed_over": inv.ending["handed_over"], "shifts": int(inv.ending["handed_over"]), "of": inv.until, "detectives": inv.setup["detectives"].duplicate(), "people": people, "jury": jury.map(func(info: Dictionary) -> String: return info["id"]),
 		"team": team.duplicate(), "called": called.duplicate(), "kept_out": kept_out.keys(), "suppressed": suppressed(), "votes": votes.get("last", {}).duplicate(), "links": links.duplicate(true),
 		"lab_helped": minds.facts(true).values().any(func(fact: Dictionary) -> bool: return fact["cards"].any(is_item)) and outcome in ["guilty", "lesser"]}
 

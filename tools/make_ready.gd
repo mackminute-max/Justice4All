@@ -20,7 +20,7 @@ const WANTED := [
 	{"who": "denny", "style": "mark_nothing", "needs": "", "version": "b"},
 ]
 const KEPT := ["phase", "block", "case_file", "places", "inventoried", "looked", "marked", "released", "site", "finished", "cleaned", "consents", "press", "lab", "reports", "results", "lifts",
-	"cards", "matches", "requests", "requested", "requests_left", "favors", "people", "stances", "boards", "warned", "submitted", "court", "ending", "first_words", "told", "replaced"]
+	"cards", "matches", "requests", "requested", "requests_left", "favors", "people", "stances", "boards", "warned", "submitted", "court", "ending", "arrest", "until", "warrants", "refusals", "first_words", "told", "replaced"]
 
 
 func _initialize() -> void:
@@ -36,7 +36,7 @@ func _initialize() -> void:
 				for key: String in KEPT:
 					found["filed"][key] = game.get(key)
 				break
-		print("%s, %s%s: %s" % [want["who"], want["style"], ", b" if want.has("version") else "", "nothing fits" if found.is_empty() else "seed %d, %d in the file, %s" % [found["setup"]["seed"], found["filed"]["case_file"].size(), found["filed"]["submitted"][-1]["strength"]]])
+		print("%s, %s%s: %s" % [want["who"], want["style"], ", b" if want.has("version") else "", "nothing fits" if found.is_empty() else "seed %d, %d in the file, %s" % [found["setup"]["seed"], found["filed"]["case_file"].size(), found["filed"]["arrest"]["strength"]]])
 		if found.is_empty():
 			quit(1)
 			return

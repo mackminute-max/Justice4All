@@ -60,9 +60,9 @@ static func request(game: RefCounted, item: String, tests: Array) -> String:
 	for wanted: Dictionary in tests:
 		var section := section_of(game, wanted["test"])
 		var due: int = maxi(free, game.block) + int(section["wait"]) + waiting_in(game, section["id"]) / int(section["load"])
-		# The last evening is only for filing. Whatever isn't back by then comes too late, unless a favor moves it up.
-		free = due if due < game.rules["blocks"] else game.NEVER
-		game.lab.append({"item": item, "test": wanted["test"], "with": wanted.get("with", ""), "due": free})
+		# Whatever isn't back by the last evening comes too late, unless a favor moves it up or an arrest gives the lab more time.
+		free = due
+		game.lab.append({"item": item, "test": wanted["test"], "with": wanted.get("with", ""), "due": free, "late": game.too_late(due)})
 	return ""
 
 
@@ -95,7 +95,7 @@ static func finding(game: RefCounted, item: String, test: String, with: String) 
 static func deliver(game: RefCounted) -> void:
 	var back := {}
 	for entry: Dictionary in game.lab.duplicate():
-		if entry["due"] > game.block:
+		if entry["due"] > game.block or entry.get("late", false):
 			continue
 		game.lab.erase(entry)
 		var item: String = entry["item"]

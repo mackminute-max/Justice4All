@@ -29,7 +29,8 @@ func _build() -> void:
 	view["read"][_person] = true
 	add_child(_place())
 	add_child(Look.title_card(_where(), "On the telephone" if inv.phoning else "Interrogation" if inv.custody else "Canvassing Witnesses" if inv.phase == "scene" else "Interview", host.when()))
-	_partners(host.signs(self, "End interview", _finish, "done"))
+	_partners(_radio(host.signs(self, "End interview", _finish, "done")))
+	_the_place()
 	_readings()
 	_speaker("telephone" if inv.phoning else _person, "calm" if inv.phoning else inv.expression(_person), host.title_of(_person))
 	var heard := _exchange()
@@ -48,11 +49,34 @@ func _place() -> Control:
 	if inv.phoning:
 		return Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 else "night"), "")
 	var at: Array = inv.data["sits"][_person]
+	if inv.setup.get("version", "") == "b" and Look.texture("res://art/rooms/%s-scene-b.png" % at[0]) != null and str(at[0]).begins_with("lanier"):
+		return Look.backdrop("res://art/rooms/%s-scene-b.png" % at[0], "")
 	return Look.backdrop("res://art/rooms/%s.png" % at[0], "")
 
 
 func _where() -> String:
 	return "The District" if inv.phoning else "Interview room" if inv.custody else str(inv.data["people"][_person]["place"])
+
+
+## What the answer about looking around has opened: a search with permission, or somebody at the door while the other goes for a warrant.
+func _the_place() -> void:
+	for place: String in inv.data["sites"]:
+		var name_: String = inv.data["places"][place]["name"]
+		var text := ""
+		var ask := Callable()
+		if inv.can_search_now(place):
+			text = "Search it now"
+			ask = func() -> void: host.note("Search %s?" % name_, "They've said you may. It ends the interview, and there's time for it this %s." % ("morning" if inv.block % 2 == 0 else "afternoon"), [{"text": "Search it", "call": func() -> void: host.send({"type": "consent_search", "place": place})}])
+		elif inv.can_secure(place):
+			text = "Get a warrant"
+			ask = func() -> void: host.note("Hold %s?" % name_, "One of you stays and makes sure nothing is moved. The other takes an affidavit to the judge, who answers right away.", [{"text": "Hold it", "call": func() -> void: host.send({"type": "secure", "place": place})}])
+		if text != "":
+			var go := Look.button("", ask, Look.CORAL, 21)
+			var inside := Look.row([Look.symbol("search" if inv.can_search_now(place) else "seal", 24), Look.label(text.to_upper(), 21, Look.TITLE)], 8)
+			go.add_child(Look.place(inside, 12, 9))
+			go.accessibility_name = text
+			add_child(Look.place(go, 290, 16, inside.get_combined_minimum_size().x + 26, 46))
+			return
 
 
 # --- What the detectives see ---
@@ -144,7 +168,7 @@ func _about(id: String) -> void:
 	var words := "\"%s\"" % info["text"] if info["kind"] == "statement" else str(inv.text_of(id))
 	var head := Look.row([Look.wrapped(info["title"].to_upper(), 21 / Look.text_scale, Look.TITLE)], 8)
 	if inv.number(id) > 0:
-		head.add_child(Look.marker(inv.number(id), 24))
+		head.add_child(Look.tag(inv, id, 24))
 	_popup = Look.box(Look.column([head, Look.fitted(words, 13.5, Vector2(306, 86))], 3), Look.PAPER, 12)
 	_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(Look.place(_popup, 930, 80, 334, 142))
@@ -180,7 +204,7 @@ func _subjects() -> void:
 		for id: String in ids:
 			var words := Look.row([], 8)
 			if inv.number(id) > 0:
-				words.add_child(Look.marker(inv.number(id), 24))
+				words.add_child(Look.tag(inv, id, 24))
 			words.add_child(Look.wrapped(inv.card(id)["title"], 13.5))
 			if id in flagged:
 				words.add_child(Look.symbol("star", 16))

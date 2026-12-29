@@ -47,10 +47,10 @@ func pick(list_: Array) -> Variant:
 func next() -> Dictionary:
 	match trial.stage:
 		"handoff":
-			var four: Array = trial.rules["prosecutors"].keys()
-			var first: String = four.pop_at(dice.below(4))
-			return {"type": "team" if full else "begin", "team": [first, pick(four)]}
+			return {"type": "team", "team": _two()}
 		"charge":
+			if not full:
+				return {"type": "begin", "team": _two()}
 			var can: Array = trial.rules["charges"].keys().filter(trial.pre.can_file)
 			return {"type": "charge", "charge": pick(can) if skill == "random" else can[0]}
 		"office": return _office()
@@ -71,6 +71,12 @@ func next() -> Dictionary:
 		"closings": return {"type": "closings_done"}
 		"deliberation": return {"type": "verdict"}
 	return {"type": "finish"}
+
+
+func _two() -> Array:
+	var four: Array = trial.rules["prosecutors"].keys()
+	var first: String = four.pop_at(dice.below(4))
+	return [first, pick(four)]
 
 
 ## "good" asks whoever sounds hardest to convince, and sends home the ones who would never fill a gap.

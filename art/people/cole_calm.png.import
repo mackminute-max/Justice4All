@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/cole_calm.png-73d7342e60c5588dffcf19be9c68525
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.9
+compress/lossy_quality=0.75
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

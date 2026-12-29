@@ -40,7 +40,7 @@ func _init(inv: RefCounted, here: String, pick: Callable) -> void:
 			flags.add_theme_constant_override("v_separation", 3)
 			var side := 22.0 if here_.size() <= (6 if narrow else 14) else 17.0
 			for id: String in here_:
-				flags.add_child(Look.marker(inv.number(id), side))
+				flags.add_child(Look.tag(inv, id, side))
 			inside.add_child(flags)
 		add_child(Look.place(inside, where.position.x + 6, where.position.y + 7, where.size.x - 12))
 	var walls := Control.new()

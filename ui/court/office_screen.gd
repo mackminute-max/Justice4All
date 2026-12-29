@@ -1,5 +1,5 @@
 extends Control
-## Who tries the case. A case can come with its two prosecutors, and then the choice is which of them asks the questions.
+## Who tries the case, once the charge is filed. A case can come with its two prosecutors, and then the choice is which of them asks the questions.
 
 const Look := preload("res://ui/look/look.gd")
 
@@ -30,17 +30,18 @@ func _build() -> void:
 	host.signs(self, "Take the case" if _team.size() == 2 else "", func() -> void: host.send({"type": "team", "team": _team}), "next")
 	var brief := Look.column([
 		Look.wrapped(("The State v. %s" % trial.title_of(trial.defendant)).to_upper(), 32, Look.TITLE),
+		Look.wrapped("Charged with %s." % str(trial.rules["charges"][trial.filed]["name"]).to_lower(), 15),
 		Look.wrapped(trial.card(trial.defendant)["text"], 15),
 		Look.line(), Look.title("From the detectives", 22),
 	], 8)
 	brief.add_child(Look.wrapped("%s made the arrest. The file has %s in it." % [" and ".join(trial.inv.setup["detectives"].map(trial.title_of)), _contents()], 15))
 	brief.add_child(Look.line())
 	brief.add_child(Look.title("What happens now", 22))
-	brief.add_child(Look.wrapped(("%s will try this. One of them asks the questions, and the other watches the jury. You decide" % " and ".join(_who().map(trial.title_of)) if _who().size() == 2 else "Two of you will try this. The first usually asks the questions, and the second watches the jury. You decide") + " what to charge, build the State's story, and get ready. Then it goes to six people.", 15))
+	brief.add_child(Look.wrapped(("%s will try this. One of them asks the questions, and the other watches the jury. You decide" % " and ".join(_who().map(trial.title_of)) if _who().size() == 2 else "Two of you will try this. The first usually asks the questions, and the second watches the jury. You decide") + " how to build the State's story and get ready. Then it goes to six people.", 15))
 	if host.number != host.MINE:
 		# The finished files are for trying the courtroom out, so there's a way past all this.
 		brief.add_child(Look.line())
-		brief.add_child(Look.wrapped("In a hurry? Choose %s, and the office can file the charge, lay out the story and prepare the witnesses for you." % ("who asks" if _who().size() == 2 else "two prosecutors"), 14))
+		brief.add_child(Look.wrapped("In a hurry? Choose %s, and the office can lay out the story and prepare the witnesses for you." % ("who asks" if _who().size() == 2 else "two prosecutors"), 14))
 		if _team.size() == 2:
 			var skip := Look.button("Straight to court", func() -> void: host.send({"type": "begin", "team": _team, "choose": true}), Look.PAPER, 20)
 			skip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN

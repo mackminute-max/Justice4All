@@ -1,17 +1,21 @@
 extends "res://ui/case/case_screen.gd"
-## The District, where the case is worked between trips. The things in the room are the menu, and the clipboard lists them too.
+## The District desk, where the case is worked between trips. Every station action is a button with a picture on it,
+## and every one of them can always be pressed. Asking for something that isn't there gets a plain no.
 
-const SPOTS := [
-	["go", "Go and see somebody", Rect2(342, 178, 134, 268)], ["bring", "Bring somebody in", Rect2(490, 125, 238, 330)], ["records", "Records", Rect2(732, 174, 112, 300)],
-	["call", "Make a call", Rect2(854, 196, 264, 176)], ["lab", "Forensics", Rect2(1128, 154, 146, 360)], ["affidavit", "Type an affidavit", Rect2(322, 456, 202, 118)], ["news", "What has come in", Rect2(4, 530, 186, 122)],
+# id, name, icon. Ten to a row: what moves the case along, and then the desk, the telephone and the paperwork.
+const ACTIONS := [
+	["news", "What has come in", "envelope"], ["go", "Go and see somebody", "car"], ["bring", "Bring somebody in", "recorder"], ["showup", "In-person lineup", "showup"], ["polygraph", "Polygraph", "polygraph"],
+	["affidavit", "Ask for a search warrant", "form"], ["search", "Search a place", "search"], ["arrest", "Make an arrest", "cuffs"], ["handover", "Send the file to the State Attorney", "scales"], ["shift", "End shift", "clock"],
+	["file", "Case File and board", "file"], ["lineup", "Photo lineup", "lineup"], ["call", "Make a call", "phone"], ["informant", "Call an informant", "hat"], ["broadcast", "Patrol broadcast", "radio"],
+	["reporter", "The newspaper", "talk"], ["lab", "Forensics", "flask"], ["records", "Records", "drawer"], ["oldfiles", "Old case files", "box"], ["subpoena", "Subpoena records", "seal"],
 ]
+const OUT := ["go", "bring", "search", "showup", "polygraph", "arrest", "shift"]  # these take a half day
 
-var _plan := {}
+var _pick := {}  # what a two-part request has chosen so far
+var _named: Label
 
 
 func _ready() -> void:
-	_plan = view.get("plan", {})
-	view.erase("plan")
 	# Whatever came in is on the desk before anything else.
 	if view["news"] != inv.block:
 		view["news"] = inv.block
@@ -25,15 +29,12 @@ func _build() -> void:
 	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 and inv.blocks_left() > 0 else "night"), "The squad room"))
 	_wall_signs()
 	add_child(Look.title_card("The District", "Robbery Division", host.when()))
-	if inv.blocks_left() <= 0:
-		host.signs(self, "Close the case", func() -> void: host.note("Close the case?", "Nobody is charged. The file goes in a drawer.", [{"text": "Close it", "call": func() -> void: host.send({"type": "close"})}]), "stop")
+	host.signs(self)
+	if inv.phase == "warrant":
+		_at_the_office()
+	elif view["open"] == "":
+		_desk()
 	else:
-		host.signs(self, "End shift", _end_shift, "clock")
-	if view["open"] == "":
-		for spot: Array in SPOTS:
-			_spot(spot[0], spot[1], spot[2])
-	_roll_call()
-	if view["open"] != "":
 		_sheet(view["open"])
 	if _focus != null:
 		Look.focus(_focus)
@@ -41,7 +42,7 @@ func _build() -> void:
 
 ## The picture leaves the signs blank, so the letters stay sharp.
 func _wall_signs() -> void:
-	for sign_: Array in [["EXIT", 408, 167, 8, 23], ["RECORDS", 788, 262, 2, 19], ["FORENSICS", 1204, 258, 0, 19]]:
+	for sign_: Array in [["EXIT", 432, 183, 8, 23], ["RECORDS", 800, 262, 2, 19], ["FORENSICS", 1207, 258, 0, 19]]:
 		var words := Look.label(sign_[0], sign_[4] / Look.text_scale, Look.TITLE)
 		add_child(words)
 		words.reset_size()
@@ -50,64 +51,134 @@ func _wall_signs() -> void:
 		words.position = Vector2(sign_[1], sign_[2]) - words.size / 2
 
 
-## Something in the room that can be used. It shows its name and an ink outline when it's pointed at or selected.
-func _spot(what: String, name_: String, where: Rect2) -> void:
-	var hit := Look.hotspot(name_, _open.bind(what))
-	add_child(Look.place(hit, where.position.x, where.position.y, where.size.x, where.size.y))
-	var tag := Look.box(Look.title(name_, 20 / Look.text_scale), Look.PAPER, 8, 3)
-	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tag.visible = false
-	add_child(tag)
-	tag.reset_size()
-	tag.position = Vector2(clampf(where.get_center().x - tag.size.x / 2, 8, 1272 - tag.size.x), where.end.y - tag.size.y - 8)
-	for on: Signal in [hit.mouse_entered, hit.focus_entered]:
-		on.connect(tag.show)
-	for off: Signal in [hit.mouse_exited, hit.focus_exited]:
-		off.connect(tag.hide)
+## One partner is holding a place, and the other has come back only to write it up.
+func _at_the_office() -> void:
+	var place: String = inv.data["places"][inv.securing]["name"]
+	var page := Look.column([Look.wrapped(("Holding %s" % place).to_upper(), 32, Look.TITLE), Look.line(),
+		Look.wrapped("%s is waiting at the door. The judge is down the hall, and answers right away. If it's no, the visit is over." % host.first_name(inv.setup["detectives"][1]), 16)], 12)
+	var write := Look.button("Write the affidavit", func() -> void: host.open_sheet(host.AffidavitSheet.new(host)), Look.CORAL, 22)
+	page.add_child(Look.row([write, Look.button("Case File and board", host.open_file, Look.TEAL, 22), Look.button("Let it go", func() -> void: host.send({"type": "let_go"}), Look.PAPER, 22)], 12))
+	add_child(Look.place(Look.box(page, Look.PAPER, 18, 8), 290, 220, 700))
+	_focus = write
+
+
+# --- The desk ---
+
+
+func _desk() -> void:
+	var grid := GridContainer.new()
+	grid.columns = 10
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 10)
+	_named = Look.label(" ", 22, Look.TITLE)
+	_named.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for action: Array in ACTIONS:
+		# When the time is up there's no shift left to end, and nothing to close once somebody is under arrest.
+		var ends: bool = action[0] == "shift" and inv.blocks_left() <= 0 and inv.arrest.is_empty()
+		grid.add_child(_tile(action[0], "Close the case" if ends else action[1], "stop" if ends else action[2]))
+	var counts := Look.row([_count("clock", inv.blocks_left(), "Half days left"), _count("phone", inv.calls_left, "Calls before the next half day"),
+		_count("star", inv.favors, "Favors with the lab, Records and patrol")], 26)
+	counts.alignment = BoxContainer.ALIGNMENT_CENTER
+	var paper := Look.box(Look.column([counts, Look.line(), grid, _named], 8), Look.PAPER, 16, 8)
+	add_child(paper)
+	paper.reset_size()
+	paper.position = Vector2((Look.STAGE.x - paper.size.x) / 2, maxf(116, Look.STAGE.y - paper.size.y - 18))
+
+
+func _count(icon: String, number: int, words: String) -> Control:
+	var out := Look.row([Look.symbol(icon, 24), Look.label(str(number), 22, Look.TITLE)], 6)
+	out.tooltip_text = words
+	out.mouse_filter = Control.MOUSE_FILTER_STOP
+	return out
+
+
+## One thing the desk can do: a picture, its name when pointed at, and what limits it.
+func _tile(id: String, name_: String, icon: String) -> Button:
+	var tile := Look.button("", _open.bind(id), Look.PAPER)
+	tile.custom_minimum_size = Vector2(108, 96)
+	tile.accessibility_name = name_
+	tile.tooltip_text = name_
+	var picture := Look.symbol(icon, 50)
+	tile.add_child(Look.place(picture, 29, 14, 50, 50))
+	var marks := Look.row([], 4)
+	if id in OUT and inv.blocks_left() > 0:
+		marks.add_child(Look.symbol("clock", 16))
+	var number := _limit(id)
+	if number >= 0:
+		marks.add_child(Look.label(str(number), 15, Look.TITLE))
+	marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(Look.place(marks, 8, 73))
+	for on: Signal in [tile.mouse_entered, tile.focus_entered]:
+		on.connect(func() -> void:
+			_named.text = name_.to_upper()
+			picture.set_meta("ink", Look.PAPER)
+			picture.queue_redraw())
+	for off: Signal in [tile.mouse_exited, tile.focus_exited]:
+		off.connect(func() -> void:
+			_named.text = " "
+			picture.set_meta("ink", Look.INK)
+			picture.queue_redraw())
+	return tile
+
+
+## The number on a tile: how many are left, or how many are waiting. -1 for none.
+func _limit(id: String) -> int:
+	match id:
+		"call", "informant": return inv.calls_left
+		"records", "oldfiles": return inv.requests_left
+		"subpoena": return inv.subpoenas_left
+		"lab": return inv.lab.size() if not inv.lab.is_empty() else -1
+		"news": return inv.news.size() if not inv.news.is_empty() else -1
+	return -1
 
 
 func _open(what: String) -> void:
-	if what == "affidavit":
-		host.open_sheet(host.AffidavitSheet.new(host))
-		return
-	if what == "lab":
-		host.open_sheet(host.LabSheet.new(host))
-		return
-	view["open"] = what
-	_plan = {}
-	_build()
-
-
-## The same places as the room, for anybody who'd rather read a list.
-func _roll_call() -> void:
-	var list := Look.column([], 7)
-	var pending := []
-	if not inv.lab.is_empty():
-		pending.append("%d test%s at the lab" % [inv.lab.size(), "" if inv.lab.size() == 1 else "s"])
-	var asked: int = inv.requests.filter(func(waiting: Dictionary) -> bool: return waiting["card"] != "").size()
-	if asked > 0:
-		pending.append("%d at Records" % asked)
-	list.add_child(Look.wrapped("%s\n%s\n%s\n%d favor%s with the lab and Records." % [" and ".join(inv.setup["detectives"].map(func(by: String) -> String: return host.title_of(by))) + ".", host._left(),
-		"Waiting: %s." % ", ".join(pending) if not pending.is_empty() else "Nothing is pending.", inv.favors, "" if inv.favors == 1 else "s"], 13))
-	list.add_child(Look.line())
-	var named := {}
-	for spot: Array in SPOTS:
-		if named.has(spot[0]):
-			continue
-		named[spot[0]] = true
-		var way := Look.button(spot[1], func() -> void:
-			_lifted = false
-			_open(spot[0]), Look.PAPER, 19)
-		way.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		list.add_child(way)
-	if view["open"] == "":
-		_clipboard("Roll Call", list, host._left().trim_suffix("."))
+	match what:
+		"affidavit": host.open_sheet(host.AffidavitSheet.new(host))
+		"lab": host.open_sheet(host.LabSheet.new(host))
+		"file": host.open_file()
+		"shift": _end_shift()
+		"handover": _hand_over()
+		_:
+			view["open"] = what
+			view["plan"] = {}
+			_pick = {}
+			_build()
 
 
 func _end_shift() -> void:
-	var evening: bool = inv.block + 1 >= int(inv.rules["blocks"])
-	host.note("End the shift?", "Nobody goes out. The %s passes at the desk, and you see what comes in.%s" % ["morning" if inv.block % 2 == 0 else "afternoon", " After that, there's only the evening left to file." if evening else ""],
+	if inv.blocks_left() <= 0 and not inv.arrest.is_empty():
+		_hand_over()
+		return
+	if inv.blocks_left() <= 0:
+		host.note("Close the case?", "Nobody is charged. The file goes in a drawer.", [{"text": "Close it", "call": func() -> void: host.send({"type": "close"})}])
+		return
+	var evening: bool = inv.blocks_left() == 1
+	host.note("End the shift?", "Nobody goes out. The %s passes at the desk, and you see what comes in.%s" % ["morning" if inv.block % 2 == 0 else "afternoon", "" if not evening else " After that, there's only the evening left to make an arrest." if inv.arrest.is_empty() and inv.apb == "" else " After that, the file goes to the State Attorney." if not inv.arrest.is_empty() else ""],
 		[{"text": "End it", "call": func() -> void: host.send({"type": "wait"})}])
+
+
+## The file goes across town, with whatever is in it by then.
+func _hand_over() -> void:
+	if inv.arrest.is_empty():
+		host.note("Send the file?", "Nobody is under arrest.")
+		return
+	var left: int = inv.blocks_left()
+	host.note("Send the file?", "The State Attorney's Office reviews it and files the charges. The detectives are finished.%s" % ("" if left <= 0 else " You'd be giving up %s." % ("your last half day" if left == 1 else "%d half days" % left)),
+		[{"text": "Send it", "call": func() -> void: host.send({"type": "hand_over"})}])
+
+
+## Sends a request from the desk. Whatever comes straight back is read out.
+func _ask(command: Dictionary) -> void:
+	if not host.send(command, true):
+		return
+	var reply: Dictionary = inv.answer
+	_pick = {}
+	_build()
+	if not reply.is_empty():
+		for id: String in reply.get("gives", []):
+			view["read"][id] = true
+		host.note(reply["title"], reply["text"])
 
 
 # --- The papers on the desk ---
@@ -117,15 +188,35 @@ func _sheet(what: String) -> void:
 	var page := Look.column([], 12)
 	var foot := Look.row([], 12)
 	var title := ""
-	match what:
-		"go": title = _go(page, foot)
-		"call": title = _call(page)
-		"bring": title = _bring(page)
-		"records": title = _records(page)
-		"news": title = _news(page)
-	var back := Look.button("Close" if what != "news" else "Back to work", func() -> void:
+	for action: Array in ACTIONS:
+		if action[0] == what:
+			title = action[1]
+	if what == "arrive":
+		title = inv.place_name(view["at"])
+	var out: bool = inv.blocks_left() <= 0 and what not in ["news", "reporter", "arrest"]
+	if out:
+		_nothing(page, "There's no time left for that.")
+	else:
+		match what:
+			"go": _go(page)
+			"arrive": _arrive(page, foot)
+			"search": _search(page)
+			"call": _call(page)
+			"bring": _bring(page)
+			"showup": _showup(page, foot)
+			"arrest": _arrest(page)
+			"polygraph": _polygraph(page)
+			"lineup": _lineup(page)
+			"informant": _informant(page)
+			"broadcast": _broadcast(page)
+			"records": _records(page)
+			"oldfiles": _old_files(page)
+			"subpoena": _subpoena(page)
+			"reporter": _paper(page)
+			"news": _news(page)
+	var back := Look.button("Back to work", func() -> void:
 		view["open"] = ""
-		_build(), Look.PAPER if what != "news" else Look.CORAL, 22)
+		_build(), Look.CORAL if what == "news" else Look.PAPER, 22)
 	foot.add_child(back)
 	if _focus == null:
 		_focus = back
@@ -137,58 +228,39 @@ func _nothing(page: VBoxContainer, words: String) -> void:
 	page.add_child(Look.wrapped(words, 16))
 
 
-## Who can be reached. The partners can see one person together, or split up.
-func _go(page: VBoxContainer, foot: HBoxContainer) -> String:
-	if inv.blocks_left() <= 0:
-		_nothing(page, "There's no time left to go anywhere.")
-		return "Where to?"
-	page.add_child(Look.wrapped("A trip takes half a day. The partners can go together, or see two people at once. Some people can be called instead.", 14))
-	for id: String in inv.reachable():
-		var picks := Look.row([], 10)
-		for by: String in inv.setup["detectives"]:
-			var going: bool = _plan.get(by, "") == id
-			var pick := Look.button(host.title_of(by), func() -> void:
-				if going:
-					_plan.erase(by)
-				else:
-					_plan[by] = id
-				_build(), Look.TEAL if going else Look.PAPER, 19)
-			picks.add_child(pick)
-		page.add_child(Look.row([Look.portrait(id, inv.expression(id), host.title_of(id), Vector2(84, 110)),
-			Look.column([Look.title(host.title_of(id), 26), Look.wrapped(str(inv.data["people"][id]["place"]), 14), picks], 6)], 14))
-	for place: String in inv.consents:
-		if place not in inv.finished:
-			page.add_child(Look.row([Look.column([Look.title(inv.data["places"][place]["name"], 24), Look.wrapped("%s has said you may look around. It takes both partners and half a day." % host.title_of(inv.consents[place]), 14)], 4),
-				Look.button("Search it", func() -> void: host.send({"type": "consent_search", "place": place}), Look.PAPER, 19)], 12))
-	_gone_quiet(page)
-	if not _plan.is_empty():
-		var go := Look.button("Go", func() -> void: host.send({"type": "go", "plan": _plan.duplicate()}), Look.CORAL, 22)
-		foot.add_child(go)
-		_focus = go
-	return "Where to?"
+## A face and a name, with whatever can be done about them beside it.
+func _row(page: VBoxContainer, id: String, under: String, buttons: Array) -> void:
+	var picks := HFlowContainer.new()
+	picks.add_theme_constant_override("h_separation", 8)
+	picks.add_theme_constant_override("v_separation", 6)
+	for button: Control in buttons:
+		picks.add_child(button)
+	var side := Look.column([Look.title(host.title_of(id), 24)], 5)
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if under != "":
+		side.add_child(Look.wrapped(under, 13))
+	side.add_child(picks)
+	var person: bool = inv.data["people"].has(id)
+	page.add_child(Look.row([Look.portrait(id, inv.expression(id), host.title_of(id), Vector2(66, 86)), side] if person else [side], 14))
 
 
-## A call doesn't take half a day. The people who matter most are better seen in person.
-func _call(page: VBoxContainer) -> String:
-	if inv.blocks_left() <= 0:
-		_nothing(page, "It's too late to call anybody.")
-		return "The telephone"
-	page.add_child(Look.wrapped("A call takes no time off the clock, but nobody can be shown anything. %s" % ("There's time for %d more before the next half day." % inv.calls_left if inv.calls_left > 0 else "There's no time for another one until the next half day."), 14))
-	var any := false
-	for id: String in inv.callable():
-		if inv.people.get(id, {}).get("lawyer", false):
-			continue
-		any = true
-		var picks := Look.row([], 10)
-		for by: String in inv.setup["detectives"]:
-			var pick := Look.button("%s calls" % host.first_name(by), func() -> void: host.send({"type": "call", "by": by, "person": id}), Look.PAPER, 19)
-			pick.disabled = inv.calls_left <= 0
-			picks.add_child(pick)
-		page.add_child(Look.row([Look.portrait(id, inv.expression(id), host.title_of(id), Vector2(84, 110)),
-			Look.column([Look.title(host.title_of(id), 26), Look.wrapped(inv.card(id)["text"], 14), picks], 6)], 14))
-	if not any:
-		_nothing(page, "There's nobody to call yet.")
-	return "The telephone"
+func _button(text: String, action: Callable, chosen := false, fill := Look.PAPER) -> Button:
+	return Look.button(text, action, Look.TEAL if chosen else fill, 18)
+
+
+func _choose(key: String, value: String) -> void:
+	_pick[key] = "" if _pick.get(key, "") == value else value
+	_build()
+
+
+func _people() -> Array:
+	return inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == "person" and inv.data["people"].has(id))
+
+
+## Everything that can be named in a request: people, places and subjects.
+func _named_things(kinds: Array, places: bool) -> Array:
+	var out: Array = inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] in kinds)
+	return out + (inv.places.duplicate() if places else [])
 
 
 func _gone_quiet(page: VBoxContainer) -> void:
@@ -197,43 +269,249 @@ func _gone_quiet(page: VBoxContainer) -> void:
 			page.add_child(Look.wrapped("%s has asked for a lawyer, and won't talk." % host.title_of(id), 14))
 
 
-func _bring(page: VBoxContainer) -> String:
-	if inv.blocks_left() <= 0:
-		_nothing(page, "There's no time left to question anybody.")
-		return "The interview room"
-	page.add_child(Look.wrapped("Both partners, half a day, and rights read first. Somebody in custody feels accused from the start. You don't need an approved arrest to ask questions, only to keep them.", 14))
-	for id: String in inv.reachable().filter(func(id: String) -> bool: return not inv.data["people"][id].get("minor", false)):
-		var bring := Look.button("Bring them in", func() -> void:
+## Where to. Both detectives go, and sort out who talks to whom when they get there.
+func _go(page: VBoxContainer) -> void:
+	var places := {}
+	for id: String in inv.reachable():
+		places[inv.where_is(id)] = places.get(inv.where_is(id), []) + [id]
+	for where: String in places:
+		var faces := Look.row([], 6)
+		for id: String in places[where]:
+			var face := Look.portrait(id, inv.expression(id), host.title_of(id), Vector2(56, 74))
+			face.tooltip_text = host.title_of(id)
+			faces.add_child(face)
+		var side := Look.column([Look.title(inv.place_name(where), 22), Look.wrapped(", ".join(places[where].map(host.title_of)), 13)], 4)
+		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var go := _button("Go", func() -> void:
+			var there: Array = places[where]
+			if there.size() == 1:
+				host.send({"type": "go", "plan": {inv.setup["detectives"][0]: there[0]}})
+				return
+			view["at"] = where
+			view["open"] = "arrive"
+			view["plan"] = {}
+			_build(), false, Look.CORAL)
+		go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		page.add_child(Look.row([side, faces, go], 12))
+	_gone_quiet(page)
+
+
+func _arrive(page: VBoxContainer, foot: HBoxContainer) -> void:
+	var there: Array = inv.reachable().filter(func(id: String) -> bool: return inv.where_is(id) == view["at"])
+	var plan: Dictionary = view["plan"]
+	for by: String in inv.setup["detectives"]:
+		if plan.get(by, "") not in there:
+			plan[by] = there[0]
+	for by: String in inv.setup["detectives"]:
+		var picks := Look.row([], 10)
+		for id: String in there:
+			picks.add_child(_button(inv.card(id)["short"], func() -> void:
+				plan[by] = id
+				_build(), plan[by] == id))
+		page.add_child(Look.row([Look.portrait(by, "calm", host.title_of(by), Vector2(66, 86)), Look.column([Look.title(host.title_of(by), 24), picks], 8)], 14))
+	var go := Look.button("Talk", func() -> void: host.send({"type": "go", "plan": plan.duplicate()}), Look.CORAL, 22)
+	foot.add_child(go)
+	_focus = go
+
+
+## A warrant that came back signed, a place somebody agreed to have searched, or an affidavit that asks a judge.
+func _search(page: VBoxContainer) -> void:
+	var any := false
+	for place: String in inv.warrants:
+		if place in inv.finished:
+			continue
+		any = true
+		page.add_child(Look.row([Look.symbol("seal", 30), Look.column([Look.title(inv.data["places"][place]["name"], 24), Look.wrapped("The warrant covers: %s." % ", ".join(inv.warrants[place].map(func(thing: String) -> String: return str(inv.data["wants"][thing]["name"]).to_lower())), 14)], 4),
+			_button("Serve it", func() -> void: host.send({"type": "serve", "place": place}), false, Look.CORAL)], 12))
+	for filing: Dictionary in inv.filings:
+		any = true
+		page.add_child(Look.row([Look.symbol("clock", 30), Look.column([Look.title(inv.data["places"][filing["place"]]["name"], 24), Look.wrapped("The judge has the application. The answer comes next half day.", 14)], 4)], 12))
+	for place: String in inv.consents:
+		if place in inv.finished or inv.warrants.has(place):
+			continue
+		any = true
+		page.add_child(Look.row([Look.column([Look.title(inv.data["places"][place]["name"], 24), Look.wrapped("%s has said you may look around." % host.title_of(inv.consents[place]), 14)], 4),
+			_button("Search it", func() -> void: host.send({"type": "consent_search", "place": place}), false, Look.CORAL)], 12))
+	if not any:
+		_nothing(page, "You have no warrant, and nobody has said you may look around anywhere.")
+	page.add_child(Look.row([_button("Ask a judge for a warrant", func() -> void: _open("affidavit"))]))
+
+
+## A call doesn't take half a day. The people who matter most are better seen in person.
+func _call(page: VBoxContainer) -> void:
+	var rest := Look.texture("res://art/interface/telephone-hung-up.png")
+	if rest != null:
+		var set_down := Look.drawing(rest, Vector2(150, 96))
+		set_down.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		page.add_child(set_down)
+	var any := false
+	for id: String in inv.callable():
+		if inv.people.get(id, {}).get("lawyer", false):
+			continue
+		any = true
+		_row(page, id, inv.card(id)["text"], inv.setup["detectives"].map(func(by: String) -> Button:
+			return _button("%s calls" % host.first_name(by), func() -> void: host.send({"type": "call", "by": by, "person": id}))))
+	if not any:
+		_nothing(page, "There's nobody to call yet.")
+
+
+func _bring(page: VBoxContainer) -> void:
+	_nothing(page, "Both partners, half a day, and rights read first.")
+	var can: Array = inv.bringable().filter(func(id: String) -> bool: return not inv.data["people"][id].get("minor", false))
+	can.sort_custom(func(a: String, b: String) -> bool: return inv.in_custody(a) and not inv.in_custody(b))
+	for id: String in can:
+		_row(page, id, "In a cell downstairs." if inv.in_custody(id) else "", [_button("Bring them up" if inv.in_custody(id) else "Bring them in", func() -> void:
 			var both := {}
 			for by: String in inv.setup["detectives"]:
 				both[by] = id
-			host.note("Bring in %s?" % host.title_of(id), "It takes both partners and the rest of the %s." % ("morning" if inv.block % 2 == 0 else "afternoon"), [{"text": "Bring them in", "call": func() -> void: host.send({"type": "go", "plan": both, "custody": true})}]), Look.CORAL, 20)
-		page.add_child(Look.row([Look.portrait(id, inv.expression(id), host.title_of(id), Vector2(84, 110)), Look.column([Look.title(host.title_of(id), 26), Look.row([bring])], 10)], 14))
+			host.note("Bring in %s?" % host.title_of(id), "It takes both partners and the rest of the %s." % ("morning" if inv.block % 2 == 0 else "afternoon"), [{"text": "Bring them in", "call": func() -> void: host.send({"type": "go", "plan": both, "custody": true})}]), false, Look.CORAL)])
+	if can.is_empty():
+		_nothing(page, "There's nobody to bring in.")
 	_gone_quiet(page)
-	return "The interview room"
 
 
-func _records(page: VBoxContainer) -> String:
+## Who, and how. Nobody says whether there's enough.
+func _arrest(page: VBoxContainer) -> void:
+	if not inv.arrest.is_empty() or inv.apb != "":
+		var who: String = inv.arrest.get("person", inv.apb)
+		_row(page, who, "Under arrest since %s." % inv.arrest["when"] if not inv.arrest.is_empty() else "Every patrol car is looking for them.", [])
+		return
+	page.add_child(host.linked("An arrest takes probable cause. A judge looks for it at the first appearance, and without it the case is thrown out for good.", 15))
+	var evening: bool = inv.blocks_left() <= 0
+	# Whoever the board is about comes first.
+	var subjects: Array = inv.boards.map(func(board: Dictionary) -> String: return board["subject"])
+	var people := _people()
+	for id: String in people.filter(func(one: String) -> bool: return one in subjects) + people.filter(func(one: String) -> bool: return one not in subjects):
+		if inv.data["people"][id].get("minor", false):
+			continue
+		var go := _button("Go and get them", func() -> void: host.note("Arrest %s?" % host.title_of(id), "Both detectives go. %s, and includes the booking. Then you have two half days before the file goes to the State Attorney." % ("It takes the night" if evening else "It takes the half day"),
+			[{"text": "Make the arrest", "call": func() -> void: host.send({"type": "arrest", "person": id, "how": "go"})}]))
+		go.accessibility_name = "Go and get %s" % host.title_of(id)
+		var apb := _button("Put out an APB", func() -> void: host.note("Put out an APB on %s?" % host.title_of(id), "Every patrol car gets the name. They'll be under arrest by the %s, and it takes none of your time." % ("morning" if evening else "start of the next half day"),
+			[{"text": "Put it out", "call": func() -> void: _bulletin(id)}]))
+		apb.accessibility_name = "Put out an APB on %s" % host.title_of(id)
+		_row(page, id, "There's a board on them in the Case File." if id in subjects else "", [go, apb])
+	if _people().is_empty():
+		_nothing(page, "There's nobody to arrest.")
+
+
+func _bulletin(id: String) -> void:
 	if inv.blocks_left() <= 0:
-		_nothing(page, "Records has gone home.")
-		return "Records"
-	page.add_child(Look.wrapped("Records looks up a person, or something somebody said. It comes back the next morning. %s" % ("You can ask for %d more today." % inv.requests_left if inv.requests_left > 0 else "That's all they'll take today."), 14))
+		host.send({"type": "arrest", "person": id, "how": "apb"})
+	else:
+		_ask({"type": "arrest", "person": id, "how": "apb"})
+
+
+func _showup(page: VBoxContainer, foot: HBoxContainer) -> void:
+	page.add_child(Look.title("The witness", 24))
+	var witnesses := HFlowContainer.new()
+	for id: String in inv.reachable():
+		witnesses.add_child(_button(inv.card(id)["short"], _choose.bind("witness", id), _pick.get("witness", "") == id))
+	page.add_child(witnesses)
+	page.add_child(Look.title("In the row", 24))
+	var suspects := HFlowContainer.new()
+	for id: String in _people():
+		if id != _pick.get("witness", ""):
+			suspects.add_child(_button(inv.card(id)["short"], _choose.bind("suspect", id), _pick.get("suspect", "") == id))
+	page.add_child(suspects)
+	if _pick.get("witness", "") != "" and _pick.get("suspect", "") != "":
+		var go := Look.button("Line them up", func() -> void:
+			var command := {"type": "showup", "witness": _pick["witness"], "suspect": _pick["suspect"]}
+			view["open"] = "news"
+			if not host.send(command):
+				view["open"] = "showup", Look.CORAL, 22)
+		foot.add_child(go)
+
+
+func _polygraph(page: VBoxContainer) -> void:
+	if inv.booked != inv.block:
+		_nothing(page, "The examiner is booked for next half day." if inv.booked > inv.block else "The examiner has to be called the half day before.")
+		page.add_child(Look.row([_button("Call the examiner", func() -> void: _ask({"type": "book_polygraph"}), false, Look.CORAL)]))
+		return
+	_nothing(page, "The examiner is here. It takes the half day.")
+	var can: Array = inv.bringable().filter(func(id: String) -> bool: return inv.data.get("polygraph", {}).has(id))
+	for id: String in can:
+		_row(page, id, "", [_button("Test them", func() -> void: host.send({"type": "polygraph", "person": id}), false, Look.CORAL)])
+	if can.is_empty():
+		_nothing(page, "There's nobody who can be tested.")
+
+
+func _lineup(page: VBoxContainer) -> void:
+	for id: String in _people():
+		var made: bool = id in inv.pictured
+		_row(page, id, "In the Case File." if made else "", [] if made else [_button("Build one", func() -> void: _ask({"type": "lineup", "person": id}))])
+	if _people().is_empty():
+		_nothing(page, "There's nobody to put in one.")
+
+
+func _informant(page: VBoxContainer) -> void:
+	var who: String = _pick.get("informant", "")
+	for id: String in inv.rules["informants"]:
+		var info: Dictionary = inv.rules["informants"][id]
+		var side := Look.column([Look.title(info["name"], 24), Look.wrapped(info["text"], 13)], 3)
+		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var marks := Look.row([Look.symbol("phone", 20)], 4)
+		if inv.informant_cost(id) > 0:
+			marks.add_child(Look.symbol("star", 18))
+			marks.tooltip_text = "Their detective isn't on this case. It takes a favor."
+		page.add_child(Look.row([side, marks, _button("Ring", _choose.bind("informant", id), who == id)], 10))
+		if who != id:
+			continue
+		var subjects := HFlowContainer.new()
+		for about_: String in _named_things(["person", "topic"], false):
+			subjects.add_child(_button(host.title_of(about_), func() -> void: _ask({"type": "informant", "informant": id, "about": about_})))
+		page.add_child(subjects)
+
+
+func _broadcast(page: VBoxContainer) -> void:
+	_nothing(page, "Patrol reports next half day. A favor gets it now.")
+	var targets: Array = _named_things(["person"], false) + inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == "topic")
+	for id: String in targets:
+		var sent: bool = inv.asked.has("broadcast:" + id)
+		_row(page, id, "Sent." if sent else "", [] if sent else [_button("Send", func() -> void: _ask({"type": "broadcast", "target": id})),
+			Look.button("Send now", func() -> void: _ask({"type": "broadcast", "target": id, "favor": true}), Look.PAPER, 18)])
+
+
+func _records(page: VBoxContainer) -> void:
 	for entry: Dictionary in inv.requests.filter(func(waiting: Dictionary) -> bool: return waiting["card"] != ""):
 		page.add_child(_waiting(entry["card"], "records"))
-	var can_ask := func(kind: String) -> Array: return inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == kind and not inv.requested.has(id))
-	for id: String in can_ask.call("person") + can_ask.call("statement"):
-		var words := Look.column([Look.wrapped(host.title_of(id) if inv.card(id)["kind"] == "person" else "%s: \"%s\"" % [host.title_of(inv.card(id)["by"]), inv.card(id)["text"]], 14)], 0)
-		page.add_child(Look.card(words, func() -> void:
-			host.send({"type": "records", "card": id}, true)
-			_build(), Look.PAPER, 10, inv.requests_left > 0))
-	return "Records"
+	var can_ask := func(kind: String) -> Array: return inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == kind)
+	for id: String in can_ask.call("person") + inv.places + can_ask.call("statement"):
+		if inv.requested.has(id):
+			continue
+		var text: String = host.title_of(id) if inv.data["places"].has(id) or inv.card(id)["kind"] == "person" else "%s: \"%s\"" % [host.title_of(inv.card(id)["by"]), inv.card(id)["text"]]
+		var words := Look.column([Look.wrapped(text, 14)], 0)
+		page.add_child(Look.card(words, _ask.bind({"type": "records", "card": id}), Look.PAPER, 10))
+
+
+func _old_files(page: VBoxContainer) -> void:
+	for id: String in _named_things(["person", "topic"], true):
+		var done: bool = inv.asked.has("files:" + id)
+		_row(page, id, "Pulled." if done else "", [] if done else [_button("Pull the file", func() -> void: _ask({"type": "old_files", "target": id}))])
+
+
+func _subpoena(page: VBoxContainer) -> void:
+	_nothing(page, "One a half day. It takes two half days to come back.")
+	for id: String in _named_things(["person"], true):
+		var buttons := []
+		for kind: String in ["phone", "bank"]:
+			if not inv.asked.has("subpoena:%s:%s" % [id, kind]):
+				buttons.append(_button(kind.capitalize(), func() -> void: _ask({"type": "subpoena", "target": id, "kind": kind})))
+		_row(page, id, "", buttons)
+
+
+func _paper(page: VBoxContainer) -> void:
+	if inv.press_waiting():
+		_reporter(page)
+	else:
+		_nothing(page, "Nobody from the paper is waiting.")
 
 
 ## Something that hasn't come back yet, with the favor that would hurry it.
 func _waiting(id: String, desk: String) -> Control:
 	var words := Look.row([], 10)
 	if inv.number(id) > 0:
-		words.add_child(Look.marker(inv.number(id), 26))
+		words.add_child(Look.tag(inv, id, 26))
 	else:
 		words.add_child(Look.symbol("clock", 22))
 	var info: Dictionary = host.favor(desk, id, _build)[0]
@@ -247,7 +525,7 @@ func _waiting(id: String, desk: String) -> Control:
 	return words
 
 
-func _news(page: VBoxContainer) -> String:
+func _news(page: VBoxContainer) -> void:
 	if inv.press_waiting():
 		_reporter(page)
 	if inv.news.is_empty() and not inv.press_waiting():
@@ -264,7 +542,6 @@ func _news(page: VBoxContainer) -> String:
 			if info["kind"] == "record" or info.get("find", false):
 				page.add_child(host.linked("%s. %s" % [info["title"], info["text"]], 16))
 		page.add_child(Look.line())
-	return "What came in"
 
 
 ## The newspaper asks once. Whatever gets printed, everybody can read.

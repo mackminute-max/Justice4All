@@ -2,7 +2,7 @@ extends "res://ui/look/talking.gd"
 ## What the scene and the interviews share: the partners at the top right, and the clipboard at the bottom right.
 
 const LIFTED := Vector2(924, 234)
-const LOWERED := Vector2(924, 616)
+const LOWERED := Vector2(924, 548)
 
 var inv: RefCounted
 var view: Dictionary
@@ -43,6 +43,18 @@ func _partners(right: float) -> void:
 			star.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			add_child(Look.place(star, x - 9, 8))
 		x -= 13
+
+
+## The radio in the car, beside the paper buttons, until the call has been made. Gives back how far the buttons reach now.
+func _radio(right: float) -> float:
+	if not inv.on_trip() or inv.radioed:
+		return right
+	var set_ := Look.button("", func() -> void: host.open_sheet(host.RadioSheet.new(host)), Look.PAPER)
+	set_.add_child(Look.place(Look.symbol("radio", 28), 10, 10))
+	set_.accessibility_name = "Radio the District"
+	set_.tooltip_text = "Radio the District"
+	add_child(Look.place(set_, Look.STAGE.x - right - 48, 15, 48, 49))
+	return right + 57
 
 
 ## The search has turned up something this one hasn't asked anybody about.
@@ -90,10 +102,10 @@ func _clipboard(title: String, list: Control, note := "") -> void:
 	var at := LIFTED if _lifted else LOWERED
 	add_child(Look.place(Look.clipboard(title, list if _lifted else Control.new(), Vector2(340, 486), 372), at.x, at.y))
 	if not _lifted and note != "":
-		add_child(Look.place(Look.label(note, 11.5 / Look.text_scale), at.x + 140, at.y + 85))
+		add_child(Look.place(Look.label(note, 11.5 / Look.text_scale), at.x + 38, at.y + 142))
 	var lift := Look.button("", func() -> void:
 		_lifted = not _lifted
 		_build(), Look.TEAL)
 	lift.add_child(Look.place(Look.symbol("down" if _lifted else "up", 20), 7, 5))
 	lift.accessibility_name = "Put the clipboard down" if _lifted else "Pick the clipboard up"
-	add_child(Look.place(lift, at.x + 274, at.y + 66, 36, 34))
+	add_child(Look.place(lift, at.x + 278, at.y + 104, 36, 34))

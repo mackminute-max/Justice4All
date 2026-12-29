@@ -46,6 +46,7 @@ def starlite() -> list[str]:
     names = {f"people/{person}_{face}.png" for person in case["people"] for face in EXPRESSIONS}
     names |= {f"people/{person}_{face}.png" for person in stand for face in TESTIFY} | {f"people/{person}_calm.png" for person in lawyers}
     names |= {f"panels/{page['picture']}.png" for page in opening["front_pages"].values()}
+    names |= {"people/telephone_calm.png", "people/doe_calm.png"}
     jurors = trial["jurors"]
     names |= {f"people/{one['id'] if isinstance(one, dict) else one}_{face}.png" for one in jurors for face in JUROR}
     # Panels name their pictures in the data, or in the screens for the pages every case shares. Screens name their own rooms.

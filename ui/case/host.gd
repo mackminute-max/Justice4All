@@ -1,5 +1,5 @@
 extends "res://ui/look/table.gd"
-## Runs one investigation on the screen, from the crime to the arrest: what is showing, the Case File, and the save.
+## Runs one investigation on the screen, from the crime to the day the file goes to the State Attorney: what is showing, the Case File, and the save.
 
 const OPENING := "res://data/campaign/opening.json"
 
@@ -17,6 +17,7 @@ const NotebookSheet := preload("res://ui/case/notebook_sheet.gd")
 const Pages := preload("res://ui/case/pages.gd")
 const PhotoSheet := preload("res://ui/case/photo_sheet.gd")
 const ReportScreen := preload("res://ui/case/report_screen.gd")
+const RadioSheet := preload("res://ui/case/radio_sheet.gd")
 const RoomView := preload("res://ui/case/room_view.gd")
 const RollCallScreen := preload("res://ui/case/roll_call_screen.gd")
 const SceneScreen := preload("res://ui/case/scene_screen.gd")
@@ -63,7 +64,7 @@ func start() -> void:
 
 
 static func _fresh() -> Dictionary:
-	return {"who": "", "area": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}}
+	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}}
 
 
 ## The case begins when two detectives have been picked.
@@ -107,9 +108,13 @@ func save() -> bool:
 	return saves.write(inv.to_save().merged({"view": view}))
 
 
+func snapshot() -> Dictionary:
+	return {"kind": "case", "data": inv.to_save().merged({"view": view}), "label": "%s. %s" % [inv.data["title"], inv.time_name()]}
+
+
 ## Sends a command and saves. A second click on the same button carries the same count and is refused.
 func send(command: Dictionary, stay := false) -> bool:
-	var before := {"phase": inv.phase, "block": inv.block, "commands": inv.commands.size(), "site": inv.site}
+	var before := {"phase": inv.phase, "block": inv.block, "commands": inv.commands.size(), "site": inv.site, "arrest": inv.arrest.is_empty()}
 	command["at"] = inv.commands.size()
 	var error := inv.dispatch(command)
 	if error != "":
@@ -141,13 +146,19 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 			if inv.custody:
 				_queue.append({"pages": Pages.interrogation(inv, inv.talks.values()[0]), "last": "Sit down"})
 		"end_talk": _end_of_talk(command["person"])
+		"secure":
+			view["open"] = ""
+			_queue.append({"pages": Pages.secured(inv, command["place"]), "last": "Proceed"})
+		"serve": _queue.append({"pages": Pages.warrant(inv, command["place"]), "last": "Go in"})
 		"submit":
-			var last: Dictionary = inv.submitted.back()
-			# An order for fingerprints has no page of its own. It's in the news the next half day.
-			if last["approved"] and last["kind"] != "prints":
-				_queue.append({"pages": Pages.warrant(inv, last["place"]) if last["kind"] == "search" else Pages.arrest(inv), "last": "Go in" if last["kind"] == "search" else "Close the folder"})
+			if inv.phase == "briefing":
+				_queue.append({"pages": Pages.warrant(inv, command["place"]), "last": "Go in"})
+		"hand_over": _queue.append({"pages": Pages.handed_over(inv), "last": "Close the folder"})
+	# A bulletin can bring somebody in at the end of anything.
+	if before["arrest"] and not inv.arrest.is_empty():
+		_queue.append({"pages": Pages.arrest(inv), "last": "Proceed"})
 	if inv.phase == "over":
-		if inv.ending["arrested"] == "":
+		if inv.arrest.is_empty():
 			_queue.append({"pages": Pages.unsolved(inv), "last": "Proceed"})
 	elif inv.block != before["block"]:
 		view["open"] = ""
@@ -190,7 +201,7 @@ func refresh() -> void:
 						view["who"] = by
 						view["topic"] = ""
 			show_screen(TalkScreen.new(self))
-		"desk": show_screen(HubScreen.new(self))
+		"desk", "warrant": show_screen(HubScreen.new(self))
 		"over": show_screen(EndScreen.new(self))
 
 
@@ -288,7 +299,7 @@ func file_at(id: String) -> void:
 	file.actions = _actions
 	file.left_title = "The board"
 	file.left = BoardSide.new(self, id)
-	if inv.phase == "desk":
+	if inv.phase in ["desk", "warrant"]:
 		file.close_text = "Back to work"
 	open_sheet(file)
 
@@ -381,6 +392,10 @@ func _mark(id: String) -> String:
 func _about_place(id: String) -> Array:
 	if id in inv.finished:
 		return ["It has been searched."]
+	if inv.warrants.has(id):
+		return ["You have a warrant for it. It covers: %s." % ", ".join(inv.warrants[id].map(func(thing: String) -> String: return str(inv.data["wants"][thing]["name"]).to_lower()))]
+	if inv.filings.any(func(filing: Dictionary) -> bool: return filing["place"] == id):
+		return ["A judge is reading the application."]
 	if inv.consents.has(id):
 		return ["%s says you can look around." % title_of(inv.consents[id])]
 	return ["To ask for a search, tie something on the board to this place."] if inv.data["places"][id]["search"] else []
@@ -408,6 +423,10 @@ func _entry(id: String) -> Dictionary:
 				notes.append("On the witness list.")
 			if inv.data["people"].get(id, {}).get("phone", "") == "only":
 				notes.append("Can be reached by telephone.")
+			if inv.in_custody(id):
+				notes.append("Under arrest since %s." % inv.arrest["when"])
+			elif inv.apb == id:
+				notes.append("Every patrol car is looking for them.")
 			if inv.people.get(id, {}).get("lawyer", false):
 				notes.append("Has asked for a lawyer. No more questions.")
 		"statement":
@@ -415,14 +434,29 @@ func _entry(id: String) -> Dictionary:
 			words = "\"%s\"" % info["text"]
 			notes.append_array(_wording(id))
 		"evidence":
-			if inv.is_item(id):
+			if info.has("lineup"):
+				entry["picture"] = func(area: Vector2) -> Control: return _six(info["lineup"], area)
+			elif inv.is_item(id):
 				entry["picture"] = func(area: Vector2) -> Control: return RoomView.photo(inv, id, info["title"], area)
 				if id in inv.waiting_at_lab():
 					notes.append("The lab has it.")
 				elif inv.released and not inv.marked.has(id):
 					notes.append("Only the photograph. It stayed where it was.")
 	return entry.merged({"kicker": {"person": "Person", "evidence": "Evidence", "statement": "Statement", "record": "Record", "personal": "Something personal"}.get(info["kind"], "Subject"),
-		"title": info["title"], "from": from, "number": inv.number(id), "text": words, "notes": notes})
+		"title": info["title"], "from": from, "number": inv.number(id), "floor": inv.data["items"].get(id, {}).get("floor", false), "text": words, "notes": notes})
+
+
+## Six faces on a card, with the one in question somewhere among them.
+func _six(person: String, area: Vector2) -> Control:
+	var others: Array = ["dolan", "grant", "salas", "ortega", "blake"]
+	others.insert(absi(person.hash()) % 6, person)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	var cell := Vector2((area.x - 8) / 3, (area.y - 4) / 2)
+	for i in others.size():
+		grid.add_child(Look.portrait(others[i], "calm", "Number %d" % (i + 1), cell))
+	grid.custom_minimum_size = area
+	return grid
 
 
 ## Who asked, when, what this person had been shown by then, and what became of the statement.
@@ -432,7 +466,7 @@ func _wording(id: String) -> Array:
 	if first.is_empty():
 		notes.append("Said by %s." % title_of(inv.card(id)["by"]))
 	else:
-		notes.append("Said by %s to %s, %s." % [title_of(inv.card(id)["by"]), title_of(first["by"]), inv.data["times"][first["block"]]])
+		notes.append("Said by %s to %s, %s." % [title_of(inv.card(id)["by"]), title_of(first["by"]), inv.name_of_time(first["block"])])
 		if not first["shown"].is_empty():
 			notes.append("Before saying it, they had been shown or told: %s." % ", ".join(first["shown"].map(func(card: String) -> String: return title_of(card))))
 	if inv.replaced.has(id):
@@ -452,11 +486,14 @@ func _actions(id: String) -> Array:
 	var kind: String = "place" if place else inv.card(id)["kind"]
 	if place and (id == inv.data["scene"]["place"] or id in inv.finished):
 		out.append({"text": "Scene photos", "call": func() -> void: open_sheet(PhotoSheet.new(self, file_at.bind(id), id))})
-	if place and inv.phase == "desk" and inv.consents.has(id) and id not in inv.finished and inv.blocks_left() > 0:
+	if place and inv.phase == "desk" and inv.warrants.has(id) and id not in inv.finished and inv.blocks_left() > 0:
+		out.append({"text": "Serve the warrant", "fill": Look.CORAL, "call": func() -> void: send({"type": "serve", "place": id})})
+	elif place and inv.phase == "desk" and inv.consents.has(id) and id not in inv.finished and inv.blocks_left() > 0:
 		out.append({"text": "Search it", "fill": Look.CORAL, "call": func() -> void: send({"type": "consent_search", "place": id})})
 	if kind == "person" and inv.phase == "desk" and inv.blocks_left() > 0 and id in inv.reachable():
 		out.append({"text": "Go and talk", "fill": Look.PAPER, "call": func() -> void:
-			view["open"] = "go"
+			view["open"] = "arrive"
+			view["at"] = inv.where_is(id)
 			view["plan"] = {}
 			for by: String in inv.setup["detectives"]:
 				view["plan"][by] = id
@@ -468,9 +505,9 @@ func _actions(id: String) -> Array:
 		for value: String in ["believed", "doubted", "contradicted"]:
 			out.append({"text": {"believed": "I believe it", "doubted": "I doubt it", "contradicted": "It's contradicted"}[value], "fill": Look.TEAL if value == now else Look.PAPER,
 				"call": func() -> void: file_send({"type": "stance", "statement": id, "value": "" if value == now else value}, id)})
-	if inv.phase != "desk":
+	if inv.phase not in ["desk", "warrant"]:
 		return out
-	if kind in ["person", "statement"] and inv.blocks_left() > 0:
+	if inv.phase == "desk" and kind in ["person", "statement"] and inv.blocks_left() > 0:
 		if inv.requested.has(id):
 			var waiting: bool = inv.requests.any(func(entry: Dictionary) -> bool: return entry["card"] == id)
 			if waiting:
@@ -479,7 +516,7 @@ func _actions(id: String) -> Array:
 				out.append({"text": "Ask Records", "why": "Records has answered."})
 		else:
 			out.append({"text": "Ask Records", "call": func() -> void: file_send({"type": "records", "card": id}, id), "why": "" if inv.requests_left > 0 else "Records takes two requests a day."})
-	if inv.is_item(id) and inv.marked.has(id):
+	if inv.phase == "desk" and inv.is_item(id) and inv.marked.has(id):
 		out.append({"text": "Lab requests", "fill": Look.TEAL, "call": func() -> void: open_sheet(LabSheet.new(self, id))})
 	if place or kind == "topic":
 		return out

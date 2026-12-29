@@ -7,6 +7,8 @@ const PauseMenu := preload("res://ui/look/pause_menu.gd")
 const SafeSave := preload("res://src/io/safe_save.gd")
 
 signal left
+## A save has been put in place, and the game should open that part of itself again.
+signal reopen(kind: String)
 
 var _pause: Control
 var _had_focus := 0
@@ -111,6 +113,11 @@ func can_save() -> bool:
 
 func save() -> bool:
 	return false
+
+
+## {kind, data, label} of the game as it stands, for a save the player makes.
+func snapshot() -> Dictionary:
+	return {}
 
 
 ## A comic page as a whole screen. "after" runs when it ends or is skipped.

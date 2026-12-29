@@ -107,7 +107,7 @@ func _folder() -> void:
 	page.add_child(Look.line())
 	var head := Look.row([Look.wrapped(info["title"].to_upper(), 26, Look.TITLE)], 8)
 	if int(info.get("number", 0)) > 0:
-		head.add_child(Look.marker(info["number"], 30))
+		head.add_child(Look.marker(info["number"], 30, info.get("floor", false)))
 	page.add_child(head)
 	if not info.get("panel", {}).is_empty():
 		page.add_child(Panel_.make(info["panel"], Vector2(331, 170)))
@@ -138,7 +138,7 @@ func _list(ids: Array) -> void:
 		var info: Dictionary = entry.call(id)
 		var words := Look.row([], 7)
 		if int(info.get("number", 0)) > 0:
-			words.add_child(Look.marker(info["number"], 24))
+			words.add_child(Look.marker(info["number"], 24, info.get("floor", false)))
 		var name_ := Look.column([Look.wrapped(info["title"], 12.5)], 1)
 		if info.get("from", "") != "":
 			name_.add_child(Look.label(info["from"], 10.5))

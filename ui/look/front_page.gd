@@ -15,7 +15,15 @@ static func make(page: Dictionary, area: Vector2) -> Control:
 	node.custom_minimum_size = area
 	node.clip_contents = true
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var edge := area.x * 0.035
+	var print_ := Look.texture("res://art/interface/front-page.png")
+	if print_ != null:
+		var sheet := TextureRect.new()
+		sheet.texture = print_
+		sheet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		sheet.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		node.add_child(Look.place(sheet, 0, 0, area.x, area.y))
+	var edge := area.x * 0.05
 	var wide := area.x - edge * 2
 	var put := func(text: String, y: float, tall: float, font: Font, x := 0.0, w := 1.0, center := true) -> void:
 		node.add_child(Look.place(_fit(text, Vector2(wide * w, area.y * tall), font, center), edge + wide * x, area.y * y))

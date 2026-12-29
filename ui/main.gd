@@ -12,6 +12,7 @@ const CaseHost := preload("res://ui/case/host.gd")
 const CourtHost := preload("res://ui/court/host.gd")
 const Options := preload("res://ui/look/options.gd")
 const Kit := preload("res://ui/kit.gd")
+const Music := preload("res://ui/look/music.gd")
 const OfficeScreen := preload("res://ui/inquiry/office_screen.gd")
 const ReviewScreen := preload("res://ui/review_screen.gd")
 const Run := preload("res://src/run/run.gd")
@@ -39,6 +40,7 @@ var _screen: Control
 
 func _ready() -> void:
 	theme = Kit.theme()
+	add_child(Music.new())
 	Options.restore()
 	var backdrop := ColorRect.new()
 	backdrop.color = Kit.NIGHT
@@ -153,6 +155,8 @@ func new_game() -> void:
 	CourtHost.new().saves.clear()
 	var case := _case()
 	case.saves.clear()
+	# The theme comes in with the first panel.
+	Music.play()
 	case.open_game()
 
 
@@ -173,9 +177,18 @@ func _case() -> CaseHost:
 	run = null
 	var case := CaseHost.new()
 	case.left.connect(show_title)
+	case.reopen.connect(open_saved)
 	case.to_court.connect(func(investigation: RefCounted) -> void: _court().take(investigation))
 	_show(case)
 	return case
+
+
+## Opens whichever part of the game a loaded save belongs to.
+func open_saved(kind: String) -> void:
+	if kind == "case":
+		resume_case()
+	else:
+		resume_court()
 
 
 ## The courtroom on its own, from one of the finished investigations.
@@ -193,6 +206,7 @@ func _court() -> CourtHost:
 	run = null
 	var court := CourtHost.new()
 	court.left.connect(show_title)
+	court.reopen.connect(open_saved)
 	_show(court)
 	return court
 

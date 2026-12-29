@@ -140,10 +140,10 @@ func test_case_every_arrest_reaches_court() -> void:
 			tried[who] = true
 			var trial := Trial.new(game)
 			equal(trial.defendant, who, "the trial is of whoever was arrested")
-			equal(trial.dispatch({"type": "team", "team": ["cole", "grant"]}), "", "two prosecutors take it")
 			var charges: Array = trial.rules["charges"].keys().filter(trial.pre.can_file)
 			ok(not charges.is_empty(), "and there's something to charge")
 			equal(trial.dispatch({"type": "charge", "charge": charges[0]}), "", "which can be filed")
+			equal(trial.dispatch({"type": "team", "team": ["cole", "grant"]}), "", "and two prosecutors take it")
 	ok(tried.size() >= 1, "somebody was arrested")
 
 

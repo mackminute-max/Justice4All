@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/price_calm_ink.png-57e38122661583e5084e9a8271
 
 compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.9
+compress/lossy_quality=0.75
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

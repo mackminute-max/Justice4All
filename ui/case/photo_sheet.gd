@@ -46,7 +46,7 @@ func _build() -> void:
 func _when() -> String:
 	for search: Dictionary in host.inv.court["searches"]:
 		if search["place"] == _place:
-			return host.inv.data["times"][search["block"]]
+			return host.inv.name_of_time(search["block"])
 	return host.inv.data["times"][0]
 
 

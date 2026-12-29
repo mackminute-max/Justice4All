@@ -100,6 +100,22 @@ static func box(content: Control, fill := PAPER, padding := 12.0, shadow := 5.0,
 	return node
 
 
+## A drawn sheet of paper behind something, with its corners kept and its middle stretched. Plain paper stands in if it's missing.
+static func sheet_of(content: Control, path: String, padding: float, edge: float, top := 0.0) -> PanelContainer:
+	var image := texture(path)
+	var node := box(content, PAPER, padding)
+	if image == null:
+		return node
+	var paper := StyleBoxTexture.new()
+	paper.texture = image
+	paper.set_texture_margin_all(edge)
+	paper.set_content_margin_all(padding)
+	paper.content_margin_top = top if top > 0 else padding
+	node.add_theme_stylebox_override("panel", paper)
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	return node
+
+
 static func button(text: String, action: Callable, fill := PAPER, points := 20.0, font: Font = TITLE) -> Button:
 	var node := Button.new()
 	node.text = text.to_upper() if font == TITLE else text
@@ -338,6 +354,88 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 		"small":
 			stroke.call([[4, 8], [4, 19], [16, 19], [16, 8], [4, 8]])
 			stroke.call([[16, 10], [21, 10], [21, 16], [16, 16]])
+		"car":
+			stroke.call([[2, 17], [2, 12], [5, 11], [8, 6], [16, 6], [19, 11], [22, 12], [22, 17], [2, 17]])
+			on.draw_circle(Vector2(7, 18) * k, 2.6 * k, color)
+			on.draw_circle(Vector2(17, 18) * k, 2.6 * k, color)
+		"cuffs":
+			on.draw_arc(Vector2(7, 15) * k, 5 * k, 0, TAU, 24, color, 2.4 * k, true)
+			on.draw_arc(Vector2(17, 9) * k, 5 * k, 0, TAU, 24, color, 2.4 * k, true)
+			stroke.call([[10, 12.5], [14, 11.5]])
+		"recorder":
+			stroke.call([[2, 5], [22, 5], [22, 20], [2, 20], [2, 5]])
+			for x: float in [7.5, 16.5]:
+				on.draw_arc(Vector2(x, 11) * k, 3.2 * k, 0, TAU, 20, color, 2.2 * k, true)
+			stroke.call([[7, 17], [17, 17]])
+		"scales":
+			stroke.call([[12, 2], [12, 21]])
+			stroke.call([[6, 21], [18, 21]])
+			stroke.call([[4, 6], [20, 6]])
+			for x: float in [4.5, 19.5]:
+				stroke.call([[x, 6], [x - 3.5, 14], [x + 3.5, 14], [x, 6]])
+		"search":
+			on.draw_arc(Vector2(10, 10) * k, 6.5 * k, 0, TAU, 28, color, 2.6 * k, true)
+			stroke.call([[15, 15], [21, 21]])
+		"showup":
+			for x: float in [5.0, 12.0, 19.0]:
+				on.draw_circle(Vector2(x, 9) * k, 2.6 * k, color)
+				stroke.call([[x - 2.5, 21], [x - 2.5, 14], [x + 2.5, 14], [x + 2.5, 21]])
+		"polygraph":
+			stroke.call([[1, 12], [5, 12], [7, 4], [10, 20], [13, 8], [15, 16], [17, 12], [23, 12]])
+		"lineup":
+			for x: float in [2.0, 9.0, 16.0]:
+				for y: float in [4.0, 13.0]:
+					stroke.call([[x, y], [x + 5, y], [x + 5, y + 7], [x, y + 7], [x, y]])
+		"phone":
+			stroke.call([[3, 9], [6, 5], [18, 5], [21, 9], [18, 11], [16, 8], [8, 8], [6, 11], [3, 9]])
+			stroke.call([[8, 11], [4, 20], [20, 20], [16, 11]])
+			on.draw_circle(Vector2(12, 15.5) * k, 2.4 * k, color)
+		"hat":
+			stroke.call([[2, 16], [22, 16]])
+			stroke.call([[6, 16], [7, 6], [10, 8], [14, 8], [17, 6], [18, 16]])
+			stroke.call([[6.5, 13], [17.5, 13]])
+		"radio":
+			stroke.call([[12, 10], [8, 22]])
+			stroke.call([[12, 10], [16, 22]])
+			on.draw_circle(Vector2(12, 9) * k, 2.2 * k, color)
+			for r: float in [5.5, 9.0]:
+				on.draw_arc(Vector2(12, 9) * k, r * k, -0.7, 0.7, 10, color, 2.0 * k, true)
+				on.draw_arc(Vector2(12, 9) * k, r * k, PI - 0.7, PI + 0.7, 10, color, 2.0 * k, true)
+		"paper":
+			stroke.call([[3, 4], [21, 4], [21, 20], [3, 20], [3, 4]])
+			stroke.call([[6, 8], [18, 8]])
+			stroke.call([[6, 12], [11, 12]])
+			stroke.call([[14, 12], [18, 12], [18, 16], [14, 16], [14, 12]])
+			stroke.call([[6, 16], [11, 16]])
+		"drawer":
+			stroke.call([[4, 2], [20, 2], [20, 22], [4, 22], [4, 2]])
+			stroke.call([[4, 12], [20, 12]])
+			stroke.call([[9, 7], [15, 7]])
+			stroke.call([[9, 17], [15, 17]])
+		"box":
+			stroke.call([[2, 8], [22, 8], [22, 4], [2, 4], [2, 8]])
+			stroke.call([[4, 8], [4, 21], [20, 21], [20, 8]])
+			stroke.call([[9, 12], [15, 12]])
+		"seal":
+			stroke.call([[4, 2], [18, 2], [18, 11]])
+			stroke.call([[4, 2], [4, 22], [11, 22]])
+			stroke.call([[7, 7], [15, 7]])
+			stroke.call([[7, 11], [13, 11]])
+			on.draw_circle(Vector2(17, 16) * k, 3.6 * k, color)
+			stroke.call([[15, 18], [14, 23]])
+			stroke.call([[19, 18], [20, 23]])
+		"flask":
+			stroke.call([[9, 2], [15, 2]])
+			stroke.call([[10, 2], [10, 9], [3, 21], [21, 21], [14, 9], [14, 2]])
+			stroke.call([[7, 15], [17, 15]])
+		"form":
+			stroke.call([[5, 12], [5, 2], [19, 2], [19, 12]])
+			stroke.call([[2, 12], [22, 12], [22, 19], [2, 19], [2, 12]])
+			for x: float in [6.0, 10.0, 14.0, 18.0]:
+				on.draw_circle(Vector2(x, 15.5) * k, 1.2 * k, color)
+		"envelope":
+			stroke.call([[2, 5], [22, 5], [22, 19], [2, 19], [2, 5]])
+			stroke.call([[2, 6], [12, 14], [22, 6]])
 		"star":
 			var points := PackedVector2Array()
 			for i in 10:
@@ -346,34 +444,55 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 
 
 ## The yellow clipboard with a title and something on it. "tall" is how much of the page can be seen.
+## The drawing keeps its own shape, so its bottom edge runs off the screen. Its clip reaches well down, and the words start under it.
 static func clipboard(title_: String, content: Control, area: Vector2, tall: float) -> Control:
 	var node := Control.new()
 	node.custom_minimum_size = area
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var image := texture("res://art/interface/clipboard.png")
 	var back := TextureRect.new()
-	back.texture = texture("res://art/interface/clipboard.png")
+	back.texture = image
 	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	back.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	node.add_child(place(back, 0, 0, area.x, area.y))
+	node.add_child(place(back, 0, 0, area.x, area.x * image.get_height() / image.get_width() if image != null else area.y))
 	var k := area.x / 340.0
-	node.add_child(place(title(title_, 25 / text_scale), 36 * k, 78 * k))
-	node.add_child(place(scroll(content), 24 * k, 78 * k + 32, area.x - 46 * k, tall))
+	node.add_child(place(title(title_, 25 / text_scale), 36 * k, 106 * k))
+	var top := 106 * k + 32
+	node.add_child(place(scroll(content), 24 * k, top, area.x - 46 * k, minf(tall, 486 * k - top + 8)))
 	return node
 
 
-## A yellow evidence marker with its number.
-static func marker(number: int, side := 26.0) -> Control:
-	var node := box(null, MARKER, 0, 0, 2)
+## A yellow evidence marker with its number: a standing tent for something on the floor, and a flat square for everything else.
+## The squares are taken in turn, one of five drawings.
+static func marker(number: int, side := 26.0, floor_ := false) -> Control:
+	var node := Control.new()
 	node.custom_minimum_size = Vector2(side, side)
+	node.size = node.custom_minimum_size
+	node.clip_contents = true
 	node.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	node.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var text := label(str(number), side * 0.72 / text_scale, TITLE)
+	var image := texture("res://art/interface/evidence-marker.png" if floor_ else "res://art/interface/evidence-marker-c-%d.png" % (posmod(number - 1, 5) + 1))
+	if image != null:
+		var tall := side * image.get_height() / image.get_width()
+		var show_ := TextureRect.new()
+		show_.texture = image
+		show_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		show_.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		show_.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		node.add_child(place(show_, 0, (side - tall) / 2, side, tall))
+	var text := label(str(number), side * 0.66 / text_scale, TITLE)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	node.add_child(text)
+	# The tent's front face sits a little left of its middle.
+	node.add_child(place(text, -side * 0.09 if floor_ else 0.0, 0, side, side))
 	return node
+
+
+## The marker of one item in an investigation.
+static func tag(inv: RefCounted, id: String, side := 26.0) -> Control:
+	return marker(inv.number(id), side, inv.data["items"].get(id, {}).get("floor", false))
 
 
 ## Six dots, some of them filled.
@@ -483,6 +602,19 @@ static func portrait(id: String, expression: String, name_: String, area: Vector
 	inside.add_child(place(picture(image, missing, area - Vector2(6, 6), Rect2(0.2, 0, 0.6, 0.8)), 3, 3))
 	frame.add_child(inside)
 	return frame
+
+
+## A cut-out drawing, shown whole inside an area.
+static func drawing(image: Texture2D, area: Vector2) -> TextureRect:
+	var node := TextureRect.new()
+	node.texture = image
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.custom_minimum_size = area
+	node.size = area
+	return node
 
 
 ## A picture that fills the stage behind everything else.

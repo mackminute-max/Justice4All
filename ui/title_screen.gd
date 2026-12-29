@@ -4,6 +4,10 @@ extends "res://ui/look/stage.gd"
 var _main: Control
 var _cover := false  # the title screen is showing
 var _host := preload("res://ui/court/host.gd")
+const Options := preload("res://ui/look/options.gd")
+const Settings := preload("res://ui/look/settings.gd")
+const Slots := preload("res://src/io/slots.gd")
+var _panel: Control  # the options or the saves, over the main menu
 var _case := preload("res://ui/case/host.gd")
 
 
@@ -51,17 +55,67 @@ func menu() -> void:
 	if in_court:
 		choices.append(["Continue" if not in_case else "Back to court", _main.resume_court])
 	choices.append(["New Game", _new_game.bind(in_case or in_court)])
+	if Slots.any():
+		choices.append(["Load Game", _open_panel.bind("load")])
+	choices.append(["Options", _open_panel.bind("options")])
 	choices.append(["Test tools", _tools])
 	if not OS.has_feature("web"):
 		choices.append(["Quit", func() -> void: get_tree().quit()])
-	var list := Look.column([], 16)
+	# The picture leaves a patch of sky on the right for these.
+	var list := Look.column([], 8)
 	for choice: Array in choices:
-		var button := Look.button(choice[0], choice[1], Look.CORAL if list.get_child_count() == 0 else Look.PAPER, 34 / Look.text_scale)
-		button.custom_minimum_size.y = 62
+		var button := Look.button(choice[0], choice[1], Look.CORAL if list.get_child_count() == 0 else Look.PAPER, 25 / Look.text_scale)
+		button.custom_minimum_size.y = 46
 		list.add_child(button)
-	page.add_child(Look.place(list, 90, 210, 320, 0))
+	page.add_child(Look.place(list, 1056, 24, 208, 0))
 	show_screen(page)
 	Look.focus(list.get_child(0))
+
+
+## The options or the saves, over the main menu. Esc closes them.
+func _open_panel(which: String, at := 0) -> void:
+	_close_panel(false)
+	_panel = Control.new()
+	_panel.size = Look.STAGE
+	var page := Look.column([Look.title("Options" if which == "options" else "Load game", 38 / Look.text_scale), Look.line()], 10)
+	var spots := []
+	if which == "options":
+		spots = Settings.choices(page, func(step: int) -> void:
+			Options.text_size(step)
+			theme = Look.theme()
+			menu()
+			_open_panel("options", step), _open_panel.bind("options", 0))
+		spots.append_array(Settings.radio(page, _open_panel.bind("options", 0)))
+	else:
+		spots = Settings.slots(page, func(number: int) -> void:
+			var kind := Slots.restore(number)
+			if kind != "":
+				_main.open_saved(kind))
+	page.add_child(Look.line())
+	var back := Settings.wide("Back", _close_panel, Look.CORAL)
+	page.add_child(back)
+	Settings.over(_panel, page, 520)
+	screen.add_child(_panel)
+	for button: Button in screen.get_child(1).get_children():
+		button.focus_mode = Control.FOCUS_NONE
+	Look.focus(spots[mini(at, spots.size() - 1)] if not spots.is_empty() else back)
+
+
+func _close_panel(redraw := true) -> void:
+	if _panel != null and is_instance_valid(_panel):
+		_panel.get_parent().remove_child(_panel)
+		_panel.queue_free()
+		_panel = null
+		if redraw:
+			menu()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _panel != null and is_instance_valid(_panel) and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_close_panel()
+	else:
+		super(event)
 
 
 func _new_game(saved: bool) -> void:
