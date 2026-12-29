@@ -24,19 +24,25 @@ func _build() -> void:
 		child.queue_free()
 	var who: String = inv.ending["arrested"]
 	add_child(Look.backdrop("res://art/rooms/district_night.png", ""))
-	add_child(Look.title_card("Arrested" if who != "" else "Unsolved", "Robbery Division", host.when()))
+	var tossed: String = inv.ending.get("thrown_out", "")
+	add_child(Look.title_card("Arrested" if who != "" else "Thrown out" if tossed != "" else "Unsolved", "Robbery Division", host.when()))
 	if who != "":
 		host.signs(self, "To the State", func() -> void: host.to_court.emit(inv), "next")
 	else:
 		host.signs(self, "Back to the start", host.left.emit, "next")
-	var one := _page("%s is under arrest" % host.title_of(who) if who != "" else "Nobody charged", 0)
-	if who == "":
+	var one := _page("%s is under arrest" % host.title_of(who) if who != "" else "No probable cause" if tossed != "" else "Nobody charged", 0)
+	if tossed != "":
+		_lines(one, ["%s was arrested on %s" % [host.title_of(tossed), inv.ending["when"]], "The judge found no probable cause at the first appearance. The case is lost, whoever did it", "What you knew that day is what counted"])
+	elif who == "":
 		_lines(one, [inv.data["closed_text"]])
 	else:
-		var last: Dictionary = inv.submitted.back()
-		one.add_child(Look.Speech.lines("%s: %s" % [inv.rules["decisions"]["da"], " ".join(last["words"])], 15))
-		one.add_child(Look.title("What you swore to", 21))
-		_lines(one, last["draft"]["lines"].filter(func(line: Dictionary) -> bool: return line["in"]).map(func(line: Dictionary) -> String: return Affidavit.sentence(inv, last["draft"]["subject"], line)))
+		_lines(one, ["Arrested on %s%s" % [inv.arrest["when"], ", by the detectives" if inv.arrest["how"] == "go" else ", by patrol, on a bulletin"], "The file goes to the State Attorney's Office, which reviews it and files the charges"])
+		var signed: Array = inv.submitted.filter(func(old: Dictionary) -> bool: return old["approved"])
+		if not signed.is_empty():
+			one.add_child(Look.title("What you swore to", 21))
+			for old: Dictionary in signed:
+				one.add_child(Look.wrapped("For the search of %s:" % inv.data["places"][old["place"]]["short"], 14))
+				_lines(one, old["draft"]["lines"].filter(func(line: Dictionary) -> bool: return line["in"]).map(func(line: Dictionary) -> String: return Affidavit.sentence(inv, old["draft"]["subject"], line)))
 		one.add_child(Look.wrapped("Nobody has told you if you're right.", 15))
 	var two := _page("Left at the scene", 1)
 	two.add_child(Look.wrapped("It's in the photos, for you and for the defense.", 14))
@@ -71,6 +77,7 @@ func _court(page: VBoxContainer) -> void:
 			return "%s leaned on %s%s" % [host.title_of(t["by"]), host.title_of(t["person"]), "" if got.is_empty() else ", and got: %s" % ", ".join(got)])],
 		["Bluffs", court["bluffs"].map(func(b: Dictionary) -> String: return "%s to %s: \"%s\" %s" % [host.title_of(b["by"]), host.title_of(b["person"]), str(b["said"]).replace("\"", "'"), "Nobody ever found out if it was true." if b["true"] == null else "It turned out to be true." if b["true"] else "It wasn't true."])],
 		["Sworn, and not backed up", sworn.keys()],
+		["Taken, and not on the warrant", court["searches"].reduce(func(all: Array, search: Dictionary) -> Array: return all + search.get("outside", []), []).map(host.title_of)],
 		["Exculpatory, and left out", court["left_out"].map(host.title_of)],
 		["Statements that changed", inv.replaced.keys().map(func(id: String) -> String: return "%s: \"%s\" became \"%s\"" % [host.title_of(inv.card(id)["by"]), inv.card(id)["text"], inv.card(inv.replaced[id])["text"]])],
 	]

@@ -47,7 +47,7 @@ func take(investigation: RefCounted) -> void:
 	trial = Trial.new(investigation)
 	view = {"open": "", "news": 0}
 	save()
-	play(Pages.handoff(trial), "Who tries it?", refresh)
+	play(Pages.handoff(trial), "Review the file", refresh)
 
 
 func resume() -> bool:

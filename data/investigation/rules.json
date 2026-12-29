@@ -1,6 +1,8 @@
 {
  "blocks": 8,
  "calls": 2,
+ "after_arrest": 2,
+ "radio": ["records", "favor", "broadcast", "book_polygraph", "arrest"],
  "favors": 2,
  "lab": {
   "few": 6,
@@ -121,7 +123,7 @@
  "rest_law": 2,
  "false_confession_pressure": 3,
  "arrest": {"needs": 8, "tie": 2, "strong": 14},
- "search": {"needs": 7, "tie": 2},
+ "search": {"needs": 7, "tie": 2, "wants": 3},
  "tie_relations": ["id", "scene", "possession", "confessed"],
  "relations": {
   "witnessed": {"name": "Witnessed the crime", "to": "person", "color": "de282c", "text": "This witness saw it happen."},
@@ -162,25 +164,22 @@
   "location": "{it} Evidence is likely to be found at {to}."
  },
  "decisions": {
-  "da": "Assistant State Attorney Ana Robles",
   "judge": "Judge Harold Whitcomb",
-  "no_name": "\"I can't arrest a John Doe. Bring me a name.\"",
-  "empty": "\"There's nothing on this page about {who}.\"",
-  "no_tie": "\"You've told me about {who}. You haven't put {who} in that building when it happened.\"",
-  "thin": "\"This is suspicion. I need probable cause. Give me more that holds {who} to it.\"",
   "unsupported": "\"You also swear that {title} means '{relation}'. I read it twice. It doesn't say that.\"",
   "pending": "\"And you're leaning on {title}, which the lab hasn't finished with.\"",
   "away": "\"And {title} points the other way. You wrote that yourself.\"",
-  "arrest_strong": "\"This holds together. Pick {who} up.\"",
-  "arrest": "\"It's enough for an arrest. A jury will want more. Pick {who} up.\"",
-  "search": "The judge reads it twice and signs. You serve the warrant the same day.",
+  "search": "The judge reads it twice and signs. \"What's on this list, and nothing else.\"",
+  "search_some": "The judge reads it twice, picks up a pen, and signs what's left.",
+  "struck": "The judge draws a line through {thing}. \"Nothing here tells me you'd find that.\"",
+  "no_wants": "\"I might open that door for you,\" the judge says. \"Nothing you've sworn to says what you'd find behind it.\"",
   "no_place": "\"You're asking me to open a door,\" the judge says. \"Nothing here tells me what's behind it.\"",
   "no_tie_search": "\"You suspect {who},\" the judge says. \"Nothing here puts {who} there that night.\"",
   "bad_place": "\"I don't see how any of this leads to {place},\" the judge says.",
-  "thin_search": "\"You may be right about {who},\" the judge says. \"A search needs more than a maybe.\"",
-  "no_prints_name": "\"Whose fingers?\" the judge says. \"I can't order a John Doe to do anything.\"",
-  "prints": "The judge signs. {who} comes in with the order in hand, and holds out both hands without a word.",
-  "thin_prints": "\"It's a small thing to ask of {who},\" the judge says. \"It still takes a reason, and I don't have one yet.\""
+  "thin_search": "\"You may be right about {who},\" the judge says. \"A search needs more than a maybe.\""
+ },
+ "first_appearance": {
+  "held": "\"I find probable cause. Bail is set at twenty thousand dollars.\"",
+  "thrown_out": "\"I've listened for probable cause, and I haven't heard any. This arrest was unlawful. {who} is released.\""
  },
  "types": {
   "scared": {
@@ -278,9 +277,12 @@
  "terms": {
   "exculpatory": ["Exculpatory", "Evidence that points away from a suspect. The State must hand it to the defense. Leaving it out of an affidavit doesn't make it go away."],
   "probable cause": ["Probable cause", "Good reason to believe this person did it. More than a hunch, less than what a jury needs."],
-  "affidavit": ["Affidavit", "A sworn statement of what the police know. An assistant State Attorney reads one before an arrest, and a judge reads one before a search."],
-  "state attorney": ["State Attorney", "Florida's name for the district attorney. The office decides if an arrest holds up, and then tries the case."],
-  "warrant": ["Search warrant", "A judge's permission to search a place. The affidavit has to tie the place to the crime."],
+  "affidavit": ["Affidavit", "A sworn statement of what the police know. A judge reads one before signing a search warrant."],
+  "state attorney": ["State Attorney", "Florida's name for the district attorney. The office reviews what the police bring in, files the charges, and then tries the case."],
+  "warrant": ["Search warrant", "A judge's permission to search a place. The affidavit has to tie the place to the crime, and say what the police expect to find there."],
+  "plain view": ["Plain view", "Police who are lawfully in a place may take something that isn't on their warrant, if it's in the open and anybody can see it belongs to a crime. The defense can argue that it wasn't."],
+  "first appearance": ["First appearance", "Within a day of an arrest, a judge decides if there was probable cause and sets bail."],
+  "bulletin": ["APB", "All points bulletin. Every patrol car gets the name and the description."],
   "canvass": ["Canvassing Witnesses", "Finding the people who were there, and talking to them."],
   "held back": ["Held back", "A detail the police keep out of the news. Only the people who were there should know it."],
   "patience": ["Patience", "How long they'll keep talking, as your detective sees it. Every question uses a little. Repeating yourself uses more."],
@@ -293,9 +295,8 @@
   "mo": ["MO", "Modus operandi. The way somebody does it."],
   "fingerprints": [
    "Fingerprints",
-   "The lab can compare a print from the scene only with somebody whose fingerprints are on file. That takes their permission, an earlier arrest, a judge's order, or an arrest in this case."
+   "The lab can compare a print from the scene only with somebody whose fingerprints are on file. That takes their permission, an earlier arrest, or an arrest in this case."
   ]
  },
- "scene": {"looks": 20, "alone": 25, "interviews": 4},
- "prints": {"needs": 4}
+ "scene": {"looks": 20, "alone": 25, "interviews": 4}
 }

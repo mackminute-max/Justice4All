@@ -10,6 +10,7 @@ const RngStream := preload("res://src/core/rng_stream.gd")
 
 ## Pressed less often, so a case lasts long enough to see most of it.
 const HASTY := ["End interview", "Release it", "End it", "Close it", "Never mind", "Close", "Back to work", "Skip", "Release The Scene", "Release the scene", "Release it", "Floor plan", "End Interview"]
+const KEEN := ["Make an arrest", "Search a place", "Ask for a search warrant", "Go and get them", "Put out an APB", "It takes the half day", "It takes the night", "Write the affidavit", "Ask a judge for a warrant", "Type up", "Add something", "Put it in", "Get a warrant", "Search it now", "Serve it", "Search it", "Bring them up", "Polygraph", "In-person lineup"]
 
 var _main: Control
 var _dice: RngStream
@@ -52,6 +53,11 @@ func _run() -> void:
 			for again in 2:
 				if button.text.to_lower() in HASTY.map(func(text: String) -> String: return text.to_lower()) or _named(button) in HASTY:
 					button = buttons[_dice.below(buttons.size())]
+			# Now and then, what leads to a search or an arrest, which a random hand seldom finds.
+			if _dice.below(4) == 0:
+				var keen := buttons.filter(func(one: Button) -> bool: return one.accessibility_name in KEEN or one.text in KEEN)
+				if not keen.is_empty():
+					button = keen[_dice.below(keen.size())]
 			button.pressed.emit()
 			presses += 1
 			if presses % 80 == 0 and host.inv != null and host.inv == _main._screen.inv:

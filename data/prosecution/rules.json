@@ -108,7 +108,7 @@
    "name": "Ana Robles",
    "personality": "by the book",
    "reads": "high",
-   "profile": "Approved the arrest. Prepares for every way it could go wrong, and expects most of them.",
+   "profile": "Reviews every arrest the Robbery Division makes. Prepares for every way it could go wrong, and expects most of them.",
    "small": "Would you like some water before we go on?",
    "small_theirs": "Thank you for coming in today. Are you comfortable?"
   },
@@ -762,6 +762,11 @@
   ]
  },
  "pretrial": {
+  "review": {
+   "strong": "This holds together. {who} is the one, and I think we can prove it.",
+   "enough": "There's enough here to hold {who}. A jury will want more than that.",
+   "weak": "This looked better on the day you arrested {who} than it does now."
+  },
   "half_days": 2,
   "deposition": 3,
   "margin": 3,
@@ -789,6 +794,7 @@
    "motion_threat": "You write eleven pages about that interview: who was in the room, how long it took, and what was said before and after.",
    "motion_search": "You go back through the affidavit line by line, and write down what was known that day, and who knew it.",
    "never_sent": "The defense was never shown it.",
+   "motion_plain_view": "You draw the room, mark where everybody stood, and write down what they could see from there and why it caught their eye.",
    "motion_consent": "You find out who said yes, who was in the room, and how it was asked, and you put all of it on paper.",
    "motion_photographs": "You write down how the six were chosen, who held them, and that nobody said a word until she'd finished."
   },
@@ -803,11 +809,15 @@
     "threat_out": "I've read what was said to get these answers. The jury won't hear a word of it.",
     "threat_limited": "I don't care for how this was done. The jury may use it to decide who to believe, and for nothing else.",
     "threat_in": "I've read your answer, counsel. It was a hard interview, and people can be asked hard questions. It comes in.",
+    "plain_in": "The police were where they had a right to be, and it was right there to be found. The jury may hear about it.",
+    "plain_some": "Some of this anybody could have seen from the door. The rest they went looking for. The jury hears about the first part only.",
+    "plain_out": "A warrant is a list. This wasn't on it, and nobody would have seen it without going through things. It stays out.",
     "consent_in": "People can open their own doors. I've read who was asked, and what they were told. The jury may hear it.",
     "consent_out": "A person who has just been threatened doesn't invite the police in. They let them in. I'm keeping it out.",
     "photo_in": "Six photographs, and nobody pointed. Whatever she knew before that, you can ask her about it in front of the jury.",
     "photo_out": "She picked the one man she knew. That isn't recognizing a robber. The jury won't hear about it."
    },
+   "plain_view": "The defense wants to keep out {what}. It says the warrant for {place} never mentioned anything of the kind, and nobody had any business picking it up.",
    "consent": "The defense wants to throw out the search of {place}, and everything it turned up. That means {what}. It says {who} never understood that the answer could be no.",
    "photographs": "The defense wants to keep out the photograph {by} picked. It says {by} already knew {who}, so it was never a fair test."
   },

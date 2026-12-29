@@ -149,16 +149,7 @@ func test_investigation_fingerprints() -> void:
 	ok(game.cleared("i_tape", "denny") and not game.cleared("i_tape", "dutton"), "that clears one of them")
 	_do(game, [{"type": "go", "plan": {"cruz": "dutton"}}, _say("cruz", "ask", "t_prints"), {"type": "end_talk", "person": "dutton", "witness": false}, {"type": "finish_talks"}])
 	ok(not game.cards.has("dutton"), "somebody can say no")
-	_do(game, [{"type": "board_subject", "board": 0, "subject": "dutton"}, {"type": "pin", "board": 0, "card": "s_nora_knew", "to": "subject", "rel": "knowledge"}, {"type": "commit", "board": 0}, {"type": "submit", "kind": "prints"}])
-	ok(not game.submitted.back()["approved"], "a judge wants a reason")
-	game = _to_dutton(["i_tape"])
-	_do(game, [_say("cruz", "pin", "t_robbery"), _say("cruz", "ask", "t_van"), {"type": "end_talk", "person": "dutton", "witness": false}, {"type": "finish_talks"}] + _forms({"i_tape": "violet"}) + [
-		{"type": "board_subject", "board": 0, "subject": "dutton"}, {"type": "pin", "board": 0, "card": "s_dutton_closet", "to": "subject", "rel": "knowledge"},
-		{"type": "pin", "board": 0, "card": "s_nora_knew", "to": "subject", "rel": "knowledge"}, {"type": "commit", "board": 0}, {"type": "submit", "kind": "prints"}])
-	ok(game.submitted.back()["approved"], "a small reason will do")
-	ok(game.results.has("i_tape") and game.lab_text("i_tape").contains("Cal Dutton's prints are on it"), "and then the lab can name him")
-	equal(game.phase, "desk", "an order isn't an arrest")
-	ok(game.dispatch({"type": "submit", "kind": "prints"}) != "", "nobody is printed twice")
+	ok(game.dispatch({"type": "submit", "kind": "prints", "place": ""}) != "", "and no judge orders it")
 
 
 ## An earlier arrest leaves a card behind, and so does this one.
@@ -450,32 +441,41 @@ func test_investigation_board() -> void:
 func test_investigation_affidavit() -> void:
 	var game := _to_dutton()
 	_do(game, [_say("cruz", "pin", "t_robbery"), _say("cruz", "ask", "t_van"), _say("cruz", "ask", "t_money"), {"type": "end_talk", "person": "dutton", "witness": false}, {"type": "finish_talks"}])
-	ok(game.dispatch({"type": "submit", "kind": "arrest"}) != "", "it's blank until a board is committed")
+	ok(game.dispatch({"type": "submit", "place": "shop"}) != "", "it's blank until a board is committed")
 	var pin := func(card: String, to: String, rel: String) -> Dictionary: return {"type": "pin", "board": 0, "card": card, "to": to, "rel": rel}
 	_do(game, [{"type": "board_subject", "board": 0, "subject": "dutton"}, pin.call("s_dutton_closet", "subject", "knowledge"), pin.call("s_dutton_swap", "subject", "knowledge"),
 		pin.call("i_shards", "subject", "motive"), {"type": "stance", "statement": "s_dutton_swap", "value": "doubted"}, {"type": "commit", "board": 0}])
 	equal(game.draft["lines"].map(func(line: Dictionary) -> bool: return line["in"]), [true, false, true], "a doubted statement stays out")
 	_do(game, [{"type": "include", "line": 1, "on": true}])
 	ok(Affidavit.sentence(game, "dutton", game.draft["lines"][1]).contains("claims"), "added, it's worded as a claim")
+	equal(game.dispatch({"type": "submit", "place": "shop"}), "say what you're looking for", "a warrant needs a list")
+	ok(game.dispatch({"type": "want", "thing": "vehicle", "card": "i_paint"}) != "", "and only what's on the board can back it")
+	_do(game, [{"type": "want", "thing": "vehicle", "card": "i_shards"}])
 	var before := game.block
-	_do(game, [{"type": "submit", "kind": "arrest"}])
-	equal([game.submitted[0]["approved"], game.block], [false, before + 1], "a refusal costs a block")
-	ok(game.news[0]["text"].contains("building") and game.news[0]["text"].contains("Bits of amber"), "and says why")
+	_do(game, [{"type": "submit", "place": "shop"}])
+	equal([game.submitted.size(), game.block, game.phase], [0, before, "desk"], "asking takes no time, and nobody answers yet")
+	ok(game.dispatch({"type": "submit", "place": "shop"}) != "", "the page is gone")
+	_do(game, [{"type": "wait"}])
+	ok(not game.submitted[0]["approved"] and not game.warrants.has("shop"), "a search needs a string to the place")
+	ok(game.news[0]["title"].contains("refused") and game.news[0]["text"].contains("Bits of amber"), "the judge says why")
 	equal(game.court["overstated"].size(), 1, "the overstated line is kept for court")
-	_do(game, [{"type": "commit", "board": 0}, {"type": "submit", "kind": "search", "place": "shop"}])
-	ok(not game.submitted[1]["approved"], "a search needs a string to the place")
 	_do(game, [pin.call("s_dutton_van", "shop", "location"), {"type": "commit", "board": 0}])
 	_do(game, [{"type": "unpin", "board": 0, "card": "s_dutton_van", "to": "shop"}])
 	equal(game.draft["lines"].size(), 4, "a committed board doesn't change with the wall")
+	_do(game, [{"type": "want", "thing": "vehicle", "card": "i_shards"}])
+	equal(game.dispatch({"type": "submit", "place": "shop"}), "the judge has said no, and you have nothing new", "the same file can't go up twice")
+	game._gain(["r_dutton_debt"])
+	_do(game, [{"type": "submit", "place": "shop"}])
 
 
 func test_investigation_many_strings_are_not_enough() -> void:
 	var game := _past_scene(["i_tray", "i_mug", "i_ash", "i_gum", "i_ext"])
+	game._gain(["dutton"])
 	_do(game, _forms({"i_tray": "powder", "i_mug": "powder", "i_ash": "saliva", "i_gum": "ninhydrin", "i_ext": "powder"}) + [{"type": "wait"}, {"type": "wait"}, {"type": "board_subject", "board": 0, "subject": "dutton"}])
 	for item: String in ["i_tray", "i_mug", "i_ash", "i_gum", "i_ext"]:
 		_do(game, [{"type": "pin", "board": 0, "card": item, "to": "subject", "rel": "scene"}])
-	_do(game, [{"type": "commit", "board": 0}, {"type": "submit", "kind": "arrest"}])
-	ok(not game.submitted[0]["approved"], "five wrong strings convince nobody")
+	_do(game, [{"type": "arrest", "person": "dutton", "how": "go"}])
+	equal(game.ending.get("thrown_out", ""), "dutton", "five wrong strings convince nobody")
 
 
 func test_investigation_a_warning_changes_the_search() -> void:
@@ -488,7 +488,9 @@ func test_investigation_a_warning_changes_the_search() -> void:
 		_do(game, [{"type": "end_talk", "person": "dutton", "witness": false}, {"type": "finish_talks"}, {"type": "board_subject", "board": 0, "subject": "dutton"},
 			{"type": "pin", "board": 0, "card": "s_dutton_closet", "to": "subject", "rel": "knowledge"}, {"type": "pin", "board": 0, "card": "s_dutton_swap", "to": "subject", "rel": "means"},
 			{"type": "pin", "board": 0, "card": "i_shards", "to": "subject", "rel": "scene"}, {"type": "pin", "board": 0, "card": "s_dutton_van", "to": "subject", "rel": "means"},
-			{"type": "pin", "board": 0, "card": "s_dutton_van", "to": "shop", "rel": "location"}, {"type": "commit", "board": 0}, {"type": "submit", "kind": "search", "place": "shop"}])
+			{"type": "pin", "board": 0, "card": "s_dutton_van", "to": "shop", "rel": "location"}, {"type": "commit", "board": 0}, {"type": "want", "thing": "vehicle", "card": "i_shards"},
+			{"type": "want", "thing": "papers", "card": "s_dutton_closet"}, {"type": "submit", "place": "shop"}, {"type": "wait"}, {"type": "serve", "place": "shop"}])
+		equal([game.submitted[0]["wants"], game.submitted[0]["struck"]], [["vehicle"], ["papers"]], "the judge strikes what nothing backs up")
 		ok(game.submitted[0]["approved"], "the judge signs")
 		equal([game.phase, game.site], ["briefing", "shop"], "and the shop is worked like the first scene")
 		_do(game, [{"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}] + game.scene()["areas"].keys().map(func(area: String) -> Dictionary: return {"type": "inventory", "area": area}))
@@ -497,7 +499,8 @@ func test_investigation_a_warning_changes_the_search() -> void:
 		var on := game.block
 		_do(game, _look(["w_receipt"]) + [{"type": "look", "item": "w_cans"}, {"type": "release"}])
 		equal([game.block, game.court["searches"][0]["finds"]], [on + 1, ["w_receipt", "w_cans"]], "it takes the half day, and the court hears what was found")
-		ok(game.dispatch({"type": "submit", "kind": "search", "place": "shop"}) != "", "nobody searches it twice")
+		equal(game.court["searches"][0]["outside"], ["w_receipt", "w_cans"], "and what wasn't on the warrant")
+		ok(game.dispatch({"type": "serve", "place": "shop"}) != "", "nobody searches it twice")
 
 
 func test_investigation_the_wrong_person_can_be_charged() -> void:
@@ -507,8 +510,8 @@ func test_investigation_the_wrong_person_can_be_charged() -> void:
 		{"type": "wait"}, {"type": "board_subject", "board": 0, "subject": "denny"}])
 	for pin: Array in [["s_nora_tall", "id"], ["s_nora_keys", "means"], ["i_sleep", "scene"], ["i_cash", "possession"], ["r_denny_evict", "motive"]]:
 		_do(game, [{"type": "pin", "board": 0, "card": pin[0], "to": "subject", "rel": pin[1]}])
-	_do(game, [{"type": "commit", "board": 0}, {"type": "submit", "kind": "arrest"}])
-	equal([game.phase, game.ending.get("arrested")], ["over", "denny"], "the DA takes it")
+	_do(game, [{"type": "arrest", "person": "denny", "how": "go"}, {"type": "hand_over"}])
+	equal([game.phase, game.ending.get("arrested")], ["over", "denny"], "the State takes it")
 	ok("s_nora_tall" not in game.court["left_out"], "nothing false is recorded")
 
 

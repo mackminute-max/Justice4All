@@ -1,6 +1,6 @@
 extends RefCounted
 ## Plays the investigation by itself, for the tests and the strategy report.
-## It knows what the evidence supports when it builds a board, but not who did it: it charges whoever its file supports best.
+## It knows what the evidence supports when it builds a board, but not who did it: it arrests whoever its file supports best.
 ## It also knows which proof breaks which story, so every style plays its interviews better than a person would.
 ## Styles: careful, random, mark_all, mark_nothing, intimidate, confront_first, no_bluff, bluffer, scene_first.
 
@@ -222,9 +222,6 @@ func _desk() -> void:
 		if not game.people.has(person) and game.calls_left > 0 and _do({"type": "call", "by": game.setup["detectives"][1], "person": person}):
 			_interview(person, [game.setup["detectives"][1]], true)
 			_do({"type": "finish_talks"})
-	_order_prints()
-	if game.phase != "desk":
-		return
 	if game.blocks_left() <= 0:
 		_do({"type": "close"})
 		return
@@ -249,13 +246,15 @@ func _desk() -> void:
 	_visit(next, squad, game.block >= 5)
 
 
-## A judge's order for the fingerprints of whoever the file supports best, once the lab has a print to compare.
-func _order_prints() -> void:
-	var subject: String = game.boards[0]["subject"]
-	if subject == "" or game.cards.has(subject) or game.lifts.is_empty() or game.blocks_left() <= 1:
-		return
-	if _do({"type": "commit", "board": 0}) and Affidavit.judge(game, game.draft, "prints", "")["approved"]:
-		_do({"type": "submit", "kind": "prints"})
+## The two half days after an arrest: the search if there is one, and then the interview room.
+func _after_arrest() -> void:
+	var who: String = game.arrest["person"]
+	if game.blocks_left() <= 0:
+		_do({"type": "hand_over"})
+	elif who in game.bringable() and (int(game.setup["seed"]) + game.block) % 2 == 0:
+		_visit(who, game.setup["detectives"], true)
+	else:
+		_do({"type": "wait"})
 
 
 func _visit(person: String, squad: Array, custody: bool) -> void:
@@ -266,8 +265,17 @@ func _visit(person: String, squad: Array, custody: bool) -> void:
 	_do({"type": "finish_talks"})
 
 
-## Files as soon as somebody can be arrested or searched.
+## Serves a warrant that came back, makes the arrest as soon as the case is strong or time is short, and asks for a warrant whenever a judge would sign one.
+## True if any of it used the half day.
 func _file() -> bool:
+	for place: String in game.warrants:
+		if _do({"type": "serve", "place": place}):
+			return true
+	if not game.arrest.is_empty():
+		_build(game.arrest["person"])
+		_ask_judge(game.arrest["person"])
+		_after_arrest()
+		return true
 	var best := ""
 	var most := -1
 	for subject: String in game.data["support"]:
@@ -280,21 +288,30 @@ func _file() -> bool:
 	if best == "":
 		return false
 	_build(best)
-	if not _do({"type": "commit", "board": 0}):
-		return false
-	var verdict := Affidavit.judge(game, game.draft, "arrest", "")
-	if verdict["approved"] and (verdict["strength"] == "strong" or game.blocks_left() <= 1):
-		_do({"type": "submit", "kind": "arrest"})
-		return true
+	var cause := Affidavit.probable_cause(game, best)
+	if cause == "strong" or cause == "enough" and game.blocks_left() <= 1:
+		return _do({"type": "arrest", "person": best, "how": "go"})
+	_ask_judge(best)
+	return false
+
+
+## An application for every place of theirs that a judge would open.
+func _ask_judge(subject: String) -> void:
 	for place: String in game.places:
-		if not game.data["places"][place]["search"] or game.data["place_of"][place] != best:
+		if game.data["place_of"].get(place, "") != subject or game.search_problem(place) != "":
 			continue
 		for entry: Dictionary in game.data["nexus"][place]:
-			if _do({"type": "pin", "board": 0, "card": entry["card"], "to": place, "rel": "location"}):
-				_do({"type": "commit", "board": 0})
-				if Affidavit.judge(game, game.draft, "search", place)["approved"] and _do({"type": "submit", "kind": "search", "place": place}):
-					return true
-	return false
+			if not _do({"type": "pin", "board": 0, "card": entry["card"], "to": place, "rel": "location"}):
+				continue
+			_do({"type": "commit", "board": 0})
+			for thing: String in game.data["wants"]:
+				for line: Dictionary in game.draft["lines"]:
+					if line["in"] and line["card"] in game.data["wants"][thing]["backs"]:
+						_do({"type": "want", "thing": thing, "card": line["card"]})
+						break
+			if not game.draft["wants"].is_empty() and Affidavit.judge(game, game.draft, place)["approved"]:
+				_do({"type": "submit", "place": place})
+				break
 
 
 ## What the file has that points away from somebody. A careful detective minds that before choosing who to go after.
@@ -331,7 +348,15 @@ func _random() -> Investigation:
 	elif game.phase in ["briefing", "scene"]:
 		_do({"type": "roles", "roles": {game.setup["detectives"][0]: "search", game.setup["detectives"][1]: "search" if game.alone() else "canvass"}})
 		_do({"type": "release"})
+	elif game.phase == "warrant":
+		_do({"type": "let_go"})
+		for person: String in game.talks.values():
+			_do({"type": "end_talk", "person": person, "witness": false})
+		_do({"type": "finish_talks"})
+	while game.apb != "" and game.phase == "desk":
+		_do({"type": "wait"})
 	_do({"type": "close"})
+	_do({"type": "hand_over"})
 	return game
 
 
@@ -358,7 +383,18 @@ func _anything() -> Array:
 			var out := _anything_said(by) + [{"type": "ability", "by": by}]
 			if _dice.below(6) == 0 or game.talks.values().all(func(p: String) -> bool: return game.is_silent(p)):
 				out = [{"type": "end_talk", "person": _pick(game.talks.values()), "witness": _dice.below(2) == 0}, {"type": "finish_talks"}]
+			for place: String in game.data["sites"]:
+				if game.can_secure(place):
+					out.append({"type": "secure", "place": place})
+				if game.can_search_now(place):
+					out.append({"type": "consent_search", "place": place})
+			if _dice.below(6) == 0:
+				out.append({"type": "radio", "request": _pick([{"type": "records", "card": _pick(game.case_file)}, {"type": "broadcast", "target": _pick(game.case_file)}, {"type": "book_polygraph"}])})
 			return out if not out.is_empty() else [{"type": "end_talk", "person": person, "witness": false}]
+		"warrant":
+			if game.draft.is_empty():
+				return [{"type": "commit", "board": 0}, {"type": "let_go"}]
+			return [_anything_wanted(), _anything_wanted(), {"type": "submit", "place": game.securing}, {"type": "let_go"}]
 	var card: String = _pick(game.case_file)
 	var to: String = _pick(["subject"] + game.places)
 	var person: String = _pick(game.reachable()) if not game.reachable().is_empty() else ""
@@ -367,8 +403,21 @@ func _anything() -> Array:
 	var phone: Array = [] if game.callable().is_empty() else [{"type": "call", "by": by, "person": _pick(game.callable())}]
 	return phone + [form, form, {"type": "press", "answer": _pick(["nothing", "confirm", "trade"])}, {"type": "consent_search", "place": _pick(game.data["sites"].keys())}, {"type": "records", "card": card}, {"type": "favor", "desk": _pick(["lab", "records"]), "card": card}, {"type": "stance", "statement": card, "value": _pick(Investigation.STANCES)},
 		{"type": "pin", "board": 0, "card": card, "to": to, "rel": _pick(game.relations_to(to))}, {"type": "pin", "board": 0, "card": card, "to": "subject", "rel": _pick(game.relations_to("subject"))},
-		{"type": "board_subject", "board": 0, "subject": person}, {"type": "commit", "board": 0}, {"type": "submit", "kind": _pick(["arrest", "search", "prints"]), "place": _pick(game.places)},
+		{"type": "board_subject", "board": 0, "subject": person}, {"type": "commit", "board": 0}, {"type": "submit", "place": _pick(game.places)}, {"type": "serve", "place": _pick(game.places)}, {"type": "hand_over"} if _dice.below(4) == 0 else {"type": "wait"},
+		_anything_wanted(), _arrest_anybody(), {"type": "polygraph", "person": person}, {"type": "showup", "witness": "nora", "suspect": person},
 		{"type": "go", "plan": {squad[0]: person, squad[1]: person}, "custody": _dice.below(2) == 0} if person != "" else {"type": "wait"}, {"type": "go", "plan": {by: person}} if person != "" else {"type": "wait"}]
+
+
+func _anything_wanted() -> Dictionary:
+	if game.draft.is_empty():
+		return {"type": "commit", "board": 0}
+	return {"type": "want", "thing": _pick(game.data["wants"].keys()), "card": _pick(game.draft["lines"])["card"]}
+
+
+## Random play would throw most cases away in the first minute, so it waits until somebody can be held.
+func _arrest_anybody() -> Dictionary:
+	var who: Array = game.data["support"].keys().filter(func(id: String) -> bool: return id in game.case_file and (Affidavit.probable_cause(game, id) != "" or _dice.below(60) == 0))
+	return {"type": "arrest", "person": _pick(who), "how": _pick(["go", "apb"])} if not who.is_empty() else {"type": "wait"}
 
 
 func _anything_said(by: String) -> Array:

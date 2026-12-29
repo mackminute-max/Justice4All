@@ -43,7 +43,7 @@ func _tabs() -> void:
 		tabs.add_child(Look.button(_end_name("subject", i).get_slice(" ", 1) if inv.boards.size() > 2 else _end_name("subject", i), func() -> void:
 			host.view["board"] = i
 			host.file_at(_chosen), Look.TEAL if i == _index else Look.PAPER, 16 / Look.text_scale))
-	if inv.boards.size() < 4 and inv.phase == "desk":
+	if inv.boards.size() < 4 and inv.phase in ["desk", "warrant"]:
 		tabs.add_child(Look.button("New board", func() -> void:
 			host.view["board"] = inv.boards.size()
 			host.file_send({"type": "board_new"}, _chosen), Look.PAPER, 16 / Look.text_scale))
@@ -88,7 +88,7 @@ func _board() -> void:
 			if not _nodes.has(id):
 				_add(id, _card(id))
 	if board["pins"].is_empty():
-		var hint := "Open something on the right and pin it here. Then say how it connects." if inv.phase == "desk" else "The board is back at the District. You can start on it once the scene is released."
+		var hint := "Open something on the right and pin it here. Then say how it connects." if inv.phase in ["desk", "warrant"] else "The board is back at the District. You can start on it once the scene is released."
 		_cork.add_child(Look.place(Look.box(Look.wrapped(hint, 14), Look.PAPER, 12, 4), 146, 300, 300, 80))
 	await get_tree().process_frame
 	if is_inside_tree():

@@ -362,6 +362,17 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 			on.draw_arc(Vector2(7, 15) * k, 5 * k, 0, TAU, 24, color, 2.4 * k, true)
 			on.draw_arc(Vector2(17, 9) * k, 5 * k, 0, TAU, 24, color, 2.4 * k, true)
 			stroke.call([[10, 12.5], [14, 11.5]])
+		"recorder":
+			stroke.call([[2, 5], [22, 5], [22, 20], [2, 20], [2, 5]])
+			for x: float in [7.5, 16.5]:
+				on.draw_arc(Vector2(x, 11) * k, 3.2 * k, 0, TAU, 20, color, 2.2 * k, true)
+			stroke.call([[7, 17], [17, 17]])
+		"scales":
+			stroke.call([[12, 2], [12, 21]])
+			stroke.call([[6, 21], [18, 21]])
+			stroke.call([[4, 6], [20, 6]])
+			for x: float in [4.5, 19.5]:
+				stroke.call([[x, 6], [x - 3.5, 14], [x + 3.5, 14], [x, 6]])
 		"search":
 			on.draw_arc(Vector2(10, 10) * k, 6.5 * k, 0, TAU, 28, color, 2.6 * k, true)
 			stroke.call([[15, 15], [21, 21]])

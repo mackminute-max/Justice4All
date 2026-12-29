@@ -45,6 +45,18 @@ func _partners(right: float) -> void:
 		x -= 13
 
 
+## The radio in the car, beside the paper buttons, until the call has been made. Gives back how far the buttons reach now.
+func _radio(right: float) -> float:
+	if not inv.on_trip() or inv.radioed:
+		return right
+	var set_ := Look.button("", func() -> void: host.open_sheet(host.RadioSheet.new(host)), Look.PAPER)
+	set_.add_child(Look.place(Look.symbol("radio", 28), 10, 10))
+	set_.accessibility_name = "Radio the District"
+	set_.tooltip_text = "Radio the District"
+	add_child(Look.place(set_, Look.STAGE.x - right - 48, 15, 48, 49))
+	return right + 57
+
+
 ## The search has turned up something this one hasn't asked anybody about.
 func _has_news(by: String) -> bool:
 	return by != view["who"] and inv.phase == "scene" and inv.roles.get(by, "") != "search" and inv.looked.any(func(item: String) -> bool: return not view["finds"].has(item))

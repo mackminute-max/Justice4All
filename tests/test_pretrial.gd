@@ -14,7 +14,7 @@ func _trial(which: int) -> Trial:
 ## A trial in the State Attorney's Office, with the charge filed.
 func _office(which: int, charge := "armed", sent := false) -> Trial:
 	var trial := _trial(which)
-	_do(trial, [{"type": "team", "team": ["cole", "grant"]}, {"type": "charge", "charge": charge}])
+	_do(trial, [{"type": "charge", "charge": charge}, {"type": "team", "team": ["cole", "grant"]}])
 	if sent:
 		_do(trial, [{"type": "serve", "hold": []}])
 	return trial
@@ -95,7 +95,6 @@ func test_pretrial_never_reads_the_truth() -> void:
 func test_pretrial_every_file_supports_a_charge() -> void:
 	for which in 10:
 		var trial := _trial(which)
-		_do(trial, [{"type": "team", "team": ["cole", "grant"]}])
 		ok(trial.rules["charges"].keys().any(trial.pre.can_file), "file %d can be charged" % which)
 		for charge: String in trial.rules["charges"]:
 			if not trial.pre.can_file(charge):
@@ -195,7 +194,7 @@ func test_pretrial_searches() -> void:
 	var worth: int = _trial(0).warrant_strength("shop")
 	for want: Array in [[worth + 9, true, "search_out"], [worth + 1, false, "search_out"], [worth + 1, true, "search_in"], [worth, false, "search_in"]]:
 		var trial := _office(0, "armed", true)
-		equal(trial.pre.motions.map(func(motion: Dictionary) -> String: return motion["id"]), ["search:shop"], "the shop is challenged")
+		equal(trial.pre.motions.map(func(motion: Dictionary) -> String: return motion["id"]), ["search:shop", "plain_view:shop"], "the shop is challenged, and so is what wasn't on the list")
 		trial.inv.rules["search"]["needs"] = want[0]
 		_do(trial, [{"type": "place", "card": "w_bag", "part": "after", "witness": trial.inv.setup["detectives"][0]}] + ([{"type": "answer_motion", "motion": "search:shop"}] if want[1] else []) + [{"type": "hearing"}])
 		equal(trial.pre.motions[0]["ruling"], want[2], "a search that needs %d, answered %s" % [want[0], want[1]])

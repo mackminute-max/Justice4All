@@ -49,9 +49,9 @@ static func release() -> Array:
 
 static func shift(inv: Investigation) -> Array:
 	var morning: bool = inv.block % 2 == 0
-	var words: String = "%d half day%s left." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s"]
+	var words: String = "%d half day%s left%s." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s", "" if inv.arrest.is_empty() else " before the file goes to the State Attorney"]
 	if inv.blocks_left() <= 0:
-		words = "The lieutenant wants an affidavit tonight, or the case goes in a drawer."
+		words = "The lieutenant wants an arrest tonight, or the case goes in a drawer." if inv.arrest.is_empty() else "The State Attorney's Office is waiting for the file."
 	return [{"title": inv.time_name(), "note": "", "panels": [(DAY if morning and inv.blocks_left() > 0 else NIGHT).merged({"words": words})]}]
 
 
@@ -75,12 +75,30 @@ static func consent(inv: Investigation, place: String) -> Array:
 	return [{"title": "With permission", "note": "", "panels": [DOOR.merged({"words": "%s. %s has said the detectives may look around, and signs a form that says so." % [inv.data["places"][place]["name"], inv.card(inv.consents[place])["title"]]})]}]
 
 
+## The cuffs, the ride, the booking desk, and the judge who only wants to know one thing.
 static func arrest(inv: Investigation) -> Array:
-	var who: String = inv.card(inv.ending["arrested"])["title"]
+	var who: String = inv.card(inv.arrest["person"])["title"]
+	var out: bool = inv.arrest["strength"] == ""
+	var words: Dictionary = inv.rules["first_appearance"]
+	var bench: Array = [{"room": "courtroom", "see": "A courtroom, nearly empty", "who": "The judge", "words": words["thrown_out" if out else "held"].format({"who": who})}]
+	if out:
+		bench.append(DOOR.merged({"words": "%s goes home, and the case goes too." % who}))
 	return [
-		{"title": "The arrest", "note": "", "panels": [HANDCUFFS.merged({"words": "%s. %s is under arrest." % [inv.data["times"][inv.ending["block"]], who]}), BACK_SEAT.merged({"words": "Nobody says anything on the way in."}), STATION.merged({"words": "The report is typed by midnight."})]},
-		{"title": "The State Attorney", "note": "", "panels": [FILE_LANDS.merged({"words": "The file lands on a desk across town."}), {"room": "state-attorney-day", "see": "The State Attorney's Office: tall windows, law books, wood paneling", "words": "From here, somebody has to prove it."}]},
+		{"title": "The arrest", "note": "", "panels": [HANDCUFFS.merged({"words": "%s. %s is under arrest." % [inv.arrest["when"], who] if inv.arrest["how"] == "go" else "%s. A patrol car finds %s, and calls it in." % [inv.arrest["when"], who]}),
+			BACK_SEAT.merged({"words": "Nobody says anything on the way in."}), STATION.merged({"words": "Photograph, fingerprints, property envelope."})]},
+		{"title": "First appearance", "note": "", "panels": bench},
 	]
+
+
+## The file goes across town.
+static func handed_over(_inv: Investigation) -> Array:
+	return [{"title": "The State Attorney", "note": "", "panels": [FILE_LANDS.merged({"words": "The file lands on a desk across town."}), {"room": "state-attorney-day", "see": "The State Attorney's Office: tall windows, law books, wood paneling", "words": "From here, somebody has to prove it."}]}]
+
+
+## One of them stays at the door, and the other drives back.
+static func secured(inv: Investigation, place: String) -> Array:
+	var two: Array = inv.setup["detectives"].map(func(by: String) -> String: return str(inv.detective(by)["name"]).get_slice(" ", 0))
+	return [{"title": "Nobody touches anything", "note": "", "panels": [DOOR.merged({"words": "%s stays at %s. Nobody goes in, and nothing comes out." % [two[1], inv.data["places"][place]["short"]]}), {"mood": "mood-city-day", "see": "Miami's skyline, behind palm trees", "words": "%s drives back to write it up." % two[0]}]}]
 
 
 static func unsolved(inv: Investigation) -> Array:

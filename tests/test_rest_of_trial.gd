@@ -18,7 +18,7 @@ func _do(trial: Trial, commands: Array) -> void:
 
 func _panel(which: int) -> Trial:
 	var trial := _trial(which)
-	_do(trial, [{"type": "team", "team": ["cole", "grant"]}, {"type": "charge", "charge": "armed"}, {"type": "serve", "hold": []}, {"type": "order", "witness": "nora", "to": 0}])
+	_do(trial, [{"type": "charge", "charge": "armed"}, {"type": "team", "team": ["cole", "grant"]}, {"type": "serve", "hold": []}, {"type": "order", "witness": "nora", "to": 0}])
 	if not trial.pre.motions.is_empty():
 		_do(trial, [{"type": "hearing"}, {"type": "hearing_done"}])
 	_do(trial, [{"type": "go"}])

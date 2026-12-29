@@ -1,5 +1,5 @@
 extends RefCounted
-## Turns a board into an affidavit, and decides whether the State Attorney's Office or a judge accepts it.
+## Turns a board into an affidavit for a search warrant, and decides what a judge makes of it. Also decides whether an arrest had probable cause.
 ## The decision depends on what the evidence supports, never on how many strings there are or on who did it.
 
 
@@ -9,7 +9,7 @@ static func draft(game: RefCounted, index: int) -> Dictionary:
 	var lines := []
 	for entry: Dictionary in board["pins"]:
 		lines.append({"card": entry["card"], "to": entry["to"], "rel": entry["rel"], "in": game.stances.get(entry["card"], "") not in ["doubted", "contradicted"]})
-	return {"board": index, "subject": board["subject"], "lines": lines}
+	return {"board": index, "subject": board["subject"], "lines": lines, "wants": {}}
 
 
 ## The sentence a line adds. A doubted statement is worded as a claim.
@@ -43,61 +43,68 @@ static func name_of(game: RefCounted, subject: String) -> String:
 	return "John Doe" if subject == "" else game.card(subject)["title"]
 
 
-## {approved, words, strength, overstated}
-static func judge(game: RefCounted, draft_: Dictionary, kind: String, place: String) -> Dictionary:
+## {approved, words, wants, struck, overstated}. The judge first decides whether there's a reason to open the door at all, and then goes down the list.
+static func judge(game: RefCounted, draft_: Dictionary, place: String) -> Dictionary:
 	var words: Dictionary = game.rules["decisions"]
 	var subject: String = draft_["subject"]
 	var weighed := weigh(game, draft_)
-	var out := {"approved": false, "words": [], "strength": "", "overstated": weighed["overstated"]}
+	var out := {"approved": false, "words": [], "wants": [], "struck": [], "overstated": weighed["overstated"]}
 	var who := name_of(game, subject)
-	var fill := func(key: String) -> String:
-		return words[key].format({"who": who, "place": game.data["places"].get(place, {}).get("name", "")})
-	if kind == "arrest":
-		var needs: Dictionary = game.rules["arrest"]
-		if subject == "":
-			out["words"] = [fill.call("no_name")]
-			return out
-		if weighed["total"] >= needs["needs"] and weighed["tie"] >= needs["tie"]:
-			out["approved"] = true
-			# A case that leaves out what points the other way isn't as strong as it reads.
-			out["strength"] = "strong" if weighed["total"] - omitted(game, draft_) >= needs["strong"] else "enough"
-			out["words"] = [fill.call("arrest_strong" if out["strength"] == "strong" else "arrest")]
-			return out
-		if weighed["count"] == 0:
-			out["words"].append(fill.call("empty"))
-		else:
-			out["words"].append(fill.call("no_tie" if weighed["tie"] < needs["tie"] else "thin"))
-	elif kind == "prints":
-		if subject == "":
-			out["words"] = [fill.call("no_prints_name")]
-			return out
-		if weighed["total"] >= game.rules["prints"]["needs"]:
-			out["approved"] = true
-			out["words"] = [fill.call("prints")]
-			return out
-		out["words"].append(fill.call("empty" if weighed["count"] == 0 else "thin_prints"))
+	var fill := func(key: String, thing := "") -> String:
+		return words[key].format({"who": who, "place": game.data["places"].get(place, {}).get("name", ""), "thing": thing})
+	var strings: Array = draft_["lines"].filter(func(line: Dictionary) -> bool: return line["in"] and line["to"] == place and line["rel"] == "location")
+	var tied: bool = strings.any(func(line: Dictionary) -> bool: return leads_to(game, line["card"], place))
+	if strings.is_empty():
+		out["words"].append(fill.call("no_place"))
+	elif not tied or game.data["place_of"][place] != subject:
+		out["words"].append(fill.call("bad_place"))
+	elif weighed["tie"] < game.rules["search"]["tie"]:
+		out["words"].append(fill.call("no_tie_search"))
+	elif weighed["total"] < game.rules["search"]["needs"]:
+		out["words"].append(fill.call("thin_search"))
 	else:
-		var strings: Array = draft_["lines"].filter(func(line: Dictionary) -> bool: return line["in"] and line["to"] == place and line["rel"] == "location")
-		var tied: bool = strings.any(func(line: Dictionary) -> bool: return leads_to(game, line["card"], place))
-		var owner: String = game.data["place_of"][place]
-		if strings.is_empty():
-			out["words"].append(fill.call("no_place"))
-		elif not tied or owner != subject:
-			out["words"].append(fill.call("bad_place"))
-		elif weighed["tie"] < game.rules["search"]["tie"]:
-			out["words"].append(fill.call("no_tie_search"))
-		elif weighed["total"] >= game.rules["search"]["needs"]:
-			out["approved"] = true
-			out["words"] = [fill.call("search")]
+		for thing: String in draft_["wants"]:
+			out["wants" if backs(game, draft_, thing) else "struck"].append(thing)
+		out["approved"] = not out["wants"].is_empty()
+		out["words"].append(fill.call("search" if out["struck"].is_empty() else "search_some" if out["approved"] else "no_wants"))
+		if out["approved"]:
+			for thing: String in out["struck"]:
+				out["words"].append(fill.call("struck", game.data["wants"][thing]["name"].to_lower()))
 			return out
-		else:
-			out["words"].append(fill.call("thin_search"))
 	for line: Dictionary in weighed["overstated"]:
 		out["words"].append(words["pending" if line["pending"] else "unsupported"].format({"title": game.card(line["card"])["title"], "relation": game.rules["relations"][line["rel"]]["name"]}))
 		break
 	if not weighed["away"].is_empty():
 		out["words"].append(words["away"].format({"title": game.card(weighed["away"][0])["title"]}))
 	return out
+
+
+## Whether the card the player pointed to is a reason to look for this, and is sworn to in the affidavit.
+static func backs(game: RefCounted, draft_: Dictionary, thing: String) -> bool:
+	var id: String = draft_["wants"][thing]
+	return id in game.data["wants"][thing]["backs"] and draft_["lines"].any(func(line: Dictionary) -> bool: return line["card"] == id and line["in"])
+
+
+## "strong", "enough", or nothing if an arrest wouldn't stand. It rests on everything the detectives know, whatever is on the board.
+static func probable_cause(game: RefCounted, person: String) -> String:
+	var lines := []
+	for entry: Dictionary in game.data["support"].get(person, []):
+		if entry["card"] in game.case_file:
+			for rel: String in entry["rel"]:
+				if rel != "exculpatory":
+					lines.append({"card": entry["card"], "to": "subject", "rel": rel, "in": true})
+	# Two things that only mean something together count if somebody has put them together.
+	for board: Dictionary in game.boards:
+		if board["subject"] == person:
+			for entry: Dictionary in board["pins"]:
+				if entry["to"] != "subject" and entry["rel"] != "location":
+					lines.append({"card": entry["card"], "to": entry["to"], "rel": entry["rel"], "in": true})
+	var known := {"subject": person, "lines": lines}
+	var weighed := weigh(game, known)
+	var needs: Dictionary = game.rules["arrest"]
+	if weighed["total"] < needs["needs"] or weighed["tie"] < needs["tie"]:
+		return ""
+	return "strong" if weighed["total"] - omitted(game, known) >= needs["strong"] else "enough"
 
 
 ## Adds up what the included lines support. Several lines about the same fact count once, at the best of them.

@@ -1,9 +1,9 @@
 extends RefCounted
-## Everything between the arrest and the first witness: who tries the case, the charge, the State's story, the half days of preparation,
+## Everything between the police and the first witness: the State Attorney's review and the charge, who tries the case, the State's story, the half days of preparation,
 ## what goes to the defense, depositions, plea talks, and what the judge keeps out.
 ## There are no dice, and nothing here knows who did it. Commands come through the trial's dispatch(), so they are saved with it.
 
-const STAGES := ["handoff", "charge", "office", "hearing"]
+const STAGES := ["charge", "handoff", "office", "hearing"]
 const RECORDS := "records"
 
 var game: RefCounted
@@ -80,7 +80,7 @@ func _tell(title: String, text: String, gives: Array = []) -> void:
 	news.append({"title": title, "text": text, "gives": gives, "at": game.commands.size()})
 
 
-# --- The handoff and the charge ---
+# --- The review, the charge and the team ---
 
 
 func _team(two: Array) -> String:
@@ -90,10 +90,11 @@ func _team(two: Array) -> String:
 		return "choose two prosecutors"
 	game.team = two.duplicate()
 	game.by = two[0]
-	game.stage = "charge"
+	game.stage = "office"
 	for id: String in game.case_file:
 		if is_paper(id):
 			unsent[id] = true
+	_from_the_board()
 	return ""
 
 
@@ -102,7 +103,13 @@ func is_paper(id: String) -> bool:
 	return game.card(id)["kind"] in ["evidence", "statement", "record"]
 
 
-## What the file has for one part of a charge. The arrest itself was approved on proof that the defendant did it.
+## What the State Attorney's Office makes of the police file, before anything is filed. It counts what came in after the arrest too.
+func review() -> String:
+	var now: String = game.inv.Affidavit.probable_cause(game.inv, game.defendant)
+	return rules["review"][now if now != "" else "weak"].format({"who": game.title_of(game.defendant)})
+
+
+## What the file has for one part of a charge.
 func proof(part: String) -> Array:
 	if part == "identity":
 		return game.data["support"][game.defendant].filter(func(entry: Dictionary) -> bool:
@@ -125,8 +132,7 @@ func _charge(id: String) -> String:
 		return "the file has nothing for one part of that charge"
 	game.charge = id
 	game.filed = id
-	game.stage = "office"
-	_from_the_board()
+	game.stage = "handoff"
 	return ""
 
 
@@ -662,6 +668,8 @@ func _find_motions() -> void:
 		var why: String = rules["motions"]["left_out"].format({"the": game.about(left[0])}) if not left.is_empty() else rules["motions"]["thin"]
 		motions.append({"id": "search:" + place, "kind": "search", "cards": cards, "place": place, "answered": false, "ruling": "", "said": "",
 			"text": rules["motions"]["search"].format({"place": game.data["places"][place]["short"], "why": why, "what": _together(cards.keys().map(game.about))})})
+	for search: Dictionary in game.inv.court["searches"]:
+		_question_plain_view(search)
 	var pick: Dictionary = words.get("photo_pick", {}).get(game.defendant, {})
 	if not pick.is_empty() and pick["card"] in game.case_file and not game.taken_back(pick["card"]):
 		motions.append({"id": "photographs", "kind": "photographs", "cards": {pick["card"]: "photographs"}, "place": "", "answered": false, "ruling": "", "said": "",
@@ -679,6 +687,26 @@ func _question_consent(search: Dictionary, cards: Dictionary) -> void:
 		"text": rules["motions"]["consent"].format({"place": game.data["places"][search["place"]]["short"], "who": game.title_of(who), "what": _together(cards.keys().map(game.about))})})
 
 
+## Something the police carried out of there that wasn't on the warrant. The defense only fights over what hurts.
+func _question_plain_view(search: Dictionary) -> void:
+	var cards := {}
+	for id: String in search.get("outside", []):
+		if id in game.case_file and proof("identity").has(id):
+			cards[id] = "plain_view"
+	if cards.is_empty() or game.data["place_of"][search["place"]] != game.defendant:
+		return
+	motions.append({"id": "plain_view:" + search["place"], "kind": "plain_view", "cards": cards, "place": search["place"], "wants": search["wants"], "answered": false, "ruling": "", "said": "",
+		"text": rules["motions"]["plain_view"].format({"what": _together(cards.keys().map(game.about)), "place": game.data["places"][search["place"]]["short"]})})
+
+
+## Out in the open, it stands. Something hidden stands only if the police could look there for what was on the list, and papers only if somebody can say why anyone was reading them.
+func _in_plain_view(id: String, motion: Dictionary) -> bool:
+	match game.data["plain_view"].get(id, "paper"):
+		"open": return true
+		"hidden": return motion["wants"].any(func(thing: String) -> bool: return thing in game.data["small"])
+	return motion["answered"]
+
+
 func _answer_motion(id: String) -> String:
 	if _busy() != "":
 		return _busy()
@@ -686,7 +714,7 @@ func _answer_motion(id: String) -> String:
 		if motion["id"] == id and not motion["answered"]:
 			motion["answered"] = true
 			_tell("Your answer is filed", rules["words"]["motion_" + motion["kind"]])
-			_spend("motion", "The judge has your answer to the motion about %s." % {"search": "the search", "consent": "the search", "photographs": "the photographs", "threat": "the interview"}[motion["kind"]])
+			_spend("motion", "The judge has your answer to the motion about %s." % {"search": "the search", "consent": "the search", "plain_view": "what wasn't on the warrant", "photographs": "the photographs", "threat": "the interview"}[motion["kind"]])
 			return ""
 	return "there's nothing to answer"
 
@@ -719,6 +747,10 @@ func _rule(motion: Dictionary) -> String:
 		var agreed_to: bool = motion["answered"] and not motion["hard"]
 		game.rule_on_consent(motion["cards"].keys(), agreed_to)
 		return "consent_in" if agreed_to else "consent_out"
+	if motion["kind"] == "plain_view":
+		var stays: Array = motion["cards"].keys().filter(_in_plain_view.bind(motion))
+		game.rule_on_plain_view(motion["cards"].keys(), stays)
+		return "plain_out" if stays.is_empty() else "plain_in" if stays.size() == motion["cards"].size() else "plain_some"
 	if motion["kind"] == "photographs":
 		game.rule_on_photographs(motion["cards"].keys()[0], motion["answered"])
 		return "photo_in" if motion["answered"] else "photo_out"
@@ -802,7 +834,7 @@ func skip() -> void:
 
 
 func _drop() -> String:
-	if game.stage not in ["charge", "office"]:
+	if game.stage not in ["charge", "handoff", "office"]:
 		return "not now"
 	return game.end("dropped")
 

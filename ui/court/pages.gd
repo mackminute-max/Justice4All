@@ -37,7 +37,7 @@ static func _court(who: String, panels: Array) -> Array:
 	return pages
 
 
-## The file changes hands.
+## The file changes hands, and the State Attorney reads it.
 static func handoff(trial: Trial) -> Array:
 	var words: Array = trial.pre.words["handoff"]
 	return [{"title": "The State of Florida v. %s" % trial.title_of(trial.defendant), "note": "", "panels": [

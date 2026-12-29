@@ -8,6 +8,7 @@ const Look := preload("res://ui/look/look.gd")
 var _main: Control
 var _failed := 0
 var _shots := ""
+var _whole := false  # an error on the way stops the second part without a word
 
 
 func _initialize() -> void:
@@ -40,11 +41,11 @@ func _run() -> void:
 	await _wait()
 	var hub: Control = host.screen
 	await _shot("desk")
-	_check(_tiles(hub).size() == 18, "eighteen actions on the desk")
+	_check(_tiles(hub).size() == 20, "twenty actions on the desk")
 	_check(_tiles(hub).all(func(tile: Button) -> bool: return not tile.disabled), "none of them grayed out")
 	for action: Array in hub.ACTIONS:
 		var id: String = action[0]
-		if id in ["file", "lab", "affidavit", "shift"]:
+		if id in ["file", "lab", "affidavit", "shift", "handover"]:
 			hub._open(id)
 			await _wait()
 			_check(host.sheet != null or host.has_note(), "%s opens" % id)
@@ -141,8 +142,159 @@ func _run() -> void:
 	await _wait()
 	await _press(host, "go", "Go")
 	await _shot("arrive_or_talk")
+	await _the_rest()
+	_check(_whole, "the walk got to the end")
 	print("%d problems" % _failed)
 	quit(1 if _failed > 0 else 0)
+
+
+## A radio call, a warrant at the door, an advance warrant, and an arrest that isn't the end.
+func _the_rest() -> void:
+	_main.start_case("")
+	await _wait()
+	var host: Control = _main._screen
+	host.send_out(["cruz", "price"])
+	host.send({"type": "roles", "roles": {"cruz": "canvass", "price": "search"}})
+	host.send({"type": "release"})
+	var inv = host.inv
+	inv._gain(["dutton", "skip", "denny", "carol", "shop", "s_denny_van", "s_dutton_swap", "s_dutton_closet", "r_dutton_debt", "s_dutton_van", "s_dutton_alone", "s_dutton_drive"])
+	for pin: Array in [["s_dutton_closet", "subject", "knowledge"], ["s_denny_van", "subject", "scene"], ["s_dutton_swap", "subject", "means"], ["r_dutton_debt", "subject", "motive"], ["s_dutton_van", "shop", "location"]]:
+		inv.dispatch({"type": "board_subject", "board": 0, "subject": "dutton"})
+		inv.dispatch({"type": "pin", "board": 0, "card": pin[0], "to": pin[1], "rel": pin[2]})
+	host.send({"type": "go", "plan": {"cruz": "dutton"}})
+	_clear(host)
+	await _wait()
+	_check(_named(host.screen, "Radio the District") != null, "the radio is on the interview screen")
+	await _shot("talk_radio")
+	_named(host.screen, "Radio the District").pressed.emit()
+	await _wait()
+	_named(host.sheet, "Records").pressed.emit()
+	await _wait()
+	await _shot("radio")
+	host.sheet._send({"type": "records", "card": "dutton"})
+	await _wait()
+	_check(inv.radioed and host.has_note() and host.sheet == null, "the call is made, and answered")
+	await _shot("radio_done")
+	host.close_note()
+	host.send({"type": "talk", "by": "cruz", "verb": "ask", "card": "t_look"})
+	await _wait()
+	var hold: Button = _named(host.screen, "Get a warrant")
+	_check(hold != null, "he refuses, and the place can be held")
+	await _shot("talk_refused")
+	host.send({"type": "secure", "place": "shop"})
+	await create_timer(0.3).timeout
+	await _shot("secured_page")
+	_clear(host)
+	await _wait()
+	await _shot("holding")
+	await _press_on(host.screen, "Write the affidavit")
+	await _press_on(host.sheet, "Type up")
+	await _shot("affidavit_blank_list")
+	await _press_on(host.sheet, "Add something")
+	await _shot("affidavit_things")
+	_named(host.sheet, "A van or truck with a broken lamp").pressed.emit()
+	await _wait()
+	await _shot("affidavit_choose")
+	_named(host.sheet, "Something light, no headlights").pressed.emit()
+	await _wait()
+	_check(inv.draft["wants"].get("vehicle", "") == "s_denny_van", "the van is on the list")
+	await _shot("affidavit_list")
+	await _press_on(host.sheet, "Search the shop")
+	await _press_on(host, "Take it to the judge")
+	_clear(host)
+	await _wait()
+	_check(inv.phase == "briefing" and inv.site == "shop", "the judge signs, and they go in")
+	await _shot("shop_roles")
+	host.send({"type": "roles", "roles": {"cruz": "canvass", "price": "search"}})
+	host.send({"type": "inventory", "area": "bay"})
+	host.view["who"] = "price"
+	host.view["area"] = "bay"
+	host.refresh()
+	await _wait()
+	host.screen._pick("w_bag")
+	await _wait()
+	await _shot("not_on_the_warrant")
+	host.send({"type": "mark", "item": "w_bag", "on": true})
+	host.send({"type": "release"})
+	_clear(host)
+	host.view["open"] = ""
+	host.refresh()
+	await _wait()
+
+	host.screen._open("arrest")
+	await _wait()
+	await _shot("arrest")
+	_named(host.screen, "Go and get Cal Dutton").pressed.emit()
+	await _wait()
+	await _shot("arrest_ask")
+	await _press_on(host, "Make the arrest")
+	await create_timer(4.5).timeout
+	await _shot("arrest_page")
+	_clear(host)
+	await _wait()
+	_check(inv.arrest.get("strength", "") != "" and inv.blocks_left() == 2, "there's probable cause, and two half days left")
+	host.view["open"] = ""
+	host.refresh()
+	await _wait()
+	await _shot("desk_after")
+	host.screen._open("bring")
+	await _wait()
+	await _shot("bring_after")
+	host.view["open"] = ""
+	host.send({"type": "wait"})
+	host.send({"type": "wait"})
+	_clear(host)
+	host.view["open"] = ""
+	host.refresh()
+	await _wait()
+	await _shot("desk_time_up")
+	host.screen._open("shift")
+	await _wait()
+	await _press_on(host, "Send it")
+	_clear(host)
+	await _wait()
+	_check(inv.phase == "over" and inv.ending["arrested"] == "dutton", "the file goes to the State Attorney")
+	await _shot("end")
+	host.to_court.emit(inv)
+	await _wait()
+	var court: Control = _main._screen
+	court.refresh()
+	await _wait()
+	await _shot("review")
+	_check(court.trial.stage == "charge", "which reviews it first")
+	court.send({"type": "charge", "charge": "theft"})
+	await _wait()
+	await _shot("office")
+
+	# And the way to lose it.
+	_main.start_case("")
+	await _wait()
+	host = _main._screen
+	host.send_out(["cruz", "price"])
+	host.send({"type": "roles", "roles": {"cruz": "canvass", "price": "search"}})
+	host.send({"type": "release"})
+	host.inv._gain(["dutton"])
+	host.send({"type": "arrest", "person": "dutton", "how": "go"})
+	_clear(host)
+	await _wait()
+	_check(host.inv.ending.get("thrown_out", "") == "dutton", "no probable cause, no case")
+	await _shot("thrown_out")
+	_whole = true
+
+
+func _named(under: Node, name_: String) -> Button:
+	for node: Node in under.find_children("*", "Button", true, false):
+		if (node as Button).accessibility_name == name_:
+			return node
+	return null
+
+
+func _press_on(under: Node, text: String) -> void:
+	var found: Array = under.find_children("*", "Button", true, false).filter(func(node: Node) -> bool: return (node as Button).text.to_lower().contains(text.to_lower()))
+	_check(not found.is_empty(), "\"%s\" is there" % text)
+	if not found.is_empty():
+		found[-1].pressed.emit()
+		await _wait()
 
 
 ## Past any comic pages.
