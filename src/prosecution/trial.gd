@@ -496,7 +496,7 @@ func _asking(verb: String, id: String) -> String:
 		return words[verb]
 	if court["talk"]["topics"].has(id):
 		if id == witness:
-			return "Tell the jury a little about yourself." if verb == "ask" else "Is there anything else the jury should know about you?"
+			return "Tell the jury a little about yourself." if verb == "ask" else "Would you like to add to that?"
 		return _in_their_way(court["talk"]["topics"][id])[verb]
 	if info["kind"] == "statement":
 		return ("What did %s tell you about %s?" if verb == "ask" else "Can you remember exactly what %s said about %s?") % [title_of(info["by"]), about(id)]

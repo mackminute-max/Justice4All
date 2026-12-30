@@ -106,7 +106,7 @@ func refresh() -> void:
 		"plea": _pages(Pages.plea(trial), "Close the case", {"type": "finish"})
 		"selection": show_screen(SelectionScreen.new(self))
 		"their_opening": _pages(Pages.their_opening(trial), "Back to court", {"type": "their_opening_done"})
-		"openings": _pages(Pages.openings(trial), "Call the first witness", {"type": "openings_done"})
+		"openings": _pages(Pages.hall(trial) + Pages.openings(trial), "Call the first witness", {"type": "openings_done"})
 		"closings": _pages(Pages.closings(trial), "The jury goes out", {"type": "closings_done"})
 		"deliberation": _pages(Pages.deliberation(trial), "They have an answer", {"type": "verdict"})
 		"verdict": _pages(Pages.verdict(trial), "Close the case" if trial.outcome != "hung" else "What happens now?", {"type": "finish"})

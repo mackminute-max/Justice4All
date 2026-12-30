@@ -299,7 +299,7 @@
    "gap": "against",
    "answers": {
     "first": "\"What everybody said the first time they were asked. After that, people have had time to think.\"",
-    "need": "\"I'd have to know if his story stayed the same. If it moved, I'd want to know why it moved.\"",
+    "need": "\"I'd have to know if his story stayed the same. If it moved, I'd want to know why.\"",
     "gap": "\"I'd mark it wrong. You can't give credit for work that isn't on the page.\""
    }
   },
@@ -307,14 +307,14 @@
    "id": "hector",
    "name": "Hector Ruiz",
    "job": "Bus mechanic",
-   "asked": "\"People do things for a reason. I'd want to know the reason.\"",
+   "asked": "\"I don't want to be here. You want the truth? But a man does a thing for a reason, and I'd want to hear it.\"",
    "part": "why",
    "doubt": "reason",
    "gap": "with",
    "answers": {
-    "first": "\"Why anybody would bother. There's always a reason. It might be a dumb one.\"",
-    "need": "\"Somebody would have to tell me why he'd do it. I couldn't get past that.\"",
-    "gap": "\"You never get the whole story. You fix the bus with the parts you've got.\""
+    "first": "\"Why he'd bother. What time does this let out?\"",
+    "need": "\"Somebody would have to tell me why he'd do it.\"",
+    "gap": "\"You fix the bus with the parts you've got.\""
    }
   },
   {
@@ -326,7 +326,7 @@
    "doubt": "police",
    "gap": "against",
    "answers": {
-    "first": "\"How they got in. And who was supposed to be watching.\"",
+    "first": "\"How they got in. I walk to my car at seven in the morning. I think about that all the time now.\"",
     "need": "\"That it was done right. If they pushed somebody around to get there, I'd have trouble with it.\"",
     "gap": "\"On my floor, if it isn't in the chart, it didn't happen.\""
    }
@@ -340,35 +340,35 @@
    "doubt": "money",
    "gap": "against",
    "answers": {
-    "first": "\"What happened afterward. People give themselves away afterward.\"",
+    "first": "\"What he did after. People get careless, after.\"",
     "need": "\"I'd want to hear where the money ended up. Money doesn't evaporate.\"",
-    "gap": "\"I'd deny the claim. I've done it for less.\""
+    "gap": "\"I'd deny the claim.\""
    }
   },
   {
    "id": "nadine",
    "name": "Nadine Foss",
    "job": "Hotel housekeeper",
-   "asked": "\"I'd watch how people get talked to. You can tell a lot from that.\"",
+   "asked": "\"My brother-in-law's a cop. I don't like him. I'd listen to how people get talked to.\"",
    "part": "crime",
    "doubt": "else",
    "gap": "with",
    "answers": {
-    "first": "\"What it was like for whoever was in the room.\"",
+    "first": "\"What it was like for the one in the room. I got robbed in March. Am I allowed to say that?\"",
     "need": "\"That you'd looked at everybody. Not just the first person who came along.\"",
-    "gap": "\"I clean up after people all day. You can tell what went on in a room without anybody telling you.\""
+    "gap": "\"I clean rooms. I can generally tell what went on in one.\""
    }
   },
   {
    "id": "tom",
    "name": "Tom Birdsong",
    "job": "Charter boat captain",
-   "asked": "\"I'd want to hear from somebody who was there and had their eyes open.\"",
+   "asked": "\"I can be fair. I've got a charter at five. I'd want to hear from somebody who was there.\"",
    "part": "away",
    "doubt": "there",
    "gap": "with",
    "answers": {
-    "first": "\"Which way he went. You learn a lot from how a man leaves.\"",
+    "first": "\"Which way he went.\"",
     "need": "\"Somebody would have to put him there that night. Not near there. There.\"",
     "gap": "\"You don't always see the bottom. You still know about how deep it is.\""
    }
@@ -377,7 +377,7 @@
    "id": "grace",
    "name": "Grace Teller",
    "job": "Bookkeeper",
-   "asked": "\"I'd need every other number crossed off before I circled one.\"",
+   "asked": "\"I'd want everybody else ruled out first. Is that not how you do it?\"",
    "part": "in",
    "doubt": "else",
    "gap": "against",
@@ -391,14 +391,14 @@
    "id": "miguel",
    "name": "Miguel Santos",
    "job": "Line cook",
-   "asked": "\"If you say you'll do a thing, do it. That's about all I ask.\"",
+   "asked": "\"If you say you'll do a thing, do it. They're docking me for today.\"",
    "part": "crime",
    "doubt": "gun",
    "gap": "with",
    "answers": {
     "first": "\"What he did in there. The rest is talk.\"",
     "need": "\"If you say there was a gun, show me there was a gun. Don't just say it.\"",
-    "gap": "\"Recipes leave things out all the time. You know what goes in the pot.\""
+    "gap": "\"I'd probably still know what I was eating.\""
    }
   },
   {
@@ -410,7 +410,7 @@
    "doubt": "face",
    "gap": "with",
    "answers": {
-    "first": "\"What he said about it when they asked him. And what his face was doing.\"",
+    "first": "\"What he said when they asked him. And how he looked when he said it.\"",
     "need": "\"I'd want to know how you can be sure it was him. Really sure, not nearly.\"",
     "gap": "\"I play bridge, dear. I never get to see all the cards.\""
    }
@@ -426,35 +426,35 @@
    "answers": {
     "first": "\"The mechanism. How did the person physically get in?\"",
     "need": "\"Test results. If something could have been tested, I'd want to know that it was.\"",
-    "gap": "\"A missing step is a missing step. I'd have to vote no.\""
+    "gap": "\"Then it isn't proved. I'd have to vote no.\""
    }
   },
   {
    "id": "vera",
    "name": "Vera Lindqvist",
    "job": "Pharmacist",
-   "asked": "\"I trust a test tube over a memory.\"",
+   "asked": "\"I'd trust a test before I'd trust anybody's memory. I include mine.\"",
    "part": "in",
    "doubt": "tested",
    "gap": "against",
    "answers": {
     "first": "\"How he got in, and what he touched on the way.\"",
     "need": "\"Something from a laboratory. People remember what they want to remember.\"",
-    "gap": "\"If the label has come off the bottle, I don't guess. I throw it out.\""
+    "gap": "\"If the label has come off the bottle, I throw it out.\""
    }
   },
   {
    "id": "ossie",
    "name": "Ossie Lyle",
    "job": "Barber",
-   "asked": "\"I hear stories all day. I know when somebody knows too much.\"",
+   "asked": "\"People tell me everything. I don't ask them to. I know when somebody knows too much.\"",
    "part": "why",
    "doubt": "story",
    "gap": "with",
    "answers": {
-    "first": "\"What was going on in his life. It's always something going on in his life.\"",
-    "need": "\"I'd want to know if he told it the same way twice. You'd be surprised who can't.\"",
-    "gap": "\"Nobody ever tells me the end of the story. They run out of hair. I work it out.\""
+    "first": "\"What was going on in his life.\"",
+    "need": "\"I'd want to know if he told it the same way twice.\"",
+    "gap": "\"I'd work it out. Wouldn't you?\""
    }
   },
   {
@@ -468,21 +468,21 @@
    "answers": {
     "first": "\"Where he was before, and where he was after.\"",
     "need": "\"That he was there. That night, at that time. I've seen a lot of people swear they were on a flight.\"",
-    "gap": "\"No ticket, no boarding pass, no seat. I'd have to say no.\""
+    "gap": "\"No ticket, no seat. I'd have to say no.\""
    }
   },
   {
    "id": "sam",
    "name": "Sam Okun",
    "job": "Locksmith",
-   "asked": "\"First thing I ask is how they got in.\"",
+   "asked": "\"First thing I'd ask is how they got in. I've put in more deadbolts this year than the last five.\"",
    "part": "in",
    "doubt": "inside",
    "gap": "against",
    "answers": {
     "first": "\"The door. Start with the door.\"",
-    "need": "\"How he got in. If you can't tell me that, I'd be sitting there thinking about it all day.\"",
-    "gap": "\"Then I'd figure you hadn't found the key yet. I wouldn't open up on a maybe.\""
+    "need": "\"How he got in. I'd be sitting there thinking about it all day.\"",
+    "gap": "\"I wouldn't open up on a maybe.\""
    }
   }
  ],
@@ -533,7 +533,7 @@
   ],
   "taken_back": "\"I did tell them that. It wasn't true.\"",
   "pinned": [
-   "\"Yes. That's my testimony.\"",
+   "\"Yes. I just said so.\"",
    "\"Yes. Exactly that.\"",
    "\"That's right.\""
   ],
@@ -543,15 +543,15 @@
    "\"I'm trying to remember. "
   ],
   "miss": [
-   "\"I don't see what one has to do with the other.\" A juror looks at you, and not at the witness.",
+   "\"What has that got to do with it?\" A juror looks at you, and not at the witness.",
    "The witness looks at it, and then at you, and waits.",
-   "\"I'm not sure what you want me to say.\" Neither is the jury.",
+   "\"I don't know what you want me to say. What do you want me to say?\"",
    "\"That doesn't change anything I said.\""
   ],
   "own_miss": [
    "\"No.\" It comes out like a question.",
    "The witness looks past you, to see if anybody else is confused.",
-   "\"I thought I'd answered that.\""
+   "\"Didn't I answer that?\""
   ],
   "unseen": "\"Objection. The jury hasn't seen that.\" \"Sustained.\"",
   "soothed": [
@@ -573,7 +573,7 @@
    ],
    [
     "Could you have misheard him?",
-    "\"No. He said it plainly, and he said it once.\""
+    "\"No. He said it plainly.\""
    ],
    [
     "Are those your words, Detective, or his?",
@@ -581,7 +581,7 @@
    ],
    [
     "Did you ask him to say it again?",
-    "\"I did. It came out the same.\""
+    "\"I did. Same answer.\""
    ],
    [
     "Was anybody else in the room?",
@@ -597,7 +597,7 @@
    ],
    [
     "Did he seem to follow the question?",
-    "\"He did. He answered it straight off.\""
+    "\"Better than I did. It was late.\""
    ],
    [
     "Did he ever ask you to change that?",
@@ -609,7 +609,7 @@
    ],
    [
     "Is that all of it?",
-    "\"All of it that was about that. I have the rest here.\""
+    "\"No. That's the part you asked about.\""
    ],
    [
     "Do you have that with you?",
@@ -617,12 +617,12 @@
    ],
    [
     "Would you read us the line itself?",
-    "The detective finds it, and reads it. It's the same, word for word."
+    "The detective finds the page and reads it out. It's what they just told the jury, word for word."
    ]
   ],
   "no_answer": [
    "\"I don't know what else to tell you about that.\"",
-   "\"I'm not sure that's what they were asking.\""
+   "\"I'm not sure that's what they were asking me.\""
   ],
   "exact": [
    "Take your time, and be as exact as you can.",
@@ -634,13 +634,25 @@
  "police": {
   "threat": {
    "text": "Detective, are these your words to {person}? \"{said}\"",
-   "answer": "\"I may have said something like that.\"",
+   "answer": "\"I may have said something like that. Do you have the rest of the conversation?\"",
    "moment": "A threat from the investigation was read to the jury"
   },
   "bluff": {
    "text": "You told {person} this. \"{said}\" Was that true?",
-   "answer": "\"No,\" the detective says. \"It wasn't.\"",
+   "answer": "\"No. We're allowed to do that, counselor. It wasn't true.\"",
    "moment": "A false claim from an interview was read to the jury"
+  },
+  "promise": {
+   "mark": false,
+   "text": "Did you say this to {person}? \"{said}\" Was that yours to promise?",
+   "answer": "\"I said it.\" The detective doesn't look away. \"Have you never tried to calm somebody down?\"",
+   "moment": "A promise from an interview was read to the jury"
+  },
+  "fed": {
+   "mark": false,
+   "text": "When {person} talked to you about {said}, who had already brought up {the}?",
+   "answer": "\"I had.\" The lawyer lets the jury look at the detective for a while.",
+   "moment": "The jury learned that a detective had given a detail away first"
   },
   "sworn": {
    "text": "You swore an affidavit about {the}. You wrote, \"{rel}\" Does it show that, Detective?",
@@ -654,12 +666,12 @@
   },
   "photo": {
    "text": "This is your own photograph of the scene. Do you see {the}? Where is it now?",
-   "answer": "\"I don't know. We didn't collect it.\"",
+   "answer": "\"I don't know. We photographed it, and we left it there.\"",
    "moment": "The defense found something in the scene photos that nobody collected"
   },
   "held": {
    "text": "The State had {the} in its file all along. When did anybody tell my office?",
-   "answer": "\"I don't know that anybody did.\"",
+   "answer": "\"I'd have to ask. I don't know that anybody did.\"",
    "moment": "The jury learned what the State had held back from the defense"
   }
  },
@@ -673,7 +685,7 @@
    "A note goes out to the judge."
   ],
   "guilty": [
-   "\"I keep adding it up, and it keeps coming out the same.\"",
+   "\"I've gone over it three times. What else is there?\"",
    "\"I don't like it. But I believe it.\""
   ],
   "not": [
@@ -686,10 +698,10 @@
    "longest": "Ten o'clock at night. The judge has asked twice if they need more time."
   },
   "turned": [
-   "\"All right,\" somebody says. \"All right. I can live with that.\"",
+   "\"All right,\" somebody says. \"All right. I'm tired of being the only one.\"",
    "\"I came in here sure,\" somebody says. \"I'm not anymore.\""
   ],
-  "stuck": "\"I'm not changing my vote,\" somebody says. \"We can sit here till Easter.\""
+  "stuck": "\"I'm not changing my vote,\" somebody says. \"Yell all you want.\""
  },
  "terms": {
   "state attorney": [

@@ -134,6 +134,20 @@ func _about_the_police(who: String) -> Array:
 		if bluff["by"] == who and bluff["true"] == false:
 			_police(found, "bluff", 6, {"person": game.title_of(bluff["person"]), "said": bluff["said"].replace("\"", "'")})
 			break
+	# What a detective promised somebody, once the jury has heard from them.
+	for word: Dictionary in court.get("said", []):
+		if word["by"] == who and game.rules["police"].has(word["kind"]) and game.heard.keys().any(func(id: String) -> bool: return not game.is_claim(id) and game.card(id).get("by", "") == word["person"]):
+			_police(found, word["kind"], 4, {"person": game.title_of(word["person"]), "said": word["said"]})
+			break
+	# Something the detectives told them first is worth less when they say it back.
+	for id: String in game.court.get("fed", {}):
+		var first: Dictionary = game.inv.first_words.get(id, {})
+		var given: Array = game.court["fed"][id].filter(func(shown: String) -> bool: return shown in first.get("shown", []))
+		if first.get("by", "") == who and game.heard.has(id) and not given.is_empty():
+			_police(found, "fed", 7, {"person": game.title_of(game.card(id)["by"]), "said": game.about(id), "the": game.about(given[0])})
+			if not found.is_empty() and found[-1]["id"] == "police:fed":
+				found[-1]["shakes"] = [id]
+			break
 	if not court["overstated"].is_empty():
 		var over: Dictionary = court["overstated"][0]
 		# A line on the board can point at whoever was under the "subject" at the time.
@@ -155,7 +169,9 @@ func _police(found: Array, kind: String, rank: int, fill: Dictionary) -> void:
 	if game.asked.has("cross:police:" + kind):
 		return
 	var words: Dictionary = game.rules["police"][kind]
-	found.append({"id": "police:" + kind, "text": words["text"].format(fill), "answer": words["answer"], "rank": rank, "repair": [], "repaired": "", "mark": kind, "moment": words["moment"]})
+	found.append({"id": "police:" + kind, "text": words["text"].format(fill), "answer": words["answer"], "rank": rank, "repair": [], "repaired": "", "moment": words["moment"]})
+	if words.get("mark", true):
+		found[-1]["mark"] = kind
 
 
 ## How it closes: a promise the State didn't keep, and then the parts of its own story that still stand, best first.

@@ -4,6 +4,8 @@ extends "res://tests/suite.gd"
 const Catalog := preload("res://src/io/catalog.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Player := preload("res://tools/investigation_player.gd")
+const Pages := preload("res://ui/court/pages.gd")
+const Trial := preload("res://src/prosecution/trial.gd")
 const Squad := preload("res://src/investigation/squad.gd")
 
 ## People whose interviews have been rewritten. The rest join as they're done.
@@ -86,8 +88,45 @@ func test_dialogue_squad_scenes_follow_the_case() -> void:
 	ok(Squad.pick(others, "start", 0, {}).is_empty(), "these are written for Cruz and Price")
 
 
+## A witness tells the jury what they told the detectives, in other words.
+func test_dialogue_nobody_repeats_their_interview_in_court() -> void:
+	var heard := {}
+	for person: String in WRITTEN:
+		for line: Array in _spoken(Catalog.load_json("res://data/investigation/interviews/%s.json" % person)):
+			if line[0] == "a":
+				heard[line[1].to_lower()] = person
+	for name_: String in ["starlite", "starlite_b"]:
+		for words: String in _strings(Catalog.load_json("res://data/prosecution/%s.json" % name_)):
+			var parts := words.split("\"")
+			for i in range(1, parts.size() - 1, 2):
+				ok(parts[i].length() < 16 or not heard.has(parts[i].to_lower()), "%s already said this in an interview: %s" % [heard.get(parts[i].to_lower(), ""), parts[i]])
+
+
+## A promise a detective made, and a detail a detective gave away, are asked about once the jury has heard from that person.
+func test_dialogue_what_detectives_said_comes_back_in_court() -> void:
+	var trial := Trial.new(Investigation.restore(Catalog.load_json("res://data/prosecution/starlite_ready.json")[0]))
+	equal(trial.dispatch({"type": "begin", "team": ["reyes", "grant"]}), "", "the trial starts")
+	ok(Pages.hall(trial).size() == 1, "the lawyers have a word in the hall first")
+	trial.inv.court["said"] = [{"person": "nora", "by": "cruz", "block": 0, "kind": "promise", "said": "I'll get you open by Monday. I promise."}]
+	trial.inv.first_words["s_nora_robbery"] = {"by": "cruz", "block": 0, "verb": "ask", "asked": "", "shown": ["i_chair"]}
+	trial.court = trial.court.duplicate(true)
+	trial.court["fed"] = {"s_nora_robbery": ["i_chair"]}
+	var kinds := func() -> Array: return trial.defense.questions("cruz").map(func(ask: Dictionary) -> String: return ask["id"])
+	ok("police:promise" not in kinds.call() and "police:fed" not in kinds.call(), "not before the jury has heard from her")
+	trial.heard["s_nora_robbery"] = {}
+	ok("police:promise" in kinds.call(), "the promise comes back")
+	ok("police:fed" in kinds.call(), "so does what was given away")
+	ok("police:promise" not in trial.defense.questions("price").map(func(ask: Dictionary) -> String: return ask["id"]), "only from whoever said it")
+	for ask: Dictionary in trial.defense.questions("cruz"):
+		if ask["id"] == "police:fed":
+			equal(ask["shakes"], ["s_nora_robbery"], "what she said back counts for less")
+			ok("{" not in ask["text"], ask["text"])
+		if ask["id"] == "police:promise":
+			ok(not ask.has("mark"), "a promise isn't held against the case")
+
+
 func _files() -> Array:
-	var out := ["res://data/investigation/starlite.json", "res://data/investigation/starlite_b.json", "res://data/investigation/rules.json", Squad.PATH]
+	var out := ["res://data/prosecution/starlite.json", "res://data/prosecution/starlite_b.json", "res://data/prosecution/rules.json", "res://data/investigation/starlite.json", "res://data/investigation/starlite_b.json", "res://data/investigation/rules.json", Squad.PATH]
 	for file: String in DirAccess.get_files_at("res://data/investigation/interviews"):
 		if file.get_basename() in WRITTEN:
 			out.append("res://data/investigation/interviews/" + file)
