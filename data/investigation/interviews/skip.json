@@ -1,4 +1,24 @@
 {
+ "asked_in": {
+  "look": "He has brought a record with him, in its sleeve, and he doesn't say why.",
+  "yes": ["Live, in the studio? Yeah, all right. Give me twenty minutes for the hair.", "A return engagement. Sure. I'll wear the jacket."],
+  "no": ["Can't. I'm booked solid. That's a no, in case you were taping.", "I'm not driving across town so you can ask me the same four things."],
+  "pressed_yes": ["Okay! Okay. I'm coming. God. You could just ask like a person.", "You only know the one song, you know that? I'm coming."],
+  "pressed_no": ["Or what? You'll play it louder? No.", "I know this one. I don't come in till you've got a piece of paper."],
+  "walk": ["And that's our show. I'm walking. Look at me, walking.", "I'm not under anything, right? Then I'm gone."],
+  "opener": [{"gives": [], "lines": [
+    ["a", "Live from the smallest studio in Dade County."],
+    ["q", "Thanks for coming, Skip.", "cruz"],
+    ["q", "Sit down, Lanier.", "price"],
+    ["a", "What's the format? Do I just talk, or do you take calls?"]
+  ]}],
+  "opener_pressed": [{"gives": [], "lines": [
+    ["n", "He drops into the chair hard enough to move it."],
+    ["a", "I'm here. You happy? I had to borrow gas money."],
+    ["q", "We won't drag it out.", "cruz"],
+    ["q", "Thrilled.", "price"]
+  ]}]
+ },
  "cues": {
   "patience": [
    ["Last call, folks. I mean it. I've got a thing.", "One more, and then I'm playing the anthem and going off the air."],

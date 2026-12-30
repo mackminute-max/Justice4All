@@ -75,6 +75,7 @@ func _court(page: VBoxContainer) -> void:
 		["Threats", court["threats"].map(func(t: Dictionary) -> String:
 			var got: Array = t["gave"].filter(statement).map(host.title_of)
 			return "%s leaned on %s%s" % [host.title_of(t["by"]), host.title_of(t["person"]), "" if got.is_empty() else ", and got: %s" % ", ".join(got)])],
+		["Came in to talk, and read no rights", court["voluntary"].map(func(v: Dictionary) -> String: return "%s, %s by %s%s" % [host.title_of(v["person"]), "pressured" if v["how"] == "pressure" else "persuaded", host.title_of(v["by"]), ". Walked out" if v["walked"] else ""])],
 		["Bluffs", court["bluffs"].map(func(b: Dictionary) -> String: return "%s to %s: \"%s\" %s" % [host.title_of(b["by"]), host.title_of(b["person"]), str(b["said"]).replace("\"", "'"), "Nobody ever found out if it was true." if b["true"] == null else "It turned out to be true." if b["true"] else "It wasn't true."])],
 		["Sworn, and not backed up", sworn.keys()],
 		["Taken, and not on the warrant", court["searches"].reduce(func(all: Array, search: Dictionary) -> Array: return all + search.get("outside", []), []).map(host.title_of)],

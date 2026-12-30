@@ -59,6 +59,16 @@ static func interrogation(inv: Investigation, person: String) -> Array:
 	return [{"title": "The interview room", "note": "", "panels": [RECORDER.merged({"words": "%s. %s has the right to remain silent, and signs the card that says so." % [inv.time_name(), inv.card(person)["title"]]})]}]
 
 
+## Nobody is under arrest, so nobody reads them anything.
+static func sits_down(inv: Investigation, person: String) -> Array:
+	var pressed: bool = inv.court["voluntary"].back()["how"] == "pressure"
+	return [{"title": "The interview room", "note": "", "panels": [RECORDER.merged({"words": "%s. %s came in%s. Nobody is under arrest, and the door isn't locked." % [inv.time_name(), inv.card(person)["title"], " after some pressure" if pressed else ""]})]}]
+
+
+static func walks_out(inv: Investigation, person: String) -> Array:
+	return [{"title": "The door isn't locked", "note": "", "panels": [DOOR.merged({"words": "%s gets up and leaves. Nobody can say no." % inv.card(person)["title"]})]}]
+
+
 static func wants_lawyer(inv: Investigation, person: String) -> Array:
 	return [{"title": "No more questions", "note": "", "panels": [LAWYER.merged({"words": "%s has asked for a lawyer. Nobody asks anything else." % inv.card(person)["title"]})]}]
 

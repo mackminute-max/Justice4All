@@ -128,7 +128,7 @@ func _about_the_police(who: String) -> Array:
 	var court: Dictionary = game.inv.court
 	for threat: Dictionary in court["threats"]:
 		if threat["by"] == who:
-			_police(found, "threat", 8 if threat["person"] == game.defendant else 6, {"person": game.title_of(threat["person"]), "said": "Think about your family." if threat["personal"] else game.inv.detective(who)["threat"]})
+			_police(found, "threat", 8 if threat["person"] == game.defendant else 6, {"person": game.title_of(threat["person"]), "said": "Think about your family." if threat["personal"] else threat.get("said", game.inv.detective(who)["threat"])})
 			break
 	for bluff: Dictionary in court["bluffs"]:
 		if bluff["by"] == who and bluff["true"] == false:

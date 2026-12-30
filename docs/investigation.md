@@ -23,6 +23,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 | `ui/case/lab_sheet.gd` | The lab's request form and its answers |
 | `ui/case/talk_screen.gd` | Interviews and interrogations |
 | `ui/case/hub_screen.gd` | The District desk: one button with a picture for every station action |
+| `ui/case/ask_in_sheet.gd` | Asking somebody to come in, by telephone or face to face |
 | `ui/case/board_side.gd`, `affidavit_sheet.gd` | The board inside the Case File, and the form in the typewriter |
 | `ui/case/end_screen.gd` | The arrest, or nobody charged |
 | `ui/look` | Shared with the courtroom |
@@ -44,6 +45,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 |---|---|---|
 | Search warrant | Free, written at the desk ahead of time | Next half shift |
 | Arrest in person | A half shift, booking included. Can also be made on the last evening | Same half shift |
+| Ask somebody in | A phone call, or nothing if a detective is already talking to them. The interview takes a half shift | At once. A yes holds through the next half shift |
 | APB | Free | Under arrest by the next half shift |
 | Photo lineup | Free. Records must have sent a booking record for that person, or they are under arrest | At once, as a card to show in interviews |
 | In-person lineup | A half shift, if the suspect will stand in it. Somebody under arrest has no choice | Same half shift |
@@ -72,6 +74,8 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 **Fingerprints.** The lab says whose a print is only once that person's fingerprints are on file: they agreed, Records had an old set, or they were arrested. An arrest puts them on file at the start of the next half shift.
 
 **People.** Everyone has patience and a point where they ask for a lawyer. Each detective sees both as dots, and each misreads them in their own steady way. What the person says and does always follows the true count.
+
+**Asking somebody in.** Anybody who isn't under arrest can say no, and answers once in a half shift. Persuade costs nothing but may fail. Pressure works more often, brings them closer to asking for a lawyer, and counts as a threat on the record. The answer depends on their type, how accused they feel, and who is asking (`ask_in` in the rules, `willing()` in the engine). It never depends on who did it, and a test compares both tellings. In the interview room nobody is under arrest, so no rights are read, and they walk out when their patience is gone. A confession, true or false, can come there as well as after an arrest. If the defendant was pressured in, the defense asks the judge to keep out everything said that day, and it stays out unless the State answers the motion.
 
 **Six actions, always offered.**
 
@@ -136,7 +140,7 @@ Everything about a case is in its JSON file. The code never names a person or an
 | `pairs` | Worth of a string between two things |
 | `nexus`, `place_of` | What ties a search to a place, and whose place it is |
 
-A person has `at` (people with the same one are seen on the same trip), `type`, `patience` and `law` (in half dots), `answers` by card and action, `breaks` (which cards break which statement), `explains`, `bluffs`, `intimidate` and `small` by how it lands, and optionally `false_confession` and `confession`. A person with `interview` has a file of short conversations instead, and none of them is said twice. An answer can be a list, where the first entry whose `when` holds is used.
+A person has `at` (people with the same one are seen on the same trip), `type`, `patience` and `law` (in half dots), `answers` by card and action, `breaks` (which cards break which statement), `explains`, `bluffs`, `intimidate` and `small` by how it lands, and optionally `false_confession` and `confession`. `asked_in`, in the interview file, is what a suspect says when asked to come in: two ways of saying each answer, how they arrive, and how they walk out. A person with `interview` has a file of short conversations instead, and none of them is said twice. An answer can be a list, where the first entry whose `when` holds is used.
 
 To add a case, write its two files. `ui/case/host.gd` names the one that is played.
 
@@ -151,7 +155,7 @@ godot --headless --path . --script res://tests/desk_walk.gd
 godot --headless --path . --script res://tools/investigation_report.gd -- 16
 ```
 
-The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The fifth goes through every tile on the desk, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` for the second telling. Eight games for each pair of detectives, in the first telling:
+The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The fifth goes through every tile on the desk, asking somebody in, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` for the second telling. Eight games for each pair of detectives, in the first telling:
 
 | Way of playing | Right person | Wrong person | Nobody | Thrown out | Strong case | Average half shift of arrest |
 |---|---|---|---|---|---|---|
@@ -159,13 +163,13 @@ The first goes from the title to the scene by mouse, finger and keyboard. The th
 | Mark everything | 100% | 0% | 0% | 0% | 98% | 6.0 |
 | Mark nothing | 42% | 58% | 0% | 0% | 42% | 6.8 |
 | Threaten everyone | 50% | 50% | 0% | 0% | 50% | 6.8 |
-| Confront first | 50% | 50% | 0% | 0% | 50% | 6.6 |
+| Confront first | 50% | 50% | 0% | 0% | 50% | 6.5 |
 | Careful, but never bluff | 100% | 0% | 0% | 0% | 98% | 6.0 |
-| Bluff often | 100% | 0% | 0% | 0% | 98% | 6.1 |
-| Release the scene before talking | 81% | 0% | 19% | 0% | 81% | 6.7 |
-| Random | 0% | 0% | 35% | 65% | 0% | 7.7 |
+| Bluff often | 100% | 0% | 0% | 0% | 98% | 6.0 |
+| Release the scene before talking | 84% | 0% | 16% | 0% | 81% | 6.6 |
+| Random | 0% | 0% | 52% | 48% | 0% | 8.0 |
 
-The second telling is harder on purpose, because its evidence points at the wrong person first. There the careful player arrests the right one 62% of the time, and marking everything or bluffing gets there every time.
+The second telling is harder on purpose, because its evidence points at the wrong person first. There the careful player arrests the right one 67% of the time, and marking everything or bluffing gets there every time.
 
 How to read it:
 

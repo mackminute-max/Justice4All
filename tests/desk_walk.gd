@@ -9,6 +9,7 @@ var _main: Control
 var _failed := 0
 var _shots := ""
 var _whole := false  # an error on the way stops the second part without a word
+var _asked := false
 
 
 func _initialize() -> void:
@@ -155,6 +156,9 @@ func _run() -> void:
 	await _shot("lineup_card")
 	host.close_sheet()
 
+	await _ask_in(host)
+	_check(_asked, "asking in got to the end")
+
 	# A trip to the rink, where there's more than one of them to see.
 	host.view["open"] = ""
 	host.refresh()
@@ -165,6 +169,69 @@ func _run() -> void:
 	_check(_whole, "the walk got to the end")
 	print("%d problems" % _failed)
 	quit(1 if _failed > 0 else 0)
+
+
+## Asked in by telephone, seen in the interview room, and asked again face to face.
+func _ask_in(host: Control) -> void:
+	var inv = host.inv
+	host.view["open"] = ""
+	host.refresh()
+	await _wait()
+	host.screen._open("bring")
+	await _wait()
+	await _shot("ask_in_list")
+	_named(host.screen, "Ask Denny Rusk in").pressed.emit()
+	await _wait()
+	await _shot("ask_in_ways")
+	_named(host.sheet, "Martin asks").pressed.emit()
+	await _wait()
+	_named(host.sheet, "Pressure").pressed.emit()
+	await _wait()
+	_check(inv.coming.has("denny"), "he'll come in")
+	await _shot("ask_in_yes")
+	await _press_on(host.sheet, "Later")
+	host.refresh()
+	await _wait()
+	await _shot("ask_in_coming")
+	await _press_on(host.screen, "Sit down with them")
+	await create_timer(0.6).timeout
+	await _shot("ask_in_page")
+	_clear(host)
+	await _wait()
+	_check(inv.station and _named(host.screen, "Radio the District") == null, "it's an interview in the interview room")
+	await _shot("ask_in_talk")
+	inv.people["denny"]["patience"] = 1
+	host.send({"type": "talk", "by": "cruz", "verb": "ask", "card": "t_night"})
+	await _wait()
+	await _shot("ask_in_walks")
+	host.send({"type": "end_talk", "person": "denny", "witness": false})
+	await create_timer(0.6).timeout
+	await _shot("ask_in_walk_page")
+	host.send({"type": "finish_talks"})
+	_clear(host)
+	host.refresh()
+	await _wait()
+	inv.block -= 1 if inv.blocks_left() < 3 else 0
+	host.send({"type": "go", "plan": {"cruz": "dutton"}})
+	_clear(host)
+	await _wait()
+	inv.people["dutton"]["law"] = 4
+	host.send({"type": "talk", "by": "cruz", "verb": "ask", "card": "t_look"})
+	await _wait()
+	await _shot("ask_in_button")
+	_named(host.screen, "Ask them in").pressed.emit()
+	await _wait()
+	await _shot("ask_in_face")
+	_named(host.sheet, "Persuade").pressed.emit()
+	await _wait()
+	_check(host.sheet == null and not inv.coming.has("dutton") and inv.people["dutton"]["log"].back()["verb"] == "ask_in", "he says no, in the conversation")
+	await _shot("ask_in_no")
+	host.send({"type": "end_talk", "person": "dutton", "witness": false})
+	host.send({"type": "finish_talks"})
+	_clear(host)
+	host.refresh()
+	await _wait()
+	_asked = true
 
 
 ## A radio call, a warrant at the door, an advance warrant, and an arrest that isn't the end.

@@ -1,4 +1,23 @@
 {
+ "asked_in": {
+  "look": "She keeps her coat on. She has moved the ashtray to the exact middle of the table.",
+  "yes": ["For an hour. I've got a floor to open, and I'm parking in front.", "Again? Fine. I'll bring my own coffee."],
+  "no": ["No. I've answered you once, and I've got a rink to put back together. You know where I am.", "Ask me here. I've spent enough of this week in little rooms."],
+  "pressed_yes": ["You don't have to take that tone. I'll come. I'll remember the tone.", "I heard you the first time. I'm getting my purse."],
+  "pressed_no": ["Send your car. I've been threatened by better this week, and he had a gun.", "Is that supposed to scare me? Go and find who did this."],
+  "walk": ["That's my hour. I can leave, can't I? Good. I'm leaving.", "I came in on my own, and I'm going out the same way."],
+  "opener": [{"gives": [], "lines": [
+    ["a", "I said an hour. That clock on the wall is four minutes slow."],
+    ["q", "We'll go by your watch.", "cruz"],
+    ["q", "It's been slow since August.", "price"],
+    ["n", "She takes her watch off and lays it on the table, facing you."]
+  ]}],
+  "opener_pressed": [{"gives": [], "lines": [
+    ["a", "Well, I'm here. You got what you wanted. Who do I see about the parking?"],
+    ["q", "I'll take care of the ticket.", "cruz"],
+    ["q", "Leave it on the dash.", "price"]
+  ]}]
+ },
  "cues": {
   "patience": [
    ["You've got one more. Make it a good one.", "I've got a floor to open. One more."],

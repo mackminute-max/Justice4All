@@ -595,8 +595,9 @@ func learn(ids: Array) -> Array:
 	return fresh
 
 
-## What the defendant said after a threat, one entry for each half day it happened in: {block, by, cards: {statement: "hard" or "soft"}}.
+## What the defendant said after a threat, one entry for each half day it happened in: {block, by, pressed, cards: {statement: "hard", "pressed" or "soft"}}.
 ## A threat stops counting once somebody has reassured them. A hard one is personal, or landed hard.
+## Somebody who was pressured into coming in, and was never read their rights, was pressed the whole time. Nothing said later changes how they got there.
 func threatened() -> Array:
 	var found := []
 	var now := {}
@@ -604,21 +605,25 @@ func threatened() -> Array:
 	var hard := false
 	for entry: Dictionary in inv.people.get(defendant, {"log": []})["log"]:
 		if now.get("block", -1) != entry["block"]:
-			now = {"block": entry["block"], "by": entry["by"], "cards": {}}
+			var came: Array = inv.court.get("voluntary", []).filter(func(visit: Dictionary) -> bool: return visit["person"] == defendant and visit["block"] == entry["block"] and visit["how"] == "pressure")
+			now = {"block": entry["block"], "by": entry["by"] if came.is_empty() else came[0]["by"], "pressed": not came.is_empty(), "cards": {}}
 			found.append(now)
 			threat = false
 			hard = false
 		if entry["verb"] == "reassure":
 			threat = false
+		if entry["verb"] == "ask_in" and entry["how"] == "pressure":
+			now["by"] = entry["by"]
+			threat = true
 		if entry["verb"] == "intimidate":
-			if not threat:
+			if not threat and not now["pressed"]:
 				now["by"] = entry["by"]
 			threat = true
 			hard = hard or inv.card(entry["card"])["kind"] == "personal" or inv.outcome(entry["by"], defendant, "intimidate") == "strong"
-		if threat:
+		if threat or now["pressed"]:
 			for id: String in entry["gives"]:
 				if data["cards"].get(id, {}).get("by", "") == defendant:
-					now["cards"][id] = "hard" if hard else "soft"
+					now["cards"][id] = "hard" if threat and hard else "pressed" if now["pressed"] else "soft"
 	return found.filter(func(talk_: Dictionary) -> bool: return not talk_["cards"].is_empty())
 
 

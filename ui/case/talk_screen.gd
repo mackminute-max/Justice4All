@@ -28,7 +28,7 @@ func _build() -> void:
 		view["topic"] = inv.data["people"][_person].get("first", "t_robbery")
 	view["read"][_person] = true
 	add_child(_place())
-	add_child(Look.title_card(_where(), "On the telephone" if inv.phoning else "Interrogation" if inv.custody else "Canvassing Witnesses" if inv.phase == "scene" else "Interview", host.when()))
+	add_child(Look.title_card(_where(), "On the telephone" if inv.phoning else "Interrogation" if inv.custody else "Polygraph" if inv.testing != "" else "Voluntary interview" if inv.station else "Canvassing Witnesses" if inv.phase == "scene" else "Interview", host.when()))
 	_partners(_radio(host.signs(self, "End interview", _finish, "done")))
 	if inv.phase == "scene":
 		_interview_marks()
@@ -37,7 +37,7 @@ func _build() -> void:
 	_speaker("telephone" if inv.phoning else _person, "calm" if inv.phoning else inv.expression(_person), host.title_of(_person))
 	var heard := _exchange()
 	if heard and inv.is_silent(_person):
-		_say_caption("", "They've said all they're going to say for now.")
+		_say_caption("", "They're leaving. Nobody is under arrest, so nobody can stop them." if inv.walked_out(_person) else "They've said all they're going to say for now.")
 	elif heard:
 		_subjects()
 		_actions()
@@ -46,7 +46,7 @@ func _build() -> void:
 
 
 func _place() -> Control:
-	if inv.custody:
+	if inv.in_room():
 		return Look.backdrop("res://art/rooms/interview-room.png", "")
 	if inv.phoning:
 		return Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 else "night"), "")
@@ -57,11 +57,14 @@ func _place() -> Control:
 
 
 func _where() -> String:
-	return "The District" if inv.phoning else "Interview room" if inv.custody else str(inv.data["people"][_person]["place"])
+	return "The District" if inv.phoning else "Interview room" if inv.in_room() else str(inv.data["people"][_person]["place"])
 
 
 ## What the answer about looking around has opened: a search with permission, or somebody at the door while the other goes for a warrant.
 func _the_place() -> void:
+	var x := 290.0
+	if _can_ask_in():
+		x += _top_button("Ask them in", "recorder", Look.PAPER, func() -> void: host.open_sheet(host.AskInSheet.new(host, _person)), x) + 10
 	for place: String in inv.data["sites"]:
 		var name_: String = inv.data["places"][place]["name"]
 		var text := ""
@@ -73,12 +76,24 @@ func _the_place() -> void:
 			text = "Get a warrant"
 			ask = func() -> void: host.note("Hold %s?" % name_, "One of you stays and makes sure nothing is moved. The other takes an affidavit to the judge, who answers right away.", [{"text": "Hold it", "call": func() -> void: host.send({"type": "secure", "place": place})}])
 		if text != "":
-			var go := Look.button("", ask, Look.CORAL, 21)
-			var inside := Look.row([Look.symbol("search" if inv.can_search_now(place) else "seal", 24), Look.label(text.to_upper(), 21, Look.TITLE)], 8)
-			go.add_child(Look.place(inside, 12, 9))
-			go.accessibility_name = text
-			add_child(Look.place(go, 290, 16, inside.get_combined_minimum_size().x + 26, 46))
+			_top_button(text, "search" if inv.can_search_now(place) else "seal", Look.CORAL, ask, x)
 			return
+
+
+## Gives back how wide it is.
+func _top_button(text: String, icon: String, fill: Color, action: Callable, x: float) -> float:
+	var go := Look.button("", action, fill, 21)
+	var inside := Look.row([Look.symbol(icon, 24), Look.label(text.to_upper(), 21 / Look.text_scale, Look.TITLE)], 8)
+	go.add_child(Look.place(inside, 12, 9))
+	go.accessibility_name = text
+	var wide := inside.get_combined_minimum_size().x + 26
+	add_child(Look.place(go, x, 16, wide, 46))
+	return wide
+
+
+## Anybody who might be a suspect, until they've given an answer.
+func _can_ask_in() -> bool:
+	return not inv.in_room() and not inv.is_silent(_person) and not inv.data["people"][_person].get("minor", false) and not inv.coming.has(_person) and not inv.answered_today(_person)
 
 
 # --- What the detectives see ---
@@ -130,6 +145,8 @@ func _first_look() -> String:
 	var info: Dictionary = inv.data["people"][_person]
 	if inv.custody:
 		return info["look_custody"]
+	if inv.station:
+		return info["asked_in"]["look"]
 	return info["look_phone"] if inv.phoning else info["look"]
 
 
@@ -144,6 +161,8 @@ func _answer(entry: Dictionary, most: float) -> Array:
 		out.append_array(_asked(line[0], line[1], most) if inv.rules["detectives"].has(line[0]) else Look.Speech.says(line[1], 366, most) if line[0] == _person else [Look.Speech.told(line[1], 366)])
 	if entry["cue"] != "":
 		out.append_array(Look.Speech.shown(entry["cue"], 366, most))
+	if entry.get("yes", false):
+		out.append(Look.box(Look.title("They'll come in", 18), Look.TEAL, 9, 0, 3))
 	if entry["tag"] == "broke":
 		out.append(Look.box(Look.title("They've changed their story", 18), Look.PAPER, 9, 0, 3))
 	if not entry["gives"].is_empty():

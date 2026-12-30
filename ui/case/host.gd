@@ -4,6 +4,7 @@ extends "res://ui/look/table.gd"
 const OPENING := "res://data/campaign/opening.json"
 
 const Affidavit := preload("res://src/investigation/affidavit.gd")
+const AskInSheet := preload("res://ui/case/ask_in_sheet.gd")
 const AffidavitSheet := preload("res://ui/case/affidavit_sheet.gd")
 const BoardSide := preload("res://ui/case/board_side.gd")
 const CaseFile := preload("res://ui/look/case_file.gd")
@@ -145,6 +146,11 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 			view["topic"] = ""
 			if inv.custody:
 				_queue.append({"pages": Pages.interrogation(inv, inv.talks.values()[0]), "last": "Sit down"})
+		"sit_down":
+			view["who"] = inv.talks.keys()[0]
+			view["topic"] = ""
+			view["open"] = ""
+			_queue.append({"pages": Pages.sits_down(inv, command["person"]), "last": "Sit down"})
 		"end_talk": _end_of_talk(command["person"])
 		"secure":
 			view["open"] = ""
@@ -174,6 +180,8 @@ func _end_of_talk(person: String) -> void:
 		_queue.append({"pages": Pages.admission(inv, person), "last": "Proceed"})
 	if state["lawyer"] and not here.is_empty():
 		_queue.append({"pages": Pages.wants_lawyer(inv, person), "last": "Proceed"})
+	if inv.walked_out(person):
+		_queue.append({"pages": Pages.walks_out(inv, person), "last": "Proceed"})
 	var seen: Array = view["versions"].get(person, [])
 	var story := Pages.story(inv, person)
 	var fresh: Array = story.filter(func(entry: Array) -> bool: return entry[0] not in seen)
@@ -267,7 +275,7 @@ func peek(id: String) -> void:
 
 ## The folder stays at the District. Anywhere else, the detectives have their notebook.
 func away() -> bool:
-	return inv != null and (inv.phase in ["briefing", "scene"] or inv.phase == "talk" and not inv.custody and not inv.phoning)
+	return inv != null and (inv.phase in ["briefing", "scene"] or inv.phase == "talk" and not inv.in_room() and not inv.phoning)
 
 
 func file_name() -> String:
@@ -424,6 +432,8 @@ func _entry(id: String) -> Dictionary:
 				notes.append("Can be reached by telephone.")
 			if inv.in_custody(id):
 				notes.append("Under arrest since %s." % inv.arrest["when"])
+			elif inv.coming.has(id):
+				notes.append("Has said they'll come in and talk.")
 			elif inv.apb == id:
 				notes.append("Every patrol car is looking for them.")
 			if inv.people.get(id, {}).get("lawyer", false):

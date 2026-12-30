@@ -119,6 +119,12 @@
   "custody_law": 2,
   "polygraph_law": 1
  },
+ "ask_in": {
+  "persuade": {"name": "Persuade", "icon": "talk", "text": "Safe. A proud person, or one who already feels accused, may say no.", "needs": {"scared": 4, "remorseful": 4, "calculating": 7, "cocky": 9, "hothead": 10}, "match": "small"},
+  "pressure": {"name": "Pressure", "icon": "intimidate", "text": "Works more often. They'll be closer to asking for a lawyer, and a judge may throw out what they tell you.", "needs": {"scared": 1, "remorseful": 2, "calculating": 5, "cocky": 5, "hothead": 6}, "match": "intimidate"},
+  "how": {"strong": -2, "fair": 0, "weak": 1, "backfire": 2},
+  "press_law": 2
+ },
  "reassure": {"patience": 4, "law": 3},
  "rest_law": 2,
  "false_confession_pressure": 3,
@@ -224,7 +230,7 @@
    "ability": "reassure",
    "reads": "low",
    "profile": "People tell her things. Drives home wondering if she pushed too hard.",
-   "threat": "I'd hate for this to go badly for you. It could, you know.",
+   "invite": "Would you come down to the District and talk? It's quieter there. You can leave whenever you want.", "press_in": "I'd come in if I were you. It'll look a lot better than if we have to come and ask again.", "threat": "I'd hate for this to go badly for you. It could, you know.",
    "small": "Before we go on. How are you holding up?"
   },
   "price": {
@@ -233,7 +239,7 @@
    "ability": "sharp_eye",
    "reads": "high",
    "profile": "Twenty years in. Has never met a witness he couldn't get one more answer out of. Ask him.",
-   "threat": "You can tell me now, or you can tell me from a cell. Pick.",
+   "invite": "Come down to the District. Cup of coffee, a few questions, and you're home for supper.", "press_in": "Either you drive yourself down, or I send a car with the lights on and the whole street gets to watch.", "threat": "You can tell me now, or you can tell me from a cell. Pick.",
    "small": "So. Dolphins had a good year."
   },
   "vega": {
@@ -242,7 +248,7 @@
    "ability": "read",
    "reads": "late",
    "profile": "Grew up four streets from half the people he arrests. Always has one ear on the radio.",
-   "threat": "You know how this goes. You know what it's like in there. Don't make me take you.",
+   "invite": "Do me a favor and come by the District. We'll talk, and you walk out the same door you came in.", "press_in": "People are already talking about you. Come in now, or explain to them why you didn't.", "threat": "You know how this goes. You know what it's like in there. Don't make me take you.",
    "small": "You from around here? I know that corner. Who's your people?"
   },
   "bell": {
@@ -251,7 +257,7 @@
    "ability": "good_ear",
    "reads": "true",
    "profile": "Lets other people fill the silence. Writes down what they said, not what she thinks.",
-   "threat": "It would be a shame if somebody else told us first. That's all I'm saying.",
+   "invite": "You'd be helping me a great deal if you came in. I'd hate to get your side of it secondhand.", "press_in": "I have to write something next to your name tonight. I'd rather it wasn't 'refused.'", "threat": "It would be a shame if somebody else told us first. That's all I'm saying.",
    "small": "You've clearly got a handle on this place. How long did that take you?"
   }
  },

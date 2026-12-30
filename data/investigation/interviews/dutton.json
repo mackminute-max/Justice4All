@@ -1,4 +1,24 @@
 {
+ "asked_in": {
+  "look": "He has combed his hair with water. He reads the notice on the wall out loud, all of it.",
+  "yes": ["The station? Sure. Do I get a badge, like the kids do?", "Twice? People will say we're going steady."],
+  "no": ["I'd love to, but nobody pays me for it. I've got coffee right here, if that helps.", "Half my machines are down, and I've got two hands. Another day."],
+  "pressed_yes": ["Easy, easy. I'll come down. No need for the parade.", "There's that charm again. I'm on my way."],
+  "pressed_no": ["See, now you've gone and hurt my feelings. No.", "Put that in writing and I'll hang it by the register."],
+  "walk": ["Well, this was fun. Door's that way? Don't get up.", "That's closing time, fellas. I let myself in, I'll let myself out."],
+  "opener": [{"gives": [], "lines": [
+    ["a", "So this is it. I pictured more smoke."],
+    ["q", "Thanks for coming down, Mr. Dutton.", "cruz"],
+    ["q", "Have a seat.", "price"],
+    ["a", "Is that coffee? I'll pay for it. What's it go for, a quarter?"]
+  ]}],
+  "opener_pressed": [{"gives": [], "lines": [
+    ["a", "I'm here. You can tell the fella with the siren to stand down."],
+    ["q", "There's no siren, Mr. Dutton.", "cruz"],
+    ["q", "He'll be disappointed.", "price"],
+    ["n", "He sits without looking at the chair first."]
+  ]}]
+ },
  "cues": {
   "patience": [
    ["Fellas, I've got a machine in pieces and a man coming at three.", "One more. Then I start charging by the quarter."],

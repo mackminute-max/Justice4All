@@ -5,7 +5,7 @@ extends "res://ui/case/case_screen.gd"
 # id, name, icon, for every action. MENUS says which button each one is under.
 const ACTIONS := [
 	["news", "What has come in", "envelope"], ["go", "See somebody", "car"], ["search", "Search a place", "search"], ["arrest", "Make an arrest", "cuffs"],
-	["bring", "Bring somebody in", "recorder"], ["lineup", "Photo lineup", "lineup"], ["showup", "In-person lineup", "showup"], ["polygraph", "Polygraph", "polygraph"],
+	["bring", "Ask somebody in", "recorder"], ["lineup", "Photo lineup", "lineup"], ["showup", "In-person lineup", "showup"], ["polygraph", "Polygraph", "polygraph"],
 	["call", "Make a call", "phone"], ["informant", "Call an informant", "hat"], ["reporter", "The newspaper", "paper"], ["broadcast", "Patrol broadcast", "radio"],
 	["lab", "Forensics", "flask"], ["records", "Records", "drawer"], ["oldfiles", "Old case files", "box"], ["subpoena", "Subpoena records", "seal"],
 	["affidavit", "Ask for a search warrant", "form"], ["handover", "Send the file to the State Attorney", "scales"],
@@ -413,19 +413,33 @@ func _call(page: VBoxContainer) -> void:
 		_nothing(page, "There's nobody to call yet.")
 
 
+## Somebody under arrest is brought up. Anybody else has to be asked, and can say no.
 func _bring(page: VBoxContainer) -> void:
-	_nothing(page, "Both partners, a half shift, and rights read first.")
+	_nothing(page, "Anybody who isn't under arrest can say no, and can leave when they like. Asking takes a call. The interview takes both partners and the half shift.")
 	var can: Array = inv.bringable().filter(func(id: String) -> bool: return not inv.data["people"][id].get("minor", false))
-	can.sort_custom(func(a: String, b: String) -> bool: return inv.in_custody(a) and not inv.in_custody(b))
-	for id: String in can:
-		_row(page, id, "In a cell downstairs." if inv.in_custody(id) else "", [_button("Bring them up" if inv.in_custody(id) else "Bring them in", func() -> void:
+	var rank := func(id: String) -> int: return 0 if inv.in_custody(id) else 1 if inv.coming.has(id) else 2
+	for wanted in 3:
+		for id: String in can.filter(func(one: String) -> bool: return rank.call(one) == wanted):
+			_who_to_bring(page, id, wanted)
+	if can.is_empty():
+		_nothing(page, "There's nobody to ask.")
+	_gone_quiet(page)
+
+
+func _who_to_bring(page: VBoxContainer, id: String, rank: int) -> void:
+	var half := "First Half" if inv.block % 2 == 0 else "Second Half"
+	match rank:
+		0: _row(page, id, "In a cell downstairs.", [_button("Bring them up", func() -> void:
 			var both := {}
 			for by: String in inv.setup["detectives"]:
 				both[by] = id
-			host.note("Bring in %s?" % host.title_of(id), "It takes both partners and the rest of the %s." % ("First Half" if inv.block % 2 == 0 else "Second Half"), [{"text": "Bring them in", "call": func() -> void: host.send({"type": "go", "plan": both, "custody": true})}]), false, Look.CORAL)])
-	if can.is_empty():
-		_nothing(page, "There's nobody to bring in.")
-	_gone_quiet(page)
+			host.note("Bring up %s?" % host.title_of(id), "Rights are read first. It takes both partners and the rest of the %s." % half, [{"text": "Bring them up", "call": func() -> void: host.send({"type": "go", "plan": both, "custody": true})}]), false, Look.CORAL)])
+		1: _row(page, id, "Will come in. After the next half shift, you'd have to ask again." if int(inv.coming[id]["block"]) == inv.block else "Will come in this half shift. After that, you'd have to ask again.",
+			[_button("Sit down with them", func() -> void: host.send({"type": "sit_down", "person": id}), false, Look.CORAL)])
+		_:
+			var ask := _button("Ask them in", func() -> void: host.open_sheet(host.AskInSheet.new(host, id)))
+			ask.accessibility_name = "Ask %s in" % host.title_of(id)
+			_row(page, id, "Said no this half shift." if inv.answered_today(id) else "", [ask])
 
 
 ## Who, and how. Nobody says whether there's enough.

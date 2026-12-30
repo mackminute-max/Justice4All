@@ -1,4 +1,24 @@
 {
+ "asked_in": {
+  "look": "She's in a blouse with the fold lines still in it. She has already read everything on the wall.",
+  "yes": ["Okay. Okay, sure. Is there parking? I don't drive. I don't know why I asked.", "Again? Okay. My mom's going to want to meet you."],
+  "no": ["I can't, I mean I've got a shift, and then I've got another shift. Can't we do it here? I'll make you a hot dog.", "I'd rather not? Is that okay? I'm going to say I'd rather not."],
+  "pressed_yes": ["Okay, I'm coming, I'm coming, please don't send a car, my mother will see it.", "You don't have to say it like that, I'd have come anyway, I think."],
+  "pressed_no": ["No. My aunt says you have to have a paper for that.", "I'm holding on to the counter right now, and I'm saying no."],
+  "walk": ["I'm going to go. I can go, right? I'm going.", "I've got a bus. There's one every forty minutes, so I've really got a bus."],
+  "opener": [{"gives": [], "lines": [
+    ["a", "Hi! So, I've never been in here. It smells like my school."],
+    ["q", "It's the floor wax. Sit anywhere you like.", "cruz"],
+    ["q", "It's the wax. Sit.", "price"],
+    ["a", "Denny would have opinions about this wax."]
+  ]}],
+  "opener_pressed": [{"gives": [], "lines": [
+    ["a", "I told my mom I was at the library. So if anybody asks, this is the library."],
+    ["q", "Nobody's going to call your mother.", "cruz"],
+    ["q", "Then keep it down. It's a library.", "price"],
+    ["n", "She laughs, and it stops too early."]
+  ]}]
+ },
  "cues": {
   "patience": [
    ["I have to go, I mean I really have to, my mother's going to think I'm dead.", "Okay, one more, and then I've got to do the ketchups."],
