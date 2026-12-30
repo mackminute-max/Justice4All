@@ -10,115 +10,82 @@
    [],
    []
   ],
-  "done": ["That's everything I measured. I can't help you with what I didn't.", "My six minutes are up. Good afternoon."],
+  "done": ["That's everything I measured. I can't help you with what I didn't.", "That was six minutes. Good afternoon."],
   "lawyer": []
  },
  "exchanges": {
-  "denny": [
-   {
-    "gives": ["s_moss_size"],
-    "lines": [
-     ["q", "Did you fit Denny Rusk for his skates?", "cruz"],
-     ["q", "Big pair of skates went to that rink. Tell me about them.", "price"],
-     ["a", "I did. Eleven and seven-eighths inches, heel to toe. That's a thirteen, wide."],
-     ["q", "Could he get into anything smaller?", "cruz"],
-     ["q", "Could he wear a smaller shoe?", "price"],
-     ["a", "He could get his toes in a nine. He'd be carrying the rest."]
-    ]
-   }
-  ],
-  "i_skates": [
-   {
-    "gives": ["s_moss_size"],
-    "lines": [
-     ["q", "Are these from you?", "cruz"],
-     ["q", "These yours?", "price"],
-     ["a", "I sold them. The boot was made in Boston. It took five weeks, and they telephoned to ask if I was sure."]
-    ]
-   }
-  ],
-  "i_shoe": [
-   {
-    "gives": ["s_moss_print"],
-    "lines": [
-     ["q", "If I read you the size of a shoe print, could you tell me anything?", "cruz"],
-     ["q", "Work boot. New heel. What's that tell you?", "price"],
-     ["a", "It tells me it isn't Mr. Rusk's. I'd tell you that in front of anyone."]
-    ]
-   }
-  ],
-  "s_denny_size": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "He says he can't borrow anybody's shoes.", "cruz"],
-     ["q", "Kid says nobody else has feet like that.", "price"],
-     ["a", "In this county I've sold three pair of thirteens. One's a priest."]
-    ]
-   }
-  ],
-  "nora": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Do you deal with Mrs. Pell?", "cruz"],
-     ["q", "You sell to Mrs. Pell?", "price"],
-     ["a", "Twenty-two years. She pays in ten days, and she measures what I send."]
-    ]
-   }
-  ],
-  "t_games": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "How's the skating business?", "cruz"],
-     ["q", "Rinks doing all right?", "price"],
-     ["a", "I supplied thirty-one in 1979. I supply twelve."]
-    ]
-   }
-  ],
-  "skip": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you know the man who played the music?", "cruz"],
-     ["q", "Know Lanier?", "price"],
-     ["a", "He wanted purple wheels. I had to tell him there's no such size."]
-    ]
-   }
-  ],
-  "t_robbery": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you hear about the robbery?", "cruz"],
-     ["q", "You hear what happened over there?", "price"],
-     ["a", "I heard it was a tall man, and I thought of that boy. Then I heard he'd left a shoe print, and I stopped."]
-    ]
-   }
-  ],
-  "s_moss_size": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "How did you measure him?", "cruz"],
-     ["q", "You measure that yourself?", "price"],
-     ["a", "With a steel rule. Twice, seated and standing. Feet spread."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "s_moss_print": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Would you put that in writing?", "cruz"],
-     ["q", "You'd say that in court?", "price"],
-     ["a", "I'd bring the rule."]
-    ],
-    "verb": "pin"
-   }
-  ]
+  "denny": [{"gives": ["s_moss_size"], "lines": [
+    ["q", "Did you fit Denny Rusk for his skates?", "cruz"],
+    ["q", "Big pair of skates went to that rink. Tell me about them.", "price"],
+    ["a", "I did. Eleven and seven-eighths inches, heel to toe. That's a thirteen, wide."],
+    ["q", "Could he get into anything smaller?", "cruz"],
+    ["q", "Could he wear a smaller shoe?", "price"],
+    ["a", "How much smaller?"],
+    ["q", "Three sizes. Maybe four.", "cruz"],
+    ["q", "Three, four sizes.", "price"],
+    ["a", "No. He could get his toes in."]
+  ]}],
+  "i_skates": [{"gives": ["s_moss_size"], "lines": [
+    ["q", "Are these from you?", "cruz"],
+    ["q", "These yours?", "price"],
+    ["a", "I sold them. The boot was made in Boston. It took five weeks, and they telephoned to ask if the size was correct."]
+  ]}],
+  "i_shoe": [{"gives": ["s_moss_print"], "lines": [
+    ["q", "If I read you the size of a shoe print, could you tell me anything?", "cruz"],
+    ["q", "Work boot. New heel. What's that tell you?", "price"],
+    ["a", "What's the length? With the sole, or the foot alone?"],
+    ["q", "The whole boot."],
+    ["n", "You read him the number off the lab sheet. A pencil scratches at the other end."],
+    ["a", "Then it tells me it isn't Mr. Rusk's."]
+  ], "replies": [
+    {"only": "cruz", "say": "How certain can you be?", "patience": 1, "lines": [
+      ["a", "Of the arithmetic? Entirely. I can't speak to who wore it."]
+    ]},
+    {"only": "cruz", "say": "Could it be anybody else's?", "lines": [
+      ["a", "It could be a great many people's. That size is very common."]
+    ]},
+    {"only": "price", "say": "That's all I need.", "patience": 1, "lines": [
+      ["a", "Is it? I have the drawing, if you want the drawing."]
+    ]},
+    {"only": "price", "say": "Whose is it?", "lines": [
+      ["a", "I'd have to have his foot."]
+    ]}
+  ]}],
+  "s_denny_size": [{"gives": [], "lines": [
+    ["q", "He says he can't borrow anybody's shoes.", "cruz"],
+    ["q", "Kid says nobody else has feet like that.", "price"],
+    ["a", "In this county I've sold three pair of thirteens. His were one."]
+  ]}],
+  "nora": [{"gives": [], "lines": [
+    ["q", "Do you deal with Mrs. Pell?", "cruz"],
+    ["q", "You sell to Mrs. Pell?", "price"],
+    ["a", "Twenty-two years. She pays in ten days, and she measures what I send."]
+  ]}],
+  "t_games": [{"gives": [], "lines": [
+    ["q", "How's the skating business?", "cruz"],
+    ["q", "Rinks doing all right?", "price"],
+    ["a", "I supplied thirty-one in 1979. I supply twelve."]
+  ]}],
+  "skip": [{"gives": [], "lines": [
+    ["q", "Did you know the man who played the music?", "cruz"],
+    ["q", "Know Lanier?", "price"],
+    ["a", "He ordered purple wheels. I sent the red. Did he complain?"]
+  ]}],
+  "t_robbery": [{"gives": [], "lines": [
+    ["q", "Did you hear about the robbery?", "cruz"],
+    ["q", "You hear what happened over there?", "price"],
+    ["a", "I heard it was a tall man, and I thought of Mr. Rusk. Then I heard there was a shoe print. What size is it?"]
+  ]}],
+  "s_moss_size": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "How did you measure him?", "cruz"],
+    ["q", "You measure that yourself?", "price"],
+    ["a", "With a steel rule. Twice, seated and standing. A foot spreads."]
+  ]}],
+  "s_moss_print": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "Would you put that in writing?", "cruz"],
+    ["q", "You'd say that in court?", "price"],
+    ["a", "Yes. Should I bring the rule?"]
+  ]}]
  },
  "breaks": {},
  "denials": {},
@@ -126,36 +93,20 @@
  "bluffs": {},
  "intimidate": {},
  "small": {
-  "fair": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Have you always sold skates?", "cruz"],
-     ["q", "So. How'd you end up in skates?", "price"],
-     ["a", "I sold shoes. Then I noticed people came back sooner if the shoes had wheels."]
-    ]
-   }
-  ],
-  "weak": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Do you skate, Mr. Moss?", "cruz"],
-     ["q", "So. Dolphins did all right.", "price"],
-     ["a", "No. I've seen the figures.", "cruz"],
-     ["a", "Ten and four, isn't it? I'd want to check.", "price"]
-    ]
-   }
-  ],
-  "strong": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "It sounds like careful work.", "cruz"],
-     ["q", "You keep good records.", "price"],
-     ["a", "My father was a surveyor. He said the ground doesn't care what you'd like it to be."]
-    ]
-   }
-  ]
+  "fair": [{"gives": [], "lines": [
+    ["q", "Have you always sold skates?", "cruz"],
+    ["q", "So. How'd you end up in skates?", "price"],
+    ["a", "I sold shoes. Skates were eleven percent of it. Now they're all of it."]
+  ]}],
+  "weak": [{"gives": [], "lines": [
+    ["q", "Do you skate, Mr. Moss?", "cruz"],
+    ["q", "So. You ever skate?", "price"],
+    ["a", "No."]
+  ]}],
+  "strong": [{"gives": [], "lines": [
+    ["q", "It sounds like careful work.", "cruz"],
+    ["q", "You keep good records.", "price"],
+    ["a", "I have every order since 1961. Would you like to hear one?"]
+  ]}]
  }
 }

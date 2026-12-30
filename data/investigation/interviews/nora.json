@@ -952,7 +952,7 @@
   "s_pruitt_tall": [{"gives": [], "lines": [
     ["q", "Mrs. Pruitt saw a young man hurrying away. What are her eyes like?", "cruz"],
     ["q", "Lady across the road saw somebody go by. She any good?", "price"],
-    ["a", "Odessa sees what she sees. She once saw Harry Truman at the bus stop. Who did she say it was?"],
+    ["a", "Odessa sees what she wants. Who did she say it was?"],
     ["q", "She didn't know.", "cruz"],
     ["q", "She didn't.", "price"]
   ]}],
