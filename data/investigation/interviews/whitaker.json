@@ -29,7 +29,7 @@
     ["q", "What did you say to him?", "cruz"],
     ["q", "You buy it?", "price"],
     ["a", "I said, Cal, I can't take that. He peeled it off and said, \"Take what?\""]
-  ]}, {"gives": ["p_dutton_wedding"], "verb": "pin", "lines": [
+  ]}, {"gives": ["marcy", "p_dutton_wedding"], "verb": "pin", "lines": [
     ["q", "Did he say what he needed it for?", "cruz"],
     ["q", "He say what the money's for?", "price"],
     ["a", "A wedding hall. He said they wanted a deposit by the ninth, or they'd give her Saturday to a bar mitzvah."]

@@ -171,12 +171,12 @@
     ["q", "Lanier says he was gone before eleven.", "price"],
     ["a", "Then he's not my young man. Mine was quarter to twelve, by the church."]
   ]}],
-  "p_pruitt_shop": [{"gives": [], "lines": [
+  "p_pruitt_shop": [{"gives": ["cabrera"], "lines": [
     ["q", "Are you worried, being here by yourself?", "cruz"],
     ["q", "Three locks. You had trouble?", "price"],
-    ["a", "This was a nice street. Now it's a pawnbroker, and people who rent by the week. They're not all thieves. But I count my spools."]
+    ["a", "This was a nice street. Now it's a pawnbroker, and people who rent by the week. They robbed the Cuban lady's market in October. I count my spools now."]
   ], "replies": [
-    {"only": "cruz", "say": "Has any of them ever taken one?", "patience": -1, "lines": [
+    {"only": "cruz", "say": "Has any of your neighbors ever taken one?", "patience": -1, "lines": [
       ["a", "No. Hm. No, they haven't."]
     ]},
     {"only": "cruz", "say": "It must have been different in 1952.", "patience": 1, "lines": [
@@ -214,6 +214,11 @@
     ["q", "Can you say which day?", "cruz"],
     ["q", "Which day?", "price"],
     ["a", "A day I was cutting blue serge. I'd have to look at the order book."]
+  ]}],
+  "cabrera": [{"gives": [], "lines": [
+    ["q", "You must know Mrs. Cabrera, at the market.", "cruz"],
+    ["q", "Lady at the market. Cabrera.", "price"],
+    ["a", "That dear woman. They came in on her in October, two of them. I said it then, this road wants watching. Did I get a visit? I did not."]
   ]}]
  },
  "breaks": {},

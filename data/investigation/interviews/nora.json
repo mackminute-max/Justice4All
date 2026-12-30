@@ -1122,6 +1122,16 @@
     ["q", "When was that, about?", "cruz"],
     ["q", "How long after he left?", "price"],
     ["a", "Ten minutes in. I'd stopped kicking to get my breath."]
+  ]}],
+  "cabrera": [{"gives": [], "lines": [
+    ["q", "Do you know Mrs. Cabrera, at the market?", "cruz"],
+    ["q", "Cabrera. The market up the road.", "price"],
+    ["a", "Hilda. They took her register in October. I went in and I couldn't think of a thing to say, so I bought soup. Has anybody been to see her?"]
+  ]}],
+  "driver": [{"gives": [], "lines": [
+    ["q", "Do you know the driver on the 11:05?", "cruz"],
+    ["q", "Know the bus driver? The late one.", "price"],
+    ["a", "Lloyd. He waits. I send him a card at Christmas, care of the bus."]
   ]}]
  },
  "breaks": {

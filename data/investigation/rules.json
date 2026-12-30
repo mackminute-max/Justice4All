@@ -370,7 +370,7 @@
  },
  "squad": {"park": {"name": "Lt. Ruth Park"}, "varney": {"name": "Sgt. Ed Varney"}},
  "varney": {
-  "open": ["District. Varney. QSK.", "Go ahead, I've got a pencil.", "District. If this is about the car, I know about the car.", "You're breaking up. Get out from under the wires. All right, go.", "Varney. QSK, and make it quick, I've got two lines blinking.", "Go ahead. Who am I talking to? All right, go ahead.", "District. You're my first call since lunch that isn't a cat."],
+  "open": ["District. Varney. QSK.", "Go ahead, I've got a pencil.", "District. If this is about the car, I know about the car.", "You're breaking up. Get out from under the wires. All right, go.", "Varney. QSK, and make it quick, I've got two lines blinking.", "Go ahead. Who am I talking to? All right, go ahead.", "District. You're my first call since lunch that isn't a cat.", "District, Varney. Hold on. All right, that's him gone. QSK.", "QSM. You sound like you're in a bucket. There. Go ahead.", "Varney. If you're calling to say you're late, you're late. Go ahead."],
   "ask": {
    "records": "Who do you want run?",
    "broadcast": "What are they looking for, and is it a 37 or a 38?",
@@ -378,14 +378,14 @@
    "arrest": "Who is it, and do I tell them to be careful?",
    "book_polygraph": "The box? Hold on, I'll find his card."
   },
-  "records": ["QSL. I'll walk it down there myself. They don't pick up.", "That's two l's or one? QSL. You'll have it when they have it.", "QSL. Records says after they eat.", "Got it. I'll tell them it's for the lieutenant. It goes faster.", "QSL. Spell it for me when you get in, I wrote it on my hand."],
-  "broadcast": ["QSL. I'll put it out at the top of the hour.", "I've got one car down there and he's on a 25. When he clears, he's yours.", "QSL. If they see it, do they stop it or do they sit on it? All right. They sit on it.", "It's going out now. You want it on the midnight sheet too? I'll put it on."],
-  "favor": ["That's a favor, then. I'll write it down. I write them all down.", "You sure? You've only got so many of those. QSL.", "I'll call him at home. He loves that."],
-  "book_polygraph": ["He can come in the next half shift. He wants a quiet room. I told him this is a police station.", "He's coming. He wants to be paid by the hour, so be on time."],
-  "arrest": ["QSL. That's a BOLO, all units. You want them in cuffs or you want them asked nicely? Cuffs.", "BOLO's going out. Go do something else. They'll call when it's a 39."],
-  "visitor": ["You've got company. I put them on the bench and gave them the good pen.", "Somebody here for you. Been here ten minutes and read every poster on that wall.", "That one's yours, on the bench. Asked me twice where the exit was. I said the same place you came in.", "I sent them up. They want to know if they'll be out by supper. Will they?"],
+  "records": ["QSL. I'll walk it down there myself. They don't pick up.", "That's two l's or one? QSL. You'll have it when they have it.", "QSL. Records says after they eat.", "Got it. I'll tell them it's for the lieutenant. It goes faster.", "QSL. Spell it for me when you get in, I wrote it on my hand.", "QSL. She's got a stack up to here, but I'll put yours on top and look the other way.", "QSL. If it's a parking ticket again, I'm not walking back up the stairs.", "That name again? QSL. I'll see have they got anything they didn't give you the first time."],
+  "broadcast": ["QSL. I'll put it out at the top of the hour.", "I've got one car down there and he's on a 25. When he clears, he's yours.", "QSL. If they see it, do they stop it or do they sit on it? All right. They sit on it.", "It's going out now. You want it on the midnight sheet too? I'll put it on.", "QSL. You want them to talk to anybody, or just look? Just look. I'll say it twice.", "All right, it's out. I've got a man on a 45 and a man on his supper. You're getting supper."],
+  "favor": ["That's a favor, then. I'll write it down. I write them all down.", "You sure? You've only got so many of those. QSL.", "I'll call him at home. He loves that.", "QSL. You know he's going to want a bottle at Christmas.", "I'll ask. I'm not going to say it's for you till he's said yes."],
+  "book_polygraph": ["He can come in the next half shift. He wants a quiet room. I told him this is a police station.", "He's coming. He wants to be paid by the hour, so be on time.", "He's coming. He says nobody drinks coffee before. Did you give anybody coffee?"],
+  "arrest": ["QSL. That's a BOLO, all units. You want them in cuffs or you want them asked nicely? Cuffs.", "BOLO's going out. Go do something else. They'll call when it's a 39.", "QSL. Two cars, front and back. You want to be there, or you want to read about it?"],
+  "visitor": ["You've got company. I put them on the bench and gave them the good pen.", "Somebody here for you. Been here ten minutes and read every poster on that wall.", "That one's yours, on the bench. Asked me twice where the exit was. I said the same place you came in.", "I sent them up. They want to know if they'll be out by supper. Will they?", "You've got somebody. Took the chair by the door. They all take the chair by the door.", "Your party's here. I offered a coffee. Said no, and then watched me drink mine."],
   "booking": ["Pockets. Everything on the counter. Belt too, and the laces. Now sign for it."],
-  "bench": ["Sat on my bench an hour, looked at the clock and went home. You'd have to ask again.", "Your visitor left. I told them you were coming. I've told people that before."]
+  "bench": ["Sat on my bench an hour, looked at the clock and went home. You'd have to ask again.", "Your visitor left. I told them you were coming. I've told people that before.", "Nobody came. I kept the good pen out for an hour."]
  },
  "warning": {
   "cruz": {

@@ -89,7 +89,7 @@
   "w_receipt": {"area": "desk", "box": [0.539, 0.47, 0.034, 0.1], "seen": "Slip on a spike", "title": "Receipt from the wedding hall", "text": "Thursday, December 8. \"Deposit, $235. Bills.\"", "tests": {"ninhydrin": {"text": "Two sets of prints.", "prints": ["dutton", "x6"]}, "handwriting": {"text": "One writer, a neat hand. Not Mr. Dutton's."}}, "plain": true},
   "w_lodgenote": {"area": "desk", "box": [0.507, 0.293, 0.045, 0.107], "seen": "Folded newsletter", "title": "The lodge's newsletter", "text": "Still stapled shut. \"CLOSED MONDAY THROUGH THURSDAY. BUGS.\"", "tests": {"ninhydrin": {"text": "The mailman's, probably.", "prints": ["x7"]}}, "plain": true},
   "w_gunslip": {"area": "desk", "box": [0.683, 0.626, 0.049, 0.052], "floor": true, "seen": "Papers in the safe", "title": "Sales slip for a revolver", "text": "A .38, bought new in March of 1981. A police report about a break-in is clipped to it.", "tests": {"handwriting": {"text": "The clerk's writing, and Calvin Dutton's signature."}}, "plain": true},
-  "w_invite": {"area": "desk", "box": [0.676, 0.462, 0.084, 0.088], "seen": "White cards", "title": "Wedding invitations", "text": "A box of two hundred, with a bird on them. Nobody has addressed any.", "plain": true},
+  "w_invite": {"area": "desk", "box": [0.676, 0.462, 0.084, 0.088], "seen": "White cards", "title": "Wedding invitations", "text": "A box of two hundred, with a bird on them. Nobody has addressed any.", "plain": true, "leads": ["marcy"]},
   "w_cans": {"area": "yard", "box": [0.43, 0.576, 0.042, 0.064], "seen": "Two round cans", "title": "Two coin cans", "text": "In the back of the van. Forty pounds apiece when they're full, and they're empty.", "tests": {"superglue": {"text": "One set of prints on the handles.", "prints": ["dutton"]}}, "plain": true},
   "w_gloves": {"area": "yard", "box": [0.762, 0.46, 0.034, 0.052], "seen": "Gloves on the dashboard", "title": "Leather gloves", "text": "Driving gloves, thin at the fingertips.", "tests": {"residue": {"text": "Floor wax, pencil lead, and a trace of coffee with sugar.", "solid": true}, "fibers": {"text": "Wool lint, dark blue."}}, "plain": true, "only": "unwarned"},
   "w_van": {"area": "yard", "box": [0.5, 0.555, 0.053, 0.15], "seen": "Back of the van", "title": "Broken lamp on the van", "text": "The rear marker lamp is smashed. What's left is amber. There's green paint on the bumper.", "tests": {"materials": {"text": "White General Motors enamel, and green over the top of it."}, "toolmarks": {"text": "One hard scrape, at the height of a dumpster's rim."}}, "plain": true, "only": "unwarned"},
@@ -145,8 +145,8 @@
   "s_skip_truck": {"gives": ["r_truck"]},
   "ronnie": {"gives": ["r_truck"]},
   "tina": {"gives": ["r_tina"]},
-  "s_tina_home": {"gives": ["r_bus"]},
-  "s_tina_met": {"gives": ["r_bus"]},
+  "s_tina_home": {"gives": ["r_bus", "driver"]},
+  "s_tina_met": {"gives": ["r_bus", "driver"]},
   "marek": {"gives": ["r_marek"]},
   "s_marek_sale": {"gives": ["r_option"]},
   "s_whit_sale": {"gives": ["r_option"]},
@@ -156,6 +156,12 @@
   "whitaker": {"gives": ["r_whit"]}
  },
  "cards": {
+  "cabrera": {"kind": "person", "title": "Hilda Cabrera", "short": "Mrs. Cabrera", "text": "Owns a market six blocks up Bird Road. She was held up in October.", "ask": "What can you tell me about Hilda Cabrera?", "pin": "When did you last see Hilda Cabrera?"},
+  "marcy": {"kind": "person", "title": "Marcy Dutton", "short": "Marcy", "text": "Cal Dutton's daughter. She's getting married in June.", "ask": "What can you tell me about Marcy Dutton?", "pin": "When did you last talk to Marcy Dutton?"},
+  "driver": {"kind": "person", "title": "Lloyd Gaines", "short": "Lloyd", "text": "Drives the last bus on Bird Road, the 11:05.", "ask": "What can you tell me about Lloyd Gaines?", "pin": "When did you last see Lloyd Gaines?"},
+  "s_cabrera_two": {"kind": "statement", "no_court": true, "by": "cabrera", "title": "Two men, no masks", "text": "Two men. One stays by the door, one comes to the register. No masks."},
+  "s_marcy_small": {"kind": "statement", "no_court": true, "by": "marcy", "title": "A hundred people, in a yard", "text": "I told him make it a hundred people. I told him my in-laws' yard. He said two hundred."},
+  "s_driver_runner": {"kind": "statement", "no_court": true, "by": "driver", "title": "Waited for a runner", "text": "Pink shirt, no coat, out of breath. By herself. She was the only one on the 11:05."},
   "tip_snooks_dutton": {"kind": "record", "no_court": true, "title": "Snooks on Dutton", "text": "An informant's word: Dutton has been shopping around a machine with a bank's sticker on it."},
   "tip_snooks_skip": {"kind": "record", "no_court": true, "title": "Snooks on Skip", "text": "An informant's word: Skip Lanier pawned a tape deck at Sunshine Pawn."},
   "tip_lottie_denny": {"kind": "record", "no_court": true, "title": "Lottie on Denny", "text": "An informant's word: Denny Rusk isn't sleeping at home, or at his sister's."},
@@ -189,14 +195,14 @@
   "s_nora_money": {"kind": "statement", "by": "nora", "title": "Where the money was", "text": "$1,820 for the bank, and $320 in the bottom drawer. That's change for the games."},
   "s_nora_straight": {"kind": "statement", "by": "nora", "title": "Straight to the bottom drawer", "text": "He went straight to the bottom drawer. I never told him it was there."},
   "s_nora_knew": {"kind": "statement", "by": "nora", "title": "Who knew the drawer", "text": "Me, Denny, Tina, and Cal Dutton. Cal swaps me quarters for bills out of it every week. And Skip, before October."},
-  "s_nora_denny": {"kind": "statement", "by": "nora", "title": "She thinks of Denny", "text": "I keep thinking how tall he was. Denny's that tall. I don't like thinking it."},
+  "s_nora_denny": {"kind": "statement", "by": "nora", "title": "She thinks of Denny", "text": "That man was tall. I was up all night with it. How many people do I know that tall?"},
   "s_nora_early": {"kind": "statement", "by": "nora", "title": "Denny is always there first", "text": "Whatever time I open up, Denny's already in the repair room."},
   "s_nora_keys": {"kind": "statement", "by": "nora", "title": "Denny's keys", "text": "Denny has keys to the front, the back and the repair room."},
   "s_nora_out": {"kind": "statement", "by": "nora", "title": "The games are going", "text": "The owner wants Cal's machines out by the end of the month. Nobody plays them now."},
   "s_nora_notseen": {"kind": "statement", "by": "nora", "title": "She hasn't talked to Dutton", "text": "Cal left by the back about four-thirty on Wednesday. I haven't seen or talked to him since."},
   "s_nora_pay": {"kind": "statement", "by": "nora", "title": "Denny's wages", "text": "I pay Denny in cash. A hundred fifty-five a week, in an envelope."},
   "s_nora_size": {"kind": "statement", "by": "nora", "title": "Denny wears a 13", "text": "Denny's a thirteen. We had to send away for his skates."},
-  "s_nora_fuse": {"kind": "statement", "by": "nora", "title": "Dutton drops fuses", "text": "Those go in the games. Cal sheds them like a cat."},
+  "s_nora_fuse": {"kind": "statement", "by": "nora", "title": "Dutton drops fuses", "text": "Those go in the games. Cal drops them wherever he stands."},
   "s_denny_notthere": {"kind": "statement", "by": "denny", "title": "He wasn't there", "text": "I wasn't here. Mrs. Pell told me about it in the morning."},
   "s_denny_home": {"kind": "statement", "by": "denny", "title": "Denny went home", "text": "I did the floor, and I went home. Eleven o'clock."},
   "s_denny_address": {"kind": "statement", "by": "denny", "title": "The Coral Arms", "text": "I live at the Coral Arms, off Bird Road. I went straight to bed."},
@@ -229,7 +235,7 @@
   "s_dutton_clip": {"kind": "statement", "by": "dutton", "title": "Somebody clipped the van", "text": "Somebody clipped me in a parking lot last week. I'm getting it fixed."},
   "s_dutton_fuse": {"kind": "statement", "by": "dutton", "title": "The fuse could be his", "text": "Could be mine. I was in that office Wednesday afternoon, swapping quarters. I drop them everywhere."},
   "s_dutton_excuse": {"kind": "statement", "by": "dutton", "title": "He tapes the door to carry cans", "text": "I tape that latch every week so I can carry my cans out. I must have forgot to pull it off."},
-  "s_dutton_cracked": {"kind": "statement", "by": "dutton", "title": "He changes his story on the door", "text": "All right, I taped it. In the afternoon. For the cans. I didn't think it mattered."},
+  "s_dutton_cracked": {"kind": "statement", "by": "dutton", "title": "He changes his story on the door", "text": "All right, I taped it. In the afternoon. For the cans. I drove off and left it on there."},
   "s_dutton_alone": {"kind": "statement", "by": "dutton", "title": "Home alone, he says now", "text": "Then it was the week before. I was home Wednesday. By myself."},
   "s_dutton_drive": {"kind": "statement", "by": "dutton", "title": "He may have driven past", "text": "I may have driven past the place that night. It's on my way."},
   "s_dutton_behind": {"kind": "statement", "by": "dutton", "title": "He is behind on the note", "text": "So I'm behind. The bank can have the machines. Nobody else wants them."},
@@ -358,6 +364,9 @@
   "whitaker": {"minor": true, "verbs": ["ask", "pin", "small"], "patience": 5, "law": 5, "back": 3, "pressed": "nervous", "uneasy": ["t_money"], "type": "cocky", "tags": ["local"], "phone": "only", "place": "Sunshine Pawn", "look": "He has an eyepiece on a cord.", "look_phone": "He lowers his voice before he says hello.", "mood": "calm", "opinions": {"cruz": "\"He enjoys it a bit too much.\"", "price": "\"Half of that's true. He couldn't tell you which half.\"", "vega": "\"Every street's got one.\"", "bell": "\"He said \"everybody\" and he meant himself. He did say so.\""}, "interview": "whitaker"},
   "moss": {"minor": true, "verbs": ["ask", "pin", "small"], "patience": 5, "law": 5, "back": 3, "pressed": "nervous", "uneasy": ["i_skates"], "type": "remorseful", "tags": ["professional"], "phone": "only", "place": "Moss Skate Supply", "look": "A folding ruler lies open on the desk.", "look_phone": "He asks you to spell your name, and reads it back.", "mood": "calm", "opinions": {"cruz": "\"Careful man. He won't say a thing he hasn't measured.\"", "price": "\"I'd put him on the stand tomorrow.\"", "vega": "\"He'd be fun at a party. If you needed a shelf put up.\"", "bell": "\"He never guessed. Not once.\""}, "interview": "moss"},
   "hendry": {"minor": true, "verbs": ["ask", "pin", "small"], "patience": 5, "law": 5, "back": 3, "pressed": "nervous", "uneasy": ["i_partysheet"], "type": "remorseful", "tags": ["local"], "phone": "only", "place": "The Hendry house", "look": "There are shoes on the stairs.", "look_phone": "There's a crash, and then laughing, and then \"Hello?\"", "mood": "calm", "opinions": {"cruz": "\"I'd need a nap after one of her mornings.\"", "price": "\"Remembers the cake better than the man. The pictures won't.\"", "vega": "\"She's nice. She's so tired she's nice.\"", "bell": "\"She told it in the order it happened to her, not the order it happened.\""}, "interview": "hendry"},
+  "cabrera": {"minor": true, "verbs": ["ask", "pin", "small"], "patience": 5, "law": 5, "back": 3, "pressed": "angry", "uneasy": ["t_robbery"], "type": "hothead", "tags": ["local"], "phone": "either", "place": "Cabrera Market", "look": "She's behind the register with a pencil in her hair. There's a new steel gate folded back from the door.", "look_phone": "She says the name of the market. A bell rings behind her, and somebody says good afternoon in Spanish.", "mood": "guarded", "opinions": {"cruz": "\"She was owed a visit in October. She didn't get one.\"", "price": "\"She's mad at the right people.\"", "vega": "\"My aunt buys bread there. My aunt won't go in after dark now.\"", "bell": "\"She remembered the ham. People remember the odd thing.\""}, "interview": "cabrera"},
+  "marcy": {"minor": true, "verbs": ["ask", "pin", "small"], "patience": 5, "law": 5, "back": 3, "pressed": "nervous", "uneasy": ["dutton"], "type": "remorseful", "tags": ["local"], "phone": "only", "place": "An insurance office", "look": "She has a headset pushed back in her hair.", "look_phone": "\"Suncoast Mutual, how may I,\" and then a hand over the receiver, and then \"Yes?\"", "mood": "calm", "opinions": {"cruz": "\"She worries about him. She's been doing it a while.\"", "price": "\"Nice kid. I don't like calling them at work.\"", "vega": "\"Two hundred people. My cousin had two hundred. He's still paying.\"", "bell": "\"She answered fast, until you asked about her father.\""}, "interview": "marcy"},
+  "driver": {"minor": true, "verbs": ["ask", "pin", "small"], "patience": 5, "law": 5, "back": 3, "pressed": "nervous", "uneasy": ["t_robber"], "type": "remorseful", "tags": ["local"], "phone": "only", "place": "The bus barn on Coral Way", "look": "He has his cap on his knee.", "look_phone": "An engine is idling, and somebody is calling out numbers.", "mood": "calm", "opinions": {"cruz": "\"He asked if she got home before I'd said her name.\"", "price": "\"Forty seconds. I'll take a man who knows it was forty.\"", "vega": "\"I rode with a guy like that to school. He'd wait for you too.\"", "bell": "\"He saw one person, and he said one.\""}, "interview": "driver"},
   "ronnie": {"minor": true, "verbs": ["ask", "pin", "small"], "patience": 5, "law": 5, "back": 3, "pressed": "angry", "uneasy": ["skip"], "type": "hothead", "tags": ["local"], "phone": "only", "place": "A house off Bird Road", "look": "He's in his undershirt.", "look_phone": "It rings eleven times. He clears his throat before he says anything.", "mood": "guarded", "opinions": {"cruz": "\"He's fond of Skip. He'd rather we didn't notice.\"", "price": "\"Punches a clock. I believe a man who punches a clock.\"", "vega": "\"You always end up with the cousin.\"", "bell": "\"He told us what he saw, and then he asked if it was bad.\""}, "interview": "ronnie"}
  },
  "conflicts": [
@@ -500,6 +509,9 @@
   "skip": ["lanier-garage", "A garage with a bed in it, two turntables and egg cartons on the walls"],
   "marek": ["marek-realty", "A one-room office upstairs: a desk, a rubber plant and a photograph"],
   "carol": ["rusk-front", "Two rooms off Flagler Street: a sofa bed and a crib"],
+  "cabrera": ["cabrera-market", "A small market: a counter with a glass front, bread in the window and a new steel gate"],
+  "marcy": ["district_day", "The squad room, with a telephone off its hook"],
+  "driver": ["district_day", "The squad room, with a telephone off its hook"],
   "tolliver": ["district_day", "The squad room, with a telephone off its hook"],
   "whitaker": ["district_day", "The squad room, with a telephone off its hook"],
   "moss": ["district_day", "The squad room, with a telephone off its hook"],
@@ -516,6 +528,9 @@
   "pruitt": [[["s_pruitt_tall", {"mood": "mood-streetlight", "figure": "walking", "color": "3A3373", "see": "A tall figure under a streetlight, head down"}]], [["s_pruitt_white", {"moment": "starlite-version-van", "color": "3A3373", "see": "Something white, leaving an alley with its lights off"}]]]
  },
  "words": {
+  "s_cabrera_two": {"the": "the two men in October"},
+  "s_marcy_small": {"the": "the smaller wedding"},
+  "s_driver_runner": {"the": "the last bus"},
   "tip_snooks_dutton": {"the": "what Snooks passed on"},
   "tip_snooks_skip": {"the": "what Snooks passed on"},
   "tip_lottie_denny": {"the": "what Lottie passed on"},
@@ -868,7 +883,7 @@
   "t_truck": {"text": "\"There's an old white pickup next to a garage off Bird Road. Comes back to a Ronald Lanier. You want the tag? I'll leave it in your box.\"", "gives": ["garage", "r_truck"]},
   "denny": {"text": "\"Rusk isn't at the Coral Arms. Manager says he hasn't had a key since before Thanksgiving. Where do you want them to look next? That's all the addresses you gave me.\"", "gives": []},
   "carol": {"text": "\"Carol Rusk's home. Flagler Street. She came to the door with a baby and gave my man hell for knocking. He says he's not going back.\""},
-  "t_robber": {"text": "\"A man, a mask, and a gun. I've had that call every third night this month. You got a height? No. All right. Nothing that fits.\""}
+  "t_robber": {"text": "\"A man, a mask, and a gun. I've had that call every third night this month. You got a height? No. All right. They hit Cabrera's market in October, but that was two of them. Nothing that fits.\"", "gives": ["cabrera"]}
  },
  "subpoenas": {
   "dutton": {"bank": {"text": "Gulf Palm Savings: a note on ten game machines, three payments behind. They're to be taken back on December 15.", "gives": ["r_dutton_debt"]}, "phone": {"text": "No long distance worth a look. The company doesn't keep local calls."}},
@@ -884,7 +899,7 @@
   "skip": {"text": "A punch in the Starlite's parking lot in October. A year's probation, and an order to stay away from the rink.", "gives": ["r_skip_record"]},
   "dutton": {"text": "Nothing but a vending license and two parking tickets."},
   "whitaker": {"text": "Two complaints at Sunshine Pawn, and no charges. His gun forms are in order.", "gives": ["r_whit"]},
-  "t_robbery": {"text": "Two late holdups on Bird Road this year. Both were two men, and neither shut anybody in a closet. Nothing that connects."},
+  "t_robbery": {"text": "Two late holdups on Bird Road this year. Both were two men, and neither shut anybody in a closet. Nothing that connects. The last one was Cabrera Market, in October, and nobody has been back to see her.", "gives": ["cabrera"]},
   "rink": {"text": "A broken back door reported in July. Patrol put it down to the garbage crew using the wrong key."}
  },
  "tips": {

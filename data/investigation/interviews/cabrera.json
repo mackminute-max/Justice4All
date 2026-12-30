@@ -1,0 +1,143 @@
+{
+ "cues": {
+  "patience": [
+   ["I close at eight. You're going to ask me until eight?", "One more. Then I have to put out the bread."],
+   ["The other two asked me that. It's in your papers someplace, no?", "I'm working while you talk. You don't mind."],
+   []
+  ],
+  "law": [
+   [],
+   [],
+   []
+  ],
+  "done": ["That's all. You know where the door is, it's the one with the bell.", "No more. I told it once already, in October, to two of you."],
+  "lawyer": []
+ },
+ "exchanges": {
+  "t_robbery": [{"gives": ["s_cabrera_two"], "lines": [
+    ["q", "You were robbed in October, Mrs. Cabrera. Would you tell me about it?", "cruz"],
+    ["q", "October. Tell me what happened.", "price"],
+    ["a", "Again? I told two detectives. They wrote it on a pad. Where's the pad?"],
+    ["q", "They don't work here any more. I'd like to hear it from you.", "cruz"],
+    ["q", "They're gone. Tell me.", "price"],
+    ["a", "Two men. One stays by the door, one comes to the register. He says open it. I open it."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "What happened after they left?", "cruz"],
+    ["q", "And then what?", "price"],
+    ["a", "I swept the floor. The police came at midnight and walked on it. Then nobody came. It's December. What are you here for? You're here for Nora."]
+  ], "replies": [
+    {"only": "cruz", "say": "Yes. And I should have been here for you.", "patience": 1, "lines": [
+      ["a", "You weren't the one. All right. Sit."]
+    ]},
+    {"only": "cruz", "say": "It might be the same people.", "patience": -1, "lines": [
+      ["a", "It's not. I'd have to be lucky."]
+    ]},
+    {"only": "price", "say": "I'll pull your file tonight.", "patience": 1, "record": "promise", "lines": [
+      ["a", "They all have a tonight. Put your name on this paper bag. The whole name."]
+    ]},
+    {"only": "price", "say": "That's right.", "patience": -1, "lines": [
+      ["a", "Good. The first honest one."]
+    ]}
+  ]}],
+  "t_robber": [{"gives": ["s_cabrera_two"], "lines": [
+    ["q", "What did they look like?", "cruz"],
+    ["q", "Describe them.", "price"],
+    ["a", "One had a mustache. One was a boy, he kept wiping his hand on his pants. No masks. Why would they need masks? Who was going to look for them?"]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Would you know them, if you saw them?", "cruz"],
+    ["q", "You'd pick them out?", "price"],
+    ["a", "I did pick them out. The one with the mustache. They let him go on a Monday. He bought cigarettes from me on the Wednesday."]
+  ]}],
+  "t_money": [{"gives": [], "lines": [
+    ["q", "How much did they get?", "cruz"],
+    ["q", "What'd they take?", "price"],
+    ["a", "Four hundred and six dollars, and a ham."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Do you keep less in the register now?", "cruz"],
+    ["q", "Where do you keep it now?", "price"],
+    ["a", "You think I'm going to tell you that?"]
+  ]}],
+  "t_night": [{"gives": [], "lines": [
+    ["q", "Did you hear anything last Wednesday night?", "cruz"],
+    ["q", "Wednesday night. You see anything?", "price"],
+    ["a", "We're six blocks down, and I had the gate locked. I lock it at eight now. My husband says we're the ones locked up."]
+  ]}],
+  "t_door": [{"gives": [], "lines": [
+    ["q", "Did they come in by the front?", "cruz"],
+    ["q", "Which door?", "price"],
+    ["a", "The front, like customers. I said good evening."]
+  ]}],
+  "nora": [{"gives": [], "lines": [
+    ["q", "Do you know Mrs. Pell?", "cruz"],
+    ["q", "You know Nora Pell?", "price"],
+    ["a", "She came in the next morning. She didn't say anything, she bought six cans of soup. Who needs six? How is she?"],
+    ["q", "She's angry.", "cruz"],
+    ["q", "She's working.", "price"],
+    ["a", "Good. Tell her Hilda asked."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Have you been over to see her?", "cruz"],
+    ["q", "You been over there?", "price"],
+    ["a", "I'm going Sunday. I bought a mop."]
+  ]}],
+  "denny": [{"gives": [], "lines": [
+    ["q", "Do you know Denny, from the rink?", "cruz"],
+    ["q", "Tall kid, from the rink. Know him?", "price"],
+    ["a", "He buys one can at a time. He counts it out in his hand before he comes to the register, so he won't be short in front of me."]
+  ]}],
+  "dutton": [{"gives": [], "lines": [
+    ["q", "Do you know Cal Dutton?", "cruz"],
+    ["q", "Dutton have a machine in here?", "price"],
+    ["a", "He had one by the door for a year. It ate the children's money, and I told him take it out. He took it out. Very polite."]
+  ]}],
+  "skip": [{"gives": [], "lines": [
+    ["q", "And Skip Lanier?", "cruz"],
+    ["q", "The DJ. Purple jacket.", "price"],
+    ["a", "He dances in my aisle. My daughter likes him. Is he a thief?"]
+  ]}],
+  "pruitt": [{"gives": [], "lines": [
+    ["q", "Do you know Mrs. Pruitt?", "cruz"],
+    ["q", "Lady with the dry goods.", "price"],
+    ["a", "Twenty years she's called me \"dear.\" You think she knows my name?"]
+  ]}],
+  "marek": [{"gives": [], "lines": [
+    ["q", "Is Mr. Marek your landlord too?", "cruz"],
+    ["q", "Marek own this building?", "price"],
+    ["a", "No, thank God. He's a gentleman, but I own this. My husband and I. The bank and I."]
+  ]}],
+  "s_nora_robbery": [{"gives": [], "lines": [
+    ["q", "Mrs. Pell says it was one man, by himself.", "cruz"],
+    ["q", "Rink was one guy. By himself.", "price"],
+    ["a", "Then he isn't mine. Mine wouldn't go to the bathroom by themselves."]
+  ]}],
+  "s_cabrera_two": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "And you never saw a third?", "cruz"],
+    ["q", "Two. You're sure it was two.", "price"],
+    ["a", "One, two. I can count, I have a store."]
+  ]}]
+ },
+ "breaks": {},
+ "denials": {},
+ "explains": {},
+ "bluffs": {},
+ "intimidate": {},
+ "small": {
+  "fair": [{"gives": [], "lines": [
+    ["q", "How long have you had the market?", "cruz"],
+    ["q", "So. You run this by yourself?", "price"],
+    ["a", "Since 1963. We came with one suitcase, and my husband packed it, so it was all books. You've been in Havana?"],
+    ["q", "No. I'd have liked to.", "cruz"],
+    ["q", "No.", "price"],
+    ["a", "You should have gone before."]
+  ]}],
+  "strong": [{"gives": [], "lines": [
+    ["q", "It smells wonderful in here.", "cruz"],
+    ["q", "What's good?", "price"],
+    ["a", "The bread, at four. You want a coffee? Drink it here, standing up. I don't give paper cups to police."]
+  ]}],
+  "weak": [{"gives": [], "lines": [
+    ["q", "You've put up a gate since.", "cruz"],
+    ["q", "New gate.", "price"],
+    ["a", "Two hundred and ten dollars. You want to know what your department paid?"]
+  ]}]
+ }
+}

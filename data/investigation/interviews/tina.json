@@ -99,7 +99,7 @@
     ["q", "So what was the bus really like?", "cruz"],
     ["q", "The birdcage. That real?", "price"],
     ["a", "That was in October. I felt bad wasting it."]
-  ]}, {"gives": ["s_tina_home"], "when": {"lacks": ["s_tina_met"]}, "verb": "pin", "lines": [
+  ]}, {"gives": ["driver", "s_tina_home"], "when": {"lacks": ["s_tina_met"]}, "verb": "pin", "lines": [
     ["q", "Which bus was it?", "cruz"],
     ["q", "What time's this bus?", "price"],
     ["a", "The eleven-oh-five."],
@@ -120,7 +120,7 @@
     {"only": "price", "say": "You are.", "patience": 1, "lines": [
       ["a", "Okay. Good. Thank you."]
     ]}
-  ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "verb": "pin", "lines": [
+  ]}, {"gives": ["driver"], "when": {"has": ["s_tina_met"]}, "verb": "pin", "lines": [
     ["q", "Did you make the bus?", "cruz"],
     ["q", "You catch that bus or not?", "price"],
     ["a", "I ran. He waited. The driver, I mean. He knows me."]
@@ -542,6 +542,23 @@
     ["q", "When'd he give you that?", "price"],
     ["a", "Side A.", "cruz"],
     ["a", "It just showed up. In the booth.", "price"]
+  ]}],
+  "driver": [{"gives": [], "lines": [
+    ["q", "Do you know the man who drives the 11:05?", "cruz"],
+    ["q", "The bus driver. He know you?", "price"],
+    ["a", "Lloyd. He's got two girls. He turns the heat up. Did he say something about the bird?"]
+  ]}],
+  "s_driver_runner": [{"gives": ["s_tina_met"], "when": {"lacks": ["s_tina_met"]}, "lines": [
+    ["q", "The driver waited for you. You were running.", "cruz"],
+    ["q", "You had thirty-five minutes. The driver says you ran.", "price"],
+    ["a", "I lost track of the time."],
+    ["q", "Doing what?", "cruz"],
+    ["q", "With who?", "price"],
+    ["a", "Okay. With Skip. Out back. We had a beer. He left first, and I looked at my watch, and I ran."]
+  ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
+    ["q", "The driver says he turned the heat up for you.", "cruz"],
+    ["q", "Driver says you were running.", "price"],
+    ["a", "He always says don't run. Then he looks at his clock."]
   ]}]
  },
  "breaks": {

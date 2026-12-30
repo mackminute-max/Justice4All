@@ -321,7 +321,7 @@
     ["q", "Whitaker. Sunshine Pawn. You know him?", "price"],
     ["a", "Len? Everybody knows Len. Don't tell him anything you don't want to hear back at the barber's."]
   ]}],
-  "p_dutton_wedding": [{"gives": ["t_games"], "lines": [
+  "p_dutton_wedding": [{"gives": ["marcy", "t_games"], "lines": [
     ["q", "Two hundred people. That must keep you up at night.", "cruz"],
     ["q", "Who's paying for the wedding?", "price"],
     ["a", "I am. I'm her father. Who else is going to pay for it?"],
@@ -899,6 +899,34 @@
     ["q", "Where'd the rest go?", "price"],
     ["a", "Every day. I'd get as far as the parking lot.", "cruz"],
     ["a", "The hall wanted a deposit. The lady gave me a mint.", "price"]
+  ]}],
+  "marcy": [{"gives": [], "lines": [
+    ["q", "Your daughter must be excited.", "cruz"],
+    ["q", "Talk to your daughter lately?", "price"],
+    ["a", "Every Thursday. Why? You're not going to call her."]
+  ], "replies": [
+    {"only": "cruz", "say": "I'd rather not have to.", "patience": 1, "lines": [
+      ["a", "Then don't. I'm asking you nice. She's got enough to do."]
+    ]},
+    {"only": "cruz", "say": "Is there something she'd tell us?", "patience": -1, "law": 1, "lines": [
+      ["a", "She'd tell you I'm a good father. Leave her alone."]
+    ]},
+    {"only": "price", "say": "We might.", "patience": -1, "lines": [
+      ["a", "What for? What's she going to know about a roller rink?"]
+    ]},
+    {"only": "price", "say": "Depends on you.", "lines": [
+      ["a", "Then ask me. I'm standing here."]
+    ]}
+  ]}],
+  "s_marcy_small": [{"gives": [], "lines": [
+    ["q", "She asked you for a hundred people. She'd have been happy with that.", "cruz"],
+    ["q", "She wanted a hundred. In a yard.", "price"],
+    ["a", "You called my daughter."],
+    ["n", "He puts the screwdriver down."],
+    ["a", "You called her at work? What'd you tell her?"],
+    ["q", "That you were fine.", "cruz"],
+    ["q", "That you were fine.", "price"],
+    ["a", "I am fine."]
   ]}]
  },
  "breaks": {

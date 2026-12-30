@@ -1,0 +1,116 @@
+{
+ "cues": {
+  "patience": [
+   ["I pull out at ten past. That's by the clock, not by me.", "Last one. I've got to walk around the bus."],
+   ["You're on the dispatcher's phone. He's standing here.", "They write me up for late. You going to write them back?"],
+   []
+  ],
+  "law": [
+   [],
+   [],
+   []
+  ],
+  "done": ["That's my time. I'm rolling.", "I've got people on the bus. Good night."],
+  "lawyer": []
+ },
+ "exchanges": {
+  "tina": [{"gives": ["s_driver_runner"], "lines": [
+    ["q", "There's a girl from the rink who rides with you. Do you remember her on Wednesday?", "cruz"],
+    ["q", "Girl from the snack bar. She on your bus Wednesday?", "price"],
+    ["a", "Pink shirt? She runs for it. Every night I say don't run, I'll wait. She get home all right?"],
+    ["q", "She did. She's fine.", "cruz"],
+    ["q", "She's fine.", "price"],
+    ["a", "Okay. You scared me."]
+  ]}, {"gives": ["s_driver_runner"], "verb": "pin", "lines": [
+    ["q", "Was anybody with her?", "cruz"],
+    ["q", "She alone?", "price"],
+    ["a", "By herself, no coat, out of breath. I turned the heat up. She a witness, or she in trouble?"]
+  ], "replies": [
+    {"only": "cruz", "say": "She's a witness.", "patience": 1, "lines": [
+      ["a", "Good. Then I'll tell you, she's a good kid. She says good night to me by name."]
+    ]},
+    {"only": "cruz", "say": "I can't tell you that.", "patience": -1, "lines": [
+      ["a", "Uh-huh. That means trouble."]
+    ]},
+    {"only": "price", "say": "She's helping.", "patience": 1, "lines": [
+      ["a", "Then you see she gets home. I only go as far as Flagler."]
+    ]},
+    {"only": "price", "say": "Just what you saw.", "patience": -1, "lines": [
+      ["a", "I told you what I saw. A girl, running. That's all it was."]
+    ]}
+  ]}],
+  "s_tina_home": [{"gives": [], "lines": [
+    ["q", "She mentioned a lady with a birdcage.", "cruz"],
+    ["q", "There a woman on with a birdcage?", "price"],
+    ["a", "The bird lady? That was back in October. That's a parrot. He told me my own route."]
+  ]}],
+  "t_night": [{"gives": ["s_driver_runner"], "lines": [
+    ["q", "What do you remember about that last run?", "cruz"],
+    ["q", "Your 11:05, Wednesday. Go.", "price"],
+    ["a", "One passenger. One. I had the whole bus to look at. I ate my sandwich at the light."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Did you go by the rink again, after that?", "cruz"],
+    ["q", "You come back that way?", "price"],
+    ["a", "No, ma'am. No, sir. Whichever. I go in to the barn. I was in by twenty to twelve."]
+  ]}],
+  "t_robber": [{"gives": [], "lines": [
+    ["q", "Did you see anybody standing around, near the stop?", "cruz"],
+    ["q", "Anybody hanging around out there?", "price"],
+    ["a", "It's Bird Road at eleven o'clock. There's a dog. I know the dog."]
+  ]}],
+  "t_robbery": [{"gives": [], "lines": [
+    ["q", "Had you heard about the rink?", "cruz"],
+    ["q", "You hear about the rink?", "price"],
+    ["a", "Next morning, from a lady who got it wrong. She had two dead. Nobody's dead?"],
+    ["q", "Nobody's dead.", "cruz"],
+    ["q", "No.", "price"]
+  ]}],
+  "denny": [{"gives": [], "lines": [
+    ["q", "Does a tall young man ever ride with you?", "cruz"],
+    ["q", "Tall kid, works at the rink. He ride?", "price"],
+    ["a", "Not mine. I've seen him walking, though. I open the door, and he waves me on. I don't think he's got the fare."]
+  ]}],
+  "skip": [{"gives": [], "lines": [
+    ["q", "What about a young man in a purple jacket?", "cruz"],
+    ["q", "Purple jacket. Ever see him?", "price"],
+    ["a", "He got on once with a record player under his arm. He asked could he plug it in."]
+  ]}],
+  "nora": [{"gives": [], "lines": [
+    ["q", "Do you ever see Mrs. Pell?", "cruz"],
+    ["q", "Know the boss over there?", "price"],
+    ["a", "She stands in the door till the girl gets on. Not lately. Lately she just leaves the light on."]
+  ]}],
+  "r_bus": [{"gives": [], "lines": [
+    ["q", "You wrote down that you waited.", "cruz"],
+    ["q", "\"Waited for a runner.\" That you?", "price"],
+    ["a", "I've got to put something. It was forty seconds. You going to tell them forty seconds?"]
+  ]}],
+  "s_driver_runner": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "You're sure of the time?", "cruz"],
+    ["q", "11:05. Sure?", "price"],
+    ["a", "I left at 11:05 and forty seconds. I've got a clock on the dash and a man with a clipboard."]
+  ]}]
+ },
+ "breaks": {},
+ "denials": {},
+ "explains": {},
+ "bluffs": {},
+ "intimidate": {},
+ "small": {
+  "fair": [{"gives": [], "lines": [
+    ["q", "How long have you been driving?", "cruz"],
+    ["q", "So. How many years?", "price"],
+    ["a", "Fourteen on this line. I had Biscayne before that. Tourists. They hold the map upside down and tell me I'm lost."]
+  ]}],
+  "strong": [{"gives": [], "lines": [
+    ["q", "It's kind of you, waiting for her.", "cruz"],
+    ["q", "Good of you to wait.", "price"],
+    ["a", "I've got two girls. Who's waiting for them? Somebody, I hope."]
+  ]}],
+  "weak": [{"gives": [], "lines": [
+    ["q", "It must be a long night.", "cruz"],
+    ["q", "So. Long shift.", "price"],
+    ["a", "You called me on my supper to ask me that?"]
+  ]}]
+ }
+}
