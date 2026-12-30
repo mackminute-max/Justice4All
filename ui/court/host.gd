@@ -118,7 +118,7 @@ func _pages(pages: Array, last: String, after: Dictionary) -> void:
 func when() -> String:
 	if trial.jury.is_empty():
 		return trial.pre.when()
-	return "%s / %s" % [trial.court["day"], "PM" if trial.recessed else "AM"]
+	return "%s / %s" % [trial.court["day"], "Second Half" if trial.recessed else "First Half"]
 
 
 func explain(term: String) -> void:

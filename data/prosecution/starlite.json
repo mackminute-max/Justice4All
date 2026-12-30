@@ -650,7 +650,7 @@
   },
   "hutchins": {
    "q": "Officer, how did you come to be at the rink that night?",
-   "a": "\"I was dispatched, ma'am. I was the first one there.\" He has said it to a mirror.",
+   "a": "\"I got the 29, ma'am. I was the first one there.\" He has said it to a mirror.",
    "gives": [],
    "pin": "How long had you been on patrol?",
    "firm": "\"Four months. Five, now.\"",
@@ -10267,9 +10267,9 @@
  },
  "pretrial": {
   "days": [
-   "January 11 / AM",
-   "January 11 / PM",
-   "January 16 / AM"
+   "January 11 / First Half",
+   "January 11 / Second Half",
+   "January 16 / First Half"
   ],
   "handoff": [
    "The detectives are finished with it. {who} has been in the county jail since the arrest.",

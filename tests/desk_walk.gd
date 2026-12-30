@@ -41,11 +41,30 @@ func _run() -> void:
 	await _wait()
 	var hub: Control = host.screen
 	await _shot("desk")
-	_check(_tiles(hub).size() == 20, "twenty actions on the desk")
-	_check(_tiles(hub).all(func(tile: Button) -> bool: return not tile.disabled), "none of them grayed out")
+	_check(hub.MENUS.size() == 6, "six menu buttons")
+	for menu: Array in hub.MENUS:
+		_check(_named(hub, menu[1]) != null, "%s is on the desk" % menu[1])
+	var found := []
+	for menu: Array in hub.MENUS:
+		if menu[3].size() == 1:
+			found.append(menu[3][0])
+			continue
+		_named(hub, menu[1]).pressed.emit()
+		await _wait()
+		await _shot("menu_" + menu[0])
+		_inside(hub, menu[0])
+		for id: String in menu[3]:
+			var name_: String = hub.ACTIONS.filter(func(action: Array) -> bool: return action[0] == id)[0][1]
+			var item: Button = _named(hub, name_)
+			_check(item != null and not item.disabled, "%s is under %s, and not grayed out" % [name_, menu[1]])
+			found.append(id)
+		_named(hub, menu[1]).pressed.emit()
+		await _wait()
+	_check(found.size() == hub.ACTIONS.size() and hub.ACTIONS.all(func(action: Array) -> bool: return action[0] in found), "every action is under one of them")
+	_check(_named(hub, "Signal 12") != null or _named(hub, "Signal 06") != null, "the end button is at the top right")
 	for action: Array in hub.ACTIONS:
 		var id: String = action[0]
-		if id in ["file", "lab", "affidavit", "shift", "handover"]:
+		if id in ["lab", "affidavit", "handover"]:
 			hub._open(id)
 			await _wait()
 			_check(host.sheet != null or host.has_note(), "%s opens" % id)
@@ -248,7 +267,7 @@ func _the_rest() -> void:
 	host.refresh()
 	await _wait()
 	await _shot("desk_time_up")
-	host.screen._open("shift")
+	host.screen._end_shift()
 	await _wait()
 	await _press_on(host, "Send it")
 	_clear(host)
@@ -302,11 +321,6 @@ func _clear(host: Control) -> void:
 	host._queue = []
 	host.close_note()
 	host.refresh()
-
-
-func _tiles(hub: Control) -> Array:
-	var names: Array = hub.ACTIONS.map(func(action: Array) -> String: return action[1])
-	return hub.find_children("*", "Button", true, false).filter(func(node: Node) -> bool: return (node as Button).accessibility_name in names)
 
 
 ## Opens a sheet and presses the first button on it that reads this way.

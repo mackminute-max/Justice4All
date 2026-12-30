@@ -190,7 +190,7 @@ func _answers() -> void:
 	list.add_child(Look.line())
 	list.add_child(Look.title("Fingerprints on file", 21))
 	for person: String in inv.cards:
-		list.add_child(Look.wrapped("%s, from %s%s" % [host.title_of(person), inv.cards[person]["how"], "." if inv.cards[person]["due"] <= inv.block else ". The lab has them next half day."], 13))
+		list.add_child(Look.wrapped("%s, from %s%s" % [host.title_of(person), inv.cards[person]["how"], "." if inv.cards[person]["due"] <= inv.block else ". The lab has them next half shift."], 13))
 	if inv.cards.is_empty():
 		list.add_child(Look.wrapped("Nobody's.", 13))
 	list.add_child(Look.wrapped("The lab compares every print it finds with these. Ask somebody for theirs. Anybody who is arrested has theirs taken.", 12.5))

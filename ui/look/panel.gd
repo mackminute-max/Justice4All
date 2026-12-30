@@ -22,6 +22,8 @@ static func make(spec: Dictionary, area: Vector2) -> Control:
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(inside)
 	inside.add_child(Look.place(_scene(spec, area - Vector2(8, 8)), 4, 4))
+	if spec.has("sheet"):
+		_sheet(inside, spec["sheet"], area)
 	if spec.get("who", "") != "":
 		var tag := Look.box(Look.title(spec["who"], 16), Look.PAPER, 7, 0, 3)
 		inside.add_child(Look.place(tag, 0, 0))
@@ -75,6 +77,18 @@ static func _scene(spec: Dictionary, area: Vector2) -> Control:
 		var big := prop.get_size() * scale_
 		node.add_child(_piece(prop, Rect2((area - big) / 2, big)))
 	return node
+
+
+## The heading typed on a sheet of paper that the picture holds up blank, across the upper middle of it.
+static func _sheet(inside: Control, lines: Array, area: Vector2) -> void:
+	var wide := area.x * 0.38
+	var page := Look.column([], 4)
+	for i in lines.size():
+		var words := Look.fitted(str(lines[i]).to_upper(), 24 if i == 0 else 16, Vector2(wide, 58 if i == 0 else 22), Look.TITLE if i == 0 else Look.TYPED, Look.INK, true)
+		page.add_child(words)
+		if i == 0:
+			page.add_child(Look.line())
+	inside.add_child(Look.place(page, (area.x - wide) / 2, area.y * 0.34, wide, 0))
 
 
 ## Panels are black and white. A picture with no ink version of its own is used as it is.
@@ -172,8 +186,9 @@ static func _words(inside: Control, said: String, spec: Dictionary, area: Vector
 static func _pointer(on: Control, box: Vector2, aim: Vector2) -> void:
 	var from := clampf(aim.x + (36 if aim.x < 0 else -36), 30, maxf(30, box.x - 30))
 	var way := (aim - Vector2(from, box.y)).limit_length(18)
-	var shape := PackedVector2Array([Vector2(from - 11, box.y - 3), Vector2(from + way.x, box.y + maxf(way.y, 11)), Vector2(from + 11, box.y - 3)])
-	on.draw_colored_polygon(shape, Look.PAPER)
+	# The outline starts in the middle of the balloon's own line, and the paper reaches past it, so no line is left across the base.
+	var shape := PackedVector2Array([Vector2(from - 11, box.y - 1.5), Vector2(from + way.x, box.y + maxf(way.y, 11)), Vector2(from + 11, box.y - 1.5)])
+	on.draw_colored_polygon(PackedVector2Array([shape[0] + Vector2(0, -5), shape[0], shape[1], shape[2], shape[2] + Vector2(0, -5)]), Look.PAPER)
 	on.draw_polyline(shape, Look.INK, 3, true)
 
 

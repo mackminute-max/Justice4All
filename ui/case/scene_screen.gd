@@ -32,9 +32,9 @@ func _build() -> void:
 		Look.focus(_focus)
 
 
-## Half a day, by its name.
+## The half shift, by its name.
 func _half() -> String:
-	return "morning" if inv.block % 2 == 0 else "afternoon"
+	return "First Half" if inv.block % 2 == 0 else "Second Half"
 
 
 ## The scene is released. Somewhere that was searched is only left.
@@ -92,7 +92,7 @@ func _map() -> void:
 	add_child(_behind("lot" if inv.scene()["areas"].has("lot") else inv.scene()["areas"].keys()[0]))
 	add_child(Look.title_card("The %s" % _place_name(), "Working the Scene", host.when()))
 	_partners(_radio(host.signs(self, _done(), _leave, "done")))
-	add_child(Look.place(FloorPlan.new(inv, view.get("last_area", ""), _enter), 284, 86))
+	add_child(Look.place(FloorPlan.new(inv, view.get("last_area", ""), _enter), 420, 86))
 	_time_left()
 	var list := Look.column([], 7)
 	for id: String in inv.marked.keys().filter(func(id: String) -> bool: return inv.data["items"][id]["area"] in inv.scene()["areas"]):
@@ -102,7 +102,7 @@ func _map() -> void:
 	if inv.marked.is_empty():
 		list.add_child(Look.wrapped("Nothing has a marker yet." if not inv.inventoried.is_empty() else "Choose a room on the floor plan.", 14))
 	_lifted = true
-	_clipboard("Evidence", list)
+	_clipboard("Evidence", list, "", true)
 
 
 func _enter(area: String) -> void:
@@ -161,7 +161,7 @@ func _room() -> void:
 	var list := Look.column([], 7)
 	for id: String in inv.visible_items(area):
 		list.add_child(_line(id, _pick.bind(id)))
-	_clipboard("Inventory", list, "%d things" % inv.visible_items(area).size())
+	_clipboard("Inventory", list, "%d things" % inv.visible_items(area).size(), true)
 	if _item != "":
 		_close_up()
 
@@ -233,6 +233,7 @@ func _choose_person() -> void:
 	add_child(_behind("snackbar" if inv.scene()["areas"].has("snackbar") else inv.scene()["areas"].keys()[0]))
 	add_child(Look.title_card("The %s" % _place_name(), "Canvassing Witnesses", host.when()))
 	_partners(_radio(host.signs(self, _done(), _leave, "done")))
+	_interview_marks()
 	var over := func(id: String) -> bool: return id in inv.closed or inv.people.has(id) and inv.people[id]["lawyer"] or not inv.people.has(id) and inv.interviews_left() <= 0
 	var left: bool = inv.present().any(func(id: String) -> bool: return not over.call(id))
 	add_child(Look.place(Look.box(Look.wrapped("WHO DOES %s TALK TO?" % host.first_name(view["who"]).to_upper() if left else "THERE'S NOBODY LEFT TO TALK TO", 24 / Look.text_scale, Look.TITLE), Look.PAPER, 12), 284, 92, 482, 48))

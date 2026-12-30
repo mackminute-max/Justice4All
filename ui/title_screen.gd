@@ -59,8 +59,7 @@ func menu() -> void:
 		choices.append(["Load Game", _open_panel.bind("load")])
 	choices.append(["Options", _open_panel.bind("options")])
 	choices.append(["Test tools", _tools])
-	if not OS.has_feature("web"):
-		choices.append(["Quit", func() -> void: get_tree().quit()])
+	choices.append(["Close Game", _close_game])
 	# The picture leaves a patch of sky on the right for these.
 	var list := Look.column([], 8)
 	for choice: Array in choices:
@@ -70,6 +69,14 @@ func menu() -> void:
 	page.add_child(Look.place(list, 1056, 24, 208, 0))
 	show_screen(page)
 	Look.focus(list.get_child(0))
+
+
+## A browser won't let a game close its own tab, so there it only says so. The game has saved after every action.
+func _close_game() -> void:
+	if OS.has_feature("web"):
+		note("Close Game", "Your game is saved. It's safe to close this tab.")
+	else:
+		get_tree().quit()
 
 
 ## The options or the saves, over the main menu. Esc closes them.

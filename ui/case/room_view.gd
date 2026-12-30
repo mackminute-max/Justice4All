@@ -32,8 +32,8 @@ func _init(inv: RefCounted, area: String, outlined: Array, items: Array, names: 
 		if pick.is_valid():
 			_hit(names.call(id), info["box"], pick.bind(id), id in outlined, scene != null)
 		if inv.number(id) > 0:
-			var corner := _where(info["box"])
-			add_child(Look.place(Look.tag(inv, id, 28), minf(corner.end.x - 14, Look.STAGE.x - 32), maxf(corner.position.y - 14, 4)))
+			var at := marker_at(info)
+			add_child(Look.place(Look.tag(inv, id, 28), clampf(at.x - 14, 4, Look.STAGE.x - 32), clampf(at.y - 14, 4, Look.STAGE.y - 32)))
 
 
 ## Somebody who was warned has cleaned up, and in the second telling a few things differ. Both have pictures of their own.
@@ -64,6 +64,15 @@ static func photo(inv: RefCounted, id: String, name_: String, area: Vector2) -> 
 		var box: Array = inv.data["items"][id]["box"]
 		return Look.picture(scene, "", area, Rect2(box[0], box[1], box[2], box[3]).grow(0.03).intersection(Rect2(0, 0, 1, 1)))
 	return Look.picture(own, "Photograph\n%s" % name_, area)
+
+
+## Where an item's marker goes, at its middle. A tent stands on the floor at the item's foot, and a flat square sits by
+## its top corner. An item whose box doesn't say enough has its own spot, "tag", in parts of the picture.
+static func marker_at(info: Dictionary) -> Vector2:
+	if info.has("tag"):
+		return Vector2(info["tag"][0], info["tag"][1]) * Look.STAGE
+	var where := _where(info["box"])
+	return Vector2(where.end.x + 4, where.end.y - 16) if info.get("floor", false) else Vector2(where.end.x, where.position.y)
 
 
 static func _where(box: Array) -> Rect2:

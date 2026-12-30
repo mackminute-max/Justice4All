@@ -97,10 +97,10 @@ func test_arrest_at_the_end_of_the_week() -> void:
 			if how == "apb" and at < 8:
 				_do(game, [{"type": "wait"}])
 			equal([game.phase, game.blocks_left()], ["desk", 2], "arrested in half day %d by %s" % [at, how])
-			ok(game.time_name() != "Sunday evening", "the week goes on: %s" % game.time_name())
+			ok(game.time_name() != "Sunday, Night", "the week goes on: %s" % game.time_name())
 			_do(game, [{"type": "records", "card": "nora"}, {"type": "wait"}, {"type": "wait"}])
 			ok(game.requested.has("nora") and game.requests.is_empty(), "and Records still answers")
-			equal(game.time_name().get_slice(" ", 0), "Monday", "it ends on Monday")
+			equal(game.time_name().get_slice(",", 0), "Monday", "it ends on Monday")
 			_do(game, [{"type": "hand_over"}])
 			var trial := Trial.new(game)
 			ok(trial.record()["arrested"] != "", "and the court knows when")

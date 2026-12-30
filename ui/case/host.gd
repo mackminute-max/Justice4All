@@ -209,8 +209,7 @@ func refresh() -> void:
 
 
 func when() -> String:
-	var parts := inv.time_name().split(" ")
-	return "%s / %s" % [parts[0], {"morning": "AM", "afternoon": "PM"}.get(parts[1], "Night")]
+	return inv.time_name().replace(", ", " / ")
 
 
 func first_name(by: String) -> String:
@@ -372,7 +371,7 @@ func _by_speaker(ids: Array) -> Array:
 
 func _left() -> String:
 	var left := inv.blocks_left()
-	return "No time left." if left <= 0 else "%d half day%s left." % [left, "" if left == 1 else "s"]
+	return "No time left." if left <= 0 else "%d half shift%s left." % [left, "" if left == 1 else "s"]
 
 
 func taken_back(id: String) -> bool:
@@ -543,10 +542,10 @@ func file_send(command: Dictionary, id: String) -> void:
 func favor(desk: String, id: String, after: Callable) -> Array:
 	for entry: Dictionary in inv.lab + inv.requests:
 		if entry.get("item", entry.get("card")) == id and entry.has("favor"):
-			return [{"text": "Call in a favor", "why": "They've promised it for the next half day."}]
+			return [{"text": "Call in a favor", "why": "They've promised it for the next half shift."}]
 	var why := inv.favor_problem()
 	return [{"text": "Call in a favor", "why": "" if why == "" else why.left(1).to_upper() + why.substr(1) + ".", "call": func() -> void:
-		note("Use a favor?", "%s comes back in the next half day. The District has %d favor%s left, and the next case may need them more." % [title_of(id), inv.favors, "" if inv.favors == 1 else "s"],
+		note("Use a favor?", "%s comes back in the next half shift. The District has %d favor%s left, and the next case may need them more." % [title_of(id), inv.favors, "" if inv.favors == 1 else "s"],
 			[{"text": "Make the call", "call": func() -> void:
 				if send({"type": "favor", "desk": desk, "card": id}, true):
 					after.call()}])}]

@@ -290,7 +290,7 @@
   "rights": ["Rights", "In custody a suspect must be told they can stay silent and have a lawyer. Without that, what they say can't be used."],
   "favor": [
    "Favor",
-   "The lab or Records moves one thing to the front. It comes back in the next block of the day. Favors belong to the District, and the next case may need them more."
+   "The lab or Records moves one thing to the front. It comes back in the next half shift. Favors belong to the District, and the next case may need them more."
   ],
   "mo": ["MO", "Modus operandi. The way somebody does it."],
   "fingerprints": [

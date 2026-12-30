@@ -14,7 +14,7 @@ Build the test page with `tools/build_html.sh`, then open `export/dade-84.html` 
 
 ## Saves, music and controls
 
-The game saves after every action. Esc opens the pause menu, which has three save slots of its own (save, load, delete all), text size, full screen, music volume and mute, and a stand-in radio. Space opens the notebook when the detectives are out, and the Case File at the District and in court. The theme (`audio/dade-84-theme.ogg`) starts with a new game and repeats after a three second pause. Tracks are listed in `ui/look/music.gd`.
+The game saves after every action. Esc opens the pause menu, which has three save slots of its own (save, load, delete all), text size, full screen, music volume and mute, a stand-in radio, and Close Game, which saves first (in a browser it says the tab is safe to close). Space opens the notebook when the detectives are out, and the Case File at the District and in court. The theme (`audio/dade-84-theme.ogg`) starts with a new game and repeats after a three second pause. Tracks are listed in `ui/look/music.gd`.
 
 ## Run it
 

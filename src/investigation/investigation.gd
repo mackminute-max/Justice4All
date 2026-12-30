@@ -1538,7 +1538,7 @@ func _subpoena(target: String, kind: String) -> String:
 	if asked.has(key):
 		return "you've subpoenaed those"
 	if subpoenas_left <= 0:
-		return "one subpoena is all the office will type this half day"
+		return "one subpoena is all the office will type this half shift"
 	subpoenas_left -= 1
 	asked[key] = true
 	var found: Dictionary = data.get("subpoenas", {}).get(target, {}).get(kind, {})
@@ -1606,12 +1606,12 @@ func _book_polygraph() -> String:
 	if booked > block:
 		return "the examiner is already booked"
 	if blocks_left() <= 1:
-		return "there's no half day left to bring them in"
+		return "there's no half shift left to bring them in"
 	if calls_left <= 0:
 		return "there's no time for another call"
 	calls_left -= 1
 	booked = block + 1
-	answer = {"title": "The examiner", "text": "\"I can be there next half day. Have them rested, and have them willing.\"", "gives": []}
+	answer = {"title": "The examiner", "text": "\"I can be there next half shift. Have them rested, and have them willing.\"", "gives": []}
 	return ""
 
 
@@ -1621,7 +1621,7 @@ func _polygraph(person: String) -> String:
 	if problem != "":
 		return problem
 	if booked != block:
-		return "call the examiner the half day before"
+		return "call the examiner the half shift before"
 	if person not in bringable() or not data.get("polygraph", {}).has(person):
 		return "they can't be tested"
 	if data["polygraph"][person].has("refuses"):

@@ -30,6 +30,8 @@ func _build() -> void:
 	add_child(_place())
 	add_child(Look.title_card(_where(), "On the telephone" if inv.phoning else "Interrogation" if inv.custody else "Canvassing Witnesses" if inv.phase == "scene" else "Interview", host.when()))
 	_partners(_radio(host.signs(self, "End interview", _finish, "done")))
+	if inv.phase == "scene":
+		_interview_marks()
 	_the_place()
 	_readings()
 	_speaker("telephone" if inv.phoning else _person, "calm" if inv.phoning else inv.expression(_person), host.title_of(_person))
@@ -66,7 +68,7 @@ func _the_place() -> void:
 		var ask := Callable()
 		if inv.can_search_now(place):
 			text = "Search it now"
-			ask = func() -> void: host.note("Search %s?" % name_, "They've said you may. It ends the interview, and there's time for it this %s." % ("morning" if inv.block % 2 == 0 else "afternoon"), [{"text": "Search it", "call": func() -> void: host.send({"type": "consent_search", "place": place})}])
+			ask = func() -> void: host.note("Search %s?" % name_, "They've said you may. It ends the interview, and there's time for it this %s." % ("First Half" if inv.block % 2 == 0 else "Second Half"), [{"text": "Search it", "call": func() -> void: host.send({"type": "consent_search", "place": place})}])
 		elif inv.can_secure(place):
 			text = "Get a warrant"
 			ask = func() -> void: host.note("Hold %s?" % name_, "One of you stays and makes sure nothing is moved. The other takes an affidavit to the judge, who answers right away.", [{"text": "Hold it", "call": func() -> void: host.send({"type": "secure", "place": place})}])

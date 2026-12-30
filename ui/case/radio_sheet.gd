@@ -79,7 +79,7 @@ func _send(request: Dictionary) -> void:
 		host.note("Not now", why.left(1).to_upper() + why.substr(1) + ".")
 		return
 	if request["type"] == "arrest":
-		host.note("Put out an APB on %s?" % host.title_of(request["person"]), "Every patrol car gets the name, and they'll be under arrest by the start of the next half day. If a judge finds no probable cause, the case is thrown out for good.", [{"text": "Put it out", "call": _call.bind(request)}])
+		host.note("Put out an APB on %s?" % host.title_of(request["person"]), "Every patrol car gets the name, and they'll be under arrest by the start of the next half shift. If a judge finds no probable cause, the case is thrown out for good.", [{"text": "Put it out", "call": _call.bind(request)}])
 	else:
 		_call(request)
 
@@ -92,7 +92,7 @@ func _call(request: Dictionary) -> void:
 	host.refresh()
 	for id: String in reply.get("gives", []):
 		host.view["read"][id] = true
-	host.note(reply.get("title", "The District"), reply.get("text", "\"Ten-four. We'll have it for you when you get in.\""))
+	host.note(reply.get("title", "The District"), reply.get("text", "\"QSL. We'll have it for you when you get in.\""))
 
 
 func _unhandled_input(event: InputEvent) -> void:
