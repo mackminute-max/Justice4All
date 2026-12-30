@@ -180,7 +180,7 @@
     ["n", "She looks out at the floor. The lights are off."],
     ["a", "When can I open?"]
   ], "replies": [
-    {"only": "cruz", "say": "I don't know yet. I'd be guessing.", "patience": -1, "lines": [
+    {"only": "cruz", "say": "I don't know yet. I'd be guessing.", "lines": [
       ["a", "Then guess. I've got rent to guess at."],
       ["q", "Monday. That's a guess."]
     ]},

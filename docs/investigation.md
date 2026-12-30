@@ -189,3 +189,7 @@ How to read it:
 
 - The player in this report knows which proof breaks which story and what each thing is worth on a board. A person doesn't, so real results will be lower. Use it to compare rows.
 - **Bluffing pays in the second telling, and not in the first.**
+
+### People from outside the case
+
+Hilda Cabrera (robbed in October, her market can be visited), Marcy Dutton (Cal's daughter, by phone) and Lloyd Gaines (drives the 11:05, by phone) fill in the road around the rink. Nothing they say points at anybody, both tellings have them saying the same things, and their cards carry `no_court`, so the prosecution never sees them. Mrs. Cabrera's portrait and market are gray until they are drawn. Marcy says her mother has been in Ocala since Easter, which is why Cal says "she used to" about his wife.
