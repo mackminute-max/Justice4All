@@ -7,7 +7,7 @@ const Player := preload("res://tools/investigation_player.gd")
 const Squad := preload("res://src/investigation/squad.gd")
 
 ## People whose interviews have been rewritten. The rest join as they're done.
-const WRITTEN := ["nora", "denny", "dutton"]
+const WRITTEN := ["nora", "denny", "dutton", "skip", "tina"]
 const LATER := "(?i)\\b(APB|cell ?phones?|voicemail|email|internet|DNA|reach out|closure|no worries|my bad|24/7|process this|toxic|awesome|whatever you say|I'm just saying|I feel like|wait, what|touch base|multitask\\w*|skill set|proactive|Miami Herald|All points)\\b"
 
 
