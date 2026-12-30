@@ -7,6 +7,7 @@ const ChargeScreen := preload("res://ui/court/charge_screen.gd")
 const ChambersScreen := preload("res://ui/court/chambers_screen.gd")
 const CourtScreen := preload("res://ui/court/court_screen.gd")
 const EaselScreen := preload("res://ui/court/easel_screen.gd")
+const Flags := preload("res://ui/look/flags.gd")
 const HearingScreen := preload("res://ui/court/hearing_screen.gd")
 const HubScreen := preload("res://ui/court/hub_screen.gd")
 const OfficeScreen := preload("res://ui/court/office_screen.gd")
@@ -26,6 +27,9 @@ var trial: Trial
 var saves := SafeSave.new("court_test")
 ## What's open in the office, and how much of the news has been read. It isn't saved.
 var view := {"open": "", "news": 0}
+## How each list of the Case File was last sorted, which is saved, and its filters, which aren't.
+var sorts := {}
+var list_memory := {}
 var number := MINE  # which finished investigation this is, or the player's own
 
 
@@ -46,6 +50,8 @@ func start(which: int) -> void:
 func take(investigation: RefCounted) -> void:
 	trial = Trial.new(investigation)
 	view = {"open": "", "news": 0}
+	# The sorts chosen during the investigation carry over.
+	sorts = {}
 	save()
 	play(Pages.handoff(trial), "Review the file", refresh)
 
@@ -55,6 +61,7 @@ func resume() -> bool:
 		if data is not Dictionary or not data.has("commands"):
 			return null
 		number = int(data.get("number", MINE))
+		sorts = data.get("sorts", {}).duplicate()
 		return Trial.restore(Catalog.integers(data)))
 	if found == null:
 		saves.clear()
@@ -70,11 +77,11 @@ func can_save() -> bool:
 
 
 func save() -> bool:
-	return saves.write(trial.to_save().merged({"number": number}))
+	return saves.write(trial.to_save().merged({"number": number, "sorts": sorts}))
 
 
 func snapshot() -> Dictionary:
-	return {"kind": "court", "data": trial.to_save().merged({"number": number}), "label": "In court: State v. %s. %s" % [trial.title_of(trial.defendant) if trial.defendant != "" else "nobody yet", when()]}
+	return {"kind": "court", "data": trial.to_save().merged({"number": number, "sorts": sorts}), "label": "In court: State v. %s. %s" % [trial.title_of(trial.defendant) if trial.defendant != "" else "nobody yet", when()]}
 
 
 ## Sends a command and saves. A second click on the same button carries the same count and is refused.
@@ -142,21 +149,21 @@ func choose(title: String, fits: Callable, text: String, picked: Callable, extra
 	var all: Array = trial.case_file + trial.standing.keys()
 	for name_: String in groups:
 		var ids: Array = all.filter(func(id: String) -> bool: return trial.card(id)["kind"] in groups[name_] and fits.call(id))
-		if name_ == "Evidence":
-			ids.sort_custom(func(a: String, b: String) -> bool: return trial.inv.number(a) < trial.inv.number(b))
 		file.tabs.append({"name": name_, "ids": ids})
-		if name_ == "Statements":
-			# By speaker, with whoever is on the stand first.
-			var speakers: Array = [trial.witness]
-			for id: String in ids:
-				if trial.card(id)["by"] not in speakers:
-					speakers.append(trial.card(id)["by"])
-			var by_speaker := []
-			for who: String in speakers:
-				by_speaker.append_array(ids.filter(func(id: String) -> bool: return trial.card(id)["by"] == who))
-			file.tabs.back()["ids"] = by_speaker
+	# Sorted by speaker, whoever is on the stand comes first.
+	file.first_speaker = trial.title_of(trial.witness) if trial.witness != "" else ""
 	file.entry = _entry
 	file.mark = func(id: String) -> String: return "no" if trial.broken.has(id) or trial.kept_out.has(id) or trial.taken_back(id) else "check" if trial.heard.has(id) or trial.standing.has(id) else ""
+	file.flags = _flag_state
+	file.sorts = sorts
+	file.sorts_changed = save
+	file.memory = list_memory
+	if not picked.is_valid():
+		file.flag_to = func(id: String, key: String) -> void:
+			# The notes belong to the investigation, which the trial keeps its own copy of.
+			if id in trial.inv.case_file and trial.inv.dispatch(Flags.command(trial.inv, id, key)) == "":
+				save()
+				file._build()
 	file.actions = func(id: String) -> Array:
 		return [{"text": text, "fill": Look.CORAL, "call": func() -> void:
 			close_sheet()
@@ -175,8 +182,17 @@ func choose(title: String, fits: Callable, text: String, picked: Callable, extra
 				file.show_tab(i, start_at)
 	else:
 		file.show_tab(2)
-	file.closed.connect(close_sheet)
+	file.closed.connect(func() -> void:
+		list_memory = {}
+		close_sheet())
 	open_sheet(file)
+
+
+## A card the detectives never had can't be flagged.
+func _flag_state(id: String) -> Dictionary:
+	if id not in trial.inv.case_file:
+		return {"kind": "", "flag": "", "lab": ""}
+	return Flags.state(trial.inv, id)
 
 
 func _replay() -> void:

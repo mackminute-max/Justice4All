@@ -90,6 +90,8 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 Nothing says whether a person is honest. The detectives give opinions, with their own bias, and the player marks a statement as believed or doubted.
 
+**Flags and sorting.** The player's own notes, in `ui/look/flags.gd`. No rule reads them, apart from the statement stances, which the affidavit already used. Statements are believed, doubted or contradicted; evidence and subjects relevant or not; people involved, not involved or witness. Each has a color and a symbol, and evidence with no flag shows where the lab is with it. The Case File, the notebook and the interview's subjects can be sorted and filtered by them, and flags can still be changed during the trial.
+
 **The board.** The subject, or John Doe, is at the top. The player pins things and picks the relationship. A string shows its color even if the connection is wrong.
 
 **The affidavit.** It asks for a search, and nothing else. It is blank until a board is committed, and lines can be left out. It needs enough support, and something that ties the person to the place. Claiming more than a thing shows, or a result the lab hasn't given, counts against it.

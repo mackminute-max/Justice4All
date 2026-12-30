@@ -333,6 +333,17 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 		"clock":
 			on.draw_arc(Vector2(12, 12) * k, 9.5 * k, 0, TAU, 32, color, 2.6 * k, true)
 			stroke.call([[12, 6.5], [12, 12], [16, 12]])
+		"flag":
+			stroke.call([[6, 22], [6, 3], [19, 3], [15, 8], [19, 13], [6, 13]])
+		"bang":
+			stroke.call([[12, 4], [12, 14]])
+			on.draw_circle(Vector2(12, 19.5) * k, 2.2 * k, color)
+		"eye":
+			stroke.call([[2, 12], [7, 7], [12, 5.5], [17, 7], [22, 12], [17, 17], [12, 18.5], [7, 17], [2, 12]])
+			on.draw_circle(Vector2(12, 12) * k, 3.4 * k, color)
+		"hourglass":
+			stroke.call([[5, 3], [19, 3], [5, 21], [19, 21], [5, 3]])
+		"dot": on.draw_circle(Vector2(12, 12) * k, 6.5 * k, color)
 		"done", "check": stroke.call([[3, 13], [9, 19], [21, 5]])
 		"stop", "no":
 			stroke.call([[5, 5], [19, 19]])
@@ -450,7 +461,7 @@ static func _ink(on: Control, kind: String, k: float, color: Color) -> void:
 
 ## The yellow clipboard with a title and something on it. "tall" is how much of the page can be seen.
 ## The drawing keeps its own shape, so its bottom edge runs off the screen. Its clip reaches well down, and the words start under it.
-static func clipboard(title_: String, content: Control, area: Vector2, tall: float) -> Control:
+static func clipboard(title_: String, content: Control, area: Vector2, tall: float, tools: Control = null) -> Control:
 	var node := Control.new()
 	node.custom_minimum_size = area
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -464,7 +475,12 @@ static func clipboard(title_: String, content: Control, area: Vector2, tall: flo
 	var k := area.x / 340.0
 	node.add_child(place(title(title_, 25 / text_scale), 36 * k, 106 * k))
 	var top := 106 * k + 32
-	node.add_child(place(scroll(content), 24 * k, top, area.x - 46 * k, minf(tall, 486 * k - top + 8)))
+	var end := top + minf(tall, 486 * k - top + 8)
+	if tools != null:
+		node.add_child(place(tools, 28 * k, top + 4))
+		tools.reset_size()
+		top += tools.get_combined_minimum_size().y + 8
+	node.add_child(place(scroll(content), 24 * k, top, area.x - 46 * k, end - top))
 	return node
 
 

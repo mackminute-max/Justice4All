@@ -71,7 +71,9 @@ func _run() -> void:
 	host.screen._build()
 	await _wait()
 	_check(not is_instance_valid(host.screen._popup), "nothing about the subject shows by itself")
-	var cards: Array = host.screen.find_children("*", "Button", true, false).filter(func(node: Node) -> bool: return node.get_global_rect().has_point(Vector2(1090, node.get_global_rect().get_center().y)) and node.get_global_rect().position.y > 374)
+	# The subjects themselves, not the sort button and filters above them.
+	var list: ScrollContainer = host.screen.find_children("*", "ScrollContainer", true, false).filter(func(node: Node) -> bool: return node.get_global_rect().has_point(Vector2(1090, 500)))[0]
+	var cards: Array = list.find_children("*", "Button", true, false).filter(func(node: Node) -> bool: return list.get_global_rect().has_point(node.get_global_rect().get_center()))
 	_move(cards[0].get_global_rect().get_center())
 	await _wait()
 	_check(is_instance_valid(host.screen._popup), "pointing at a subject says what it is")

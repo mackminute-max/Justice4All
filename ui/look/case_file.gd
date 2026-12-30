@@ -3,10 +3,12 @@ extends Control
 ## It draws whatever it's given, so the investigation and the courtroom share it.
 ##
 ## lines: three typed lines for the header. tabs: [{name, ids}]. entry: id -> {kicker, title, number, panel, picture: area -> a Control, text, notes: [String], from: a few words under its name in the list}.
-## mark: id -> "" or a symbol's name. actions: id -> [{text, fill, call, why}], where a reason means it can't be used. left: a Control about 600 by 570.
+## The ids of a tab come in the order they were added.
+## flags: id -> {kind, flag, lab}, see flags.gd. mark: id -> "" or a symbol's name. actions: id -> [{text, fill, call, why}], where a reason means it can't be used. left: a Control about 600 by 570.
 
 signal closed
 
+const Flags := preload("res://ui/look/flags.gd")
 const Look := preload("res://ui/look/look.gd")
 const Panel_ := preload("res://ui/look/panel.gd")
 
@@ -15,6 +17,12 @@ var lines: Array = []
 var tabs: Array = []
 var entry: Callable
 var mark: Callable
+var flags: Callable
+var flag_to := Callable()  # (id, key): the player pressed one of the flags on a page
+var sorts := {}  # tab name -> the sort last used on it. The caller saves it.
+var sorts_changed := Callable()
+var memory := {}  # {filters: {tab: key}, only: whose statements, open}. The caller keeps it while the file stays open.
+var first_speaker := ""
 var actions: Callable
 var left: Control
 var left_title := ""
@@ -64,7 +72,7 @@ func _build() -> void:
 		if left.get_parent() == null:
 			add_child(Look.place(left, 26, 146, 592, 552))
 		move_child(left, -1)
-	var ids: Array = tabs[_tab]["ids"]
+	var ids: Array = _shown()
 	if _open not in ids:
 		_open = ids[0] if not ids.is_empty() else ""
 	_folder()
@@ -81,6 +89,8 @@ func _header() -> void:
 		var tab := Look.button(tabs[i]["name"], func() -> void:
 			_tab = i
 			_open = ""
+			memory["only"] = ""
+			memory["open"] = false
 			_build(), Look.TEAL if i == _tab else Look.PAPER, 19 / Look.text_scale)
 		tab.disabled = tabs[i]["ids"].is_empty()
 		shelf.add_child(tab)
@@ -109,6 +119,14 @@ func _folder() -> void:
 	if int(info.get("number", 0)) > 0:
 		head.add_child(Look.marker(info["number"], 30, info.get("floor", false)))
 	page.add_child(head)
+	var state: Dictionary = flags.call(_open)
+	if state["flag"] != "" or state["lab"] != "":
+		var said := Look.row([], 6)
+		for key: String in [state["flag"], state["lab"]]:
+			if key != "":
+				said.add_child(Flags.badge(key, 20, Flags.COLORS[key]))
+				said.add_child(Look.label(Flags.name_of(key, state["kind"]), 12.5))
+		page.add_child(said)
 	if not info.get("panel", {}).is_empty():
 		page.add_child(Panel_.make(info["panel"], Vector2(331, 170)))
 	if info.has("picture"):
@@ -118,10 +136,21 @@ func _folder() -> void:
 		if note != "":
 			page.add_child(Look.line())
 			page.add_child(Look.wrapped(note, 13.5))
+	var said := _said_by(_open)
+	if state["kind"] == "person" and said > 0:
+		var who := _open
+		page.add_child(_action({"text": "See their statements", "call": func() -> void: _only(who)}))
+	if flag_to.is_valid():
+		var choices := Flags.choices(state["kind"])
+		for key: String in choices:
+			var shown: String = {"yes": "I believe it", "no": "I doubt it", "bad": "It's contradicted"}[key] if state["kind"] == "statement" else choices[key]
+			var id := _open
+			var button: Button = _action({"text": shown, "fill": Flags.COLORS[key] if state["flag"] == key else Look.PAPER, "call": func() -> void: flag_to.call(id, key)})
+			var sign_ := Flags.badge(key, 24, Flags.COLORS[key])
+			button.add_child(Look.place(sign_, 290, 6, 24, 24))
+			page.add_child(button)
 	for action: Dictionary in actions.call(_open):
-		var button := Look.button(action["text"], action.get("call", func() -> void: pass), action.get("fill", Look.PAPER), 20)
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var button := _action(action)
 		button.disabled = action.get("why", "") != ""
 		page.add_child(button)
 		if action.get("why", "") != "":
@@ -129,34 +158,154 @@ func _folder() -> void:
 	add_child(Look.place(Look.scroll(page), 672, 134, 346, 520))
 
 
+func _action(action: Dictionary) -> Button:
+	var button := Look.button(action["text"], action.get("call", func() -> void: pass), action.get("fill", Look.PAPER), 20)
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return button
+
+
+# --- Sorting and filtering ---
+
+
+func _info(id: String) -> Dictionary:
+	var state: Dictionary = flags.call(id)
+	var info: Dictionary = entry.call(id)
+	return state.merged({"title": info["title"], "by": info.get("from", "")})
+
+
+func _how() -> String:
+	var name_: String = tabs[_tab]["name"]
+	return sorts.get(name_, "by" if name_ == "Statements" else "old")
+
+
+func _filter() -> String:
+	return memory.get("filters", {}).get(tabs[_tab]["name"], "")
+
+
+## The tab's ids, sorted and filtered. The open page stays on the list even if it no longer fits the filter.
+func _shown() -> Array:
+	var ids: Array = tabs[_tab]["ids"]
+	var only: String = memory.get("only", "")
+	if only != "" and tabs[_tab]["name"] == "Statements":
+		ids = ids.filter(func(id: String) -> bool: return entry.call(id).get("from", "") == only)
+	var filter := _filter()
+	if filter != "":
+		ids = ids.filter(func(id: String) -> bool: return id == _open or Flags.matches(flags.call(id), filter))
+	return Flags.sorted(ids, _how(), _info, first_speaker)
+
+
+func _statements() -> int:
+	for i in tabs.size():
+		if tabs[i]["name"] == "Statements":
+			return i
+	return -1
+
+
+## How many statements the person on this page has on the Statements tab.
+func _said_by(person: String) -> int:
+	var i := _statements()
+	if i < 0 or flags.call(person)["kind"] != "person":
+		return 0
+	var name_: String = entry.call(person)["title"]
+	return tabs[i]["ids"].filter(func(id: String) -> bool: return entry.call(id).get("from", "") == name_).size()
+
+
+func _only(person: String) -> void:
+	memory["only"] = entry.call(person)["title"]
+	memory.get("filters", {}).erase("Statements")
+	_tab = _statements()
+	_open = ""
+	_build()
+
+
+func _tools() -> Control:
+	var name_: String = tabs[_tab]["name"]
+	var all: Array = tabs[_tab]["ids"]
+	var only: String = memory.get("only", "") if name_ == "Statements" else ""
+	if only != "":
+		all = all.filter(func(id: String) -> bool: return entry.call(id).get("from", "") == only)
+	var states: Array = all.map(func(id: String) -> Dictionary: return flags.call(id))
+	var filters := []
+	var kinds := {}
+	for state: Dictionary in states:
+		kinds[state["kind"]] = true
+	var keys := []
+	for kind: String in kinds:
+		for key: String in Flags.choices(kind):
+			if key not in keys:
+				keys.append(key)
+	if "evidence" in kinds:
+		keys.append_array(["lab", "back"])
+	for key: String in keys:
+		var names := []
+		for kind: String in kinds:
+			var word := Flags.name_of(key, kind)
+			if word != "" and word not in names:
+				names.append(word)
+		filters.append({"key": key, "count": states.filter(Flags.matches.bind(key)).size(), "name": " / ".join(names)})
+	var choices := ["old", "new", "abc"]
+	if not keys.is_empty():
+		choices.append("flag")
+	if name_ == "Statements":
+		choices.push_front("by")
+	var tools := Flags.tools(memory, _how(), choices, filters, _filter(), func(how: String) -> void:
+		sorts[name_] = how
+		if sorts_changed.is_valid():
+			sorts_changed.call()
+		_build(), func(key: String) -> void:
+		var chosen: Dictionary = memory.get("filters", {})
+		chosen[name_] = key
+		memory["filters"] = chosen
+		_open = ""
+		_build(), _build)
+	if only != "":
+		var clear := Look.button("Only %s  x" % only.get_slice(" ", 0), func() -> void:
+			memory["only"] = ""
+			_build(), Look.TEAL, 15 / Look.text_scale)
+		clear.accessibility_name = "Show everybody's statements"
+		tools.add_child(clear)
+	return tools
+
+
 func _list(ids: Array) -> void:
 	add_child(Look.place(Look.box(null, Look.PAPER, 0), 1052, 102, 210, 604))
 	add_child(Look.place(Look.title(tabs[_tab]["name"], 26 / Look.text_scale), 1064, 106))
+	var tools := _tools()
+	add_child(Look.place(tools, 1062, 144))
+	tools.reset_size()
+	var top := 144 + tools.get_combined_minimum_size().y + 2
 	var list := Look.column([], 7)
 	var chosen: Button
 	for id: String in ids:
 		var info: Dictionary = entry.call(id)
-		var words := Look.row([], 7)
+		var state: Dictionary = flags.call(id)
+		var words := Look.row([], 5)
 		if int(info.get("number", 0)) > 0:
-			words.add_child(Look.marker(info["number"], 24, info.get("floor", false)))
-		var name_ := Look.column([Look.wrapped(info["title"], 12.5)], 1)
+			words.add_child(Look.marker(info["number"], 22, info.get("floor", false)))
+		var name_ := Look.column([Look.wrapped(info["title"], 12)], 1)
+		name_.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		if info.get("from", "") != "":
 			name_.add_child(Look.label(info["from"], 10.5))
 		words.add_child(name_)
 		var sign_: String = mark.call(id)
 		if sign_ != "":
-			words.add_child(Look.symbol(sign_, 15))
+			words.add_child(Look.symbol(sign_, 12 if sign_ == "dot" else 15))
+		if state["flag"] != "" or state["lab"] != "":
+			words.add_child(Flags.badges(state, 19))
 		var card := Look.card(words, func() -> void:
 			_open = id
-			_build(), Look.TEAL if id == _open else Look.PAPER, 7)
-		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		list.add_child(card)
+			_build(), Flags.fill(state), 6)
+		card.accessibility_name = info["title"]
+		list.add_child(Flags.slid(card, id == _open))
 		if id == _open:
 			chosen = card
+	if ids.is_empty():
+		list.add_child(Look.wrapped("Nothing flagged that way.", 12.5))
 	for more: Dictionary in extra:
 		list.add_child(Look.button(more["text"], more["call"], Look.CORAL, 18))
 	var scroller := Look.scroll(list)
-	add_child(Look.place(scroller, 1055, 140, 203, 560))
+	add_child(Look.place(scroller, 1055, top, 203, 702 - top))
 	if chosen != null:
 		Look.focus(chosen)
 

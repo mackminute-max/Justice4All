@@ -62,6 +62,7 @@ var turned_down := {}  # "person:how" -> how often they've given that answer, so
 var _replaying := false  # a save is being opened. Older ones brought people in without asking.
 var used := {}  # "ability:detective:person" or "ability:detective:scene" -> true
 var stances := {}  # statement -> believed, doubted or contradicted
+var flags := {}  # card -> yes, no or witness: the player's own notes. No rule reads them.
 var boards: Array[Dictionary] = []  # {subject, pins: [{card, to, rel}], places: {card: [x, y]}}
 var draft := {}  # the affidavit: {board, subject, lines: [{card, to, rel, in}], wants: {thing: the card behind it}}
 var news: Array[Dictionary] = []  # {title, text, gives}
@@ -191,7 +192,8 @@ func dispatch(command: Dictionary) -> String:
 
 
 func _apply(c: Dictionary) -> String:
-	if phase == "over":
+	# The player's notes can still change while the case is being tried.
+	if phase == "over" and c["type"] not in ["stance", "flag"]:
 		return "the case is finished"
 	match c["type"]:
 		"roles": return _roles(c["roles"])
@@ -229,6 +231,7 @@ func _apply(c: Dictionary) -> String:
 		"book_polygraph": return _book_polygraph()
 		"polygraph": return _polygraph(c["person"])
 		"stance": return _stance(c["statement"], c["value"])
+		"flag": return _flag(c["card"], c["value"])
 		"board_new": return _board_new()
 		"board_subject": return _board_subject(c["board"], c["subject"])
 		"pin": return _pin(c["board"], c["card"], c["to"], c["rel"])
@@ -1484,6 +1487,19 @@ func _stance(id: String, value: String) -> String:
 	if id not in case_file or card(id)["kind"] != "statement" or value not in STANCES:
 		return "mark a statement"
 	stances[id] = value
+	return ""
+
+
+## Relevant or not for a thing or a subject. Involved, not or a witness for a person.
+func _flag(id: String, value: String) -> String:
+	var kind: String = card(id)["kind"] if id in case_file else ""
+	var allowed: Array = ["", "yes", "no", "witness"] if kind == "person" else ["", "yes", "no"] if kind in ["evidence", "topic", "personal"] else []
+	if value not in allowed:
+		return "that can't be flagged that way"
+	if value == "":
+		flags.erase(id)
+	else:
+		flags[id] = value
 	return ""
 
 

@@ -3,6 +3,8 @@ extends "res://ui/case/case_screen.gd"
 ## The person is in the middle, both detectives' readings are on the left, the clipboard holds what to ask about, and the six actions are along the bottom.
 
 const VERBS := {"ask": "talk", "pin": "pin", "confront": "confront", "bluff": "bluff", "intimidate": "intimidate", "small": "small"}
+const Flags := preload("res://ui/look/flags.gd")
+
 const STORY := "story:"  # an action's name, when the player is choosing which statement to confront
 
 var _person := ""
@@ -10,6 +12,8 @@ var _picking := false
 var _popup: Control  # what the subject being pointed at is
 var _scroller: Control  # the list of subjects, and how far down it is
 var _at := 0
+var _filter := ""
+var _sorting := {}
 
 
 func _ready() -> void:
@@ -203,6 +207,7 @@ func _hide_about() -> void:
 
 func _subjects() -> void:
 	_lifted = true
+	var tools: Control
 	var list := Look.column([], 7)
 	if _picking:
 		for id: String in _stories():
@@ -222,7 +227,21 @@ func _subjects() -> void:
 				ids.append(id)
 		if view["topic"] not in ids:
 			ids.push_front(view["topic"])
+		# Everything that could be asked about is counted, and a filter looks through all of it.
+		var all: Array = ids.duplicate()
+		for id: String in inv.topics():
+			if id not in all and id != _person and _worth_showing(id):
+				all.append(id)
+		var how: String = view["sorts"].get("Interview", "usual")
+		tools = _sorting_tools(all, how)
+		if _filter != "":
+			ids = all.filter(func(id: String) -> bool: return Flags.matches(Flags.state(inv, id), _filter))
+		if how != "usual":
+			var added: Array = inv.topics()
+			ids.sort_custom(func(a: String, b: String) -> bool: return added.find(a) < added.find(b))
+			ids = Flags.sorted(ids, how, func(id: String) -> Dictionary: return Flags.state(inv, id).merged({"title": inv.card(id)["title"], "by": ""}))
 		for id: String in ids:
+			var state := Flags.state(inv, id)
 			var words := Look.row([], 8)
 			if inv.number(id) > 0:
 				words.add_child(Look.tag(inv, id, 24))
@@ -231,19 +250,48 @@ func _subjects() -> void:
 				words.add_child(Look.symbol("star", 16))
 			elif ["ask", "pin"].all(func(verb: String) -> bool: return _used_up(verb, id)):
 				words.add_child(Look.symbol("check", 16))
-			var card := Look.card(words, _take.bind(id), Look.TEAL if id == view["topic"] else Look.PAPER, 9)
+			if state["flag"] != "" or state["lab"] != "":
+				words.add_child(Flags.badges(state, 19))
+			var card := Look.card(words, _take.bind(id), Flags.fill(state), 9)
+			card.accessibility_name = inv.card(id)["title"]
 			card.mouse_entered.connect(_about.bind(id))
 			card.focus_entered.connect(_about.bind(id))
 			card.mouse_exited.connect(_hide_about)
 			card.focus_exited.connect(_hide_about)
-			list.add_child(card)
+			list.add_child(Flags.slid(card, id == view["topic"]))
 			if id == view["topic"]:
 				_stay(card, _at)
-	add_child(Look.place(Look.clipboard("Which doesn't fit?" if _picking else "Subjects", list, Vector2(340, 486), 352 if _picking else 300), 924, 234))
+		if ids.is_empty():
+			list.add_child(Look.wrapped("Nothing flagged that way.", 12.5))
+	add_child(Look.place(Look.clipboard("Which doesn't fit?" if _picking else "Subjects", list, Vector2(340, 486), 352 if _picking else 276, tools), 924, 234))
 	if not _picking:
 		var more := Look.button("Something else", func() -> void:
 			host.choose("Ask about", func(id: String) -> bool: return not inv.data["places"].has(id) and id != _person, "Ask about this", _take, view["topic"]), Look.PAPER, 19 / Look.text_scale)
 		add_child(Look.place(more, 960, 652, 200, 42))
+
+
+## The sort button and filters on the clipboard.
+func _sorting_tools(ids: Array, how: String) -> Control:
+	var states: Array = ids.map(func(id: String) -> Dictionary: return Flags.state(inv, id))
+	var filters := []
+	for key: String in Flags.COLORS:
+		var found: Array = states.filter(Flags.matches.bind(key))
+		if found.is_empty() and key != _filter:
+			continue
+		var names := []
+		for state: Dictionary in found:
+			var word := Flags.name_of(key, state["kind"])
+			if word not in names:
+				names.append(word)
+		filters.append({"key": key, "count": found.size(), "name": " / ".join(names)})
+	return Flags.tools(_sorting, how, ["usual", "old", "new", "abc", "flag"], filters, _filter, func(to: String) -> void:
+		view["sorts"]["Interview"] = to
+		host.save()
+		_at = 0
+		_build(), func(key: String) -> void:
+		_filter = key
+		_at = 0
+		_build(), _build)
 
 
 ## Somebody whose interview is written has things they know nothing about. Those stay off the list, and can still be found under Something else.
@@ -273,7 +321,11 @@ func _fresh() -> Array:
 
 func _story_card(text: String, id: String) -> Button:
 	var key := STORY + id
-	var card := Look.card(Look.wrapped(text, 13), _press.bind(key), Look.PAPER, 9)
+	var state := Flags.state(inv, id) if id != "" else {"flag": "", "lab": ""}
+	var words := Look.row([Look.wrapped(text, 13)], 8)
+	if state["flag"] != "":
+		words.add_child(Flags.badges(state, 19))
+	var card := Look.card(words, _press.bind(key), Flags.fill(state), 9)
 	card.mouse_entered.connect(_arm.bind(key))
 	card.focus_entered.connect(_arm.bind(key))
 	if _focus == null:
