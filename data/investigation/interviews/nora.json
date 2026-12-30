@@ -355,8 +355,8 @@
     ["q", "Do you think about him, in here?", "cruz"],
     ["q", "Which boards did he do last?", "price"],
     ["a", "Not in here. Out there. You'd have to skate it with the lights off. Are you married?", "cruz"],
-    ["q", "I was.", "cruz"],
-    ["a", "Then you know. It isn't the big things.", "cruz"],
+    ["q", "No.", "cruz"],
+    ["a", "Then I don't know how to tell you. It isn't the big things.", "cruz"],
     ["a", "By the rail, on the north side. He was out of nails. You can hear it if you know.", "price"]
   ]}],
   "i_tray": [{"gives": [], "lines": [
@@ -1292,7 +1292,7 @@
     ["q", "Maple?", "price"],
     ["a", "It's maple. Do you know wood, or are you being nice?"],
     ["q", "I'm being nice.", "cruz"],
-    ["q", "My father did cabinets.", "price"]
+    ["q", "I know doors.", "price"]
   ]}, {"gives": [], "lines": [
     ["q", "Do you skate?", "cruz"],
     ["q", "You ever skate it yourself?", "price"],
