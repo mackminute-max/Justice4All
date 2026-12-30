@@ -459,9 +459,9 @@ func _arrest(page: VBoxContainer) -> void:
 		var go := _button("Go and get them", func() -> void: host.note("Arrest %s?" % host.title_of(id), "Both detectives go. %s, and includes the booking. Then you have two half shifts before the file goes to the State Attorney." % ("It takes the night" if evening else "It takes the half shift"),
 			[{"text": "Make the arrest", "call": func() -> void: host.send({"type": "arrest", "person": id, "how": "go"})}]))
 		go.accessibility_name = "Go and get %s" % host.title_of(id)
-		var apb := _button("Put out an APB", func() -> void: host.note("Put out an APB on %s?" % host.title_of(id), "Every patrol car gets the name. They'll be under arrest by the %s, and it takes none of your time." % ("First Half" if evening else "start of the next half shift"),
+		var apb := _button("Put out a BOLO", func() -> void: host.note("Put out a BOLO on %s?" % host.title_of(id), "Every patrol car gets the name. They'll be under arrest by the %s, and it takes none of your time." % ("First Half" if evening else "start of the next half shift"),
 			[{"text": "Put it out", "call": func() -> void: _bulletin(id)}]))
-		apb.accessibility_name = "Put out an APB on %s" % host.title_of(id)
+		apb.accessibility_name = "Put out a BOLO on %s" % host.title_of(id)
 		_row(page, id, "There's a board on them in the Case File." if id in subjects else "", [go, apb])
 	if _people().is_empty():
 		_nothing(page, "There's nobody to arrest.")

@@ -5798,7 +5798,7 @@
   "w_bag": "It was in his shop. With the rink's name on it.",
   "w_gun": "In the toolbox. Under the tray.",
   "r_lodge": "Termites. He didn't even check.",
-  "s_nora_knew": "Three people knew about that drawer.",
+  "s_nora_knew": "Five people knew about that drawer.",
   "s_nora_straight": "He went right to it. That's what gets me.",
   "s_dutton_admit": "\"It was a loan.\" Who talks like that?",
   "w_boots": "New heels, old soles. Same as the floor.",
@@ -6383,11 +6383,11 @@
    },
    "s_nora_knew": {
     "ask": "Who knew you kept money in that drawer?",
-    "say": "\"Not many people. I did. Denny did. And Cal Dutton, because he trades me quarters for bills out of it.\"",
+    "say": "\"Not many people. I did. Denny and Tina. Skip Lanier, when he worked for me. And Cal Dutton, because he trades me quarters for bills out of it.\"",
     "pin": "How often does Mr. Dutton do that?",
     "firm": "\"Every Wednesday he comes in. I open the drawer, and he stands there and counts.\"",
-    "you": "three people knew about that drawer: you, Denny Rusk and Cal Dutton",
-    "close": "Three people knew about that drawer. Nora Pell counted them for you.",
+    "you": "five people knew about that drawer, and you'd named them",
+    "close": "Five people ever knew about that drawer. Nora Pell counted them for you.",
     "grant": {
      "ask": "Who knew about that drawer?",
      "pin": "How often was he in it?"
@@ -6481,12 +6481,12 @@
     "ask": "Have you seen a fuse like this one before?",
     "say": "\"All over the building. They go in the game machines, and Cal Dutton drops them wherever he's standing.\"",
     "pin": "Would there have been one on your office floor that morning?",
-    "firm": "\"I sweep up at noon. If it was there after that, it came in after that.\"",
+    "firm": "\"Denny swept in there on Wednesday, before we opened. I watched him do it.\"",
     "you": "those fuses go in the games, and Cal Dutton drops them everywhere",
-    "close": "She swept that floor at noon. Whatever was on it that night came in after noon.",
+    "close": "That floor was swept on Wednesday morning. Whatever was on it that night came in later.",
     "grant": {
      "ask": "You ever find those little fuses lying around?",
-     "pin": "When do you sweep?"
+     "pin": "When did that floor get swept?"
     }
    },
    "s_denny_notthere": {
@@ -7007,7 +7007,7 @@
    },
    "s_dutton_time": {
     "ask": "Did you ask the owner to let the machines stay?",
-    "say": "\"I asked Gus for three months. Till June, that's all.\"",
+    "say": "\"I asked Gus for six months. Till June, that's all.\"",
     "pin": "What did he tell you?",
     "firm": "\"He said it was business.\"",
     "grant": {
@@ -7015,7 +7015,7 @@
      "pin": "And he said?"
     },
     "you": "you'd asked Gus Marek for three more months",
-    "close": "He asked for three months, and he was told no. That's how close to the edge he was."
+    "close": "He asked for six months, and he was told no. That's how close to the edge he was."
    },
    "s_dutton_deposit": {
     "ask": "How did you pay the wedding hall?",
@@ -7297,13 +7297,13 @@
     "ask": "What did you tell Mr. Dutton about his machines?",
     "say": "\"That they must be gone by the last day of December.\"",
     "pin": "How did he answer you?",
-    "firm": "\"He asked for three months. I said no. He made a joke, and he forgot to hang up the telephone.\"",
+    "firm": "\"He asked for six months. I said no. He made a joke, and he forgot to hang up the telephone.\"",
     "grant": {
      "ask": "What did you tell Dutton?",
      "pin": "How'd he take it?"
     },
-    "you": "you'd given Cal Dutton until the last day of December, and he'd asked for three months",
-    "close": "He asked for three months, and he was told no. He went on smiling, and he forgot to hang up the telephone."
+    "you": "you'd given Cal Dutton until the last day of December, and he'd asked for six months",
+    "close": "He asked for six months, and he was told no. He went on smiling, and he forgot to hang up the telephone."
    },
    "s_marek_key": {
     "ask": "Who had the spare key to the front?",
@@ -8311,7 +8311,7 @@
     "show": "a sleeping bag, rolled up behind the rental racks",
     "police": {
      "ask": "What was behind the skate racks?",
-     "say": "\"A sleeping bag, rolled up tight. There was a toothbrush next to it, in a paper cup.\"",
+     "say": "\"A sleeping bag, rolled up tight, with Denny Rusk's name inked on the tag. There was a toothbrush next to it, in a paper cup.\"",
      "pin": "How well hidden was it?",
      "firm": "\"You'd have to move the racks to see it. We nearly missed it.\"",
      "grant": {
@@ -9272,14 +9272,14 @@
     "show": "eight pinball machines in Cal Dutton's shop",
     "police": {
      "ask": "What was in the shop?",
-     "say": "\"Pinball machines, fourteen of them. They were all plugged in, and none of them was on.\"",
+     "say": "\"Pinball machines, eight of them. They were all plugged in, and none of them was on.\"",
      "pin": "Was there anything on them?",
      "firm": "\"A bank's sticker, on every one.\"",
      "grant": {
       "ask": "How many machines, and whose were they?"
      }
     },
-    "close": "Fourteen machines, and a bank's name on every one of them."
+    "close": "Eight machines in that shop, and a bank's name on every one of them."
    },
    "w_fuses": {
     "the": "the box of fuses",
@@ -9907,7 +9907,7 @@
    },
    "r_paper": {
     "the": "the newspaper story",
-    "show": "a story from the Miami Herald",
+    "show": "a story from the Dade Courier",
     "police": {
      "ask": "Was this in the newspaper?",
      "say": "\"It was. The headline says she'd been shut in a closet.\"",
@@ -10409,7 +10409,7 @@
       "loan"
      ],
      "q": "Who knew there was money in that bottom drawer?",
-     "a": "\"Me. Denny. Cal swaps me quarters for bills out of it every week.\"",
+     "a": "\"Me. Denny and Tina. Cal swaps me quarters for bills out of it every week. And Skip, before I let him go.\"",
      "gives": [
       "s_nora_knew"
      ]

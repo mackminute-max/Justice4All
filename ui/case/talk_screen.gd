@@ -5,6 +5,7 @@ extends "res://ui/case/case_screen.gd"
 const VERBS := {"ask": "talk", "pin": "pin", "confront": "confront", "bluff": "bluff", "intimidate": "intimidate", "small": "small"}
 const Flags := preload("res://ui/look/flags.gd")
 
+const REPLY := "reply:"  # an action's name, when they're waiting for the detective to say something back
 const STORY := "story:"  # an action's name, when the player is choosing which statement to confront
 
 var _person := ""
@@ -42,6 +43,8 @@ func _build() -> void:
 	var heard := _exchange()
 	if heard and inv.is_silent(_person):
 		_say_caption("", "They're leaving. Nobody is under arrest, so nobody can stop them." if inv.walked_out(_person) else "They've said all they're going to say for now.")
+	elif heard and not inv.waiting(_person).is_empty():
+		_replies()
 	elif heard:
 		_subjects()
 		_actions()
@@ -97,7 +100,7 @@ func _top_button(text: String, icon: String, fill: Color, action: Callable, x: f
 
 ## Anybody who might be a suspect, until they've given an answer.
 func _can_ask_in() -> bool:
-	return not inv.in_room() and not inv.is_silent(_person) and not inv.data["people"][_person].get("minor", false) and not inv.coming.has(_person) and not inv.answered_today(_person)
+	return not inv.in_room() and not inv.is_silent(_person) and inv.waiting(_person).is_empty() and not inv.data["people"][_person].get("minor", false) and not inv.coming.has(_person) and not inv.answered_today(_person)
 
 
 # --- What the detectives see ---
@@ -139,9 +142,25 @@ func _exchange() -> bool:
 	var log: Array = inv.people[_person]["log"].filter(func(entry: Dictionary) -> bool: return entry["block"] == inv.block)
 	var first := []
 	if inv.custody:
-		first.append(Look.Speech.told("%s reads them their rights, one line at a time. They sign the card." % host.first_name(inv.talks.keys()[0]), 366))
-	first.append_array(Look.Speech.shown(_first_look(), 366, most))
+		first = _rights(most)
+	else:
+		first.append_array(Look.Speech.shown(_first_look(), 366, most))
 	return _talk([first] + log.map(_answer.bind(most)), AREA)
+
+
+## The warning, out loud, before the first question. The second time it's shorter.
+func _rights(most: float) -> Array:
+	var by: String = inv.talks.keys()[0]
+	var time := "first" if inv.court["custody"].filter(func(visit: Dictionary) -> bool: return visit["person"] == _person).size() < 2 else "again"
+	var out := Look.Speech.shown(_first_look(), 366, most)
+	for words: String in inv.rules["warning"]["price" if by == "price" else "cruz"][time]:
+		out.append_array(_asked(by, words, most))
+	var said: Dictionary = inv.data["people"][_person].get("rights", {}).get(time, {"lines": []})
+	for line: Array in inv.Exchanges.spoken(said, by, "", _person):
+		out.append_array(_asked(line[0], line[1], most) if inv.rules["detectives"].has(line[0]) else Look.Speech.says(line[1], 366, most) if line[0] == _person else [Look.Speech.told(line[1], 366)])
+	if time == "first":
+		out.append(Look.Speech.told("The card is signed.", 366))
+	return out
 
 
 ## What the detectives notice before anybody speaks. On the telephone it's only what they can hear.
@@ -343,6 +362,28 @@ func _take(id: String) -> void:
 		_about(id)
 
 
+# --- When they ask something back ---
+
+
+## They want to hear something before they go on. The exact words are on the cards, and nothing says which is better.
+func _replies() -> void:
+	_lifted = true
+	view["who"] = inv.people[_person]["pending"]["by"]
+	var list := Look.column([], 9)
+	var options: Array = inv.waiting(_person)
+	for i in options.size():
+		var key := REPLY + str(i)
+		var card := Look.card(Look.wrapped("\"%s\"" % options[i]["say"], 15, Look.LETTERER), _press.bind(key), Look.PAPER, 11)
+		card.accessibility_name = options[i]["say"]
+		card.mouse_entered.connect(_arm.bind(key))
+		card.focus_entered.connect(_arm.bind(key))
+		if _focus == null:
+			_focus = card
+		list.add_child(card)
+	add_child(Look.place(Look.clipboard("Your answer", list, Vector2(340, 486), 352), 924, 234))
+	_arm(REPLY + "0")
+
+
 # --- Saying it ---
 
 
@@ -378,6 +419,9 @@ func _used_up(verb: String, id: String) -> bool:
 
 func _arm(verb: String) -> void:
 	_now(verb)
+	if verb.begins_with(REPLY):
+		_say_caption(host.title_of(view["who"]), inv.waiting(_person)[int(verb.trim_prefix(REPLY))]["say"], "%s is waiting for an answer." % host.title_of(_person), 128, true)
+		return
 	var action := "confront" if verb.begins_with(STORY) else verb
 	if not verb.begins_with(STORY) and _problem(verb) != "":
 		var why := _problem(verb)
@@ -395,6 +439,12 @@ func _arm(verb: String) -> void:
 
 func _press(verb: String) -> void:
 	if _only_shown(verb):
+		return
+	if verb.begins_with(REPLY):
+		if host.send({"type": "reply", "person": _person, "choice": int(verb.trim_prefix(REPLY))}, true):
+			_verb = ""
+			_hear()
+			_build()
 		return
 	if verb == "confront" and not _stories().is_empty():
 		_picking = not _picking

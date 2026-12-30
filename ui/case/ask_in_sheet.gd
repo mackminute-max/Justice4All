@@ -69,7 +69,7 @@ func _ways(page: VBoxContainer) -> void:
 	for how: String in ["persuade", "pressure"]:
 		var way: Dictionary = inv.rules["ask_in"][how]
 		var words := Look.column([Look.row([Look.symbol(way["icon"], 26), Look.title(way["name"], 25)], 10),
-			Look.wrapped("\"%s\"" % inv.ask_in_line(_by, how), 20, Look.LETTERER), Look.wrapped(way["text"], 13.5)], 6)
+			Look.wrapped("\"%s\"" % inv.ask_in_line(_by, how, _person), 20, Look.LETTERER), Look.wrapped(way["text"], 13.5)], 6)
 		var card := Look.card(words, _ask.bind(how), Look.PAPER, 14)
 		card.accessibility_name = way["name"]
 		page.add_child(card)

@@ -46,7 +46,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 | Search warrant | Free, written at the desk ahead of time | Next half shift |
 | Arrest in person | A half shift, booking included. Can also be made on the last evening | Same half shift |
 | Ask somebody in | A phone call, or nothing if a detective is already talking to them. The interview takes a half shift | At once. A yes holds through the next half shift |
-| APB | Free | Under arrest by the next half shift |
+| BOLO | Free | Under arrest by the next half shift |
 | Photo lineup | Free. Records must have sent a booking record for that person, or they are under arrest | At once, as a card to show in interviews |
 | In-person lineup | A half shift, if the suspect will stand in it. Somebody under arrest has no choice | Same half shift |
 | Patrol broadcast | Free | Next half shift, or at once for a favor |
@@ -63,7 +63,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 **What a warrant covers.** The affidavit names up to three things to look for, each with a card from the board behind it. The judge strikes the ones the card doesn't back up. Anything found can still be taken. What wasn't on the warrant is marked, and the defense can challenge it as outside plain view. A refused application can't go in again until the board has something new.
 
-**The radio.** Each trip has one call to the District, which counts as one of the phone calls. It can ask Records for something, put out a broadcast or an APB, call in a favor or book the polygraph examiner. `radio` in the rules lists them.
+**The radio.** Each trip has one call to the District, which counts as one of the phone calls. It can ask Records for something, put out a broadcast or a BOLO, call in a favor or book the polygraph examiner. `radio` in the rules lists them.
 
 **Phone calls.** Between shifts there is time for two short calls, to anybody with a telephone. They use the same written conversations as an interview.
 

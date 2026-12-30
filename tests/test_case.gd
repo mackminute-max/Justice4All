@@ -20,6 +20,7 @@ func _at_the_scene() -> Investigation:
 func _do(game: Investigation, steps: Array) -> void:
 	for step: Dictionary in steps:
 		equal(game.dispatch(step), "", str(step))
+		answer(game)
 
 
 func _say(verb: String, card: String, statement := "") -> Dictionary:

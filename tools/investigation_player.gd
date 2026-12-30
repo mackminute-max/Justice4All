@@ -15,6 +15,7 @@ const FIRST := ["i_tape", "i_shoe", "i_shards", "i_paint", "i_drawer", "i_fuse",
 var game: Investigation
 var style: String
 var skip: Array  # items never marked
+var replying := -1  # always the first answer, or the second, or -1 for a different one each time
 var only := ""  # the one person it goes after, whatever the file says
 var _dice: RngStream
 
@@ -40,7 +41,13 @@ func play() -> Investigation:
 
 
 func _do(command: Dictionary) -> bool:
-	return game.dispatch(command) == ""
+	var done := game.dispatch(command) == ""
+	# Somebody who asks something back gets an answer, a different one from game to game.
+	for person: String in game.talks.values():
+		while not game.waiting(person).is_empty():
+			if game.dispatch({"type": "reply", "person": person, "choice": replying if replying >= 0 and replying < game.waiting(person).size() else (int(game.setup["seed"]) + game.commands.size()) % game.waiting(person).size()}) != "":
+				return done
+	return done
 
 
 # --- At the scene ---

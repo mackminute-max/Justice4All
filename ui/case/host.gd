@@ -22,6 +22,8 @@ const ReportScreen := preload("res://ui/case/report_screen.gd")
 const RadioSheet := preload("res://ui/case/radio_sheet.gd")
 const RoomView := preload("res://ui/case/room_view.gd")
 const RollCallScreen := preload("res://ui/case/roll_call_screen.gd")
+const Squad := preload("res://src/investigation/squad.gd")
+const SquadScreen := preload("res://ui/case/squad_screen.gd")
 const SceneScreen := preload("res://ui/case/scene_screen.gd")
 const TalkScreen := preload("res://ui/case/talk_screen.gd")
 
@@ -68,7 +70,7 @@ func start() -> void:
 
 
 static func _fresh() -> Dictionary:
-	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}, "sorts": {}}
+	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}, "sorts": {}, "squad": {}}
 
 
 ## The case begins when two detectives have been picked.
@@ -80,8 +82,10 @@ func send_out(detectives: Array) -> void:
 	view["who"] = detectives[0]
 	for id: String in inv.case_file:
 		view["read"][id] = true
+	_queue = []
+	_squad("start", 0)
+	_queue.append({"pages": Pages.arrival(inv), "last": "Go in"})
 	save()
-	_queue = [{"pages": Pages.arrival(inv), "last": "Go in"}]
 	refresh()
 
 
@@ -166,12 +170,15 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 	# A bulletin can bring somebody in at the end of anything.
 	if before["arrest"] and not inv.arrest.is_empty():
 		_queue.append({"pages": Pages.arrest(inv), "last": "Proceed"})
+	if inv.block != before["block"]:
+		_squad("end", before["block"])
 	if inv.phase == "over":
 		if inv.arrest.is_empty():
 			_queue.append({"pages": Pages.unsolved(inv), "last": "Proceed"})
 	elif inv.block != before["block"]:
 		view["open"] = ""
 		_queue.append({"pages": Pages.shift(inv), "last": "Proceed"})
+		_squad("start", inv.block)
 
 
 ## What somebody said, drawn. Told again only if a part of it is new.
@@ -193,9 +200,25 @@ func _end_of_talk(person: String) -> void:
 		view["versions"][person] = seen + fresh.map(func(entry: Array) -> String: return entry[0])
 
 
+## Lines up what somebody on the squad has to ask, if anybody does.
+func _squad(at: String, block: int) -> void:
+	var scene := Squad.pick(inv, at, block, view["squad"])
+	if not scene.is_empty():
+		view["squad"][scene["id"]] = -1
+		_queue.append({"squad": scene.merged({"block": block})})
+
+
+## Anybody on the squad, whether or not they're on this case: {name, ...}.
+func squad(id: String) -> Dictionary:
+	return inv.rules["detectives"].get(id, inv.rules["squad"].get(id, {}))
+
+
 func refresh() -> void:
 	if not _queue.is_empty():
 		var next: Dictionary = _queue.pop_front()
+		if next.has("squad"):
+			show_screen(SquadScreen.new(self, next["squad"], refresh))
+			return
 		play(next["pages"], next["last"], refresh)
 		return
 	match inv.phase:

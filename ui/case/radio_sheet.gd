@@ -4,7 +4,7 @@ extends Control
 const Look := preload("res://ui/look/look.gd")
 
 # request, name, icon
-const CALLS := [["records", "Records", "drawer"], ["broadcast", "Patrol broadcast", "radio"], ["favor", "Call in a favor", "star"], ["book_polygraph", "Book the polygraph examiner", "polygraph"], ["arrest", "Put out an APB", "cuffs"]]
+const CALLS := [["records", "Records", "drawer"], ["broadcast", "Patrol broadcast", "radio"], ["favor", "Call in a favor", "star"], ["book_polygraph", "Book the polygraph examiner", "polygraph"], ["arrest", "Put out a BOLO", "cuffs"]]
 
 var host: Control
 var inv: RefCounted
@@ -37,6 +37,9 @@ func _build() -> void:
 		card.accessibility_name = call_[1]
 		kinds.add_child(card)
 	add_child(Look.place(Look.box(kinds, Look.PAPER, 16, 8), 16, 146, 330))
+	var calls: Dictionary = inv.rules["varney"]
+	add_child(Look.place(Look.portrait("varney", "calm", inv.rules["squad"]["varney"]["name"], Vector2(200, 280)), 1050, 420))
+	add_child(Look.place(Look.balloon(calls["open"][inv.block % calls["open"].size()] if _what == "" else calls["ask"][_what], 232, Vector2(0, 1), 19.0), 1022, 220))
 	if _what == "":
 		return
 	var list := Look.column([], 8)
@@ -79,7 +82,7 @@ func _send(request: Dictionary) -> void:
 		host.note("Not now", why.left(1).to_upper() + why.substr(1) + ".")
 		return
 	if request["type"] == "arrest":
-		host.note("Put out an APB on %s?" % host.title_of(request["person"]), "Every patrol car gets the name, and they'll be under arrest by the start of the next half shift. If a judge finds no probable cause, the case is thrown out for good.", [{"text": "Put it out", "call": _call.bind(request)}])
+		host.note("Put out a BOLO on %s?" % host.title_of(request["person"]), "Every patrol car gets the name, and they'll be under arrest by the start of the next half shift. If a judge finds no probable cause, the case is thrown out for good.", [{"text": "Put it out", "call": _call.bind(request)}])
 	else:
 		_call(request)
 
@@ -92,7 +95,7 @@ func _call(request: Dictionary) -> void:
 	host.refresh()
 	for id: String in reply.get("gives", []):
 		host.view["read"][id] = true
-	host.note(reply.get("title", "The District"), reply.get("text", "\"QSL. We'll have it for you when you get in.\""))
+	host.note(reply["title"], reply["text"])
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -18,10 +18,16 @@ func _desk(version := "", squad := ["cruz", "price"]) -> Investigation:
 func _do(game: Investigation, steps: Array) -> void:
 	for step: Dictionary in steps:
 		equal(game.dispatch(step), "", str(step))
+		answer(game)
 
 
 func _ask(person: String, how := "persuade", by := "cruz") -> Dictionary:
 	return {"type": "ask_in", "by": by, "person": person, "how": how}
+
+
+## What a detective might say to get Denny to come in.
+func _words(by: String, kind: String, how: String) -> Array:
+	return _desk().detective(by)[kind] + [Investigation.Catalog.load_json("res://data/investigation/interviews/denny.json")["asked_in"]["by"][by][how]]
 
 
 func _end(person: String) -> Array:
@@ -97,7 +103,7 @@ func test_ask_in_face_to_face() -> void:
 	_do(game, [{"type": "go", "plan": {"cruz": "denny", "price": "denny"}}, _ask("denny", "persuade", "price")])
 	equal(game.calls_left, 2, "it takes no call")
 	var last: Dictionary = game.people["denny"]["log"].back()
-	ok(last["yes"] and last["lines"].size() == 2 and last["said"] == game.detective("price")["invite"], "it's part of the conversation")
+	ok(last["yes"] and last["lines"].size() == 2 and last["said"] in _words("price", "invite", "persuade"), "it's part of the conversation")
 	ok(game.coming.has("denny") and game.phase == "talk", "which goes on")
 	_do(game, _end("denny") + [{"type": "sit_down", "person": "denny"}])
 	equal(game.people["denny"]["visits"], 2, "and he's there the next half day")
@@ -120,7 +126,7 @@ func test_ask_in_pressure_is_remembered() -> void:
 	var game := _desk()
 	_do(game, [_ask("denny", "pressure", "price"), {"type": "sit_down", "person": "denny"}])
 	equal(game.people["denny"]["law"], 8, "he's closer to asking for a lawyer")
-	equal(game.court["threats"][0]["said"], game.detective("price")["press_in"], "and the words are on file")
+	ok(game.court["threats"][0]["said"] in _words("price", "press_in", "pressure"), "and the words are on file")
 	ok(game.people["denny"]["log"][0]["lines"][0][1].contains("against the wall"), "he comes in differently")
 
 

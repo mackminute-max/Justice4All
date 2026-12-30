@@ -56,13 +56,20 @@ static func shift(inv: Investigation) -> Array:
 
 
 static func interrogation(inv: Investigation, person: String) -> Array:
-	return [{"title": "The interview room", "note": "", "panels": [RECORDER.merged({"words": "%s. %s has the right to remain silent, and signs the card that says so." % [inv.time_name(), inv.card(person)["title"]]})]}]
+	return [{"title": "The interview room", "note": "", "panels": [RECORDER.merged({"words": "%s. %s is brought up from the cells." % [inv.time_name(), inv.card(person)["title"]]})]}]
+
+
+## The sergeant on the front desk.
+static func _varney(inv: Investigation, says: String) -> Dictionary:
+	var name_: String = inv.rules["squad"]["varney"]["name"]
+	return {"person": ["varney", "calm"], "see": name_, "who": name_, "says": says}
 
 
 ## Nobody is under arrest, so nobody reads them anything.
 static func sits_down(inv: Investigation, person: String) -> Array:
 	var pressed: bool = inv.court["voluntary"].back()["how"] == "pressure"
-	return [{"title": "The interview room", "note": "", "panels": [RECORDER.merged({"words": "%s. %s came in%s. Nobody is under arrest, and the door isn't locked." % [inv.time_name(), inv.card(person)["title"], " after some pressure" if pressed else ""]})]}]
+	var here: Array = inv.rules["varney"]["visitor"]
+	return [{"title": "The interview room", "note": "", "panels": [_varney(inv, here[(inv.court["voluntary"].size() - 1) % here.size()]), RECORDER.merged({"words": "%s. %s came in%s. Nobody is under arrest, and the door isn't locked." % [inv.time_name(), inv.card(person)["title"], " after some pressure" if pressed else ""]})]}]
 
 
 static func walks_out(inv: Investigation, person: String) -> Array:
@@ -94,8 +101,8 @@ static func arrest(inv: Investigation) -> Array:
 	if out:
 		bench.append(DOOR.merged({"words": "%s goes home, and the case goes too." % who}))
 	return [
-		{"title": "The arrest", "note": "", "panels": [HANDCUFFS.merged({"words": "%s. %s is under arrest." % [inv.arrest["when"], who] if inv.arrest["how"] == "go" else "%s. A patrol car picks up %s, and calls in a 39." % [inv.arrest["when"], who]}),
-			BACK_SEAT.merged({"words": "Nobody says anything on the way in."}), STATION.merged({"words": "Photograph, fingerprints, property envelope."})]},
+		{"title": "The arrest", "note": "", "panels": [HANDCUFFS.merged({"words": "%s. %s is under arrest." % [inv.arrest["when"], who] if inv.arrest["how"] == "go" else "%s. A patrol car picks up %s and calls in a 39." % [inv.arrest["when"], who]}),
+			BACK_SEAT.merged({"words": "Nobody says anything on the way in."}), STATION.merged({"words": "Photograph, fingerprints, property envelope."}), _varney(inv, inv.rules["varney"]["booking"][0])]},
 		{"title": "First appearance", "note": "", "panels": bench},
 	]
 

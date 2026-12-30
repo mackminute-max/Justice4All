@@ -141,7 +141,7 @@
     "lines": [
      ["q", "Did you see him yourself, this Wednesday?", "cruz"],
      ["q", "You laid eyes on him? This one?", "price"],
-     ["a", "I've seen him every Wednesday since Kennedy. You start to see him when he isn't there."]
+     ["a", "I've seen him every Wednesday since I got out of the Navy. You start to see him when he isn't there."]
     ],
     "verb": "pin"
    }
@@ -200,7 +200,7 @@
     "lines": [
      ["q", "You sound busy.", "cruz"],
      ["q", "So. You a football man?", "price"],
-     ["a", "I'm a Colts man. Seven and nine. Let's not."]
+     ["a", "I'm a Colts man. Six and eight. Let's not."]
     ]
    }
   ],

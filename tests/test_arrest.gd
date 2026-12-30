@@ -12,6 +12,7 @@ const AGAINST_DUTTON := ["dutton", "s_denny_van", "s_dutton_swap", "s_dutton_clo
 func _do(game: Investigation, steps: Array) -> void:
 	for step: Dictionary in steps:
 		equal(game.dispatch(step), "", str(step))
+		answer(game)
 
 
 func _say(verb: String, card: String) -> Dictionary:
