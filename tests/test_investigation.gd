@@ -605,13 +605,14 @@ func test_investigation_replies() -> void:
 	equal(game.dispatch(_say("cruz", "ask", "t_robbery")), "they're waiting for an answer", "nothing else comes first")
 	ok(game.dispatch({"type": "reply", "person": "nora", "choice": 1}) != "", "and it has to be one of the answers")
 	var patience: int = state["patience"]
-	_do(game, [{"type": "reply", "person": "nora", "choice": 0}])
+	equal(game.dispatch({"type": "reply", "person": "nora", "choice": 0}), "", "it's said")
 	equal(state["patience"], patience - 2, "it can cost something")
 	ok("s_nora_out" in game.case_file and game.first_words["s_nora_out"]["asked"] == "I promise.", "or bring something out")
 	equal(game.court["said"], [{"person": "nora", "by": "cruz", "block": 0, "kind": "promise", "said": "I promise."}], "a promise stays on file")
 	equal(game.told["nora"].map(func(entry: Dictionary) -> String: return entry["card"]), ["i_fuse"], "and so does what it gave away")
 	equal(state["log"].back()["lines"], [["cruz", "I promise."], ["nora", "All right."]], "both of them are heard")
-	_do(game, [{"type": "reply", "person": "nora", "choice": 0}, _say("cruz", "ask", "t_robbery")])
+	equal(game.dispatch({"type": "reply", "person": "nora", "choice": 0}), "", "one answer can lead to another")
+	_do(game, [_say("cruz", "ask", "t_robbery")])
 
 
 ## A call fits between two trips. Nobody can show anything, and only some people can be reached that way.

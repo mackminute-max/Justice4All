@@ -100,6 +100,18 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 
 **No random rolls.** The same choices always give the same case.
 
+### Talking back
+
+- An exchange can end with `replies`. The person waits, and nothing else can be said until one is picked (`reply {person, choice}`). Ending the interview is allowed. `only` keeps a reply to one detective. A reply has `say` and `lines`, and may have `patience`, `law`, `gives`, `tells` (a detail of the case it gives away), `record` (`promise` or `lie`, kept in `court["said"]`) and more `replies`.
+- Nothing needed for the case is behind a single reply, and no reply is marked as the right one.
+- The detectives' shared lines are in `rules.json` under `lines`, and take turns so the same words don't come back. A person's own invitation is in their `asked_in.by`.
+- The rights warning is spoken: `warning` in `rules.json`, and the person's `rights`.
+
+### The squad
+
+- `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Bell, Vega and Sgt. Varney ask; Cruz and Price answer them, never each other. The case doesn't change. They're only written for Cruz and Price.
+- Sgt. Varney answers the radio, sends patrol out, puts out a BOLO and books people in: `varney` in `rules.json` and `broadcasts` in the case file.
+
 ## Files
 
 | Part | Where |
