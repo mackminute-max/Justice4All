@@ -45,6 +45,22 @@ func _partners(right: float) -> void:
 		x -= 13
 
 
+## One mark for each person there's time to talk to at this place in this half shift, emptied as they're used.
+func _interview_marks(y := 138.0) -> void:
+	var most := int(inv.rules["scene"]["interviews"])
+	var left: int = clampi(inv.interviews_left(), 0, most)
+	var row := Look.row([], 8)
+	for i in most:
+		var on := i < left
+		var mark := Look.box(Look.symbol("talk", 24, Look.INK if on else Color("B5B0A6")), Look.TEAL if on else Look.PAPER, 6, 0, 2)
+		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(mark)
+	var paper := Look.box(row, Look.PAPER, 9, 4)
+	paper.tooltip_text = "Interviews left here this half shift: %d of %d" % [left, most]
+	paper.accessibility_name = paper.tooltip_text
+	add_child(Look.place(paper, 16, y))
+
+
 ## The radio in the car, beside the paper buttons, until the call has been made. Gives back how far the buttons reach now.
 func _radio(right: float) -> float:
 	if not inv.on_trip() or inv.radioed:
@@ -97,15 +113,20 @@ func _build() -> void:
 	pass
 
 
-## The clipboard slides up from the corner and back down.
-func _clipboard(title: String, list: Control, note := "") -> void:
+## The clipboard slides up from the corner and back down. At the scene it sits at the bottom left, and lowered it is
+## smaller there, so it covers nothing in the room that matters.
+func _clipboard(title: String, list: Control, note := "", left := false) -> void:
+	var wide := 340.0 if _lifted or not left else 240.0
+	var k := wide / 340.0
 	var at := LIFTED if _lifted else LOWERED
-	add_child(Look.place(Look.clipboard(title, list if _lifted else Control.new(), Vector2(340, 486), 372), at.x, at.y))
+	if left:
+		at = Vector2(16, 262.0 if _lifted else 594.0)
+	add_child(Look.place(Look.clipboard(title, list if _lifted else Control.new(), Vector2(wide, 486 * k), 312 if left else 372), at.x, at.y))
 	if not _lifted and note != "":
-		add_child(Look.place(Look.label(note, 11.5 / Look.text_scale), at.x + 38, at.y + 142))
+		add_child(Look.place(Look.label(note, 11.5 / Look.text_scale), at.x + 38 * k, at.y + 142 * k + (8 if left else 0)))
 	var lift := Look.button("", func() -> void:
 		_lifted = not _lifted
 		_build(), Look.TEAL)
 	lift.add_child(Look.place(Look.symbol("down" if _lifted else "up", 20), 7, 5))
 	lift.accessibility_name = "Put the clipboard down" if _lifted else "Pick the clipboard up"
-	add_child(Look.place(lift, at.x + 278, at.y + 104, 36, 34))
+	add_child(Look.place(lift, at.x + 278 * k, at.y + 104 * k - (4 if wide < 340 else 0), 36, 34))

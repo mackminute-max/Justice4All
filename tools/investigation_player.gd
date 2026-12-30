@@ -258,6 +258,14 @@ func _after_arrest() -> void:
 
 
 func _visit(person: String, squad: Array, custody: bool) -> void:
+	# Somebody who isn't under arrest has to be asked in. If it's no, the detectives go to them.
+	if custody and not game.in_custody(person):
+		custody = false
+		_do({"type": "ask_in", "by": _speaker(squad, person), "person": person, "how": "pressure" if style == "intimidate" else "persuade"})
+		if _do({"type": "sit_down", "person": person}):
+			_interview(person, squad, person == "nora")
+			_do({"type": "finish_talks"})
+			return
 	if not _do({"type": "go", "plan": {squad[0]: person, squad[1]: person}, "custody": custody}):
 		_do({"type": "wait"})
 		return
@@ -383,6 +391,8 @@ func _anything() -> Array:
 			var out := _anything_said(by) + [{"type": "ability", "by": by}]
 			if _dice.below(6) == 0 or game.talks.values().all(func(p: String) -> bool: return game.is_silent(p)):
 				out = [{"type": "end_talk", "person": _pick(game.talks.values()), "witness": _dice.below(2) == 0}, {"type": "finish_talks"}]
+			if _dice.below(6) == 0:
+				out.append({"type": "ask_in", "by": by, "person": person, "how": _pick(["persuade", "pressure"])})
 			for place: String in game.data["sites"]:
 				if game.can_secure(place):
 					out.append({"type": "secure", "place": place})
@@ -405,7 +415,7 @@ func _anything() -> Array:
 		{"type": "pin", "board": 0, "card": card, "to": to, "rel": _pick(game.relations_to(to))}, {"type": "pin", "board": 0, "card": card, "to": "subject", "rel": _pick(game.relations_to("subject"))},
 		{"type": "board_subject", "board": 0, "subject": person}, {"type": "commit", "board": 0}, {"type": "submit", "place": _pick(game.places)}, {"type": "serve", "place": _pick(game.places)}, {"type": "hand_over"} if _dice.below(4) == 0 else {"type": "wait"},
 		_anything_wanted(), _arrest_anybody(), {"type": "polygraph", "person": person}, {"type": "showup", "witness": "nora", "suspect": person},
-		{"type": "go", "plan": {squad[0]: person, squad[1]: person}, "custody": _dice.below(2) == 0} if person != "" else {"type": "wait"}, {"type": "go", "plan": {by: person}} if person != "" else {"type": "wait"}]
+		{"type": "go", "plan": {squad[0]: person, squad[1]: person}, "custody": game.in_custody(person)} if person != "" else {"type": "wait"}, {"type": "ask_in", "by": by, "person": person, "how": _pick(["persuade", "pressure"])}, {"type": "sit_down", "person": _pick(game.coming.keys())} if not game.coming.is_empty() else {"type": "wait"}, {"type": "go", "plan": {by: person}} if person != "" else {"type": "wait"}]
 
 
 func _anything_wanted() -> Dictionary:

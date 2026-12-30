@@ -20,7 +20,7 @@ func _build() -> void:
 		child.queue_free()
 	var from: Dictionary = host.opening()["report"]
 	add_child(Look.backdrop("res://art/rooms/district_day.png", "The squad room"))
-	add_child(Look.title_card("The District", "Robbery Division", "%s / AM" % str(host.data["times"][0]).get_slice(" ", 0)))
+	add_child(Look.title_card("The District", "Robbery Division", "%s / First Half" % str(host.data["times"][0]).get_slice(",", 0)))
 	host.signs(self, "Send them out", func() -> void: host.send_out(from["detectives"]), "next")
 	var page := Look.column([
 		Look.label("METRO-DADE POLICE / ROBBERY DIVISION", 13), Look.line(),

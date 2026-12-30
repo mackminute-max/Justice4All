@@ -728,9 +728,9 @@
    "Attention",
    "How much more the jury will take in before the next break, as the prosecutor watching them sees it. Prosecutors can be wrong."
   ],
-  "half day": [
-   "Half days",
-   "There's time to get two things ready before the trial. Each one takes a morning or an afternoon. Going to court early gives the rest up."
+  "half shift": [
+   "Half shifts",
+   "There's time to get two things ready before the trial. Each one takes a half shift. Going to court early gives the rest up."
   ],
   "deposition": [
    "Deposition",
@@ -800,6 +800,7 @@
   },
   "motions": {
    "threat": "The defense wants to keep out what {who} told {by} about {what}. It says those answers came after a threat.",
+   "pressed": "The defense wants to keep out what {who} told {by} about {what}. It says {who} was pressured into coming in, and was never told about the right to stay silent.",
    "search": "The defense wants to throw out the search of {place}, and everything it turned up. That means {what}. {why}",
    "left_out": "It says the judge who signed the warrant was never told about {the}.",
    "thin": "It says there was never enough in the affidavit to go in there.",

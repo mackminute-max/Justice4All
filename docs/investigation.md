@@ -23,6 +23,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 | `ui/case/lab_sheet.gd` | The lab's request form and its answers |
 | `ui/case/talk_screen.gd` | Interviews and interrogations |
 | `ui/case/hub_screen.gd` | The District desk: one button with a picture for every station action |
+| `ui/case/ask_in_sheet.gd` | Asking somebody to come in, by telephone or face to face |
 | `ui/case/board_side.gd`, `affidavit_sheet.gd` | The board inside the Case File, and the form in the typewriter |
 | `ui/case/end_screen.gd` | The arrest, or nobody charged |
 | `ui/look` | Shared with the courtroom |
@@ -36,20 +37,21 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 ## Rules
 
-**Time.** The case has eight four-hour blocks. The first scene, each trip to talk, each wait, each in-person lineup, each polygraph and an arrest made in person costs one. Reading and pinning are free. A trip always takes both detectives. When more than one person is at the place, each detective picks who to talk to there.
+**Time.** The case has eight half shifts. A shift is a day, and the screen calls its halves First Half and Second Half. The first scene, each trip to talk, each wait, each in-person lineup, each polygraph and an arrest made in person costs one. Reading and pinning are free. A trip always takes both detectives. When more than one person is at the place, each detective picks who to talk to there.
 
-**The desk.** Every action can always be pressed. A request for something that doesn't exist gets a plain no.
+**The desk.** Six menu buttons sit at the bottom right: What has come in, Go out, Interview room, Telephone, Records and lab, and Legal. The Case File and the end button are at the top right. The end button reads Signal 12 in the First Half and Signal 06 in the Second, and the counters for half shifts, calls and favors are in the District's title card. Every action can always be pressed. A request for something that doesn't exist gets a plain no.
 
 | Action | Cost and limit | Comes back |
 |---|---|---|
-| Search warrant | Free, written at the desk ahead of time | Next block |
-| Arrest in person | A block, booking included. Can also be made on the last evening | Same block |
-| APB | Free | Under arrest by the next block |
+| Search warrant | Free, written at the desk ahead of time | Next half shift |
+| Arrest in person | A half shift, booking included. Can also be made on the last evening | Same half shift |
+| Ask somebody in | A phone call, or nothing if a detective is already talking to them. The interview takes a half shift | At once. A yes holds through the next half shift |
+| APB | Free | Under arrest by the next half shift |
 | Photo lineup | Free. Records must have sent a booking record for that person, or they are under arrest | At once, as a card to show in interviews |
-| In-person lineup | A block, if the suspect will stand in it. Somebody under arrest has no choice | Same block |
-| Patrol broadcast | Free | Next block, or at once for a favor |
-| Subpoena phone or bank records | One a block | Two blocks later |
-| Polygraph | A phone call the block before, then a whole block. Never goes to court | When the test ends |
+| In-person lineup | A half shift, if the suspect will stand in it. Somebody under arrest has no choice | Same half shift |
+| Patrol broadcast | Free | Next half shift, or at once for a favor |
+| Subpoena phone or bank records | One a half shift | Two half shifts later |
+| Polygraph | A phone call the half shift before, then a whole half shift. Never goes to court | When the test ends |
 | Call an informant | A phone call. A favor too, if their detective isn't on the case | At once. Never goes to court |
 | Old case files | One of Records' two a day | Next morning |
 
@@ -57,7 +59,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 **Two tellings.** A new game quietly picks one of two versions of the case, with a different person responsible in each. `starlite_b.json` holds only what differs, and is laid over the first. Nothing on screen says which one is being played.
 
-**Searches.** A place is searched with a warrant, or because somebody who lives or works there agreed. A search is its own block, with its own rooms. When somebody agrees during a visit, the search can start then and there. When they refuse, one partner can stay at the door while the other goes to the judge: the answer is immediate, and an approved search happens in the same block. An owner who was warned may have cleaned up first, and a yes that follows a threat can be fought in court.
+**Searches.** A place is searched with a warrant, or because somebody who lives or works there agreed. A search is its own half shift, with its own rooms. When somebody agrees during a visit, the search can start then and there. When they refuse, one partner can stay at the door while the other goes to the judge: the answer is immediate, and an approved search happens in the same half shift. An owner who was warned may have cleaned up first, and a yes that follows a threat can be fought in court.
 
 **What a warrant covers.** The affidavit names up to three things to look for, each with a card from the board behind it. The judge strikes the ones the card doesn't back up. Anything found can still be taken. What wasn't on the warrant is marked, and the defense can challenge it as outside plain view. A refused application can't go in again until the board has something new.
 
@@ -67,11 +69,13 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 **The notebook.** The Case File stays at the District. Anywhere else, the partners have one notebook without pictures.
 
-**The lab.** Nothing is tested until the player fills in a form and ticks tests. The tests on one thing are done in the order they were ticked, and some spoil the thing for the next one. Each section has its own pile. A pointless test gets an honest, empty answer. A favor brings one thing back in the next block, and Records shares the favors.
+**The lab.** Nothing is tested until the player fills in a form and ticks tests. The tests on one thing are done in the order they were ticked, and some spoil the thing for the next one. Each section has its own pile. A pointless test gets an honest, empty answer. A favor brings one thing back in the next half shift, and Records shares the favors.
 
-**Fingerprints.** The lab says whose a print is only once that person's fingerprints are on file: they agreed, Records had an old set, or they were arrested. An arrest puts them on file at the start of the next block.
+**Fingerprints.** The lab says whose a print is only once that person's fingerprints are on file: they agreed, Records had an old set, or they were arrested. An arrest puts them on file at the start of the next half shift.
 
 **People.** Everyone has patience and a point where they ask for a lawyer. Each detective sees both as dots, and each misreads them in their own steady way. What the person says and does always follows the true count.
+
+**Asking somebody in.** Anybody who isn't under arrest can say no, and answers once in a half shift. Persuade costs nothing but may fail. Pressure works more often, brings them closer to asking for a lawyer, and counts as a threat on the record. The answer depends on their type, how accused they feel, and who is asking (`ask_in` in the rules, `willing()` in the engine). It never depends on who did it, and a test compares both tellings. In the interview room nobody is under arrest, so no rights are read, and they walk out when their patience is gone. A confession, true or false, can come there as well as after an arrest. If the defendant was pressured in, the defense asks the judge to keep out everything said that day, and it stays out unless the State answers the motion.
 
 **Six actions, always offered.**
 
@@ -90,7 +94,7 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 
 **The affidavit.** It asks for a search, and nothing else. It is blank until a board is committed, and lines can be left out. It needs enough support, and something that ties the person to the place. Claiming more than a thing shows, or a result the lab hasn't given, counts against it.
 
-**The arrest.** There is no paperwork before it, and the desk only warns that it takes probable cause. `probable_cause()` in `affidavit.gd` weighs the whole Case File, not one board. Without it a judge throws the case out at the first appearance, and the case is lost. With it, there are two more blocks of police work, even if the arrest came at the very end. Then the file goes to the State Attorney. It can be sent early. An arrest can be of the wrong person.
+**The arrest.** There is no paperwork before it, and the desk only warns that it takes probable cause. `probable_cause()` in `affidavit.gd` weighs the whole Case File, not one board. Without it a judge throws the case out at the first appearance, and the case is lost. With it, there are two more half shifts of police work, even if the arrest came at the very end. Then the file goes to the State Attorney. It can be sent early. An arrest can be of the wrong person.
 
 **No random rolls.** The same choices always give the same case.
 
@@ -136,7 +140,7 @@ Everything about a case is in its JSON file. The code never names a person or an
 | `pairs` | Worth of a string between two things |
 | `nexus`, `place_of` | What ties a search to a place, and whose place it is |
 
-A person has `at` (people with the same one are seen on the same trip), `type`, `patience` and `law` (in half dots), `answers` by card and action, `breaks` (which cards break which statement), `explains`, `bluffs`, `intimidate` and `small` by how it lands, and optionally `false_confession` and `confession`. A person with `interview` has a file of short conversations instead, and none of them is said twice. An answer can be a list, where the first entry whose `when` holds is used.
+A person has `at` (people with the same one are seen on the same trip), `type`, `patience` and `law` (in half dots), `answers` by card and action, `breaks` (which cards break which statement), `explains`, `bluffs`, `intimidate` and `small` by how it lands, and optionally `false_confession` and `confession`. `asked_in`, in the interview file, is what a suspect says when asked to come in: two ways of saying each answer, how they arrive, and how they walk out. A person with `interview` has a file of short conversations instead, and none of them is said twice. An answer can be a list, where the first entry whose `when` holds is used.
 
 To add a case, write its two files. `ui/case/host.gd` names the one that is played.
 
@@ -151,21 +155,21 @@ godot --headless --path . --script res://tests/desk_walk.gd
 godot --headless --path . --script res://tools/investigation_report.gd -- 16
 ```
 
-The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The fifth goes through every tile on the desk, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` for the second telling. Eight games for each pair of detectives, in the first telling:
+The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The fifth goes through every tile on the desk, asking somebody in, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` for the second telling. Eight games for each pair of detectives, in the first telling:
 
-| Way of playing | Right person | Wrong person | Nobody | Thrown out | Strong case | Average block of arrest |
+| Way of playing | Right person | Wrong person | Nobody | Thrown out | Strong case | Average half shift of arrest |
 |---|---|---|---|---|---|---|
 | Careful | 100% | 0% | 0% | 0% | 98% | 6.0 |
 | Mark everything | 100% | 0% | 0% | 0% | 98% | 6.0 |
 | Mark nothing | 42% | 58% | 0% | 0% | 42% | 6.8 |
 | Threaten everyone | 50% | 50% | 0% | 0% | 50% | 6.8 |
-| Confront first | 50% | 50% | 0% | 0% | 50% | 6.6 |
+| Confront first | 50% | 50% | 0% | 0% | 50% | 6.5 |
 | Careful, but never bluff | 100% | 0% | 0% | 0% | 98% | 6.0 |
-| Bluff often | 100% | 0% | 0% | 0% | 98% | 6.1 |
-| Release the scene before talking | 81% | 0% | 19% | 0% | 81% | 6.7 |
-| Random | 0% | 0% | 35% | 65% | 0% | 7.7 |
+| Bluff often | 100% | 0% | 0% | 0% | 98% | 6.0 |
+| Release the scene before talking | 84% | 0% | 16% | 0% | 81% | 6.6 |
+| Random | 0% | 0% | 52% | 48% | 0% | 8.0 |
 
-The second telling is harder on purpose, because its evidence points at the wrong person first. There the careful player arrests the right one 62% of the time, and marking everything or bluffing gets there every time.
+The second telling is harder on purpose, because its evidence points at the wrong person first. There the careful player arrests the right one 67% of the time, and marking everything or bluffing gets there every time.
 
 How to read it:
 

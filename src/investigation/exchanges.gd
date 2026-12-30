@@ -39,6 +39,10 @@ static func next(game: RefCounted, person: String, by: String, verb: String, id:
 
 ## What they say before the first question, when they've been seen before or brought in.
 static func opener(game: RefCounted, person: String) -> Dictionary:
+	if game.station:
+		# Two ways of arriving. The threat is what they remember, if there was one.
+		var way := "opener_pressed" if game.people[person]["flags"].has("threatened") else "opener"
+		return _first(game, person, way, game.data["people"][person]["asked_in"][way])
 	return _first(game, person, "opener", game.data["people"][person]["openers"])
 
 

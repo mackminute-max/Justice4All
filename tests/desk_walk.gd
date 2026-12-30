@@ -9,6 +9,7 @@ var _main: Control
 var _failed := 0
 var _shots := ""
 var _whole := false  # an error on the way stops the second part without a word
+var _asked := false
 
 
 func _initialize() -> void:
@@ -41,11 +42,30 @@ func _run() -> void:
 	await _wait()
 	var hub: Control = host.screen
 	await _shot("desk")
-	_check(_tiles(hub).size() == 20, "twenty actions on the desk")
-	_check(_tiles(hub).all(func(tile: Button) -> bool: return not tile.disabled), "none of them grayed out")
+	_check(hub.MENUS.size() == 6, "six menu buttons")
+	for menu: Array in hub.MENUS:
+		_check(_named(hub, menu[1]) != null, "%s is on the desk" % menu[1])
+	var found := []
+	for menu: Array in hub.MENUS:
+		if menu[3].size() == 1:
+			found.append(menu[3][0])
+			continue
+		_named(hub, menu[1]).pressed.emit()
+		await _wait()
+		await _shot("menu_" + menu[0])
+		_inside(hub, menu[0])
+		for id: String in menu[3]:
+			var name_: String = hub.ACTIONS.filter(func(action: Array) -> bool: return action[0] == id)[0][1]
+			var item: Button = _named(hub, name_)
+			_check(item != null and not item.disabled, "%s is under %s, and not grayed out" % [name_, menu[1]])
+			found.append(id)
+		_named(hub, menu[1]).pressed.emit()
+		await _wait()
+	_check(found.size() == hub.ACTIONS.size() and hub.ACTIONS.all(func(action: Array) -> bool: return action[0] in found), "every action is under one of them")
+	_check(_named(hub, "Signal 12") != null or _named(hub, "Signal 06") != null, "the end button is at the top right")
 	for action: Array in hub.ACTIONS:
 		var id: String = action[0]
-		if id in ["file", "lab", "affidavit", "shift", "handover"]:
+		if id in ["lab", "affidavit", "handover"]:
 			hub._open(id)
 			await _wait()
 			_check(host.sheet != null or host.has_note(), "%s opens" % id)
@@ -136,6 +156,9 @@ func _run() -> void:
 	await _shot("lineup_card")
 	host.close_sheet()
 
+	await _ask_in(host)
+	_check(_asked, "asking in got to the end")
+
 	# A trip to the rink, where there's more than one of them to see.
 	host.view["open"] = ""
 	host.refresh()
@@ -146,6 +169,69 @@ func _run() -> void:
 	_check(_whole, "the walk got to the end")
 	print("%d problems" % _failed)
 	quit(1 if _failed > 0 else 0)
+
+
+## Asked in by telephone, seen in the interview room, and asked again face to face.
+func _ask_in(host: Control) -> void:
+	var inv = host.inv
+	host.view["open"] = ""
+	host.refresh()
+	await _wait()
+	host.screen._open("bring")
+	await _wait()
+	await _shot("ask_in_list")
+	_named(host.screen, "Ask Denny Rusk in").pressed.emit()
+	await _wait()
+	await _shot("ask_in_ways")
+	_named(host.sheet, "Martin asks").pressed.emit()
+	await _wait()
+	_named(host.sheet, "Pressure").pressed.emit()
+	await _wait()
+	_check(inv.coming.has("denny"), "he'll come in")
+	await _shot("ask_in_yes")
+	await _press_on(host.sheet, "Later")
+	host.refresh()
+	await _wait()
+	await _shot("ask_in_coming")
+	await _press_on(host.screen, "Sit down with them")
+	await create_timer(0.6).timeout
+	await _shot("ask_in_page")
+	_clear(host)
+	await _wait()
+	_check(inv.station and _named(host.screen, "Radio the District") == null, "it's an interview in the interview room")
+	await _shot("ask_in_talk")
+	inv.people["denny"]["patience"] = 1
+	host.send({"type": "talk", "by": "cruz", "verb": "ask", "card": "t_night"})
+	await _wait()
+	await _shot("ask_in_walks")
+	host.send({"type": "end_talk", "person": "denny", "witness": false})
+	await create_timer(0.6).timeout
+	await _shot("ask_in_walk_page")
+	host.send({"type": "finish_talks"})
+	_clear(host)
+	host.refresh()
+	await _wait()
+	inv.block -= 1 if inv.blocks_left() < 3 else 0
+	host.send({"type": "go", "plan": {"cruz": "dutton"}})
+	_clear(host)
+	await _wait()
+	inv.people["dutton"]["law"] = 4
+	host.send({"type": "talk", "by": "cruz", "verb": "ask", "card": "t_look"})
+	await _wait()
+	await _shot("ask_in_button")
+	_named(host.screen, "Ask them in").pressed.emit()
+	await _wait()
+	await _shot("ask_in_face")
+	_named(host.sheet, "Persuade").pressed.emit()
+	await _wait()
+	_check(host.sheet == null and not inv.coming.has("dutton") and inv.people["dutton"]["log"].back()["verb"] == "ask_in", "he says no, in the conversation")
+	await _shot("ask_in_no")
+	host.send({"type": "end_talk", "person": "dutton", "witness": false})
+	host.send({"type": "finish_talks"})
+	_clear(host)
+	host.refresh()
+	await _wait()
+	_asked = true
 
 
 ## A radio call, a warrant at the door, an advance warrant, and an arrest that isn't the end.
@@ -248,7 +334,7 @@ func _the_rest() -> void:
 	host.refresh()
 	await _wait()
 	await _shot("desk_time_up")
-	host.screen._open("shift")
+	host.screen._end_shift()
 	await _wait()
 	await _press_on(host, "Send it")
 	_clear(host)
@@ -302,11 +388,6 @@ func _clear(host: Control) -> void:
 	host._queue = []
 	host.close_note()
 	host.refresh()
-
-
-func _tiles(hub: Control) -> Array:
-	var names: Array = hub.ACTIONS.map(func(action: Array) -> String: return action[1])
-	return hub.find_children("*", "Button", true, false).filter(func(node: Node) -> bool: return (node as Button).accessibility_name in names)
 
 
 ## Opens a sheet and presses the first button on it that reads this way.

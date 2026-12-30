@@ -25,10 +25,12 @@ func file_name() -> String:
 
 
 ## The two paper buttons at the top right of every screen. Gives back how far they reach from the right edge.
-func signs(on: Control, main := "", action := Callable(), icon := "done") -> float:
+func signs(on: Control, main := "", action := Callable(), icon := "done", tip := "") -> float:
 	var right := 19.0
 	if main != "":
 		var big := Look.sign_button(main, icon, action, Look.CORAL, right)
+		big.accessibility_name = main
+		big.tooltip_text = tip
 		on.add_child(big)
 		right += big.custom_minimum_size.x + 9
 	var file := Look.sign_button(file_name(), "file", open_file, Look.TEAL, right)

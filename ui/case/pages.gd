@@ -49,7 +49,7 @@ static func release() -> Array:
 
 static func shift(inv: Investigation) -> Array:
 	var morning: bool = inv.block % 2 == 0
-	var words: String = "%d half day%s left%s." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s", "" if inv.arrest.is_empty() else " before the file goes to the State Attorney"]
+	var words: String = "%d half shift%s left%s." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s", "" if inv.arrest.is_empty() else " before the file goes to the State Attorney"]
 	if inv.blocks_left() <= 0:
 		words = "The lieutenant wants an arrest tonight, or the case goes in a drawer." if inv.arrest.is_empty() else "The State Attorney's Office is waiting for the file."
 	return [{"title": inv.time_name(), "note": "", "panels": [(DAY if morning and inv.blocks_left() > 0 else NIGHT).merged({"words": words})]}]
@@ -57,6 +57,16 @@ static func shift(inv: Investigation) -> Array:
 
 static func interrogation(inv: Investigation, person: String) -> Array:
 	return [{"title": "The interview room", "note": "", "panels": [RECORDER.merged({"words": "%s. %s has the right to remain silent, and signs the card that says so." % [inv.time_name(), inv.card(person)["title"]]})]}]
+
+
+## Nobody is under arrest, so nobody reads them anything.
+static func sits_down(inv: Investigation, person: String) -> Array:
+	var pressed: bool = inv.court["voluntary"].back()["how"] == "pressure"
+	return [{"title": "The interview room", "note": "", "panels": [RECORDER.merged({"words": "%s. %s came in%s. Nobody is under arrest, and the door isn't locked." % [inv.time_name(), inv.card(person)["title"], " after some pressure" if pressed else ""]})]}]
+
+
+static func walks_out(inv: Investigation, person: String) -> Array:
+	return [{"title": "The door isn't locked", "note": "", "panels": [DOOR.merged({"words": "%s gets up and leaves. Nobody can say no." % inv.card(person)["title"]})]}]
 
 
 static func wants_lawyer(inv: Investigation, person: String) -> Array:
@@ -84,7 +94,7 @@ static func arrest(inv: Investigation) -> Array:
 	if out:
 		bench.append(DOOR.merged({"words": "%s goes home, and the case goes too." % who}))
 	return [
-		{"title": "The arrest", "note": "", "panels": [HANDCUFFS.merged({"words": "%s. %s is under arrest." % [inv.arrest["when"], who] if inv.arrest["how"] == "go" else "%s. A patrol car finds %s, and calls it in." % [inv.arrest["when"], who]}),
+		{"title": "The arrest", "note": "", "panels": [HANDCUFFS.merged({"words": "%s. %s is under arrest." % [inv.arrest["when"], who] if inv.arrest["how"] == "go" else "%s. A patrol car picks up %s, and calls in a 39." % [inv.arrest["when"], who]}),
 			BACK_SEAT.merged({"words": "Nobody says anything on the way in."}), STATION.merged({"words": "Photograph, fingerprints, property envelope."})]},
 		{"title": "First appearance", "note": "", "panels": bench},
 	]

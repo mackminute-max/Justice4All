@@ -1,4 +1,24 @@
 {
+ "asked_in": {
+  "look": "He has put on a clean shirt and buttoned it wrong. He's sitting very straight, so his back doesn't touch the chair.",
+  "yes": ["Okay. Should I wear the good shirt?", "Okay. I know where it is now."],
+  "no": ["I think I'm supposed to ask somebody first. I don't know who. So, no. I'm sorry.", "I don't think I'm supposed to. Can you just ask me where I already am?"],
+  "pressed_yes": ["Okay. I'm coming. I'm getting my jacket. Please don't send anybody.", "I said okay. I'm saying okay."],
+  "pressed_no": ["I can't. I'm sorry. If I go in there I'll say it wrong.", "No, thank you. Is that allowed? I'm saying no, thank you."],
+  "walk": ["Am I allowed to go? I'm going to go now. I'm sorry about the chair.", "I have to go home. I can go home, right? Okay."],
+  "opener": [{"gives": [], "lines": [
+    ["a", "The man at the desk said sit anywhere. Is this one anywhere?"],
+    ["q", "That one's fine, Denny.", "cruz"],
+    ["q", "That's the one.", "price"],
+    ["a", "The other one squeaks. I could fix it."]
+  ]}],
+  "opener_pressed": [{"gives": [], "lines": [
+    ["n", "He's standing against the wall when you come in."],
+    ["a", "I came right away. I ran the last part."],
+    ["q", "You can sit down, Denny.", "cruz"],
+    ["q", "Sit down before you fall down.", "price"]
+  ]}]
+ },
  "cues": {
   "patience": [
    ["Can I go? Please. I really have to go.", "I can't think any more. Is there more?"],

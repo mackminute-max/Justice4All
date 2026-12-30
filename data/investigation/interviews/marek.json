@@ -1,4 +1,24 @@
 {
+ "asked_in": {
+  "look": "He has his papers with him, in a folder tied with string. Nobody has asked him for any.",
+  "yes": ["Certainly. I will come by taxi, and I will be on time.", "Again. Very well. I will bring something to read."],
+  "no": ["With respect, no. The door of my office is open to you.", "Not today. I prefer to speak where I know the way out."],
+  "pressed_yes": ["I see. Then I will come. You did not need to say it that way.", "You have a heavy hand, Detective. I will come."],
+  "pressed_no": ["I have received such invitations before. One learns to decline them.", "If I am required to come, you will show me the paper. If I am not, good day."],
+  "walk": ["I believe I am free to go. So I will go. Good day.", "I will stop here. Please, I know the way down."],
+  "opener": [{"gives": [], "lines": [
+    ["n", "He waits to be shown which chair."],
+    ["a", "The taxi was three dollars. I kept the receipt. One should keep the receipt."],
+    ["q", "Thank you for coming, Mr. Marek.", "cruz"],
+    ["q", "Appreciate you coming in.", "price"]
+  ]}],
+  "opener_pressed": [{"gives": [], "lines": [
+    ["a", "I am here. I would like it noted that I came on my own feet."],
+    ["q", "I'll write it down.", "cruz"],
+    ["q", "Noted.", "price"],
+    ["n", "He watches the pencil until it stops."]
+  ]}]
+ },
  "cues": {
   "patience": [
    ["Forgive me. I am expected elsewhere, and I dislike to be late.", "One question more, please, and then I must lock up."],

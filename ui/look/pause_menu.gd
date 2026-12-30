@@ -11,6 +11,7 @@ const Slots := preload("res://src/io/slots.gd")
 var _host: Control
 var _word := ""  # what became of the last thing done with a save
 var _saves := false  # the saves page is showing
+var _closing := false  # in a browser, the page that says it's safe to close
 var _ask := {}  # {words, yes}: something to be sure of first
 
 
@@ -28,7 +29,7 @@ func _build(at := 0) -> void:
 		remove_child(child)
 		child.queue_free()
 	var page := Look.column([], 10)
-	var spots: Array = _question(page) if not _ask.is_empty() else _save_page(page) if _saves else _front(page)
+	var spots: Array = _closed_page(page) if _closing else _question(page) if not _ask.is_empty() else _save_page(page) if _saves else _front(page)
 	Settings.over(self, page, 520)
 	Look.focus(spots[clampi(at, 0, spots.size() - 1)])
 
@@ -58,8 +59,32 @@ func _front(page: VBoxContainer) -> Array:
 	page.add_child(Look.line())
 	spots.append(Settings.wide("Main menu", _host.left.emit, Look.PAPER))
 	page.add_child(spots.back())
+	spots.append(Settings.wide("Close Game", _close_game, Look.PAPER))
+	page.add_child(spots.back())
 	spots.append_array(Settings.radio(page, _again))
 	return spots
+
+
+## Keeps the game, then closes it. A browser won't let a game close its own tab, so there it says it's safe to.
+func _close_game() -> void:
+	if _host.can_save():
+		_host.save()
+	if not OS.has_feature("web"):
+		get_tree().quit()
+		return
+	_closing = true
+	_build()
+
+
+func _closed_page(page: VBoxContainer) -> Array:
+	page.add_child(Look.title("Close Game", 36 / Look.text_scale))
+	page.add_child(Look.line())
+	page.add_child(Look.wrapped("Your game is saved. It's safe to close this tab.", 16 / Look.text_scale))
+	var back := Settings.wide("Back", func() -> void:
+		_closing = false
+		_build(), Look.CORAL)
+	page.add_child(back)
+	return [back]
 
 
 func _save_page(page: VBoxContainer) -> Array:

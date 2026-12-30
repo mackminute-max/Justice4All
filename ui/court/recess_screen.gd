@@ -21,7 +21,7 @@ func _build() -> void:
 		remove_child(child)
 		child.queue_free()
 	add_child(Look.backdrop("res://art/panels/court-recess.png", "Lunch recess: a paper coffee cup and a wrapped sandwich on the courthouse steps"))
-	add_child(Look.title_card("Lunch recess", "One hour", host.when().replace("AM", "noon"), Look.GOLD))
+	add_child(Look.title_card("Lunch recess", "One hour", "%s / Noon" % host.trial.court["day"], Look.GOLD))
 	if _witness != "":
 		_prepare()
 		return

@@ -179,8 +179,12 @@ func _with_his_prints(custody := false, before := []) -> Investigation:
 	_do(game, _forms({"i_tape": "violet"}))
 	Forensics.take(game, "dutton", "a judge's order", 2)
 	_do(game, before if not before.is_empty() else [{"type": "wait"}])
-	_do(game, [{"type": "go", "plan": {"cruz": "dutton", "price": "dutton"}, "custody": custody}])
+	_do(game, _asked_in("dutton") if custody else [{"type": "go", "plan": {"cruz": "dutton", "price": "dutton"}}])
 	return game
+
+
+func _asked_in(person: String, how := "persuade") -> Array:
+	return [{"type": "ask_in", "by": "cruz", "person": person, "how": how}, {"type": "sit_down", "person": person}]
 
 
 func test_investigation_every_action_always_answers() -> void:
@@ -224,14 +228,14 @@ func test_investigation_bluff_and_its_result() -> void:
 func test_investigation_false_confession() -> void:
 	var push := [_say("price", "intimidate", "t_night"), _say("price", "bluff", "t_robbery"), _say("price", "bluff", "t_night")]
 	var game := _past_scene([])
-	_do(game, [{"type": "go", "plan": {"cruz": "denny", "price": "denny"}, "custody": true}] + push)
+	_do(game, _asked_in("denny") + push)
 	ok("s_denny_confess" in game.case_file, "a scared innocent person can be pushed into it")
 	ok(not game.people["denny"]["lawyer"], "before asking for a lawyer")
 	_do(game, [_say("price", "pin", "t_details")])
 	ok("s_denny_wrong" in game.case_file, "and gets the details wrong")
 	game = _past_scene([])
 	_do(game, [{"type": "go", "plan": {"cruz": "denny", "price": "denny"}}] + push)
-	ok("s_denny_confess" not in game.case_file, "only in custody")
+	ok("s_denny_confess" not in game.case_file, "only in the interview room")
 	var rare := 0
 	for seed_ in 40:
 		if "s_denny_confess" in Player.new(_game(["cruz", "price"], seed_), "random").play().case_file:
@@ -324,7 +328,7 @@ func _written(data: Dictionary) -> void:
 		for part: String in ["explains", "denials", "bluffs", "intimidate", "small"]:
 			for list: Array in info[part].values() if part != "small" else []:
 				all.append_array(list)
-		all += info.get("accuse", []) + info.get("bluff_other", []) + info.get("personal_threat", []) + info["breaks"].values() + info.get("openers", [])
+		all += info.get("accuse", []) + info.get("bluff_other", []) + info.get("personal_threat", []) + info["breaks"].values() + info.get("openers", []) + info.get("asked_in", {}).get("opener", []) + info.get("asked_in", {}).get("opener_pressed", [])
 		for end: String in ["confession", "false_confession"]:
 			all += [info[end]] if info.has(end) else []
 		for exchange: Dictionary in all:
@@ -610,6 +614,8 @@ func test_investigation_coming_back() -> void:
 			game._gain([person])
 			if person != "nora":
 				_do(game, [{"type": "go", "plan": {"cruz": person}}, {"type": "end_talk", "person": person, "witness": false}, {"type": "finish_talks"}])
+			if custody:
+				game.arrest = {"person": person}
 			_do(game, [{"type": "go", "plan": {"cruz": person, "price": person}, "custody": custody}])
 			var log: Array = game.people[person]["log"].filter(func(entry: Dictionary) -> bool: return entry["block"] == game.block)
 			equal(log.map(func(entry: Dictionary) -> String: return entry["verb"]), ["open"], "%s says something first" % person)

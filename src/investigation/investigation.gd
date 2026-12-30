@@ -55,6 +55,11 @@ var people := {}  # person -> see _meet()
 var talks := {}  # detective -> person, this block
 var closed: Array = []  # people whose conversation is over for this block
 var custody := false
+var station := false  # the conversation is in the interview room, with somebody who came in without being arrested
+var coming := {}  # person -> {by, how, block}: who has said they'll come in, and when they said it. It holds through the next half day.
+var leaned := {}  # person -> how much being pressured to come in will weigh on them the next time they sit down
+var turned_down := {}  # "person:how" -> how often they've given that answer, so nobody says no the same way twice
+var _replaying := false  # a save is being opened. Older ones brought people in without asking.
 var used := {}  # "ability:detective:person" or "ability:detective:scene" -> true
 var stances := {}  # statement -> believed, doubted or contradicted
 var boards: Array[Dictionary] = []  # {subject, pins: [{card, to, rel}], places: {card: [x, y]}}
@@ -73,7 +78,7 @@ var spoken: Array[String] = []  # people who had nothing more to say by the time
 var radioed := false  # the one call from the car
 var by_radio := false  # that call is being made now
 var submitted: Array[Dictionary] = []  # locked copies: {kind, place, block, draft, approved, words, wants, struck}
-var court := {"witnesses": [], "threats": [], "bluffs": [], "overstated": [], "left_out": [], "searches": [], "custody": [], "lineups": [], "polygraph": []}
+var court := {"witnesses": [], "threats": [], "bluffs": [], "overstated": [], "left_out": [], "searches": [], "custody": [], "voluntary": [], "lineups": [], "polygraph": []}
 var ending := {}
 var first_words := {}  # statement -> {by, block, verb, asked, shown}: who asked, when, and what this person had been shown or told by then
 var told := {}  # person -> [{card, by, block, claimed}], in the order the detectives brought things up
@@ -149,9 +154,11 @@ static func restore(saved: Dictionary) -> RefCounted:
 	var game: RefCounted = load("res://src/investigation/investigation.gd").new(saved["setup"])
 	if saved.has("filed"):
 		game._open_filed(saved["filed"])
+	game._replaying = true
 	for command: Dictionary in saved["commands"]:
 		if game.dispatch(command) != "":
 			return null
+	game._replaying = false
 	return game
 
 
@@ -197,6 +204,8 @@ func _apply(c: Dictionary) -> String:
 		"end_talk": return _end_talk(c["person"], c["witness"])
 		"release": return _release()
 		"go": return _go(c["plan"], c.get("custody", false))
+		"ask_in": return _ask_in(c["by"], c["person"], c["how"])
+		"sit_down": return _sit_down(c["person"])
 		"call": return _call(c["by"], c["person"])
 		"consent_search": return _consent_search(c["place"])
 		"serve": return _use_warrant(c["place"])
@@ -265,6 +274,11 @@ func blocks_left() -> int:
 ## At the District, or on the car radio to somebody who is.
 func at_desk() -> bool:
 	return phase == "desk" or by_radio
+
+
+## In the interview room, under arrest or not.
+func in_room() -> bool:
+	return custody or station
 
 
 func in_custody(person: String) -> bool:
@@ -619,7 +633,7 @@ func can_secure(place: String) -> bool:
 
 
 func _visiting(place: String) -> bool:
-	return phase == "talk" and not phoning and not custody and testing == "" and blocks_left() > 0 and data["may_consent"].get(place, []).any(func(id: String) -> bool: return id in talks.values())
+	return phase == "talk" and not phoning and not in_room() and blocks_left() > 0 and data["may_consent"].get(place, []).any(func(id: String) -> bool: return id in talks.values())
 
 
 func _secure(place: String) -> String:
@@ -691,6 +705,7 @@ func _next_block(steps := 1) -> void:
 	closed = []
 	talks = {}
 	custody = false
+	station = false
 	phoning = false
 	calls_left = rules["calls"]
 	subpoenas_left = rules["subpoenas_per_block"]
@@ -704,6 +719,7 @@ func _next_block(steps := 1) -> void:
 		if not _book(found, "apb", block):
 			return
 	_deliver()
+	_go_home()
 	for person: String in people:
 		var again: Dictionary = data["people"][person].get("talks_again", {})
 		if people[person]["lawyer"] and not again.is_empty() and not people[person]["returned"] and block > people[person]["lawyer_block"] + int(again["after"]) - 1:
@@ -783,8 +799,8 @@ func _go(plan: Dictionary, bring: bool) -> String:
 	for by: String in plan:
 		if by not in setup["detectives"] or plan[by] not in (bringable() if bring else reachable()):
 			return "they can't go there"
-		if bring and data["people"][plan[by]].get("minor", false):
-			return "there's no reason to bring them in"
+		if bring and not in_custody(plan[by]) and not _replaying:
+			return "they aren't under arrest. Ask them to come in"
 	if bring and (plan.size() != setup["detectives"].size() or plan.values().any(func(p: String) -> bool: return p != plan.values()[0])):
 		return "an interrogation takes both of them"
 	news = []
@@ -816,6 +832,132 @@ func _finish_talks() -> String:
 		if tested != "":
 			news.push_front({"title": "Polygraph: %s" % card(tested)["title"], "text": data["polygraph"][tested]["text"], "gives": _gain(["poly_" + tested])})
 	return ""
+
+
+# --- Asking somebody in ---
+
+
+## Why this detective can't ask this person now, or nothing. It never says what the answer would be.
+func ask_in_problem(by: String, person: String) -> String:
+	if by not in setup["detectives"] or person not in case_file or card(person)["kind"] != "person" or not data["people"].has(person):
+		return "choose somebody from the Case File"
+	if in_custody(person):
+		return "%s is in a cell downstairs" % card(person)["title"]
+	if data["people"][person].get("minor", false):
+		return "there's no reason to bring them in"
+	if people.get(person, {}).get("lawyer", false):
+		return "their lawyer says no"
+	if apb == person:
+		return "every car is already looking for them"
+	if coming.has(person):
+		return "they've already said they'll come"
+	if in_room():
+		return "they're already here"
+	if asked.has(_asked_in(person)):
+		return "you've had their answer for this half shift"
+	if phase in ["scene", "talk"]:
+		if talks.get(by, "") != person or is_silent(person):
+			return "you aren't talking to them"
+		return "there's no half shift left to sit down with them" if blocks_left() <= 1 else ""
+	if phase != "desk" or blocks_left() <= 0:
+		return "there is no time left"
+	return "there's no time for another call" if calls_left <= 0 else ""
+
+
+## Whether they've been asked in this half day already.
+func answered_today(person: String) -> bool:
+	return asked.has(_asked_in(person))
+
+
+func _asked_in(person: String) -> String:
+	return "in:%s:%d" % [person, block]
+
+
+## The exact words.
+func ask_in_line(by: String, how: String) -> String:
+	return detective(by)["invite" if how == "persuade" else "press_in"]
+
+
+## Whether they'll come. It depends on what sort of person they are, how accused they feel, and who is asking. It never looks at what they did.
+func willing(person: String, by: String, how: String) -> bool:
+	var info: Dictionary = data["people"][person]
+	var law: int = info["law"] * 2
+	if people.has(person):
+		law = people[person]["law"]
+		if people[person]["block"] != block:
+			law = mini(info["law"] * 2, law + int(rules["rest_law"]))
+	var way: Dictionary = rules["ask_in"][how]
+	return law - int(leaned.get(person, 0)) >= int(way["needs"][info["type"]]) + int(rules["ask_in"]["how"][outcome(by, person, way["match"])])
+
+
+## On the telephone it uses a call. Face to face it costs nothing. Either way they answer once in a half day.
+func _ask_in(by: String, person: String, how: String) -> String:
+	var problem := ask_in_problem(by, person)
+	if problem != "":
+		return problem
+	if how not in ["persuade", "pressure"]:
+		return "choose how to ask"
+	var here_ := phase != "desk"
+	if not here_:
+		calls_left -= 1
+	asked[_asked_in(person)] = true
+	var yes := willing(person, by, how)
+	var said := ask_in_line(by, how)
+	var words_: Array = data["people"][person]["asked_in"][("" if how == "persuade" else "pressed_") + ("yes" if yes else "no")]
+	var key := "%s:%s:%s" % [person, how, yes]
+	var reply: String = words_[mini(turned_down.get(key, 0), words_.size() - 1)]
+	turned_down[key] = turned_down.get(key, 0) + 1
+	if how == "pressure":
+		court["threats"].append({"person": person, "by": by, "block": block, "personal": false, "gave": [], "said": said})
+		if here_:
+			_lower(person, "law", rules["ask_in"]["press_law"], 2)
+		if not here_ or yes:
+			leaned[person] = leaned.get(person, 0) + int(rules["ask_in"]["press_law"])
+	if yes:
+		coming[person] = {"by": by, "how": how, "block": block}
+	if here_:
+		people[person]["last"] = "bad" if how == "pressure" else ""
+		people[person]["log"].append({"by": by, "verb": "ask_in", "how": how, "yes": yes, "card": "", "said": said, "text": "\"%s\"" % reply, "lines": [[by, said], [person, reply]], "gives": [], "tag": "", "cue": "", "block": block, "face": expression(person)})
+	answer = {"title": card(person)["title"], "text": reply, "gives": []}
+	return ""
+
+
+## The interview somebody agreed to. It takes both partners and the half day. Nobody is under arrest, so nobody reads them their rights, and they can leave.
+func _sit_down(person: String) -> String:
+	if phase != "desk" or blocks_left() <= 0:
+		return "there is no time left"
+	if not coming.has(person):
+		return "they haven't said they'll come in"
+	var agreed: Dictionary = coming[person]
+	coming.erase(person)
+	news = []
+	talks = {}
+	for by: String in setup["detectives"]:
+		talks[by] = person
+	station = true
+	phase = "talk"
+	_meet(person)
+	if agreed["how"] == "pressure":
+		people[person]["flags"]["threatened"] = true
+		people[person]["pressure"] = maxi(1, people[person]["pressure"])
+	_open_with(person)
+	court["voluntary"].append({"person": person, "block": block, "by": agreed["by"], "how": agreed["how"], "walked": false})
+	return ""
+
+
+## A yes doesn't last. Whoever wasn't seen by the end of the next half day goes home.
+func _go_home() -> void:
+	for person: String in coming.keys():
+		if in_custody(person) or people.get(person, {}).get("lawyer", false):
+			coming.erase(person)
+		elif block > int(coming[person]["block"]) + 1:
+			coming.erase(person)
+			news.append({"title": card(person)["title"], "text": "Came in, sat on the bench for an hour, and went home. You'd have to ask again.", "gives": []})
+
+
+## Somebody who came in on their own feet can leave the same way.
+func walked_out(person: String) -> bool:
+	return station and people[person]["patience"] <= 0 and not people[person]["lawyer"]
 
 
 ## A call fits between two trips. The time doesn't pass, but there's only room for a few.
@@ -868,6 +1010,9 @@ func _meet(person: String) -> void:
 		state["pressure"] = 0
 	else:
 		return
+	if leaned.has(person):
+		_lower(person, "law", leaned[person], 2)
+		leaned.erase(person)
 	if custody:
 		_lower(person, "law", rules["cost"]["custody_law"], 2)
 
@@ -1129,9 +1274,9 @@ func _match_reply(person: String, by: String, verb: String, id: String, whole: D
 	return answer
 
 
-## In custody, somebody who has nothing left to hide may say so. Somebody scared enough may say it when it isn't true.
+## In the interview room, somebody who has nothing left to hide may say so. Somebody scared enough may say it when it isn't true.
 func _breaking_point(person: String, verb: String, answer: Dictionary) -> Dictionary:
-	if not custody:
+	if not in_room():
 		return answer
 	var info: Dictionary = data["people"][person]
 	var state: Dictionary = people[person]
@@ -1188,9 +1333,13 @@ func _own_cue(person: String, before: Dictionary) -> String:
 		if falling.is_empty():
 			return ""
 		kind = falling[0]
+	if kind == "done" and station:
+		words = words.merged({"done": data["people"][person]["asked_in"]["walk"]}, true)
+		if not court["voluntary"].is_empty() and testing == "":
+			court["voluntary"].back()["walked"] = true
 	var options: Array = words[kind] if kind in ["lawyer", "done"] else words[kind][now[kind] - 1]
 	for i in options.size():
-		var name_ := "cue:%s:%d:%d" % [kind, now.get(kind, 0), i]
+		var name_ := "cue:%s:%d:%d" % ["walk" if kind == "done" and station else kind, now.get(kind, 0), i]
 		if not state["played"].has(name_):
 			state["played"][name_] = true
 			return "\"%s\"" % options[i]
@@ -1538,7 +1687,7 @@ func _subpoena(target: String, kind: String) -> String:
 	if asked.has(key):
 		return "you've subpoenaed those"
 	if subpoenas_left <= 0:
-		return "one subpoena is all the office will type this half day"
+		return "one subpoena is all the office will type this half shift"
 	subpoenas_left -= 1
 	asked[key] = true
 	var found: Dictionary = data.get("subpoenas", {}).get(target, {}).get(kind, {})
@@ -1606,12 +1755,12 @@ func _book_polygraph() -> String:
 	if booked > block:
 		return "the examiner is already booked"
 	if blocks_left() <= 1:
-		return "there's no half day left to bring them in"
+		return "there's no half shift left to bring them in"
 	if calls_left <= 0:
 		return "there's no time for another call"
 	calls_left -= 1
 	booked = block + 1
-	answer = {"title": "The examiner", "text": "\"I can be there next half day. Have them rested, and have them willing.\"", "gives": []}
+	answer = {"title": "The examiner", "text": "\"I can be there next half shift. Have them rested, and have them willing.\"", "gives": []}
 	return ""
 
 
@@ -1621,7 +1770,7 @@ func _polygraph(person: String) -> String:
 	if problem != "":
 		return problem
 	if booked != block:
-		return "call the examiner the half day before"
+		return "call the examiner the half shift before"
 	if person not in bringable() or not data.get("polygraph", {}).has(person):
 		return "they can't be tested"
 	if data["polygraph"][person].has("refuses"):
@@ -1631,6 +1780,7 @@ func _polygraph(person: String) -> String:
 	for by: String in setup["detectives"]:
 		talks[by] = person
 	custody = in_custody(person)
+	station = not custody
 	testing = person
 	booked = -1
 	phase = "talk"
@@ -1759,7 +1909,7 @@ func _hear_judge() -> void:
 
 ## Whether the detectives are out somewhere with the car.
 func on_trip() -> bool:
-	return phase in ["scene", "warrant"] or phase == "talk" and not phoning and not custody and testing == ""
+	return phase in ["scene", "warrant"] or phase == "talk" and not phoning and not in_room()
 
 
 func radio_problem() -> String:

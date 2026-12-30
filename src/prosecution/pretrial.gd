@@ -646,7 +646,7 @@ func _find_motions() -> void:
 	for talk: Dictionary in game.threatened():
 		var cards: Dictionary = talk["cards"]
 		motions.append({"id": "threat:%d" % talk["block"], "kind": "threat", "cards": cards, "place": "", "answered": false, "ruling": "", "said": "",
-			"text": rules["motions"]["threat"].format({"who": game.title_of(game.defendant), "by": game.title_of(talk["by"]), "what": _together(cards.keys().map(game.about))})})
+			"text": rules["motions"]["pressed" if talk["pressed"] else "threat"].format({"who": game.title_of(game.defendant), "by": game.title_of(talk["by"]), "what": _together(cards.keys().map(game.about))})})
 	for search: Dictionary in game.inv.court["searches"]:
 		var place: String = search["place"]
 		if game.data["place_of"][place] != game.defendant or search["finds"].is_empty() or motions.any(func(old: Dictionary) -> bool: return old["place"] == place):
@@ -757,7 +757,9 @@ func _rule(motion: Dictionary) -> String:
 	var worst := ""
 	for id: String in motion["cards"]:
 		var hard: bool = motion["cards"][id] == "hard"
-		var ruling := "threat_out" if hard and not motion["answered"] else "threat_in" if not hard and motion["answered"] else "threat_limited"
+		# Pressured in with no rights read, it stays out unless the State can say why it shouldn't.
+		var pressed: bool = motion["cards"][id] == "pressed"
+		var ruling := "threat_out" if (hard or pressed) and not motion["answered"] else "threat_in" if not hard and motion["answered"] else "threat_limited"
 		game.rule_on_statement(id, ruling)
 		if worst == "" or ruling == "threat_out" or ruling == "threat_limited" and worst == "threat_in":
 			worst = ruling

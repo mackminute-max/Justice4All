@@ -29,7 +29,7 @@
    {"moment": "open-5-2-lieutenants", "see": "Lieutenants Park, Brooks and Lozano wait in a conference room. Major Keough is coming in", "words": "Park has Robbery. Brooks has Homicide. Lozano has Narcotics."},
    {"moment": "open-5-3-detectives", "see": "Four detectives walk in with boxes. Price is the only one who isn't looking around", "cast": ["cruz", "price", "bell", "vega"]},
    {"moment": "open-5-4-park", "balloon": [8, 9, 230], "tip": [124, 117], "see": "Lieutenant Park at the front of the squad room, clipboard in hand, eyes on us", "says": "Listen up! We have our first case."},
-   {"moment": "open-5-5-sheet", "see": "A roll call sheet on a clipboard, close"}]}
+   {"moment": "open-5-5-sheet", "see": "A roll call sheet on a clipboard, close", "sheet": ["Starlite Rink", "Case 83-1208"]}]}
  ],
  "front_pages": {
   "opening": {"date": "Thursday, December 1, 1983", "headline": "State Attorney under fire", "below": "Cases collapse as election year nears", "by": "By Frances Dunne", "picture": "open-3-3-front-page", "see": "Walter Hale, one hand up against the cameras",
@@ -52,5 +52,5 @@
    "The coffee machine upstairs takes dimes. It doesn't give them back."
   ]
  },
- "report": {"lieutenant": "park", "name": "Lt. Ruth Park", "detectives": ["cruz", "price"], "says": "This came in overnight. It's yours. Cruz and Price, you're up."}
+ "report": {"lieutenant": "park", "name": "Lt. Ruth Park", "detectives": ["cruz", "price"], "says": "This came in overnight. Cruz and Price, you're up. You get until you go Signal 12, today."}
 }

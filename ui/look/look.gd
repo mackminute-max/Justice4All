@@ -272,9 +272,10 @@ static func line() -> ColorRect:
 # --- The paper signs every screen shares ---
 
 
-static func title_card(name_: String, unit: String, when: String, bar := TEAL) -> Control:
+## "counts" is a row of small counters along the bottom of the card, which makes it taller.
+static func title_card(name_: String, unit: String, when: String, bar := TEAL, counts: Control = null) -> Control:
 	var node := box(null, PAPER, 0)
-	place(node, 16, 14, 256, 116)
+	place(node, 16, 14, 256, 116 if counts == null else 148)
 	var inside := Control.new()
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	node.add_child(inside)
@@ -283,6 +284,10 @@ static func title_card(name_: String, unit: String, when: String, bar := TEAL) -
 	inside.add_child(place(strip, 16, 50, 224, 32))
 	inside.add_child(place(_exactly(unit.to_upper(), 24, 212, TITLE), 23, 50))
 	inside.add_child(place(_exactly(when.to_upper(), 15.5, 224, TYPED), 16, 89))
+	if counts != null:
+		var rule := line()
+		inside.add_child(place(rule, 16, 112, 224, 2))
+		inside.add_child(place(counts, 16, 118))
 	return node
 
 
@@ -538,12 +543,16 @@ static func balloon(text: String, width: float, tail := Vector2(-1, 0), points :
 	var point := Control.new()
 	point.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	point.draw.connect(func() -> void:
-		var tip := PackedVector2Array([Vector2(3, 14), Vector2(-18, 30), Vector2(3, 36)])
+		# The outline starts in the middle of the balloon's own line, and the paper reaches past it, so no line is left across the base.
+		var tip := PackedVector2Array([Vector2(1.5, 18), Vector2(-18, 30), Vector2(1.5, 38)])
+		var inward := Vector2(6, 0)
 		if tail.x > 0:
-			tip = PackedVector2Array([Vector2(width - 3, 14), Vector2(width + 18, 30), Vector2(width - 3, 36)])
+			tip = PackedVector2Array([Vector2(width - 1.5, 18), Vector2(width + 18, 30), Vector2(width - 1.5, 38)])
+			inward = Vector2(-6, 0)
 		elif tail.y > 0:
-			tip = PackedVector2Array([Vector2(40, tall + 25), Vector2(54, tall + 46), Vector2(62, tall + 25)])
-		point.draw_colored_polygon(tip, PAPER)
+			tip = PackedVector2Array([Vector2(40, tall + 26.5), Vector2(54, tall + 46), Vector2(62, tall + 26.5)])
+			inward = Vector2(0, -6)
+		point.draw_colored_polygon(PackedVector2Array([tip[0] + inward, tip[0], tip[1], tip[2], tip[2] + inward]), PAPER)
 		point.draw_polyline(tip, INK, 3, true))
 	inside.add_child(point)
 	return node

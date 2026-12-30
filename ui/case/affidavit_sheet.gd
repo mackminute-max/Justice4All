@@ -165,13 +165,13 @@ func _ask(place: String) -> void:
 		host.note("Not now", why.left(1).to_upper() + why.substr(1) + ".")
 		return
 	var here: bool = inv.phase == "warrant"
-	host.note("Ask to search %s?" % inv.data["places"][place]["name"], "%s reads it. %s" % [inv.rules["decisions"]["judge"], "If it's yes, you go in now. If it's no, the visit is over." if here else "The answer comes with the next half day, and asking takes none of your time. If it's no, you can't ask again until you have something new."],
+	host.note("Ask to search %s?" % inv.data["places"][place]["name"], "%s reads it. %s" % [inv.rules["decisions"]["judge"], "If it's yes, you go in now. If it's no, the visit is over." if here else "The answer comes with the next half shift, and asking takes none of your time. If it's no, you can't ask again until you have something new."],
 		[{"text": "Take it to the judge", "call": func() -> void:
 			if here:
 				host.send({"type": "submit", "place": place})
 			elif host.send({"type": "submit", "place": place}, true):
 				_build()
-				host.note("With the judge", "The answer comes with the next half day.")}])
+				host.note("With the judge", "The answer comes with the next half shift.")}])
 
 
 func _unhandled_input(event: InputEvent) -> void:
