@@ -1141,7 +1141,7 @@
     "blunts": [
      "debt"
     ],
-    "text": "\"Who isn't behind? Show me a man in games who isn't.\"",
+    "text": "\"Sure, I'm behind,\" he says. \"Everybody in games is behind. You buy the machine on time, and by the time you own it the kids want a different one. I'm telling you before he does.\"",
     "why": "The jury heard it from him first"
    },
    {
@@ -1152,7 +1152,7 @@
     "blunts": [
      "closet"
     ],
-    "text": "\"The closet? You know how it is, somebody says something.\" He looks for who it was. It doesn't help much.",
+    "text": "\"The closet, all right,\" he says. \"You go in ten places a day, and everybody's got a piece of it, and by supper you couldn't tell me who gave you what.\" He looks for who it was. It doesn't help much.",
     "why": "The jury heard it from him first"
    }
   ],
@@ -1202,7 +1202,7 @@
     "blunts": [
      "police:photo"
     ],
-    "text": "\"There were things we didn't collect. We decided what mattered, and we could have decided wrong.\"",
+    "text": "\"There were things in that room we photographed and didn't pick up,\" the detective says. \"You stand there, and you decide what matters, and you've got about an hour to do it in. We could have been wrong.\"",
     "why": "The jury heard it from your own detective"
    },
    {
@@ -1213,7 +1213,7 @@
     "blunts": [
      "easy"
     ],
-    "text": "\"There was a crib in that apartment. He'd bought it. I didn't enjoy that search.\"",
+    "text": "\"There was a baby's crib in there, and he'd bought it,\" the detective says. \"His sister stood and held the baby while we looked under the mattress. I didn't enjoy that search, and I'd do it again.\"",
     "why": "The jury heard it from your own detective"
    },
    {
@@ -2194,7 +2194,7 @@
       "s_nora_unsure",
       "s_nora_kneeling"
      ],
-     "repaired": "\"I was on the floor,\" she says. \"I've told you what I said. I haven't told you I was right.\""
+     "repaired": "\"I said six foot, and I've told you I said it,\" she says. \"I was on my knees with my nose about even with his belt. I'd sooner tell you I don't know than be sure and be wrong about somebody.\""
     },
     {
      "id": "face",
@@ -2211,7 +2211,7 @@
       "s_nora_kneeling",
       "s_nora_threat"
      ],
-     "repaired": "\"I heard him, though,\" she says. \"I heard him through that door as plain as I hear you.\""
+     "repaired": "\"No, I didn't see his face,\" she says. \"But I heard him. He stood on the other side of that closet door, and he said it to me quietly, the way you'd tell somebody the stove was on.\""
     },
     {
      "id": "unsure_m",
@@ -2232,7 +2232,7 @@
      "repair": [
       "s_nora_threat"
      ],
-     "repaired": "\"He told me he'd come back if I talked,\" she says. \"You try being exact.\""
+     "repaired": "\"He'd told me what would happen if I talked,\" she says. \"So every time one of you asked me a question, I had that going, too. You try being exact with that in your ear.\""
     },
     {
      "id": "glassdebt",
@@ -2253,7 +2253,7 @@
      "repair": [
       "s_nora_change"
      ],
-     "repaired": "\"And he saw where I keep my change,\" she says. She doesn't sound glad about it."
+     "repaired": "\"He paid for it, every dollar, and I gave him his change,\" she says. \"And he stood there and watched where I got it from.\" She doesn't sound glad about it."
     },
     {
      "id": "handle",
@@ -2274,7 +2274,7 @@
      "repair": [
       "s_nora_squeak"
      ],
-     "repaired": "\"I heard it shut that afternoon,\" she says. \"I went by the sound. I won't again.\""
+     "repaired": "\"I heard it shut that afternoon, and I went by the sound of it,\" she says. \"I've gone by the sound of that door since 1960. I get up and try it now. I try it twice.\""
     },
     {
      "id": "gunsure_m",
@@ -2310,7 +2310,7 @@
      "repair": [
       "s_nora_threat"
      ],
-     "repaired": "\"You say it like he did me a favor,\" she says."
+     "repaired": "\"You say it as if he did me a favor,\" she says. \"He put me in with the mops and shut the door, and I stood there and listened for him to be gone. I still do it.\""
     }
    ],
    "lab": [
@@ -2334,7 +2334,7 @@
       "w_mshoes",
       "s_manny_size"
      ],
-     "repaired": "\"It had brake fluid in it,\" she says. \"That narrows it more than the size does.\""
+     "repaired": "\"The size won't tell you much, I agree,\" she says. \"But there was brake fluid worked into that sole. Most people who come to skate haven't been standing in brake fluid.\""
     },
     {
      "id": "tapewhen_m",
@@ -2379,7 +2379,7 @@
       "s_artie_order",
       "w_mshoes"
      ],
-     "repaired": "\"His fingerprints are on it, and nobody else's,\" she says. \"I'd start there.\""
+     "repaired": "\"I can't tell you what he was thinking when he handled it,\" she says. \"I can tell you his prints are on it, and that I looked for anybody else's, and there weren't any.\""
     },
     {
      "id": "dodge_m",
@@ -2402,7 +2402,7 @@
       "w_bakery",
       "w_bakery2"
      ],
-     "repaired": "\"There's one with that dumpster's paint on it,\" she says."
+     "repaired": "\"There are a great many of them, yes,\" she says. \"I've looked at one that has that dumpster's paint on its bumper, and a hole where that piece of lamp belongs. I haven't been shown a second.\""
     }
    ],
    "detective": [
@@ -2435,7 +2435,7 @@
       "s_manny_notthere",
       "s_fine_late"
      ],
-     "repaired": "\"He'd had two days by then,\" the detective says. \"And he'd told us he was never there.\"",
+     "repaired": "\"No, sir, we didn't find one,\" the detective says. \"He'd had two days by then, and there's a canal at the end of that street. He'd also told us he was never there.\"",
      "if": {
       "lacks": [
        "w_mcash"
@@ -2456,7 +2456,7 @@
       "i_ticket",
       "s_artie_order"
      ],
-     "repaired": "\"None of the three left us his work ticket,\" the detective says."
+     "repaired": "\"We looked at all three of them,\" the detective says. \"We talked to them, and we checked what they told us. But none of the three left us his work ticket.\""
     },
     {
      "id": "nogun_found",
@@ -2480,7 +2480,7 @@
       "s_manny_admit",
       "s_nora_robbery"
      ],
-     "repaired": "\"He told us he'd had one,\" the detective says. \"She'd told us the same.\""
+     "repaired": "\"He told us he'd had one, and she'd told us the same,\" the detective says. \"That's two people who were in the room, counselor. There were only two.\""
     }
    ],
    "artie": [
@@ -2499,7 +2499,7 @@
      "repair": [
       "s_artie_advance"
      ],
-     "repaired": "\"This time it was six hundred,\" he says. \"I should have given it to him.\""
+     "repaired": "\"Sure, he always asks, and I always yell,\" he says. \"This time it was six hundred, and he didn't make a joke. I should have looked at his face. I was looking at a carburetor.\""
     },
     {
      "id": "artie_seen",
@@ -2522,7 +2522,7 @@
       "s_artie_backward",
       "s_artie_key"
      ],
-     "repaired": "\"Somebody took it out and put it in backward,\" he says. \"I didn't, and there's two keys.\""
+     "repaired": "\"Listen, I put them in nose first, all of them, I've told him a hundred times,\" he says. \"Somebody took that van out and put it in backwards. It wasn't me, and there's two keys.\""
     },
     {
      "id": "artie_lampq",
@@ -2546,7 +2546,7 @@
       "r_bakery",
       "s_artie_lamp"
      ],
-     "repaired": "\"I could say I didn't look,\" he says. \"I looked. It was fine.\""
+     "repaired": "\"I could tell you I didn't look,\" he says. \"I'd like to tell you that. I walked around it Wednesday with the ticket in my hand, and that lamp was fine.\""
     }
    ],
    "fine": [
@@ -2569,7 +2569,7 @@
      "repair": [
       "s_fine_late"
      ],
-     "repaired": "\"There are two doors up there,\" she says. \"One of them is me, and I was in bed.\""
+     "repaired": "\"It's an old house, and I know every stair,\" she says. \"There are two doors up there. One of them is mine, and I was in bed with my hair up. So who was on the stairs?\""
     },
     {
      "id": "fine_nice",
@@ -2586,7 +2586,7 @@
      "repair": [
       "s_fine_rent"
      ],
-     "repaired": "\"He owed me money,\" she says. \"A nice boy can owe you money.\""
+     "repaired": "\"He is a nice boy,\" she says. \"He carried my groceries. And he owed me two months, and I should live so long. A person can be both.\""
     },
     {
      "id": "fine_soup",
@@ -2622,7 +2622,7 @@
      "repair": [
       "s_raul_couch"
      ],
-     "repaired": "\"It's not on Wednesdays,\" he says. \"I looked in the TV Guide. I looked twice.\""
+     "repaired": "\"I wanted it to be Wednesday,\" he says. \"I got the TV Guide out, and I looked, and I had my wife look. It isn't on Wednesdays.\""
     },
     {
      "id": "raul_nice",
@@ -2639,7 +2639,7 @@
      "repair": [
       "s_raul_noloan"
      ],
-     "repaired": "\"I love him,\" he says. \"I don't know what he did. I know it was Tuesday.\""
+     "repaired": "\"I love him, man, he's my cousin,\" he says. \"You want me to say he's good? He's good. But we carried that couch on Tuesday. I can't make it Wednesday.\""
     }
    ],
    "tina": [
@@ -2662,7 +2662,7 @@
      "repair": [
       "i_ticket"
      ],
-     "repaired": "\"I saw him, and then I didn't,\" she says. \"I don't know where he went.\""
+     "repaired": "\"I mean, he was there, and then he wasn't,\" she says. \"He always stays for the last song, and he always says bye, and he didn't do either one. I thought maybe he was mad at me.\""
     },
     {
      "id": "tina_nice_m",
@@ -2679,7 +2679,7 @@
      "repair": [
       "s_nora_manny"
      ],
-     "repaired": "\"I wasn't there when he broke the glass,\" she says. \"I heard it was a mess.\""
+     "repaired": "\"He's always been nice to me,\" she says. \"I wasn't there when he broke the glass. I just had to sweep up the Milk Duds, like, a week later. They get everywhere.\""
     }
    ],
    "cabrera": [
@@ -2698,7 +2698,7 @@
      "repair": [
       "s_cabrera_two"
      ],
-     "repaired": "\"I'm telling you about my store,\" she says. \"I wasn't in the other place.\""
+     "repaired": "\"I'm not saying it was the same man,\" she says. \"I'm telling you about my store, because he asked me about my store. I wasn't in the other place. God forgive me, I was glad.\""
     }
    ],
    "whitaker": [
@@ -2718,7 +2718,7 @@
       "s_fine_rent",
       "s_artie_advance"
      ],
-     "repaired": "\"He was in more often that fall,\" he says. \"I'll say that. I'm not saying anything by it.\""
+     "repaired": "\"He was in more often that fall,\" he says. \"You could set the watch by him. I'm not saying anything by it, pal. I've got a hook, and the hook was busy, that's all.\""
     }
    ],
    "moss": [
@@ -2733,7 +2733,7 @@
      "repair": [
       "w_mshoes"
      ],
-     "repaired": "\"Of those, I don't know how many have brake fluid on them,\" he says. \"I'd think it's fewer.\"",
+     "repaired": "\"I sell a great many eights,\" he says. \"I don't believe I've had one come back to me with brake fluid in the sole. It eats the stitching. I would have remembered.\"",
      "admits": [
       "x_eight"
      ]
@@ -2851,7 +2851,7 @@
       ]
      },
      "repair": [],
-     "repaired": "\"He'd had days to clean up,\" the detective says. \"Somebody had.\""
+     "repaired": "\"No, sir, and we looked,\" the detective says. \"But he'd had days before we ever got to that door. The floor of that shop had been swept, and I don't think it got swept often.\""
     },
     {
      "id": "other_man",
@@ -2874,7 +2874,7 @@
       "s_denny_size",
       "s_denny_van"
      ],
-     "repaired": "\"He told us where he was, and why he hadn't said so,\" the detective says. \"We went and looked. It checked out.\""
+     "repaired": "\"Then he told us where he'd been, and why he hadn't wanted to say,\" the detective says. \"So we went and looked, and there were the blankets, and his toothbrush in a cup. That part of it was true.\""
     }
    ],
    "tina": [
@@ -2899,7 +2899,7 @@
       "i_shoe",
       "s_skip_size"
      ],
-     "repaired": "\"He left,\" she says. \"I could hear him singing all the way down the alley.\""
+     "repaired": "\"But he left,\" she says. \"He went off down the alley, and he was singing, and I could hear him the whole way, because he does the horns too. You can't sneak anyplace doing the horns.\""
     },
     {
      "id": "birdcage",
@@ -2922,7 +2922,7 @@
       "r_bus",
       "s_tina_latch"
      ],
-     "repaired": "\"I'm not supposed to be seeing him,\" she says. \"That's what I was hiding. That's the whole thing.\""
+     "repaired": "\"I was scared I'd lose my job,\" she says. \"I'm not supposed to be seeing him, and Mrs. Pell would've had a cow. So I said the bus. That's all it was, it was a boy. It wasn't a robbery.\""
     },
     {
      "id": "tina_nice",
@@ -2958,7 +2958,7 @@
      "repair": [
       "s_tina_met"
      ],
-     "repaired": "\"There's an order says I can't be there,\" he says. \"So what am I going to tell a cop? Ask Tina where I was.\""
+     "repaired": "\"There's a letter, with a judge on it,\" he says. \"If I'm on that lot, I'm in jail. So a cop says, when were you last there, and out comes October. I heard myself say it. I even did it in a nice voice.\""
     },
     {
      "id": "skip_debt",
@@ -2973,7 +2973,7 @@
      "repair": [
       "s_skip_size"
      ],
-     "repaired": "\"I wanted a check,\" he says. \"I wanted her to write it.\""
+     "repaired": "\"I worked four Fridays for that,\" he says. \"I didn't want it out of a drawer. I wanted a check with my name on it, so I could show it to my cousin.\""
     }
    ],
    "moss": [
@@ -3058,7 +3058,7 @@
      "repair": [
       "i_tires"
      ],
-     "repaired": "\"At least six vehicles had been through that lot,\" she says. \"I can't put a date on the plastic.\""
+     "repaired": "\"I can't put a date on plastic,\" she says. \"I had tracks from six vehicles at least in that lot, and any one of them might have left it. It isn't milk. It doesn't turn.\""
     }
    ],
    "moss": [
@@ -3104,7 +3104,7 @@
       "s_dutton_lodge",
       "s_dutton_alone"
      ],
-     "repaired": "\"I wasn't there,\" he says. \"I told them that.\""
+     "repaired": "\"Machines I've got, a bank I've got, who hasn't?\" he says. \"But I wasn't there. You're going to lock up everybody who's behind, you'll need a bigger building.\""
     },
     {
      "id": "closet",
@@ -3123,7 +3123,7 @@
       ]
      },
      "repair": [],
-     "repaired": "\"It was Denny,\" he says. \"It had to be.\" The defense writes it down."
+     "repaired": "\"It must have been the kid,\" he says. \"Who else would have told me? He was there, wasn't he?\" The defense writes it down."
     },
     {
      "id": "mind",
@@ -3190,7 +3190,7 @@
      "repair": [
       "s_dutton_lodge"
      ],
-     "repaired": "\"We asked him where he was,\" the detective says, \"and he gave us an answer.\""
+     "repaired": "\"We asked him where he was that night, and he told us,\" the detective says. \"We asked him about the bank, too. Owing money isn't evidence, counselor. Half the squad would be in jail.\""
     },
     {
      "id": "shoeknown",
@@ -3234,7 +3234,7 @@
      "repair": [
       "s_skip_tape"
      ],
-     "repaired": "\"It tells you who put a thumb there,\" she says. \"It doesn't tell you who used the door.\""
+     "repaired": "\"It's a good print, and I'd stand behind it,\" she says. \"But if I put my hand on a doorknob in the morning, you can't blame me for everybody who comes in after lunch.\""
     },
     {
      "id": "shoe_s",
@@ -3314,7 +3314,7 @@
      "repair": [
       "s_dutton_alone"
      ],
-     "repaired": "\"I was no place near there,\" he says. \"I'll say it as many times as you want.\""
+     "repaired": "\"So I owe a bank,\" he says. \"I've owed people my whole life, and I've known Nora Pell for eleven years of it. I was no place near there that night. You can ask me till supper.\""
     }
    ],
    "detective": [
@@ -3350,7 +3350,7 @@
       "s_skip_met",
       "s_skip_inside"
      ],
-     "repaired": "\"He'd told us he hadn't been there since October,\" the detective says. \"By the time we knew better, he'd had days.\""
+     "repaired": "\"No, we didn't,\" the detective says. \"But he'd told us October, and we lost time believing it. By the time we knew he'd been at that door, he'd had days to put things wherever he liked.\""
     },
     {
      "id": "other_man",
