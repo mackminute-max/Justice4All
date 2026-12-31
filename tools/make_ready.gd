@@ -5,6 +5,7 @@ extends SceneTree
 
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Player := preload("res://tools/investigation_player.gd")
+const CaseHost := preload("res://ui/case/host.gd")
 const PATH := "res://data/prosecution/starlite_ready.json"
 ## Who is charged, how it was played, and which telling of the case it was. "needs" is something that has to be true of the file.
 const WANTED := [
@@ -18,6 +19,7 @@ const WANTED := [
 	{"who": "skip", "style": "mark_all", "needs": "search", "version": "b"},
 	{"who": "dutton", "style": "mark_all", "needs": "", "version": "b"},
 	{"who": "denny", "style": "mark_nothing", "needs": "", "version": "b"},
+	{"who": "manny", "style": "mark_all", "needs": "", "version": "m"},
 ]
 const KEPT := ["phase", "block", "case_file", "places", "inventoried", "looked", "marked", "released", "site", "finished", "cleaned", "consents", "press", "lab", "reports", "results", "lifts",
 	"cards", "matches", "requests", "requested", "requests_left", "favors", "people", "stances", "boards", "warned", "submitted", "court", "ending", "arrest", "until", "warrants", "refusals", "first_words", "told", "replaced"]
@@ -26,6 +28,8 @@ const KEPT := ["phase", "block", "case_file", "places", "inventoried", "looked",
 func _initialize() -> void:
 	var files := []
 	for want: Dictionary in WANTED:
+		if want.get("version", "") not in CaseHost.VERSIONS:
+			continue
 		var found := {}
 		for seed_ in 60:
 			var player := Player.new(Investigation.new({"case": "starlite", "detectives": want.get("squad", ["cruz", "price"]), "seed": seed_, "version": want.get("version", "")}), want["style"])
@@ -36,7 +40,7 @@ func _initialize() -> void:
 				for key: String in KEPT:
 					found["filed"][key] = game.get(key)
 				break
-		print("%s, %s%s: %s" % [want["who"], want["style"], ", b" if want.has("version") else "", "nothing fits" if found.is_empty() else "seed %d, %d in the file, %s" % [found["setup"]["seed"], found["filed"]["case_file"].size(), found["filed"]["arrest"]["strength"]]])
+		print("%s, %s%s: %s" % [want["who"], want["style"], ", %s" % want["version"] if want.has("version") else "", "nothing fits" if found.is_empty() else "seed %d, %d in the file, %s" % [found["setup"]["seed"], found["filed"]["case_file"].size(), found["filed"]["arrest"]["strength"]]])
 		if found.is_empty():
 			quit(1)
 			return

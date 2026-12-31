@@ -8,8 +8,12 @@ const Pages := preload("res://ui/court/pages.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 const Squad := preload("res://src/investigation/squad.gd")
 
-## People whose interviews have been rewritten. The rest join as they're done.
-const WRITTEN := ["nora", "denny", "dutton", "skip", "tina", "marek", "hutchins", "pruitt", "walt", "carol", "hendry", "whitaker", "tolliver", "moss", "ronnie", "cabrera", "marcy", "driver"]
+const INTERVIEWS := "res://data/investigation/interviews"
+## The least share of somebody's exchanges in which they ask something back, going by "Asks back" in docs/voices.md.
+## Some people never do. Anybody not listed here is held to the usual share.
+const ASKS_BACK := {"dutton": 0.3, "nora": 0.2, "hendry": 0.15, "skip": 0.1, "walt": 0.1, "pruitt": 0.1, "carol": 0.1, "whitaker": 0.1,
+	"tina": 0.05, "manny": 0.05, "hutchins": 0.05, "artie": 0.0, "denny": 0.0, "marek": 0.0, "tolliver": 0.0, "moss": 0.0}
+const USUAL_SHARE := 0.1
 const LATER := "(?i)\\b(APB|cell ?phones?|voicemail|email|internet|DNA|reach out|closure|no worries|my bad|24/7|process this|toxic|awesome|whatever you say|I'm just saying|I feel like|wait, what|touch base|multitask\\w*|skill set|proactive|Miami Herald|All points)\\b"
 
 
@@ -24,7 +28,7 @@ func test_dialogue_belongs_to_its_year() -> void:
 ## Everything anybody says out loud in an interview, one speaker against all the others.
 func test_dialogue_nobody_says_it_twice() -> void:
 	var said := {}
-	for person: String in WRITTEN:
+	for person: String in _written():
 		for line: Array in _spoken(Catalog.load_json("res://data/investigation/interviews/%s.json" % person)):
 			var who := person if line[0] == "a" else "detective"
 			# A detective asks more than one person the same plain question.
@@ -35,13 +39,19 @@ func test_dialogue_nobody_says_it_twice() -> void:
 			said[key] = person + ":" + who
 
 
-## About one conversation in three has somebody asking something back.
+## Talk goes both ways. How much somebody asks back is their own, and all together there's plenty of it.
 func test_dialogue_goes_both_ways() -> void:
-	for person: String in WRITTEN:
-		var talks := _exchanges(Catalog.load_json("res://data/investigation/interviews/%s.json" % person))
+	var all := 0
+	var asked := 0
+	for person: String in _written():
+		var talks := _exchanges(Catalog.load_json("%s/%s.json" % [INTERVIEWS, person]))
 		var back: int = talks.filter(func(one: Dictionary) -> bool: return one["lines"].any(func(line: Array) -> bool: return line[0] == "a" and "?" in line[1])).size()
-		ok(back * 3 >= talks.size() * 0.9, "%s asks back %d times in %d" % [person, back, talks.size()])
-		ok(talks.any(func(one: Dictionary) -> bool: return one.has("replies")), "%s waits for an answer somewhere" % person)
+		var share: float = ASKS_BACK.get(person, USUAL_SHARE)
+		ok(back >= floori(share * talks.size()), "%s asks back %d times in %d" % [person, back, talks.size()])
+		ok(share == 0.0 or talks.any(func(one: Dictionary) -> bool: return one.has("replies")), "%s waits for an answer somewhere" % person)
+		all += talks.size()
+		asked += back
+	ok(asked * 6 >= all, "somebody asks back %d times in %d" % [asked, all])
 
 
 func test_dialogue_squad_scenes_are_complete() -> void:
@@ -91,7 +101,7 @@ func test_dialogue_squad_scenes_follow_the_case() -> void:
 ## A witness tells the jury what they told the detectives, in other words.
 func test_dialogue_nobody_repeats_their_interview_in_court() -> void:
 	var heard := {}
-	for person: String in WRITTEN:
+	for person: String in _written():
 		for line: Array in _spoken(Catalog.load_json("res://data/investigation/interviews/%s.json" % person)):
 			if line[0] == "a":
 				heard[line[1].to_lower()] = person
@@ -169,10 +179,14 @@ func _say(game: Investigation, by: String, verb: String, id: String) -> String:
 
 func _files() -> Array:
 	var out := ["res://data/prosecution/starlite.json", "res://data/prosecution/starlite_b.json", "res://data/prosecution/rules.json", "res://data/investigation/starlite.json", "res://data/investigation/starlite_b.json", "res://data/investigation/starlite_m.json", "res://data/investigation/rules.json", Squad.PATH]
-	for file: String in DirAccess.get_files_at("res://data/investigation/interviews"):
-		if file.get_basename() in WRITTEN:
-			out.append("res://data/investigation/interviews/" + file)
+	for person: String in _written():
+		out.append("%s/%s.json" % [INTERVIEWS, person])
 	return out
+
+
+## Everybody with an interview.
+func _written() -> Array:
+	return Array(DirAccess.get_files_at(INTERVIEWS)).filter(func(file: String) -> bool: return file.ends_with(".json")).map(func(file: String) -> String: return file.get_basename())
 
 
 func _strings(from: Variant) -> Array:

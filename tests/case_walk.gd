@@ -3,6 +3,7 @@ extends SceneTree
 ## The reopened case has to be the same case. An arrest goes on into court.
 ## godot --headless --path . --script res://tests/case_walk.gd -- 40 1   (seconds, seed)
 
+const CaseHost := preload("res://ui/case/host.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Look := preload("res://ui/look/look.gd")
 const Player := preload("res://tools/investigation_player.gd")
@@ -34,7 +35,7 @@ func _run() -> void:
 	var seen := {}
 	var presses := 0
 	while Time.get_ticks_msec() < until:
-		_main.start_case(["", "b"][_dice.below(2)])
+		_main.start_case(CaseHost.VERSIONS[_dice.below(CaseHost.VERSIONS.size())])
 		Look.text_scale = Look.SIZES[_dice.below(3)]
 		if _dice.below(3) > 0:
 			_ahead()

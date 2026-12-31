@@ -200,7 +200,7 @@ static func picture(trial: Trial, id: String) -> Dictionary:
 
 
 static func _photograph(trial: Trial, id: String) -> Dictionary:
-	var own := RoomView.own_photo(id, trial.inv.setup.get("version", "") == "b")
+	var own := RoomView.own_photo(id, trial.inv.setup.get("version", ""))
 	if own != null:
 		return {"image": own}
 	var info: Dictionary = trial.inv.data["items"].get(id, {})
