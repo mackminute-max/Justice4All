@@ -167,6 +167,11 @@ func start_case(telling := "any") -> void:
 	case.start()
 
 
+## Only Nora's interview, in the telling with Manny in it. The rest of that telling isn't written.
+func try_nora(by: String) -> void:
+	_case().try_interview("nora", by, "m", ["manny", "artie", "i_ticket", "s_denny_heard"])
+
+
 func resume_case() -> void:
 	if not _case().resume():
 		show_title()

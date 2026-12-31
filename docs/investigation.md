@@ -107,6 +107,16 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 - The detectives' shared lines are in `rules.json` under `lines`, and take turns so the same words don't come back. A person's own invitation is in their `asked_in.by`.
 - The rights warning is spoken: `warning` in `rules.json`, and the person's `rights`.
 
+### How people talk
+
+Nora is written this way. The others still have the shorter lines.
+
+- "What happened?" gets a story of 60 to 120 words over two to four balloons, with the detective nudging in between. "What time?" gets a plain answer.
+- Sentences are joined with "and", "so", "because" and "but". A story has one small detail in it that nobody needs.
+- An answer ends on the thought, not on a joke. A short answer means something.
+- A longer answer never gives away what another question is for.
+- `starlite_m.json` is the start of the telling with Manny Delgado: only Nora is in it, and a new game never picks it. Test tools has a button for her with each detective. `known` in a setup adds cards to the file at the start.
+
 ### The squad
 
 - `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Bell, Vega and Sgt. Varney ask; Cruz and Price answer them, never each other. The case doesn't change. They're only written for Cruz and Price.

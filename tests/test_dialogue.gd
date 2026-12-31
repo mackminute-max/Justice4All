@@ -125,8 +125,50 @@ func test_dialogue_what_detectives_said_comes_back_in_court() -> void:
 			ok(not ask.has("mark"), "a promise isn't held against the case")
 
 
+## Nora in the telling with Manny: her doubt and what the robber said come out of any detective, but not once she's been threatened.
+func test_dialogue_nora_and_manny() -> void:
+	for by: String in ["cruz", "price"]:
+		for choice in 2:
+			var game := _with_nora(by)
+			for asked: Array in [["ask", "t_robbery"], ["ask", "t_robber"], ["pin", "t_robber"]]:
+				equal(_say(game, by, asked[0], asked[1]), "", "%s can %s about %s" % [by, asked[0], asked[1]])
+			ok("s_nora_unsure" in game.case_file and "s_nora_tall" not in game.standing("nora"), "she isn't sure any more")
+			equal(game.dispatch({"type": "talk", "by": by, "verb": "ask", "card": "s_nora_unsure", "statement": ""}), "", "there's more to ask")
+			ok("s_nora_threat" not in game.case_file, "she wants an answer first")
+			equal(game.dispatch({"type": "reply", "person": "nora", "choice": choice}), "", "she gets one")
+			ok("s_nora_threat" in game.case_file, "then she says it")
+			equal(_say(game, by, "ask", "i_ticket"), "", "the ticket means something to her")
+			equal(_say(game, by, "ask", "manny"), "", "so does Manny")
+			equal(_say(game, by, "pin", "s_nora_manny"), "", "and what he paid for")
+			ok("s_nora_change" in game.case_file, "he saw the drawer")
+		var short := _with_nora(by)
+		equal(_say(short, by, "ask", "s_denny_heard"), "", "Denny heard it too")
+		ok("s_nora_threat" in short.case_file, "what Denny heard is another way to it")
+		var hard := _with_nora(by)
+		_say(hard, by, "pin", "t_robber")
+		_say(hard, by, "intimidate", "t_robber")
+		_say(hard, by, "ask", "s_nora_unsure")
+		_say(hard, by, "ask", "s_denny_heard")
+		ok("s_nora_threat" not in hard.case_file, "a threat keeps her quiet about the other one")
+
+
+func _with_nora(by: String) -> Investigation:
+	var game := Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": 1, "version": "m", "known": ["manny", "artie", "i_ticket", "s_denny_heard"]})
+	game.dispatch({"type": "roles", "roles": {"cruz": "canvass" if by == "cruz" else "search", "price": "canvass" if by == "price" else "search"}})
+	game.dispatch({"type": "approach", "detective": by, "person": "nora"})
+	return game
+
+
+## Says it, and gives the first answer if she waits for one.
+func _say(game: Investigation, by: String, verb: String, id: String) -> String:
+	var error := game.dispatch({"type": "talk", "by": by, "verb": verb, "card": id, "statement": ""})
+	while error == "" and not game.waiting("nora").is_empty():
+		game.dispatch({"type": "reply", "person": "nora", "choice": 0})
+	return error
+
+
 func _files() -> Array:
-	var out := ["res://data/prosecution/starlite.json", "res://data/prosecution/starlite_b.json", "res://data/prosecution/rules.json", "res://data/investigation/starlite.json", "res://data/investigation/starlite_b.json", "res://data/investigation/rules.json", Squad.PATH]
+	var out := ["res://data/prosecution/starlite.json", "res://data/prosecution/starlite_b.json", "res://data/prosecution/rules.json", "res://data/investigation/starlite.json", "res://data/investigation/starlite_b.json", "res://data/investigation/starlite_m.json", "res://data/investigation/rules.json", Squad.PATH]
 	for file: String in DirAccess.get_files_at("res://data/investigation/interviews"):
 		if file.get_basename() in WRITTEN:
 			out.append("res://data/investigation/interviews/" + file)

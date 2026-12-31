@@ -100,6 +100,10 @@ func _init(run_setup: Dictionary) -> void:
 	requests_left = rules["records_per_shift"]
 	subpoenas_left = rules["subpoenas_per_block"]
 	case_file.assign(data["start"])
+	# For testing one interview by itself: what the detectives already have to ask about.
+	for id: String in setup.get("known", []):
+		if id not in case_file:
+			case_file.append(id)
 	for id: String in data["places"]:
 		if data["places"][id].get("known", false):
 			places.append(id)

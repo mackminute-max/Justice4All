@@ -89,6 +89,22 @@ func send_out(detectives: Array) -> void:
 	refresh()
 
 
+## For testing one interview by itself: straight to somebody at the scene, with something to ask about already in the file.
+func try_interview(person: String, by: String, version: String, known: Array) -> void:
+	inv = Investigation.new({"case": CASE, "detectives": ["cruz", "price"], "seed": 1, "version": version, "known": known})
+	data = inv.data
+	view = _fresh()
+	view["who"] = by
+	# What was added is new to the player, so it's at the top of the list.
+	for id: String in data["start"]:
+		view["read"][id] = true
+	_queue = []
+	inv.dispatch({"type": "roles", "roles": {"cruz": "canvass" if by == "cruz" else "search", "price": "canvass" if by == "price" else "search"}})
+	inv.dispatch({"type": "approach", "detective": by, "person": person})
+	save()
+	refresh()
+
+
 func resume() -> bool:
 	var found: Variant = saves.read(func(saved: Variant) -> Variant:
 		if saved is not Dictionary or not saved.has("commands") or not saved.has("setup"):

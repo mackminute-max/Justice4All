@@ -457,7 +457,7 @@
       ["q", "Lanier says the guy put you in with the mops. How's he know that?", "price"],
       ["a", "Mops?"],
       ["n", "She puts the cigarette down, still not lit."],
-      ["a", "I haven't said two words to that boy since October. Who told him mops?"]
+      ["a", "I haven't said two words to that boy since October. And I never told anybody about any mops but you. I didn't care to have it get around. Who told him mops?"]
     ]}],
     "s_nora_notskip": [{"gives": [], "verb": "pin", "lines": [
       ["q", "Could he have heard it from Tina?", "cruz"],
@@ -470,7 +470,7 @@
       ["a", "Four hundred."],
       ["q", "That's what he said you owed him.", "cruz"],
       ["q", "To the dollar.", "price"],
-      ["a", "I'd have written him the check. If he'd come in the front. Why didn't he come in the front?"]
+      ["a", "I'd have written him the check. If he'd come in the front door and asked me, I'd have been mad for an hour, and then I'd have written it. Why didn't he come in the front?"]
     ]}],
     "w_bag": null
    }
