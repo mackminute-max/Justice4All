@@ -14,70 +14,64 @@
   "lawyer": []
  },
  "exchanges": {
-  "skip": [{"gives": [], "lines": [
-    ["q", "How's Skip as a tenant?", "cruz"],
-    ["q", "Lanier lives out back of you. How's that?", "price"],
-    ["a", "He's four months behind and he sings. What'd he do?"]
-  ]}],
-  "t_night": [{"gives": ["s_ronnie_truck"], "lines": [
-    ["q", "Did you see your truck on Wednesday night?", "cruz"],
-    ["q", "Where was your truck Wednesday night?", "price"],
-    ["a", "In the yard. I got in from work at ten past eleven, and I parked behind it. It couldn't have gone anyplace."],
-    ["q", "Was Skip home?", "cruz"],
-    ["q", "And him?", "price"],
-    ["a", "He came up the walk about twenty past. I heard him on the garage phone after that, doing his voice."]
-  ]}, {"gives": [], "verb": "pin", "lines": [
-    ["q", "Is there a way to be sure of the time?", "cruz"],
-    ["q", "You sure what time?", "price"],
-    ["a", "I punch a clock, man. Ten-forty I'm out, and it's half an hour. Six years. You want to call my foreman?"]
-  ]}],
-  "t_truck": [{"gives": [], "lines": [
-    ["q", "Tell me about the truck.", "cruz"],
-    ["q", "What shape's that truck in?", "price"],
-    ["a", "'76 Ford. It runs. If you find a dent he put in it, he still owes me for the last one."]
-  ]}, {"gives": [], "verb": "pin", "lines": [
-    ["q", "Does he borrow it a lot?", "cruz"],
-    ["q", "He take it without asking?", "price"],
-    ["a", "He asks. He asks when he's already got the keys."]
-  ]}],
-  "t_look": [{"gives": ["garage"], "consent": "garage", "lines": [
-    ["q", "Would it be all right if we looked at the garage?", "cruz"],
-    ["q", "Mind if we take a look in that garage?", "price"],
-    ["a", "It's my garage. Go ahead. He pays me rent for it, though. Well. He's supposed to. Do I have to ask him?"]
-  ]}],
-  "t_robbery": [{"gives": [], "lines": [
-    ["q", "Did he say anything about the robbery?", "cruz"],
-    ["q", "He talk about the rink?", "price"],
-    ["a", "He came in the kitchen Thursday and asked was Nora hurt. My wife read him the whole piece out of the Courier. He made her read it twice."]
-  ]}],
-  "r_skip_record": [{"gives": [], "lines": [
-    ["q", "You know about his probation.", "cruz"],
-    ["q", "You know he's on probation.", "price"],
-    ["a", "I drive him there. First Tuesday. Is this going to be another one of those?"]
-  ], "replies": [
-    {"only": "cruz", "say": "I hope not.", "patience": 1, "lines": [
-      ["a", "Yeah. Me too. My aunt calls every night."]
-    ]},
-    {"only": "cruz", "say": "That depends on him.", "patience": -1, "lines": [
-      ["a", "It always depends on him. That's the damn trouble."]
-    ]},
-    {"only": "price", "say": "You tell me.", "patience": -1, "lines": [
-      ["a", "I'm asleep all day. I don't know what he does all day."]
-    ]},
-    {"only": "price", "say": "Not if he was home when you say.", "patience": 1, "lines": [
-      ["a", "He was. I'd say so if he wasn't. I would."]
-    ]}
-  ]}],
-  "s_skip_owed": [{"gives": [], "lines": [
-    ["q", "He says the rink owes him money.", "cruz"],
-    ["q", "He tell you about the four hundred?", "price"],
-    ["a", "Every day. He says that's my rent, when he gets it. I quit waiting."]
-  ]}],
-  "s_ronnie_truck": [{"gives": [], "verb": "pin", "lines": [
-    ["q", "Could anyone have moved it later?", "cruz"],
-    ["q", "Could he have moved it after?", "price"],
-    ["a", "Not without moving mine. And I'd hear that. It's a Pinto."]
-  ]}]
+  "skip": [{"gives": [], "lines": [["q", "How's Skip as a tenant?", "cruz"], ["q", "Lanier lives out back of you. How's that?", "price"], ["a", "Man, four months behind on the rent and I can hear him singing through the wall. What happened?"]]}],
+  "t_night": [
+   {
+    "gives": ["s_ronnie_truck"],
+    "lines": [
+     ["q", "Did you see your truck on Wednesday night?", "cruz"],
+     ["q", "Where was your truck Wednesday night?", "price"],
+     ["a", "In the yard. I got in from work at ten past eleven, and I parked behind it. It couldn't have gone anyplace."],
+     ["q", "Was Skip home?", "cruz"],
+     ["q", "And him?", "price"],
+     ["a", "He came up the walk about twenty past. I heard him on the garage phone after that, doing his voice."]
+    ]
+   },
+   {"gives": [], "verb": "pin", "lines": [["q", "Is there a way to be sure of the time?", "cruz"], ["q", "You sure what time?", "price"], ["a", "I punch a clock, man. Ten-forty I'm out, and it's half an hour. Six years. You want to call my foreman?"]]}
+  ],
+  "t_truck": [
+   {"gives": [], "lines": [["q", "Tell me about the truck.", "cruz"], ["q", "What shape's that truck in?", "price"], ["a", "'76 Ford. It runs. If you find a dent he put in it, he still owes me for the last one."]]},
+   {"gives": [], "verb": "pin", "lines": [["q", "Does he borrow it a lot?", "cruz"], ["q", "He take it without asking?", "price"], ["a", "He asks. He asks when he's already got the keys."]]}
+  ],
+  "t_look": [
+   {
+    "gives": ["garage"],
+    "consent": "garage",
+    "lines": [
+     ["q", "Would it be all right if we looked at the garage?", "cruz"],
+     ["q", "Mind if we take a look in that garage?", "price"],
+     ["a", "It's my garage. Go ahead. He pays me rent for it, though. Well. He's supposed to. Do I have to ask him?"]
+    ]
+   }
+  ],
+  "t_robbery": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "Did he say anything about the robbery?", "cruz"],
+     ["q", "He talk about the rink?", "price"],
+     ["a", "He came in the kitchen Thursday and asked was Nora hurt. My wife read him the whole piece out of the Courier. He made her read it twice."]
+    ]
+   }
+  ],
+  "r_skip_record": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "You know about his probation.", "cruz"],
+     ["q", "You know he's on probation.", "price"],
+     ["a", "I drive him there. First Tuesday. Is this going to be another one of those?"]
+    ],
+    "replies": [
+     {"only": "cruz", "say": "I hope not.", "patience": 1, "lines": [["a", "Yeah. Me too. My aunt calls every night."]]},
+     {"only": "cruz", "say": "That depends on him.", "patience": -1, "lines": [["a", "It always depends on him. That's the damn trouble."]]},
+     {"only": "price", "say": "You tell me.", "patience": -1, "lines": [["a", "I'm asleep all day. I don't know what he does all day."]]},
+     {"only": "price", "say": "Not if he was home when you say.", "patience": 1, "lines": [["a", "He was. I'd say so if he wasn't. I would."]]}
+    ]
+   }
+  ],
+  "s_skip_owed": [{"gives": [], "lines": [["q", "He says the rink owes him money.", "cruz"], ["q", "He tell you about the four hundred?", "price"], ["a", "Every day. He says that's my rent, when he gets it. I quit waiting."]]}],
+  "s_ronnie_truck": [{"gives": [], "verb": "pin", "lines": [["q", "Could anyone have moved it later?", "cruz"], ["q", "Could he have moved it after?", "price"], ["a", "Not without moving mine. And I'd hear that. It's a Pinto."]]}]
  },
  "breaks": {},
  "denials": {},
@@ -85,20 +79,8 @@
  "bluffs": {},
  "intimidate": {},
  "small": {
-  "fair": [{"gives": [], "lines": [
-    ["q", "Is he a good kid?", "cruz"],
-    ["q", "So. You two close?", "price"],
-    ["a", "He's a grown man. My aunt asked me to look out for him. How long do you do that?"]
-  ]}],
-  "weak": [{"gives": [], "lines": [
-    ["q", "I'm sorry to wake you.", "cruz"],
-    ["q", "So. They work you hard, over there?", "price"],
-    ["a", "It's nights. What do you think?"]
-  ]}],
-  "strong": [{"gives": [], "lines": [
-    ["q", "You've been good to him.", "cruz"],
-    ["q", "Not everybody'd take him in.", "price"],
-    ["a", "My wife says that. She doesn't say it nice."]
-  ]}]
+  "fair": [{"gives": [], "lines": [["q", "Is he a good kid?", "cruz"], ["q", "So. You two close?", "price"], ["a", "He's a grown man. My aunt asked me to look out for him. How long do you do that?"]]}],
+  "weak": [{"gives": [], "lines": [["q", "I'm sorry to wake you.", "cruz"], ["q", "So. They work you hard, over there?", "price"], ["a", "It's nights."]]}],
+  "strong": [{"gives": [], "lines": [["q", "You've been good to him.", "cruz"], ["q", "Not everybody'd take him in.", "price"], ["a", "My wife says that. She doesn't say it nice."]]}]
  }
 }

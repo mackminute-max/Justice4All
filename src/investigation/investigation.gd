@@ -224,6 +224,7 @@ func _apply(c: Dictionary) -> String:
 		"let_go": return _let_go()
 		"arrest": return _arrest(c["person"], c["how"])
 		"hand_over": return _hand_over()
+		"patrol": return _send_patrol()
 		"radio": return _radio(c["request"])
 		"press": return _press(c["answer"])
 		"finish_talks": return _finish_talks()
@@ -319,7 +320,10 @@ func area_info(area: String) -> Dictionary:
 
 ## What is really in a place. Somebody who was warned has had time to move things.
 func is_there(id: String) -> bool:
-	var only: String = data["items"][id].get("only", "")
+	var item: Dictionary = data["items"][id]
+	if block < item.get("since", 0) or block >= item.get("before", 999):
+		return false
+	var only: String = item.get("only", "")
 	return only == "" or (only == "warned") == (site_of(data["items"][id]["area"]) in cleaned)
 
 
@@ -394,6 +398,16 @@ func cleared(id: String, person: String) -> bool:
 func standing(person: String) -> Array:
 	return case_file.filter(func(id: String) -> bool:
 		return card(id).get("by", "") == person and not replaced.has(id) and id not in people.get(person, {}).get("broken", []))
+
+
+func interview_summary(person: String, by: String) -> String:
+	var info: Dictionary = data["people"][person]
+	var state: Dictionary = people[person]
+	if state["lawyer"]:
+		return info.get("counsel", {}).get(by, "They want a lawyer. Stop here.")
+	if state["patience"] <= 0:
+		return info.get("spent", {}).get(by, "We've worn them out.")
+	return info["opinions"][by]
 
 
 func is_silent(person: String) -> bool:
@@ -485,7 +499,7 @@ func line(by: String, verb: String, id: String, statement := "", to := "") -> St
 	match verb:
 		"ask", "pin":
 			if info["kind"] in ["topic", "person", "personal"]:
-				return info[verb]
+				return info.get("price_" + verb, info[verb]) if by == "price" else info[verb]
 			if info["kind"] == "statement":
 				return _shared(by, "back" if info["by"] == to else "other", fill)
 			return _shared(by, "show" if verb == "ask" or info["kind"] != "evidence" else "handled", fill)
@@ -1078,7 +1092,8 @@ func _meet(person: String) -> void:
 		state["block"] = block
 		state["visits"] += 1
 		state["last"] = ""
-		state["flags"].erase("threatened")
+		if person != "nora":
+			state["flags"].erase("threatened")
 		state["pressure"] = 0
 		state["pending"] = {}
 	else:
@@ -1248,6 +1263,8 @@ func _reply(person: String, choice: int) -> String:
 	_remember_words(person, by, "reply", person, picked["say"], gives)
 	if picked.has("tells") and not told.get(person, []).any(func(entry: Dictionary) -> bool: return entry["card"] == picked["tells"]):
 		told[person] = told.get(person, []) + [{"card": picked["tells"], "by": by, "block": block, "claimed": false}]
+	if picked.has("follow"):
+		court[picked["follow"]] = picked.get("record", "asked")
 	if picked.has("record"):
 		court["said"].append({"person": person, "by": by, "block": block, "kind": picked["record"], "said": picked["say"]})
 	var partner := ""
@@ -1301,6 +1318,8 @@ func _choose(found: Variant, person: String) -> Dictionary:
 
 
 func holds(when: Dictionary, person: String) -> bool:
+	if when.has("solid") and not is_solid(when["solid"]):
+		return false
 	if when.has("has") and not when["has"].any(func(id: String) -> bool: return id in case_file):
 		return false
 	if when.has("lacks") and when["lacks"].any(func(id: String) -> bool: return id in case_file):
@@ -1497,7 +1516,8 @@ func _ability(by: String) -> String:
 			var most: Dictionary = data["people"][person]
 			state["patience"] = mini(most["patience"] * 2, state["patience"] + int(rules["reassure"]["patience"]))
 			state["law"] = mini(most["law"] * 2, state["law"] + int(rules["reassure"]["law"]))
-			state["flags"].erase("threatened")
+			if person != "nora":
+				state["flags"].erase("threatened")
 			state["pressure"] = 0
 			state["last"] = "calmed"
 			words = {"said": rules["abilities"][kind]["line"], "text": "%s sits back a little." % card(person)["title"], "ids": []}
@@ -2058,6 +2078,21 @@ func radio_problem() -> String:
 
 
 ## One call to the District from the car on each trip. Whatever it asks for is done as if it had been asked at the desk.
+func needs_patrol() -> bool:
+	return court.has("car") and not court.has("patrol")
+
+
+func _send_patrol() -> String:
+	if not needs_patrol() or _desk_problem() != "" or calls_left <= 0:
+		return "no outstanding call for a car or no time left"
+	if not by_radio:
+		calls_left -= 1
+	court["patrol"] = block
+	answer = {"title": "Sgt. Varney", "varney": true, "text": "QSL. Unit twelve, Starlite on Bird at closing." if by_radio else "I'll put Tommy Sykes on it till Sunday and leave it on the Monday sheet. Tell her he waves at everybody, so don't let that alarm her.", "gives": []}
+	news.push_front(answer)
+	return ""
+
+
 func _radio(request: Dictionary) -> String:
 	var problem := radio_problem()
 	if problem != "":

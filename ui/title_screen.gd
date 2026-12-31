@@ -135,23 +135,25 @@ func _new_game(saved: bool) -> void:
 ## Ways into the parts of the game that are still being tested by themselves.
 func _tools() -> void:
 	note("Test tools", "Shortcuts for trying one part at a time.", [
-		{"text": "Nora, with Cruz", "call": _main.try_nora.bind("cruz")},
-		{"text": "Nora, with Price", "call": _main.try_nora.bind("price")},
 		{"text": "Starlite, no opening", "call": _main.start_case, "fill": Look.TEAL},
-		{"text": "Starlite, culprit 1", "call": _main.start_case.bind(""), "fill": Look.TEAL},
-		{"text": "Starlite, culprit 2", "call": _main.start_case.bind("b"), "fill": Look.TEAL},
+		{"text": "Starlite, culprit 1", "call": _main.start_case.bind("m"), "fill": Look.TEAL},
+		{"text": "Starlite, culprit 2", "call": _main.start_case.bind(""), "fill": Look.TEAL},
+		{"text": "Starlite, culprit 3", "call": _main.start_case.bind("b"), "fill": Look.TEAL},
 		{"text": "Trial test", "call": _files, "fill": Look.TEAL},
 		{"text": "Case generator", "call": _main.show_casegen, "fill": Look.TEAL}])
 
 
 ## The finished investigations to try the case from. Nothing here says if the arrest was right.
-func _files() -> void:
+func _files(offset := 0) -> void:
 	var page := Control.new()
 	page.add_child(Look.backdrop("res://art/rooms/district_day.png", "The squad room"))
 	page.add_child(Look.title_card("Trial test", "Choose a file", "Starlite, December 1983", Look.GOLD))
-	page.add_child(Look.place(Look.box(Look.wrapped("Six investigations of the same robbery, worked by different detectives. Each one found different things. You can try the same file again and argue it differently.", 15), Look.PAPER, 12), 300, 20, 700, 66))
+	page.add_child(Look.place(Look.box(Look.wrapped("Investigations of the same robbery, worked by different detectives. Each one found different things. You can try the same file again and argue it differently.", 15), Look.PAPER, 12), 300, 20, 700, 66))
 	var cases: Array = _host.ready_cases()
-	for i in cases.size():
+	if cases.size() > 6:
+		var next := offset + 6 if offset + 6 < cases.size() else 0
+		page.add_child(Look.place(Look.button("More files" if next > 0 else "First files", _files.bind(next), Look.TEAL, 19), 1008, 24, 132, 48))
+	for i in range(offset, mini(offset + 6, cases.size())):
 		var game = _host.Trial.Investigation.restore(cases[i])
 		var count := func(kind: String) -> int: return game.case_file.filter(func(id: String) -> bool: return game.card(id)["kind"] == kind).size()
 		var who: String = game.ending["arrested"]
@@ -159,8 +161,8 @@ func _files() -> void:
 			Look.wrapped("Detectives %s." % " and ".join(game.setup["detectives"].map(func(id: String) -> String: return str(game.detective(id)["name"]).get_slice(" ", 1))), 14),
 			Look.wrapped("%d statements, %d pieces of evidence, %d records." % [count.call("statement"), count.call("evidence"), count.call("record")], 14)], 6)
 		var card := Look.card(Look.row([Look.portrait(who, "calm", game.card(who)["title"], Vector2(120, 180)), side], 12), _main.start_court.bind(i), Look.PAPER, 14)
-		page.add_child(Look.place(card, 16 + (i % 3) * 418, 150 + (i / 3) * 262, 406, 246))
-		if i == 0:
+		page.add_child(Look.place(card, 16 + (i % 3) * 418, 150 + ((i - offset) / 3) * 262, 406, 246))
+		if i == offset:
 			Look.focus(card)
 	page.add_child(Look.place(Look.button("Back", menu, Look.PAPER, 24), 1150, 24, 110, 48))
 	show_screen(page)

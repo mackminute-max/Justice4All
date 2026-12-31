@@ -46,11 +46,16 @@ def starlite() -> list[str]:
     names = {f"people/{person}_{face}.png" for person in case["people"] for face in EXPRESSIONS}
     names |= {f"people/{person}_{face}.png" for person in stand for face in TESTIFY} | {f"people/{person}_calm.png" for person in lawyers}
     names |= {f"panels/{page['picture']}.png" for page in opening["front_pages"].values()}
-    names |= {"people/telephone_calm.png", "people/doe_calm.png"}
+    names |= {"people/telephone_calm.png", "people/doe_calm.png", "people/varney_calm.png"}
+    for version in ("b", "m"):
+        variant = json.loads((ROOT / f"data/investigation/starlite_{version}.json").read_text(encoding="utf-8"))
+        names |= {f"people/{person}_{face}.png" for person, data in variant["case"].get("people", {}).items() if data for face in EXPRESSIONS}
+    names |= {f"photos/{item}.png" for item in ("ticket", "dodge", "dodge-m", "repair-m", "r_photos", "r_photos-m", "roll", "bill", "keys", "order", "brake", "eights")}
     jurors = trial["jurors"]
     names |= {f"people/{one['id'] if isinstance(one, dict) else one}_{face}.png" for one in jurors for face in JUROR}
     # Panels name their pictures in the data, or in the screens for the pages every case shares. Screens name their own rooms.
     sources = [ROOT / "data/campaign/opening.json", ROOT / "data/investigation/starlite.json", ROOT / "data/prosecution/starlite.json", ROOT / "data/prosecution/rules.json"]
+    sources += [ROOT / f"data/{folder}/starlite_{version}.json" for folder in ("investigation", "prosecution") for version in ("b", "m")]
     for path in sources + [path for folder in ("case", "court", "look") for path in (ROOT / "ui" / folder).glob("*.gd")]:
         text = path.read_text(encoding="utf-8")
         for key, name in re.findall(r'"(room|mood|moment|figure|prop)": "([\w-]+)"', text):

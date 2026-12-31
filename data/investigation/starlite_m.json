@@ -1,6 +1,89 @@
 {
  "case": {
-  "later": {"s_nora_unsure": ["s_nora_tall"]},
+  "cards": {
+   "s_dutton_tina": {"kind": "statement", "by": "dutton", "title": "Tina told him", "text": "The girl told me. I called up Thursday about my cup."},
+   "s_dutton_hialeah": {"kind": "statement", "by": "dutton", "title": "He was in Hialeah", "text": "I was in Hialeah, selling a man two machines that belong to a bank."},
+   "s_tina_closet": {"text": "I told my mother about the closet, and I told Cal, because he called on Thursday."},
+   "r_hialeah": {"kind": "record", "title": "A bar in Hialeah", "text": "The owner remembers him. From ten until after midnight, two machines, one flight of stairs. He has a bill of sale, and he'd like it back."},
+   "s_dutton_admit": null,
+   "s_dutton_told": null,
+   "r_photos": {"text": "At 4:30 the birthday girl is holding the back door open. Bare latch and bare metal all the way around it."},
+   "s_manny_chair": {"kind": "statement", "by": "manny", "title": "The chair under the knob", "text": "She might have stayed there all night with the chair under that knob."},
+   "s_manny_lean": {"kind": "statement", "by": "manny", "title": "On the sticky side", "text": "I used to lean there. I cannot explain the glue."},
+   "s_manny_quiet": {"kind": "statement", "by": "manny", "title": "Wrong night", "text": "Please leave my cousin out of it. I got the night wrong."},
+   "s_manny_admit": {"kind": "statement", "by": "manny", "title": "Statement on tape", "text": "I taped the latch, borrowed the Dodge and took the money. I said I would come back. I threw the gun in the Tamiami Canal."},
+   "s_raul_day": {"text": "It was Tuesday. Wednesday I was home all night."},
+   "s_ida_due": {"text": "He paid the six hundred Thursday in tens and fives."},
+   "tip_lottie_manny": {"text": "Thursday he paid $230 on old tabs, in tens and fives."},
+   "s_manny_kicked": {"kind": "statement", "title": "Kicked into the wax", "text": "Somebody could have kicked it across the floor.", "by": "manny"}
+  },
+  "words": {
+   "r_hialeah": {"the": "the bar in Hialeah"},
+   "s_dutton_tina": {"the": "what Tina told Cal"},
+   "s_dutton_hialeah": {"the": "Hialeah"},
+   "s_manny_chair": {"the": "the chair under the knob"},
+   "s_manny_lean": {"the": "on the sticky side"},
+   "s_manny_quiet": {"the": "wrong night"},
+   "s_manny_admit": {"the": "statement on tape"},
+   "w_repair": {"the": "bakery van"},
+   "s_manny_kicked": {"the": "the kicked ticket"}
+  },
+  "records": {"s_dutton_hialeah": {"gives": ["r_hialeah"]}},
+  "polygraph": {"dutton": {"refuses": null, "text": "No deception about the robbery. Deception indicated on where he was on Wednesday night."}, "manny": {"text": "Reaction on the question about the drawer."}},
+  "lineup_refusals": {"dutton": null},
+  "later": {"s_dutton_hialeah": ["s_dutton_alone", "s_dutton_lodge"], "s_manny_kicked": ["s_manny_early"], "s_manny_quiet": ["s_manny_couch"], "s_manny_lean": ["s_manny_door"]},
+  "sites": {"shop": {"cleans": false, "art_variant": "b"}, "reyes": {"arrival": "A bell rings as you cross the air hose. The white Dodge stands in Bay 4."}},
+  "items": {
+   "w_bag": null,
+   "w_gloves": null,
+   "w_lamp": null,
+   "w_ash": null,
+   "w_partslip": null,
+   "w_gun": {"seen": "Toolbox", "title": "Revolver in a toolbox", "text": "Under the top tray, in a sock. It isn't loaded, and there's dust on it.", "tests": {"fibers": {"text": "Sock lint."}}, "only": null, "points_to": null},
+   "w_boots": {"title": "Work boots, size 9", "text": "By the shop's back door. New heels, and pinball grease in the seams.", "only": null, "tests": {"residue": {"text": "Machine grease. No wax."}, "cast": {"text": "Size 9. A new heel on an old sole."}}},
+   "w_van": {
+    "title": "Cracked lamp on the van",
+    "text": "A rear lamp has a crack in it, and tape over the crack. No paint on the bumper but its own.",
+    "only": null,
+    "tests": {"materials": {"text": "White General Motors enamel."}, "toolmarks": {"text": "Something light with wheels. A shopping cart would do it."}}
+   },
+   "w_drum": {"only": null},
+   "i_ticket": {
+    "area": "hall",
+    "box": [0.56, 0.86, 0.065, 0.064],
+    "floor": true,
+    "seen": "Slip of yellow paper",
+    "title": "Carbon of a work ticket",
+    "text": "Yellow, folded once. \"Reyes Auto & Tire. Wed. 12/7. Bay 4, white Dodge van, Palmetto Bakery. Front brakes. Due Sat. M.D.\"",
+    "tests": {"residue": {"text": "Floor wax on the underside. The floor was still wet when it landed.", "solid": true}, "handwriting": {"text": "One writer, in a hurry, pressing through from the top copy."}},
+    "lab": "Floor wax on the underside. The floor was still wet when it landed.",
+    "leads": ["artie"],
+    "bluff": "The lab put that ticket in wet wax after closing."
+   },
+   "i_tape": {"points_to": "manny", "tests": {"violet": {"prints": ["manny"]}, "materials": {"text": "Rubber adhesive on vinyl. Oil along the edge."}}},
+   "i_shoe": {
+    "lab": "Smooth sole, size 8. No heel pattern. A trace of brake fluid in the impression.",
+    "tests": {"cast": {"text": "Smooth sole, size 8. No heel pattern. A trace of brake fluid in the impression.", "solid": true}, "residue": {"text": "Brake fluid in the wax. We cannot date it."}}
+   },
+   "i_shards": {"lab": "Rear marker lens, Dodge Tradesman or Sportsman. Amber, with a rib through the screw hole.", "tests": {"materials": {"text": "Rear marker lens, Dodge Tradesman or Sportsman. Amber, with a rib through the screw hole.", "solid": true}}},
+   "i_paint": {
+    "lab": "White Chrysler truck enamel over gray primer. Green from the dumpster on the underside of the flake.",
+    "tests": {"materials": {"text": "White Chrysler truck enamel over gray primer. Green from the dumpster on the underside of the flake.", "solid": true}}
+   },
+   "w_cash": {"title": "Cash in the toolbox", "text": "Under the tray, $1,310 in a clean rag. Two paid slips, Fine $600 and Crews $230, both Thursday. No weapon.", "plain": true},
+   "w_dodge": {"text": "Broken amber rear lamp on the Dodge. Fresh green paint across the white corner.", "before": 4, "tests": {"materials": {"text": "Green industrial enamel over Chrysler white.", "solid": true}}},
+   "w_repair": {
+    "area": "service",
+    "box": [0.27, 0.68, 0.21, 0.12],
+    "seen": "Rear corner",
+    "title": "Bakery van",
+    "text": "New rear lamp. Saturday's $11 invoice, signed A. Reyes. Green paint still caught in the scrape.",
+    "tests": {"materials": {"text": "Green industrial enamel over Chrysler white."}},
+    "plain": true,
+    "since": 4
+   }
+  },
+  "tips": {"lottie": {"manny": {"text": "\"Thursday he wants the two shirts and to settle his tabs. Two hundred thirty, in tens and fives. I counted it twice, and he stood there and waited.\""}}},
   "conflicts": [
    ["s_denny_home", "i_sleep"],
    ["s_denny_home", "s_denny_stayed"],
@@ -11,8 +94,6 @@
    ["s_dutton_lodge", "r_lodge"],
    ["s_dutton_fine", "r_dutton_debt"],
    ["s_dutton_fine", "s_nora_out"],
-   ["s_dutton_gone", "i_tape"],
-   ["s_dutton_gone", "s_denny_van"],
    ["s_nora_tall", "s_nora_kneeling"],
    ["s_nora_door", "s_nora_untested"],
    ["s_nora_door", "i_tape"],
@@ -36,465 +117,458 @@
    ["s_dutton_deposit", "r_hall"],
    ["s_denny_front", "s_carol_call"],
    ["s_denny_home", "s_pruitt_tall"],
-   ["s_dutton_gone", "r_photos"],
    ["s_nora_closing", "s_denny_left"],
-   ["s_nora_tall", "s_nora_unsure"]
+   ["s_manny_away", "s_tina_soda"],
+   ["s_manny_home", "s_artie_turn"],
+   ["s_artie_only", "w_keys"],
+   ["s_artie_only", "s_manny_couch"],
+   ["s_nora_tall", "s_nora_unsure"],
+   ["s_manny_couch", "s_raul_day"],
+   ["s_manny_door", "i_tape"],
+   ["s_manny_early", "i_ticket"]
   ],
-  "cards": {
-   "manny": {
-    "kind": "person",
-    "title": "Manny Delgado",
-    "short": "Manny",
-    "text": "Does tires and brakes at Reyes Auto & Tire. He is twenty-one, and he skates at the Starlite.",
-    "ask": "What can you tell me about Manny Delgado?",
-    "pin": "When did you last see Manny Delgado?"
-   },
-   "artie": {
-    "kind": "person",
-    "title": "Artie Reyes",
-    "short": "Artie",
-    "text": "Owns Reyes Auto & Tire, a few blocks up Bird Road.",
-    "ask": "What can you tell me about Artie Reyes?",
-    "pin": "When did you last see Artie Reyes?"
-   },
-   "s_nora_unsure": {
-    "kind": "statement",
-    "by": "nora",
-    "title": "She isn't sure he was tall",
-    "text": "I was on my knees. I told everybody six foot, and I don't know that I ever really saw it."
-   },
-   "s_nora_threat": {
-    "kind": "statement",
-    "by": "nora",
-    "title": "He said he'd come back",
-    "text": "He said it through the closet door. \"You tell them about me and I'll come back. You're here every night.\""
-   },
-   "s_nora_manny": {
-    "kind": "statement",
-    "by": "nora",
-    "title": "Manny broke the candy case",
-    "text": "Manny Delgado went through my candy case in the spring. He paid for it, and I threw him out. I let him back in September."
-   },
-   "s_nora_change": {
-    "kind": "statement",
-    "by": "nora",
-    "title": "Manny saw the bottom drawer",
-    "text": "I made Manny's change out of the bottom drawer. He was sitting right there."
-   }
+  "pairs": [
+   {"cards": ["s_denny_stayed", "s_denny_home"], "rel": "contradicts_it", "for": "denny", "value": 2, "same": "there"},
+   {"cards": ["i_sleep", "s_denny_home"], "rel": "contradicts_it", "for": "denny", "value": 2, "same": "there"},
+   {"cards": ["r_denny_evict", "s_denny_address"], "rel": "contradicts_it", "for": "denny", "value": 2, "same": "r_denny_evict"},
+   {"cards": ["s_nora_kneeling", "s_nora_tall"], "rel": "contradicts_it", "for": "denny", "value": -1, "same": "s_nora_kneeling"},
+   {"cards": ["s_tina_met", "s_skip_october"], "rel": "contradicts_it", "for": "skip", "value": 2, "same": "lied"},
+   {"cards": ["i_note", "s_skip_october"], "rel": "contradicts_it", "for": "skip", "value": 2, "same": "lied"},
+   {"cards": ["i_bottle", "s_skip_october"], "rel": "contradicts_it", "for": "skip", "value": 2, "same": "lied"},
+   {"cards": ["s_pruitt_skip", "s_skip_october"], "rel": "contradicts_it", "for": "skip", "value": 1, "same": "lied"},
+   {"cards": ["r_station", "s_skip_station"], "rel": "corroborates", "for": "skip", "value": -2, "same": "alibi"},
+   {"cards": ["s_pruitt_tall", "s_denny_left"], "rel": "corroborates", "for": "denny", "value": 1, "same": "height"},
+   {"cards": ["s_carol_call", "s_denny_home"], "rel": "contradicts_it", "for": "denny", "value": 2, "same": "there"},
+   {"cards": ["s_pruitt_unsure", "s_pruitt_pick"], "rel": "contradicts_it", "for": "denny", "value": -1, "same": "pick"},
+   {"cards": ["s_manny_away", "s_tina_soda"], "rel": "contradicts_it", "value": 2, "for": "manny"},
+   {"cards": ["s_manny_home", "s_artie_turn"], "rel": "contradicts_it", "value": 2, "for": "manny"},
+   {"cards": ["r_lodge", "s_dutton_lodge"], "rel": "contradicts_it", "for": "dutton", "value": 3, "same": "alibi"},
+   {"cards": ["r_dutton_debt", "s_dutton_fine"], "rel": "contradicts_it", "for": "dutton", "value": 2, "same": "motive"},
+   {"cards": ["s_nora_notseen", "s_dutton_closet"], "rel": "contradicts_it", "for": "dutton", "value": 2, "same": "s_nora_notseen"},
+   {"cards": ["s_tolliver_week", "s_dutton_lodge"], "rel": "contradicts_it", "for": "dutton", "value": 3, "same": "alibi"},
+   {"cards": ["r_radio", "s_dutton_heard"], "rel": "contradicts_it", "for": "dutton", "value": 1, "same": "s_nora_notseen"},
+   {"cards": ["w_receipt", "s_dutton_deposit"], "rel": "contradicts_it", "for": "dutton", "value": 2, "same": "spending"},
+   {"cards": ["r_hall", "s_dutton_deposit"], "rel": "contradicts_it", "for": "dutton", "value": 2, "same": "spending"},
+   {"cards": ["s_pruitt_white", "s_denny_van"], "rel": "corroborates", "for": "dutton", "value": 1, "same": "seen_twice"},
+   {"cards": ["s_manny_couch", "s_raul_day"], "rel": "contradicts_it", "value": 2, "for": "manny"},
+   {"cards": ["s_manny_door", "i_tape"], "rel": "contradicts_it", "value": 2, "for": "manny"},
+   {"cards": ["s_manny_early", "i_ticket"], "rel": "contradicts_it", "value": 2, "for": "manny"}
+  ],
+  "support": {
+   "dutton": [
+    {"card": "i_fuse", "rel": ["scene"], "seen": 0, "lab": 1},
+    {"card": "s_denny_van", "rel": ["scene", "id", "tampered"], "seen": 2, "same": "sighting"},
+    {"card": "s_denny_calvan", "rel": ["means", "scene"], "seen": 1, "same": "vanowner"},
+    {"card": "r_dutton_van", "rel": ["means", "possession"], "seen": 1, "same": "vanowner"},
+    {"card": "s_dutton_van", "rel": ["means", "possession"], "seen": 1, "same": "vanowner"},
+    {"card": "s_nora_knew", "rel": ["knowledge", "means"], "seen": 2, "same": "drawer"},
+    {"card": "s_denny_drawer", "rel": ["knowledge", "means"], "seen": 1, "same": "drawer"},
+    {"card": "s_dutton_swap", "rel": ["knowledge", "means"], "seen": 2, "same": "drawer"},
+    {"card": "s_nora_straight", "rel": ["knowledge"], "seen": 1, "same": "drawer"},
+    {"card": "s_dutton_closet", "rel": ["knowledge", "confessed"], "seen": 2},
+    {"card": "s_nora_notseen", "rel": ["contradicts"], "seen": 2, "needs": ["s_dutton_closet"]},
+    {"card": "s_nora_out", "rel": ["motive"], "seen": 1, "same": "motive"},
+    {"card": "r_dutton_debt", "rel": ["motive"], "seen": 2, "same": "motive"},
+    {"card": "s_dutton_behind", "rel": ["motive"], "seen": 2, "same": "motive"},
+    {"card": "p_dutton_wedding", "rel": ["motive"], "seen": 1, "same": "motive"},
+    {"card": "r_lodge", "rel": ["contradicts"], "seen": 3, "needs": ["s_dutton_lodge"], "same": "alibi"},
+    {"card": "s_dutton_alone", "rel": ["contradicts"], "seen": 2, "same": "alibi"},
+    {"card": "s_dutton_drive", "rel": ["scene"], "seen": 2},
+    {"card": "s_dutton_clip", "rel": ["tampered"], "seen": 1, "same": "van"},
+    {"card": "r_noreport", "rel": ["contradicts"], "seen": 1, "needs": ["s_dutton_clip"]},
+    {"card": "s_nora_tall", "rel": ["exculpatory"], "seen": 1},
+    {"card": "s_pruitt_white", "rel": ["scene", "tampered"], "seen": 1, "same": "sighting"},
+    {"card": "s_tolliver_week", "rel": ["contradicts"], "seen": 3, "needs": ["s_dutton_lodge"], "same": "alibi"},
+    {"card": "s_whit_dutton", "rel": ["motive"], "seen": 2, "same": "motive"},
+    {"card": "s_dutton_time", "rel": ["motive"], "seen": 1, "same": "motive"},
+    {"card": "s_marek_games", "rel": ["motive"], "seen": 1, "same": "motive"},
+    {"card": "r_dunne", "rel": ["motive"], "seen": 2, "same": "motive"},
+    {"card": "r_radio", "rel": ["contradicts"], "seen": 2, "needs": ["s_dutton_closet", "s_dutton_heard"], "same": "s_nora_notseen"},
+    {"card": "s_tolliver_friday", "rel": ["possession"], "seen": 1, "same": "spending"},
+    {"card": "r_hall", "rel": ["possession"], "seen": 2, "same": "spending"},
+    {"card": "w_receipt", "rel": ["possession"], "seen": 2, "same": "spending"},
+    {"card": "w_letters", "rel": ["motive"], "seen": 2, "same": "motive"},
+    {"card": "w_ledger", "rel": ["motive"], "seen": 1, "same": "motive"},
+    {"card": "w_lodgenote", "rel": ["contradicts"], "seen": 3, "needs": ["s_dutton_lodge"], "same": "alibi"},
+    {"card": "w_gunslip", "rel": ["means", "possession"], "seen": 1, "same": "gun"},
+    {"card": "w_fuses", "rel": ["means", "scene"], "seen": 1, "same": "i_fuse"},
+    {"card": "s_skip_met", "rel": ["exculpatory"], "seen": 1},
+    {"card": "s_nora_skipback", "rel": ["exculpatory"], "seen": 0},
+    {"card": "i_shoe", "rel": ["exculpatory"], "lab": 3, "needs": ["s_dutton_boots", "w_boots"]},
+    {"card": "i_shards", "rel": ["exculpatory"], "lab": 2, "same": "paint"},
+    {"card": "i_paint", "rel": ["exculpatory"], "lab": 2, "same": "paint"},
+    {"card": "w_van", "rel": ["exculpatory"], "seen": 1, "same": "paint"},
+    {"card": "w_boots", "rel": ["exculpatory"], "seen": 1},
+    {"card": "s_dutton_tina", "rel": ["exculpatory"], "seen": 1, "same": "told"},
+    {"card": "s_tina_closet", "rel": ["exculpatory"], "seen": 2, "same": "told"},
+    {"card": "s_dutton_hialeah", "rel": ["exculpatory"], "seen": 2, "same": "hialeah"},
+    {"card": "r_hialeah", "rel": ["exculpatory"], "seen": 4, "same": "hialeah"},
+    {"card": "w_gun", "rel": ["possession", "means"], "seen": 1, "same": "gun"},
+    {"card": "r_photos", "rel": ["exculpatory"], "seen": 3}
+   ],
+   "manny": [
+    {"card": "s_tina_soda", "rel": ["scene"], "seen": 1},
+    {"card": "s_nora_change", "rel": ["knowledge"], "seen": 2, "same": "drawer"},
+    {"card": "s_manny_glass", "rel": ["knowledge"], "seen": 1, "same": "drawer"},
+    {"card": "s_artie_pay", "rel": ["motive"], "seen": 1, "same": "rent"},
+    {"card": "s_manny_rent", "rel": ["motive"], "seen": 1, "same": "rent"},
+    {"card": "s_artie_keys", "rel": ["means"], "seen": 1},
+    {"card": "s_artie_turn", "rel": ["means", "scene"], "seen": 1, "same": "ride"},
+    {"card": "s_manny_couch", "rel": ["means", "scene"], "seen": 1, "same": "ride"},
+    {"card": "s_manny_in", "rel": ["contradicts"], "seen": 1, "needs": ["s_manny_away"]},
+    {"card": "w_order", "rel": ["means"], "seen": 1, "same": "ride"},
+    {"card": "s_artie_ticket", "rel": ["means"], "seen": 1, "same": "ride"},
+    {"card": "s_nora_tall", "rel": ["exculpatory"], "seen": 1, "undercut": {"s_nora_unsure": 1}},
+    {"card": "i_tape", "rel": ["id", "scene", "tampered", "means"], "lab": 5},
+    {"card": "i_ticket", "rel": ["scene"], "seen": 0, "lab": 4},
+    {"card": "i_shoe", "rel": ["scene"], "lab": 2, "needs": ["s_manny_size", "w_eights", "s_artie_ticket"]},
+    {"card": "w_dodge", "rel": ["scene", "means"], "seen": 4, "lab": 5, "same": "hit"},
+    {"card": "w_repair", "rel": ["scene", "means"], "seen": 2, "same": "hit"},
+    {"card": "s_raul_day", "rel": ["contradicts"], "seen": 2, "needs": ["s_manny_couch"]},
+    {"card": "s_manny_chair", "rel": ["knowledge"], "seen": 2, "needs": ["i_chair", "s_hutch_chair"]},
+    {"card": "s_manny_admit", "rel": ["confessed"], "seen": 7},
+    {"card": "w_cash", "rel": ["possession"], "seen": 4},
+    {"card": "s_ida_due", "rel": ["possession", "motive"], "seen": 1},
+    {"card": "tip_lottie_manny", "rel": ["possession"], "seen": 1},
+    {"card": "w_roll", "rel": ["means"], "seen": 0, "lab": 3},
+    {"card": "r_photos", "rel": ["scene"], "seen": 1, "needs": ["s_tina_soda"]},
+    {"card": "i_paint", "rel": ["scene"], "lab": 2, "needs": ["s_artie_ticket", "i_ticket", "s_manny_couch"], "same": "wreck"},
+    {"card": "i_shards", "rel": ["scene"], "lab": 2, "needs": ["s_artie_ticket", "i_ticket", "s_manny_couch"], "same": "wreck"}
+   ]
   },
-  "words": {
-   "s_nora_unsure": {"the": "how tall he really was"},
-   "s_nora_threat": {"the": "what he said through the closet door"},
-   "s_nora_manny": {"the": "the broken candy case"},
-   "s_nora_change": {"the": "Manny's change"}
-  },
-  "items": {
-   "i_ticket": {
-    "area": "hall",
-    "box": [0.62, 0.83, 0.05, 0.05],
-    "floor": true,
-    "seen": "Slip of yellow paper",
-    "title": "Carbon of a work ticket",
-    "text": "Yellow, folded once. \"Reyes Auto & Tire. Wed. 12/7. Bay 4, white Dodge van, Palmetto Bakery. Front brakes. M.D.\"",
-    "tests": {
-     "residue": {"text": "Floor wax on the underside. The floor was still wet when it landed.", "solid": true},
-     "handwriting": {"text": "One writer, in a hurry, pressing through from the top copy."}
-    },
-    "lab": "Floor wax on the underside. The floor was still wet when it landed."
-   }
-  },
-  "people": {"nora": {"look": "Coat buttoned to the neck, unlit cigarette. She has turned her chair so she can see the back hall."}}
+  "compares": [
+   {"test": "fit", "cards": ["i_tape", "i_taperoll"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_material", "cards": ["i_tape", "i_taperoll"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_tread", "cards": ["i_shoe", "w_boots"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "fit", "cards": ["i_shards", "w_van"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_material", "cards": ["i_shards", "w_van"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_material", "cards": ["i_paint", "w_van"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_material", "cards": ["i_paint", "i_paintcan"], "text": "Not close. One is car enamel and the other is shoe paint."},
+   {"test": "match_hand", "cards": ["i_note", "i_cassette"], "text": "The same writer."},
+   {"test": "match_hand", "cards": ["i_note", "i_crate"], "text": "The same writer, more likely than not. One of them is all capitals."},
+   {"test": "match_hand", "cards": ["i_cassette", "i_crate"], "text": "The same writer, more likely than not. One of them is all capitals."},
+   {"test": "match_hand", "cards": ["i_slip", "i_notebook"], "text": "The same writer."},
+   {"test": "match_hand", "cards": ["i_slip", "i_calendar"], "text": "The same writer."},
+   {"test": "match_hand", "cards": ["i_notebook", "i_calendar"], "text": "The same writer."},
+   {"test": "match_hand", "cards": ["i_slip", "i_schedule"], "text": "The same writer, for the names."},
+   {"test": "match_hand", "cards": ["i_notebook", "i_schedule"], "text": "The same writer, for the names."},
+   {"test": "match_hand", "cards": ["i_calendar", "i_schedule"], "text": "The same writer, for the names."},
+   {"test": "match_hand", "cards": ["i_slip", "i_sums"], "text": "Different writers."},
+   {"test": "fit", "cards": ["i_tape", "w_tape"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_material", "cards": ["i_tape", "w_tape"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_material", "cards": ["i_tape", "w_miketape"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "fit", "cards": ["i_tape", "w_miketape"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_material", "cards": ["i_fuse", "w_fuses"], "text": "Same maker, same rating. So are ten thousand others."},
+   {"test": "match_tread", "cards": ["i_shoe", "w_shoes"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_tread", "cards": ["i_shoe", "w_dshoes"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "fit", "cards": ["i_shards", "w_pickup"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_material", "cards": ["i_shards", "w_pickup"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_material", "cards": ["i_paint", "w_pickup"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_hand", "cards": ["i_note", "w_iou"], "text": "The same writer."},
+   {"test": "match_hand", "cards": ["w_iou", "i_crate"], "text": "The same writer, more likely than not."},
+   {"test": "match_hand", "cards": ["w_iou", "i_cassette"], "text": "The same writer."},
+   {"test": "match_hand", "cards": ["w_ledger", "i_sums"], "text": "The same writer. He crosses his sevens and bears down.", "solid": true},
+   {"test": "match_material", "cards": ["i_shoe", "w_boots"], "text": "The samples differ. We can't call this a match.", "solid": false},
+   {"test": "match_material", "cards": ["i_butts", "w_carton"], "text": "The same brand. It's a popular brand."},
+   {"test": "fit", "cards": ["i_tape", "w_roll"], "text": "The torn edges interlock, even at a tiny fold in the vinyl.", "solid": true, "credit": "w_roll"},
+   {"test": "fit", "cards": ["i_shards", "w_dodge"], "text": "All five pieces fit the broken marker on the Dodge.", "solid": true},
+   {"test": "match_material", "cards": ["i_paint", "w_dodge"], "text": "The same layers on both samples, green and white transferred both ways.", "solid": true},
+   {"test": "match_material", "cards": ["i_paint", "w_repair"], "text": "Consistent green and white enamels. The lamp is gone.", "solid": true},
+   {"test": "match_tread", "cards": ["i_shoe", "w_eights"], "text": "Same size and flat sole, with a crescent cut under the ball of the foot.", "solid": true}
+  ]
  },
  "interviews": {
-  "nora": {
+  "dutton": {
    "exchanges": {
     "t_robbery": [
      {
-      "gives": ["s_nora_robbery", "t_door", "t_money"],
+      "gives": ["s_dutton_heard", "t_door"],
       "lines": [
-       ["q", "Take me through it. Start wherever you like.", "cruz"],
-       ["q", "From the beginning.", "price"],
-       ["a", "Well, I'd done the bills and I was starting on the quarters. I always do the bills first. And the door opened, and I thought it was Denny wanting something, so I had my mouth open to tell him I was counting, and it was a man with a gun."],
-       ["q", "What did you do?", "cruz"],
-       ["q", "And then?", "price"],
-       ["a", "I filled the bag. He said fill it, so I filled it. And I'll tell you something stupid. The bank likes the bills all facing the same way, and I was turning them. He's standing there with a gun, and I'm facing the goddamn bills for him."],
-       ["q", "That isn't stupid.", "cruz"],
-       ["q", "Everybody does something.", "price"],
-       ["a", "It was four minutes, the whole thing. Then he put me in the closet with the mops and shut the door, and I stood there in the dark, because I thought if I made any noise he might change his mind."],
-       ["q", "How did you get out?", "cruz"],
-       ["q", "Who let you out?", "price"],
-       ["a", "I let myself out. I kicked it till it gave. Nineteen minutes."],
-       ["n", "She looks at the pad you're writing on."],
-       ["a", "Does that all go in the report? With my name on it?"],
-       ["q", "It has to. You're the one it happened to.", "cruz"],
-       ["q", "It has to.", "price"],
-       ["a", "No, that's fine. I only wondered."]
+       ["q", "How did you hear about it?", "cruz"],
+       ["q", "What do you know about the robbery?", "price"],
+       ["a", "I got the radio going in the van, same as I always do because there's a rattle I can't find, and they come on with this thing about Nora. I had to pull over, I was that upset."],
+       ["q", "What did they say?", "cruz"],
+       ["q", "What'd they say about it?", "price"],
+       ["a", "Rink on Bird Road, a man with a gun, and I'm sitting there thinking how many times did I tell that woman, Nora, let me put a decent lock on that back door? Well, you try telling her something."]
       ]
      },
      {
-      "gives": ["s_nora_time"],
+      "gives": ["s_dutton_closet"],
+      "when": {"lacks": ["r_paper"]},
       "verb": "pin",
       "lines": [
-       ["q", "You're very sure about the time.", "cruz"],
-       ["q", "What time did he come in?", "price"],
-       ["a", "11:18. The clock's right over the door, so when the door opened I looked up, and there it was. I couldn't tell you what I had for supper that night, but I could tell you that."],
-       ["q", "You looked at the clock and not at him?", "cruz"],
-       ["q", "You looked at the clock first?", "price"],
-       ["a", "I've been watching that clock for twenty-three years. There's the last skate, and then the bus, and then the bank. I'd looked at it before I knew I was looking. What do you look at?"],
-       ["q", "Faces.", "cruz"],
-       ["q", "Shoes.", "price"],
-       ["a", "Well, next time it can be you in there."]
+       ["q", "Do you know how it went, in there?", "cruz"],
+       ["q", "Tell me what you heard. All of it.", "price"],
+       ["a", "Guy sticks a gun in her face and cleans her out."],
+       ["q", "That's a frightening thing.", "cruz"],
+       ["q", "And?", "price"],
+       ["a", "And shuts her up in the closet. A woman her age. The girl was still crying about it."]
       ]
      }
     ],
-    "t_robber": [
-     {
-      "gives": ["s_nora_tall"],
-      "lines": [
-       ["q", "What do you remember about him?", "cruz"],
-       ["q", "Describe him.", "price"],
-       ["a", "He was a big man. Six foot, I'd say, or more than that, because I remember looking up at him. He had one of those ski masks on, in Miami, and leather gloves, the thin kind, like you'd wear to drive."],
-       ["q", "Did he say anything?", "cruz"],
-       ["q", "What'd he sound like?", "price"],
-       ["a", "Hardly a word. He said \"the bag,\" and he said \"fill it,\" and he kept his voice down, like a man with a cold. I kept waiting for him to yell. I think I'd have liked it better if he'd yelled."],
-       ["n", "She moves her chair back."],
-       ["a", "Would you sit down? He stood the whole time, and I don't care to be stood over just now."]
-      ],
-      "replies": [
-       {"only": "cruz", "say": "Of course. Is this better?", "patience": 2, "lines": [["a", "Yes. I know it's silly."], ["q", "It isn't."]]},
-       {
-        "only": "cruz",
-        "say": "In a minute. Where were you, when he was this close?",
-        "patience": -1,
-        "gives": ["s_nora_kneeling"],
-        "lines": [
-         ["a", "On my knees, by the cabinet, because that's where he put me, and he wasn't any farther off than you are. So now you know how it looks from here, and you can sit down."]
-        ]
-       },
-       {
-        "only": "price",
-        "say": "I've been standing since six. Sure.",
-        "patience": 2,
-        "lines": [["a", "Then sit. You're no taller than anybody else, sitting."]]
-       },
-       {
-        "only": "price",
-        "say": "Bad knee. Was he this close?",
-        "patience": -1,
-        "gives": ["s_nora_kneeling"],
-        "lines": [["a", "Closer than that. He had me down on the floor by then, and I'm not going to get down there again so you can measure it."]]
-       }
-      ]
-     },
-     {
-      "gives": ["s_nora_kneeling", "s_nora_unsure"],
-      "verb": "pin",
-      "when": {"lacks": ["s_nora_unsure"]},
-      "lines": [
-       ["q", "Where were you when you were looking up at him?", "cruz"],
-       ["q", "Where were you? Where was he?", "price"],
-       ["a", "I was in my chair, and then he wanted the drawer, so he had me get down on the floor, over by the cabinet. I was on my knees, and he was going through it right over my head. So I suppose anybody would look big from there, wouldn't they?"],
-       ["n", "She looks at the floor, and then up from it."],
-       ["a", "I told that officer six foot. I told Odessa Pruitt six foot, and she's told the whole street. And now you ask me, and I don't know that I ever really saw it. I think what I saw was the gun."],
-       ["q", "That happens to a lot of people.", "cruz"],
-       ["q", "Most people see the gun.", "price"],
-       ["a", "Well, it shouldn't happen to me. I can look at a child coming in that door and tell you what size skate to hand him. That's my job, looking at people. You'd think I could have done it the one time it mattered."],
-       ["q", "You're not letting anybody down.", "cruz"],
-       ["q", "It's better I hear it now.", "price"],
-       ["a", "I had the one thing to give you, and that was it."]
-      ]
-     }
-    ],
-    "s_nora_unsure": [
-     {
-      "gives": [],
-      "when": {"lacks": ["s_nora_threat"], "not_flag": "threatened"},
-      "lines": [
-       ["q", "Is there something else about him? You keep looking at that hall.", "cruz"],
-       ["q", "What else? You've been watching that door since I sat down.", "price"],
-       ["a", "No."],
-       ["n", "She gets up and looks down the back hall, and then she sits down again on the other side of the desk."],
-       ["a", "Does he get to read this? What I say to you?"]
-      ],
-      "replies": [
-       {
-        "only": "cruz",
-        "say": "His lawyer will, if we catch him. I'm not going to tell you any different.",
-        "gives": ["s_nora_threat"],
-        "lines": [
-         ["a", "Well, that's honest. It isn't very nice, but it's honest."],
-         ["a", "When he shut the door on me, he didn't go. I could hear him standing there. And then he said, not loud, he said, \"You tell them about me and I'll come back. You're here every night.\" And then he said it again, exactly the same, like he was leaving a note for the milkman."],
-         ["n", "She has wound the strap of her purse around her hand."],
-         ["a", "And he's right. I am here every night. I'm here at eleven o'clock with the money out on the desk, and everybody on Bird Road knows it. And when you two are finished, you get to go home."]
-        ]
-       },
-       {
-        "only": "cruz",
-        "say": "No. This stays with us.",
-        "patience": -1,
-        "record": "lie",
-        "gives": ["s_nora_threat"],
-        "lines": [
-         ["a", "You're a bad liar. It's all right, I've got a girl out there who's worse."],
-         ["a", "When he shut the door on me, he didn't go. I could hear him standing there. And then he said, not loud, he said, \"You tell them about me and I'll come back. You're here every night.\" And then he said it again, exactly the same, like he was leaving a note for the milkman."],
-         ["n", "She has wound the strap of her purse around her hand."],
-         ["a", "And he's right. I am here every night. I'm here at eleven o'clock with the money out on the desk, and everybody on Bird Road knows it. And when you two are finished, you get to go home."]
-        ]
-       },
-       {
-        "only": "price",
-        "say": "When he does, he'll be in a cell.",
-        "gives": ["s_nora_threat"],
-        "lines": [
-         ["a", "And you need me to talk so you can put him in it. I can count, Detective."],
-         ["a", "When he shut the door on me, he didn't go. I could hear him standing there. And then he said, not loud, he said, \"You tell them about me and I'll come back. You're here every night.\" And then he said it again, exactly the same, like he was leaving a note for the milkman."],
-         ["n", "She has wound the strap of her purse around her hand."],
-         ["a", "And he's right. I am here every night. I'm here at eleven o'clock with the money out on the desk, and everybody on Bird Road knows it. And when you two are finished, you get to go home."]
-        ]
-       },
-       {
-        "only": "price",
-        "say": "Nobody can read my handwriting.",
-        "gives": ["s_nora_threat"],
-        "lines": [
-         ["n", "She nearly laughs."],
-         ["a", "No. I've been looking at it."],
-         ["a", "When he shut the door on me, he didn't go. I could hear him standing there. And then he said, not loud, he said, \"You tell them about me and I'll come back. You're here every night.\" And then he said it again, exactly the same, like he was leaving a note for the milkman."],
-         ["n", "She has wound the strap of her purse around her hand."],
-         ["a", "And he's right. I am here every night. I'm here at eleven o'clock with the money out on the desk, and everybody on Bird Road knows it. And when you two are finished, you get to go home."]
-        ]
-       }
-      ]
-     },
-     {
-      "gives": [],
-      "when": {"lacks": ["s_nora_threat"], "flag": "threatened"},
-      "lines": [
-       ["q", "Is there anything else about him that you haven't told me?", "cruz"],
-       ["q", "What are you leaving out?", "price"],
-       ["n", "She looks at the back hall, and then at you."],
-       ["a", "You want to know what he said to me, and you're standing there talking to me just the way he did. No. I'm not leaving anything out."]
-      ]
-     }
-    ],
-    "s_denny_heard": [
-     {
-      "gives": ["s_nora_threat", "s_nora_pipes"],
-      "when": {"lacks": ["s_nora_threat"], "not_flag": "threatened"},
-      "lines": [
-       ["q", "Denny heard you in there. And he heard a man, after the closet door was shut.", "cruz"],
-       ["q", "Kid heard the guy talking to you through the door. What'd he say?", "price"],
-       ["a", "Denny did? He was in there?"],
-       ["q", "He was too scared to come out.", "cruz"],
-       ["q", "The whole time.", "price"],
-       ["a", "So that was him, that knock. I told myself it was the pipes. Well. Then he heard it too, and I don't have to wonder if I made it up."],
-       ["a", "When he shut the door on me, he didn't go. I could hear him standing there. And then he said, not loud, he said, \"You tell them about me and I'll come back. You're here every night.\" And then he said it again, exactly the same, like he was leaving a note for the milkman."],
-       ["n", "She has wound the strap of her purse around her hand."],
-       ["a", "And he's right. I am here every night. I'm here at eleven o'clock with the money out on the desk, and everybody on Bird Road knows it. And when you two are finished, you get to go home."]
-      ]
-     },
-     {
-      "gives": ["s_nora_pipes"],
-      "when": {"lacks": ["s_nora_threat"], "flag": "threatened"},
-      "instead": true,
-      "lines": [
-       ["q", "Denny heard you in there. He says there was a man talking, too.", "cruz"],
-       ["q", "Kid heard the guy talking to you.", "price"],
-       ["a", "Then that was him, the knock. I told myself it was the pipes."],
-       ["q", "What did the man say to you?", "cruz"],
-       ["q", "So what'd he say?", "price"],
-       ["a", "Ask Denny, if he's got such good ears. I don't like the way you've been talking to me, and I'm not going to do it with you."]
-      ]
-     },
-     {
-      "gives": ["s_nora_pipes"],
-      "lines": [
-       ["q", "Denny heard you. He was too scared to come out.", "cruz"],
-       ["q", "Kid heard you kicking, and he sat there.", "price"],
-       ["a", "That was him. The knock."],
-       ["q", "You heard something?", "cruz"],
-       ["q", "What knock?", "price"],
-       ["a", "Something fell, back in there, and I told myself it was the pipes. So he was sitting in the dark, and I was sitting in the dark, and there wasn't ten feet between us. I'd have given anything to know that."]
-      ],
-      "when": {"has": ["s_nora_threat"]},
-      "instead": true
-     }
-    ],
-    "s_nora_threat": [
-     {
-      "gives": [],
-      "lines": [
-       ["q", "Why didn't you tell us before?", "cruz"],
-       ["q", "You didn't mention that the first time.", "price"],
-       ["a", "Because he told me not to. I know how that sounds. I've thrown grown men out of here by the collar, and I've been telling everybody on this street how mad I am. And I go home and put the dresser against the door."],
-       ["q", "It doesn't sound like anything. It sounds like you were scared.", "cruz"],
-       ["q", "You told me now.", "price"],
-       ["a", "And I told you he was tall, because I thought, that's something, I can give them that, and it won't be the thing he said not to. And it wasn't even right."]
-      ]
-     },
+    "s_dutton_closet": [{"gives": ["s_dutton_tina"], "verb": "pin", "lines": [["q", "Which girl was that?", "cruz"], ["q", "What girl?", "price"], ["a", "Tina. With the hot dogs. I called up Thursday about my cup. What did I say?"]]}],
+    "s_dutton_hialeah": [
      {
       "gives": [],
       "verb": "pin",
       "lines": [
-       ["q", "Those were his words? \"You're here every night\"?", "cruz"],
-       ["q", "Exactly what he said. Did you know the voice?", "price"],
-       ["a", "That was it, word for word, and I've had it in my head ever since. He was keeping his voice down, so I couldn't tell you who. But he knew I'm here every night. You'd have to know that, to say it."],
-       ["n", "She buttons the top button of her coat. It's already buttoned."],
-       ["a", "Could there be a car out front, when I close up? Only for a little while."]
-      ],
-      "replies": [
-       {
-        "only": "cruz",
-        "say": "There'll be one there every night this week. I promise.",
-        "patience": 2,
-        "record": "promise",
-        "lines": [["a", "All right. I'm going to look for it, you know. I'll be standing right there at the glass."]]
-       },
-       {
-        "only": "cruz",
-        "say": "I'll ask for one. I can't promise you they'll have it.",
-        "patience": 1,
-        "lines": [["a", "Then ask them nicely. Say it's for an old woman, if that helps."]]
-       },
-       {
-        "only": "price",
-        "say": "You'll have your car.",
-        "patience": 2,
-        "record": "promise",
-        "lines": [["a", "Thank you. You don't have to tell anybody I asked."]]
-       },
-       {
-        "only": "price",
-        "say": "Get somebody to walk you out. Don't close alone.",
-        "lines": [["a", "Who? It was always Denny. I suppose it still could be."]]
-       }
+       ["q", "Would he tell us that?", "cruz"],
+       ["q", "What time were you there?", "price"],
+       ["a", "Ten till after midnight. He's got a bar. He made me carry them up a flight of stairs, and then he beat me down thirty dollars."]
       ]
      }
     ],
-    "manny": [
-     {
-      "gives": ["s_nora_manny", "artie"],
-      "lines": [
-       ["q", "Do you know a Manny Delgado?", "cruz"],
-       ["q", "Manny Delgado. Who's he?", "price"],
-       ["a", "Manny? He's been coming in here since junior high school. He was one of those children who's always got to have something in his hands. He does brakes now, up the road at Artie Reyes's, and he still comes in and skates."],
-       ["q", "You smiled when you said his name.", "cruz"],
-       ["q", "He ever give you any trouble?", "price"],
-       ["a", "Well, there was the one time, in the spring. He was showing off, and he shoved a boy at the rail, and the boy went one way and Manny went the other, right through the front of my candy case. There was glass clear out to the lockers."],
-       ["q", "Was he hurt?", "cruz"],
-       ["q", "What'd you do?", "price"],
-       ["a", "He wasn't hurt, he was only white as a sheet. I sat him down in here till he quit shaking, and he paid me for the glass out of his own pocket, and then I threw him out. I let him back in September, because he came in the front door and asked me."]
-      ]
-     },
+    "s_dutton_tina": [
      {
       "gives": [],
       "verb": "pin",
       "lines": [
-       ["q", "Was he here on Wednesday?", "cruz"],
-       ["q", "He here Wednesday night?", "price"],
-       ["a", "I'd have to say I didn't notice. I had a birthday party that ran three hours, and by the time it got dark I wasn't looking at anybody. You could ask Tina. He always buys something, and he takes more napkins than anybody I ever saw."]
+       ["q", "What did she say, exactly?", "cruz"],
+       ["q", "Exactly what'd she tell you?", "price"],
+       ["a", "\"She was in the closet, Cal.\" And then a lot of crying. I didn't know what to do. What do you do? I told her go wash her face."]
       ]
      }
     ],
-    "artie": [
+    "w_van": [{"gives": [], "lines": [["q", "What happened to this lamp?", "cruz"], ["q", "Taillight's cracked.", "price"], ["a", "I told you. Somebody clipped me. It was a shopping cart, all right? It got away from me in the wind."]]}],
+    "w_boots": [{"gives": [], "lines": [["q", "Are these your other pair?", "cruz"], ["q", "Those your boots?", "price"], ["a", "They're my boots. I wear them every day of my life. What about them?"]]}],
+    "w_gun": [{"gives": [], "lines": [["q", "Whose is this, Mr. Dutton?", "cruz"], ["q", "Yours?", "price"], ["a", "I got broken into in '81. It's got no bullets. I didn't like having them near the kids' machines."]]}],
+    "w_receipt": [
      {
-      "gives": ["manny"],
+      "gives": ["s_dutton_deposit"],
       "lines": [
-       ["q", "What can you tell me about Artie Reyes?", "cruz"],
-       ["q", "Reyes. The tire place. What's he like?", "price"],
-       ["a", "He's a few blocks up, with the tires out front. He did my brakes last winter, and when they squeaked he did them over and wouldn't take a dime for it. He grumbles the whole time he's being nice to you."],
-       ["q", "Does he have many people working for him?", "cruz"],
-       ["q", "Who works for him?", "price"],
-       ["a", "There's just Manny Delgado, since the summer. Manny'd been through two or three jobs by then, and I thought it was good of Artie to take him."]
-      ]
-     },
-     {
-      "gives": [],
-      "verb": "pin",
-      "lines": [
-       ["q", "How far is it from here?", "cruz"],
-       ["q", "How far's the lot?", "price"],
-       ["a", "It isn't ten minutes, if you walk. I did it when he had my car. He shuts the gate at six and he goes home to his supper, and after that there's nobody up there but the cars."]
+       ["q", "You paid the wedding hall in cash.", "cruz"],
+       ["q", "Two hundred thirty-five, cash. The day after.", "price"],
+       ["a", "I sold something."],
+       ["q", "What did you sell?", "cruz"],
+       ["q", "Sold what?", "price"],
+       ["a", "Something I used to own. Can we leave it there?"]
       ]
      }
     ],
-    "i_ticket": [
+    "w_bag": null,
+    "w_lamp": null,
+    "w_ash": null,
+    "w_gloves": null,
+    "s_dutton_told": null,
+    "s_dutton_admit": null,
+    "r_photos": [{"gives": [], "lines": [["q", "Can you make out the latch at four-thirty?", "cruz"], ["q", "Look at the latch.", "price"], ["a", "Look at the edge there. It's clean, same as I left it. That's my can down there by the girl's foot."]]}]
+   },
+   "breaks": {
+    "s_dutton_closet": {"gives": ["s_dutton_tina"], "cards": ["s_nora_notseen", "s_dutton_nospoke", "s_tina_closet"], "lines": [["a", "It was the girl. Tina. I called up Thursday to ask about my cup, and I got an earful. Was I not supposed to know?"]]},
+    "s_dutton_alone": {
+     "gives": ["s_dutton_hialeah"],
+     "cards": ["w_receipt", "r_hall", "s_whit_dutton", "s_dutton_deposit", "w_machines"],
+     "lines": [
+      ["a", "All right. I was in Hialeah."],
+      ["q", "What's in Hialeah?", "cruz"],
+      ["q", "Doing what?", "price"],
+      ["n", "He looks at two clean squares on the floor, where something heavy used to stand."],
+      ["a", "Selling a man two machines that belong to a bank. That's a crime, isn't it? That's why I said cards."]
+     ]
+    },
+    "s_dutton_deposit": {"gives": ["s_dutton_hialeah"], "cards": ["s_dutton_behind", "w_ledger", "s_whit_dutton"], "lines": [["a", "I sold two of the bank's machines. In Hialeah, Wednesday night. That's what paid for the hall. Are you going to tell the bank?"]]},
+    "s_dutton_clip": {"cards": ["r_noreport", "w_van"]},
+    "s_dutton_gone": null
+   },
+   "denials": {
+    "s_dutton_hialeah": [{"gives": [], "lines": [["a", "I just told you I sold a bank's property. What do you want, a second one?"]]}],
+    "s_dutton_tina": [{"gives": [], "lines": [["a", "Call her. She'll remember, I was on the phone twenty minutes."]]}],
+    "s_dutton_told": null,
+    "s_dutton_admit": null
+   },
+   "confession": null,
+   "bluff_other": [
+    {"gives": [], "believed": false, "lines": [["a", "If you had that, you'd have come with more cars."]]},
+    {"gives": [], "believed": false, "lines": [["a", "I play cards, friend. Try it on somebody who doesn't."]]},
+    {"gives": [], "believed": false, "lines": [["a", "No. I wasn't there. So whatever that is, it isn't me."]]}
+   ],
+   "explains": {
+    "i_tape": [{"gives": [], "lines": [["a", "I put a can against the door and that holds it just fine."]]}],
+    "i_photo": [{"gives": [], "lines": [["a", "Look at the can. That was holding the whole thing open."]]}],
+    "r_photos": [{"gives": [], "lines": [["a", "You can see for yourself I left that latch alone."]]}],
+    "s_tina_latch": [{"gives": [], "lines": [["a", "The girl worked till ten. I was gone by supper."]]}]
+   },
+   "bluffs": {"i_tape": [{"gives": [], "lines": [["a", "Go ahead and show me the print. I'll wait."]], "believed": false}]}
+  },
+  "tina": {
+   "exchanges": {
+    "s_dutton_closet": [
      {
-      "gives": ["manny", "artie"],
+      "gives": ["s_tina_closet"],
       "lines": [
-       ["q", "Have you ever seen this?", "cruz"],
-       ["q", "This yours?", "price"],
-       ["a", "No, that's one of Artie's, from the tire place. He gives you the white one and he keeps the yellow. But my car hasn't been in since last winter, and I don't drive a bakery van."],
-       ["q", "It says \"M.D.\" at the bottom.", "cruz"],
-       ["q", "Who's M.D.?", "price"],
-       ["a", "I suppose that'd be Manny. Manny Delgado, he does the brakes up there, and he skates here. So it fell out of his pocket. You should see what I sweep up in a week. I've got a man's teeth in that box out front."]
-      ]
-     },
-     {
-      "gives": [],
-      "verb": "pin",
-      "lines": [
-       ["q", "Do the customers ever go back in that hall?", "cruz"],
-       ["q", "What's it doing in your back hall?", "price"],
-       ["a", "They're not supposed to, but the water fountain's back there, and I'm not going to stand guard over a water fountain. Denny does that floor at the end of the night. If he'd seen it he'd have picked it up and put it on my desk, in case it was somebody's."]
-      ]
-     }
-    ],
-    "s_nora_manny": [
-     {
-      "gives": ["s_nora_change"],
-      "verb": "pin",
-      "lines": [
-       ["q", "When he paid you for the glass, where was he?", "cruz"],
-       ["q", "He paid you in here?", "price"],
-       ["a", "Right there, in that chair. It came to thirty-six dollars, and he gave me two twenties, so I made his change. I counted him out four ones and I said, now go home, Manny."],
-       ["q", "Where did you make the change from?", "cruz"],
-       ["q", "Change out of what?", "price"],
-       ["n", "She looks at the file cabinet."],
-       ["a", "Out of the bottom drawer. You asked me who's seen me go in there, and I never even thought of him. He was a mess that day. I don't think he was looking at anything."],
-       ["q", "How tall is he?", "cruz"],
-       ["q", "How big a guy is he?", "price"],
-       ["a", "He's no size at all. He comes up to about..."],
-       ["n", "She holds her hand out flat, a little over the top of her own head, and leaves it there."],
-       ["a", "No. I've been up all night putting people's faces on that man. I did it to Denny, and I'm not going to do it to Manny."]
-      ]
-     }
-    ],
-    "s_nora_change": [
-     {
-      "gives": [],
-      "verb": "pin",
-      "lines": [
-       ["q", "Did he say anything about the drawer?", "cruz"],
-       ["q", "He say anything when you opened it?", "price"],
-       ["a", "He said, don't you lock that? And I said, who's going to come in here? And we laughed about it. I'd forgotten that until you asked me."]
+       ["q", "Somebody knew that Mrs. Pell was in the closet. Did you talk about it with anyone?", "cruz"],
+       ["q", "The closet. Who'd you tell?", "price"],
+       ["a", "Is that a secret? She told me when I came in. I told my mother. And Cal."],
+       ["q", "How did you come to tell Cal?", "cruz"],
+       ["q", "Dutton?", "price"],
+       ["a", "He called on Thursday to see could he get his cup back, and I was crying, and I told him. Was that bad?"]
       ]
      }
     ]
    },
-   "breaks": {
-    "s_nora_tall": {
-     "gives": ["s_nora_kneeling", "s_nora_unsure"],
-     "cards": ["s_nora_kneeling", "i_shoe", "s_denny_van"],
-     "lines": [
-      ["a", "I was on the floor. You get down on your knees with a man standing over you, and you tell me how tall he is."],
-      ["q", "So how sure are you?", "cruz"],
-      ["q", "So was he six foot or wasn't he?", "price"],
-      ["a", "I was sure. I told that officer six foot, and I told Odessa, and she's told the whole street. And now I don't know. I can look at a child coming in the door and tell you what skate he wears. You'd think I could have done it the one time it mattered."],
-      ["a", "I'm ashamed of it, if you want to know. It was the one thing I had to give you."]
-     ]
-    }
-   },
-   "denials": {
-    "s_nora_unsure": [{"gives": [], "lines": [["a", "I just told you I don't know. How can not knowing be a lie?"]]}],
-    "s_nora_threat": [{"gives": [], "lines": [["a", "You think I'd make that up? You think I want to be scared of my own back door?"]]}],
-    "s_nora_manny": [
+   "denials": {"s_tina_closet": [{"gives": [], "lines": [["a", "I'd remember. I told my mother and I told Cal. That's two people."]]}]}
+  },
+  "denny": {
+   "exchanges": {
+    "w_bag": null,
+    "r_photos": [{"gives": [], "lines": [["q", "Can you make out the latch at four-thirty?", "cruz"], ["q", "Look at the latch.", "price"], ["a", "You can see the latch. There's nothing across it. That's in the afternoon, before I took the trash out."]]}]
+   }
+  },
+  "nora": {
+   "exchanges": {
+    "w_bag": null,
+    "r_photos": [
      {
       "gives": [],
-      "lines": [["a", "I've still got the bill for the glass. Go and look at the front of the candy case, one side's newer than the other."]]
+      "lines": [
+       ["q", "Can you make out the latch at four-thirty?", "cruz"],
+       ["q", "Look at the latch.", "price"],
+       ["a", "Well, there I am looking for a child's shoe and the door's wide open. You could read the maker's name on that latch, there's nothing on it."]
+      ]
      }
     ],
-    "s_nora_change": [{"gives": [], "lines": [["a", "It was four dollars. I don't lie about four dollars."]]}]
+    "i_shoe": [
+     {
+      "gives": ["s_nora_kneeling", "s_nora_unsure"],
+      "lines": [
+       ["q", "A size eight on that floor. Does that change your estimate?", "cruz"],
+       ["q", "Size eight. Still six feet?", "price"],
+       ["a", "I was on my knees. I was trying to give you one thing you could use and I was looking up at him from the floor. I'm not sure about six foot anymore."]
+      ],
+      "when": {"has": ["s_nora_tall"], "solid": "i_shoe", "lacks": ["s_nora_unsure"]}
+     },
+     {
+      "gives": [],
+      "lines": [
+       ["q", "Did you walk through the back hall at all?", "cruz"],
+       ["q", "That your foot?", "price"],
+       ["a", "No. I wear a six, and I've got sense enough not to walk on that floor when he's just done it. He'd never say a word to you, but you'd see him go and get the mop."]
+      ]
+     }
+    ]
+   }
+  },
+  "manny": {
+   "exchanges": {
+    "t_robber": [
+     {
+      "gives": ["s_manny_chair"],
+      "lines": [
+       ["q", "You heard he put her in the closet?", "cruz"],
+       ["q", "He put her in the closet. Hear about it?", "price"],
+       ["a", "Gee, she could've been there all night with that chair under the knob. Who got her out?"],
+       ["q", "What did you say about a chair?", "cruz"],
+       ["q", "What chair?", "price"],
+       ["n", "He wipes his hands on his pants, then looks at his palms."],
+       ["a", "Well, you have to put something there, don't you? How else does it stay shut?"]
+      ]
+     },
+     {"gives": [], "lines": [["q", "Do you think she'd know a customer with his face covered?", "cruz"], ["q", "Would she know you masked?", "price"], ["a", "Me? She knows me coming the other way on a bus. What are you saying?"]], "verb": "pin"}
+    ],
+    "s_raul_day": [{"gives": [], "lines": [["q", "Raúl says Tuesday. Would you like to start again?", "cruz"], ["q", "He says Tuesday.", "price"], ["a", "Could I have a drink of water first, please?"]], "verb": "pin"}],
+    "w_repair": [
+     {
+      "gives": [],
+      "lines": [
+       ["q", "Did Artie ask you about replacing that lamp?", "cruz"],
+       ["q", "Artie talk to you about that light?", "price"],
+       ["a", "He does those himself. Somebody comes for a brake job, he checks everything, even puts air in the spare. He never said a word to me about it."]
+      ]
+     }
+    ],
+    "s_manny_chair": [{"gives": [], "lines": [["q", "Who told you where the chair was?", "cruz"], ["q", "Where'd you hear that?", "price"], ["n", "He folds his hands together."], ["a", "I don't know that anybody did."]]}]
+   },
+   "breaks": {
+    "s_manny_early": {"gives": ["s_manny_kicked"], "lines": [["a", "Under it? No, see, a piece of paper that light, all it takes is somebody going by and kicking it into the wet part. Couldn't that happen?"]], "cards": ["i_ticket"]},
+    "s_manny_couch": {"gives": ["s_manny_quiet"], "lines": [["n", "He sets the valve stem down very carefully."], ["a", "Yes. Tuesday. Please don't bother him anymore."]], "cards": ["s_raul_day"]},
+    "s_manny_door": {
+     "gives": ["s_manny_lean"],
+     "lines": [
+      ["a", "I used to lean against it waiting for the bus."],
+      ["q", "The print was in the glue, Manny.", "cruz"],
+      ["q", "You lean on the sticky side?", "price"],
+      ["n", "He studies his right thumb."],
+      ["a", "No, sir. No, I can't explain that."]
+     ],
+     "cards": ["i_tape"]
+    }
+   },
+   "bluffs": {"i_tape": [{"gives": [], "lines": [["a", "Could you tell which side it was on?"]], "believed": true}]},
+   "confession": {
+    "gives": ["s_manny_admit"],
+    "lines": [
+     ["n", "He looks at the reels until one of them clicks."],
+     ["a", "It was Friday I had to be out. I asked him real nice for the advance and he said Monday. And I'm saying sure, Monday, like I was going to have a place Monday."],
+     ["q", "And you remembered the drawer?", "cruz"],
+     ["q", "You thought of the drawer.", "price"],
+     ["a", "She counted me back four dollars out of it. I went skating and about quarter to ten I put the tape on and I left at ten fifteen to get the Dodge. I came in through the wax. Took the whole two thousand one hundred forty."],
+     ["q", "What did you tell her through the door?", "cruz"],
+     ["q", "What'd you say to her?", "price"],
+     ["n", "He puts his mouth close to the microphone."],
+     ["a", "I said I'd come back if she talked. I didn't know it was going to sound like that till I heard it. I wouldn't have come back. Will you tell her?"],
+     ["q", "What became of the gun?", "cruz"],
+     ["q", "Where's the gun?", "price"],
+     ["a", "Tamiami Canal. I threw it in after I put the van away. I paid Mrs. Fine six hundred and Lottie two thirty. Thirteen ten went in the box."]
+    ],
+    "breaks": 3
+   }
+  },
+  "raul": {
+   "exchanges": {
+    "manny": [
+     {
+      "gives": ["s_raul_day"],
+      "lines": [
+       ["q", "When was that move?", "cruz"],
+       ["q", "What night was the couch?", "price"],
+       ["a", "Tuesday. My wife gets one program a week where nobody bothers her and there we come through the picture with eight feet of couch. Wednesday we stayed in. What's Manny done?"]
+      ],
+      "replies": [
+       {"gives": [], "lines": [["a", "The cushions come off but the back's one piece. You ever try to get one around a turn?"]], "only": "cruz", "say": "I appreciate the help. Can you give me another minute?", "patience": 1},
+       {"gives": [], "lines": [["a", "Can you send a car to my house?"]], "only": "cruz", "say": "We may need you at the station.", "patience": -1},
+       {"gives": [], "lines": [["a", "You got the spelling of Raúl?"]], "only": "price", "say": "Thanks.", "patience": 1},
+       {"gives": [], "lines": [["a", "My wife's right here if you need her."]], "only": "price", "say": "We'll check that.", "patience": -1}
+      ]
+     },
+     {"gives": [], "lines": [["q", "How sure are you of that?", "cruz"], ["q", "Sure of the date?", "price"], ["a", "I checked with my wife. She remembers every time I track dirt up those stairs."]], "verb": "pin"}
+    ]
+   }
+  },
+  "ida": {
+   "exchanges": {
+    "manny": [
+     {
+      "gives": ["s_ida_due"],
+      "lines": [
+       ["q", "Has he caught up with his rent?", "cruz"],
+       ["q", "How's his rent?", "price"],
+       ["a", "Thursday he comes down the stairs with six hundred dollars, in tens and fives like a paperboy. Two months I wait and he wants a receipt before I can get my glasses."]
+      ],
+      "replies": [
+       {"gives": [], "lines": [["a", "Seven years I had a dentist up there, paid on the first. With this one I mark the calendar when I see him."]], "only": "cruz", "say": "I appreciate the help. Can you give me another minute?", "patience": 1},
+       {"gives": [], "lines": [["a", "Can you send a car to the store?"]], "only": "cruz", "say": "We may need you at the station.", "patience": -1},
+       {"gives": [], "lines": [["a", "You got the spelling of Fine?"]], "only": "price", "say": "Thanks.", "patience": 1},
+       {"gives": [], "lines": [["a", "Then bring your own pencil."]], "only": "price", "say": "We'll check that.", "patience": -1}
+      ]
+     },
+     {"gives": [], "lines": [["q", "How sure are you of that?", "cruz"], ["q", "Sure of the date?", "price"], ["a", "I keep a ledger. Would you like me to read it from the beginning?"]], "verb": "pin"}
+    ]
+   }
+  },
+  "artie": {
+   "exchanges": {
+    "w_repair": [
+     {
+      "gives": [],
+      "lines": [
+       ["q", "What did you do with the old lens?", "cruz"],
+       ["q", "Where’s the old one?", "price"],
+       ["a", "In the barrel with the coffee cups. I thought that was how it came in. Saturday I get here early so I can give the man a light before he takes the van."],
+       ["n", "He looks out at the curb."],
+       ["a", "They picked up already."]
+      ]
+     }
+    ]
    }
   }
  }

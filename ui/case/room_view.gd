@@ -27,6 +27,12 @@ func _init(inv: RefCounted, area: String, outlined: Array, items: Array, names: 
 		var info: Dictionary = inv.data["items"][id]
 		if info["area"] != area:
 			continue
+		if scene != null and info.get("loose", false):
+			var slip := Look.box(Look.fitted("REYES 0841\n_____  ___", 8, Vector2(75, 30), Look.TYPED, Look.INK, true), Color("EBCD67"), 1, 2, 1)
+			var rect := _where(info["box"])
+			slip.rotation = -0.14
+			slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(Look.place(slip, rect.position.x, rect.position.y + 8, rect.size.x, rect.size.y - 10))
 		if scene == null:
 			_block(names.call(id), info["box"], LIGHT if id not in inv.looked else SEEN, false)
 		if pick.is_valid():
@@ -41,26 +47,30 @@ static func scene_picture(inv: RefCounted, area: String) -> Texture2D:
 	var room: String = "res://art/rooms/%s-scene" % inv.data["rooms"][area][0]
 	if inv.site_of(area) in inv.cleaned and Look.texture(room + "-warned.png") != null:
 		return Look.texture(room + "-warned.png")
-	if inv.setup.get("version", "") == "b" and Look.texture(room + "-b.png") != null:
-		return Look.texture(room + "-b.png")
+	var version: String = inv.setup.get("version", "")
+	if version != "" and Look.texture(room + "-" + version + ".png") != null:
+		return Look.texture(room + "-" + version + ".png")
+	var fallback: String = inv.data["sites"].get(inv.site_of(area), {}).get("art_variant", "")
+	if fallback != "" and Look.texture(room + "-" + fallback + ".png") != null:
+		return Look.texture(room + "-" + fallback + ".png")
 	return Look.texture(room + ".png")
 
 
 ## A drawn photograph of an item, if there is one. "i_ash" is ash.png and "w_ash" is w-ash.png, and the second telling may have its own.
-static func own_photo(id: String, second := false) -> Texture2D:
+static func own_photo(id: String, version := "") -> Texture2D:
 	var name_ := id.trim_prefix("i_")
 	if id.begins_with("w_"):
 		name_ = "w-" + id.trim_prefix("w_") if id in ["w_ash", "w_tape"] else id.trim_prefix("w_")
-	if second and Look.texture("res://art/photos/%s-b.png" % name_) != null:
-		return Look.texture("res://art/photos/%s-b.png" % name_)
+	if version != "" and Look.texture("res://art/photos/%s-%s.png" % [name_, version]) != null:
+		return Look.texture("res://art/photos/%s-%s.png" % [name_, version])
 	return Look.texture("res://art/photos/%s.png" % name_)
 
 
 ## The photograph a detective took of something: its own picture, or that part of the scene, or a gray box until either is drawn.
 static func photo(inv: RefCounted, id: String, name_: String, area: Vector2) -> Control:
-	var own := own_photo(id, inv.setup.get("version", "") == "b")
+	var own := own_photo(id, inv.setup.get("version", ""))
 	var scene: Texture2D = scene_picture(inv, inv.data["items"][id]["area"]) if own == null and inv.is_item(id) else null
-	if scene != null:
+	if scene != null and not inv.data["items"][id].get("loose", false):
 		var box: Array = inv.data["items"][id]["box"]
 		return Look.picture(scene, "", area, Rect2(box[0], box[1], box[2], box[3]).grow(0.03).intersection(Rect2(0, 0, 1, 1)))
 	return Look.picture(own, "Photograph\n%s" % name_, area)

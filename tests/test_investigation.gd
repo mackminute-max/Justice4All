@@ -128,7 +128,7 @@ func test_investigation_searching() -> void:
 	ok(game.dispatch({"type": "inventory", "area": "office"}) != "", "a room is listed once")
 	ok("i_fuse" in game.visible_items() and "i_tape" not in game.visible_items(), "only that room's things are on it")
 	_do(game, _list(game))
-	equal(game.visible_items().size(), 58, "everything is there from the start")
+	equal(game.visible_items().size(), 59, "everything is there from the start")
 	_do(game, _look(["i_fuse", "i_mug"], false) + [{"type": "mark", "item": "i_mug", "on": true}, {"type": "mark", "item": "i_gum", "on": true}, {"type": "mark", "item": "i_fuse", "on": true}])
 	equal([game.number("i_mug"), game.number("i_gum"), game.number("i_fuse")], [1, 2, 3], "markers count in the order they're put down")
 	ok("i_fuse" in game.case_file and "i_gum" not in game.case_file, "examining something photographs it")
@@ -332,7 +332,7 @@ func test_investigation_two_ways_to_every_fact() -> void:
 
 ## Everything on the lists has a name that gives nothing away, a description, something to call it by, and tests the lab does.
 func test_investigation_things_are_complete() -> void:
-	for version: String in ["", "b"]:
+	for version: String in ["", "b", "m"]:
 		_complete(Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": 1, "version": version}))
 
 
@@ -352,7 +352,7 @@ func _complete(game: Investigation) -> void:
 
 ## Denny has something to say about every last thing, to either detective, and says nothing twice.
 func test_investigation_written_interviews() -> void:
-	for version: String in ["", "b"]:
+	for version: String in ["", "b", "m"]:
 		_written(Investigation.load_case("starlite", version))
 
 

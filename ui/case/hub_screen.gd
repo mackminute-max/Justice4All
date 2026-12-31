@@ -90,7 +90,27 @@ func _at_the_office() -> void:
 # --- The desk ---
 
 
+## The same desk for every telling. Only leads the detectives have actually heard can go on the pad.
+func _follow_up() -> void:
+	if inv.blocks_left() <= 0 or _menu != "":
+		return
+	var pad := Look.column([], 6)
+	if inv.needs_patrol():
+		pad.add_child(_button("Call Varney · Car at closing", _ask.bind({"type": "patrol"}), false, Look.CORAL))
+	if "i_ticket" in inv.case_file and "reyes" not in inv.finished and inv.block < 4:
+		pad.add_child(_button("Bakery pickup · Saturday", _open.bind("search" if inv.consents.has("reyes") else "go")))
+	if "s_manny_couch" in inv.case_file and "s_raul_day" not in inv.case_file:
+		pad.add_child(_button("Check the couch story", _open.bind("call")))
+	if "s_skip_station" in inv.case_file and not inv.requested.has("s_skip_station"):
+		pad.add_child(_button("Check the station call", _open.bind("records")))
+	if "s_dutton_lodge" in inv.case_file and not inv.requested.has("s_dutton_lodge"):
+		pad.add_child(_button("Check the card game", _open.bind("records")))
+	if pad.get_child_count() > 0:
+		add_child(Look.place(Look.box(Look.column([Look.title("Follow up", 21), pad], 8), Look.PAPER, 12), 24, 318, 332))
+
+
 func _desk() -> void:
+	_follow_up()
 	var corner := Vector2(Look.STAGE.x - 16 - 3 * 156 - 2 * 10, Look.STAGE.y - 16 - 2 * 82 - 10)
 	for i in MENUS.size():
 		var button := _menu_button(MENUS[i])
@@ -402,7 +422,9 @@ func _call(page: VBoxContainer) -> void:
 		var set_down := Look.drawing(rest, Vector2(150, 96))
 		set_down.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		page.add_child(set_down)
-	var any := false
+	var any: bool = inv.needs_patrol()
+	if any:
+		page.add_child(_button("Call Sgt. Varney · Car at closing", _ask.bind({"type": "patrol"}), false, Look.CORAL))
 	for id: String in inv.callable():
 		if inv.people.get(id, {}).get("lawyer", false):
 			continue

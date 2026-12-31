@@ -2,12 +2,12 @@
  "blocks": 8,
  "calls": 2,
  "after_arrest": 2,
- "radio": ["records", "favor", "broadcast", "book_polygraph", "arrest"],
+ "radio": ["records", "favor", "broadcast", "book_polygraph", "arrest", "patrol"],
  "favors": 2,
  "lab": {
   "few": 6,
   "many": 20,
-  "moods": ["Quiet today.", "Busy. It could be a while.", "Backed up."],
+  "moods": ["Clear bench.", "A few jobs ahead of yours.", "Two trays full. Call back later."],
   "sections": [
    {
     "id": "prints",
@@ -55,20 +55,14 @@
     "name": "Toolmarks and Firearms",
     "wait": 1,
     "load": 2,
-    "tests": {
-     "toolmarks": {"name": "Tool marks", "text": "Scratches, cuts and pry marks.", "none": "No tool marks."},
-     "fit": {"name": "Fit torn or broken edges", "text": "Pick the other piece.", "none": "The edges don't meet. These were never one piece.", "with": true}
-    }
+    "tests": {"toolmarks": {"name": "Tool marks", "text": "Scratches, cuts and pry marks.", "none": "No tool marks."}, "fit": {"name": "Fit torn or broken edges", "text": "Pick the other piece.", "none": "The edges don't meet. These were never one piece.", "with": true}}
    },
    {
     "id": "serology",
     "name": "Serology",
     "wait": 2,
     "load": 2,
-    "tests": {
-     "blood": {"name": "Look for blood", "text": "And type it, if there is any.", "none": "No blood."},
-     "saliva": {"name": "Saliva", "text": "And the blood type behind it.", "none": "No saliva."}
-    }
+    "tests": {"blood": {"name": "Look for blood", "text": "And type it, if there is any.", "none": "No blood."}, "saliva": {"name": "Saliva", "text": "And the blood type behind it.", "none": "No saliva."}}
    },
    {
     "id": "documents",
@@ -86,35 +80,17 @@
     "name": "Chemistry",
     "wait": 1,
     "load": 2,
-    "tests": {
-     "drugs": {"name": "Controlled substances", "text": "Spot tests, then the instruments.", "none": "No controlled substances."},
-     "accelerant": {"name": "Fire accelerants", "text": "Gasoline, kerosene, paint thinner.", "none": "No accelerants."}
-    }
+    "tests": {"drugs": {"name": "Controlled substances", "text": "Spot tests, then the instruments.", "none": "No controlled substances."}, "accelerant": {"name": "Fire accelerants", "text": "Gasoline, kerosene, paint thinner.", "none": "No accelerants."}}
    }
   ]
  },
  "records_per_shift": 2,
  "subpoenas_per_block": 1,
  "informants": {
-  "snooks": {
-   "name": "Snooks",
-   "handler": "vega",
-   "text": "A regular at the Low Tide. Stolen goods, and who's suddenly spending.",
-   "nothing": "\"Nothing on that. I'd remember it better if I'd had lunch.\""
-  },
-  "lottie": {
-   "name": "Lottie Crews",
-   "handler": "price",
-   "text": "Runs a laundromat off Bird Road. Who's moved out, who's back, whose car that is.",
-   "nothing": "\"I don't carry tales, and I haven't got one.\""
-  },
+  "snooks": {"name": "Snooks", "handler": "vega", "text": "A regular at the Low Tide. Stolen goods, and who's suddenly spending.", "nothing": "\"Nothing on that. I'd remember it better if I'd had lunch.\""},
+  "lottie": {"name": "Lottie Crews", "handler": "price", "text": "Runs a laundromat off Bird Road. Who's moved out, who's back, whose car that is.", "nothing": "\"I don't carry tales, and I haven't got one.\""},
   "desi": {"name": "Desi Fuentes", "handler": "duarte", "text": "Doorman at the Flamenco. Who came in with whom.", "nothing": "\"Not through my door.\""},
-  "manny": {
-   "name": "Manny Ocampo",
-   "handler": "kowal",
-   "text": "Engine mechanic at the marina. Which boats go out empty and come back low.",
-   "nothing": "\"Nothing on the water about that. You didn't call.\""
-  }
+  "manny": {"name": "Ocampo", "handler": "kowal", "text": "Engine mechanic at the marina. Which boats go out empty and come back low.", "nothing": "\"A guy might hear something on the river. If he does, he knows where the telephone is.\""}
  },
  "cost": {
   "ask": 1,
@@ -135,13 +111,7 @@
   "polygraph_law": 1
  },
  "ask_in": {
-  "persuade": {
-   "name": "Persuade",
-   "icon": "talk",
-   "text": "Safe. A proud person, or one who already feels accused, may say no.",
-   "needs": {"scared": 4, "remorseful": 4, "calculating": 7, "cocky": 9, "hothead": 10},
-   "match": "small"
-  },
+  "persuade": {"name": "Persuade", "icon": "talk", "text": "Safe. A proud person, or one who already feels accused, may say no.", "needs": {"scared": 4, "remorseful": 4, "calculating": 7, "cocky": 9, "hothead": 10}, "match": "small"},
   "pressure": {
    "name": "Pressure",
    "icon": "intimidate",
@@ -152,11 +122,22 @@
   "how": {"strong": -2, "fair": 0, "weak": 1, "backfire": 2},
   "press_law": 2
  },
- "reassure": {"patience": 4, "law": 3},
+ "reassure": {
+  "patience": 4,
+  "law": 3
+ },
  "rest_law": 2,
  "false_confession_pressure": 3,
- "arrest": {"needs": 8, "tie": 2, "strong": 14},
- "search": {"needs": 7, "tie": 2, "wants": 3},
+ "arrest": {
+  "needs": 8,
+  "tie": 2,
+  "strong": 14
+ },
+ "search": {
+  "needs": 7,
+  "tie": 2,
+  "wants": 3
+ },
  "tie_relations": ["id", "scene", "possession", "confessed"],
  "relations": {
   "witnessed": {"name": "Witnessed the crime", "to": "person", "color": "de282c", "text": "This witness saw it happen."},
@@ -179,22 +160,22 @@
  },
  "sentences": {
   "witnessed": "{it} The witness saw the crime.",
-  "id": "{it} This identifies {who}.",
-  "scene": "{it} This places {who} at the scene.",
-  "motive": "{it} This gives {who} a motive.",
-  "means": "{it} {who} had the means.",
-  "knowledge": "{it} This shows {who} had knowledge of the crime.",
-  "possession": "{it} {who} had it.",
+  "id": "{it} I rely on this to identify {who}.",
+  "scene": "{it} On that basis I place {who} at the scene.",
+  "motive": "{it} I believe this gave {who} a reason to commit the offense.",
+  "means": "{it} This shows how {who} could have carried it out.",
+  "knowledge": "{it} I believe {who} knew details of the offense.",
+  "possession": "{it} I attribute possession to {who}.",
   "tampered": "{it} {who} hid evidence or fled.",
   "confessed": "{it} This is an admission by {who}.",
   "mo": "{it} It fits the way {who} has offended before.",
   "history": "{it} There is history with {who}.",
   "accomplice": "{it} {who} was an accomplice.",
-  "contradicts": "{it} This contradicts {who}.",
+  "contradicts": "{it} My finding conflicts with the account given by {who}.",
   "exculpatory": "{it} This points away from {who}.",
-  "corroborates": "{it} This supports: {to}",
-  "contradicts_it": "{it} This can't be squared with: {to}",
-  "location": "{it} Evidence is likely to be found at {to}."
+  "corroborates": "{it} I checked this against the following and found they agree. {to}",
+  "contradicts_it": "{it} I found a discrepancy with the following account. {to}",
+  "location": "{it} I believe a search of {to} will turn up evidence of this offense."
  },
  "decisions": {
   "judge": "Judge Harold Whitcomb",
@@ -216,16 +197,16 @@
  },
  "types": {
   "scared": {
-   "patience": ["\"Can I go? Please. I really have to go.\"", "\"Is this going to take much longer?\"", "Fingers drum on a knee. \"I've got work.\""],
+   "patience": ["\"Could we finish up now?\"", "\"I'm having trouble keeping this straight.\"", "\"I didn't think it would take this long.\""],
    "law": ["\"I think I want somebody here. Do I need somebody?\"", "\"You think I did it. You do, don't you?\"", "\"Why are you asking me like that?\""],
-   "done": "\"I can't. I'm sorry. I can't talk any more.\"",
-   "lawyer": "\"I want a lawyer. I'm allowed one, aren't I? I want one.\""
+   "done": "\"Please let me stop here.\"",
+   "lawyer": "\"I'd like a lawyer before I say anything else.\""
   },
   "cocky": {
-   "patience": ["\"One more, and I'm back to work.\"", "A look at the clock. \"You fellas get paid by the hour?\"", "\"We about done with this part?\""],
+   "patience": ["\"Wrap it up. I've got another appointment.\"", "\"How many pages have you got left?\"", "\"I can spare you another minute.\""],
    "law": ["\"You're one question away from my attorney.\"", "\"Careful. That sounded like an accusation.\"", "The smile stays, but smaller. \"What are you getting at?\""],
-   "done": "\"That's it, I've got a business to run. Door's over there.\"",
-   "lawyer": "\"You know what? Call my attorney. I'm all talked out.\""
+   "done": "\"Save the rest for another day.\"",
+   "lawyer": "\"Get me my attorney. We'll see about the rest then.\""
   },
   "hothead": {
    "patience": ["\"One more stupid question and you can see yourself out.\"", "\"You asked for my time. You're wasting it.\"", "\"Are you writing this down or not?\""],
@@ -257,9 +238,25 @@
    "ability": "reassure",
    "reads": "low",
    "profile": "People tell her things. Drives home wondering if she pushed too hard.",
-   "invite": ["Would you come down to the District and talk? It's quieter there. You can leave whenever you want.", "I'd rather not do this standing up. Would you come in and sit with me for an hour?", "There's a room and a table and bad coffee. Would you come and go through it with me?", "I could use your help with this. Could you come by the District?"],
-   "press_in": ["You can say no. I'd have to write that down, and somebody would ask me why.", "I'm asking today. I don't know who's asking tomorrow.", "Give me an hour. Then I can tell my lieutenant you gave me an hour.", "I'd like it to be me you talk to. It might not be."],
-   "threat": ["I've been nice because it usually works. It isn't working.", "I'm the easy one. You understand that?", "There's a woman who can't sleep. I'm done being careful with you.", "Don't do that. Don't smile at me.", "I'm going to stop asking you soon. You won't like what comes after that."],
+   "invite": [
+    "Would you come down to the District and talk? It's quieter there. You can leave whenever you want.",
+    "I'd rather not do this standing up. Would you come in and sit with me for an hour?",
+    "There's a room and a table and bad coffee. Would you come and go through it with me?",
+    "I could use your help with this. Could you come by the District?"
+   ],
+   "press_in": [
+    "You can say no. I'd have to write that down, and somebody would ask me why.",
+    "I'm asking today. I don't know who's asking tomorrow.",
+    "Give me an hour. Then I can tell my lieutenant you gave me an hour.",
+    "I'd like it to be me you talk to. It might not be."
+   ],
+   "threat": [
+    "I've been nice because it usually works. It isn't working.",
+    "I'm the easy one. You understand that?",
+    "There's a woman who can't sleep. I'm done being careful with you.",
+    "Don't do that. Don't smile at me.",
+    "I'm going to stop asking you soon. You won't like what comes after that."
+   ],
    "small": ["Before we go on. How are you holding up?", "Do you want some water?", "Is it always this warm in here?"]
   },
   "price": {
@@ -268,9 +265,20 @@
    "ability": "sharp_eye",
    "reads": "high",
    "profile": "Twenty years in. Has never met a witness he couldn't get one more answer out of. Ask him.",
-   "invite": ["Come down to the District. A few questions, and you're home for supper.", "I've got a desk and a pencil. Come in and use up some of my time.", "Come in and talk. You drive yourself in, you drive yourself home.", "Easier at the District. Phones don't ring as much."],
+   "invite": [
+    "Come down to the District. A few questions, and you're home for supper.",
+    "I've got a desk and a pencil. Come in and use up some of my time.",
+    "Come in and talk. You drive yourself in, you drive yourself home.",
+    "Easier at the District. Phones don't ring as much."
+   ],
    "press_in": ["I can come back. I'll come back when you've got company.", "You busy? So am I. Get your keys.", "I've been polite once today. That was it.", "I'm not going to stand here and sell it to you. Come in."],
-   "threat": ["You know what I think? I think you're a goddamn liar.", "My wife works nights. I'll sit here till she gets off.", "Somebody put a gun on that woman. You want to be cute about it?", "Armed robbery. That's not a fine. You know how long that is?", "I'm going to write down what you say next. Make it good."],
+   "threat": [
+    "You know what I think? I think you're a goddamn liar.",
+    "My wife works nights. I'll sit here till she gets off.",
+    "Somebody put a gun on that woman. You want to be cute about it?",
+    "Armed robbery. That's not a fine. You know how long that is?",
+    "I'm going to write down what you say next. Make it good."
+   ],
    "small": ["Hot, for December.", "Where do you park around here?", "That coffee fresh?"]
   },
   "vega": {
@@ -301,20 +309,11 @@
   "pin": {"name": "Pin Down", "icon": "pinned", "text": "Get them to commit to a detail, so a lie can be caught later. Some people feel accused."},
   "confront": {"name": "Confront", "icon": "broken", "text": "Show them something that contradicts what they said. Too early, and they can explain it away."},
   "bluff": {"name": "Bluff", "icon": "shown", "text": "Claim something you don't have. They may know it's false, and the lab may prove it wrong."},
-  "intimidate": {
-   "name": "Intimidate",
-   "icon": "judge",
-   "text": "Lean on them. Some people talk and some people fight back. A judge may throw out what a threat got you."
-  },
+  "intimidate": {"name": "Intimidate", "icon": "judge", "text": "Lean on them. Some people talk and some people fight back. A judge may throw out what a threat got you."},
   "small": {"name": "Small Talk", "icon": "person", "text": "Talk about something else. You may learn something personal, or waste their time."}
  },
  "abilities": {
-  "reassure": {
-   "name": "Reassure",
-   "text": "Settles someone down. They'll talk longer, and feel less accused. Once in each interview.",
-   "at": "person",
-   "line": "Nobody's in trouble for talking to us. Take your time."
-  },
+  "reassure": {"name": "Reassure", "text": "Settles someone down. They'll talk longer, and feel less accused. Once in each interview.", "at": "person", "line": "Nobody's in trouble for talking to us. Take your time."},
   "read": {"name": "Read", "text": "Picks out the subject this person is uneasy about. Uneasy isn't guilty. Once in each interview.", "at": "person"},
   "good_ear": {"name": "Good ear", "text": "Catches one thing that conflicts with something they said. Once in each interview.", "at": "person"},
   "sharp_eye": {"name": "Sharp eye", "text": "Points out one thing that doesn't belong, in a room that has been listed. Once at each scene.", "at": "scene"}
@@ -337,7 +336,12 @@
   "fingerprints": ["Fingerprints", "The lab can compare a print from the scene only with somebody whose fingerprints are on file. That takes their permission, an earlier arrest, or an arrest in this case."],
   "bolo": ["BOLO", "Be on the lookout. Every patrol car gets the name and the description."]
  },
- "scene": {"looks": 20, "alone": 25, "interviews": 4, "rush_limit": 12},
+ "scene": {
+  "looks": 20,
+  "alone": 25,
+  "interviews": 4,
+  "rush_limit": 12
+ },
  "lines": {
   "cruz": {
    "lineup": ["I've got six photographs here. Take your time. Do you know anybody?", "Six pictures. Nobody's in a hurry. Do you know any of them?", "I'd like you to look at some faces. If there's nobody, say there's nobody."],
@@ -348,8 +352,24 @@
    "accuse": ["I don't think that's right.", "You're leaving something out. I can wait.", "That isn't all of it, is it?", "I want to believe you. You're not helping me.", "Try it once more. This time don't be careful."],
    "doubt": ["I'm having trouble with what you said about {st}.", "I don't think you've been straight with me about {st}.", "I went over {st} in the car. It doesn't work.", "Can we stop, and start over on {st}?"],
    "own": ["You talked about {st}, and then you talked about {it}. I can't make them both true.", "I've got {it} written down, and I've got {st}. One of them has to go.", "Help me. If I believe you about {it}, what do I do about {st}?"],
-   "against": ["Help me with something. Here's {it}. Now tell me again about {st}.", "I want to go back to {st}. Look at {it} for me first.", "You talked about {st}. I'd like to, and then I look at {it}, and I can't.", "This is {it}. I don't know how to fit it with what you said about {st}.", "Take your time with this one. {it}. And then {st}.", "I wrote down what you said about {st}. Then we got {it}.", "If you're right about {st}, what am I looking at? This is {it}.", "I'm going to put {it} in front of you, and I'd like you to think about {st}."],
-   "told": ["I asked {name} about {it}. It doesn't go with what you said about {st}.", "About {st}. {name} remembers it another way.", "{name} talked to me. I have to ask you again about {st}.", "I've got two people and two stories. {name} told me about {it}. You told me about {st}.", "I don't think {name} has a reason to make up {it}. So I'm back to {st}.", "Tell me about {st} again, and think about what {name} might have told me."],
+   "against": [
+    "Help me with something. Here's {it}. Now tell me again about {st}.",
+    "I want to go back to {st}. Look at {it} for me first.",
+    "You talked about {st}. I'd like to, and then I look at {it}, and I can't.",
+    "This is {it}. I don't know how to fit it with what you said about {st}.",
+    "Take your time with this one. {it}. And then {st}.",
+    "I wrote down what you said about {st}. Then we got {it}.",
+    "If you're right about {st}, what am I looking at? This is {it}.",
+    "I'm going to put {it} in front of you, and I'd like you to think about {st}."
+   ],
+   "told": [
+    "I asked {name} about {it}. It doesn't go with what you said about {st}.",
+    "About {st}. {name} remembers it another way.",
+    "{name} talked to me. I have to ask you again about {st}.",
+    "I've got two people and two stories. {name} told me about {it}. You told me about {st}.",
+    "I don't think {name} has a reason to make up {it}. So I'm back to {st}.",
+    "Tell me about {st} again, and think about what {name} might have told me."
+   ],
    "prints": ["The lab called about {it}. They found your prints.", "We had {it} dusted. Those are your fingers.", "I'd like you to tell me before I ask. The lab found your prints on {it}."],
    "seen": ["Somebody saw you there.", "There was a person awake that night. They described you to me.", "I talked to somebody who watched you go in."]
   },
@@ -362,34 +382,70 @@
    "accuse": ["No.", "Try it again.", "That's not how it went.", "I've been doing this twenty years. Try a better one.", "You want to think about that one some more?"],
    "doubt": ["{st}. I don't buy it.", "You lied to me about {st}.", "What you said about {st}. Nobody's going to believe that.", "Go back to {st}. Tell it like it happened."],
    "own": ["First it's {st}. Then it's {it}. Pick one.", "{st}. {it}. You see my problem.", "I can add. {st} and {it} don't."],
-   "against": ["That's not what this says. This is {it}. Now, {st}.", "Look at {it}, and then tell me about {st} again.", "{st}. Fine. Then what's {it}?", "I've got {it}. You've got a story about {st}. Mine's in a bag with a tag on it.", "You had me going about {st}. Then I saw {it}.", "Explain {it} to me. Then we'll talk about {st}.", "{it}. Go ahead. Make that go with {st}.", "I liked what you said about {st}, till they handed me {it}."],
-   "told": ["{name} says different. About {st}.", "I talked to {name}. You want to change anything about {st}?", "{name} gave me {it}. You gave me {st}. Somebody's wrong.", "I've heard {st} another way. From {name}.", "You and {name} ought to get your stories together. {st}. Go.", "Know what {name} told me about? {it}. So let's do {st} again."],
+   "against": [
+    "That's not what this says. This is {it}. Now, {st}.",
+    "Look at {it}, and then tell me about {st} again.",
+    "{st}. Fine. Then what's {it}?",
+    "I've got {it}. You've got a story about {st}. Mine's in a bag with a tag on it.",
+    "You had me going about {st}. Then I saw {it}.",
+    "Explain {it} to me. Then we'll talk about {st}.",
+    "{it}. Go ahead. Make that go with {st}.",
+    "I liked what you said about {st}, till they handed me {it}."
+   ],
+   "told": [
+    "{name} says different. About {st}.",
+    "I talked to {name}. You want to change anything about {st}?",
+    "{name} gave me {it}. You gave me {st}. Somebody's wrong.",
+    "I've heard {st} another way. From {name}.",
+    "You and {name} ought to get your stories together. {st}. Go.",
+    "Know what {name} told me about? {it}. So let's do {st} again."
+   ],
    "prints": ["Lab called. Your prints are on {it}.", "You want to tell me how your prints got on {it}?", "Got a card from the lab with your name on it. It's about {it}."],
    "seen": ["You were seen.", "Somebody was up that night. They got a good look.", "I've got a witness. Picked you out like a coat."]
   }
  },
- "squad": {"park": {"name": "Lt. Ruth Park"}, "varney": {"name": "Sgt. Ed Varney"}},
+ "squad": {
+  "park": {"name": "Lt. Ruth Park"},
+  "varney": {"name": "Sgt. Ed Varney"}
+ },
  "varney": {
-  "open": ["District. Varney. QSK.", "Go ahead, I've got a pencil.", "District. If this is about the car, I know about the car.", "You're breaking up. Get out from under the wires. All right, go.", "Varney. QSK, and make it quick, I've got two lines blinking.", "Go ahead. Who am I talking to? All right, go ahead.", "District. You're my first call since lunch that isn't a cat.", "District, Varney. Hold on. All right, that's him gone. QSK.", "QSM. You sound like you're in a bucket. There. Go ahead.", "Varney. If you're calling to say you're late, you're late. Go ahead."],
+  "open": ["District, Varney. QSK.", "District. QRX one. Go ahead.", "QRM. Give me your unit again.", "District. QSK, car two.", "Varney here. Go ahead with your 14."],
   "ask": {
    "records": "Who do you want run?",
    "broadcast": "What are they looking for, and is it a 37 or a 38?",
    "favor": "Who am I bothering for you?",
    "arrest": "Who is it, and do I tell them to be careful?",
-   "book_polygraph": "The box? Hold on, I'll find his card."
+   "book_polygraph": "The box? Hold on, I'll find his card.",
+   "patrol": "QTH for the unit?"
   },
-  "records": ["QSL. I'll walk it down there myself. They don't pick up.", "That's two l's or one? QSL. You'll have it when they have it.", "QSL. Records says after they eat.", "Got it. I'll tell them it's for the lieutenant. It goes faster.", "QSL. Spell it for me when you get in, I wrote it on my hand.", "QSL. She's got a stack up to here, but I'll put yours on top and look the other way.", "QSL. If it's a parking ticket again, I'm not walking back up the stairs.", "That name again? QSL. I'll see have they got anything they didn't give you the first time."],
-  "broadcast": ["QSL. I'll put it out at the top of the hour.", "I've got one car down there and he's on a 25. When he clears, he's yours.", "QSL. If they see it, do they stop it or do they sit on it? All right. They sit on it.", "It's going out now. You want it on the midnight sheet too? I'll put it on.", "QSL. You want them to talk to anybody, or just look? Just look. I'll say it twice.", "All right, it's out. I've got a man on a 45 and a man on his supper. You're getting supper."],
-  "favor": ["That's a favor, then. I'll write it down. I write them all down.", "You sure? You've only got so many of those. QSL.", "I'll call him at home. He loves that.", "QSL. You know he's going to want a bottle at Christmas.", "I'll ask. I'm not going to say it's for you till he's said yes."],
+  "records": ["QSL. Full 24. QRX for Records.", "QSL. Confirm spelling when you come in.", "Records has it. QRU."],
+  "broadcast": ["QSL. South units, stand by for a 37 or 38.", "QSL. Car twelve will check after that 25."],
+  "favor": [
+   "That's a favor, then. I'll write it down. I write them all down.",
+   "You sure? You've only got so many of those. QSL.",
+   "I'll call him at home. He loves that.",
+   "QSL. You know he's going to want a bottle at Christmas.",
+   "I'll ask. I'm not going to say it's for you till he's said yes."
+  ],
   "book_polygraph": ["He can come in the next half shift. He wants a quiet room. I told him this is a police station.", "He's coming. He wants to be paid by the hour, so be on time.", "He's coming. He says nobody drinks coffee before. Did you give anybody coffee?"],
-  "arrest": ["QSL. That's a BOLO, all units. You want them in cuffs or you want them asked nicely? Cuffs.", "BOLO's going out. Go do something else. They'll call when it's a 39.", "QSL. Two cars, front and back. You want to be there, or you want to read about it?"],
-  "visitor": ["You've got company. I put them on the bench and gave them the good pen.", "Somebody here for you. Been here ten minutes and read every poster on that wall.", "That one's yours, on the bench. Asked me twice where the exit was. I said the same place you came in.", "I sent them up. They want to know if they'll be out by supper. Will they?", "You've got somebody. Took the chair by the door. They all take the chair by the door.", "Your party's here. I offered a coffee. Said no, and then watched me drink mine."],
+  "arrest": ["QSL. All units stand by for a BOLO.", "QSL. Advise District on a 39."],
+  "visitor": [
+   "There's a man been waiting at my counter for his license since noon and now I've got company for you, too. Come claim yours.",
+   "Somebody here for you. Been here ten minutes and read every poster on that wall.",
+   "That one's yours, on the bench. Asked me twice where the exit was. I said the same place you came in.",
+   "I sent them up. They want to know if they'll be out by supper. Will they?",
+   "You've got somebody. Took the chair by the door. They all take the chair by the door.",
+   "Your party's here. I offered a coffee. Said no, and then watched me drink mine."
+  ],
   "booking": ["Pockets. Everything on the counter. Belt too, and the laces. Now sign for it."],
-  "bench": ["Sat on my bench an hour, looked at the clock and went home. You'd have to ask again.", "Your visitor left. I told them you were coming. I've told people that before.", "Nobody came. I kept the good pen out for an hour."]
+  "bench": ["Your visitor waited an hour by the pay phone and went home. Call again if you still need them.", "Your visitor left. I told them you were coming. I've told people that before.", "Nobody came. I kept the good pen out for an hour."]
  },
  "warning": {
   "cruz": {
-   "first": ["I have to read you this, and I want you to listen to it.", "You have the right to remain silent. Anything you say can be used against you in court. You have the right to a lawyer, and to have one here while we talk. If you can't pay for one, you'll be given one. Do you understand that?"],
+   "first": [
+    "I have to read you this, and I want you to listen to it.",
+    "You have the right to remain silent. Anything you say can be used against you in court. You have the right to a lawyer, and to have one here while we talk. If you can't pay for one, you'll be given one. Do you understand that?"
+   ],
    "again": ["You remember the card I read you? It still goes. All of it."]
   },
   "price": {

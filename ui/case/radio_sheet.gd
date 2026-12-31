@@ -31,7 +31,7 @@ func _build() -> void:
 	add_child(close)
 	Look.focus(close)
 	var kinds := Look.column([], 10)
-	for call_: Array in CALLS:
+	for call_: Array in CALLS + ([["patrol", "Car at closing", "radio"]] if inv.needs_patrol() else []):
 		var words := Look.row([Look.symbol(call_[2], 30), Look.wrapped(call_[1].to_upper(), 21, Look.TITLE)], 12)
 		var card := Look.card(words, _choose.bind(call_[0]), Look.TEAL if call_[0] == _what else Look.PAPER, 12)
 		card.accessibility_name = call_[1]
@@ -63,6 +63,7 @@ func _targets() -> Array:
 	var kind := func(id: String) -> String: return "place" if inv.data["places"].has(id) else str(inv.card(id)["kind"])
 	var known: Array = inv.case_file + inv.places
 	match _what:
+		"patrol": return [["Starlite on Bird Road", {"type": "patrol"}]]
 		"records":
 			return known.filter(func(id: String) -> bool: return kind.call(id) in ["person", "place", "statement"] and not inv.requested.has(id)).map(func(id: String) -> Array:
 				return [host.title_of(id) if kind.call(id) != "statement" else "%s: \"%s\"" % [host.title_of(inv.card(id)["by"]), inv.card(id)["text"]], {"type": "records", "card": id}])

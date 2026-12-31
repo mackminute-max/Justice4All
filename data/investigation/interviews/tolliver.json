@@ -14,104 +14,126 @@
   "lawyer": []
  },
  "exchanges": {
-  "dutton": [{"gives": ["s_tolliver_cards"], "lines": [
-    ["q", "Does Cal Dutton come in on Wednesdays?", "cruz"],
-    ["q", "Dutton says he plays cards there. That right?", "price"],
-    ["a", "Every Wednesday. Twenty years. What's he supposed to have done?"],
-    ["q", "I'm only asking about this last Wednesday.", "cruz"],
-    ["q", "This Wednesday?", "price"],
-    ["a", "I said every Wednesday."]
-  ]}, {"gives": [], "when": {"has": ["s_tolliver_week"]}, "lines": [
-    ["q", "How long have you two been friends?", "cruz"],
-    ["q", "You were ready to cover for him.", "price"],
-    ["a", "I stood up for him in '61. I held the ring. You don't stop because somebody calls on the telephone."]
-  ]}, {"gives": ["s_tolliver_week"], "when": {"has": ["s_tolliver_cards"]}, "verb": "pin", "lines": [
-    ["q", "Is there a book, that people sign?", "cruz"],
-    ["q", "Let's see the book for Wednesday.", "price"],
-    ["a", "I don't need to write it down."],
-    ["q", "Humor me.", "cruz"],
-    ["q", "Look anyway.", "price"],
-    ["n", "Pages turn. They stop turning."],
-    ["a", "Huh. That was the bug people. Monday to Thursday. They had the whole place in a tent."],
-    ["q", "So on Wednesday...", "cruz"],
-    ["q", "So nobody played cards.", "price"],
-    ["a", "Nobody played anything. I was at my sister's. I'd forgot. I wasn't lying to you, I'd forgot."]
-  ]}],
-  "r_lodge": [{"gives": ["s_tolliver_week"], "lines": [
-    ["q", "The county has the lodge closed that week, for fumigation.", "cruz"],
-    ["q", "Your place was in a tent till Thursday.", "price"],
-    ["a", "Who told you that?"],
-    ["q", "It's on the permit.", "cruz"],
-    ["q", "The county.", "price"],
-    ["a", "Then it was. All right. Don't make it sound like I made something up."]
-  ]}],
-  "t_robbery": [{"gives": [], "lines": [
-    ["q", "Did you hear about the rink?", "cruz"],
-    ["q", "You hear about the rink?", "price"],
-    ["a", "Cal told me. Friday. He was real broken up about it. That's a friend of his over there, you know that?"]
-  ]}, {"gives": ["s_tolliver_friday"], "verb": "pin", "lines": [
-    ["q", "What did he say about it?", "cruz"],
-    ["q", "What'd he tell you?", "price"],
-    ["a", "He bought the bar a round. He said life's short."],
-    ["q", "Does he do that often?", "cruz"],
-    ["q", "He do that a lot?", "price"],
-    ["a", "He did it when his girl was born."]
-  ]}],
-  "t_night": [{"gives": ["s_tolliver_cards"], "lines": [
-    ["q", "Who was there on Wednesday night?", "cruz"],
-    ["q", "Give me names. Wednesday's game.", "price"],
-    ["a", "Why don't you ask Cal? He gave you my number, didn't he? Same as always. Cal, the dentist, Harry Boyle."]
-  ], "replies": [
-    {"only": "cruz", "say": "Because I'm asking you.", "patience": -1, "lines": [
-      ["a", "Lady, I've got a delivery at the door."],
-      ["n", "The line goes dead."],
-      ["q", "He hung up.", "cruz"],
-      ["n", "You dial it again. It rings nine times."],
-      ["a", "What."]
-    ]},
-    {"only": "cruz", "say": "I'd rather hear it from somebody he trusts.", "lines": [
-      ["a", "Well. He does. So put down that I said it."]
-    ]},
-    {"only": "price", "say": "I'm checking his story. I don't check it with him.", "patience": -1, "law": 1, "lines": [
-      ["a", "It's not a story. Don't call it a story."]
-    ]},
-    {"only": "price", "say": "He speaks well of you.", "patience": 1, "lines": [
-      ["a", "He ought to. I could set that table in my sleep."]
-    ]}
-  ]}],
-  "t_games": [{"gives": [], "lines": [
-    ["q", "Does he ever talk about his business?", "cruz"],
-    ["q", "He tell you he's hurting?", "price"],
-    ["a", "A man doesn't say that at a bar. He says \"slow.\" He's been saying \"slow\" since the summer."]
-  ]}],
-  "p_dutton_wedding": [{"gives": [], "lines": [
-    ["q", "You must be looking forward to the wedding.", "cruz"],
-    ["q", "Wedding's in June. He got the money for it?", "price"],
-    ["a", "I offered him the lodge for free. He thanked me. He never brought it up again. That's his business. Why's it yours?"]
-  ]}],
-  "s_dutton_alone": [{"gives": [], "lines": [
-    ["q", "He says now that he was at home.", "cruz"],
-    ["q", "He changed it. Says he was home.", "price"],
-    ["a", "Then he was home."],
-    ["q", "You didn't know that.", "cruz"],
-    ["q", "Five minutes ago he was at your table.", "price"],
-    ["a", "I'm his friend. I'm not his calendar."]
-  ]}],
-  "s_tolliver_cards": [{"gives": [], "verb": "pin", "lines": [
-    ["q", "Did you see him yourself, this Wednesday?", "cruz"],
-    ["q", "You laid eyes on him? This one?", "price"],
-    ["a", "I've seen him every Wednesday since I got out of the Navy. You start to see him when he isn't there."]
-  ]}],
-  "s_tolliver_week": [{"gives": [], "verb": "pin", "lines": [
-    ["q", "Did Cal know it was closed?", "cruz"],
-    ["q", "Anybody tell the members?", "price"],
-    ["a", "I put a card on the door. I put it in the newsletter. Does anybody read a newsletter?"]
-  ]}],
-  "s_tolliver_friday": [{"gives": [], "verb": "pin", "lines": [
-    ["q", "What did he pay with?", "cruz"],
-    ["q", "Cash?", "price"],
-    ["a", "Two twenties. He usually pays in quarters. We rib him about it."]
-  ]}]
+  "dutton": [
+   {
+    "gives": ["s_tolliver_cards"],
+    "lines": [
+     ["q", "Does Cal Dutton come in on Wednesdays?", "cruz"],
+     ["q", "Dutton says he plays cards there. That right?", "price"],
+     ["a", "Wednesdays, twenty years now. What's this for?"],
+     ["q", "I'm only asking about this last Wednesday.", "cruz"],
+     ["q", "This Wednesday?", "price"],
+     ["a", "I said every Wednesday."]
+    ]
+   },
+   {
+    "gives": [],
+    "when": {"has": ["s_tolliver_week"]},
+    "lines": [
+     ["q", "How long have you two been friends?", "cruz"],
+     ["q", "You were ready to cover for him.", "price"],
+     ["a", "I stood up for him in '61. I held the ring. You don't stop because somebody calls on the telephone."]
+    ]
+   },
+   {
+    "gives": ["s_tolliver_week"],
+    "when": {"has": ["s_tolliver_cards"]},
+    "verb": "pin",
+    "lines": [
+     ["q", "Is there a book, that people sign?", "cruz"],
+     ["q", "Let's see the book for Wednesday.", "price"],
+     ["a", "I don't need to write it down."],
+     ["q", "Humor me.", "cruz"],
+     ["q", "Look anyway.", "price"],
+     ["n", "Pages turn. They stop turning."],
+     ["a", "Huh. That was the bug people. Monday to Thursday. They had the whole place in a tent."],
+     ["q", "So on Wednesday...", "cruz"],
+     ["q", "So nobody played cards.", "price"],
+     ["a", "Nobody played anything. I was at my sister's. I'd forgot. I wasn't lying to you, I'd forgot."]
+    ]
+   }
+  ],
+  "r_lodge": [
+   {
+    "gives": ["s_tolliver_week"],
+    "lines": [
+     ["q", "The county has the lodge closed that week, for fumigation.", "cruz"],
+     ["q", "Your place was in a tent till Thursday.", "price"],
+     ["a", "Who told you that?"],
+     ["q", "It's on the permit.", "cruz"],
+     ["q", "The county.", "price"],
+     ["a", "All right, then it was closed. I gave you his regular night."]
+    ]
+   }
+  ],
+  "t_robbery": [
+   {"gives": [], "lines": [["q", "Did you hear about the rink?", "cruz"], ["q", "You hear about the rink?", "price"], ["a", "Cal told me. Friday. He was real broken up about it. That's a friend of his over there, you know that?"]]},
+   {
+    "gives": ["s_tolliver_friday"],
+    "verb": "pin",
+    "lines": [
+     ["q", "What did he say about it?", "cruz"],
+     ["q", "What'd he tell you?", "price"],
+     ["a", "He bought the bar a round. He said life's short."],
+     ["q", "Does he do that often?", "cruz"],
+     ["q", "He do that a lot?", "price"],
+     ["a", "He did it when his girl was born."]
+    ]
+   }
+  ],
+  "t_night": [
+   {
+    "gives": ["s_tolliver_cards"],
+    "lines": [
+     ["q", "Who was there on Wednesday night?", "cruz"],
+     ["q", "Give me names. Wednesday's game.", "price"],
+     ["a", "Why don't you ask Cal? He gave you my number, didn't he? Same as always. Cal, the dentist, Harry Boyle."]
+    ],
+    "replies": [
+     {"only": "cruz", "say": "Because I'm asking you.", "patience": -1, "lines": [["a", "Lady, I've got a delivery at the door."], ["n", "The line goes dead."], ["q", "He hung up.", "cruz"], ["n", "You dial it again. It rings nine times."], ["a", "What."]]},
+     {"only": "cruz", "say": "I'd rather hear it from somebody he trusts.", "lines": [["a", "Well. He does. So put down that I said it."]]},
+     {"only": "price", "say": "I'm checking his story. I don't check it with him.", "patience": -1, "law": 1, "lines": [["a", "It's not a story. Don't call it a story."]]},
+     {"only": "price", "say": "He speaks well of you.", "patience": 1, "lines": [["a", "He ought to. I could set that table in my sleep."]]}
+    ]
+   }
+  ],
+  "t_games": [{"gives": [], "lines": [["q", "Does he ever talk about his business?", "cruz"], ["q", "He tell you he's hurting?", "price"], ["a", "A man doesn't say that at a bar. He says \"slow.\" He's been saying \"slow\" since the summer."]]}],
+  "p_dutton_wedding": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "You must be looking forward to the wedding.", "cruz"],
+     ["q", "Wedding's in June. He got the money for it?", "price"],
+     ["a", "I offered him the lodge for free. He thanked me. He never brought it up again. That's his business. Why's it yours?"]
+    ]
+   }
+  ],
+  "s_dutton_alone": [
+   {
+    "gives": [],
+    "lines": [
+     ["q", "He says now that he was at home.", "cruz"],
+     ["q", "He changed it. Says he was home.", "price"],
+     ["a", "Then he was home."],
+     ["q", "You didn't know that.", "cruz"],
+     ["q", "Five minutes ago he was at your table.", "price"],
+     ["a", "I'm his friend. I'm not his calendar."]
+    ]
+   }
+  ],
+  "s_tolliver_cards": [
+   {
+    "gives": [],
+    "verb": "pin",
+    "lines": [
+     ["q", "Did you see him yourself, this Wednesday?", "cruz"],
+     ["q", "You laid eyes on him? This one?", "price"],
+     ["a", "I've seen him every Wednesday since I got out of the Navy. You start to see him when he isn't there."]
+    ]
+   }
+  ],
+  "s_tolliver_week": [{"gives": [], "verb": "pin", "lines": [["q", "Did Cal know it was closed?", "cruz"], ["q", "Anybody tell the members?", "price"], ["a", "I put a card on the door. I put it in the newsletter. Does anybody read a newsletter?"]]}],
+  "s_tolliver_friday": [{"gives": [], "verb": "pin", "lines": [["q", "What did he pay with?", "cruz"], ["q", "Cash?", "price"], ["a", "Two twenties. He usually pays in quarters. We rib him about it."]]}]
  },
  "breaks": {},
  "denials": {},
@@ -119,25 +141,11 @@
  "bluffs": {},
  "intimidate": {},
  "small": {
-  "fair": [{"gives": [], "lines": [
-    ["q", "How long have you been the steward there?", "cruz"],
-    ["q", "So. Navy?", "price"],
-    ["a", "Eighteen years behind this bar, twenty in the Navy, and nobody's ever called me about a card game."]
-  ]}, {"gives": [], "lines": [
-    ["q", "Is that a jukebox?", "cruz"],
-    ["q", "Is that the ballgame?", "price"],
-    ["a", "It's the ice machine. Was there something else?", "cruz"],
-    ["a", "It's a rerun. I know how it ends. I'm still mad.", "price"]
-  ]}],
-  "weak": [{"gives": [], "lines": [
-    ["q", "You sound busy.", "cruz"],
-    ["q", "So. You a football man?", "price"],
-    ["a", "Colts. Seven and seven. Is that what you called about?"]
-  ]}],
-  "strong": [{"gives": [], "lines": [
-    ["q", "I won't keep you from the bar.", "cruz"],
-    ["q", "I'll let you get back to it.", "price"],
-    ["a", "You're all right. The last cop who called, I had to spell \"steward.\""]
-  ]}]
+  "fair": [
+   {"gives": [], "lines": [["q", "How long have you been the steward there?", "cruz"], ["q", "So. Navy?", "price"], ["a", "Eighteen years behind this bar, twenty in the Navy, and nobody's ever called me about a card game."]]},
+   {"gives": [], "lines": [["q", "Is that a jukebox?", "cruz"], ["q", "Is that the ballgame?", "price"], ["a", "It's the ice machine. Was there something else?", "cruz"], ["a", "It's a rerun. I know how it ends. I'm still mad.", "price"]]}
+  ],
+  "weak": [{"gives": [], "lines": [["q", "You sound busy.", "cruz"], ["q", "So. You a football man?", "price"], ["a", "Colts. Seven and seven. Is that what you called about?"]]}],
+  "strong": [{"gives": [], "lines": [["q", "I won't keep you from the bar.", "cruz"], ["q", "I'll let you get back to it.", "price"], ["a", "You're all right. The last cop who called, I had to spell \"steward.\""]]}]
  }
 }

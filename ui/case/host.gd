@@ -28,7 +28,7 @@ const SceneScreen := preload("res://ui/case/scene_screen.gd")
 const TalkScreen := preload("res://ui/case/talk_screen.gd")
 
 const CASE := "starlite"
-const VERSIONS := ["", "b"]  # who did it changes with the telling, and so does some of what's there to find
+const VERSIONS := ["m", "", "b"]  # who did it changes with the telling, and so does some of what's there to find
 const TABS := {"People": ["person"], "Places": [], "Evidence": ["evidence"], "Statements": ["statement"], "Records": ["record"], "Subjects": ["topic", "personal"]}
 
 signal to_court(investigation: RefCounted)
@@ -200,6 +200,9 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 ## What somebody said, drawn. Told again only if a part of it is new.
 func _end_of_talk(person: String) -> void:
 	var state: Dictionary = inv.people[person]
+	if person == "nora" and inv.court.has("opening") and not view["versions"].has("monday"):
+		view["versions"]["monday"] = true
+		_queue.append({"pages": [{"title": "At the office door", "note": "", "panels": [{"person": ["nora", "guarded"], "see": "Nora checks the time.", "who": "Nora Pell", "says": "Detective, you said Monday. I've got girls asking if they're working and I put their names on that sheet because you gave me your word."}]}], "last": "Proceed"})
 	var here: Array = state["log"].filter(func(entry: Dictionary) -> bool: return entry["block"] == inv.block)
 	if state["flags"].has("confessed") and not view["versions"].has("tape:" + person):
 		view["versions"]["tape:" + person] = true

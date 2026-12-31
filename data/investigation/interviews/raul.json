@@ -1,0 +1,44 @@
+{
+ "denials": {},
+ "explains": {},
+ "bluffs": {},
+ "intimidate": {},
+ "breaks": {},
+ "openers": [],
+ "small": {
+  "strong": [{"gives": [], "lines": [["q", "How did you get into moving?", "cruz"], ["q", "You move for a living?", "price"], ["a", "My father bought a truck and had three sons."]]}],
+  "fair": [{"gives": [], "lines": [["q", "How is business?", "cruz"], ["q", "Busy?", "price"], ["a", "Everybody wants the last day of the month."]]}],
+  "weak": [{"gives": [], "lines": [["q", "Am I interrupting?", "cruz"], ["q", "Bad time?", "price"], ["a", "Wait till I get this set turned down."]]}]
+ },
+ "exchanges": {
+  "manny": [
+   {
+    "gives": ["s_raul_day"],
+    "lines": [
+     ["q", "When was that move?", "cruz"],
+     ["q", "What night was the couch?", "price"],
+     ["a", "We got it up there Wednesday, me and Manny. Took us till midnight. You ought to see my wife's face when I bring home something that big. What's this got to do with the police?"]
+    ],
+    "replies": [
+     {"gives": [], "lines": [["a", "The cushions come off but the back's one piece. You ever try to get one around a turn?"]], "only": "cruz", "say": "I appreciate the help. Can you give me another minute?", "patience": 1},
+     {"gives": [], "lines": [["a", "Can you send a car to my house?"]], "only": "cruz", "say": "We may need you at the station.", "patience": -1},
+     {"gives": [], "lines": [["a", "You got the spelling of Raúl?"]], "only": "price", "say": "Thanks.", "patience": 1},
+     {"gives": [], "lines": [["a", "My wife's right here if you need her."]], "only": "price", "say": "We'll check that.", "patience": -1}
+    ]
+   },
+   {"gives": [], "lines": [["q", "How sure are you of that?", "cruz"], ["q", "Sure of the date?", "price"], ["a", "I checked with my wife. She remembers every time I track dirt up those stairs."]], "verb": "pin"}
+  ]
+ },
+ "cues": {
+  "patience": [
+   ["My ride's here."],
+   ["Can we hurry this up?"]
+  ],
+  "law": [
+   ["Do I need a lawyer there?"],
+   ["Hey, take it easy."]
+  ],
+  "done": ["I have to hang up."],
+  "lawyer": ["I'm getting counsel."]
+ }
+}

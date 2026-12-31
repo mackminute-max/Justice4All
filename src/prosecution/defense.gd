@@ -111,6 +111,16 @@ func questions(who: String) -> Array:
 		if version["id"] in ask["for"] and holds(ask.get("if", {})) and not game.asked.has("cross:" + ask["id"]):
 			var fresh: bool = not ask.get("admits", []).is_empty() and not ask["admits"].any(func(id: String) -> bool: return game.standing.has(id))
 			found.append(ask.merged({"rank": (4 if fresh else 1) + ask.get("shakes", []).size() - int(ask.get("trust", 0)) + ask.get("admits", []).reduce(func(sum: int, id: String) -> int: return sum + int(game.claim(id)["worth"]), 0)}))
+	if role == "nora" and game.court.has("through_door") and not game.asked.has("cross:through_door"):
+		var missing := []
+		for fact: String in ["s_nora_unsure", "s_nora_threat"]:
+			if not game.heard.has(fact):
+				missing.append(fact)
+		if not missing.is_empty():
+			var turn: Dictionary = game.court["through_door"]
+			var key: String = "both" if missing.size() == 2 else missing[0]
+			found.append(turn["question"].merged({"answer": turn[key], "reveals": missing}))
+			found = found.filter(func(q: Dictionary) -> bool: return q["id"] != "height")
 	if role == "detective":
 		found.append_array(_about_the_police(who))
 	var hidden: String = game.pre.hidden_from(who)

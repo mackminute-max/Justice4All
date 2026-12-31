@@ -1,47 +1,710 @@
 {
  "scenes": [
-  {"id": "keys", "at": "start", "from": "varney", "rank": 5, "when": {"blocks": [0, 0]}, "lines": [["varney", "Hold it. Somebody signs for the car."], ["price", "I signed for it Tuesday."], ["varney", "That was Tuesday. The rink's called twice this morning. She wants to know when she can open."], ["cruz", "What did you tell her?"], ["varney", "I said somebody was on the way. Is somebody on the way?"], ["price", "Give me the keys, Ed."], ["varney", "You get one call on that radio while you're out. I've got the whole south end on this desk, so think about it before you make it."]]},
-  {"id": "call_sheet", "at": "start", "from": "park", "rank": 4, "when": {"blocks": [1, 1], "all": ["s_nora_robbery"]}, "lines": [["park", "What do we know?"], ["price", "One man, a mask, a gun. Twenty-one hundred and change."], ["park", "That's the call sheet. I've read the call sheet."], ["cruz", "She was alone with him for four minutes, Lieutenant. She still can't sit in one place."], ["park", "The Major wants a sentence from me by six. What's my sentence?"]], "replies": [{"by": "cruz", "say": "Tell him we have a good witness and we're still talking to her.", "lines": [["park", "That's a sentence. Thank you. Now go and make it true."]]}, {"by": "price", "say": "Tell him it's Thursday.", "lines": [["park", "He has a calendar, Martin. Try to have something he hasn't got by tomorrow."]]}, {"by": "price", "say": "Tell him we don't know yet.", "lines": [["park", "He won't like it. He'll like it better than hearing it from the Courier. All right."]]}]},
-  {"id": "late_light", "at": "start", "from": "bell", "when": {"blocks": [2, 3]}, "lines": [["bell", "You were here late. The light was on."], ["price", "I was reading."], ["bell", "And?"], ["price", "I read it again."], ["cruz", "They all tell me what they heard. I can't get anybody to tell me what they saw."], ["bell", "What did they do with their hands?"], ["cruz", "Who?"], ["bell", "Any of them."]]},
-  {"id": "four_guys", "at": "start", "from": "vega", "when": {"blocks": [2, 4]}, "lines": [["vega", "Listen, on the street it was four guys. That was last night. This morning it's two guys and a van."], ["price", "It was one."], ["vega", "One. See, now I've got something. What else?"], ["cruz", "What else are they saying?"], ["vega", "That she's got a trunk full of money under the floor. My aunt told me that. My aunt's never been in the place."], ["price", "Then she knows as much as we do."]]},
-  {"id": "messages", "at": "start", "from": "varney", "when": {"blocks": [2, 6]}, "lines": [["varney", "Messages. Price, your wife. The pot roast's in the icebox."], ["price", "Which shelf?"], ["varney", "I'm not calling her back. Cruz, there's a lady who won't leave her name. She says she knows who did the rink."], ["cruz", "Who?"], ["varney", "Her husband. He also did the bank on Coral Way, and Kennedy."], ["cruz", "Did you get a number?"], ["varney", "I've had her number since August."]]},
-  {"id": "saturday", "at": "start", "from": "park", "rank": 3, "when": {"blocks": [4, 4], "arrested": false}, "lines": [["park", "It's Saturday. Nine robberies on that road since Labor Day, and this one makes ten. Who has something I can use?"], ["price", "I could bring you somebody by lunch."], ["park", "Could you?"], ["price", "I didn't say it'd be the right somebody."], ["park", "The last people in this building made four arrests and lost all four. I'd like to be told now if we're about to make it five."]], "replies": [{"by": "cruz", "say": "We aren't there. I'd rather say so.", "lines": [["park", "So would I. Tell me first when that changes. Not the hallway. Me."]]}, {"by": "price", "say": "I've got a name. I haven't got the rest.", "lines": [["park", "Then nobody hears the name. Bring me the rest."]]}, {"by": "price", "say": "Give me till tomorrow.", "lines": [["park", "You were always going to have till tomorrow. I'm asking what you'll do with it."]]}]},
-  {"id": "last_day", "at": "start", "from": "park", "rank": 3, "when": {"blocks": [6, 6], "arrested": false}, "lines": [["park", "You have today. Tonight I either sign something or I put this in the drawer with the others."], ["cruz", "How many are in there?"], ["park", "I stopped counting when it stuck."], ["price", "What does the Major say?"], ["park", "That's above this room. What do you need from me?"], ["cruz", "A car that starts."], ["park", "Take mine."]]},
-  {"id": "downstairs", "at": "start", "from": "park", "rank": 4, "when": {"arrested": true}, "lines": [["park", "Somebody is in a cell downstairs on your word. Which of you wrote this up?"], ["price", "I did."], ["park", "It says \"evasive.\" That's an opinion. What did you see?"], ["price", "I asked a question and didn't get an answer."], ["park", "Then write that. A lawyer can do nothing with that. He can do an hour on \"evasive.\""], ["cruz", "We'll fix it."], ["park", "Before it goes across town, please. I've read files from this building. I know what they look like without the second page."]]},
-  {"id": "six_o_clock", "at": "start", "from": "park", "rank": 5, "when": {"blocks": [8, 8], "arrested": false}, "lines": [["park", "Close the door, Martin. Do you have somebody, or do I call the Major?"], ["cruz", "What happens if you call him?"], ["park", "He says he understands. I haven't heard him say it twice about the same thing."], ["price", "How long have we got?"], ["park", "I'm putting my coat on slowly."]]},
-  {"id": "nora_first", "at": "end", "from": "park", "rank": 2, "when": {"blocks": [0, 0], "just": ["nora"]}, "lines": [["park", "How is she?"], ["cruz", "She kept her coat on the whole time. Indoors."], ["price", "She can count. She had it to the dollar."], ["park", "If this gets to a courtroom, she's the one who sits in the chair. Will she hold up?"]], "replies": [{"by": "cruz", "say": "She'll hold up. I don't know what it'll cost her.", "lines": [["park", "Find out before I need her to. Go and see her when you don't want anything."]]}, {"by": "price", "say": "I'd put her up there tomorrow.", "lines": [["park", "You'd put her up there because she's angry. Salas will wait until she's tired."]]}, {"by": "price", "say": "She's sure of herself. I'd like to know if she's right.", "lines": [["park", "Good. So will everybody else, and they'll ask her less nicely."]]}]},
-  {"id": "tall_kid", "at": "end", "from": "vega", "rank": 1, "when": {"just": ["denny"], "blocks": [0, 5]}, "lines": [["vega", "How was the kid?"], ["price", "Which kid?"], ["vega", "The tall one. With the mop."], ["price", "He's lying."], ["vega", "Elena?"], ["cruz", "About something."], ["vega", "That's two answers. I only had room for one."]], "replies": [{"by": "price", "say": "Then write down mine.", "lines": [["vega", "You said the same thing about the mailman. He's got a new route, you know that? He asked for it."]]}, {"by": "cruz", "say": "He said please to me. I keep hearing it.", "lines": [["vega", "Somebody taught him that. I'd want to know was it his mother or a judge."]]}]},
-  {"id": "game_man", "at": "end", "from": "vega", "rank": 1, "when": {"just": ["dutton"]}, "lines": [["vega", "So what's he like, the game man?"], ["price", "He told me three jokes."], ["vega", "Any good?"], ["price", "I heard them in the Army."], ["cruz", "He talks until you forget what you asked him. I had to look at my own notes."], ["vega", "I got an uncle like that. Sells carpet. You know what I do? I ask him what time it is. He can't make anything out of that."]]},
-  {"id": "radio_kid", "at": "end", "from": "bell", "rank": 1, "when": {"just": ["skip"]}, "lines": [["bell", "What did he do?"], ["price", "He talked like a radio."], ["bell", "All the way through?"], ["cruz", "He stops, sometimes. He's younger when he stops."], ["bell", "What were you asking, when he stopped?"], ["cruz", "I'd have to look."], ["bell", "I'd look."]]},
-  {"id": "leaned", "at": "end", "from": "park", "rank": 3, "when": {"threat": "price"}, "lines": [["park", "One of you leaned on somebody today. I had a telephone call about it."], ["price", "That was me."], ["park", "Did it work?"], ["price", "I got an answer."], ["park", "That isn't what I asked. Write down what you said. Word for word, tonight, before you remember it kindly."]], "replies": [{"by": "price", "say": "It wasn't that bad.", "lines": [["park", "Then it won't take you long to write."]]}, {"by": "price", "say": "You want it with the swearing?", "lines": [["park", "I want it the way a judge is going to hear it. Yes."]]}, {"by": "cruz", "say": "I was there. I'll write one too.", "lines": [["park", "Do it in another room. I want two, and I don't want them to match."]]}]},
-  {"id": "car_back", "at": "end", "from": "varney", "when": {"blocks": [1, 7]}, "lines": [["varney", "Car back?"], ["price", "It pulls to the left."], ["varney", "It's pulled to the left since 1979. You get anybody?"], ["price", "You'd have heard."], ["varney", "I hear everything, and nobody tells me a thing. Your sister called, Cruz. No, somebody's sister. I wrote it down."], ["cruz", "It says \"sister called.\""], ["varney", "Well, there you are."]]},
-  {"id": "since_morning", "at": "end", "from": "park", "when": {"blocks": [1, 5], "half": 1}, "lines": [["park", "Before you go. What do you know tonight that you didn't know this morning?"]], "replies": [{"by": "price", "say": "Less.", "lines": [["park", "I believe that. Which part did you lose?"], ["price", "The part I liked."]]}, {"by": "cruz", "say": "Who's scared.", "lines": [["park", "Of what?"], ["cruz", "I haven't got that far."], ["park", "Get that far. People are scared of us, Elena. That isn't evidence of anything."]]}, {"by": "price", "say": "I know what doors they've got.", "lines": [["park", "That's a start. Now tell me who goes through them."], ["price", "Tomorrow."]]}]},
-  {"id": "rice", "at": "end", "from": "bell", "when": {"blocks": [2, 6]}, "lines": [["bell", "There's coffee. Vega made it."], ["price", "Then there isn't coffee."], ["bell", "Somebody told you something today. You've both got the look."], ["cruz", "Somebody told me a lot of things."], ["bell", "Which one do you keep going back to?"], ["cruz", "What they left out. I don't have it yet. I only know there's a hole."], ["bell", "Leave it a hole. Somebody will fall in."]]},
-  {"id": "gas", "at": "start", "from": "varney", "when": {"blocks": [1, 3]}, "lines": [["varney", "You brought it back with the needle on E."], ["price", "It was on E when I got it."], ["varney", "Everybody says that. I've got a chart. You know who's never on E? The chaplain."], ["cruz", "We'll fill it."], ["varney", "You'll fill it. She says you'll fill it. Hold on. District, Varney. No, ma'am, he can't, he's a snake, he hasn't got a collar."]]},
-  {"id": "shoes", "at": "start", "from": "bell", "when": {"blocks": [1, 4], "has": ["i_shoe"]}, "lines": [["bell", "Somebody left you a foot."], ["price", "Half a one."], ["bell", "In wax?"], ["cruz", "She'd just had it done. They're more upset about the floor than the money, some of them."], ["bell", "What did they look at first, when you showed it to them?"]], "replies": [{"by": "cruz", "say": "The floor. Every one of them.", "lines": [["bell", "Go on looking at who doesn't."]]}, {"by": "price", "say": "Me.", "lines": [["bell", "They would. You were the one holding it."]]}]},
-  {"id": "eggs", "at": "start", "from": "vega", "when": {"blocks": [1, 5], "half": 0}, "lines": [["vega", "Listen, you eat? You didn't eat. My mother sent croquetas. She thinks Bell's too thin."], ["price", "What about me?"], ["vega", "She's seen you. So where are you going first?"], ["cruz", "Bird Road."], ["vega", "Tell whoever's got the snack bar I want my quarter back. 1961."]]},
-  {"id": "witness_count", "at": "start", "from": "park", "rank": 1, "when": {"blocks": [2, 5], "half": 0, "arrested": false}, "lines": [["park", "How many people have you talked to?"], ["price", "Enough."], ["park", "That's not a number."], ["cruz", "Most of the ones who were in the building."], ["park", "Of those, how many have told you something you've since found out wasn't so?"]], "replies": [{"by": "cruz", "say": "Two, that I know of.", "lines": [["park", "Then assume three. Go back and be polite about it."]]}, {"by": "price", "say": "All of them.", "lines": [["park", "That's my experience as well. What matters is why. Good morning."]]}, {"by": "price", "say": "You want it by name?", "lines": [["park", "I want it by tonight. By name would be nice."]]}]},
-  {"id": "lab", "at": "start", "from": "park", "rank": 1, "when": {"blocks": [1, 4], "has": ["i_tape", "i_shards", "i_paint"], "arrested": false}, "lines": [["park", "The lab wants to know whether you've sent them a crime scene or a yard sale."], ["price", "Who said that?"], ["park", "He didn't give his name. He did give me the count. Is all of it something?"], ["cruz", "We won't know until they look."], ["park", "That's what I told him. I'd like it to have been true."]]},
-  {"id": "papers_in", "at": "start", "from": "vega", "rank": 2, "when": {"has": ["r_paper"]}, "lines": [["vega", "You see the Courier? You're on page three. \"County detectives.\""], ["price", "They spell it right?"], ["vega", "\"Detectives\"? Yeah."], ["cruz", "What did they say about her?"], ["vega", "That she's beloved. They got the closet in there, though. Whoever knew about that closet, now everybody knows about that closet."], ["price", "I can read."], ["vega", "I'm just the paperboy."]]},
-  {"id": "major", "at": "start", "from": "park", "rank": 2, "when": {"has": ["r_paper"], "blocks": [3, 8], "arrested": false}, "lines": [["park", "The Major read about a closet over his eggs. I had told him there was something we were keeping back. He asked me what we were keeping back now."], ["cruz", "What did you say?"], ["park", "I said he should finish his breakfast. Is there anything else I ought to hear from you before I hear it from him?"]], "replies": [{"by": "cruz", "say": "No. That was the only thing.", "lines": [["park", "Then we have nothing left to spill. That's one way to run it."]]}, {"by": "price", "say": "She'd have printed it anyway.", "lines": [["park", "Possibly. She'd have had to work for it."]]}]},
-  {"id": "lawyer_called", "at": "end", "from": "park", "rank": 2, "when": {"lawyer": true}, "lines": [["park", "I hear somebody asked for a lawyer today."], ["price", "They read the card."], ["park", "You read it to them. What was the last question before that?"], ["cruz", "I'd have to look at the tape."], ["park", "Do. Whatever it was, it was one question too many, or it was the right one. I'd like to know which before their lawyer does."]], "replies": [{"by": "price", "say": "It was the right one.", "lines": [["park", "You're quick to say so. Write it down while you still think it."]]}, {"by": "cruz", "say": "It may have been me.", "lines": [["park", "It's always somebody. Go home, Elena."]]}]},
-  {"id": "promise_made", "at": "end", "from": "bell", "rank": 2, "when": {"promise": "cruz"}, "lines": [["bell", "You promised somebody something."], ["cruz", "How do you know that?"], ["bell", "You've been looking at your own handwriting for ten minutes."], ["cruz", "It was a small thing."], ["bell", "Can you do it?"]], "replies": [{"by": "cruz", "say": "I think so.", "lines": [["bell", "Do it first, then. Tomorrow, before anything."]]}, {"by": "cruz", "say": "I don't know.", "lines": [["bell", "Then they've got something on you. That's all right. Just know it."]]}]},
-  {"id": "promise_price", "at": "end", "from": "vega", "rank": 2, "when": {"promise": "price"}, "lines": [["vega", "Is it true? Price gave his word to somebody?"], ["price", "Who told you that?"], ["vega", "Everybody. It went around the building. They're calling the Courier."], ["cruz", "He did it very nicely."], ["price", "I said I'd look into something."], ["vega", "That's what my father said about the garage door. You know how long that was?"]]},
-  {"id": "searched", "at": "end", "from": "vega", "rank": 2, "when": {"searched": true}, "lines": [["vega", "You went through somebody's place? How was it?"], ["price", "Dusty."], ["vega", "They watch you?"], ["cruz", "They always watch. You pick up a hairbrush, and you can feel it."], ["vega", "I did one last year, the guy made us lunch. Whole time. \"You want mustard?\" We found nine television sets."], ["price", "Did you eat it?"], ["vega", "It was a good sandwich."]]},
-  {"id": "searched_park", "at": "start", "from": "park", "rank": 2, "when": {"searched": true, "arrested": false}, "lines": [["park", "I signed for a door yesterday. What did I get for it?"], ["price", "A list."], ["park", "I have the list. I'm asking which line on it you'd show a jury first."]], "replies": [{"by": "price", "say": "I'd let them pick.", "lines": [["park", "They will. Have an answer ready for the one they pick."]]}, {"by": "cruz", "say": "I'm not sure any of it says what we want it to say.", "lines": [["park", "That's the first useful thing anyone's told me about it. Keep not being sure."]]}]},
-  {"id": "wilma", "at": "end", "from": "varney", "when": {"blocks": [1, 5], "half": 1}, "lines": [["varney", "Your wife's on two, Price."], ["price", "Tell her I left."], ["varney", "I told her you were standing here. She wants to know do you own a coat."], ["price", "It's in the car."], ["varney", "She says it's on the chair. Which one of you's the detective?"], ["cruz", "She is."]]},
-  {"id": "marek_look", "at": "end", "from": "park", "rank": 1, "when": {"just": ["marek"], "has": ["s_marek_sale"]}, "lines": [["park", "Mr. Marek rang me after you left. He wanted to thank us for our courtesy."], ["price", "What's he want?"], ["park", "I wondered that. I've had four people thank me in this job. Two of them were being sentenced. What did he tell you?"], ["cruz", "Something he was ashamed of."], ["park", "And do you think that was all of it, or only the part he'd practiced?"]]},
-  {"id": "tina_after", "at": "end", "from": "bell", "rank": 1, "when": {"just": ["tina"]}, "lines": [["bell", "The girl with the cups."], ["cruz", "She never stopped moving. She folded one napkin nine times."], ["bell", "What was she saying when she did it?"], ["price", "Everything. She says everything."], ["bell", "Then the napkin's the only quiet thing you've got."]]},
-  {"id": "pruitt_after", "at": "end", "from": "vega", "rank": 1, "when": {"just": ["pruitt"]}, "lines": [["vega", "You saw Mrs. Pruitt? What'd she say about me?"], ["price", "She didn't."], ["vega", "Good. I broke her window in 1966. Baseball. I've been crossing the street since."], ["cruz", "She'd remember that."], ["vega", "She remembers everything. That's what I'm telling you. You ask her about it, though, she'll say the ball was bigger."]]},
-  {"id": "carol_after", "at": "end", "from": "bell", "when": {"met": ["carol"], "blocks": [1, 7]}, "lines": [["bell", "You talked to the sister."], ["cruz", "There was a baby the whole time. I kept losing half of it."], ["bell", "Whose side is she on?"], ["price", "His."], ["bell", "Before you told her what it was, or after?"], ["cruz", "Before she'd heard one word."], ["bell", "Hm."]]},
-  {"id": "cabrera_after", "at": "end", "from": "park", "rank": 2, "when": {"just": ["cabrera"]}, "lines": [["park", "You talked to Mrs. Cabrera. That isn't our robbery."], ["price", "It was somebody's."], ["park", "It was. I have the file. It's two pages, and one of them is a parking ticket. How was she?"], ["cruz", "Civil. I wouldn't have been."], ["park", "Leave it on my desk. I'll have somebody call on her who doesn't need anything."]]},
-  {"id": "cabrera_market", "at": "start", "from": "vega", "when": {"blocks": [2, 7], "met": ["cabrera"]}, "lines": [["vega", "My aunt gets her bread at Cabrera's. She says somebody finally asked the lady about October."], ["price", "That was us."], ["vega", "I know it was you. She says you didn't buy anything."], ["cruz", "Were we supposed to?"], ["vega", "It's a counter with bread in it, Elena. You buy the bread."]]},
-  {"id": "denny_bench", "at": "end", "from": "varney", "rank": 1, "when": {"just": ["denny"], "blocks": [2, 7]}, "lines": [["varney", "You had the big kid today. Rusk."], ["price", "What about him?"], ["varney", "Nothing. My guy at the light on Bird Road says he waves. Every car. Cruiser goes by, he waves."], ["cruz", "Is that bad?"], ["varney", "Who waves at a cop? I'm asking. I've been doing this twenty-six years, I never had one wave."]]},
-  {"id": "thin", "at": "start", "from": "bell", "when": {"blocks": [3, 6], "arrested": false}, "lines": [["bell", "You've had this three days."], ["price", "Two and a half."], ["bell", "Who told you the story first?"], ["cruz", "Mrs. Pell."], ["bell", "And everybody since, you've been asking about her story. What would you ask if she hadn't told you one?"]], "replies": [{"by": "cruz", "say": "Who else was awake.", "lines": [["bell", "Go on."], ["cruz", "That's as far as I've got."]]}, {"by": "price", "say": "I'd have to start over.", "lines": [["bell", "It's early. I would."]]}]},
-  {"id": "arrest_vega", "at": "start", "from": "vega", "rank": 3, "when": {"arrested": true}, "lines": [["vega", "They told me downstairs you got a 39."], ["price", "That's right."], ["vega", "So why do you look like that? When I get one I buy a round."], ["cruz", "I was standing there for the shoelaces. Not a word. Just handed them over."], ["vega", "Yeah. The bad ones do that too, you know. My first partner told me that. He said, \"Luis, everybody's quiet at the shoelaces.\""]]},
-  {"id": "arrest_varney", "at": "end", "from": "varney", "rank": 3, "when": {"arrested": true}, "lines": [["varney", "Your guest won't eat."], ["cruz", "What did you give them?"], ["varney", "Bologna. Nobody eats it. I'm only reporting it. It goes on a form, \"refused bologna.\" You want me to go across the street for something?"]], "replies": [{"by": "cruz", "say": "Yes. Please. Here.", "lines": [["varney", "Keep your money. I'll put it down as bologna."]]}, {"by": "price", "say": "They'll eat when they're hungry.", "lines": [["varney", "That's what I put on the form."]]}]},
-  {"id": "sunday", "at": "start", "from": "varney", "rank": 2, "when": {"blocks": [6, 7]}, "lines": [["varney", "It's Sunday. You know who's in on a Sunday? You two, and a fella who says he's Governor Graham."], ["price", "Is he?"], ["varney", "I've been calling him sir, to be safe. You need anything run, tell me now. Records has one girl on, and she's got a radio."], ["cruz", "Thanks, Ed."], ["varney", "Don't thank me. Bring me back a paper. The funnies."]]},
-  {"id": "ending_night", "at": "end", "from": "park", "rank": 3, "when": {"blocks": [7, 7], "arrested": false}, "lines": [["park", "Sit down, both of you. Tomorrow somebody will ask me whether we did this properly. Not whether we got anyone. Properly."], ["price", "Who's asking?"], ["park", "Me. Who haven't you gone back to?"]], "replies": [{"by": "cruz", "say": "The one I liked.", "lines": [["park", "That's usually the one. There's still time to go and like them less."]]}, {"by": "price", "say": "The one I yelled at.", "lines": [["park", "Then you know where you'll be in the morning. Take your hat off when you get there."]]}]},
-  {"id": "dunne_calls", "at": "end", "from": "varney", "rank": 1, "when": {"blocks": [1, 4], "lacks": ["r_paper"]}, "lines": [["varney", "That Dunne woman from the Courier's called four times. I told her you were at church."], ["price", "It's a weekday."], ["varney", "She said that. She said, \"Which church?\" I hung up. What was I supposed to say?"], ["cruz", "Lutheran."], ["varney", "Look at him. Who's going to believe Lutheran?"]]}
+  {
+   "id": "keys",
+   "at": "start",
+   "from": "varney",
+   "rank": 5,
+   "when": {"blocks": [0, 0]},
+   "lines": [
+    ["varney", "Hold it. Somebody signs for the car."],
+    ["price", "I signed for it Tuesday."],
+    ["varney", "That was Tuesday. The rink's called twice this morning. She wants to know when she can open."],
+    ["cruz", "What did you tell her?"],
+    ["varney", "I said somebody was on the way. Is somebody on the way?"],
+    ["price", "Give me the keys, Ed."],
+    ["varney", "You get one call on that radio while you're out. I've got the whole south end on this desk, so think about it before you make it."]
+   ]
+  },
+  {
+   "id": "call_sheet",
+   "at": "start",
+   "from": "park",
+   "rank": 4,
+   "when": {"blocks": [1, 1], "all": ["s_nora_robbery"]},
+   "lines": [
+    ["park", "What do we know?"],
+    ["price", "One man, a mask, a gun. Twenty-one hundred and change."],
+    ["park", "That's the call sheet. I've read the call sheet."],
+    ["cruz", "She was alone with him for four minutes, Lieutenant. She still can't sit in one place."],
+    ["park", "The Major wants a sentence from me by six. What's my sentence?"]
+   ],
+   "replies": [
+    {"by": "cruz", "say": "Tell him we have a good witness and we're still talking to her.", "lines": [["park", "That's a sentence. Thank you. Now go and make it true."]]},
+    {"by": "price", "say": "Tell him it's Thursday.", "lines": [["park", "He has a calendar, Martin. Try to have something he hasn't got by tomorrow."]]},
+    {"by": "price", "say": "Tell him we don't know yet.", "lines": [["park", "He won't like it. He'll like it better than hearing it from the Courier. All right."]]}
+   ]
+  },
+  {
+   "id": "late_light",
+   "at": "start",
+   "from": "bell",
+   "when": {"blocks": [2, 3]},
+   "lines": [
+    ["bell", "You were here late. The light was on."],
+    ["price", "I was reading."],
+    ["bell", "And?"],
+    ["price", "I read it again."],
+    ["cruz", "They all tell me what they heard. I can't get anybody to tell me what they saw."],
+    ["bell", "What did they do with their hands?"],
+    ["cruz", "Who?"],
+    ["bell", "Any of them."]
+   ]
+  },
+  {
+   "id": "four_guys",
+   "at": "start",
+   "from": "vega",
+   "when": {"blocks": [2, 4]},
+   "lines": [
+    ["vega", "Listen, on the street it was four guys. That was last night. This morning it's two guys and a van."],
+    ["price", "It was one."],
+    ["vega", "One. See, now I've got something. What else?"],
+    ["cruz", "What else are they saying?"],
+    ["vega", "That she's got a trunk full of money under the floor. My aunt told me that. My aunt's never been in the place."],
+    ["price", "Then she knows as much as we do."]
+   ]
+  },
+  {
+   "id": "messages",
+   "at": "start",
+   "from": "varney",
+   "when": {"blocks": [2, 6]},
+   "lines": [
+    ["varney", "Messages. Price, your wife. The pot roast's in the icebox."],
+    ["price", "Which shelf?"],
+    ["varney", "I'm not calling her back. Cruz, there's a lady who won't leave her name. She says she knows who did the rink."],
+    ["cruz", "Who?"],
+    ["varney", "Her husband. He also did the bank on Coral Way, and Kennedy."],
+    ["cruz", "Did you get a number?"],
+    ["varney", "I've had her number since August."]
+   ]
+  },
+  {
+   "id": "saturday",
+   "at": "start",
+   "from": "park",
+   "rank": 3,
+   "when": {"blocks": [4, 4], "arrested": false},
+   "lines": [
+    ["park", "It's Saturday. Nine robberies on that road since Labor Day, and this one makes ten. Who has something I can use?"],
+    ["price", "I could bring you somebody by lunch."],
+    ["park", "Could you?"],
+    ["price", "I didn't say it'd be the right somebody."],
+    ["park", "The last people in this building made four arrests and lost all four. I'd like to be told now if we're about to make it five."]
+   ],
+   "replies": [
+    {"by": "cruz", "say": "We aren't there. I'd rather say so.", "lines": [["park", "So would I. Tell me first when that changes. Not the hallway. Me."]]},
+    {"by": "price", "say": "I've got a name. I haven't got the rest.", "lines": [["park", "Then nobody hears the name. Bring me the rest."]]},
+    {"by": "price", "say": "Give me till tomorrow.", "lines": [["park", "You were always going to have till tomorrow. I'm asking what you'll do with it."]]}
+   ]
+  },
+  {
+   "id": "last_day",
+   "at": "start",
+   "from": "park",
+   "rank": 3,
+   "when": {"blocks": [6, 6], "arrested": false},
+   "lines": [
+    ["park", "You have today. Tonight I either sign something or I put this in the drawer with the others."],
+    ["cruz", "How many are in there?"],
+    ["park", "I stopped counting when it stuck."],
+    ["price", "What does the Major say?"],
+    ["park", "That's above this room. What do you need from me?"],
+    ["cruz", "A car that starts."],
+    ["park", "Take mine."]
+   ]
+  },
+  {
+   "id": "downstairs",
+   "at": "start",
+   "from": "park",
+   "rank": 4,
+   "when": {"arrested": true},
+   "lines": [
+    ["park", "Somebody is in a cell downstairs on your word. Which of you wrote this up?"],
+    ["price", "I did."],
+    ["park", "It says \"evasive.\" That's an opinion. What did you see?"],
+    ["price", "I asked a question and didn't get an answer."],
+    ["park", "Then write that. A lawyer can do nothing with that. He can do an hour on \"evasive.\""],
+    ["cruz", "We'll fix it."],
+    ["park", "Before it goes across town, please. I've read files from this building. I know what they look like without the second page."]
+   ]
+  },
+  {
+   "id": "six_o_clock",
+   "at": "start",
+   "from": "park",
+   "rank": 5,
+   "when": {"blocks": [8, 8], "arrested": false},
+   "lines": [
+    ["park", "Close the door, Martin. Do you have somebody, or do I call the Major?"],
+    ["cruz", "What happens if you call him?"],
+    ["park", "He says he understands. I haven't heard him say it twice about the same thing."],
+    ["price", "How long have we got?"],
+    ["park", "I'm putting my coat on slowly."]
+   ]
+  },
+  {
+   "id": "nora_first",
+   "at": "end",
+   "from": "park",
+   "rank": 2,
+   "when": {"blocks": [0, 0], "just": ["nora"]},
+   "lines": [
+    ["park", "How is she?"],
+    ["cruz", "She kept her coat on the whole time. Indoors."],
+    ["price", "She can count. She had it to the dollar."],
+    ["park", "If this gets to a courtroom, she's the one who sits in the chair. Will she hold up?"]
+   ],
+   "replies": [
+    {"by": "cruz", "say": "She'll hold up. I don't know what it'll cost her.", "lines": [["park", "Find out before I need her to. Go and see her when you don't want anything."]]},
+    {"by": "price", "say": "I'd put her up there tomorrow.", "lines": [["park", "You'd put her up there because she's angry. Salas will wait until she's tired."]]},
+    {"by": "price", "say": "She's sure of herself. I'd like to know if she's right.", "lines": [["park", "Good. So will everybody else, and they'll ask her less nicely."]]}
+   ]
+  },
+  {
+   "id": "tall_kid",
+   "at": "end",
+   "from": "vega",
+   "rank": 1,
+   "when": {"just": ["denny"], "blocks": [0, 5]},
+   "lines": [
+    ["vega", "How was the kid?"],
+    ["price", "Which kid?"],
+    ["vega", "The tall one. With the mop."],
+    ["price", "He's lying."],
+    ["vega", "Elena?"],
+    ["cruz", "About something."],
+    ["vega", "That's two answers. I only had room for one."]
+   ],
+   "replies": [
+    {"by": "price", "say": "Then write down mine.", "lines": [["vega", "You said the same thing about the mailman. He's got a new route, you know that? He asked for it."]]},
+    {"by": "cruz", "say": "He said please to me. I keep hearing it.", "lines": [["vega", "Somebody taught him that. I'd want to know was it his mother or a judge."]]}
+   ]
+  },
+  {
+   "id": "game_man",
+   "at": "end",
+   "from": "vega",
+   "rank": 1,
+   "when": {"just": ["dutton"]},
+   "lines": [
+    ["vega", "So what's he like, the game man?"],
+    ["price", "He told me three jokes."],
+    ["vega", "Any good?"],
+    ["price", "I heard them in the Army."],
+    ["cruz", "He talks until you forget what you asked him. I had to look at my own notes."],
+    ["vega", "I got an uncle like that. Sells carpet. You know what I do? I ask him what time it is. He can't make anything out of that."]
+   ]
+  },
+  {
+   "id": "radio_kid",
+   "at": "end",
+   "from": "bell",
+   "rank": 1,
+   "when": {"just": ["skip"]},
+   "lines": [
+    ["bell", "What did he do?"],
+    ["price", "He talked like a radio."],
+    ["bell", "All the way through?"],
+    ["cruz", "He stops, sometimes. He's younger when he stops."],
+    ["bell", "What were you asking, when he stopped?"],
+    ["cruz", "I'd have to look."],
+    ["bell", "I'd look."]
+   ]
+  },
+  {
+   "id": "leaned",
+   "at": "end",
+   "from": "park",
+   "rank": 3,
+   "when": {"threat": "price"},
+   "lines": [
+    ["park", "One of you leaned on somebody today. I had a telephone call about it."],
+    ["price", "That was me."],
+    ["park", "Did it work?"],
+    ["price", "I got an answer."],
+    ["park", "That isn't what I asked. Write down what you said. Word for word, tonight, before you remember it kindly."]
+   ],
+   "replies": [
+    {"by": "price", "say": "It wasn't that bad.", "lines": [["park", "Then it won't take you long to write."]]},
+    {"by": "price", "say": "You want it with the swearing?", "lines": [["park", "I want it the way a judge is going to hear it. Yes."]]},
+    {"by": "cruz", "say": "I was there. I'll write one too.", "lines": [["park", "Do it in another room. I want two, and I don't want them to match."]]}
+   ]
+  },
+  {
+   "id": "car_back",
+   "at": "end",
+   "from": "varney",
+   "when": {"blocks": [1, 7]},
+   "lines": [
+    ["varney", "Car back?"],
+    ["price", "It pulls to the left."],
+    ["varney", "It's pulled to the left since 1979. You get anybody?"],
+    ["price", "You'd have heard."],
+    ["varney", "I hear everything, and nobody tells me a thing. Your sister called, Cruz. No, somebody's sister. I wrote it down."],
+    ["cruz", "It says \"sister called.\""],
+    ["varney", "Well, there you are."]
+   ]
+  },
+  {
+   "id": "since_morning",
+   "at": "end",
+   "from": "park",
+   "when": {"blocks": [1, 5], "half": 1},
+   "lines": [["park", "Before you go. What do you know tonight that you didn't know this morning?"]],
+   "replies": [
+    {"by": "price", "say": "Less.", "lines": [["park", "I believe that. Which part did you lose?"], ["price", "The part I liked."]]},
+    {"by": "cruz", "say": "Who's scared.", "lines": [["park", "Of what?"], ["cruz", "I haven't got that far."], ["park", "Get that far. People are scared of us, Elena. That isn't evidence of anything."]]},
+    {"by": "price", "say": "I know what doors they've got.", "lines": [["park", "That's a start. Now tell me who goes through them."], ["price", "Tomorrow."]]}
+   ]
+  },
+  {
+   "id": "rice",
+   "at": "end",
+   "from": "bell",
+   "when": {"blocks": [2, 6]},
+   "lines": [
+    ["bell", "There's coffee. Vega made it."],
+    ["price", "Then there isn't coffee."],
+    ["bell", "Somebody told you something today. You've both got the look."],
+    ["cruz", "Somebody told me a lot of things."],
+    ["bell", "Which one do you keep going back to?"],
+    ["cruz", "What they left out. I don't have it yet. I only know there's a hole."],
+    ["bell", "Leave it a hole. Somebody will fall in."]
+   ]
+  },
+  {
+   "id": "gas",
+   "at": "start",
+   "from": "varney",
+   "when": {"blocks": [1, 3]},
+   "lines": [
+    ["varney", "You brought it back with the needle on E."],
+    ["price", "It was on E when I got it."],
+    ["varney", "Everybody says that. I've got a chart. You know who's never on E? The chaplain."],
+    ["cruz", "We'll fill it."],
+    ["varney", "You'll fill it. She says you'll fill it. Hold on. District, Varney. No, ma'am, he can't, he's a snake, he hasn't got a collar."]
+   ]
+  },
+  {
+   "id": "shoes",
+   "at": "start",
+   "from": "bell",
+   "when": {"blocks": [1, 4], "has": ["i_shoe"]},
+   "lines": [
+    ["bell", "Somebody left you a foot."],
+    ["price", "Half a one."],
+    ["bell", "In wax?"],
+    ["cruz", "She'd just had it done. They're more upset about the floor than the money, some of them."],
+    ["bell", "What did they look at first, when you showed it to them?"]
+   ],
+   "replies": [
+    {"by": "cruz", "say": "The floor. Every one of them.", "lines": [["bell", "Go on looking at who doesn't."]]},
+    {"by": "price", "say": "Me.", "lines": [["bell", "They would. You were the one holding it."]]}
+   ]
+  },
+  {
+   "id": "eggs",
+   "at": "start",
+   "from": "vega",
+   "when": {"blocks": [1, 5], "half": 0},
+   "lines": [
+    ["vega", "Listen, you eat? You didn't eat. My mother sent croquetas. She thinks Bell's too thin."],
+    ["price", "What about me?"],
+    ["vega", "She's seen you. So where are you going first?"],
+    ["cruz", "Bird Road."],
+    ["vega", "Tell whoever's got the snack bar I want my quarter back. 1961."]
+   ]
+  },
+  {
+   "id": "witness_count",
+   "at": "start",
+   "from": "park",
+   "rank": 1,
+   "when": {"blocks": [2, 5], "half": 0, "arrested": false},
+   "lines": [
+    ["park", "How many people have you talked to?"],
+    ["price", "Enough."],
+    ["park", "That's not a number."],
+    ["cruz", "Most of the ones who were in the building."],
+    ["park", "Of those, how many have told you something you've since found out wasn't so?"]
+   ],
+   "replies": [
+    {"by": "cruz", "say": "Two, that I know of.", "lines": [["park", "Then assume three. Go back and be polite about it."]]},
+    {"by": "price", "say": "All of them.", "lines": [["park", "That's my experience as well. What matters is why. Good morning."]]},
+    {"by": "price", "say": "You want it by name?", "lines": [["park", "I want it by tonight. By name would be nice."]]}
+   ]
+  },
+  {
+   "id": "lab",
+   "at": "start",
+   "from": "park",
+   "rank": 1,
+   "when": {"blocks": [1, 4], "has": ["i_tape", "i_shards", "i_paint"], "arrested": false},
+   "lines": [
+    ["park", "The lab wants to know whether you've sent them a crime scene or a yard sale."],
+    ["price", "Who said that?"],
+    ["park", "He didn't give his name. He did give me the count. Is all of it something?"],
+    ["cruz", "We won't know until they look."],
+    ["park", "That's what I told him. I'd like it to have been true."]
+   ]
+  },
+  {
+   "id": "papers_in",
+   "at": "start",
+   "from": "vega",
+   "rank": 2,
+   "when": {"has": ["r_paper"]},
+   "lines": [
+    ["vega", "You see the Courier? You're on page three. \"County detectives.\""],
+    ["price", "They spell it right?"],
+    ["vega", "\"Detectives\"? Yeah."],
+    ["cruz", "What did they say about her?"],
+    ["vega", "That she's beloved. They got the closet in there, though. Whoever knew about that closet, now everybody knows about that closet."],
+    ["price", "I can read."],
+    ["vega", "I'm just the paperboy."]
+   ]
+  },
+  {
+   "id": "major",
+   "at": "start",
+   "from": "park",
+   "rank": 2,
+   "when": {"has": ["r_paper"], "blocks": [3, 8], "arrested": false},
+   "lines": [
+    ["park", "The Major read about a closet over his eggs. I had told him there was something we were keeping back. He asked me what we were keeping back now."],
+    ["cruz", "What did you say?"],
+    ["park", "I said he should finish his breakfast. Is there anything else I ought to hear from you before I hear it from him?"]
+   ],
+   "replies": [
+    {"by": "cruz", "say": "No. That was the only thing.", "lines": [["park", "Then we have nothing left to spill. That's one way to run it."]]},
+    {"by": "price", "say": "She'd have printed it anyway.", "lines": [["park", "Possibly. She'd have had to work for it."]]}
+   ]
+  },
+  {
+   "id": "lawyer_called",
+   "at": "end",
+   "from": "park",
+   "rank": 2,
+   "when": {"lawyer": true},
+   "lines": [
+    ["park", "I hear somebody asked for a lawyer today."],
+    ["price", "They read the card."],
+    ["park", "You read it to them. What was the last question before that?"],
+    ["cruz", "I'd have to look at the tape."],
+    ["park", "Do. Whatever it was, it was one question too many, or it was the right one. I'd like to know which before their lawyer does."]
+   ],
+   "replies": [
+    {"by": "price", "say": "It was the right one.", "lines": [["park", "You're quick to say so. Write it down while you still think it."]]},
+    {"by": "cruz", "say": "It may have been me.", "lines": [["park", "It's always somebody. Go home, Elena."]]}
+   ]
+  },
+  {
+   "id": "promise_made",
+   "at": "end",
+   "from": "bell",
+   "rank": 2,
+   "when": {"promise": "cruz"},
+   "lines": [
+    ["bell", "You promised somebody something."],
+    ["cruz", "How do you know that?"],
+    ["bell", "You've been looking at your own handwriting for ten minutes."],
+    ["cruz", "It was a small thing."],
+    ["bell", "Can you do it?"]
+   ],
+   "replies": [
+    {"by": "cruz", "say": "I think so.", "lines": [["bell", "Do it first, then. Tomorrow, before anything."]]},
+    {"by": "cruz", "say": "I don't know.", "lines": [["bell", "Then they've got something on you. That's all right. Just know it."]]}
+   ]
+  },
+  {
+   "id": "promise_price",
+   "at": "end",
+   "from": "vega",
+   "rank": 2,
+   "when": {"promise": "price"},
+   "lines": [
+    ["vega", "Is it true? Price gave his word to somebody?"],
+    ["price", "Who told you that?"],
+    ["vega", "Everybody. It went around the building. They're calling the Courier."],
+    ["cruz", "He did it very nicely."],
+    ["price", "I said I'd look into something."],
+    ["vega", "That's what my father said about the garage door. You know how long that was?"]
+   ]
+  },
+  {
+   "id": "searched",
+   "at": "end",
+   "from": "vega",
+   "rank": 2,
+   "when": {"searched": true},
+   "lines": [
+    ["vega", "You went through somebody's place? How was it?"],
+    ["price", "Dusty."],
+    ["vega", "They watch you?"],
+    ["cruz", "They always watch. You pick up a hairbrush, and you can feel it."],
+    ["vega", "I did one last year, the guy made us lunch. Whole time. \"You want mustard?\" We found nine television sets."],
+    ["price", "Did you eat it?"],
+    ["vega", "It was a good sandwich."]
+   ]
+  },
+  {
+   "id": "searched_park",
+   "at": "start",
+   "from": "park",
+   "rank": 2,
+   "when": {"searched": true, "arrested": false},
+   "lines": [
+    ["park", "I signed for a door yesterday. What did I get for it?"],
+    ["price", "A list."],
+    ["park", "I have the list. I'm asking which line on it you'd show a jury first."]
+   ],
+   "replies": [
+    {"by": "price", "say": "I'd let them pick.", "lines": [["park", "They will. Have an answer ready for the one they pick."]]},
+    {"by": "cruz", "say": "I'm not sure any of it says what we want it to say.", "lines": [["park", "That's the first useful thing anyone's told me about it. Keep not being sure."]]}
+   ]
+  },
+  {
+   "id": "wilma",
+   "at": "end",
+   "from": "varney",
+   "when": {"blocks": [1, 5], "half": 1},
+   "lines": [
+    ["varney", "Your wife's on two, Price."],
+    ["price", "Tell her I left."],
+    ["varney", "I told her you were standing here. She wants to know do you own a coat."],
+    ["price", "It's in the car."],
+    ["varney", "She says it's on the chair. Which one of you's the detective?"],
+    ["cruz", "She is."]
+   ]
+  },
+  {
+   "id": "marek_look",
+   "at": "end",
+   "from": "park",
+   "rank": 1,
+   "when": {"just": ["marek"], "has": ["s_marek_sale"]},
+   "lines": [
+    ["park", "Mr. Marek rang me after you left. He wanted to thank us for our courtesy."],
+    ["price", "What's he want?"],
+    ["park", "I wondered that. I've had four people thank me in this job. Two of them were being sentenced. What did he tell you?"],
+    ["cruz", "Something he was ashamed of."],
+    ["park", "And do you think that was all of it, or only the part he'd practiced?"]
+   ]
+  },
+  {
+   "id": "tina_after",
+   "at": "end",
+   "from": "bell",
+   "rank": 1,
+   "when": {"just": ["tina"]},
+   "lines": [
+    ["bell", "The girl with the cups."],
+    ["cruz", "She never stopped moving. She folded one napkin nine times."],
+    ["bell", "What was she saying when she did it?"],
+    ["price", "Everything. She says everything."],
+    ["bell", "Then the napkin's the only quiet thing you've got."]
+   ]
+  },
+  {
+   "id": "pruitt_after",
+   "at": "end",
+   "from": "vega",
+   "rank": 1,
+   "when": {"just": ["pruitt"]},
+   "lines": [
+    ["vega", "You saw Mrs. Pruitt? What'd she say about me?"],
+    ["price", "She didn't."],
+    ["vega", "Good. I broke her window in 1966. Baseball. I've been crossing the street since."],
+    ["cruz", "She'd remember that."],
+    ["vega", "She remembers everything. That's what I'm telling you. You ask her about it, though, she'll say the ball was bigger."]
+   ]
+  },
+  {
+   "id": "carol_after",
+   "at": "end",
+   "from": "bell",
+   "when": {"met": ["carol"], "blocks": [1, 7]},
+   "lines": [
+    ["bell", "You talked to the sister."],
+    ["cruz", "There was a baby the whole time. I kept losing half of it."],
+    ["bell", "Whose side is she on?"],
+    ["price", "His."],
+    ["bell", "Before you told her what it was, or after?"],
+    ["cruz", "Before she'd heard one word."],
+    ["bell", "Hm."]
+   ]
+  },
+  {
+   "id": "cabrera_after",
+   "at": "end",
+   "from": "park",
+   "rank": 2,
+   "when": {"just": ["cabrera"]},
+   "lines": [
+    ["park", "You talked to Mrs. Cabrera. That isn't our robbery."],
+    ["price", "It was somebody's."],
+    ["park", "It was. I have the file. It's two pages, and one of them is a parking ticket. How was she?"],
+    ["cruz", "Civil. I wouldn't have been."],
+    ["park", "Leave it on my desk. I'll have somebody call on her who doesn't need anything."]
+   ]
+  },
+  {
+   "id": "cabrera_market",
+   "at": "start",
+   "from": "vega",
+   "when": {"blocks": [2, 7], "met": ["cabrera"]},
+   "lines": [
+    ["vega", "My aunt gets her bread at Cabrera's. She says somebody finally asked the lady about October."],
+    ["price", "That was us."],
+    ["vega", "I know it was you. She says you didn't buy anything."],
+    ["cruz", "Were we supposed to?"],
+    ["vega", "It's a counter with bread in it, Elena. You buy the bread."]
+   ]
+  },
+  {
+   "id": "denny_bench",
+   "at": "end",
+   "from": "varney",
+   "rank": 1,
+   "when": {"just": ["denny"], "blocks": [2, 7]},
+   "lines": [
+    ["varney", "You had the big kid today. Rusk."],
+    ["price", "What about him?"],
+    ["varney", "Nothing. My guy at the light on Bird Road says he waves. Every car. Cruiser goes by, he waves."],
+    ["cruz", "Is that bad?"],
+    ["varney", "Who waves at a cop? I'm asking. I've been doing this twenty-six years, I never had one wave."]
+   ]
+  },
+  {
+   "id": "thin",
+   "at": "start",
+   "from": "bell",
+   "when": {"blocks": [3, 6], "arrested": false},
+   "lines": [
+    ["bell", "You've had this three days."],
+    ["price", "Two and a half."],
+    ["bell", "Who told you the story first?"],
+    ["cruz", "Mrs. Pell."],
+    ["bell", "And everybody since, you've been asking about her story. What would you ask if she hadn't told you one?"]
+   ],
+   "replies": [
+    {"by": "cruz", "say": "Who else was awake.", "lines": [["bell", "Go on."], ["cruz", "That's as far as I've got."]]},
+    {"by": "price", "say": "I'd have to start over.", "lines": [["bell", "It's early. I would."]]}
+   ]
+  },
+  {
+   "id": "arrest_vega",
+   "at": "start",
+   "from": "vega",
+   "rank": 3,
+   "when": {"arrested": true},
+   "lines": [
+    ["vega", "They told me downstairs you got a 39."],
+    ["price", "That's right."],
+    ["vega", "So why do you look like that? When I get one I buy a round."],
+    ["cruz", "I was standing there for the shoelaces. Not a word. Just handed them over."],
+    ["vega", "Yeah. The bad ones do that too, you know. My first partner told me that. He said, \"Luis, everybody's quiet at the shoelaces.\""]
+   ]
+  },
+  {
+   "id": "arrest_varney",
+   "at": "end",
+   "from": "varney",
+   "rank": 3,
+   "when": {"arrested": true},
+   "lines": [
+    ["varney", "Your guest won't eat."],
+    ["cruz", "What did you give them?"],
+    ["varney", "Bologna. Nobody eats it. I'm only reporting it. It goes on a form, \"refused bologna.\" You want me to go across the street for something?"]
+   ],
+   "replies": [
+    {"by": "cruz", "say": "Yes. Please. Here.", "lines": [["varney", "Keep your money. I'll put it down as bologna."]]},
+    {"by": "price", "say": "They'll eat when they're hungry.", "lines": [["varney", "That's what I put on the form."]]}
+   ]
+  },
+  {
+   "id": "sunday",
+   "at": "start",
+   "from": "varney",
+   "rank": 2,
+   "when": {"blocks": [6, 7]},
+   "lines": [
+    ["varney", "It's Sunday. You know who's in on a Sunday? You two, and a fella who says he's Governor Graham."],
+    ["price", "Is he?"],
+    ["varney", "I've been calling him sir, to be safe. You need anything run, tell me now. Records has one girl on, and she's got a radio."],
+    ["cruz", "Thanks, Ed."],
+    ["varney", "Don't thank me. Bring me back a paper. The funnies."]
+   ]
+  },
+  {
+   "id": "ending_night",
+   "at": "end",
+   "from": "park",
+   "rank": 3,
+   "when": {"blocks": [7, 7], "arrested": false},
+   "lines": [
+    ["park", "Sit down, both of you. Tomorrow somebody will ask me whether we did this properly. Not whether we got anyone. Properly."],
+    ["price", "Who's asking?"],
+    ["park", "Me. Who haven't you gone back to?"]
+   ],
+   "replies": [
+    {"by": "cruz", "say": "The one I liked.", "lines": [["park", "That's usually the one. There's still time to go and like them less."]]},
+    {"by": "price", "say": "The one I yelled at.", "lines": [["park", "Then you know where you'll be in the morning. Take your hat off when you get there."]]}
+   ]
+  },
+  {
+   "id": "dunne_calls",
+   "at": "end",
+   "from": "varney",
+   "rank": 1,
+   "when": {"blocks": [1, 4], "lacks": ["r_paper"]},
+   "lines": [
+    ["varney", "That Dunne woman from the Courier's called four times. I told her you were at church."],
+    ["price", "It's a weekday."],
+    ["varney", "She said that. She said, \"Which church?\" I hung up. What was I supposed to say?"],
+    ["cruz", "Lutheran."],
+    ["varney", "Look at him. Who's going to believe Lutheran?"]
+   ]
+  },
+  {
+   "id": "hold",
+   "at": "end",
+   "from": "park",
+   "rank": 7,
+   "when": {"all": ["s_nora_unsure"], "lacks": ["s_nora_threat"]},
+   "lines": [
+    ["park", "She gave you a height and took it back. What happens if you press her again?"],
+    ["cruz", "I saw her move her chair so she could see the hall. I'd like to ask her why."],
+    ["bell", "Ask what she can hear through that wall. Give her time to answer."]
+   ]
+  },
+  {"id": "car", "at": "start", "from": "bell", "rank": 7, "when": {"car": true}, "lines": [["bell", "Mrs. Pell asked for a car at closing. Has Ed got it on his sheet?"], ["price", "I haven't seen his sheet."], ["bell", "He's at the desk. One call."]]},
+  {
+   "id": "yellow",
+   "at": "start",
+   "from": "park",
+   "rank": 7,
+   "when": {"has": ["i_ticket"], "unmet": ["artie"]},
+   "lines": [
+    ["park", "Who kept the yellow copy on that brake job?"],
+    ["price", "That's a question for the shop."],
+    ["park", "Then ask while the vehicle is still in the bay. They don't keep them over the weekend for us."]
+   ]
+  },
+  {
+   "id": "delgado",
+   "at": "end",
+   "from": "bell",
+   "rank": 7,
+   "when": {"just": ["manny"]},
+   "lines": [
+    ["bell", "Did you get Delgado's times from somebody besides Delgado?"],
+    ["cruz", "I want the shop times and the time his family saw him."],
+    ["bell", "Put them on separate lines. A man can be right about one."]
+   ]
+  }
  ]
 }

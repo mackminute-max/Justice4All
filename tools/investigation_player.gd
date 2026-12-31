@@ -10,7 +10,7 @@ const Investigation := preload("res://src/investigation/investigation.gd")
 const RngStream := preload("res://src/core/rng_stream.gd")
 
 ## What an experienced detective would look at first, from the plain names on the lists.
-const FIRST := ["i_tape", "i_shoe", "i_shards", "i_paint", "i_drawer", "i_fuse", "i_sleep", "i_cash", "i_skates", "i_bulb", "i_chair", "i_keys"]
+const FIRST := ["i_tape", "i_shoe", "i_shards", "i_paint", "i_ticket", "i_drawer", "i_fuse", "i_sleep", "i_cash", "i_skates", "i_bulb", "i_chair", "i_keys"]
 const ELSEWHERE := ["cabrera", "marcy", "driver"]
 
 var game: Investigation
@@ -84,7 +84,7 @@ func _order(there: Array) -> Array:
 func _worth_marking(id: String) -> bool:
 	if style == "mark_nothing":
 		return false
-	return style == "mark_all" or id in FIRST or game.data["items"][id].get("plain", false)
+	return style == "mark_all" or id in FIRST or id == "w_cash" or game.data["items"][id].get("plain", false)
 
 
 ## One form for each thing worth it, with the test that suits it. Somebody who marks everything asks about everything.
@@ -199,6 +199,12 @@ func _question(by: String, person: String, asked: Dictionary) -> Dictionary:
 		if int(game.setup["seed"]) % 2 == 1 and id in order:
 			order.erase(id)
 			order.push_front(id)
+	var leads := {"skip": ["t_night", "t_truck", "t_money", "i_shoe"], "nora": ["t_robbery", "t_robber", "s_nora_unsure", "i_ticket"], "artie": ["i_ticket", "t_night", "t_look", "manny"], "manny": ["t_night", "t_robber", "t_door", "t_robbery", "t_money", "i_ticket"], "tina": ["manny"]}
+	for lead: String in leads.get(person, []) if style not in ["mark_nothing", "intimidate"] else []:
+		if lead in game.topics():
+			var follow: Dictionary = fresh.call("ask", lead)
+			if not follow.is_empty():
+				return follow
 	for id: String in order:
 		if id in game.data["people"][person].get("warned_by", []) or game.card(id).get("about", person) != person:
 			continue
@@ -218,12 +224,14 @@ func _desk() -> void:
 		return
 	if game.press_waiting():
 		_do({"type": "press", "answer": ["nothing", "confirm", "trade"][int(game.setup["seed"]) % 3]})
-	for id: String in ["denny", "dutton", "skip", "s_dutton_lodge", "s_denny_address", "s_dutton_hialeah", "s_dutton_clip", "s_skip_station", "s_whit_dutton", "s_skip_truck", "s_tina_home"]:
+	for id: String in ["denny", "dutton", "skip", "manny", "s_dutton_lodge", "s_denny_address", "s_dutton_hialeah", "s_dutton_clip", "s_skip_station", "s_whit_dutton", "s_skip_truck", "s_tina_home"]:
 		if id in game.case_file:
 			_do({"type": "records", "card": id})
 	if style != "mark_all" and game.block >= 2:
 		for id: String in game.waiting_at_lab():
 			_do({"type": "favor", "desk": "lab", "card": id})
+	if style in ["careful", "no_bluff"] and game.block < 4 and "dry" not in game.lab_text("i_ticket") and game.consents.has("reyes") and "reyes" not in game.finished and _do({"type": "consent_search", "place": "reyes"}):
+		return
 	if _file():
 		return
 	# People who only know about something else come after everybody tied to the case.
@@ -242,10 +250,16 @@ func _desk() -> void:
 	if int(game.setup["seed"]) % 4 >= 2:
 		known.reverse()
 	for person: String in known:
-		if person not in ["nora", "marek"] and not game.data["people"][person].get("minor", false) or style == "scene_first" and not game.people.has("nora"):
+		if person == "artie" and not game.people.has(person) or person not in ["nora", "marek"] and not game.data["people"][person].get("minor", false) or style == "scene_first" and not game.people.has("nora"):
 			last[person] = game.people[person]["block"] if game.people.has(person) else -1
 	if style == "scene_first" and not game.people.has("nora"):
 		_visit("nora", squad, false)
+		return
+	if style in ["careful", "no_bluff"] and "pickup" in game.lab_text("i_shards") and "skip" in last and not game.people.has("skip"):
+		_visit("skip", squad, false)
+		return
+	if style in ["careful", "no_bluff"] and "artie" in last and not game.people.has("artie") and "i_ticket" in game.case_file:
+		_visit("artie", squad, false)
 		return
 	if last.is_empty():
 		_do({"type": "wait"})

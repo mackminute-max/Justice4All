@@ -39,37 +39,13 @@
  "sway": 1,
  "rounds": 2,
  "lesser": 3,
- "tie_relations": [
-  "id",
-  "scene",
-  "possession",
-  "confessed",
-  "tampered"
- ],
- "order": [
-  "why",
-  "in",
-  "crime",
-  "away",
-  "after"
- ],
+ "tie_relations": ["id", "scene", "possession", "confessed", "tampered"],
+ "order": ["why", "in", "crime", "away", "after"],
  "verbs": {
-  "ask": {
-   "name": "Ask",
-   "icon": "talk"
-  },
-  "pin": {
-   "name": "Pin Down",
-   "icon": "pinned"
-  },
-  "confront": {
-   "name": "Confront",
-   "icon": "broken"
-  },
-  "small": {
-   "name": "Small Talk",
-   "icon": "person"
-  }
+  "ask": {"name": "Ask", "icon": "talk"},
+  "pin": {"name": "Pin Down", "icon": "pinned"},
+  "confront": {"name": "Confront", "icon": "broken"},
+  "small": {"name": "Small Talk", "icon": "person"}
  },
  "verb_help": {
   "ours": {
@@ -78,30 +54,13 @@
    "confront": "Raises a weak spot before the defense does, or holds them to what they said before.",
    "small": "Settles them, and lets the jury get to know them."
   },
-  "theirs": {
-   "ask": "An open question. The answer may hurt you.",
-   "pin": "Yes or no. It closes off one way out.",
-   "confront": "Puts proof against what they said. It works best once they have no way out.",
-   "small": "Lowers their guard. It uses up the jury's attention."
-  }
+  "theirs": {"ask": "An open question. The answer may hurt you.", "pin": "Yes or no. It closes off one way out.", "confront": "Puts proof against what they said. It works best once they have no way out.", "small": "Lowers their guard. It uses up the jury's attention."}
  },
  "objections": {
-  "foundation": {
-   "name": "Foundation",
-   "text": "The witness hasn't shown how they would know."
-  },
-  "speculation": {
-   "name": "Speculation",
-   "text": "It asks for a guess."
-  },
-  "hearsay": {
-   "name": "Hearsay",
-   "text": "It repeats what somebody else said outside this room."
-  },
-  "leading": {
-   "name": "Leading",
-   "text": "A lawyer is putting words in their own witness's mouth."
-  }
+  "foundation": {"name": "Foundation", "text": "The witness hasn't shown how they would know."},
+  "speculation": {"name": "Speculation", "text": "It asks for a guess."},
+  "hearsay": {"name": "Hearsay", "text": "It repeats what somebody else said outside this room."},
+  "leading": {"name": "Leading", "text": "A lawyer is putting words in their own witness's mouth."}
  },
  "prosecutors": {
   "reyes": {
@@ -132,11 +91,7 @@
     "show": "{name}, this is {show}. You know it?",
     "look": "Look again. Is there anything you can tell us?",
     "repair": "{name}, they cut you off on {about}. Finish it.",
-    "exact": [
-     "All of it. Slow.",
-     "From the top.",
-     "Exactly, please."
-    ],
+    "exact": ["All of it. Slow.", "From the top.", "Exactly, please."],
     "beside": "You put it next to {the}?"
    }
   },
@@ -146,7 +101,23 @@
    "reads": "true",
    "profile": "Watches people the way other lawyers read files.",
    "small": "I know they kept you waiting in that hall. Thank you for staying.",
-   "small_theirs": "They keep it cold in here, don't they?"
+   "small_theirs": "They keep it cold in here, don't they?",
+   "lines": {
+    "first": "I know this part is hard to talk about.",
+    "said": "You told the police {you}. Can you take us back to that?",
+    "back": "I'd like to go back to {about}.",
+    "own": "You told the officers {you}. What was going through your mind then?",
+    "raise": "How do you feel about telling the jury about {about}?",
+    "claim": "The jury's also heard that {short}. Can you help us put those two things together?",
+    "held_own": "You told the detectives {you}. Help me understand the difference.",
+    "held_other": "When we asked {who} about {about}, we heard something different. Can you account for that?",
+    "held_thing": "Take a minute with this. It's {show}. How does that fit?",
+    "show": "{name}, take a look at {show}. Have you seen it before?",
+    "look": "What do you notice about {about} now that you can see it up close?",
+    "repair": "{name}, you started to say something about {about}. Would you finish that thought?",
+    "beside": "If you put the two side by side, what do you see on {the}?",
+    "exact": ["Tell us what you'd see if you were standing right there.", "Go ahead. We'll wait.", "Take us through it a little at a time."]
+   }
   },
   "blake": {
    "name": "Theo Blake",
@@ -154,91 +125,41 @@
    "reads": "late",
    "profile": "Writes everything down. Looks up when he's finished writing.",
    "small": "I know this isn't easy. Take all the time you need.",
-   "small_theirs": "Is that chair as bad as it looks?"
+   "small_theirs": "Is that chair as bad as it looks?",
+   "lines": {
+    "first": "There's a question coming. I'll ask it myself.",
+    "said": "When the officers came to you, you said {you}. Do you recall that?",
+    "back": "There's one point left about {about}.",
+    "own": "You said {you}. Now that you're here under oath, what do you say?",
+    "raise": "On the subject of {about}, what else should the people in that box hear?",
+    "claim": "We've heard that {short}. How do you square that with your answer?",
+    "held_own": "To the detectives you said {you}. Which account do you stand by?",
+    "held_other": "We heard from {who} about {about}. Where do you part company?",
+    "held_thing": "And here we have {show}. Where does that leave us?",
+    "show": "{name}, here in my hand is {show}. Can you identify it?",
+    "look": "Before I put it away, what else can you tell us about {about}?",
+    "repair": "{name}, before you leave this stand, what more did you mean to tell us about {about}?",
+    "beside": "And when you made the comparison with {the}, what did you find?",
+    "exact": ["In your own words, as nearly as you can remember.", "One thing at a time, right to the end.", "Where you were, what you saw. Go ahead."]
+   }
   }
  },
  "match": {
   "small": {
-   "hard-nosed": {
-    "default": "weak"
-   },
-   "warm": {
-    "scared": "strong",
-    "remorseful": "strong",
-    "default": "fair"
-   },
-   "smooth": {
-    "cocky": "strong",
-    "calculating": "weak",
-    "default": "fair"
-   },
-   "by the book": {
-    "default": "fair"
-   },
-   "streetwise": {
-    "professional": "weak",
-    "local": "strong",
-    "default": "fair"
-   }
+   "hard-nosed": {"default": "weak"},
+   "warm": {"scared": "strong", "remorseful": "strong", "default": "fair"},
+   "smooth": {"cocky": "strong", "calculating": "weak", "default": "fair"},
+   "by the book": {"default": "fair"},
+   "streetwise": {"professional": "weak", "local": "strong", "default": "fair"}
   }
  },
  "lawyers": {
-  "salas": {
-   "name": "Victor Salas",
-   "short": "Mr. Salas",
-   "art": "salas",
-   "questions": 3,
-   "settles": 1,
-   "misses": [
-    "fear"
-   ]
-  }
+  "salas": {"name": "Victor Salas", "short": "Mr. Salas", "art": "salas", "questions": 3, "settles": 1, "misses": ["fear"]}
  },
  "charges": {
-  "armed": {
-   "name": "Armed robbery",
-   "short": "armed robbery",
-   "parts": [
-    "taking",
-    "fear",
-    "firearm",
-    "identity"
-   ],
-   "lighter": "robbery",
-   "sentence": [
-    "Nine years in state prison.",
-    "Twelve years in state prison."
-   ],
-   "range": "nine to twelve years in state prison"
-  },
-  "robbery": {
-   "name": "Robbery",
-   "short": "robbery",
-   "parts": [
-    "taking",
-    "fear",
-    "identity"
-   ],
-   "lighter": "theft",
-   "sentence": [
-    "Four years in state prison.",
-    "Five years in state prison."
-   ],
-   "range": "four to five years in state prison"
-  },
-  "theft": {
-   "name": "Grand theft",
-   "short": "grand theft",
-   "parts": [
-    "taking",
-    "identity"
-   ],
-   "sentence": [
-    "One year in the county jail.",
-    "Eighteen months in state prison."
-   ],
-   "range": "a year in the county jail, or eighteen months in state prison"
-  }
+  "armed": {"name": "Armed robbery", "short": "armed robbery", "parts": ["taking", "fear", "firearm", "identity"], "lighter": "robbery", "sentence": ["Nine years in state prison.", "Twelve years in state prison."], "range": "nine to twelve years in state prison"},
+  "robbery": {"name": "Robbery", "short": "robbery", "parts": ["taking", "fear", "identity"], "lighter": "theft", "sentence": ["Four years in state prison.", "Five years in state prison."], "range": "four to five years in state prison"},
+  "theft": {"name": "Grand theft", "short": "grand theft", "parts": ["taking", "identity"], "sentence": ["One year in the county jail.", "Eighteen months in state prison."], "range": "a year in the county jail, or eighteen months in state prison"}
  },
  "part_names": {
   "taking": "Money was taken",
@@ -247,46 +168,16 @@
   "identity": "The defendant did it"
  },
  "doubts": {
-  "face": {
-   "text": "Nobody saw a face. How can they be sure?",
-   "short": "how anybody could be sure who it was"
-  },
-  "reason": {
-   "text": "I don't see why he'd do it.",
-   "short": "why he would do it"
-  },
-  "money": {
-   "text": "So where did the money go?",
-   "short": "where the money went"
-  },
-  "inside": {
-   "text": "How did he get in there?",
-   "short": "how he got in"
-  },
-  "else": {
-   "text": "What about everybody else who could have done it?",
-   "short": "whether it was somebody else"
-  },
-  "there": {
-   "text": "Did anybody actually put him there that night?",
-   "short": "whether he was there that night"
-  },
-  "story": {
-   "text": "Has his story changed, or hasn't it?",
-   "short": "whether his story ever changed"
-  },
-  "gun": {
-   "text": "Was it really a gun?",
-   "short": "whether there was a gun"
-  },
-  "tested": {
-   "text": "Didn't anybody test anything?",
-   "short": "whether anything was ever tested"
-  },
-  "police": {
-   "text": "Did the police do this the right way?",
-   "short": "whether the police did their job right"
-  }
+  "face": {"text": "Nobody saw a face. How can they be sure?", "short": "how anybody could be sure who it was"},
+  "reason": {"text": "I don't see why he'd do it.", "short": "why he would do it"},
+  "money": {"text": "So where did the money go?", "short": "where the money went"},
+  "inside": {"text": "How did he get in there?", "short": "how he got in"},
+  "else": {"text": "What about everybody else who could have done it?", "short": "whether it was somebody else"},
+  "there": {"text": "Did anybody actually put him there that night?", "short": "whether he was there that night"},
+  "story": {"text": "Has his story changed, or hasn't it?", "short": "whether his story ever changed"},
+  "gun": {"text": "Was it really a gun?", "short": "whether there was a gun"},
+  "tested": {"text": "Didn't anybody test anything?", "short": "whether anything was ever tested"},
+  "police": {"text": "Did the police do this the right way?", "short": "whether the police did their job right"}
  },
  "jurors": [
   {
@@ -298,7 +189,7 @@
    "doubt": "story",
    "gap": "against",
    "answers": {
-    "first": "\"What everybody said the first time they were asked. After that, people have had time to think.\"",
+    "first": "\"If a child changes an answer I want to see the eraser marks. I'd want to hear what this man said the first time.\"",
     "need": "\"I'd have to know if his story stayed the same. If it moved, I'd want to know why.\"",
     "gap": "\"I'd mark it wrong. You can't give credit for work that isn't on the page.\""
    }
@@ -311,11 +202,7 @@
    "part": "why",
    "doubt": "reason",
    "gap": "with",
-   "answers": {
-    "first": "\"Why he'd bother. What time does this let out?\"",
-    "need": "\"Somebody would have to tell me why he'd do it.\"",
-    "gap": "\"You fix the bus with the parts you've got.\""
-   }
+   "answers": {"first": "\"A man brings me a bus with a burnt clutch and tells me it just happened. I want to know how he got up the hill.\"", "need": "\"Somebody would have to tell me why he'd do it.\"", "gap": "\"You fix the bus with the parts you've got.\""}
   },
   {
    "id": "lorraine",
@@ -326,7 +213,7 @@
    "doubt": "police",
    "gap": "against",
    "answers": {
-    "first": "\"How they got in. I walk to my car at seven in the morning. I think about that all the time now.\"",
+    "first": "\"I'd want to see the times written down. On nights I can have three people swear they gave the same dose.\"",
     "need": "\"That it was done right. If they pushed somebody around to get there, I'd have trouble with it.\"",
     "gap": "\"On my floor, if it isn't in the chart, it didn't happen.\""
    }
@@ -339,11 +226,7 @@
    "part": "after",
    "doubt": "money",
    "gap": "against",
-   "answers": {
-    "first": "\"What he did after. People get careless, after.\"",
-    "need": "\"I'd want to hear where the money ended up. Money doesn't evaporate.\"",
-    "gap": "\"I'd deny the claim.\""
-   }
+   "answers": {"first": "\"I'd look for a receipt. Everybody remembers a different number when it's time to settle.\"", "need": "\"I'd want to hear where the money ended up. Money doesn't evaporate.\"", "gap": "\"I'd deny the claim.\""}
   },
   {
    "id": "nadine",
@@ -353,11 +236,7 @@
    "part": "crime",
    "doubt": "else",
    "gap": "with",
-   "answers": {
-    "first": "\"What it was like for the one in the room. I got robbed in March. Am I allowed to say that?\"",
-    "need": "\"That you'd looked at everybody. Not just the first person who came along.\"",
-    "gap": "\"I clean rooms. I can generally tell what went on in one.\""
-   }
+   "answers": {"first": "\"I go into twenty rooms a day and I can tell when somebody's been back after me.\"", "need": "\"That you'd looked at everybody. Not just the first person who came along.\"", "gap": "\"I clean rooms. I can generally tell what went on in one.\""}
   },
   {
    "id": "tom",
@@ -368,7 +247,7 @@
    "doubt": "there",
    "gap": "with",
    "answers": {
-    "first": "\"Which way he went.\"",
+    "first": "\"Distance. People tell me they saw a boat a mile away and then they tell me what color shirt the man had on.\"",
     "need": "\"Somebody would have to put him there that night. Not near there. There.\"",
     "gap": "\"You don't always see the bottom. You still know about how deep it is.\""
    }
@@ -381,11 +260,7 @@
    "part": "in",
    "doubt": "else",
    "gap": "against",
-   "answers": {
-    "first": "\"How it was done, step by step. Then I'd check the steps.\"",
-    "need": "\"That it couldn't have been anybody else. I'd want the others crossed off.\"",
-    "gap": "\"Then it doesn't balance, and I don't sign it.\""
-   }
+   "answers": {"first": "\"I'd add it again myself. You find the second mistake that way.\"", "need": "\"That it couldn't have been anybody else. I'd want the others crossed off.\"", "gap": "\"Then it doesn't balance, and I don't sign it.\""}
   },
   {
    "id": "miguel",
@@ -395,11 +270,7 @@
    "part": "crime",
    "doubt": "gun",
    "gap": "with",
-   "answers": {
-    "first": "\"What he did in there. The rest is talk.\"",
-    "need": "\"If you say there was a gun, show me there was a gun. Don't just say it.\"",
-    "gap": "\"I'd probably still know what I was eating.\""
-   }
+   "answers": {"first": "\"Who had a key? We got six people closing and one key goes home in somebody's apron every night.\"", "need": "\"If you say there was a gun, show me there was a gun. Don't just say it.\"", "gap": "\"I'd probably still know what I was eating.\""}
   },
   {
    "id": "edie",
@@ -409,11 +280,7 @@
    "part": "after",
    "doubt": "face",
    "gap": "with",
-   "answers": {
-    "first": "\"What he said when they asked him. And how he looked when he said it.\"",
-    "need": "\"I'd want to know how you can be sure it was him. Really sure, not nearly.\"",
-    "gap": "\"I play bridge, dear. I never get to see all the cards.\""
-   }
+   "answers": {"first": "\"I'm listening for what he says when he has time to think it over.\"", "need": "\"I'd want to know how you can be sure it was him. Really sure, not nearly.\"", "gap": "\"I play bridge, dear. I never get to see all the cards.\""}
   },
   {
    "id": "dwight",
@@ -423,11 +290,7 @@
    "part": "in",
    "doubt": "tested",
    "gap": "against",
-   "answers": {
-    "first": "\"The mechanism. How did the person physically get in?\"",
-    "need": "\"Test results. If something could have been tested, I'd want to know that it was.\"",
-    "gap": "\"Then it isn't proved. I'd have to vote no.\""
-   }
+   "answers": {"first": "\"You have to show me the measurements, especially if it's dark.\"", "need": "\"Test results. If something could have been tested, I'd want to know that it was.\"", "gap": "\"Then it isn't proved. I'd have to vote no.\""}
   },
   {
    "id": "vera",
@@ -437,11 +300,7 @@
    "part": "in",
    "doubt": "tested",
    "gap": "against",
-   "answers": {
-    "first": "\"How he got in, and what he touched on the way.\"",
-    "need": "\"Something from a laboratory. People remember what they want to remember.\"",
-    "gap": "\"If the label has come off the bottle, I throw it out.\""
-   }
+   "answers": {"first": "\"I check the label twice even when I wrote it myself. I'd like to know who checked.\"", "need": "\"Something from a laboratory. People remember what they want to remember.\"", "gap": "\"If the label has come off the bottle, I throw it out.\""}
   },
   {
    "id": "ossie",
@@ -451,11 +310,7 @@
    "part": "why",
    "doubt": "story",
    "gap": "with",
-   "answers": {
-    "first": "\"What was going on in his life.\"",
-    "need": "\"I'd want to know if he told it the same way twice.\"",
-    "gap": "\"I'd work it out. Wouldn't you?\""
-   }
+   "answers": {"first": "\"A man tells you a lot when he's in the chair. I'd want to hear why he'd do it.\"", "need": "\"I'd want to know if he told it the same way twice.\"", "gap": "\"I'd work it out. Wouldn't you?\""}
   },
   {
    "id": "june",
@@ -466,7 +321,7 @@
    "doubt": "there",
    "gap": "against",
    "answers": {
-    "first": "\"Where he was before, and where he was after.\"",
+    "first": "\"I've seen a man at my counter and his luggage halfway to Nassau. I'd want to know which one they saw.\"",
     "need": "\"That he was there. That night, at that time. I've seen a lot of people swear they were on a flight.\"",
     "gap": "\"No ticket, no seat. I'd have to say no.\""
    }
@@ -479,169 +334,60 @@
    "part": "in",
    "doubt": "inside",
    "gap": "against",
-   "answers": {
-    "first": "\"The door. Start with the door.\"",
-    "need": "\"How he got in. I'd be sitting there thinking about it all day.\"",
-    "gap": "\"I wouldn't open up on a maybe.\""
-   }
+   "answers": {"first": "\"A lock can look just fine with the bolt sitting back in the case. Did anybody pull on it?\"", "need": "\"How he got in. I'd be sitting there thinking about it all day.\"", "gap": "\"I wouldn't open up on a maybe.\""}
   }
  ],
  "faces": {
-  "good": [
-   "{name} writes something down.",
-   "{name} looks at {who} and keeps looking.",
-   "{name} nods, once.",
-   "{name} is sitting forward."
-  ],
-  "bad": [
-   "{name} has folded both arms.",
-   "{name} is frowning at us.",
-   "{name} put the pencil down.",
-   "{name} keeps looking at {who} like it's a shame."
-  ],
-  "none": [
-   "Six faces, giving nothing away.",
-   "They're listening. That's all I can tell you."
-  ],
-  "tired": [
-   "They've stopped writing. All of them.",
-   "Somebody yawned. We should finish up."
-  ]
+  "good": ["{name} writes something down.", "{name} looks at {who} and keeps looking.", "{name} nods, once.", "{name} is sitting forward."],
+  "bad": ["{name} has folded both arms.", "{name} is frowning at us.", "{name} put the pencil down.", "{name} keeps looking at {who} like it's a shame."],
+  "none": ["Six faces, giving nothing away.", "They're listening. That's all I can tell you."],
+  "tired": ["They've stopped writing. All of them.", "Somebody yawned. We should finish up."]
  },
  "judge": {
   "sustained": "Sustained. Don't answer that.",
   "rephrase": "Sustained. Ask it another way, counsel.",
-  "overruled": [
-   "Overruled. Sit down, counsel.",
-   "Overruled. Know your grounds before you stand up.",
-   "Overruled. That's the last one I'll hear from you on this witness."
-  ],
-  "hearsay": "Sustained. If {who} has something to say, call {who}.",
-  "asked": "Move along, counsel.",
+  "overruled": ["Overruled. The witness may answer.", "Overruled. Know your grounds before you stand up.", "Overruled. That's the last one I'll hear from you on this witness."],
+  "hearsay": "Sustained. Call {who} to testify.",
+  "asked": "You've had an answer. Move on.",
   "step_down": "\"That's enough, counsel,\" the judge says. \"Finish up with this witness.\"",
-  "chambers": "My office, please. Now. The jury can stretch its legs."
+  "chambers": "We'll take this up in chambers. Ladies and gentlemen, a short recess."
  },
  "replies": {
-  "nothing": [
-   "\"I don't know anything about that.\"",
-   "\"I can't help you with that one.\"",
-   "\"No. I don't know.\""
-  ],
-  "not_theirs": [
-   "\"I'm sorry. I've never seen that before.\"",
-   "\"No. I don't know what that is.\""
-  ],
+  "nothing": ["\"I don't know anything about that.\"", "\"I can't help you with that one.\"", "\"No. I don't know.\""],
+  "not_theirs": ["\"I'm sorry. I've never seen that before.\"", "\"No. I don't know what that is.\""],
   "taken_back": "\"I did tell them that. It wasn't true.\"",
-  "pinned": [
-   "\"Yes. I just said so.\"",
-   "\"Yes. Exactly that.\"",
-   "\"That's right.\""
-  ],
-  "loose": [
-   "\"Let me think. ",
-   "\"Well. ",
-   "\"I'm trying to remember. "
-  ],
-  "miss": [
-   "\"What has that got to do with it?\" A juror looks at you, and not at the witness.",
-   "The witness looks at it, and then at you, and waits.",
-   "\"I don't know what you want me to say. What do you want me to say?\"",
-   "\"That doesn't change anything I said.\""
-  ],
-  "own_miss": [
-   "\"No.\" It comes out like a question.",
-   "The witness looks past you, to see if anybody else is confused.",
-   "\"Didn't I answer that?\""
-  ],
+  "pinned": ["\"Yes. I just said so.\"", "\"Yes. Exactly that.\"", "\"That's right.\""],
+  "loose": ["\"Let me think. ", "\"Well. ", "\"I'm trying to remember. "],
+  "miss": ["\"What has that got to do with it?\" A juror looks at you, and not at the witness.", "The witness looks at it, and then at you, and waits.", "\"I don't know what you want me to say. What do you want me to say?\"", "\"That doesn't change anything I said.\""],
+  "own_miss": ["\"No.\" It comes out like a question.", "The witness looks past you, to see if anybody else is confused.", "\"Didn't I answer that?\""],
   "unseen": "\"Objection. The jury hasn't seen that.\" \"Sustained.\"",
-  "soothed": [
-   "The witness breathes out. Somebody in the jury box does too.",
-   "\"Thank you,\" says the witness, and sits back an inch.",
-   "There's a small nod, and two hands come apart."
-  ],
-  "stiff": [
-   "\"I'm fine, thank you.\"",
-   "\"I'm all right.\""
-  ],
+  "soothed": ["The witness breathes out. Somebody in the jury box does too.", "\"Thank you,\" says the witness, and sits back an inch.", "There's a small nod, and two hands come apart."],
+  "stiff": ["\"I'm fine, thank you.\"", "\"I'm all right.\""],
   "guard": "The shoulders come down a little. It takes a while, and the jury shifts in its seats.",
   "guard_weak": "\"Is there a question, counsel?\" asks {lawyer}.",
   "firm": "\"I've answered that as well as I can.\"",
   "wrote": [
-   [
-    "When did you write that down?",
-    "\"While he was still talking. It's on this page.\""
-   ],
-   [
-    "Could you have misheard him?",
-    "\"No. He said it plainly.\""
-   ],
-   [
-    "Are those your words, Detective, or his?",
-    "\"His. I only wrote them down.\""
-   ],
-   [
-    "Did you ask him to say it again?",
-    "\"I did. Same answer.\""
-   ],
-   [
-    "Was anybody else in the room?",
-    "\"My partner. We compared notes in the car.\""
-   ],
-   [
-    "How far away was he when he said it?",
-    "\"Across a table. Three feet.\""
-   ],
-   [
-    "Did anybody help him with the words?",
-    "\"No. We asked, and he answered.\""
-   ],
-   [
-    "Did he seem to follow the question?",
-    "\"Better than I did. It was late.\""
-   ],
-   [
-    "Did he ever ask you to change that?",
-    "\"No. He never asked us to take it out.\""
-   ],
-   [
-    "How soon after the robbery was this?",
-    "\"The same week. It's dated at the top.\""
-   ],
-   [
-    "Is that all of it?",
-    "\"No. That's the part you asked about.\""
-   ],
-   [
-    "Do you have that with you?",
-    "\"Page and line, if you'd like it.\""
-   ],
-   [
-    "Would you read us the line itself?",
-    "The detective finds the page and reads it out. It's what they just told the jury, word for word."
-   ]
+   ["When did you write that down?", "\"While he was still talking. It's on this page.\""],
+   ["Could you have misheard him?", "\"No. He said it plainly.\""],
+   ["Are those your words, Detective, or his?", "\"His. I only wrote them down.\""],
+   ["Did you ask him to say it again?", "\"I did. Same answer.\""],
+   ["Was anybody else in the room?", "\"My partner. We compared notes in the car.\""],
+   ["How far away was he when he said it?", "\"Across a table. Three feet.\""],
+   ["Did anybody help him with the words?", "\"No. We asked, and he answered.\""],
+   ["Did he seem to follow the question?", "\"Better than I did. It was late.\""],
+   ["Did he ever ask you to change that?", "\"No. He never asked us to take it out.\""],
+   ["How soon after the robbery was this?", "\"The same week. It's dated at the top.\""],
+   ["Is that all of it?", "\"No. That's the part you asked about.\""],
+   ["Do you have that with you?", "\"Page and line, if you'd like it.\""],
+   ["Would you read us the line itself?", "The detective finds the page and reads it out. It's what they just told the jury, word for word."]
   ],
-  "no_answer": [
-   "\"I don't know what else to tell you about that.\"",
-   "\"I'm not sure that's what they were asking me.\""
-  ],
-  "exact": [
-   "Take your time, and be as exact as you can.",
-   "I'd like the jury to have every detail.",
-   "Start at the beginning, please, and go slowly."
-  ],
+  "no_answer": ["\"I don't know what else to tell you about that.\"", "\"I'm not sure that's what they were asking me.\""],
+  "exact": ["Take your time, and be as exact as you can.", "I'd like the jury to have every detail.", "Start at the beginning, please, and go slowly."],
   "excused": "Thank you, {name}. You're excused."
  },
  "police": {
-  "threat": {
-   "text": "Detective, are these your words to {person}? \"{said}\"",
-   "answer": "\"I may have said something like that. Do you have the rest of the conversation?\"",
-   "moment": "A threat from the investigation was read to the jury"
-  },
-  "bluff": {
-   "text": "You told {person} this. \"{said}\" Was that true?",
-   "answer": "\"No. We're allowed to do that, counselor. It wasn't true.\"",
-   "moment": "A false claim from an interview was read to the jury"
-  },
+  "threat": {"text": "Detective, are these your words to {person}? \"{said}\"", "answer": "\"I may have said something like that. Do you have the rest of the conversation?\"", "moment": "A threat from the investigation was read to the jury"},
+  "bluff": {"text": "You told {person} this. \"{said}\" Was that true?", "answer": "\"No. We're allowed to do that, counselor. It wasn't true.\"", "moment": "A false claim from an interview was read to the jury"},
   "promise": {
    "mark": false,
    "text": "Did you say this to {person}? \"{said}\" Was that yours to promise?",
@@ -654,145 +400,47 @@
    "answer": "\"I had.\" The lawyer lets the jury look at the detective for a while.",
    "moment": "The jury learned that a detective had given a detail away first"
   },
-  "sworn": {
-   "text": "You swore an affidavit about {the}. You wrote, \"{rel}\" Does it show that, Detective?",
-   "answer": "\"That's how I read it at the time.\"",
-   "moment": "Something overstated in an affidavit came back in court"
-  },
-  "left_out": {
-   "text": "When you swore out that affidavit, you already knew about {the}. Where did you tell the judge about it?",
-   "answer": "\"It isn't in there.\"",
-   "moment": "Something left out of an affidavit came back in court"
-  },
-  "photo": {
-   "text": "This is your own photograph of the scene. Do you see {the}? Where is it now?",
-   "answer": "\"I don't know. We photographed it, and we left it there.\"",
-   "moment": "The defense found something in the scene photos that nobody collected"
-  },
-  "held": {
-   "text": "The State had {the} in its file all along. When did anybody tell my office?",
-   "answer": "\"I'd have to ask. I don't know that anybody did.\"",
-   "moment": "The jury learned what the State had held back from the defense"
-  }
+  "sworn": {"text": "You swore an affidavit about {the}. You wrote, \"{rel}\" Does it show that, Detective?", "answer": "\"That's how I read it at the time.\"", "moment": "Something overstated in an affidavit came back in court"},
+  "left_out": {"text": "When you swore out that affidavit, you already knew about {the}. Where did you tell the judge about it?", "answer": "\"It isn't in there.\"", "moment": "Something left out of an affidavit came back in court"},
+  "photo": {"text": "This is your own photograph of the scene. Do you see {the}? Where is it now?", "answer": "\"I don't know. We photographed it, and we left it there.\"", "moment": "The defense found something in the scene photos that nobody collected"},
+  "held": {"text": "The State had {the} in its file all along. When did anybody tell my office?", "answer": "\"I'd have to ask. I don't know that anybody did.\"", "moment": "The jury learned what the State had held back from the defense"}
  },
  "deliberation": {
-  "early": [
-   "\"Well,\" somebody says. \"Shall we just go around the table?\"",
-   "The clock has barely moved."
-  ],
-  "late": [
-   "Somebody has opened a window. It doesn't help.",
-   "A note goes out to the judge."
-  ],
-  "guilty": [
-   "\"I've gone over it three times. What else is there?\"",
-   "\"I don't like it. But I believe it.\""
-  ],
-  "not": [
-   "\"I can't send a man to prison on 'probably.'\"",
-   "\"Maybe he did. That isn't what she asked us.\""
-  ],
-  "clock": {
-   "quick": "Forty minutes. Nobody finished the coffee.",
-   "long": "It's dark out. Somebody has sent for sandwiches.",
-   "longest": "Ten o'clock at night. The judge has asked twice if they need more time."
-  },
-  "turned": [
-   "\"All right,\" somebody says. \"All right. I'm tired of being the only one.\"",
-   "\"I came in here sure,\" somebody says. \"I'm not anymore.\""
-  ],
+  "early": ["\"Well,\" somebody says. \"Shall we just go around the table?\"", "The clock has barely moved."],
+  "late": ["Somebody has opened a window. It doesn't help.", "A note goes out to the judge."],
+  "guilty": ["\"I've gone over it three times. What else is there?\"", "\"I don't like it. But I believe it.\""],
+  "not": ["\"I can't send a man to prison on 'probably.'\"", "\"Maybe he did. That isn't what she asked us.\""],
+  "clock": {"quick": "Forty minutes. Nobody finished the coffee.", "long": "It's dark out. Somebody has sent for sandwiches.", "longest": "Ten o'clock at night. The judge has asked twice if they need more time."},
+  "turned": ["\"All right,\" somebody says. \"All right. I'm tired of being the only one.\"", "\"I came in here sure,\" somebody says. \"I'm not anymore.\""],
   "stuck": "\"I'm not changing my vote,\" somebody says. \"Yell all you want.\""
  },
  "terms": {
-  "state attorney": [
-   "State Attorney",
-   "Florida's name for the district attorney. The office decides what to charge, and tries the case."
-  ],
-  "hearsay": [
-   "Hearsay",
-   "What somebody said outside this room, repeated by somebody else. What the defendant told the police is allowed."
-  ],
-  "kept out": [
-   "Kept out",
-   "The judge has ruled that the jury can't hear this."
-  ],
-  "limited": [
-   "Limited use",
-   "The jury may use this only to decide if a witness can be believed. It can't prove the crime."
-  ],
-  "alibi": [
-   "Alibi",
-   "Proof that somebody was somewhere else. In Florida the defense has to give notice of it before the trial."
-  ],
-  "exhibit": [
-   "Exhibit",
-   "A thing or a paper shown to the jury. Somebody who knows what it is has to bring it in."
-  ],
-  "mistrial": [
-   "Mistrial",
-   "The trial ends without a verdict."
-  ],
-  "composure": [
-   "Composure",
-   "How steady the witness is, as the prosecutor asking the questions sees it. Prosecutors can be wrong."
-  ],
-  "attention": [
-   "Attention",
-   "How much more the jury will take in before the next break, as the prosecutor watching them sees it. Prosecutors can be wrong."
-  ],
-  "half shift": [
-   "Half shifts",
-   "There's time to get two things ready before the trial. Each one takes a half shift. Going to court early gives the rest up."
-  ],
-  "deposition": [
-   "Deposition",
-   "The defense questions a witness under oath before the trial. In Florida it can do this in most criminal cases."
-  ],
-  "no contest": [
-   "No contest",
-   "The defendant accepts the sentence without admitting to the crime. The case is closed either way."
-  ],
-  "motion": [
-   "Motion",
-   "A lawyer asks the judge to decide something. The usual one asks to keep evidence away from the jury."
-  ],
-  "jury selection": [
-   "Jury selection",
-   "Florida tries most crimes in front of six people. Each side can send a few home without giving a reason. It may never be because of race, sex or where somebody's family is from."
-  ],
-  "chambers": [
-   "Chambers",
-   "The judge's office. The lawyers argue there about things the jury shouldn't hear."
-  ],
-  "hung jury": [
-   "Hung jury",
-   "All six have to agree. If they can't, there's no verdict."
-  ],
-  "guidelines": [
-   "Sentencing guidelines",
-   "Since October 1983, Florida has given its judges a range for each crime. Going outside it takes written reasons."
-  ]
+  "state attorney": ["State Attorney", "Florida's name for the district attorney. The office decides what to charge, and tries the case."],
+  "hearsay": ["Hearsay", "What somebody said outside this room, repeated by somebody else. What the defendant told the police is allowed."],
+  "kept out": ["Kept out", "The judge has ruled that the jury can't hear this."],
+  "limited": ["Limited use", "The jury may use this only to decide if a witness can be believed. It can't prove the crime."],
+  "alibi": ["Alibi", "Proof that somebody was somewhere else. In Florida the defense has to give notice of it before the trial."],
+  "exhibit": ["Exhibit", "A thing or a paper shown to the jury. Somebody who knows what it is has to bring it in."],
+  "mistrial": ["Mistrial", "The trial ends without a verdict."],
+  "composure": ["Composure", "How steady the witness is, as the prosecutor asking the questions sees it. Prosecutors can be wrong."],
+  "attention": ["Attention", "How much more the jury will take in before the next break, as the prosecutor watching them sees it. Prosecutors can be wrong."],
+  "half shift": ["Half shifts", "There's time to get two things ready before the trial. Each one takes a half shift. Going to court early gives the rest up."],
+  "deposition": ["Deposition", "The defense questions a witness under oath before the trial. In Florida it can do this in most criminal cases."],
+  "no contest": ["No contest", "The defendant accepts the sentence without admitting to the crime. The case is closed either way."],
+  "motion": ["Motion", "A lawyer asks the judge to decide something. The usual one asks to keep evidence away from the jury."],
+  "jury selection": ["Jury selection", "Florida tries most crimes in front of six people. Each side can send a few home without giving a reason. It may never be because of race, sex or where somebody's family is from."],
+  "chambers": ["Chambers", "The judge's office. The lawyers argue there about things the jury shouldn't hear."],
+  "hung jury": ["Hung jury", "All six have to agree. If they can't, there's no verdict."],
+  "guidelines": ["Sentencing guidelines", "Since October 1983, Florida has given its judges a range for each crime. Going outside it takes written reasons."]
  },
  "pretrial": {
-  "review": {
-   "strong": "This holds together. {who} is the one, and I think we can prove it.",
-   "enough": "There's enough here to hold {who}. A jury will want more than that.",
-   "weak": "This looked better on the day you arrested {who} than it does now."
-  },
+  "review": {"strong": "This holds together. {who} is the one, and I think we can prove it.", "enough": "There's enough here to hold {who}. A jury will want more than that.", "weak": "This looked better on the day you arrested {who} than it does now."},
   "half_days": 2,
   "deposition": 3,
   "margin": 3,
   "answer": 3,
   "held": -3,
-  "columns": {
-   "motive": "why",
-   "history": "why",
-   "mo": "why",
-   "witnessed": "crime",
-   "id": "crime",
-   "knowledge": "crime",
-   "contradicts": "after"
-  },
+  "columns": {"motive": "why", "history": "why", "mo": "why", "witnessed": "crime", "id": "crime", "knowledge": "crime", "contradicts": "after"},
   "plain_promise": {
    "why": "We'll show you why {who} did this.",
    "in": "We'll show you how {who} got inside.",
@@ -839,65 +487,21 @@
    "generous": 5,
    "near": 8,
    "too_far": 2,
-   "burden": {
-    "theft": {
-     "low": 1,
-     "middle": 2,
-     "none": 3
-    },
-    "robbery": {
-     "low": 5,
-     "middle": 7,
-     "none": 9
-    },
-    "armed": {
-     "low": 11,
-     "middle": 15,
-     "none": 19
-    }
-   },
+   "burden": {"theft": {"low": 1, "middle": 2, "none": 3}, "robbery": {"low": 5, "middle": 7, "none": 9}, "armed": {"low": 11, "middle": 15, "none": 19}},
    "sentence": {
-    "theft": {
-     "low": "three years of probation, with the money paid back",
-     "middle": "six months in the county jail",
-     "none": "a year in the county jail"
-    },
-    "robbery": {
-     "low": "two years in state prison",
-     "middle": "three years in state prison",
-     "none": "four years in state prison"
-    },
-    "armed": {
-     "low": "five years in state prison",
-     "middle": "seven years in state prison",
-     "none": "nine years in state prison"
-    }
+    "theft": {"low": "three years of probation, with the money paid back", "middle": "six months in the county jail", "none": "a year in the county jail"},
+    "robbery": {"low": "two years in state prison", "middle": "three years in state prison", "none": "four years in state prison"},
+    "armed": {"low": "five years in state prison", "middle": "seven years in state prison", "none": "nine years in state prison"}
    },
-   "recs": {
-    "low": "The low end",
-    "middle": "The middle",
-    "none": "No recommendation"
-   },
-   "want": {
-    "low": "at the low end",
-    "middle": "in the middle of the range",
-    "none": "with no recommendation"
-   },
-   "line": {
-    "low": "If {who} pleads to {charge}, the State will ask for the low end.",
-    "middle": "If {who} pleads to {charge}, the State will ask for the middle of the range.",
-    "none": "If {who} pleads to {charge}, the State will leave the sentence to the judge."
-   },
+   "recs": {"low": "The low end", "middle": "The middle", "none": "No recommendation"},
+   "want": {"low": "at the low end", "middle": "in the middle of the range", "none": "with no recommendation"},
+   "line": {"low": "If {who} pleads to {charge}, the State will ask for the low end.", "middle": "If {who} pleads to {charge}, the State will ask for the middle of the range.", "none": "If {who} pleads to {charge}, the State will leave the sentence to the judge."},
    "judge": {
     "follows": "The judge would likely agree: {sentence}.",
     "decides": "It would be up to the judge. Likely {sentence}.",
     "heavier": "The judge won't go to the low end when a charge has come down this far. It would be {sentence}, and {who} could take the plea back."
    },
-   "says": {
-    "low": "guilty",
-    "middle": "guilty",
-    "none": "no contest"
-   },
+   "says": {"low": "guilty", "middle": "guilty", "none": "no contest"},
    "withdrawn": "\"I won't sign that,\" the judge says. \"If I take this plea, it's {sentence}.\" {who} talks to the lawyer for a long time, and then takes it back."
   }
  },
@@ -906,36 +510,17 @@
   "questions": 5,
   "strikes": 3,
   "wary": 6,
-  "ask": {
-   "first": "What would you want to know first about a crime like this one?",
-   "need": "What would you have to hear before you could vote to convict somebody?",
-   "gap": "Suppose one part of the story were missing. What would you do about that?"
-  },
-  "short": {
-   "first": "What they'd want to know first",
-   "need": "What they'd have to hear",
-   "gap": "What they'd do about a missing part"
-  },
-  "thanks": {
-   "state": "You thank {name} and let them go home.",
-   "defense": "{lawyer} thanks {name} for coming in, and sends them home."
-  },
+  "ask": {"first": "What would you want to know first about a crime like this one?", "need": "What would you have to hear before you could vote to convict somebody?", "gap": "Suppose one part of the story were missing. What would you do about that?"},
+  "short": {"first": "What they'd want to know first", "need": "What they'd have to hear", "gap": "What they'd do about a missing part"},
+  "thanks": {"state": "You thank {name} and let them go home.", "defense": "{lawyer} thanks {name} for coming in, and sends them home."},
   "moves_up": "Everybody moves up a chair, and {name} comes in from the benches.",
-  "sworn": [
-   "The judge tells them what they may think about, and it isn't much: what they hear in this room.",
-   "Six people raise their right hands, not quite together."
-  ]
+  "sworn": ["The judge tells them what they may think about, and it isn't much: what they hear in this room.", "Six people raise their right hands, not quite together."]
  },
  "holds": 1,
  "swing": 2,
  "chambers": {
   "proof": {
-   "missing": {
-    "taking": "proved that any money was taken",
-    "fear": "proved that it was taken by force or fear",
-    "firearm": "proved that there was a gun",
-    "identity": "proved that the defendant is the one who did it"
-   },
+   "missing": {"taking": "proved that any money was taken", "fear": "proved that it was taken by force or fear", "firearm": "proved that there was a gun", "identity": "proved that the defendant is the one who did it"},
    "lawyer": "The State has rested, Judge, and there's a hole in its case. Nobody {part}. I'm asking you to throw this out.",
    "judge": "Sit down, both of you. The State has rested, and there's something I've been waiting for all day. Nobody {part}. {lawyer} may have missed it. I didn't.",
    "ask": "I've been listening all day, counsel. Where is it in the record?",
@@ -954,10 +539,7 @@
   },
   "back": "Let's bring them back in."
  },
- "waits": [
-  "\"We'll wait, Your Honor,\" {lawyer} says. \"I'd like to hear theirs first.\"",
-  "The State has told its story. The jury looks at the other table for a while."
- ],
+ "waits": ["\"We'll wait, Your Honor,\" {lawyer} says. \"I'd like to hear theirs first.\"", "The State has told its story. The jury looks at the other table for a while."],
  "broken_word": {
   "why": "why he did it",
   "in": "how he got in",
@@ -971,21 +553,12 @@
   "high": "{heard} The guidelines give me {range}. I'm going to the top of it."
  },
  "split": {
-  "hung": [
-   "The jury couldn't agree. That isn't a win for anybody.",
-   "The State Attorney won't try this one twice. The other side will hear one more offer, and after that the case is over."
-  ],
-  "mistrial": [
-   "The jury was sent home, and it was the State's doing.",
-   "There won't be a second trial. The other side will hear one more offer, and after that the case is over."
-  ],
+  "hung": ["The jury couldn't agree. That isn't a win for anybody.", "The State Attorney won't try this one twice. The other side will hear one more offer, and after that the case is over."],
+  "mistrial": ["The jury was sent home, and it was the State's doing.", "There won't be a second trial. The other side will hear one more offer, and after that the case is over."],
   "over": "They've heard your last offer"
  },
  "record": {
-  "department": {
-   "won": "An arrest that held up in court.",
-   "lost": "An arrest that didn't end in a conviction."
-  },
+  "department": {"won": "An arrest that held up in court.", "lost": "An arrest that didn't end in a conviction."},
   "office": {
    "guilty": "A conviction on the charge it took to the jury.",
    "lesser": "A conviction, on less than it asked for.",
@@ -1011,10 +584,6 @@
   "look": "Look at it again, please. Is there anything you can tell this jury about {about}?",
   "repair": "{name}, let's go back to {about}. What didn't you get to say, just now?",
   "beside": "Did you lay it next to {the}?",
-  "exact": [
-   "Take your time, and be as exact as you can.",
-   "I'd like the jury to have every detail.",
-   "Start at the beginning, please, and go slowly."
-  ]
+  "exact": ["Take your time, and be as exact as you can.", "I'd like the jury to have every detail.", "Start at the beginning, please, and go slowly."]
  }
 }

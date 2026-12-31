@@ -186,7 +186,7 @@ static func _charged(trial: Trial) -> String:
 static func picture(trial: Trial, id: String) -> Dictionary:
 	var panels: Dictionary = trial.court["panels"]
 	# A thing is shown by its photograph, the one the detectives took or the drawn one.
-	if trial.is_item(id) and trial.card(id)["kind"] == "evidence" and not (panels.get(id, {}).has("room") or panels.get(id, {}).has("moment")):
+	if id == "r_photos" or trial.is_item(id) and trial.card(id)["kind"] == "evidence" and not (panels.get(id, {}).has("room") or panels.get(id, {}).has("moment")):
 		var shot := _photograph(trial, id)
 		if not shot.is_empty():
 			return shot.merged({"see": trial.card(id)["title"]})
@@ -200,12 +200,12 @@ static func picture(trial: Trial, id: String) -> Dictionary:
 
 
 static func _photograph(trial: Trial, id: String) -> Dictionary:
-	var own := RoomView.own_photo(id, trial.inv.setup.get("version", "") == "b")
+	var own := RoomView.own_photo(id, trial.inv.setup.get("version", ""))
 	if own != null:
 		return {"image": own}
 	var info: Dictionary = trial.inv.data["items"].get(id, {})
 	var scene := RoomView.scene_picture(trial.inv, info["area"]) if info.has("area") else null
-	if scene == null:
+	if scene == null or info.get("loose", false):
 		return {}
 	var box: Array = info["box"]
 	var crop := Rect2(box[0], box[1], box[2], box[3]).grow(0.03).intersection(Rect2(0, 0, 1, 1))

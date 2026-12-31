@@ -58,8 +58,10 @@ func _place() -> Control:
 	if inv.phoning:
 		return Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 else "night"), "")
 	var at: Array = inv.data["sits"][_person]
-	if inv.setup.get("version", "") == "b" and Look.texture("res://art/rooms/%s-scene-b.png" % at[0]) != null and str(at[0]).begins_with("lanier"):
-		return Look.backdrop("res://art/rooms/%s-scene-b.png" % at[0], "")
+	var version: String = inv.setup.get("version", "")
+	var path := "res://art/rooms/%s-scene-%s.png" % [at[0], version]
+	if version != "" and Look.texture(path) != null:
+		return Look.backdrop(path, "")
 	return Look.backdrop("res://art/rooms/%s.png" % at[0], "")
 
 
@@ -393,6 +395,7 @@ func _actions() -> void:
 	var first: String = _verb if _verb in open else "ask" if "ask" in open or open.is_empty() else open[0]
 	for verb: String in inv.VERBS:
 		var button := _action(verb, VERBS[verb], inv.rules["verbs"][verb]["name"], verb in open, verb == "confront" and _picking, 19)
+		button.tooltip_text = inv.rules["verbs"][verb]["text"] if verb in open else _problem(verb)
 		add_child(Look.place(button, x, 640, 142, 62))
 		x += 150
 		if not _picking and verb == first and verb in open:
@@ -461,10 +464,15 @@ func _press(verb: String) -> void:
 
 ## The detectives say what they made of the person, never of one statement. Then the player decides about the witness list.
 func _finish() -> void:
+	if _person == "nora" and "s_nora_threat" in inv.case_file and not inv.court.has("car") and inv.talk_problem(view["who"], "pin", "s_nora_threat") == "":
+		view["topic"] = "s_nora_threat"
+		_tapped = "pin"
+		_press("pin")
+		return
 	var words := []
 	for by: String in inv.talks:
 		if inv.talks[by] == _person:
-			words.append("%s: %s" % [host.first_name(by), inv.data["people"][_person]["opinions"][by]])
+			words.append("%s: %s" % [host.first_name(by), inv.interview_summary(_person, by)])
 	words.append("Put %s on the witness list? They'd be told to expect a follow-up. The defense can question anyone on the list before a trial." % host.title_of(_person))
 	host.note(host.title_of(_person), "\n\n".join(words), [{"text": "List them", "call": _end.bind(true)}, {"text": "Leave them off", "fill": Look.PAPER, "call": _end.bind(false)}], true)
 

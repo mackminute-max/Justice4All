@@ -18,6 +18,8 @@ const WANTED := [
 	{"who": "skip", "style": "mark_all", "needs": "search", "version": "b"},
 	{"who": "dutton", "style": "mark_all", "needs": "", "version": "b"},
 	{"who": "denny", "style": "mark_nothing", "needs": "", "version": "b"},
+	{"who": "manny", "style": "careful", "needs": "statement", "version": "m"},
+	{"who": "manny", "style": "careful", "needs": "circumstantial", "version": "m"},
 ]
 const KEPT := ["phase", "block", "case_file", "places", "inventoried", "looked", "marked", "released", "site", "finished", "cleaned", "consents", "press", "lab", "reports", "results", "lifts",
 	"cards", "matches", "requests", "requested", "requests_left", "favors", "people", "stances", "boards", "warned", "submitted", "court", "ending", "arrest", "until", "warrants", "refusals", "first_words", "told", "replaced"]
@@ -36,7 +38,7 @@ func _initialize() -> void:
 				for key: String in KEPT:
 					found["filed"][key] = game.get(key)
 				break
-		print("%s, %s%s: %s" % [want["who"], want["style"], ", b" if want.has("version") else "", "nothing fits" if found.is_empty() else "seed %d, %d in the file, %s" % [found["setup"]["seed"], found["filed"]["case_file"].size(), found["filed"]["arrest"]["strength"]]])
+		print("%s, %s%s: %s" % [want["who"], want["style"], ", " + want.get("version", "base"), "nothing fits" if found.is_empty() else "seed %d, %d in the file, %s" % [found["setup"]["seed"], found["filed"]["case_file"].size(), found["filed"]["arrest"]["strength"]]])
 		if found.is_empty():
 			quit(1)
 			return
@@ -49,6 +51,8 @@ func _initialize() -> void:
 
 static func _fits(game: Investigation, want: Dictionary) -> bool:
 	match want["needs"]:
+		"statement": return "s_manny_admit" in game.case_file
+		"circumstantial": return "s_manny_admit" not in game.case_file and game.matches.has("i_tape")
 		"lab": return game.results.has("i_tape")
 		"threat": return game.people["denny"]["log"].any(func(entry: Dictionary) -> bool: return entry["verb"] == "intimidate" and not entry["gives"].is_empty())
 		"search": return "w_sbag" in game.case_file

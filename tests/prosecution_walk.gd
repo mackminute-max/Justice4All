@@ -28,7 +28,7 @@ func _run() -> void:
 	var presses := 0
 	var seen := {}
 	while Time.get_ticks_msec() < until:
-		_main.start_court(_dice.below(6))
+		_main.start_court(int(words[2]) if words.size() > 2 else _dice.below(_main.CourtHost.ready_cases().size()))
 		Look.text_scale = Look.SIZES[_dice.below(3)]
 		# Half the time, somebody who knows the case plays the first part of it.
 		var ahead := _dice.below(2) * _dice.below(75)

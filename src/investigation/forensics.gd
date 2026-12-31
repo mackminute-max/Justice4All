@@ -104,7 +104,7 @@ static func deliver(game: RefCounted) -> void:
 		if found.has("prints"):
 			game.lifts[item] = found["prints"]
 		if found.get("solid", false):
-			game.results[item] = game.block
+			game.results[found.get("credit", item)] = game.block
 		back[item] = back.get(item, []) + ["%s: %s" % [info(game, entry["test"])["name"], found["text"]]]
 	var fresh := _compare(game)
 	for item: String in back:
@@ -168,12 +168,18 @@ static func text(game: RefCounted, item: String, all := false) -> String:
 ## Whether what the lab still has will settle this thing once it's done. Used after an arrest, when nobody is counting half days any more.
 static func will_finish(game: RefCounted, item: String) -> bool:
 	for entry: Dictionary in game.lab:
-		if entry["item"] != item:
-			continue
+		var source: String = entry["item"]
 		if not entry.has("test"):
+			if source == item:
+				return true
+			continue
+		if item != source and item != entry["with"]:
+			continue
+		var found := finding(game, source, entry["test"], entry["with"])
+		if found.get("solid", false) and found.get("credit", source) == item:
 			return true
-		var found := finding(game, item, entry["test"], entry["with"])
-		if found.get("solid", false) or game.data["items"][item].get("points_to", "?") in found.get("prints", []) and game.cards.has(game.data["items"][item]["points_to"]):
+		var person: String = game.data["items"][source].get("points_to", "")
+		if item == source and person in found.get("prints", []) and game.cards.has(person):
 			return true
 	return false
 

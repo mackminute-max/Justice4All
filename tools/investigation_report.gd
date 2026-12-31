@@ -1,6 +1,6 @@
 extends SceneTree
 ## How different ways to play the Starlite case turn out, over many lab orders and every pair of detectives.
-## godot --headless --path . --script res://tools/investigation_report.gd -- 20, or -- 20 b for the other telling
+## godot --headless --path . --script res://tools/investigation_report.gd -- 20, or add b or m for Skip or Manny
 
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Player := preload("res://tools/investigation_player.gd")

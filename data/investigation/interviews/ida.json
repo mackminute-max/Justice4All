@@ -1,0 +1,44 @@
+{
+ "denials": {},
+ "explains": {},
+ "bluffs": {},
+ "intimidate": {},
+ "breaks": {},
+ "openers": [],
+ "small": {
+  "strong": [{"gives": [], "lines": [["q", "Do you own the building?", "cruz"], ["q", "Your building?", "price"], ["a", "Since seventy-one. I came down to rest."]]}],
+  "fair": [{"gives": [], "lines": [["q", "Do the machines bother you?", "cruz"], ["q", "Noisy there?", "price"], ["a", "Only if the load is uneven."]]}],
+  "weak": [{"gives": [], "lines": [["q", "How late are you open?", "cruz"], ["q", "Closing time?", "price"], ["a", "You want something pressed, bring it before four."]]}]
+ },
+ "exchanges": {
+  "manny": [
+   {
+    "gives": ["s_ida_due"],
+    "lines": [
+     ["q", "Has he caught up with his rent?", "cruz"],
+     ["q", "How's his rent?", "price"],
+     ["a", "Two months he owes, six hundred even. I said Friday, and I meant it. Is somebody going to make good on that?"]
+    ],
+    "replies": [
+     {"gives": [], "lines": [["a", "Seven years I had a dentist up there, paid on the first. With this one I mark the calendar when I see him."]], "only": "cruz", "say": "I appreciate the help. Can you give me another minute?", "patience": 1},
+     {"gives": [], "lines": [["a", "Can you send a car to the store?"]], "only": "cruz", "say": "We may need you at the station.", "patience": -1},
+     {"gives": [], "lines": [["a", "You got the spelling of Fine?"]], "only": "price", "say": "Thanks.", "patience": 1},
+     {"gives": [], "lines": [["a", "Then bring your own pencil."]], "only": "price", "say": "We'll check that.", "patience": -1}
+    ]
+   },
+   {"gives": [], "lines": [["q", "How sure are you of that?", "cruz"], ["q", "Sure of the date?", "price"], ["a", "I keep a ledger. Would you like me to read it from the beginning?"]], "verb": "pin"}
+  ]
+ },
+ "cues": {
+  "patience": [
+   ["Last question, darling."],
+   ["My meter is running."]
+  ],
+  "law": [
+   ["Please speak to my son."],
+   ["Is that an accusation?"]
+  ],
+  "done": ["I have customers. Goodbye."],
+  "lawyer": ["I'll call my lawyer."]
+ }
+}

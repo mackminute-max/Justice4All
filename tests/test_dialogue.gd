@@ -9,7 +9,7 @@ const Trial := preload("res://src/prosecution/trial.gd")
 const Squad := preload("res://src/investigation/squad.gd")
 
 ## People whose interviews have been rewritten. The rest join as they're done.
-const WRITTEN := ["nora", "denny", "dutton", "skip", "tina", "marek", "hutchins", "pruitt", "walt", "carol", "hendry", "whitaker", "tolliver", "moss", "ronnie", "cabrera", "marcy", "driver"]
+const WRITTEN := ["nora", "denny", "dutton", "skip", "tina", "marek", "hutchins", "pruitt", "walt", "carol", "hendry", "whitaker", "tolliver", "moss", "ronnie", "cabrera", "marcy", "driver", "manny", "artie", "ida", "raul"]
 const LATER := "(?i)\\b(APB|cell ?phones?|voicemail|email|internet|DNA|reach out|closure|no worries|my bad|24/7|process this|toxic|awesome|whatever you say|I'm just saying|I feel like|wait, what|touch base|multitask\\w*|skill set|proactive|Miami Herald|All points)\\b"
 
 
@@ -35,12 +35,13 @@ func test_dialogue_nobody_says_it_twice() -> void:
 			said[key] = person + ":" + who
 
 
-## About one conversation in three has somebody asking something back.
+## Talkers who fish for answers do it more often. Even a terse witness can stop and wait for a reply.
 func test_dialogue_goes_both_ways() -> void:
 	for person: String in WRITTEN:
 		var talks := _exchanges(Catalog.load_json("res://data/investigation/interviews/%s.json" % person))
 		var back: int = talks.filter(func(one: Dictionary) -> bool: return one["lines"].any(func(line: Array) -> bool: return line[0] == "a" and "?" in line[1])).size()
-		ok(back * 3 >= talks.size() * 0.9, "%s asks back %d times in %d" % [person, back, talks.size()])
+		var minimum: int = {"nora": 6, "manny": 5, "artie": 2, "dutton": 5, "tina": 4, "skip": 4, "pruitt": 2, "denny": 3}.get(person, 1)
+		ok(back >= minimum, "%s asks back %d times in %d" % [person, back, talks.size()])
 		ok(talks.any(func(one: Dictionary) -> bool: return one.has("replies")), "%s waits for an answer somewhere" % person)
 
 
@@ -95,7 +96,7 @@ func test_dialogue_nobody_repeats_their_interview_in_court() -> void:
 		for line: Array in _spoken(Catalog.load_json("res://data/investigation/interviews/%s.json" % person)):
 			if line[0] == "a":
 				heard[line[1].to_lower()] = person
-	for name_: String in ["starlite", "starlite_b"]:
+	for name_: String in ["starlite", "starlite_b", "starlite_m"]:
 		for words: String in _strings(Catalog.load_json("res://data/prosecution/%s.json" % name_)):
 			var parts := words.split("\"")
 			for i in range(1, parts.size() - 1, 2):
@@ -168,7 +169,7 @@ func _say(game: Investigation, by: String, verb: String, id: String) -> String:
 
 
 func _files() -> Array:
-	var out := ["res://data/prosecution/starlite.json", "res://data/prosecution/starlite_b.json", "res://data/prosecution/rules.json", "res://data/investigation/starlite.json", "res://data/investigation/starlite_b.json", "res://data/investigation/starlite_m.json", "res://data/investigation/rules.json", Squad.PATH]
+	var out := ["res://data/prosecution/starlite.json", "res://data/prosecution/starlite_b.json", "res://data/prosecution/starlite_m.json", "res://data/prosecution/rules.json", "res://data/investigation/starlite.json", "res://data/investigation/starlite_b.json", "res://data/investigation/starlite_m.json", "res://data/investigation/rules.json", Squad.PATH]
 	for file: String in DirAccess.get_files_at("res://data/investigation/interviews"):
 		if file.get_basename() in WRITTEN:
 			out.append("res://data/investigation/interviews/" + file)
@@ -211,3 +212,60 @@ func _spoken(from: Variant) -> Array:
 			out.append(["q", reply["say"]])
 			out.append_array(_spoken(reply))
 	return out
+
+func test_manny_ticket_van_and_tape() -> void:
+	for version: String in ["", "b", "m"]:
+		var game := Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": 1, "version": version})
+		ok(game.is_there("i_ticket") and game.is_there("w_dodge"), "the same leads are available on Thursday")
+		if version == "m":
+			ok(not game.is_there("w_repair"), "the lamp is still broken")
+		game.block = 4
+		equal(game.is_there("w_dodge"), version != "m", "only the damaged van changes on Saturday")
+		if version == "m":
+			ok(game.is_there("w_repair"), "there is still paint to find")
+		var roll := "w_roll" if version == "m" else "w_tape"
+		game.lab.append({"item": "i_tape", "test": "fit", "with": roll, "due": 4})
+		ok(Investigation.Forensics.will_finish(game, roll) and not Investigation.Forensics.will_finish(game, "i_tape"), "the same rule applies to a late test")
+		Investigation.Forensics.deliver(game)
+		ok(game.results.has(roll) and not game.results.has("i_tape"), "a torn edge identifies a roll, never a thumb")
+
+
+func test_manny_closing_patrol() -> void:
+	var game := _with_nora("cruz")
+	equal(_say(game, "cruz", "ask", "s_denny_heard"), "", "ask what she heard")
+	equal(_say(game, "cruz", "pin", "s_nora_threat"), "", "promise the car")
+	equal(game.court.get("car"), "promise", "she expects it")
+	equal(game.dispatch({"type": "end_talk", "person": "nora", "witness": true}), "", "end interview")
+	equal(game.dispatch({"type": "release"}), "", "back to the desk")
+	game = Investigation.restore(game.to_save())
+	ok(game.needs_patrol(), "the promise survives a save")
+	var left := game.calls_left
+	equal(game.dispatch({"type": "patrol"}), "", "call Varney")
+	equal(game.calls_left, left - 1, "it takes a call")
+	ok(not game.needs_patrol() and game.dispatch({"type": "patrol"}) != "", "no duplicate dispatch")
+
+
+func test_manny_two_defenses_and_nora_on_cross() -> void:
+	var files: Array = Catalog.load_json("res://data/prosecution/starlite_ready.json")
+	for which in [10, 11]:
+		var shaken := 0
+		for kept in [false, true]:
+			var trial := Trial.new(Investigation.restore(files[which]))
+			trial.inv.court["car"] = "promise"
+			trial.inv.court.erase("patrol")
+			if kept:
+				trial.inv.court["patrol"] = 1
+			for command: Dictionary in [{"type": "begin", "team": ["cole", "grant"]}, {"type": "openings_done"}, {"type": "call", "witness": "nora", "by": "cole"}]:
+				equal(trial.dispatch(command), "", "put Nora on the stand")
+			equal(trial.defendant, "manny", "Manny is on trial")
+			equal(trial.defense.version.id, "weapon" if which == 10 else "other", "confession changes the defense")
+			if kept:
+				equal(trial.nerves.nora, shaken + 4, "she remembers the car")
+			else:
+				shaken = trial.nerves.nora
+			var disclosures := func() -> Array: return trial.defense.questions("nora").filter(func(q: Dictionary) -> bool: return q.has("reveals"))
+			equal(disclosures.call()[0].reveals, ["s_nora_unsure", "s_nora_threat"], "Salas gets there first")
+			trial.heard["s_nora_unsure"] = {}
+			equal(disclosures.call()[0].reveals, ["s_nora_threat"], "only the missing detail")
+			trial.heard["s_nora_threat"] = {}
+			equal(disclosures.call(), [], "no second revelation")

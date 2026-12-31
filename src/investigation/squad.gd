@@ -26,6 +26,7 @@ static func _holds(game: RefCounted, when: Dictionary, block: int, seen: Diction
 		var want: Variant = when[key]
 		var fine := false
 		match key:
+			"car": fine = game.needs_patrol()
 			"blocks": fine = block >= int(want[0]) and block <= int(want[1])
 			"half": fine = block % 2 == int(want)
 			"just": fine = want.any(just)

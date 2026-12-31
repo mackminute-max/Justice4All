@@ -225,3 +225,12 @@ The habits and lines in the character bible stand. In the jury room each one arg
 - Denny speaks at length about his work. Before, he was short about everything.
 - Dutton says "fellas" once an interview.
 - Artie, Tina, Embry, Moss, Gaines and Cabrera have hometowns and work histories they didn't have. They're suggestions and can change.
+
+## Pass 2 listening notes
+
+I used the patterns above offline. I sampled answers with the names covered, checked the lengths across all 22 interview files and followed a Price conversation through the choice about the couch in sequence. I read it silently. This was a spot check, short of the proposed ten to fifteen lines per speaker across every setting and the full read aloud.
+
+- Nora often needs another sentence after she appears to have answered. I kept the approved rhythm. Denny runs on about the floor and stops short about himself. Across the base files and Manny additions their spoken answers average about 24 and 12 words respectively. Denny still has a 54-word answer.
+- Manny will tell you exactly what is wrong with a shoe or a car. When he is cornered he negotiates over which day a thing happened. Artie is often talking to the next customer as well. Giving Artie something to do made his pause over the key more useful than another speech.
+- A name hidden in a stock question about examining evidence left no way to hear who was asking. I changed the exhibit questions to start from what the witness actually did. Cole makes room for hesitation, Grant pushes, Blake comes back to a single point. I separated Manny's words on the stand from a detective's account of the interview.
+- The former 30 percent rule turned an answer into a question even for people who wanted the detectives gone. The test now looks for a reply choice somewhere in each interview and different counts of questions back by speaker. The detectives have separate assessments for a normal finish, lost patience and a request for counsel.

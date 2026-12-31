@@ -874,10 +874,19 @@ func _swear(id: String) -> void:
 		start -= int(rules["threatened"])
 	if not ready.get(id, []).is_empty():
 		start += int(rules["prepared"])
+	if id == "nora" and inv.court.get("car") == "promise" and inv.needs_patrol():
+		start = maxi(1, start - 4)
+		_link(false, "She waited at closing. The car she was promised never came.")
 	nerves[id] = start
 	nerves_before[id] = start
 	log = []
 	_note(id, "", "%s swears to tell the truth. %s" % [title_of(id), court["look"].get("detective" if is_detective(id) else id, "")])
+
+	if court.get("introductions", {}).has(id):
+		_note(id, "Your name and occupation, please.", court["introductions"][id])
+		log[-1]["from"] = "lawyer"
+	if id == "nora" and inv.court.get("car") == "promise":
+		_note(id, "", court["patrol"]["missed" if inv.needs_patrol() else "kept"])
 
 
 func say_problem(verb: String, id: String, with := "") -> String:
@@ -1285,6 +1294,8 @@ func _land() -> void:
 		_direct_answer()
 		return
 	var ask: Dictionary = questions_left.pop_front()
+	for fact: String in ask.get("reveals", []):
+		_hear(fact)
 	landed.append(ask)
 	asked["cross:" + ask["id"]] = true
 	attention_before = attention
@@ -1869,6 +1880,8 @@ func quotes() -> Array:
 			said = rules["doubts"][info["doubt"]]["text"]
 		else:
 			for id: String in minds.strongest(convict, info["part"]) + minds.strongest(convict):
+				if id == "s_dutton_closet" and heard.has("s_tina_closet"):
+					continue
 				if court["quotes"].has(id) and id not in used:
 					used.append(id)
 					said = court["quotes"][id]

@@ -214,11 +214,11 @@ func test_radio_once_a_trip() -> void:
 
 ## The things to look for name only what exists, and every search place can be searched with a good list.
 func test_warrant_data_is_complete() -> void:
-	for version: String in ["", "b"]:
+	for version: String in ["", "b", "m"]:
 		var data := Investigation.load_case("starlite", version)
 		for thing: String in data["wants"]:
 			for id: String in data["wants"][thing]["backs"]:
-				ok(Investigation.load_case("starlite", "b")["cards"].has(id) or Investigation.load_case("starlite")["cards"].has(id), "%s backs %s" % [id, thing])
+				ok(Investigation.load_case("starlite", "m")["cards"].has(id) or Investigation.load_case("starlite", "b")["cards"].has(id) or Investigation.load_case("starlite")["cards"].has(id), "%s backs %s" % [id, thing])
 		for id: String in data["items"]:
 			if data["items"][id].get("points_to", "") != "" and id.begins_with("w_"):
 				ok(data["wants"].values().any(func(want: Dictionary) -> bool: return id in want["covers"]), "%s can be named in a warrant" % id)
