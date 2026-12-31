@@ -87,8 +87,14 @@
    {"test": "match_material", "cards": ["i_shards", "w_pickup"], "text": "The same plastic, from the same kind of lamp.", "solid": true},
    {"test": "match_material", "cards": ["i_paint", "w_pickup"], "text": "The white in the scrape matches the truck, coat for coat. The green on the fender matches the dumpster.", "solid": true},
    {"test": "fit", "cards": ["i_shards", "w_van"], "text": "Different lamps. The one on the van is red."},
-   {"test": "match_material", "cards": ["i_shards", "w_van"], "text": "One is Ford's and the other is General Motors'."},
-   {"test": "match_material", "cards": ["i_paint", "w_van"], "text": "One white is General Motors'. The one on the dumpster isn't."}
+   {"test": "match_material", "cards": ["i_shards", "w_van"], "text": "One is a Dodge's and the other is General Motors'."},
+   {"test": "match_material", "cards": ["i_paint", "w_van"], "text": "One white is General Motors'. The one on the dumpster isn't."},
+   {"test": "match_hand", "cards": ["i_ticket", "w_orders"], "text": "The same hand, and the same page. The yellow copy came out from under the white one.", "solid": true},
+   {"test": "fit", "cards": ["i_tape", "w_mroll"], "text": "The torn ends don't meet. That strip didn't come off this roll."},
+   {"test": "match_tread", "cards": ["i_shoe", "w_mshoes"], "text": "The print is bigger than the shoe. No."},
+   {"test": "fit", "cards": ["i_shards", "w_bakery"], "text": "That van's lamps are all whole. There's nothing to fit them to."},
+   {"test": "match_material", "cards": ["i_paint", "w_bakery"], "text": "The van's white is Chrysler's. The one on the dumpster isn't."},
+   {"test": "match_material", "cards": ["i_shards", "w_bakery"], "text": "One is Dodge, and these pieces aren't."}
   ],
   "conflicts": [
    ["s_denny_home", "i_sleep"],
@@ -130,7 +136,16 @@
    ["s_skip_closet", "s_nora_notskip"],
    ["s_skip_walked", "s_ronnie_truck_b"],
    ["s_skip_station", "r_station_none"],
-   ["s_skip_closet", "r_radio"]
+   ["s_skip_closet", "r_radio"],
+   ["s_nora_tall", "s_nora_unsure"],
+   ["s_manny_notthere", "i_ticket"],
+   ["s_manny_notthere", "s_tina_manny"],
+   ["s_manny_notthere", "w_mstub"],
+   ["s_manny_home", "s_artie_backward"],
+   ["s_manny_home", "s_fine_late"],
+   ["s_manny_square", "s_fine_rent"],
+   ["s_manny_square", "s_artie_advance"],
+   ["s_manny_square", "w_rentnote"]
   ],
   "support": {
    "dutton": [{"card": "i_tape", "rel": ["scene", "means", "tampered", "id"], "lab": 4, "undercut": {"s_dutton_excuse": 2}, "same": "tape"}, {"card": "i_fuse", "rel": ["scene"], "seen": 0, "lab": 1}, {"card": "s_denny_van", "rel": ["scene", "id", "tampered"], "seen": 2, "same": "sighting"}, {"card": "s_denny_calvan", "rel": ["means", "scene"], "seen": 1, "same": "vanowner"}, {"card": "r_dutton_van", "rel": ["means", "possession"], "seen": 1, "same": "vanowner"}, {"card": "s_dutton_van", "rel": ["means", "possession"], "seen": 1, "same": "vanowner"}, {"card": "s_nora_knew", "rel": ["knowledge", "means"], "seen": 2, "same": "drawer"}, {"card": "s_denny_drawer", "rel": ["knowledge", "means"], "seen": 1, "same": "drawer"}, {"card": "s_dutton_swap", "rel": ["knowledge", "means"], "seen": 2, "same": "drawer"}, {"card": "s_nora_straight", "rel": ["knowledge"], "seen": 1, "same": "drawer"}, {"card": "s_dutton_closet", "rel": ["knowledge", "confessed"], "seen": 2}, {"card": "s_nora_notseen", "rel": ["contradicts"], "seen": 2, "needs": ["s_dutton_closet"]}, {"card": "s_nora_out", "rel": ["motive"], "seen": 1, "same": "motive"}, {"card": "r_dutton_debt", "rel": ["motive"], "seen": 2, "same": "motive"}, {"card": "s_dutton_behind", "rel": ["motive"], "seen": 2, "same": "motive"}, {"card": "p_dutton_wedding", "rel": ["motive"], "seen": 1, "same": "motive"}, {"card": "r_lodge", "rel": ["contradicts"], "seen": 3, "needs": ["s_dutton_lodge"], "same": "alibi"}, {"card": "s_dutton_alone", "rel": ["contradicts"], "seen": 2, "same": "alibi"}, {"card": "s_dutton_cracked", "rel": ["means", "contradicts", "tampered", "scene"], "seen": 2}, {"card": "s_dutton_excuse", "rel": ["means"], "seen": 1}, {"card": "s_dutton_drive", "rel": ["scene"], "seen": 2}, {"card": "s_dutton_clip", "rel": ["tampered"], "seen": 1, "same": "van"}, {"card": "r_noreport", "rel": ["contradicts"], "seen": 1, "needs": ["s_dutton_clip"]}, {"card": "s_nora_tall", "rel": ["exculpatory"], "seen": 1}, {"card": "s_pruitt_white", "rel": ["scene", "tampered"], "seen": 1, "same": "sighting"}, {"card": "r_photos", "rel": ["means", "tampered"], "seen": 2, "same": "tape"}, {"card": "s_tolliver_week", "rel": ["contradicts"], "seen": 3, "needs": ["s_dutton_lodge"], "same": "alibi"}, {"card": "s_whit_dutton", "rel": ["motive"], "seen": 2, "same": "motive"}, {"card": "s_dutton_time", "rel": ["motive"], "seen": 1, "same": "motive"}, {"card": "s_marek_games", "rel": ["motive"], "seen": 1, "same": "motive"}, {"card": "r_dunne", "rel": ["motive"], "seen": 2, "same": "motive"}, {"card": "r_radio", "rel": ["contradicts"], "seen": 2, "needs": ["s_dutton_closet", "s_dutton_heard"], "same": "s_nora_notseen"}, {"card": "s_tolliver_friday", "rel": ["possession"], "seen": 1, "same": "spending"}, {"card": "r_hall", "rel": ["possession"], "seen": 2, "same": "spending"}, {"card": "w_receipt", "rel": ["possession"], "seen": 2, "same": "spending"}, {"card": "w_letters", "rel": ["motive"], "seen": 2, "same": "motive"}, {"card": "w_ledger", "rel": ["motive"], "seen": 1, "same": "motive"}, {"card": "w_lodgenote", "rel": ["contradicts"], "seen": 3, "needs": ["s_dutton_lodge"], "same": "alibi"}, {"card": "w_gunslip", "rel": ["means", "possession"], "seen": 1, "same": "gun"}, {"card": "w_tape", "rel": ["means"], "seen": 1, "same": "tape"}, {"card": "w_fuses", "rel": ["means", "scene"], "seen": 1, "same": "i_fuse"}, {"card": "s_skip_met", "rel": ["exculpatory"], "seen": 1}, {"card": "s_nora_skipback", "rel": ["exculpatory"], "seen": 0}, {"card": "i_shoe", "rel": ["exculpatory"], "lab": 3, "needs": ["s_dutton_boots", "w_boots"]}, {"card": "i_shards", "rel": ["exculpatory"], "lab": 2, "same": "paint"}, {"card": "i_paint", "rel": ["exculpatory"], "lab": 2, "same": "paint"}, {"card": "w_van", "rel": ["exculpatory"], "seen": 1, "same": "paint"}, {"card": "w_boots", "rel": ["exculpatory"], "seen": 1}, {"card": "s_dutton_tina", "rel": ["exculpatory"], "seen": 1, "same": "told"}, {"card": "s_tina_closet", "rel": ["exculpatory"], "seen": 2, "same": "told"}, {"card": "s_dutton_hialeah", "rel": ["exculpatory"], "seen": 2, "same": "hialeah"}, {"card": "r_hialeah", "rel": ["exculpatory"], "seen": 4, "same": "hialeah"}, {"card": "w_gun", "rel": ["possession", "means"], "seen": 1, "same": "gun"}],
@@ -162,7 +177,12 @@
    {"cards": ["s_tina_closet", "s_skip_closet"], "rel": "contradicts_it", "for": "skip", "value": 2, "same": "closet"},
    {"cards": ["s_nora_notskip", "s_skip_closet"], "rel": "contradicts_it", "for": "skip", "value": 2, "same": "closet"},
    {"cards": ["s_denny_van", "i_shards"], "rel": "corroborates", "for": "skip", "value": 1, "same": "seen_twice"},
-   {"cards": ["s_walt_scrape", "i_paint"], "rel": "corroborates", "for": "skip", "value": 1, "same": "seen_twice"}
+   {"cards": ["s_walt_scrape", "i_paint"], "rel": "corroborates", "for": "skip", "value": 1, "same": "seen_twice"},
+   {"cards": ["s_manny_notthere", "s_tina_manny"], "rel": "contradicts_it", "for": "manny", "value": 2, "same": "there"},
+   {"cards": ["s_manny_notthere", "i_ticket"], "rel": "contradicts_it", "for": "manny", "value": 2, "same": "there"},
+   {"cards": ["s_manny_home", "s_artie_backward"], "rel": "contradicts_it", "for": "manny", "value": 2, "same": "van"},
+   {"cards": ["s_manny_square", "s_fine_rent"], "rel": "contradicts_it", "for": "manny", "value": 1, "same": "money"},
+   {"cards": ["s_raul_couch", "s_manny_couch"], "rel": "corroborates", "for": "manny", "value": -2, "same": "alibi"}
   ],
   "nexus": {
    "garage": [{"card": "t_truck"}, {"card": "r_truck"}, {"card": "s_skip_truck"}, {"card": "s_denny_van"}, {"card": "s_pruitt_white"}, {"card": "s_skip_owed"}, {"card": "ronnie"}, {"card": "s_skip_booth"}, {"card": "s_ronnie_truck"}, {"card": "i_bottle", "lab": true}, {"card": "i_shards", "lab": true}, {"card": "i_paint", "lab": true}, {"card": "i_shoe", "lab": true}, {"card": "s_ronnie_truck_b"}, {"card": "s_skip_drove"}, {"card": "s_skip_closet"}]
@@ -172,7 +192,7 @@
    "s_skip_nocall": ["s_skip_station"],
    "s_dutton_hialeah": ["s_dutton_alone", "s_dutton_lodge"]
   },
-  "sharp_eye": ["i_fuse", "i_shards", "i_cash", "i_skates", "w_receipt", "w_lodgenote", "w_cribslip", "w_feeding", "w_iou", "w_pickup", "w_sboots", "w_sbag"],
+  "sharp_eye": ["i_fuse", "i_shards", "i_cash", "i_skates", "w_receipt", "w_lodgenote", "w_cribslip", "w_feeding", "w_iou", "w_pickup", "w_sboots", "w_sbag", "i_ticket", "w_mstub"],
   "words": {
    "w_sbag": {"the": "the bank bag"},
    "w_sgun": {"the": "the gun from the speaker"},

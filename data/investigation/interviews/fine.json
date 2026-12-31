@@ -1,0 +1,83 @@
+{
+ "cues": {
+  "patience": [
+   ["I have a pot on. If it boils over, it's your pot.", "One more, and then I have to sit down. I have a hip."],
+   ["You ask a lot of questions, for a young person.", "My son is calling at six. He worries if it rings twice."],
+   []
+  ],
+  "law": [
+   [],
+   [],
+   []
+  ],
+  "done": ["That's enough. I'm not going to say a thing about a tenant that I wouldn't say to his face.", "I told you what I know, and it was plenty."],
+  "lawyer": []
+ },
+ "exchanges": {
+  "manny": [{"gives": ["s_fine_rent"], "lines": [
+    ["q", "How is Manny Delgado as a tenant?", "cruz"],
+    ["q", "Delgado. He pay his rent?", "price"],
+    ["a", "You're asking me two different things. As a tenant he's a doll. He fixed my ironing board, he carries up the bottles. As a payer, he owes me two months. Six hundred dollars, and he's so nice about it, you'd think I owed him."],
+    ["q", "Have you asked him for it?", "cruz"],
+    ["q", "You lean on him?", "price"],
+    ["a", "My son leaned. My son keeps the books, from New Jersey, over the telephone. He says, Ma, Friday. So I told the boy Friday, and Friday I pretended I was asleep."]
+  ]}],
+  "t_night": [{"gives": [], "lines": [
+    ["q", "Do you remember when he came home on Wednesday?", "cruz"],
+    ["q", "You hear him come in Wednesday night?", "price"],
+    ["a", "I hear everything, I'm over the cleaner's and he's over me. Late. After midnight. He takes his shoes off on the landing so he shouldn't wake me, so I lie there and listen to him not wake me. Why, is a boy not allowed to be late?"]
+  ], "replies": [
+    {"only": "cruz", "say": "He is. I only need to know when.", "patience": 1, "lines": [
+      ["a", "Then after midnight. I wasn't sitting there with a watch."]
+    ]},
+    {"only": "cruz", "say": "It depends where he'd been.", "patience": -1, "lines": [
+      ["a", "So ask him where he'd been. He'll tell you, he's got no poker face."]
+    ]},
+    {"only": "price", "say": "Mine are. It costs them.", "patience": 1, "lines": [
+      ["a", "You've got children? You look tired enough."]
+    ]},
+    {"only": "price", "say": "Depends on the night.", "law": 1, "lines": [
+      ["a", "What kind of an answer is that?"]
+    ]}
+  ]}, {"gives": ["s_fine_late"], "verb": "pin", "lines": [
+    ["q", "You're sure it was after midnight?", "cruz"],
+    ["q", "What time? Exactly.", "price"],
+    ["a", "Carson was over. I don't look at the clock, I look at who's on."]
+  ]}],
+  "t_couch": [{"gives": [], "lines": [
+    ["q", "Did he say anything to you about a couch?", "cruz"],
+    ["q", "He mention a couch?", "price"],
+    ["a", "I told him if he brings a couch up my stairs he should bring it through the window. So he took it to his cousin. He's a good boy. He should eat."]
+  ]}],
+  "t_look": [{"gives": ["manny_room"], "lines": [
+    ["q", "Could we see his apartment?", "cruz"],
+    ["q", "Mind letting us in up there?", "price"],
+    ["a", "It's his. He pays for it. All right, he doesn't pay for it, but it's his. Bring me a paper from a judge, and I'll bring you the key."]
+  ]}],
+  "t_robbery": [{"gives": [], "lines": [
+    ["q", "Did he talk to you about the robbery at the rink?", "cruz"],
+    ["q", "He say anything about the rink?", "price"],
+    ["a", "I talked about it. He carried my groceries. I said, what kind of animal does that to a woman, and he said, I don't know, Mrs. Fine. He put the eggs on the bottom. He never puts the eggs on the bottom."]
+  ]}]
+ },
+ "small": {
+  "strong": [{"gives": ["p_manny_abuela"], "lines": [
+    ["q", "That soup smells wonderful.", "cruz"],
+    ["q", "What's in the pot?", "price"],
+    ["a", "Sit, I'll give you some. He hates it. He thinks I don't know. He washes that pot so clean I could cry. He had a grandmother bring him up, you can always tell."]
+  ]}],
+  "fair": [{"gives": [], "lines": [
+    ["q", "What brought you down from New York?", "cruz"],
+    ["q", "Brooklyn?", "price"],
+    ["a", "Flatbush. My husband had a chest. The doctor said Florida, so we came to Florida, and he died of something else. You have a mother living? Do you call her?"]
+  ]}],
+  "weak": [{"gives": [], "lines": [
+    ["a", "What did you say? You'll have to speak up. I have the water running."]
+  ]}]
+ },
+ "breaks": {},
+ "denials": {},
+ "explains": {},
+ "bluffs": {},
+ "intimidate": {}
+}

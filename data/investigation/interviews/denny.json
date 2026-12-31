@@ -1118,6 +1118,21 @@
     ["q", "Then where'd you sleep?", "price"],
     ["a", "A policeman went by with his lights on. I waved. I don't know why.", "cruz"],
     ["a", "I sat in the bus shelter till it was light. Then I came in, like I do.", "price"]
+  ]}],
+  "manny": [{"gives": [], "lines": [
+    ["q", "Do you know Manny Delgado?", "cruz"],
+    ["q", "You know Delgado, from the garage?", "price"],
+    ["a", "He's got good wheels. I did his bearings in October. He listened to the whole thing, about the bearings."]
+  ]}],
+  "i_ticket": [{"gives": ["manny"], "lines": [
+    ["q", "Did you see this in the hall, when you did the floor?", "cruz"],
+    ["q", "This was on your floor.", "price"],
+    ["a", "I don't know. If I saw it I'd have picked it up. I was tired. I might have gone around it."]
+  ]}],
+  "s_nora_threat": [{"gives": ["s_denny_voice"], "lines": [
+    ["q", "Mrs. Pell says that he talked to her through the closet door. Did you hear that?", "cruz"],
+    ["q", "He said something to her, through that door. You'd have heard it.", "price"],
+    ["a", "I heard him talking. Low, and then the same thing over again. I nearly knew it. The voice. I kept thinking, I know him, and then I didn't."]
   ]}]
  },
  "breaks": {

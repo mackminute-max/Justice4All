@@ -110,7 +110,7 @@
   },
   "desi": {"name": "Desi Fuentes", "handler": "duarte", "text": "Doorman at the Flamenco. Who came in with whom.", "nothing": "\"Not through my door.\""},
   "manny": {
-   "name": "Manny Ocampo",
+   "name": "Ocampo",
    "handler": "kowal",
    "text": "Engine mechanic at the marina. Which boats go out empty and come back low.",
    "nothing": "\"Nothing on the water about that. You didn't call.\""

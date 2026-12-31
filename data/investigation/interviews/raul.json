@@ -1,0 +1,93 @@
+{
+ "cues": {
+  "patience": [
+   ["Hold on. No, it's nobody. It's the police. Okay, one more.", "I got to get up at five, man. One more."],
+   ["My wife wants to know who I'm talking to.", "Is he okay? You never said if he's okay."],
+   []
+  ],
+  "law": [
+   [],
+   [],
+   []
+  ],
+  "done": ["Okay, I'm going to call him now. I'm going to hang up and call him.", "That's all I know. I move furniture."],
+  "lawyer": []
+ },
+ "exchanges": {
+  "t_couch": [{"gives": ["s_raul_couch"], "lines": [
+    ["q", "Manny told us he helped you move a couch. Do you remember what night?", "cruz"],
+    ["q", "You and Manny moved a couch. What night?", "price"],
+    ["a", "Wednesday. I remember because I got it off a lady in Hialeah who said it's got to be out by midnight or she's calling the junk man. So he comes by with this van that smells like bread, and we go get it."],
+    ["q", "When did you finish?", "cruz"],
+    ["q", "Till when?", "price"],
+    ["a", "Midnight, easy. It's two flights. It's still got one leg off. Why, is he in trouble over the van? I told him, bro, whose van is this?"]
+  ]}],
+  "manny": [{"gives": [], "lines": [
+    ["q", "How's he been lately?", "cruz"],
+    ["q", "How's your cousin doing?", "price"],
+    ["a", "Good. Skinny. He comes Sundays and he eats like it's a contest, and then he fixes something whether it's broke or not. He tell you he's short? He didn't tell me. I had to hear it from my grandmother, and she heard it from God."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Has he ever been in trouble?", "cruz"],
+    ["q", "He ever do anything stupid?", "price"],
+    ["a", "He put a brake light on our grandmother's shopping cart. He's twenty-one, he doesn't even drink right."]
+  ]}],
+  "t_night": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "You're sure of the day?", "cruz"],
+    ["q", "How do you know it was Wednesday?", "price"],
+    ["a", "It was my wife's program. We come through the door with the thing sideways, and she goes, move, you're in front of the television. She doesn't get up. I love her, but she doesn't get up."]
+  ]}],
+  "t_bakery": [{"gives": [], "lines": [
+    ["q", "Whose van did he bring?", "cruz"],
+    ["q", "The van. He say whose it was?", "price"],
+    ["a", "He goes, don't worry about it. So I worried about it. There was crumbs in it."]
+  ]}],
+  "t_money": [{"gives": [], "lines": [
+    ["q", "Have you lent him any money?", "cruz"],
+    ["q", "You ever lend him money?", "price"],
+    ["a", "I would. He'd have to ask me, though, and he's not going to ask me. I got three kids and a couch."]
+  ]}],
+  "p_manny_abuela": [{"gives": [], "lines": [
+    ["q", "Does your grandmother live with you?", "cruz"],
+    ["q", "The grandmother's at your place?", "price"],
+    ["a", "She's right here. She's asking is it about Manny. I'm telling her it's about the couch."]
+  ], "replies": [
+    {"only": "cruz", "say": "You can tell her he's all right.", "lines": [
+      ["a", "Yeah? Okay. She says thank you. She says are you married."]
+    ]},
+    {"only": "cruz", "say": "I'd rather you didn't worry her.", "patience": -1, "lines": [
+      ["a", "Too late. She's got her coat."]
+    ]},
+    {"only": "price", "say": "It is about the couch.", "lines": [
+      ["a", "See, Abuela? It's about the couch."]
+    ]},
+    {"only": "price", "say": "Take it in the other room.", "patience": -1, "lines": [
+      ["a", "What other room?"]
+    ]}
+  ]}],
+  "t_robbery": [{"gives": [], "lines": [
+    ["q", "Did he talk about what happened at the rink?", "cruz"],
+    ["q", "He say anything about the rink?", "price"],
+    ["a", "Sunday. He said it's a shame about the lady. He didn't finish his pork, and my grandmother felt his head."]
+  ]}]
+ },
+ "small": {
+  "strong": [{"gives": ["p_manny_abuela"], "lines": [
+    ["q", "He made it sound like a hard couch to move.", "cruz"],
+    ["q", "He says you can't go around a corner.", "price"],
+    ["a", "Me? He was on the bottom going, Raúl, I can see my whole life. I carried him and the couch."]
+  ]}],
+  "fair": [{"gives": [], "lines": [
+    ["q", "Do you move furniture every day?", "cruz"],
+    ["q", "Hard on the back, that work?", "price"],
+    ["a", "Pianos are hard. People are harder. They stand there and watch you, and they go, careful."]
+  ]}],
+  "weak": [{"gives": [], "lines": [
+    ["a", "What? It's loud here. It's always loud here."]
+  ]}]
+ },
+ "breaks": {},
+ "denials": {},
+ "explains": {},
+ "bluffs": {},
+ "intimidate": {}
+}

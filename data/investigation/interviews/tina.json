@@ -559,6 +559,16 @@
     ["q", "The driver says he turned the heat up for you.", "cruz"],
     ["q", "Driver says you were running.", "price"],
     ["a", "He always says don't run. Then he looks at his clock."]
+  ]}],
+  "manny": [{"gives": ["s_tina_manny"], "lines": [
+    ["q", "Do you know Manny Delgado?", "cruz"],
+    ["q", "Delgado. From the garage. You know him?", "price"],
+    ["a", "Manny? Sure. He uses about forty napkins, and he says sorry for every one. He was here Wednesday, he had a soda, the big one, but he was gone before the last song. He usually stays for the last song."]
+  ]}],
+  "i_ticket": [{"gives": ["s_tina_manny", "manny"], "lines": [
+    ["q", "Did anybody from Reyes Auto come in on Wednesday?", "cruz"],
+    ["q", "Who comes in here from Reyes Auto?", "price"],
+    ["a", "That's Manny. He skated Wednesday. He got a soda and he left, like, ten-ish. Is he in trouble? He's nice."]
   ]}]
  },
  "breaks": {

@@ -78,7 +78,12 @@
     ["a", "It was four minutes, the whole thing. Then he put me in the closet with the mops and shut the door, and I stood there in the dark, because I thought if I made any noise he might change his mind."],
     ["q", "How did you get out?", "cruz"],
     ["q", "Who let you out?", "price"],
-    ["a", "I let myself out. I kicked it till it gave. Nineteen minutes."]
+    ["a", "I let myself out. I kicked it till it gave. Nineteen minutes."],
+    ["n", "She looks at the pad you're writing on."],
+    ["a", "Does that all go in the report? With my name on it?"],
+    ["q", "It has to. You're the one it happened to.", "cruz"],
+    ["q", "It has to.", "price"],
+    ["a", "No, that's fine. I only wondered."]
   ]}, {"gives": ["s_nora_time"], "verb": "pin", "lines": [
     ["q", "You're very sure about the time.", "cruz"],
     ["q", "What time did he come in?", "price"],
@@ -113,15 +118,18 @@
     {"only": "price", "say": "Bad knee. Was he this close?", "patience": -1, "gives": ["s_nora_kneeling"], "lines": [
       ["a", "Closer than that. He had me down on the floor by then, and I'm not going to get down there again so you can measure it."]
     ]}
-  ]}, {"gives": ["s_nora_kneeling"], "verb": "pin", "lines": [
-    ["q", "Where were you, compared to him?", "cruz"],
+  ]}, {"gives": ["s_nora_kneeling", "s_nora_unsure"], "verb": "pin", "when": {"lacks": ["s_nora_unsure"]}, "lines": [
+    ["q", "Where were you when you were looking up at him?", "cruz"],
     ["q", "Where were you? Where was he?", "price"],
-    ["a", "I'm in my chair, right here, and he's standing where you are, on the other side of the desk. And I've got the cash tray in between us, like that was going to do me any good."],
-    ["q", "The whole time?", "cruz"],
-    ["q", "And when he went for the drawer?", "price"],
-    ["a", "Well, then he wanted the drawer, so he had me get down on my knees, over by the cabinet. And he went through it right over my head. I could hear him doing it, and I was looking at the leg of my own desk."],
+    ["a", "I was in my chair, and then he wanted the drawer, so he had me get down on the floor, over by the cabinet. I was on my knees, and he was going through it right over my head. So I suppose anybody would look big from there, wouldn't they?"],
     ["n", "She looks at the floor, and then up from it."],
-    ["a", "I suppose anybody would look big from there. I hadn't thought about that."]
+    ["a", "I told that officer six foot. I told Odessa Pruitt six foot, and she's told the whole street. And now you ask me, and I don't know that I ever really saw it. I think what I saw was the gun."],
+    ["q", "That happens to a lot of people.", "cruz"],
+    ["q", "Most people see the gun.", "price"],
+    ["a", "Well, it shouldn't happen to me. I can look at a child coming in that door and tell you what size skate to hand him. That's my job, looking at people. You'd think I could have done it the one time it mattered."],
+    ["q", "You're not letting anybody down.", "cruz"],
+    ["q", "It's better I hear it now.", "price"],
+    ["a", "I had the one thing to give you, and that was it."]
   ]}],
   "t_closing": [{"gives": ["s_nora_squeak"], "lines": [
     ["q", "What's a normal closing?", "cruz"],
@@ -773,7 +781,26 @@
     ["a", "Tell him the room's sixty dollars a month. If it's free he won't take it.", "cruz"],
     ["a", "Fire him? Who'd do the floor?", "price"]
   ]}],
-  "s_denny_heard": [{"gives": ["s_nora_pipes"], "lines": [
+  "s_denny_heard": [{"gives": ["s_nora_threat", "s_nora_pipes"], "when": {"lacks": ["s_nora_threat"], "not_flag": "threatened"}, "lines": [
+    ["q", "Denny heard you in there. And he heard a man, after the closet door was shut.", "cruz"],
+    ["q", "Kid heard the guy talking to you through the door. What'd he say?", "price"],
+    ["a", "Denny did? He was in there?"],
+    ["q", "He was too scared to come out.", "cruz"],
+    ["q", "The whole time.", "price"],
+    ["a", "So that was him, that knock. I told myself it was the pipes. Well. Then he heard it too, and I don't have to wonder if I made it up."],
+    ["q", "What was it, Mrs. Pell?", "cruz"],
+    ["q", "Heard what?", "price"],
+    ["a", "The man told me to keep my mouth shut about him, or he'd come back. He said he knew I was here every night. He said it through the door, and then he said it over again, the very same words, and I stood there with my hand on the shelf and I thought, well, that's true, I am."],
+    ["n", "She has wound the strap of her purse around her hand."],
+    ["a", "I wasn't going to tell you that. I didn't like how it sounded."]
+  ]}, {"gives": ["s_nora_pipes"], "when": {"lacks": ["s_nora_threat"], "flag": "threatened"}, "instead": true, "lines": [
+    ["q", "Denny heard you in there. He says there was a man talking, too.", "cruz"],
+    ["q", "Kid heard the guy talking to you.", "price"],
+    ["a", "Then that was him, the knock. I told myself it was the pipes."],
+    ["q", "What did the man say to you?", "cruz"],
+    ["q", "So what'd he say?", "price"],
+    ["a", "Ask Denny, if he's got such good ears. I don't like the way you've been talking to me, and I'm not going to do it with you."]
+  ]}, {"gives": ["s_nora_pipes"], "when": {"has": ["s_nora_threat"]}, "instead": true, "lines": [
     ["q", "Denny heard you. He was too scared to come out.", "cruz"],
     ["q", "Kid heard you kicking, and he sat there.", "price"],
     ["a", "That was him. The knock."],
@@ -1135,14 +1162,138 @@
     ["q", "Do you know the driver on the 11:05?", "cruz"],
     ["q", "Know the bus driver? The late one.", "price"],
     ["a", "That's Lloyd. He'll wait for her, if he doesn't see her. He'll sit there with the door open and everybody on the bus looking at him. I send him a card at Christmas, care of the bus."]
+  ]}],
+  "s_nora_unsure": [{"gives": [], "when": {"lacks": ["s_nora_threat"], "not_flag": "threatened"}, "lines": [
+    ["q", "Is there something else about him? You keep looking at that hall.", "cruz"],
+    ["q", "What else? You've been watching that door since I sat down.", "price"],
+    ["a", "No."],
+    ["n", "She gets up and looks down the back hall, and then she sits down again on the other side of the desk."],
+    ["a", "Does he get to read this? What I say to you?"]
+  ], "replies": [
+    {"only": "cruz", "say": "His lawyer will, if we catch him. I'm not going to tell you any different.", "gives": ["s_nora_threat"], "lines": [
+      ["a", "Well, that's honest. It isn't very nice, but it's honest."],
+      ["a", "When he shut the door on me, he didn't go. I could hear him standing there. And then he said, not loud, he said, \"You tell them about me and I'll come back. You're here every night.\" And then he said it again, exactly the same, like he was leaving a note for the milkman."],
+      ["n", "She has wound the strap of her purse around her hand."],
+      ["a", "And he's right. I am here every night. I'm here at eleven o'clock with the money out on the desk, and everybody on Bird Road knows it. And when you two are finished, you get to go home."]
+    ]},
+    {"only": "cruz", "say": "No. This stays with us.", "patience": -1, "record": "lie", "gives": ["s_nora_threat"], "lines": [
+      ["a", "You're a bad liar. It's all right, I've got a girl out there who's worse."],
+      ["a", "He talked to me through the door. I was in there with the mops, and I thought he'd gone, and he hadn't. He told me if I said anything about him he'd come back, because I'm here every night. He didn't even raise his voice. He told it to me twice, in case I hadn't got it down."],
+      ["n", "She pulls her coat closed. It's already buttoned."],
+      ["a", "So you tell me it stays with you, and I'll tell you I believe you, and then I'll be here tonight, and you won't."]
+    ]},
+    {"only": "price", "say": "When he does, he'll be in a cell.", "gives": ["s_nora_threat"], "lines": [
+      ["a", "And you need me to talk so you can put him in it. I can count, Detective."],
+      ["a", "He said he'd come back. That's what he said, through the closet door, after he'd shut it. If I told anybody about him, he'd come back, and he knew right where I'd be, because I'm here every night. And I said all right. Isn't that something? I said \"all right\" to him, through a door."],
+      ["n", "She looks at the closet, and then at her hands."],
+      ["a", "Twenty-three years I've closed this place by myself, and I never once thought about who knew it."]
+    ]},
+    {"only": "price", "say": "Nobody can read my handwriting.", "gives": ["s_nora_threat"], "lines": [
+      ["n", "She nearly laughs."],
+      ["a", "No. I've been looking at it."],
+      ["a", "All right. After he'd put me in the closet he stood there, and he told me I'd better not tell you about him, or he'd be back. \"You're here every night.\" That was the part. You could hear he'd thought about it. And he said it over again, the whole thing, and then I heard him walk away."],
+      ["n", "She waits until you've stopped writing."],
+      ["a", "I keep thinking somebody ought to know that, and then I think, well, who? You two go home. I'm the one who's here."]
+    ]}
+  ]}, {"gives": [], "when": {"lacks": ["s_nora_threat"], "flag": "threatened"}, "lines": [
+    ["q", "Is there anything else about him that you haven't told me?", "cruz"],
+    ["q", "What are you leaving out?", "price"],
+    ["n", "She looks at the back hall, and then at you."],
+    ["a", "You want to know what he said to me, and you're standing there talking to me just the way he did. No. I'm not leaving anything out."]
+  ]}],
+  "s_nora_threat": [{"gives": [], "lines": [
+    ["q", "Why didn't you tell us before?", "cruz"],
+    ["q", "You didn't mention that the first time.", "price"],
+    ["a", "Because he told me not to. I know how that sounds. I've thrown grown men out of here by the collar, and I've been telling everybody on this street how mad I am. And I go home and put the dresser against the door."],
+    ["q", "It doesn't sound like anything. It sounds like you were scared.", "cruz"],
+    ["q", "You told me now.", "price"],
+    ["a", "And I told you he was tall, because I thought, that's something, I can give them that, and it won't be the thing he said not to. And it wasn't even right."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Those were his words? \"You're here every night\"?", "cruz"],
+    ["q", "Exactly what he said. Did you know the voice?", "price"],
+    ["a", "That was it, word for word, and I've had it in my head ever since. He was keeping his voice down, so I couldn't tell you who. But he knew I'm here every night. You'd have to know that, to say it."],
+    ["n", "She buttons the top button of her coat. It's already buttoned."],
+    ["a", "Could there be a car out front, when I close up? Only for a little while."]
+  ], "replies": [
+    {"only": "cruz", "say": "There'll be one there every night this week. I promise.", "patience": 2, "record": "promise", "lines": [
+      ["a", "All right. I'm going to look for it, you know. I'll be standing right there at the glass."]
+    ]},
+    {"only": "cruz", "say": "I'll ask for one. I can't promise you they'll have it.", "patience": 1, "lines": [
+      ["a", "Then ask them nicely. Say it's for an old woman, if that helps."]
+    ]},
+    {"only": "price", "say": "You'll have your car.", "patience": 2, "record": "promise", "lines": [
+      ["a", "Thank you. You don't have to tell anybody I asked."]
+    ]},
+    {"only": "price", "say": "Get somebody to walk you out. Don't close alone.", "lines": [
+      ["a", "Who? It was always Denny. I suppose it still could be."]
+    ]}
+  ]}],
+  "manny": [{"gives": ["s_nora_manny", "artie"], "lines": [
+    ["q", "Do you know a Manny Delgado?", "cruz"],
+    ["q", "Manny Delgado. Who's he?", "price"],
+    ["a", "Manny? He's been coming in here since junior high school. He was one of those children who's always got to have something in his hands. He does brakes now, up the road at Artie Reyes's, and he still comes in and skates."],
+    ["q", "You smiled when you said his name.", "cruz"],
+    ["q", "He ever give you any trouble?", "price"],
+    ["a", "Well, there was the one time, in the spring. He was showing off, and he shoved a boy at the rail, and the boy went one way and Manny went the other, right through the front of my candy case. There was glass clear out to the lockers."],
+    ["q", "Was he hurt?", "cruz"],
+    ["q", "What'd you do?", "price"],
+    ["a", "He wasn't hurt, he was only white as a sheet. I sat him down in here till he quit shaking, and he paid me for the glass out of his own pocket, and then I threw him out. I let him back in September, because he came in the front door and asked me."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Was he here on Wednesday?", "cruz"],
+    ["q", "He here Wednesday night?", "price"],
+    ["a", "I'd have to say I didn't notice. I had a birthday party that ran three hours, and by the time it got dark I wasn't looking at anybody. You could ask Tina. He always buys something, and he takes more napkins than anybody I ever saw."]
+  ]}],
+  "artie": [{"gives": ["manny"], "lines": [
+    ["q", "What can you tell me about Artie Reyes?", "cruz"],
+    ["q", "Reyes. The tire place. What's he like?", "price"],
+    ["a", "He's a few blocks up, with the tires out front. He did my brakes last winter, and when they squeaked he did them over and wouldn't take a dime for it. He grumbles the whole time he's being nice to you."],
+    ["q", "Does he have many people working for him?", "cruz"],
+    ["q", "Who works for him?", "price"],
+    ["a", "There's just Manny Delgado, since the summer. Manny'd been through two or three jobs by then, and I thought it was good of Artie to take him."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "How far is it from here?", "cruz"],
+    ["q", "How far's the lot?", "price"],
+    ["a", "It isn't ten minutes, if you walk. I did it when he had my car. He shuts the gate at six and he goes home to his supper, and after that there's nobody up there but the cars."]
+  ]}],
+  "i_ticket": [{"gives": ["manny", "artie"], "lines": [
+    ["q", "Have you ever seen this?", "cruz"],
+    ["q", "This yours?", "price"],
+    ["a", "No, that's one of Artie's, from the tire place. He gives you the white one and he keeps the yellow. But my car hasn't been in since last winter, and I don't drive a bakery van."],
+    ["q", "It says \"M.D.\" at the bottom.", "cruz"],
+    ["q", "Who's M.D.?", "price"],
+    ["a", "I suppose that'd be Manny. Manny Delgado, he does the brakes up there, and he skates here. So it fell out of his pocket. You should see what I sweep up in a week. I've got a man's teeth in that box out front."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Do the customers ever go back in that hall?", "cruz"],
+    ["q", "What's it doing in your back hall?", "price"],
+    ["a", "They're not supposed to, but the water fountain's back there, and I'm not going to stand guard over a water fountain. Denny does that floor at the end of the night. If he'd seen it he'd have picked it up and put it on my desk, in case it was somebody's."]
+  ]}],
+  "s_nora_manny": [{"gives": ["s_nora_change"], "verb": "pin", "lines": [
+    ["q", "When he paid you for the glass, where was he?", "cruz"],
+    ["q", "He paid you in here?", "price"],
+    ["a", "Right there, in that chair. It came to thirty-six dollars, and he gave me two twenties, so I made his change. I counted him out four ones and I said, now go home, Manny."],
+    ["q", "Where did you make the change from?", "cruz"],
+    ["q", "Change out of what?", "price"],
+    ["n", "She looks at the file cabinet."],
+    ["a", "Out of the bottom drawer. You asked me who's seen me go in there, and I never even thought of him. He was a mess that day. I don't think he was looking at anything."],
+    ["q", "How tall is he?", "cruz"],
+    ["q", "How big a guy is he?", "price"],
+    ["a", "He's no size at all. He comes up to about..."],
+    ["n", "She holds her hand out flat, a little over the top of her own head, and leaves it there."],
+    ["a", "No. I've been up all night putting people's faces on that man. I did it to Denny, and I'm not going to do it to Manny."]
+  ]}],
+  "s_nora_change": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "Did he say anything about the drawer?", "cruz"],
+    ["q", "He say anything when you opened it?", "price"],
+    ["a", "He said, don't you lock that? And I said, who's going to come in here? And we laughed about it. I'd forgotten that until you asked me."]
   ]}]
  },
  "breaks": {
-  "s_nora_tall": {"gives": ["s_nora_kneeling"], "cards": ["s_nora_kneeling", "i_shoe", "s_denny_van"], "lines": [
+  "s_nora_tall": {"gives": ["s_nora_kneeling", "s_nora_unsure"], "cards": ["s_nora_kneeling", "i_shoe", "s_denny_van"], "lines": [
     ["a", "I was on the floor. You get down on your knees with a man standing over you, and you tell me how tall he is."],
     ["q", "So how sure are you?", "cruz"],
     ["q", "So was he six foot or wasn't he?", "price"],
-    ["a", "I was sure. I told that officer six foot, and I told Odessa, and she's told the whole street. And now I don't know. I can look at a child coming in the door and tell you what skate he wears. You'd think I could have done it the one time it mattered."]
+    ["a", "I was sure. I told that officer six foot, and I told Odessa, and she's told the whole street. And now I don't know. I can look at a child coming in the door and tell you what skate he wears. You'd think I could have done it the one time it mattered."],
+    ["a", "I'm ashamed of it, if you want to know. It was the one thing I had to give you."]
   ]},
   "s_nora_door": {"gives": ["s_nora_untested"], "cards": ["i_tape", "s_hutch_door", "s_tina_latch"], "lines": [
     ["a", "It was taped?"],
@@ -1225,6 +1376,18 @@
   ]}],
   "s_nora_pipes": [{"gives": [], "lines": [
     ["a", "Something went bump. What do you want, a drawing?"]
+  ]}],
+  "s_nora_unsure": [{"gives": [], "lines": [
+    ["a", "I just told you I don't know. How can not knowing be a lie?"]
+  ]}],
+  "s_nora_threat": [{"gives": [], "lines": [
+    ["a", "You think I'd make that up? You think I want to be scared of my own back door?"]
+  ]}],
+  "s_nora_manny": [{"gives": [], "lines": [
+    ["a", "I've still got the bill for the glass. Go and look at the front of the candy case, one side's newer than the other."]
+  ]}],
+  "s_nora_change": [{"gives": [], "lines": [
+    ["a", "It was four dollars. I don't lie about four dollars."]
   ]}]
  },
  "explains": {
