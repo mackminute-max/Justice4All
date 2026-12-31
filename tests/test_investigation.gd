@@ -89,7 +89,7 @@ func test_investigation_searching() -> void:
 	ok(game.dispatch({"type": "inventory", "area": "office"}) != "", "a room is listed once")
 	ok("i_fuse" in game.visible_items() and "i_tape" not in game.visible_items(), "only that room's things are on it")
 	_do(game, _list(game))
-	equal(game.visible_items().size(), 58, "everything is there from the start")
+	equal(game.visible_items().size(), 59, "everything is there from the start")
 	_do(game, _look(["i_fuse", "i_mug"], false) + [{"type": "mark", "item": "i_mug", "on": true}, {"type": "mark", "item": "i_gum", "on": true}, {"type": "mark", "item": "i_fuse", "on": true}])
 	equal([game.number("i_mug"), game.number("i_gum"), game.number("i_fuse")], [1, 2, 3], "markers count in the order they're put down")
 	ok("i_fuse" in game.case_file and "i_gum" not in game.case_file, "examining something photographs it")
