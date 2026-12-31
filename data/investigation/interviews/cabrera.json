@@ -20,11 +20,11 @@
     ["a", "Again? I told two detectives. They wrote it on a pad. Where's the pad?"],
     ["q", "They don't work here any more. I'd like to hear it from you.", "cruz"],
     ["q", "They're gone. Tell me.", "price"],
-    ["a", "Two men. One stays by the door, one comes to the register. He says open it. I open it."]
+    ["a", "Two men. One stays by the door, with his hand on the bread, and one comes to the register. He says open it, so I open it. And he looks around, he's not in a hurry, he's looking to see what else he'd like. My husband talks about the money. I think about that, that he had time to choose."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "What happened after they left?", "cruz"],
     ["q", "And then what?", "price"],
-    ["a", "I swept the floor. The police came at midnight and walked on it. Then nobody came. It's December. What are you here for? You're here for Nora."]
+    ["a", "I swept the floor. The police came at midnight and walked on it. They told me I shouldn't have swept. Then nobody came. It's December. What are you here for? You're here for Nora."]
   ], "replies": [
     {"only": "cruz", "say": "Yes. And I should have been here for you.", "patience": 1, "lines": [
       ["a", "You weren't the one. All right. Sit."]
@@ -46,12 +46,12 @@
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Would you know them, if you saw them?", "cruz"],
     ["q", "You'd pick them out?", "price"],
-    ["a", "I did pick them out. The one with the mustache. They let him go on a Monday. He bought cigarettes from me on the Wednesday."]
+    ["a", "I did pick them out. The one with the mustache. They let him go on a Monday, and he bought cigarettes from me on the Wednesday, and I gave him his change."]
   ]}],
   "t_money": [{"gives": [], "lines": [
     ["q", "How much did they get?", "cruz"],
     ["q", "What'd they take?", "price"],
-    ["a", "Four hundred and six dollars, and a ham."]
+    ["a", "Four hundred and six dollars, and a ham. The ham was for somebody. I had her name on it."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Do you keep less in the register now?", "cruz"],
     ["q", "Where do you keep it now?", "price"],
@@ -70,7 +70,7 @@
   "nora": [{"gives": [], "lines": [
     ["q", "Do you know Mrs. Pell?", "cruz"],
     ["q", "You know Nora Pell?", "price"],
-    ["a", "She came in the next morning. She didn't say anything, she bought six cans of soup. Who needs six? How is she?"],
+    ["a", "She came in the next morning. She didn't say anything, she bought six cans of soup. She stood there and read every can. Who needs six? How is she?"],
     ["q", "She's angry.", "cruz"],
     ["q", "She's working.", "price"],
     ["a", "Good. Tell her Hilda asked."]
@@ -87,7 +87,7 @@
   "dutton": [{"gives": [], "lines": [
     ["q", "Do you know Cal Dutton?", "cruz"],
     ["q", "Dutton have a machine in here?", "price"],
-    ["a", "He had one by the door for a year. It ate the children's money, and I told him take it out. He took it out. Very polite."]
+    ["a", "He had one by the door for a year. It ate the children's money, and I told him, take it out, and he took it out. He was very polite, and he bought a pineapple."]
   ]}],
   "skip": [{"gives": [], "lines": [
     ["q", "And Skip Lanier?", "cruz"],
@@ -113,6 +113,22 @@
     ["q", "And you never saw a third?", "cruz"],
     ["q", "Two. You're sure it was two.", "price"],
     ["a", "One, two. I can count, I have a store."]
+  ]}],
+  "manny": [{"gives": [], "lines": [
+    ["q", "Do you know Manny Delgado?", "cruz"],
+    ["q", "Delgado, from the garage. Customer?", "price"],
+    ["a", "Manolito? I know his grandmother. She raised him, and she bought the good rice when she couldn't. He comes in for the coffee, and he wipes his feet, and he fixed my cooler. Nobody asked him. Why do you say his name like that?"]
+  ]}],
+  "artie": [{"gives": [], "lines": [
+    ["q", "And Mr. Reyes, at the garage?", "cruz"],
+    ["q", "Artie Reyes.", "price"],
+    ["a", "Arturo hung my gate. He yelled at the gate, he yelled at my husband, and then he stayed until ten at night to see it lock."]
+  ]}],
+  "s_nora_threat": [{"gives": [], "lines": [
+    ["q", "The man told Mrs. Pell he'd come back.", "cruz"],
+    ["q", "He said he'd come back for her.", "price"],
+    ["n", "She stops wiping the scale."],
+    ["a", "Mine did come back. I told you. He bought Winstons. Who's sitting with her?"]
   ]}]
  },
  "breaks": {},
@@ -124,7 +140,7 @@
   "fair": [{"gives": [], "lines": [
     ["q", "How long have you had the market?", "cruz"],
     ["q", "So. You run this by yourself?", "price"],
-    ["a", "Since 1963. We came with one suitcase, and my husband packed it, so it was all books. You've been in Havana?"],
+    ["a", "Since 1963. We came with one suitcase, and I was packing the baby, so my husband packed it, and I opened it here and it was all books. He said, \"They'll let us buy shirts.\" You've been in Havana?"],
     ["q", "No. I'd have liked to.", "cruz"],
     ["q", "No.", "price"],
     ["a", "You should have gone before."]

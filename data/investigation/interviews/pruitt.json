@@ -17,32 +17,32 @@
   "t_robbery": [{"gives": ["s_pruitt_awake"], "lines": [
     ["q", "Were you home that night, Mrs. Pruitt?", "cruz"],
     ["q", "You were up. What'd you see?", "price"],
-    ["a", "I live over the shop. I don't sleep, I rest my eyes. I heard a crash behind that rink, and I put my feet on the floor."],
+    ["a", "I live over the shop. Now, I don't sleep, I rest my eyes. I had the window up on account of the steam, and I had the news on low, and I heard a crash behind that rink. It wasn't a car crash. It was like somebody dropped a stove. And I put my feet on the floor."],
     ["q", "What time?", "cruz"],
     ["q", "When was that?", "price"],
-    ["a", "After eleven. The news was on. They'd got to the weather."]
+    ["a", "After eleven. If I'm not mistaken, they'd got to the weather."]
   ]}, {"gives": ["s_pruitt_white"], "verb": "pin", "lines": [
     ["q", "What did you see from the window?", "cruz"],
     ["q", "So you look out. What's there?", "price"],
-    ["a", "Something white came out of that alley with no lights on, and turned north like it owned the road."],
+    ["a", "Something white came out of that alley with no lights on, and it stopped, like it was minding its manners, and then it turned north like it owned the road."],
     ["q", "A car?", "cruz"],
     ["q", "Car? Truck?", "price"],
-    ["a", "Taller than a car. I've got an awning, I only see the top half of anything."]
+    ["a", "Taller than a car. I've got an awning, so I only see the top half of anything. I can tell you what I saw, and I can tell you where I stopped seeing it."]
   ]}],
   "t_robber": [{"gives": ["s_pruitt_tall", "t_lineup"], "lines": [
     ["q", "Did you see any person?", "cruz"],
     ["q", "You see a man?", "price"],
-    ["a", "I did. He came around the front of that building at quarter to twelve, and he was not strolling."],
+    ["a", "I did. He came around the front of that building at quarter to twelve, and he was not strolling. I said to myself, there goes somebody with trouble behind him."],
     ["q", "What did he look like?", "cruz"],
     ["q", "Describe him.", "price"],
-    ["a", "Tall. Young. Long in the leg. I hem trousers. I know tall."]
+    ["a", "Tall. Young. Long in the leg. I've hemmed trousers for this whole road, and I know tall."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Did you see his face?", "cruz"],
     ["q", "His face?", "price"],
     ["a", "He had his head down. They do, when they've done something."],
     ["q", "So you didn't see it.", "cruz"],
     ["q", "So, no.", "price"],
-    ["a", "I saw how he carried himself. I'd know the walk."]
+    ["a", "I saw how he carried himself. I'd know the walk. And I'll tell you something else, I told a policeman what I saw once before, and he wrote down half. So I'd be obliged if you'd read it back."]
   ], "replies": [
     {"only": "cruz", "say": "A walk isn't a face, Mrs. Pruitt.", "patience": -1, "lines": [
       ["a", "It is when you've dressed people for thirty years."]
@@ -75,7 +75,7 @@
   ]}, {"gives": ["s_pruitt_unsure"], "when": {"phone": false}, "verb": "pin", "lines": [
     ["q", "Had you seen him before that night?", "cruz"],
     ["q", "You know that boy from someplace?", "price"],
-    ["a", "He buys thread from me. Black, heavy. He mends his own shirts, and he does it badly."],
+    ["a", "He buys thread from me. Black, heavy. He mends his own shirts, and he does it badly, and I've told him to bring them to me."],
     ["q", "So you know him.", "cruz"],
     ["q", "So you'd know his face anyhow.", "price"],
     ["a", "I suppose I would. I suppose I'd know it before I saw it. Hm."]
@@ -97,30 +97,30 @@
   "t_night": [{"gives": [], "lines": [
     ["q", "Did you go down to the street?", "cruz"],
     ["q", "You go down there?", "price"],
-    ["a", "I did, in my robe, when I saw the police lights. I pointed the way he'd gone. The young man waved at me. Is that who they're hiring?"]
+    ["a", "I did, in my robe, when I saw the police lights. I stood on my step and I pointed the way he'd gone, and I went on pointing, and the young man waved at me. Is that who they're hiring?"]
   ]}],
   "nora": [{"gives": [], "lines": [
     ["q", "Are you and Mrs. Pell friends?", "cruz"],
     ["q", "You and Mrs. Pell get on?", "price"],
-    ["a", "We've disagreed about everything since 1960. I took her a pound cake."]
+    ["a", "We've disagreed about everything since 1960. She keeps that music going till all hours. But when I buried Mr. Pruitt she closed the rink on a Saturday, a Saturday, and she came across the road with a ham. She never said why. I took her a pound cake Thursday. I didn't say why, either."]
   ]}],
   "denny": [{"gives": [], "lines": [
     ["q", "Do you know Denny Rusk?", "cruz"],
     ["q", "What about Rusk?", "price"],
-    ["a", "He put his hand up to take his hat off in my shop, and he wasn't wearing one. I thought that was well brought up. Now I don't know what to think."]
+    ["a", "He put his hand up to take his hat off in my shop, and he wasn't wearing one. And I thought, somebody raised that child. Now I don't know what to think."]
   ]}],
   "dutton": [{"gives": [], "lines": [
     ["q", "Do you know Cal Dutton?", "cruz"],
     ["q", "Dutton. The van.", "price"],
-    ["a", "He parks where he pleases, and waves about it. He was a gentleman the first ten years."]
+    ["a", "He parks where he pleases, and he waves about it. He was a gentleman the first ten years. This last one, I don't know. He waves, but he isn't looking."]
   ]}],
   "skip": [{"gives": ["s_pruitt_skip"], "lines": [
     ["q", "Do you know the young man who played the records?", "cruz"],
     ["q", "The DJ. Purple jacket. You see him around?", "price"],
-    ["a", "I do. I don't care for him. He plays that radio in the street."],
+    ["a", "I do, and I don't care for him. He plays that radio in the street."],
     ["q", "When was this?", "cruz"],
     ["q", "When?", "price"],
-    ["a", "This month. He was up that alley with his collar turned up. What does a decent person want in an alley?"]
+    ["a", "This month. He was up that alley with his collar turned up, like a man in a picture show. What does a decent person want in an alley?"]
   ]}, {"gives": ["whitaker"], "verb": "pin", "lines": [
     ["q", "Do you know where he spends his time?", "cruz"],
     ["q", "Where's he go?", "price"],
@@ -129,7 +129,7 @@
   "tina": [{"gives": [], "lines": [
     ["q", "And the girl from the snack bar?", "cruz"],
     ["q", "The snack bar girl?", "price"],
-    ["a", "Her hem was two inches too short for that bus stop. I saw to it."]
+    ["a", "She came in for a button. Her hem was two inches too short for that bus stop, so I saw to it. She thanked me. She let it down a little too long after that, if I'm honest, and I never said so."]
   ]}],
   "marek": [{"gives": [], "lines": [
     ["q", "Does Mr. Marek come by often?", "cruz"],
@@ -139,7 +139,7 @@
   "walt": [{"gives": [], "lines": [
     ["q", "Do you know the garbage man?", "cruz"],
     ["q", "You know Embry?", "price"],
-    ["a", "Walter sings. At five in the morning, he sings, and he isn't good."]
+    ["a", "Walter Embry? He sings. At five in the morning, he sings, and he isn't good. His mother sang. She was at Mount Zion, and she could sing."]
   ]}],
   "i_gate": [{"gives": [], "lines": [
     ["q", "Has the alley gate been open long?", "cruz"],
@@ -169,12 +169,12 @@
   "s_skip_met": [{"gives": [], "lines": [
     ["q", "Skip says that he left by five to eleven.", "cruz"],
     ["q", "Lanier says he was gone before eleven.", "price"],
-    ["a", "Then he's not my young man. Mine was quarter to twelve, by the church."]
+    ["a", "Then he's not my young man. Mine was quarter to twelve, by the church. Now, I don't like that boy, and I won't put him there because I don't like him."]
   ]}],
   "p_pruitt_shop": [{"gives": ["cabrera"], "lines": [
     ["q", "Are you worried, being here by yourself?", "cruz"],
     ["q", "Three locks. You had trouble?", "price"],
-    ["a", "This was a nice street. Now it's a pawnbroker, and people who rent by the week. They robbed the Cuban lady's market in October. I count my spools now."]
+    ["a", "This was a nice street. I'm not saying it was kind to me, always, but it was nice, and folks swept. Now it's a pawnbroker, and people who rent by the week, and they robbed the Cuban lady's market in October. I count my spools now."]
   ], "replies": [
     {"only": "cruz", "say": "Has any of your neighbors ever taken one?", "patience": -1, "lines": [
       ["a", "No. Hm. No, they haven't."]
@@ -219,6 +219,18 @@
     ["q", "You must know Mrs. Cabrera, at the market.", "cruz"],
     ["q", "Lady at the market. Cabrera.", "price"],
     ["a", "That dear woman. They came in on her in October, two of them. I said it then, this road wants watching. Did I get a visit? I did not."]
+  ]}],
+  "manny": [{"gives": [], "lines": [
+    ["q", "Do you know the young man at the garage, Manny Delgado?", "cruz"],
+    ["q", "Delgado boy, at Reyes. You know him?", "price"],
+    ["a", "He sews a neat seam for a mechanic. He came in to match a thread for a car seat, and he'd brought the thread, in a little envelope. He says \"ma'am.\" And he told me he'd pay me Friday, for a sixty-cent spool. I said, son, take the spool."]
+  ]}],
+  "s_nora_threat": [{"gives": [], "lines": [
+    ["q", "The man told Mrs. Pell he'd come back.", "cruz"],
+    ["q", "He told her he'd be back. She's scared.", "price"],
+    ["a", "Well, of course she is. And did she say so to anybody? No, she did not."],
+    ["n", "She looks across the road."],
+    ["a", "I'll keep the light on. I keep it on anyhow. I'll keep it on where she can see it."]
   ]}]
  },
  "breaks": {},
@@ -235,12 +247,12 @@
   ]}, {"gives": [], "lines": [
     ["q", "Is that your work, in the window?", "cruz"],
     ["q", "Is that for sale?", "price"],
-    ["a", "That's a christening gown. It's been ordered twice and called off twice. Do you know anybody expecting?"]
+    ["a", "That's a christening gown. It's been ordered twice and called off twice. I made it over for the second one, and I'll make it over for the third. Do you know anybody expecting?"]
   ]}],
   "strong": [{"gives": ["p_pruitt_shop"], "lines": [
     ["q", "Is there someone who looks in on you?", "cruz"],
     ["q", "So. How've you been?", "price"],
-    ["a", "Sit down, you look thin. I've got three locks and the Lord. I'd like to be down to one lock."]
+    ["a", "Sit down, you look thin. I've got three locks and the Lord, and Lottie Crews telephones at nine to see have I died. I'd like to be down to one lock."]
   ]}],
   "weak": [{"gives": ["p_pruitt_shop"], "lines": [
     ["q", "It's a lovely shop.", "cruz"],

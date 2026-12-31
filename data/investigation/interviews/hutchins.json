@@ -17,10 +17,10 @@
   "t_robbery": [{"gives": ["s_hutch_time"], "lines": [
     ["q", "What did you find when you got here?", "cruz"],
     ["q", "Go ahead. From the call.", "price"],
-    ["a", "At 2350 hours, in reference to a 29, I arrived at the premises, and at that time I observed..."],
+    ["a", "At 2350 hours, in reference to a 29, I arrived at the premises, at which time I made contact with the victim, and I observed the victim to be, I observed that she was..."],
     ["q", "You can just tell me.", "cruz"],
     ["q", "English.", "price"],
-    ["a", "She was sitting right there. She had a cigarette in her mouth, and it was the wrong way around."]
+    ["a", "She was sitting right there. She had a cigarette in her mouth, and it was the wrong way around, and she was looking at me like I was the one who'd come about the plumbing."]
   ]}, {"gives": ["s_hutch_chair"], "verb": "pin", "lines": [
     ["q", "Did you move anything?", "cruz"],
     ["q", "What'd you touch?", "price"],
@@ -28,7 +28,7 @@
     ["a", "I set the chair back up. It was in the way. Was that wrong?"],
     ["q", "Before or after the photographs?", "cruz"],
     ["q", "Tell me you did that after the photographs.", "price"],
-    ["a", "Before. Then I remembered the class, and I laid it back down. About where it was."]
+    ["a", "Before. And then I remembered the class, and I thought, oh, shoot, and I laid it back down. About where it was."]
   ], "replies": [
     {"only": "cruz", "say": "Thank you for telling me. Put it in the report.", "patience": 2, "lines": [
       ["a", "Yes, ma'am. Does my sergeant read those?"],
@@ -53,7 +53,7 @@
     ["a", "Front was locked. Back door, secured."],
     ["q", "You tried it?", "cruz"],
     ["q", "You tried it?", "price"],
-    ["a", "I pushed on it. It opened. I thought I'd broken it, so I pulled it shut."],
+    ["a", "I pushed on it, and it opened. I thought I'd broken it. So I pulled it shut, and I stood there a second, and I wrote it down the way it was when I left it."],
     ["q", "And you wrote down secured.", "cruz"],
     ["q", "And wrote down \"secured.\"", "price"],
     ["a", "Yes, sir. Ma'am. I did."]
@@ -65,12 +65,12 @@
   "t_robber": [{"gives": [], "lines": [
     ["q", "Did she describe him to you?", "cruz"],
     ["q", "You get a description?", "price"],
-    ["a", "\"Big.\" I asked how big, and she said, \"Bigger than you.\" So I put six foot. Should I have put a question mark?"]
+    ["a", "\"Big.\" I asked how big, and she looked me up and down and said, \"Bigger than you.\" So I put six foot. Should I have put a question mark?"]
   ]}],
   "t_closing": [{"gives": [], "lines": [
     ["q", "Did you see anyone else?", "cruz"],
     ["q", "Anybody around when you pulled up?", "price"],
-    ["a", "A lady across the road in a robe, on her step. I waved. She pointed south. I thought she was telling me where to park."]
+    ["a", "There was a lady across the road in a robe, out on her step. I waved. She pointed south, she kept on pointing, and I thought she was telling me where to park."]
   ]}],
   "t_night": [{"gives": [], "lines": [
     ["q", "Where were you when the call came?", "cruz"],
@@ -79,7 +79,7 @@
   ]}, {"gives": ["s_hutch_phone"], "verb": "pin", "lines": [
     ["q", "Did you call from here?", "cruz"],
     ["q", "Whose phone'd you use?", "price"],
-    ["a", "Hers. On the desk. My radio doesn't work in here, it's the roof."],
+    ["a", "Hers. On the desk. My radio doesn't work in here, it's the roof. I wiped it off after. I thought that was polite."],
     ["q", "So yours are on it now.", "cruz"],
     ["q", "So now it's got your prints on it.", "price"],
     ["a", "Yes, sir. I mean, yes. Can you take mine off?"]
@@ -92,7 +92,7 @@
   "i_shoe": [{"gives": ["s_hutch_wax"], "lines": [
     ["q", "Did you walk through here?", "cruz"],
     ["q", "You step in this?", "price"],
-    ["a", "On the edge. The tall kid yelled at me in the morning. That's my heel, there, at the side. That big one isn't me."]
+    ["a", "On the edge. The tall kid yelled at me about it in the morning, and then he apologized for yelling. That's my heel, there, at the side. That big one isn't me."]
   ]}],
   "i_chair": [{"gives": ["s_hutch_chair"], "lines": [
     ["q", "Is that how you found it?", "cruz"],
@@ -132,7 +132,7 @@
   "nora": [{"gives": [], "lines": [
     ["q", "How did she seem to you?", "cruz"],
     ["q", "How was she?", "price"],
-    ["a", "Mad. She asked me if I'd had dinner."]
+    ["a", "Mad. She was shaking so she couldn't hold the pencil, and she asked me if I'd had dinner. I said no, ma'am. She told me that was stupid."]
   ]}],
   "denny": [{"gives": [], "lines": [
     ["q", "Did you talk to Denny Rusk?", "cruz"],
@@ -157,7 +157,7 @@
   "p_hutch_new": [{"gives": [], "lines": [
     ["q", "Does it get easier, do you think?", "cruz"],
     ["q", "Four months. Anybody tell you it gets better?", "price"],
-    ["a", "My dad says no. He was a mailman.", "cruz"],
+    ["a", "My dad says no. He was a mailman. He says you just get so you know which dogs.", "cruz"],
     ["a", "My sergeant says it gets longer. Does it?", "price"]
   ]}],
   "s_hutch_time": [{"gives": [], "verb": "pin", "lines": [
@@ -168,7 +168,7 @@
   "s_hutch_chair": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Could you show me where it was?", "cruz"],
     ["q", "How far off is it?", "price"],
-    ["a", "Six inches. Maybe eight. I've been thinking about it in bed."]
+    ["a", "Six inches. Maybe eight. I've been thinking about it in bed. I get it right, in bed."]
   ]}],
   "s_hutch_door": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Did you tell anyone it opened?", "cruz"],
@@ -195,6 +195,23 @@
     ["q", "What time was that?", "cruz"],
     ["q", "When'd you call him?", "price"],
     ["a", "Midnight, and ten past. She said Mr. Marek was at a restaurant and it was none of my business which."]
+  ]}],
+  "manny": [{"gives": [], "lines": [
+    ["q", "Did anyone mention a Manny Delgado to you?", "cruz"],
+    ["q", "Name Delgado come up that night?", "price"],
+    ["a", "Manny? From Reyes? He fixed my sister's Pinto. He had it done by lunch, and he'd vacuumed it. He's not in this, is he?"]
+  ]}],
+  "i_ticket": [{"gives": ["artie"], "lines": [
+    ["q", "Did you see this on the floor that night?", "cruz"],
+    ["q", "This ticket. You see it that night?", "price"],
+    ["a", "No, sir. Ma'am. If it was under there I'd have stepped on it, I stepped on everything else. It says Reyes Auto. That's Artie Reyes, he's the one who yells."]
+  ]}],
+  "s_nora_threat": [{"gives": [], "lines": [
+    ["q", "He told Mrs. Pell he'd come back if she talked. Did she tell you that?", "cruz"],
+    ["q", "He threatened her. That in your report?", "price"],
+    ["a", "No. It isn't. She started to say something, and then she asked did I want a paper towel."],
+    ["n", "He gets out his notebook, and finds the page, and looks at it."],
+    ["a", "I wrote down \"paper towel.\""]
   ]}]
  },
  "breaks": {},
@@ -221,7 +238,7 @@
   "strong": [{"gives": ["p_hutch_new"], "lines": [
     ["q", "Have you got somebody to talk to about it?", "cruz"],
     ["q", "Your folks proud?", "price"],
-    ["a", "My dad keeps asking if I've drawn my gun. I drew it once. It was a raccoon."]
+    ["a", "My dad. He calls Sundays, and he asks if I've drawn my gun, and I keep saying no, sir. I did draw it once. It was three in the morning, behind a Winn-Dixie, and I told it to come out with its hands up. It was a raccoon."]
   ]}]
  }
 }

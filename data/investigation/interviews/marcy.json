@@ -17,7 +17,7 @@
   "dutton": [{"gives": ["s_marcy_small"], "lines": [
     ["q", "How's your father been lately?", "cruz"],
     ["q", "How's your dad doing?", "price"],
-    ["a", "Tired. Is this about him? He said a rink got robbed. Is he okay?"],
+    ["a", "He says he's fine too. He doesn't sleep. I told him, make it a hundred people. I told him my in-laws' yard, they've got a yard. And he said two hundred. He does this. He got me a pony once, for a day, and there were no lights when we got home."],
     ["q", "He's fine. We're talking to everybody who worked there.", "cruz"],
     ["q", "He's fine. We talk to everybody.", "price"],
     ["a", "He says he's fine too. He doesn't sleep. I told him make it a hundred people. I told him my in-laws' yard. He said two hundred."]
@@ -37,7 +37,7 @@
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "When did you talk to him last?", "cruz"],
     ["q", "Last time you talked to him?", "price"],
-    ["a", "Thursday. He calls Thursdays. He sang to me. He does that when it's been a bad week."]
+    ["a", "Thursday. He calls Thursdays. He sang to me, he did the whole song. He does that when it's been a bad week."]
   ]}],
   "p_dutton_wedding": [{"gives": ["s_marcy_small"], "lines": [
     ["q", "Congratulations, by the way. When is it?", "cruz"],
@@ -51,7 +51,7 @@
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Did he tell you about the robbery?", "cruz"],
     ["q", "What'd he say about the rink?", "price"],
-    ["a", "That somebody robbed Nora, and it was terrible, and did I want chicken or beef."]
+    ["a", "That somebody robbed Nora, and it was terrible, a woman her age, and did I want chicken or beef."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Did he say how he'd heard about it?", "cruz"],
     ["q", "He say how he knew?", "price"],
@@ -65,12 +65,12 @@
   "t_games": [{"gives": [], "lines": [
     ["q", "Did you ever work with him, on the machines?", "cruz"],
     ["q", "You grow up around those machines?", "price"],
-    ["a", "I counted quarters on the kitchen floor. I could do a fifty-dollar bag by feel. I thought that's what everybody's dad had."]
+    ["a", "I counted quarters on the kitchen floor. I could do a fifty-dollar bag by feel, with the TV on. I thought that's what everybody's dad had. I went to Lisa's house and I said, where's your quarters?"]
   ]}],
   "t_money": [{"gives": [], "lines": [
     ["q", "Has he ever had money trouble that you knew of?", "cruz"],
     ["q", "He broke?", "price"],
-    ["a", "He'd never tell me. If I ask, he gives me twenty dollars."]
+    ["a", "He'd never tell me. If I ask, he gives me twenty dollars. So I quit asking, because then he'd have the twenty."]
   ]}],
   "nora": [{"gives": [], "lines": [
     ["q", "Do you know Mrs. Pell?", "cruz"],
@@ -109,7 +109,7 @@
   "strong": [{"gives": [], "lines": [
     ["q", "What's he like, your fiancé?", "cruz"],
     ["q", "So. He treat you right?", "price"],
-    ["a", "Kevin? He fixes furnaces. In Florida. I said, Kevin, think about it."]
+    ["a", "Kevin? He fixes furnaces. In Florida. I said, Kevin, think about it. He's thinking about it. He's very sweet."]
   ]}],
   "weak": [{"gives": [], "lines": [
     ["q", "You sound like him. Your father.", "cruz"],

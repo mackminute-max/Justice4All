@@ -58,7 +58,7 @@
   "t_robbery": [{"gives": ["s_marek_called"], "lines": [
     ["q", "When did you find out?", "cruz"],
     ["q", "When'd you hear about it?", "price"],
-    ["a", "On Thursday, in the morning. The police had telephoned my house in the night."],
+    ["a", "On Thursday, in the morning. The police had telephoned my house in the night, and my sister had written it down, and she had put it under the sugar bowl, so that I would not lose it."],
     ["q", "It must have been a shock.", "cruz"],
     ["q", "Why didn't you pick up?", "price"],
     ["a", "I sat with the receiver in my hand until it made that noise.", "cruz"],
@@ -66,7 +66,7 @@
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Have you been to see her?", "cruz"],
     ["q", "You go over there?", "price"],
-    ["a", "I sent flowers. It was a cowardly thing to send."],
+    ["a", "I sent flowers. The girl in the shop asked me what the card should say, and there were people behind me, and I said, \"With sympathy,\" as if she had died. It was a cowardly thing to send."],
     ["q", "Why cowardly?", "cruz"],
     ["q", "Flowers are flowers.", "price"],
     ["a", "Because I live nine minutes away.", "cruz"],
@@ -75,17 +75,17 @@
   "t_robber": [{"gives": [], "lines": [
     ["q", "Has anyone threatened the building, or you?", "cruz"],
     ["q", "Anybody got it in for the place?", "price"],
-    ["a", "It is a roller rink. Who would hate it?"]
+    ["a", "It is a roller rink, Detective. People are happy there for two hours, and then they give back the shoes. Who would hate it?"]
   ]}],
   "t_closing": [{"gives": [], "lines": [
     ["q", "Do you know how they close at night?", "cruz"],
     ["q", "Know how they close up?", "price"],
-    ["a", "Mrs. Pell telephones me if a pipe has burst. If she does not telephone, they have closed."]
+    ["a", "Mrs. Pell telephones me if a pipe has burst. If she does not telephone, then I know that they have closed, and I go to bed. It is a good arrangement. I had not thought of it as an arrangement until Wednesday."]
   ]}],
   "t_night": [{"gives": ["s_marek_flamenco"], "lines": [
     ["q", "Where were you on Wednesday evening?", "cruz"],
     ["q", "Where were you Wednesday night?", "price"],
-    ["a", "At the Flamenco, on the Beach. I had dinner with four gentlemen. We were there from eight until after midnight."],
+    ["a", "At the Flamenco, on the Beach. I had dinner with four gentlemen, from eight until after midnight. There was a woman who danced, and each time she stamped her foot, one of the gentlemen moved his glass."],
     ["q", "Were you celebrating something?", "cruz"],
     ["q", "Who paid?", "price"],
     ["a", "They were. I was having the fish."]
@@ -115,12 +115,12 @@
   "t_door": [{"gives": [], "lines": [
     ["q", "Do you know that back door?", "cruz"],
     ["q", "Back door. When'd you last look at it?", "price"],
-    ["a", "It is a good door. I put it in myself in 1971, after the fire at the furniture store. It locks when it is shut. Did it not lock?"]
+    ["a", "It is a good door. I put it in myself in 1971, after the fire at the furniture store. Two men could not get out of there, and I used to say good morning to one of them. It locks when it is shut, and it opens when you push it, and that is all I wanted from a door. Did it not lock?"]
   ]}],
   "t_money": [{"gives": [], "lines": [
     ["q", "Did you know how she handles the cash?", "cruz"],
     ["q", "Where's she keep the money?", "price"],
-    ["a", "I have never asked. She pays me on the first of the month, in an envelope, and she stands there until I have counted it."]
+    ["a", "I have never asked. She pays me on the first of the month, in an envelope, and she stands there until I have counted it. I once put it in my pocket, to be polite. She was offended for a week."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Is she ever late?", "cruz"],
     ["q", "She ever short?", "price"],
@@ -129,10 +129,10 @@
   "t_games": [{"gives": ["s_marek_games"], "lines": [
     ["q", "Why did you ask Mr. Dutton to take the games out?", "cruz"],
     ["q", "You're throwing the games out. Why?", "price"],
-    ["a", "The buyers wish the building to be empty. I told Mr. Dutton the last day of December."],
+    ["a", "The buyers wish the building to be empty. So I told Mr. Dutton that it must be the last day of December."],
     ["q", "How did he take it?", "cruz"],
     ["q", "He argue?", "price"],
-    ["a", "He asked me for six months. He made a joke of it. I said no, and he went on talking, and then neither of us said good-bye."]
+    ["a", "He asked me for six months, and he made a joke of it. I said no, and he went on talking for some time, about a wedding cake, I believe, and then neither of us said good-bye. I held the telephone. I thought that he might still be there."]
   ]}],
   "t_prints": [{"gives": [], "prints": true, "lines": [
     ["q", "Would you give us your fingerprints? Only to compare.", "cruz"],
@@ -152,7 +152,7 @@
   "nora": [{"gives": [], "lines": [
     ["q", "You've known her for a long time.", "cruz"],
     ["q", "Mrs. Pell. What is she to you?", "price"],
-    ["a", "Mrs. Pell has had my word for twenty years. She has never asked me for a paper."],
+    ["a", "Mrs. Pell has had my word for twenty years, and she has never asked me for a paper. My attorney has told me that this is very foolish. He does not know whether he means her or me."],
     ["q", "And now?", "cruz"],
     ["q", "So you're going back on it.", "price"],
     ["n", "He looks at the photograph on the wall. It's two men with a tape measure."],
@@ -168,17 +168,17 @@
   "denny": [{"gives": [], "lines": [
     ["q", "Do you know the young man who does the floor?", "cruz"],
     ["q", "Know the kid, Denny?", "price"],
-    ["a", "He tells me about the wax. I should listen better. Is he in some difficulty?"]
+    ["a", "He tells me about the wax. There is a wax that yellows and a wax that does not, and he has feelings about it. I say, \"Yes, Dennis,\" and I am thinking of my lunch. I should listen better. Is he in some difficulty?"]
   ]}],
   "dutton": [{"gives": ["s_marek_games"], "lines": [
     ["q", "What do you think of Mr. Dutton?", "cruz"],
     ["q", "What about Dutton?", "price"],
-    ["a", "He is a salesman. I liked him better when he was selling me something."]
+    ["a", "He is a salesman. I do not say it as an insult, for I bought two gumball machines from him and I do not eat gum. I liked him better when he was selling me something."]
   ]}],
   "skip": [{"gives": ["s_marek_key"], "lines": [
     ["q", "Did you know Skip Lanier?", "cruz"],
     ["q", "What do you know about the DJ?", "price"],
-    ["a", "The young man with the music. He sent me a key. It came in the post, in November."],
+    ["a", "The young man with the music. He once found me a polka that I had not heard since I was a boy, and I did not ask him how. In November he sent me a key, in the post."],
     ["n", "He opens a drawer, and it's there, in its envelope, with a paper clip."],
     ["a", "I had meant to return it to Mrs. Pell. I did not want to have the conversation."]
   ]}],
@@ -190,7 +190,7 @@
   "whitaker": [{"gives": [], "lines": [
     ["q", "Do you know Mr. Whitaker?", "cruz"],
     ["q", "Know Whitaker? The pawn man.", "price"],
-    ["a", "He asked me last week what I would take for the building. I had told no one that it was for sale. How does such a man find out?"]
+    ["a", "He asked me last week, across the street, in a loud voice, what I would take for the building. I had told no one that it was for sale. How does such a man find out?"]
   ]}],
   "pruitt": [{"gives": [], "lines": [
     ["q", "Is Mrs. Pruitt a friend of yours?", "cruz"],
@@ -200,7 +200,7 @@
   "tolliver": [{"gives": [], "lines": [
     ["q", "Have you ever been to the Tamiami Lodge?", "cruz"],
     ["q", "You a member of that lodge?", "price"],
-    ["a", "They asked me once if I was a citizen. I said yes, and they asked to see it. I did not go back."]
+    ["a", "They invited me once, for a spaghetti supper. A gentleman at the door asked me if I was a citizen. I said yes, and he asked to see it. I had it with me, in fact. But I did not go back."]
   ]}],
   "hutchins": [{"gives": [], "lines": [
     ["q", "The officers tried to call you that night.", "cruz"],
@@ -210,16 +210,16 @@
   "p_marek_frank": [{"gives": [], "lines": [
     ["q", "What would Frank have said?", "cruz"],
     ["q", "What'd Frank say to a sale?", "price"],
-    ["a", "He would have said, \"Gus, how much?\" And then he would have been angry for a year."]
+    ["a", "He would have said, \"Gus, how much?\" And I would have told him, and he would have whistled. And then he would have been angry for a year."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Were you with him, when he died?", "cruz"],
     ["q", "How'd he go?", "price"],
-    ["a", "It was 1974. His heart. He was carrying a rail. I had the other end."]
+    ["a", "It was 1974. We were putting up the new rail, because the old one gave the children splinters, and he said, \"Gus, set it down a minute.\" He never asked to set anything down. It was his heart. I had the other end."]
   ]}],
   "i_card": [{"gives": [], "lines": [
     ["q", "Is this from one of your people?", "cruz"],
     ["q", "Surveyor. Yours?", "price"],
-    ["a", "He is the buyers' man. I asked him to be discreet, and he left his card."]
+    ["a", "He is the buyers' man. I asked him to be discreet, and he measured everything, and spoke to everyone, and left his card."]
   ]}],
   "i_calendar": [{"gives": [], "lines": [
     ["q", "She wrote you down.", "cruz"],
@@ -232,7 +232,7 @@
   "i_oil": [{"gives": [], "lines": [
     ["q", "Is this from your car?", "cruz"],
     ["q", "That your car leaking back there?", "price"],
-    ["a", "My Oldsmobile. I am ashamed of it. I was there on Wednesday, in the afternoon. I walked around the building once."],
+    ["a", "My Oldsmobile. I am ashamed of it. I was there on Wednesday, in the afternoon, and I had decided that I would tell her, and I walked around the building once in order to be ready."],
     ["q", "Why didn't you go in?", "cruz"],
     ["q", "But you didn't go in.", "price"],
     ["a", "There was a birthday party."]
@@ -240,12 +240,12 @@
   "i_insurance": [{"gives": [], "lines": [
     ["q", "Is this for the whole building?", "cruz"],
     ["q", "You raise the insurance lately?", "price"],
-    ["a", "No. It is the same each year. I insure all of my buildings. Do you not insure your house?"]
+    ["a", "No. It is the same each year. I insure all of my buildings, because I have seen what is left of a building that nobody insured. Do you not insure your house?"]
   ]}],
   "i_keys": [{"gives": ["s_marek_key"], "lines": [
     ["q", "Do you know where the spare front key is?", "cruz"],
     ["q", "Spare key's missing. You got it?", "price"],
-    ["a", "I have. It is in this drawer. The young man mailed it to me, with a very peculiar note."]
+    ["a", "I have. It is in this drawer. The young man mailed it to me, and he had written a note, and crossed out the note, and I am afraid that one could still read it."]
   ]}],
   "i_frank": [{"gives": ["p_marek_frank"], "lines": [
     ["q", "Did you know him?", "cruz"],
@@ -255,7 +255,7 @@
   "i_gate": [{"gives": [], "lines": [
     ["q", "Did you know this was cut?", "cruz"],
     ["q", "Your gate's got no lock.", "price"],
-    ["a", "Mrs. Pell sent me a copy of her letter to the garbage company. Was there a second letter? I did not finish the first."]
+    ["a", "Mrs. Pell sent me a copy of her letter to the garbage company. It was a very strong letter, and I was glad that it was not to me. Was there a second one?"]
   ]}],
   "i_tape": [{"gives": [], "lines": [
     ["q", "Did you notice this?", "cruz"],
@@ -280,7 +280,7 @@
   "i_sticker": [{"gives": [], "lines": [
     ["q", "Did you know who owned the machines?", "cruz"],
     ["q", "Bank's sticker on Dutton's games.", "price"],
-    ["a", "Gulf Palm. They hold the paper on half of this road. Were you not told? I thought that everyone was told."]
+    ["a", "Gulf Palm. They hold the paper on half of this road. Were you not told? I believed that everyone was told, and that it was only I who was too polite to mention it."]
   ]}],
   "i_jobs": [{"gives": [], "lines": [
     ["q", "Denny's already looking for another job.", "cruz"],
@@ -312,7 +312,7 @@
     ["q", "Kid's sleeping in your repair room.", "price"],
     ["a", "In my building?"],
     ["n", "He takes off his glasses and cleans them, and doesn't put them back on."],
-    ["a", "I have empty rooms, Detective. I pay a man to dust them. Why did he not ask?"]
+    ["a", "I have empty rooms, Detective. There are nine of them. I pay a man to dust them. Why did he not ask?"]
   ], "replies": [
     {"only": "cruz", "say": "He was ashamed to.", "lines": [
       ["a", "Yes. That I understand."]
@@ -335,7 +335,7 @@
   "s_dutton_time": [{"gives": [], "lines": [
     ["q", "He says he only wanted until June.", "cruz"],
     ["q", "Dutton says he asked till June.", "price"],
-    ["a", "He did not say why. I did not ask him, because I was afraid that he would tell me."]
+    ["a", "He did not say why. I noticed that he did not say, and I did not ask him, because I was afraid that he would tell me, and then I would have to be a man who knew."]
   ]}],
   "s_dutton_behind": [{"gives": [], "lines": [
     ["q", "He's behind with the bank.", "cruz"],
@@ -345,7 +345,7 @@
   "s_skip_key": [{"gives": [], "lines": [
     ["q", "Skip says he sent you a key.", "cruz"],
     ["q", "Lanier says you've got his key.", "price"],
-    ["a", "It is so. The postmark is the ninth of November. I keep envelopes."]
+    ["a", "It is so. The postmark is the ninth of November. I keep envelopes. My sister says that when I die she will have to rent a truck."]
   ]}],
   "s_whit_sale": [{"gives": [], "lines": [
     ["q", "Mr. Whitaker's telling people the rink's for sale.", "cruz"],
@@ -358,12 +358,12 @@
   "r_nora": [{"gives": [], "lines": [
     ["q", "You put up her bond, I see.", "cruz"],
     ["q", "You signed for her bond in 1960.", "price"],
-    ["a", "Frank asked me to. It cost ten dollars. It is the best money I have ever spent."]
+    ["a", "Frank asked me to. The bonding company did not wish to insure a woman of thirty to hold a cash box, and so a man had to sign for her, and I had been a citizen for eight months. It cost ten dollars, and it is the best money I have ever spent."]
   ]}],
   "r_marek": [{"gives": [], "lines": [
     ["q", "You're a careful man, on paper.", "cruz"],
     ["q", "Your records are clean. Forty years of them.", "price"],
-    ["a", "One keeps every paper, when one has once had none."]
+    ["a", "One keeps every paper, when one has once had none. I stood in a line in 1946 for eleven days, for a stamp. I have never minded a line since then."]
   ]}],
   "r_paper": [{"gives": [], "lines": [
     ["q", "The closet was in the paper.", "cruz"],
@@ -373,12 +373,12 @@
   "s_marek_flamenco": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Would anybody there remember you?", "cruz"],
     ["q", "Who can vouch for that?", "price"],
-    ["a", "The waiter. I sent back the wine. No, that is not true. I drank it, and I told him it was very good."]
+    ["a", "The waiter. I sent back the wine. No, that is not true, I drank it, and I told him it was very good. It was terrible. Why do I tell you that I sent it back?"]
   ]}],
   "s_marek_sale": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Who are they, the buyers?", "cruz"],
     ["q", "Who's buying?", "price"],
-    ["a", "A company with a number for a name. They would like to build offices. Do you need an office?"]
+    ["a", "A company with a number for a name. They would like to build offices. They showed me a picture, and in the picture there are little trees, and little people walking, and none of them is anyone I know."]
   ]}],
   "s_marek_games": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Did he threaten you?", "cruz"],
@@ -395,6 +395,21 @@
     ["q", "Who else lives with you?", "cruz"],
     ["q", "Who took the message?", "price"],
     ["a", "My sister. She is eighty-one, and does not approve of the telephone."]
+  ]}],
+  "manny": [{"gives": ["reyes"], "lines": [
+    ["q", "Do you know the young man at Reyes Auto? Manny Delgado?", "cruz"],
+    ["q", "Delgado, at the garage. You know him?", "price"],
+    ["a", "He repaired my Oldsmobile. He charged me for one hour. It was two, and I said so, and he said that the first hour he had been looking for it, and that this was his own fault. I thought about that for some days."]
+  ]}],
+  "artie": [{"gives": [], "lines": [
+    ["q", "Is Mr. Reyes a tenant of yours?", "cruz"],
+    ["q", "You own the Reyes lot, too?", "price"],
+    ["a", "No. He owns it, and he will tell you what he paid. We nod. I respect him very much. He shouts, and then he does the work for nothing, and then he shouts about that."]
+  ]}],
+  "i_ticket": [{"gives": ["manny"], "lines": [
+    ["q", "Is this from one of your tenants?", "cruz"],
+    ["q", "Work ticket. Reyes Auto. Mean anything?", "price"],
+    ["a", "It is the garage, some blocks along. The boy there writes them, and Mr. Reyes corrects the spelling in red. I have one like it for my Oldsmobile. I keep it with the envelopes."]
   ]}]
  },
  "breaks": {},
@@ -468,7 +483,7 @@
   "strong": [{"gives": ["p_marek_frank"], "lines": [
     ["q", "Who's this with you in the picture?", "cruz"],
     ["q", "So. That you with the tape measure?", "price"],
-    ["a", "That is Frank Pell and me. We are measuring a thing we could not afford. Do I look so young?"],
+    ["a", "That is Frank Pell and me, in 1959. We are measuring a thing that we could not afford. He held one end and I held the other, and he called out the number, and it was wrong, he was reading it upside down. So the building is nine inches too long. You may go and measure it. Do I look so young?"],
     ["q", "You look happy.", "cruz"],
     ["q", "You had hair.", "price"]
   ]}],
@@ -478,7 +493,7 @@
     ["a", "I had one coat and one building. Then I had two buildings and the same coat."],
     ["q", "Who helped you?", "cruz"],
     ["q", "By yourself?", "price"],
-    ["a", "Frank Pell. He charged me nothing, and told everyone that I had overpaid."]
+    ["a", "Frank Pell. He charged me nothing, and he told everyone on Bird Road that I had overpaid."]
   ]}, {"gives": [], "lines": [
     ["q", "What kind of plant is it?", "cruz"],
     ["q", "That plant alive?", "price"],
@@ -486,7 +501,7 @@
   ]}, {"gives": [], "lines": [
     ["q", "Do you ever skate, Mr. Marek?", "cruz"],
     ["q", "You ever try it? The skates?", "price"],
-    ["a", "Once. In 1961. Mrs. Pell held one arm and Frank held the other."]
+    ["a", "Once. In 1961. Mrs. Pell held one arm and Frank held the other, and they argued across me about the music. I have not been so well looked after since."]
   ]}],
   "weak": [{"gives": ["p_marek_frank"], "lines": [
     ["q", "It's quiet up here.", "cruz"],

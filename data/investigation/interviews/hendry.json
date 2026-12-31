@@ -17,18 +17,18 @@
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Did you hear what happened after your party?", "cruz"],
     ["q", "You heard what happened there?", "price"],
-    ["a", "It was on in the kitchen. I said, but we were just there! Is she all right, the lady? Was it one of the people we saw?"],
+    ["a", "It was on in the kitchen, and I had my hands in the meat loaf, and I said, but we were just there! I said it to the radio. Is she all right, the lady? Was it one of the people we saw? Kelly, not now."],
     ["q", "She's all right. I don't know yet.", "cruz"],
     ["q", "She's fine. That's what I'm asking.", "price"]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Was anything going on, while you were there?", "cruz"],
     ["q", "You see anything odd that afternoon?", "price"],
-    ["a", "Eleven children, on wheels. I was looking at the floor."]
+    ["a", "Eleven children, on wheels. I was looking at the floor. You could have carried a piano out of there."]
   ]}],
   "t_door": [{"gives": ["s_hendry_cans"], "lines": [
     ["q", "Did you use the back door?", "cruz"],
     ["q", "Anybody going in and out the back?", "price"],
-    ["a", "There was a man with cans. Well, first there was cake, then the man with the cans, then the balloon. No. The balloon, then the cans."],
+    ["a", "There was a man with cans. Well, first there was cake, and Todd had two, and then the man with the cans, and he was saying excuse me to everybody, and then the balloon. No. The balloon, and then the cans, because she was still crying and he did a trick for her with a quarter."],
     ["q", "Do you remember the time?", "cruz"],
     ["q", "Time?", "price"],
     ["a", "Half past four, because we were half an hour over and Emily's shoe was gone. Why, does it matter which?"]
@@ -49,12 +49,12 @@
   "t_games": [{"gives": [], "lines": [
     ["q", "Did the children play the games?", "cruz"],
     ["q", "Kids play the machines?", "price"],
-    ["a", "I gave them each a quarter, and the man gave them each another one. Red ones. He asked me what I'd paid for the cake."]
+    ["a", "I gave them each a quarter, and the man gave them each another one. Red ones. And then he sat down, he looked worn out, and he asked me what I'd paid for the cake."]
   ]}],
   "i_photo": [{"gives": ["r_photos"], "lines": [
     ["q", "You left one of your pictures behind. Do you have the others?", "cruz"],
     ["q", "You took a lot of pictures. Where are they?", "price"],
-    ["a", "Three packs. The kind that come out in your hand. They're in an envelope someplace."],
+    ["a", "Three packs. The kind that come out in your hand. The last party, I got eleven pictures of my thumb, so I took extra. They're in an envelope someplace. They're with the coupons."],
     ["q", "Could an officer pick them up?", "cruz"],
     ["q", "I'll send a car.", "price"],
     ["a", "Can he use the siren? No, forget it, they'd never go to bed."]
@@ -67,7 +67,7 @@
   "i_ext": [{"gives": [], "lines": [
     ["q", "Did one of the children knock over the fire extinguisher?", "cruz"],
     ["q", "Fire extinguisher. One of yours?", "price"],
-    ["a", "That was Todd. He's not ours. He came with somebody."]
+    ["a", "That was Todd. He's not ours. He came with somebody, and I called around after, and nobody'd brought him."]
   ]}],
   "i_balloon": [{"gives": [], "lines": [
     ["q", "When did the balloon break?", "cruz"],
@@ -82,22 +82,22 @@
   "nora": [{"gives": [], "lines": [
     ["q", "How was Mrs. Pell with the children?", "cruz"],
     ["q", "How'd the manager treat you?", "price"],
-    ["a", "She told them no running, and then she found the shoe. It was in the freezer."]
+    ["a", "She told them no running, and they ran, and she told them once more, and they didn't run. I'd like to know how you do that. And then she found the shoe. It was in the freezer."]
   ]}],
   "denny": [{"gives": [], "lines": [
     ["q", "Did you meet Denny?", "cruz"],
     ["q", "Tall fella there. You talk to him?", "price"],
-    ["a", "He held the little ones up, on the turns. I tried to tip him, and he gave it to the birthday girl. It wasn't him, was it?"]
+    ["a", "Oh, he was lovely. He held the little ones up on the turns, one on each hand, like he was carrying buckets. I tried to tip him, and he gave it to the birthday girl. It wasn't him, was it?"]
   ]}],
   "dutton": [{"gives": [], "lines": [
     ["q", "Did you talk to the man with the cans?", "cruz"],
     ["q", "The pinball man. You talk to him?", "price"],
-    ["a", "He's got a daughter getting married. He asked me did I think two hundred was a lot of people. I said, who's paying?"]
+    ["a", "He's got a daughter getting married. He got down on the floor to get Emily's other shoe off, and he said they go from this to a wedding in about a minute, and did I think two hundred was a lot of people. I said, who's paying? And he laughed. He laughed kind of a long time."]
   ]}],
   "tina": [{"gives": [], "lines": [
     ["q", "And the girl at the snack bar?", "cruz"],
     ["q", "The snack bar girl?", "price"],
-    ["a", "She got ketchup out of my skirt. I don't know what with."]
+    ["a", "She got ketchup out of my skirt. I don't know what with. I've tried it since with everything under the sink."]
   ]}],
   "r_photos": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Were they taken in order?", "cruz"],
@@ -119,7 +119,7 @@
   "fair": [{"gives": [], "lines": [
     ["q", "How old is she now?", "cruz"],
     ["q", "So. That's a lot of kids for one party.", "price"],
-    ["a", "Seven, on Wednesday. You think you'll only ask four of them."]
+    ["a", "Seven, on Wednesday. You think you'll only ask four of them, and then somebody's mother's standing next to you at the bus. I took a sleeping pill Tuesday, and I took one Wednesday."]
   ]}, {"gives": [], "lines": [
     ["q", "Are you managing to sit down?", "cruz"],
     ["q", "You ever get them all to look at the camera?", "price"],

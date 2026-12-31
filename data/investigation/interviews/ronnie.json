@@ -17,7 +17,7 @@
   "skip": [{"gives": [], "lines": [
     ["q", "How's Skip as a tenant?", "cruz"],
     ["q", "Lanier lives out back of you. How's that?", "price"],
-    ["a", "He's four months behind and he sings. What'd he do?"]
+    ["a", "He's four months behind and he sings. He does a weather report to my dog. What'd he do?"]
   ]}],
   "t_night": [{"gives": ["s_ronnie_truck"], "lines": [
     ["q", "Did you see your truck on Wednesday night?", "cruz"],
@@ -43,12 +43,12 @@
   "t_look": [{"gives": ["garage"], "consent": "garage", "lines": [
     ["q", "Would it be all right if we looked at the garage?", "cruz"],
     ["q", "Mind if we take a look in that garage?", "price"],
-    ["a", "It's my garage. Go ahead. He pays me rent for it, though. Well. He's supposed to. Do I have to ask him?"]
+    ["a", "It's my garage. Go ahead. I mean, he pays me rent for it, though. Well. He's supposed to. Do I have to ask him, man? I don't know how that works."]
   ]}],
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Did he say anything about the robbery?", "cruz"],
     ["q", "He talk about the rink?", "price"],
-    ["a", "He came in the kitchen Thursday and asked was Nora hurt. My wife read him the whole piece out of the Courier. He made her read it twice."]
+    ["a", "He came in the kitchen Thursday and asked was Nora hurt. My wife read him the whole piece out of the Courier, with her glasses on. He made her read it twice."]
   ]}],
   "r_skip_record": [{"gives": [], "lines": [
     ["q", "You know about his probation.", "cruz"],
@@ -71,7 +71,7 @@
   "s_skip_owed": [{"gives": [], "lines": [
     ["q", "He says the rink owes him money.", "cruz"],
     ["q", "He tell you about the four hundred?", "price"],
-    ["a", "Every day. He says that's my rent, when he gets it. I quit waiting."]
+    ["a", "Every day, man. He says that's my rent, when he gets it. I quit waiting. My wife's still waiting."]
   ]}],
   "s_ronnie_truck": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Could anyone have moved it later?", "cruz"],
@@ -88,7 +88,7 @@
   "fair": [{"gives": [], "lines": [
     ["q", "Is he a good kid?", "cruz"],
     ["q", "So. You two close?", "price"],
-    ["a", "He's a grown man. My aunt asked me to look out for him. How long do you do that?"]
+    ["a", "He's a grown man. My aunt asked me to look out for him, for a couple weeks. That was in the spring. How long do you do that?"]
   ]}],
   "weak": [{"gives": [], "lines": [
     ["q", "I'm sorry to wake you.", "cruz"],

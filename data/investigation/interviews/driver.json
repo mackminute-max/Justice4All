@@ -24,7 +24,7 @@
   ]}, {"gives": ["s_driver_runner"], "verb": "pin", "lines": [
     ["q", "Was anybody with her?", "cruz"],
     ["q", "She alone?", "price"],
-    ["a", "By herself, no coat, out of breath. I turned the heat up. She a witness, or she in trouble?"]
+    ["a", "By herself, no coat, out of breath. I turned the heat up and I didn't say so. She a witness, or she in trouble?"]
   ], "replies": [
     {"only": "cruz", "say": "She's a witness.", "patience": 1, "lines": [
       ["a", "Good. Then I'll tell you, she's a good kid. She says good night to me by name."]
@@ -42,12 +42,12 @@
   "s_tina_home": [{"gives": [], "lines": [
     ["q", "She mentioned a lady with a birdcage.", "cruz"],
     ["q", "There a woman on with a birdcage?", "price"],
-    ["a", "The bird lady? That was back in October. That's a parrot. He told me my own route."]
+    ["a", "The bird lady? That was back in October. That's a parrot, he's green, he's got a mouth on him. That bird told me my own route. He had two of the stops wrong, but still."]
   ]}],
   "t_night": [{"gives": ["s_driver_runner"], "lines": [
     ["q", "What do you remember about that last run?", "cruz"],
     ["q", "Your 11:05, Wednesday. Go.", "price"],
-    ["a", "One passenger. One. I had the whole bus to look at. I ate my sandwich at the light."]
+    ["a", "One passenger. One. I had the whole bus to look at. I ate my sandwich at the light on Eighty-seventh, and it stayed red for all of it, and I thought, well, that's somebody being nice."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Did you go by the rink again, after that?", "cruz"],
     ["q", "You come back that way?", "price"],
@@ -73,12 +73,12 @@
   "skip": [{"gives": [], "lines": [
     ["q", "What about a young man in a purple jacket?", "cruz"],
     ["q", "Purple jacket. Ever see him?", "price"],
-    ["a", "He got on once with a record player under his arm. He asked could he plug it in."]
+    ["a", "He got on once with a record player under his arm. He asked could he plug it in. I said, son, it's a bus."]
   ]}],
   "nora": [{"gives": [], "lines": [
     ["q", "Do you ever see Mrs. Pell?", "cruz"],
     ["q", "Know the boss over there?", "price"],
-    ["a", "She stands in the door till the girl gets on. Not lately. Lately she just leaves the light on."]
+    ["a", "She stands in the door till the girl gets on. She thinks I don't see her. I flash my lights, and she goes in. Not lately. Lately she just leaves the light on."]
   ]}],
   "r_bus": [{"gives": [], "lines": [
     ["q", "You wrote down that you waited.", "cruz"],
@@ -89,6 +89,11 @@
     ["q", "You're sure of the time?", "cruz"],
     ["q", "11:05. Sure?", "price"],
     ["a", "I left at 11:05 and forty seconds. I've got a clock on the dash and a man with a clipboard."]
+  ]}],
+  "manny": [{"gives": [], "lines": [
+    ["q", "Does a mechanic from Reyes Auto ride with you? Manny?", "cruz"],
+    ["q", "Delgado. Mechanic. He ride?", "price"],
+    ["a", "Manny? Two, three nights a week. He falls asleep with his hands turned up, so he won't get grease on the seat. He wasn't on Wednesday. I'd have remembered, I'd have had two."]
   ]}]
  },
  "breaks": {},
@@ -100,12 +105,12 @@
   "fair": [{"gives": [], "lines": [
     ["q", "How long have you been driving?", "cruz"],
     ["q", "So. How many years?", "price"],
-    ["a", "Fourteen on this line. I had Biscayne before that. Tourists. They hold the map upside down and tell me I'm lost."]
+    ["a", "Fourteen on this line. I had Biscayne before that. Tourists. They hold the map upside down and tell me I'm lost, and I say yes, ma'am, we'll be lost together, and I let them off at the Fontainebleau."]
   ]}],
   "strong": [{"gives": [], "lines": [
     ["q", "It's kind of you, waiting for her.", "cruz"],
     ["q", "Good of you to wait.", "price"],
-    ["a", "I've got two girls. Who's waiting for them? Somebody, I hope."]
+    ["a", "I've got two girls. One's going to be a dentist, and she's out nights at the library till I don't know when. Who's waiting for them? Somebody, I hope."]
   ]}],
   "weak": [{"gives": [], "lines": [
     ["q", "It must be a long night.", "cruz"],
