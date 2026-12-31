@@ -531,7 +531,7 @@
   "r_station": [{"gives": [], "lines": [
     ["q", "We talked to the station.", "cruz"],
     ["q", "Station keeps a log of who calls.", "price"],
-    ["a", "Every night. That's what it's there for, it's a request line, I'm making requests. Wait, they write me down? What do they put?"]
+    ["a", "Every night. Is there a law? It's a request line, I'm making requests. Wait, they write me down? What do they put?"]
   ], "replies": [
     {"only": "cruz", "say": "Your name, and the time, and what you asked for.", "patience": 1, "lines": [
       ["a", "My name. Do they spell it right?"]
