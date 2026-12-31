@@ -53,6 +53,8 @@ static func scene_picture(inv: RefCounted, area: String) -> Texture2D:
 ## A drawn photograph of an item, if there is one. "i_ash" is ash.png and "w_ash" is w-ash.png, and a telling may have its own.
 static func own_photo(id: String, version := "") -> Texture2D:
 	var name_ := id.trim_prefix("i_")
+	if id == "i_ticket":
+		name_ = "carbon"  # "ticket" is the pawn ticket's
 	if id.begins_with("w_"):
 		name_ = "w-" + id.trim_prefix("w_") if id in ["w_ash", "w_tape"] else id.trim_prefix("w_")
 	return Look.texture(versioned("res://art/photos/%s" % name_, version, "res://art/photos/%s.png" % name_))

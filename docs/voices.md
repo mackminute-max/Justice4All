@@ -39,7 +39,7 @@ Samples give rhythm and vocabulary. The person's own life gives the content. Not
 ## The suspects
 
 ### Nora Pell, night manager
-53, white, Miami since before the war, left school to work, widow of a carpenter.
+52, white, Miami since before the war, left school to work, widow of a carpenter.
 - **Samples.** A supermarket checker in Studs Terkel's *Working*, 1974 (R): proud of being quick, notices everybody, laughs at herself, wanders into her feet and her family and comes back. Emily Miller in *The Thin Blue Line*, 1988 (R), for a witness who explains herself too much. Alice Hyatt's friends at the diner in *Alice Doesn't Live Here Anymore*, 1974 (K).
 - **Pattern.** Approved by Mack. Long, joined sentences with a time or a count in them. The story wanders into the floor, Frank or the kids and she hauls it back. Sarcasm when she's scared. When it really hurts she says less.
 - **Lies** by being exact about the wrong thing. **Breaks** quietly, with a fact about herself.

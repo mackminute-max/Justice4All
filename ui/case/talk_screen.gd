@@ -63,7 +63,7 @@ func _place() -> Control:
 	# At Lanier's the things in the picture differ from telling to telling, so the searched picture stands in.
 	if str(at[0]).begins_with("lanier"):
 		room = RoomView.versioned("res://art/rooms/%s-scene" % at[0], inv.setup.get("version", ""), room)
-	return Look.backdrop(room, str(at[1]))
+	return Look.backdrop(room, "")  # the title card already says where this is
 
 
 func _where() -> String:

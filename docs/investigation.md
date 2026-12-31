@@ -57,7 +57,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 **The scene.** One partner searches and the other talks to up to four people. If nobody is there, both search. A room is listed first, and everything in it is there from the start, under a plain name. There is time to examine 20 things, or 25 with both searching. Examining something photographs it for the Case File. Markers are free, on anything listed. On release, Forensics takes what has a marker to the District and the rest is gone, except in the photographs. Interviews never add things to a room.
 
-**Two tellings.** A new game quietly picks one of two versions of the case, with a different person responsible in each. `starlite_b.json` holds only what differs, and is laid over the first. Nothing on screen says which one is being played.
+**Three tellings.** A new game quietly picks one of three versions of the case, with a different person responsible in each: Cal Dutton (the base files), Skip Lanier (`_b`) and Manny Delgado (`_m`). The later files hold only what differs, and are laid over the first. Nothing on screen says which one is being played. Test tools numbers them 1 Manny, 2 Dutton, 3 Skip.
 
 **Searches.** A place is searched with a warrant, or because somebody who lives or works there agreed. A search is its own half shift, with its own rooms. When somebody agrees during a visit, the search can start then and there. When they refuse, one partner can stay at the door while the other goes to the judge: the answer is immediate, and an approved search happens in the same half shift. An owner who was warned may have cleaned up first, and a yes that follows a threat can be fought in court.
 
@@ -115,7 +115,9 @@ Everybody has an entry in [voices.md](voices.md): read it first. The numbers her
 - Sentences are joined with "and", "so", "because" and "but". A story has one small detail in it that nobody needs.
 - An answer ends on the thought, not on a joke. A short answer means something.
 - A longer answer never gives away what another question is for.
-- `starlite_m.json` is the start of the telling with Manny Delgado: only Nora is in it, and a new game never picks it. Test tools has a button for her with each detective. `known` in a setup adds cards to the file at the start.
+- The end of an interview has a line for each detective: `opinions`, or `opinions_lost` once patience is gone, or `opinions_lawyer` once they ask for a lawyer.
+- A site with `cleans_from` counts as cleaned from that half shift on, with nobody warned of anything. Artie fits the van's new lamp this way.
+- How each person talks is in [voices.md](voices.md).
 
 ### The squad
 
@@ -134,8 +136,8 @@ Everybody has an entry in [voices.md](voices.md): read it first. The numbers her
 | Board to affidavit, what a judge says, and probable cause | `src/investigation/affidavit.gd` |
 | Numbers, detectives, relationships, wording shared by all cases | `data/investigation/rules.json` |
 | The case | `data/investigation/starlite.json` |
-| The second telling, only what differs | `data/investigation/starlite_b.json` |
-| What happened, read only by the closed door and the report | `data/investigation/starlite_truth.json`, `starlite_truth_b.json` |
+| The other tellings, only what differs | `data/investigation/starlite_b.json`, `starlite_m.json` |
+| What happened, read only by the closed door and the report | `data/investigation/starlite_truth.json`, `starlite_truth_b.json`, `starlite_truth_m.json` |
 | Screens | `ui/case/` |
 
 The engine takes commands through `dispatch()`, which returns an empty string or the reason it refused. A save is the setup and the list of commands. After a rule or case change, an old save may not replay to the same place.
@@ -181,26 +183,26 @@ godot --headless --path . --script res://tests/desk_walk.gd
 godot --headless --path . --script res://tools/investigation_report.gd -- 16
 ```
 
-The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The fifth goes through every tile on the desk, asking somebody in, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` for the second telling. Eight games for each pair of detectives, in the first telling:
+The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The fifth goes through every tile on the desk, asking somebody in, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` or `m` for another telling. How often the right person is arrested, over eight games for each pair of detectives:
 
-| Way of playing | Right person | Wrong person | Nobody | Thrown out | Strong case | Average half shift of arrest |
-|---|---|---|---|---|---|---|
-| Careful | 100% | 0% | 0% | 0% | 98% | 6.0 |
-| Mark everything | 100% | 0% | 0% | 0% | 98% | 6.0 |
-| Mark nothing | 42% | 58% | 0% | 0% | 42% | 6.8 |
-| Threaten everyone | 50% | 50% | 0% | 0% | 50% | 6.8 |
-| Confront first | 50% | 50% | 0% | 0% | 50% | 6.5 |
-| Careful, but never bluff | 100% | 0% | 0% | 0% | 98% | 6.0 |
-| Bluff often | 100% | 0% | 0% | 0% | 98% | 6.0 |
-| Release the scene before talking | 84% | 0% | 16% | 0% | 81% | 6.6 |
-| Random | 0% | 0% | 52% | 48% | 0% | 8.0 |
+| Way of playing | Dutton | Skip | Manny |
+|---|---|---|---|
+| Careful | 98% | 38% | 100% |
+| Mark everything | 98% | 71% | 100% |
+| Mark nothing | 46% | 2% | 0% |
+| Threaten everyone | 52% | 0% | 8% |
+| Confront first | 46% | 0% | 0% |
+| Careful, but never bluff | 98% | 38% | 100% |
+| Bluff often | 98% | 83% | 100% |
+| Release the scene before talking | 96% | 19% | 100% |
+| Random | 0% | 0% | 0% |
 
-The second telling is harder on purpose, because its evidence points at the wrong person first. There the careful player arrests the right one 67% of the time, and marking everything or bluffing gets there every time.
+The Skip telling is harder on purpose, because its evidence points at the wrong person first. The test player also calls on everybody it knows of in turn, so Manny and Artie take half shifts from it there. Left to skip them, it finds Skip about 62% of the time when careful.
 
 How to read it:
 
 - The player in this report knows which proof breaks which story and what each thing is worth on a board. A person doesn't, so real results will be lower. Use it to compare rows.
-- **Bluffing pays in the second telling, and not in the first.**
+- **Bluffing pays in the Skip telling, and not in the others.**
 
 ### People from outside the case
 

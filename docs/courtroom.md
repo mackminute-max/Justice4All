@@ -9,7 +9,7 @@ The Starlite robbery from jury selection to the record that goes in the drawer. 
 | `src/prosecution/defense.gd` | What the defense promises, asks and calls. It uses the investigation's own record: threats, bluffs, sworn mistakes, missed evidence |
 | `src/prosecution/jury.gd` | What six jurors believe and how they talk it out |
 | `data/prosecution/starlite.json` | Every line of testimony, each defendant's defense, and what the lawyers ask |
-| `data/prosecution/starlite_b.json` | Only what is different in the second telling of the case. It is laid over the first |
+| `data/prosecution/starlite_b.json`, `starlite_m.json` | Only what is different in the other tellings of the case. Each is laid over the first |
 | `data/prosecution/starlite_ready.json` | Eleven finished investigations to try the courtroom with (the last is Manny Delgado). `tools/make_ready.gd` plays and files them again |
 | `data/prosecution/rules.json` | Costs, jurors, prosecutors, objections and shared lines |
 | `ui/look` | Shared by every new screen: paper boxes, buttons, portraits, comic panels, the Case File |
