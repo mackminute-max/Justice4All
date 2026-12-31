@@ -41,7 +41,22 @@ static func theme() -> Theme:
 		look.set_stylebox(part, "VScrollBar", PaperBox.make(PAPER, 5, 0, 2))
 	for part: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
 		look.set_stylebox(part, "VScrollBar", PaperBox.make(INK, 5, 0, 0))
+	# What shows when something is pointed at is a slip of the same paper.
+	look.set_stylebox("panel", "TooltipPanel", PaperBox.make(PAPER, 9, 3, 2))
+	look.set_color("font_color", "TooltipLabel", INK)
+	look.set_font("font", "TooltipLabel", TYPED)
+	look.set_font_size("font_size", "TooltipLabel", 15)
 	return look
+
+
+## Words for a tooltip, broken into short lines. The engine doesn't wrap them by itself.
+static func tip(text: String, most := 44) -> String:
+	var lines: Array[String] = [""]
+	for word: String in text.split(" "):
+		if lines[-1] != "" and lines[-1].length() + word.length() + 1 > most:
+			lines.append("")
+		lines[-1] += word if lines[-1] == "" else " " + word
+	return "\n".join(lines)
 
 
 # --- Lettering ---

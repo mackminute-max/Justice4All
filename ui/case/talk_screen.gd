@@ -4,6 +4,7 @@ extends "res://ui/case/case_screen.gd"
 
 const VERBS := {"ask": "talk", "pin": "pin", "confront": "confront", "bluff": "bluff", "intimidate": "intimidate", "small": "small"}
 const Flags := preload("res://ui/look/flags.gd")
+const RoomView := preload("res://ui/case/room_view.gd")
 
 const REPLY := "reply:"  # an action's name, when they're waiting for the detective to say something back
 const STORY := "story:"  # an action's name, when the player is choosing which statement to confront
@@ -58,9 +59,11 @@ func _place() -> Control:
 	if inv.phoning:
 		return Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 else "night"), "")
 	var at: Array = inv.data["sits"][_person]
-	if inv.setup.get("version", "") == "b" and Look.texture("res://art/rooms/%s-scene-b.png" % at[0]) != null and str(at[0]).begins_with("lanier"):
-		return Look.backdrop("res://art/rooms/%s-scene-b.png" % at[0], "")
-	return Look.backdrop("res://art/rooms/%s.png" % at[0], "")
+	var room := "res://art/rooms/%s.png" % at[0]
+	# At Lanier's the things in the picture differ from telling to telling, so the searched picture stands in.
+	if str(at[0]).begins_with("lanier"):
+		room = RoomView.versioned("res://art/rooms/%s-scene" % at[0], inv.setup.get("version", ""), room)
+	return Look.backdrop(room, str(at[1]))
 
 
 func _where() -> String:
@@ -464,7 +467,7 @@ func _finish() -> void:
 	var words := []
 	for by: String in inv.talks:
 		if inv.talks[by] == _person:
-			words.append("%s: %s" % [host.first_name(by), inv.data["people"][_person]["opinions"][by]])
+			words.append("%s: %s" % [host.first_name(by), inv.opinion(by, _person)])
 	words.append("Put %s on the witness list? They'd be told to expect a follow-up. The defense can question anyone on the list before a trial." % host.title_of(_person))
 	host.note(host.title_of(_person), "\n\n".join(words), [{"text": "List them", "call": _end.bind(true)}, {"text": "Leave them off", "fill": Look.PAPER, "call": _end.bind(false)}], true)
 

@@ -37,7 +37,7 @@ func _build() -> void:
 		remove_child(child)
 		child.queue_free()
 	var room := "district_%s" % ("day" if inv.block % 2 == 0 else "night") if _calling() else str(inv.data["sits"][_person][0])
-	add_child(Look.backdrop("res://art/rooms/%s.png" % room, ""))
+	add_child(Look.backdrop("res://art/rooms/%s.png" % room, "" if _calling() else str(inv.data["sits"][_person][1])))
 	add_child(Look.title_card("Ask them in", "On the telephone" if _calling() else "Face to face", host.when()))
 	var close := Look.sign_button("Back" if _reply != "" else "Never mind", "back", _done, Look.PAPER, 19)
 	add_child(close)

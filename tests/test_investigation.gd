@@ -5,6 +5,7 @@ const Catalog := preload("res://src/io/catalog.gd")
 const Affidavit := preload("res://src/investigation/affidavit.gd")
 const Exchanges := preload("res://src/investigation/exchanges.gd")
 const Forensics := preload("res://src/investigation/forensics.gd")
+const CaseHost := preload("res://ui/case/host.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Player := preload("res://tools/investigation_player.gd")
 
@@ -292,7 +293,7 @@ func test_investigation_two_ways_to_every_fact() -> void:
 
 ## Everything on the lists has a name that gives nothing away, a description, something to call it by, and tests the lab does.
 func test_investigation_things_are_complete() -> void:
-	for version: String in ["", "b"]:
+	for version: String in CaseHost.VERSIONS:
 		_complete(Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": 1, "version": version}))
 
 
@@ -312,7 +313,7 @@ func _complete(game: Investigation) -> void:
 
 ## Denny has something to say about every last thing, to either detective, and says nothing twice.
 func test_investigation_written_interviews() -> void:
-	for version: String in ["", "b"]:
+	for version: String in CaseHost.VERSIONS:
 		_written(Investigation.load_case("starlite", version))
 
 

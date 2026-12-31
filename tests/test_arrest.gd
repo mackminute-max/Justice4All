@@ -2,6 +2,7 @@ extends "res://tests/suite.gd"
 ## The arrest and what follows it, search warrants at the door, and the radio in the car.
 
 const Catalog := preload("res://src/io/catalog.gd")
+const CaseHost := preload("res://ui/case/host.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 
@@ -214,11 +215,11 @@ func test_radio_once_a_trip() -> void:
 
 ## The things to look for name only what exists, and every search place can be searched with a good list.
 func test_warrant_data_is_complete() -> void:
-	for version: String in ["", "b"]:
+	for version: String in CaseHost.VERSIONS:
 		var data := Investigation.load_case("starlite", version)
 		for thing: String in data["wants"]:
 			for id: String in data["wants"][thing]["backs"]:
-				ok(Investigation.load_case("starlite", "b")["cards"].has(id) or Investigation.load_case("starlite")["cards"].has(id), "%s backs %s" % [id, thing])
+				ok(CaseHost.VERSIONS.any(func(other: String) -> bool: return Investigation.load_case("starlite", other)["cards"].has(id)), "%s backs %s" % [id, thing])
 		for id: String in data["items"]:
 			if data["items"][id].get("points_to", "") != "" and id.begins_with("w_"):
 				ok(data["wants"].values().any(func(want: Dictionary) -> bool: return id in want["covers"]), "%s can be named in a warrant" % id)
@@ -232,3 +233,20 @@ func test_arrest_saves() -> void:
 	ok(game.commands.any(func(c: Dictionary) -> bool: return c["type"] == "arrest") and game.commands.any(func(c: Dictionary) -> bool: return c["type"] == "serve"), "a warrant and an arrest")
 	var again: Investigation = Investigation.restore(Catalog.integers(JSON.parse_string(JSON.stringify(game.to_save()))))
 	ok(again != null and JSON.stringify(again.record()) == JSON.stringify(game.record()), "and it's the same case after loading")
+
+
+## A place can change by itself after a certain half shift, with nobody having been warned.
+func test_arrest_places_change_with_time() -> void:
+	var game := Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": 1})
+	var shared: Dictionary = game.data
+	for late: bool in [false, true]:
+		# The loaded case is shared, so this one changes a copy.
+		game.data = shared.duplicate(true)
+		game.data["sites"]["shop"]["cleans_from"] = 4
+		game.cleaned.clear()
+		game.court["searches"] = []
+		game.block = 4 if late else 3
+		game._serve("shop", "")
+		equal("shop" in game.cleaned, late, "changed from Saturday First Half on")
+		equal(game.court["searches"][0]["warned"], false, "and it's held against nobody")
+		equal(game.is_there("w_lamp"), late, "so what's there goes with it")

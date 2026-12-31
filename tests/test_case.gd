@@ -193,3 +193,17 @@ func _texts(from: Variant, into: Array) -> void:
 			_texts(one, into)
 	elif from is String and " " in from:
 		into.append(from)
+
+
+## The summary at the end of an interview goes by how it went.
+func test_case_opinion_follows_the_interview() -> void:
+	var game := Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": 1, "version": ""})
+	game.dispatch({"type": "roles", "roles": {"cruz": "canvass", "price": "search"}})
+	game.dispatch({"type": "approach", "detective": "cruz", "person": "nora"})
+	var usual: String = game.data["people"]["nora"]["opinions"]["cruz"]
+	equal(game.opinion("cruz", "nora"), usual, "it went as usual")
+	game.people["nora"]["patience"] = 0
+	ok(game.opinion("cruz", "nora") != usual, "they lost patience")
+	var lost: String = game.opinion("cruz", "nora")
+	game.people["nora"]["lawyer"] = true
+	ok(game.opinion("cruz", "nora") not in [usual, lost], "they asked for a lawyer")

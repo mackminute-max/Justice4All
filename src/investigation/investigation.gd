@@ -110,6 +110,9 @@ func _init(run_setup: Dictionary) -> void:
 	boards = [_new_board()]
 
 
+const UNWRITTEN_OPINIONS := {"lawyer": "\"They asked for a lawyer. That's the end of them talking to us.\"",
+	"lost": "\"They ran out of patience with us. We won't get any more out of them today.\""}
+
 static var _loaded := {}  # "case:version" -> its data. Every game reads the same copy, and nothing in play ever writes to it.
 
 
@@ -315,7 +318,7 @@ func area_info(area: String) -> Dictionary:
 	return scene(site_of(area))["areas"][area]
 
 
-## What is really in a place. Somebody who was warned has had time to move things.
+## What is really in a place. Somebody who was warned has had time to move things, and some places change on their own.
 func is_there(id: String) -> bool:
 	var only: String = data["items"][id].get("only", "")
 	return only == "" or (only == "warned") == (site_of(data["items"][id]["area"]) in cleaned)
@@ -1499,6 +1502,15 @@ func conflict(person: String) -> Array:
 
 
 ## Ends an interview. The player decides if this person goes on the witness list.
+## What a detective made of somebody, going by how the interview went: "opinions", or "opinions_lawyer" once they've asked
+## for one, or "opinions_lost" once they've run out of patience. Each is {detective: line}.
+func opinion(by: String, person: String) -> String:
+	var how := "lawyer" if people.has(person) and people[person]["lawyer"] else "lost" if people.has(person) and people[person]["patience"] <= 0 else ""
+	if how == "":
+		return data["people"][person]["opinions"][by]
+	return data["people"][person].get("opinions_" + how, {}).get(by, UNWRITTEN_OPINIONS[how])
+
+
 func _end_talk(person: String, witness: bool) -> String:
 	if person not in talks.values() or person in closed:
 		return "nobody is talking to them"
@@ -2121,9 +2133,12 @@ func _hand_over() -> String:
 ## Opening a place up. It gets a half day of its own, and is worked like the first scene. Somebody who knew what the police had may have cleaned up first.
 func _serve(place: String, consent: String) -> void:
 	var owner: String = data["place_of"][place]
-	if warned.has(owner) and warned[owner] < (int(arrest["block"]) if in_custody(owner) else block) and data["sites"][place].get("cleans", false):
+	var site_info: Dictionary = data["sites"][place]
+	var tipped: bool = warned.has(owner) and warned[owner] < (int(arrest["block"]) if in_custody(owner) else block) and site_info.get("cleans", false)
+	# Some places change by themselves as time goes by, with nobody having been warned of anything.
+	if tipped or site_info.has("cleans_from") and block >= int(site_info["cleans_from"]):
 		cleaned.append(place)
-	court["searches"].append({"place": place, "block": block, "finds": [], "warned": place in cleaned, "consent": consent, "wants": warrants.get(place, []) if consent == "" else [], "outside": []})
+	court["searches"].append({"place": place, "block": block, "finds": [], "warned": tipped, "consent": consent, "wants": warrants.get(place, []) if consent == "" else [], "outside": []})
 	site = place
 	news = []
 	roles = {}
