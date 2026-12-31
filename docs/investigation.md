@@ -119,7 +119,9 @@ Everybody has an entry in [voices.md](voices.md): read it first. The numbers her
 
 ### The squad
 
-- `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Bell, Vega and Sgt. Varney ask; Cruz and Price answer them, never each other. The case doesn't change. They're only written for Cruz and Price.
+- `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Bell, Vega and Sgt. Varney ask; Cruz and Price answer them, never each other. The case doesn't change. They're only written for Cruz and Price. `"when": {"promised": [person, word]}` holds once somebody was promised something with that word in it; in an interview it is `"promised": word`.
+- A topic, a person or a personal card can have `ask_price` and `pin_price` beside `ask` and `pin`. They are what Price says when nothing is written for the person being asked.
+- `opinions_lost` and `opinions_lawyer`, beside `opinions`, are what the detectives say when the interview ended because patience ran out or a lawyer was asked for.
 - Sgt. Varney answers the radio, sends patrol out, puts out a BOLO and books people in: `varney` in `rules.json` and `broadcasts` in the case file.
 
 ## Files

@@ -486,7 +486,7 @@ func line(by: String, verb: String, id: String, statement := "", to := "") -> St
 	match verb:
 		"ask", "pin":
 			if info["kind"] in ["topic", "person", "personal"]:
-				return info[verb]
+				return info.get("%s_%s" % [verb, by], info[verb])
 			if info["kind"] == "statement":
 				return _shared(by, "back" if info["by"] == to else "other", fill)
 			return _shared(by, "show" if verb == "ask" or info["kind"] != "evidence" else "handled", fill)
@@ -1289,7 +1289,14 @@ func holds(when: Dictionary, person: String) -> bool:
 		return false
 	if when.has("flag") and not people[person]["flags"].has(when["flag"]):
 		return false
+	if when.has("promised") and not promised(person, when["promised"]):
+		return false
 	return not (when.has("not_flag") and people[person]["flags"].has(when["not_flag"]))
+
+
+## Whether somebody was promised something with this word in it.
+func promised(person: String, word: String) -> bool:
+	return court["said"].any(func(said: Dictionary) -> bool: return said["person"] == person and said["kind"] == "promise" and word in said["said"])
 
 
 func _confront(person: String, statement: String, id: String, whole: Dictionary) -> Dictionary:

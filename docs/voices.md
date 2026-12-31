@@ -88,7 +88,7 @@ Samples give rhythm and vocabulary. The person's own life gives the content. Not
 - *Court:* "I did not wish her harm. I wished not to have the conversation. I see now it is not such a large difference."
 
 ### Tina Moreau, snack bar
-19, Black, born in Port-au-Prince, here since she was six, Edison High, first year at Miami-Dade Community College. English is her language outside the apartment.
+19, Black, born in Port-au-Prince, here since she was four, Edison High, first year at Miami-Dade Community College. English is her language outside the apartment.
 - **Samples.** A teenage telephone operator in the *Working* tapes (R): "like," "you know," "or something," tells it step by step, does the voices, laughs and then says something frank. Two Haitian-born women's oral histories (R; one was only partly readable), for a house with rules and a mother who's always in the sentence.
 - **Pattern.** Long, one breath, "and" and "so" and "because." She does other people's voices. Asks if you're mad. Her mother's rules come up as facts. No Creole unless she's talking about her mother, and one word at most.
 - **Lies** by adding detail. **When it's true it's one line.** **Breaks** by finishing somebody else's sentence.

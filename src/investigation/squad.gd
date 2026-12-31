@@ -38,6 +38,7 @@ static func _holds(game: RefCounted, when: Dictionary, block: int, seen: Diction
 			"searched": fine = game.finished.is_empty() != want
 			"threat": fine = game.court["threats"].any(func(threat: Dictionary) -> bool: return threat["block"] == block and threat["by"] == want)
 			"promise": fine = game.court["said"].any(func(said: Dictionary) -> bool: return said["block"] == block and said["kind"] == "promise" and said["by"] == want)
+			"promised": fine = game.promised(want[0], want[1])
 			"lawyer": fine = game.people.values().any(func(state: Dictionary) -> bool: return state["lawyer_block"] == block) == want
 			"said": fine = seen.get(want[0], -1) == int(want[1])
 			"seen": fine = seen.has(want)

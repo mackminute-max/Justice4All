@@ -42,7 +42,13 @@
   "done": ["Out. Go bother somebody who slept.", "I'm done. You know where the door is."],
   "lawyer": ["No more. I want my brother-in-law. God help us both.", "I said I wanted my brother-in-law. I'll wait."]
  },
- "openers": [{"gives": [], "when": {"visit": 2, "custody": false, "phone": false}, "lines": [
+ "openers": [{"gives": [], "when": {"visit": 2, "custody": false, "phone": false, "promised": "Monday"}, "lines": [
+   ["n", "There's a sign on the desk, half lettered. \"OPEN MONDA.\""],
+   ["a", "I ran out of room for the Y. I've told the ice cream man Monday, and I've told St. Brendan's, and that's a hundred and ten children. You said Monday. Is it Monday?"],
+   ["q", "I said it, and I'm working on it. I wouldn't put the Y on yet.", "cruz"],
+   ["q", "That was Cruz.", "price"],
+   ["a", "I've been told things by people with badges before. They came about the parking. All right, sit down. Ask me."]
+ ]}, {"gives": [], "when": {"visit": 2, "custody": false, "phone": false}, "lines": [
    ["q", "Is this a bad time?", "cruz"],
    ["q", "Got a few more.", "price"],
    ["a", "Did you catch him?"],
