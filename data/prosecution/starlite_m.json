@@ -498,9 +498,9 @@
    "part": "crime",
    "worth": 3,
    "title": "Up a flight of stairs",
-   "text": "He came at ten, and he left after midnight. Two machines, one flight of stairs. I have a bill of sale. I'd like to know if I still own them.",
+   "text": "Luis Ortega. I have a bar, in Hialeah, a small one. This man came at ten o'clock that night to sell me two games, a bowling one and one with a cowboy, and we had to carry them up my stairs, and he left after midnight. I have the paper here. It's signed. I would like to know if they're mine.",
    "short": "a man saw him in Hialeah",
-   "ask": "Did you see Calvin Dutton on December seventh?",
+   "ask": "Would you give the jury your name, sir, and tell them how you know Calvin Dutton?",
    "told": [],
    "breaks": {
     "cards": [],
@@ -509,18 +509,18 @@
    "counter": [],
    "outs": [
     [
-     "How do you know it was that Wednesday?",
-     "\"The date's on the paper. He wrote it.\""
+     "How do you know that it was that Wednesday?",
+     "\"It's written on the receipt. He wrote it. He has a very nice seven.\""
     ],
     [
-     "You were behind the bar. You had customers?",
-     "\"I had four. He's the one who dropped a machine on my foot.\""
+     "You had a bar to run. You weren't watching him the whole time?",
+     "\"I had the other end of the machine. I was watching my foot.\""
     ]
    ],
-   "slip": "\"It's on the paper,\" he says.",
+   "slip": "\"It's on the paper,\" he says. He unfolds it again to be sure.",
    "open": [
     "What do you think of Mr. Dutton now?",
-    "\"I think he owes me for two machines.\"",
+    "\"I think he's a nice man, and I think he should give me my money.\" He holds up the receipt, in case anybody wants to see it.",
     [
      "r_hialeah"
     ]
@@ -965,7 +965,9 @@
   "x_manny_sorry": "He asked. That's what I can't get around. He asked first.",
   "x_dodges": "My florist has that van.",
   "x_eight": "My brother's an eight.",
-  "x_wax_m": "Somebody dropped it. It could've been on somebody's shoe."
+  "x_wax_m": "Somebody dropped it. It could've been on somebody's shoe.",
+  "s_dutton_closet": "He talked about that closet like it was the weather.",
+  "s_tina_closet": "So she'd told him. She told him herself, over the telephone, crying."
  },
  "panels": {
   "i_ticket": {
@@ -3438,7 +3440,7 @@
    "s_dutton_cracked": null,
    "s_manny_night": null,
    "s_tina_closet": {
-    "firm": "\"My mom. And Cal, he called the next day. I was still crying, so I just told him. Was that wrong?\"",
+    "firm": "\"My mom. And Cal, because he called up about his mug, and I was still crying, so it just came out. Was I not supposed to?\"",
     "you": "you'd told your mother about the closet, and Cal Dutton, and nobody else",
     "close": "Tina Moreau told two people about that closet. She counted them for you."
    },

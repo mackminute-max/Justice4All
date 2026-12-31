@@ -293,41 +293,41 @@
    "id": "alma",
    "name": "Alma Whitfield",
    "job": "Retired schoolteacher",
-   "asked": "\"Children tell you one thing at nine and another at ten. I listen for the second one.\"",
+   "asked": "\"I taught fourth grade for thirty-one years. A child tells you one thing at nine o'clock and another thing at ten. I always listened for the second one.\"",
    "part": "after",
    "doubt": "story",
    "gap": "against",
    "answers": {
-    "first": "\"What everybody said the first time they were asked. After that, people have had time to think.\"",
-    "need": "\"I'd have to know if his story stayed the same. If it moved, I'd want to know why.\"",
-    "gap": "\"I'd mark it wrong. You can't give credit for work that isn't on the page.\""
+    "first": "\"What everybody said the very first time they were asked. After that, they've had time to think.\"",
+    "need": "\"I'd have to know whether his story held still. If it moved, I'd want to know what it was moving away from.\"",
+    "gap": "\"I'd take off for it. I can't give credit for work that isn't on the page.\""
    }
   },
   {
    "id": "hector",
    "name": "Hector Ruiz",
    "job": "Bus mechanic",
-   "asked": "\"I don't want to be here. You want the truth? But a man does a thing for a reason, and I'd want to hear it.\"",
+   "asked": "\"You want the truth? I've got two buses up on the lift, and I'd rather be under one. But a man doesn't do a damn thing without a reason. I'd want to hear the reason.\"",
    "part": "why",
    "doubt": "reason",
    "gap": "with",
    "answers": {
-    "first": "\"Why he'd bother. What time does this let out?\"",
-    "need": "\"Somebody would have to tell me why he'd do it.\"",
-    "gap": "\"You fix the bus with the parts you've got.\""
+    "first": "\"Why he'd bother. And what time this lets out.\"",
+    "need": "\"Somebody'd have to tell me why he'd do it. I don't fix a noise until I know what's making it.\"",
+    "gap": "\"You fix the bus with the parts you've got. It still has to roll.\""
    }
   },
   {
    "id": "lorraine",
    "name": "Lorraine Baptiste",
    "job": "Night nurse",
-   "asked": "\"I've seen the police be wrong, and I've seen them not say so. I'd be watching how they did this.\"",
+   "asked": "\"I was at Jackson the week of the riots, on nights. I've seen the police be wrong, and I've seen them be wrong and not say so. I'd be watching how they went about this.\"",
    "part": "in",
    "doubt": "police",
    "gap": "against",
    "answers": {
-    "first": "\"How they got in. I walk to my car at seven in the morning. I think about that all the time now.\"",
-    "need": "\"That it was done right. If they pushed somebody around to get there, I'd have trouble with it.\"",
+    "first": "\"How they got in. I walk out to my car at seven in the morning, and I think about that all the way across the lot.\"",
+    "need": "\"That it was done right. If they had to lean on somebody to get there, I'd have trouble with it.\"",
     "gap": "\"On my floor, if it isn't in the chart, it didn't happen.\""
    }
   },
@@ -335,139 +335,139 @@
    "id": "carl",
    "name": "Carl Dietz",
    "job": "Insurance adjuster",
-   "asked": "\"In my work you ask one thing first. Who's got it now?\"",
+   "asked": "\"I'm in claims. Twenty-two years. Somebody tells me his boat burned up, and I ask him one thing first. Who's got it now?\"",
    "part": "after",
    "doubt": "money",
    "gap": "against",
    "answers": {
-    "first": "\"What he did after. People get careless, after.\"",
-    "need": "\"I'd want to hear where the money ended up. Money doesn't evaporate.\"",
-    "gap": "\"I'd deny the claim.\""
+    "first": "\"What he did after. That's where they get careless as hell, after.\"",
+    "need": "\"I'd want to know where the money ended up. Money doesn't evaporate. It goes and buys something.\"",
+    "gap": "\"I'd deny the claim, and I'd sleep fine.\""
    }
   },
   {
    "id": "nadine",
    "name": "Nadine Foss",
    "job": "Hotel housekeeper",
-   "asked": "\"My brother-in-law's a cop. I don't like him. I'd listen to how people get talked to.\"",
+   "asked": "\"My brother-in-law's a cop, and I don't care for him. I do rooms on the Beach. People talk to me one way, and they talk to the manager another way, so I'd be listening for that.\"",
    "part": "crime",
    "doubt": "else",
    "gap": "with",
    "answers": {
-    "first": "\"What it was like for the one in the room. I got robbed in March. Am I allowed to say that?\"",
-    "need": "\"That you'd looked at everybody. Not just the first person who came along.\"",
-    "gap": "\"I clean rooms. I can generally tell what went on in one.\""
+    "first": "\"What it was like for the one in the room. I got robbed in March, at the bus stop. Am I allowed to say that?\"",
+    "need": "\"That you'd looked at everybody. When something's missing from a room, they always look at the maid.\"",
+    "gap": "\"I can walk into a room and tell you what went on in there. I'm not always right. I'm usually right.\""
    }
   },
   {
    "id": "tom",
    "name": "Tom Birdsong",
    "job": "Charter boat captain",
-   "asked": "\"I can be fair. I've got a charter at five. I'd want to hear from somebody who was there.\"",
+   "asked": "\"I can be fair. I've got a party of six at five in the morning, and they've paid for marlin. I'd want to hear it from somebody who was there.\"",
    "part": "away",
    "doubt": "there",
    "gap": "with",
    "answers": {
-    "first": "\"Which way he went.\"",
-    "need": "\"Somebody would have to put him there that night. Not near there. There.\"",
-    "gap": "\"You don't always see the bottom. You still know about how deep it is.\""
+    "first": "\"Which way he went when he came out.\"",
+    "need": "\"Somebody'd have to put him there, that night. Not close to there. I've had people swear to me they were over the reef, and we were a mile the hell off it.\"",
+    "gap": "\"You don't always see the bottom. You know about how deep it is.\""
    }
   },
   {
    "id": "grace",
    "name": "Grace Teller",
    "job": "Bookkeeper",
-   "asked": "\"I'd want everybody else ruled out first. Is that not how you do it?\"",
+   "asked": "\"I keep books for three restaurants. If it's off by a dollar, I go back to the top of the page. I'd want everybody else crossed off before I looked at him.\"",
    "part": "in",
    "doubt": "else",
    "gap": "against",
    "answers": {
-    "first": "\"How it was done, step by step. Then I'd check the steps.\"",
-    "need": "\"That it couldn't have been anybody else. I'd want the others crossed off.\"",
-    "gap": "\"Then it doesn't balance, and I don't sign it.\""
+    "first": "\"How it was done, one step at a time. Then I'd go back and check the steps.\"",
+    "need": "\"That it couldn't have been anybody else. I'd want to see the others, and I'd want to see a line through them.\"",
+    "gap": "\"Then it doesn't balance, and I don't put my initials on it.\""
    }
   },
   {
    "id": "miguel",
    "name": "Miguel Santos",
    "job": "Line cook",
-   "asked": "\"If you say you'll do a thing, do it. They're docking me for today.\"",
+   "asked": "\"They're docking me for today, so I hope it's good. I work a line. If a guy says he's got the fish, he'd better have the fish.\"",
    "part": "crime",
    "doubt": "gun",
    "gap": "with",
    "answers": {
-    "first": "\"What he did in there. The rest is talk.\"",
-    "need": "\"If you say there was a gun, show me there was a gun. Don't just say it.\"",
-    "gap": "\"I'd probably still know what I was eating.\""
+    "first": "\"What he did in there. All the rest is people talking.\"",
+    "need": "\"If you say there was a gun, I want to know there was a gun. Don't just say it. Everybody says it.\"",
+    "gap": "\"I can taste a thing and tell you what's missing. I'd still know what I was eating.\""
    }
   },
   {
    "id": "edie",
    "name": "Edie Kaplan",
    "job": "Retired, plays bridge",
-   "asked": "\"I watch faces. When people lie, I like to see it.\"",
+   "asked": "\"I'm seventy-four, dear, I play bridge five days a week. I watch faces. When somebody's lying to me, I like to be sitting where I can see it.\"",
    "part": "after",
    "doubt": "face",
    "gap": "with",
    "answers": {
-    "first": "\"What he said when they asked him. And how he looked when he said it.\"",
-    "need": "\"I'd want to know how you can be sure it was him. Really sure, not nearly.\"",
-    "gap": "\"I play bridge, dear. I never get to see all the cards.\""
+    "first": "\"What he said when they asked him, and what his face did while he was saying it.\"",
+    "need": "\"I'd want to know how you can be sure it was him. My sister was sure about her second husband.\"",
+    "gap": "\"I never get to see all the cards. If I waited for that I'd never have made a bid.\""
    }
   },
   {
    "id": "dwight",
    "name": "Dwight Fenner",
    "job": "Engineering student",
-   "asked": "\"Reasonable doubt is a high bar. It should be.\"",
+   "asked": "\"I'm a junior, in mechanical engineering. Reasonable doubt's a high standard, and I think it should be. You'd want a bridge built that way.\"",
    "part": "in",
    "doubt": "tested",
    "gap": "against",
    "answers": {
-    "first": "\"The mechanism. How did the person physically get in?\"",
-    "need": "\"Test results. If something could have been tested, I'd want to know that it was.\"",
-    "gap": "\"Then it isn't proved. I'd have to vote no.\""
+    "first": "\"The mechanism. How did a person physically get into the building?\"",
+    "need": "\"Test results. If there was something that could have been tested, I'd want to know that somebody tested it.\"",
+    "gap": "\"Then you haven't proved it. You've made it look likely. I'd have to vote no.\""
    }
   },
   {
    "id": "vera",
    "name": "Vera Lindqvist",
    "job": "Pharmacist",
-   "asked": "\"I'd trust a test before I'd trust anybody's memory. I include mine.\"",
+   "asked": "\"I'm a pharmacist. I would trust a test before I would trust anybody's memory, and I'm including mine. That's why we write on the bottle.\"",
    "part": "in",
    "doubt": "tested",
    "gap": "against",
    "answers": {
     "first": "\"How he got in, and what he touched on the way.\"",
-    "need": "\"Something from a laboratory. People remember what they want to remember.\"",
-    "gap": "\"If the label has come off the bottle, I throw it out.\""
+    "need": "\"Something from a laboratory. A person remembers what it would be convenient to have seen.\"",
+    "gap": "\"If the label's come off, I throw it out. I don't sniff it and guess.\""
    }
   },
   {
    "id": "ossie",
    "name": "Ossie Lyle",
    "job": "Barber",
-   "asked": "\"People tell me everything. I don't ask them to. I know when somebody knows too much.\"",
+   "asked": "\"I've been cutting hair on Seventh Avenue since 1949. People tell me everything. I don't ask. And I can tell when a man knows more than he ought to, because he gets quiet in the wrong place.\"",
    "part": "why",
    "doubt": "story",
    "gap": "with",
    "answers": {
-    "first": "\"What was going on in his life.\"",
-    "need": "\"I'd want to know if he told it the same way twice.\"",
-    "gap": "\"I'd work it out. Wouldn't you?\""
+    "first": "\"What was going on in his life. There's always something going on.\"",
+    "need": "\"I'd want to know if he told it the same way twice. I hear everything twice.\"",
+    "gap": "\"I'd work it out from the rest. You get half a story in my chair, and the other half comes in on Thursday.\""
    }
   },
   {
    "id": "june",
    "name": "June Halloran",
    "job": "Airline clerk",
-   "asked": "\"Were you on the plane or weren't you? That's how I'd look at it.\"",
+   "asked": "\"I'm at the ticket counter for Eastern. Were you on the plane or weren't you? That's how I'd look at it, I'm sorry.\"",
    "part": "away",
    "doubt": "there",
    "gap": "against",
    "answers": {
-    "first": "\"Where he was before, and where he was after.\"",
-    "need": "\"That he was there. That night, at that time. I've seen a lot of people swear they were on a flight.\"",
+    "first": "\"Where he was before, and where he was after, and how long it takes to get from the one to the other.\"",
+    "need": "\"That he was there, that night, at that time. I've had people in tears, swearing to me that they were on a flight.\"",
     "gap": "\"No ticket, no seat. I'd have to say no.\""
    }
   },
@@ -475,14 +475,14 @@
    "id": "sam",
    "name": "Sam Okun",
    "job": "Locksmith",
-   "asked": "\"First thing I'd ask is how they got in. I've put in more deadbolts this year than the last five.\"",
+   "asked": "\"I'm a locksmith. I've put in more deadbolts since 1980 than in the twenty years before it. So the first thing I'd ask you is how he got in.\"",
    "part": "in",
    "doubt": "inside",
    "gap": "against",
    "answers": {
-    "first": "\"The door. Start with the door.\"",
-    "need": "\"How he got in. I'd be sitting there thinking about it all day.\"",
-    "gap": "\"I wouldn't open up on a maybe.\""
+    "first": "\"The door. You start with the door.\"",
+    "need": "\"How he got in. I'd be sitting here all day looking at the hinges.\"",
+    "gap": "\"I don't open up for a maybe. I'd want to see some identification.\""
    }
   }
  ],
@@ -677,20 +677,20 @@
  },
  "deliberation": {
   "early": [
-   "\"Well,\" somebody says. \"Shall we just go around the table?\"",
-   "The clock has barely moved."
+   "\"Well,\" somebody says. \"Do we just go around the table? Is that how they do it?\"",
+   "\"It says here we pick a foreman.\" Everybody looks at somebody else."
   ],
   "late": [
-   "Somebody has opened a window. It doesn't help.",
-   "A note goes out to the judge."
+   "Somebody has gotten the window open. Now there's traffic.",
+   "A note goes out to the judge. It's about the coffee."
   ],
   "guilty": [
-   "\"I've gone over it three times. What else is there?\"",
-   "\"I don't like it. But I believe it.\""
+   "\"I've gone around it three times, and I keep coming out at the same door.\"",
+   "\"I don't like it. I wish it was somebody I didn't like. But I believe it.\""
   ],
   "not": [
-   "\"I can't send a man to prison on 'probably.'\"",
-   "\"Maybe he did. That isn't what she asked us.\""
+   "\"I can't send a man up there on a probably. I'd be thinking about him every time I sat down to eat.\"",
+   "\"Maybe he did. That isn't the question she gave us. She gave us a harder one.\""
   ],
   "clock": {
    "quick": "Forty minutes. Nobody finished the coffee.",
@@ -698,10 +698,10 @@
    "longest": "Ten o'clock at night. The judge has asked twice if they need more time."
   },
   "turned": [
-   "\"All right,\" somebody says. \"All right. I'm tired of being the only one.\"",
-   "\"I came in here sure,\" somebody says. \"I'm not anymore.\""
+   "\"All right,\" somebody says. \"Put me down. I was only holding out for the one thing, and it isn't coming.\"",
+   "\"I walked in here sure,\" somebody says. \"I'd like to know where I left it.\""
   ],
-  "stuck": "\"I'm not changing my vote,\" somebody says. \"Yell all you want.\""
+  "stuck": "\"You can holler at me until Sunday,\" somebody says. \"I've raised four boys. I'm not changing it.\""
  },
  "terms": {
   "state attorney": [
