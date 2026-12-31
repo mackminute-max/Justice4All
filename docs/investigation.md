@@ -109,7 +109,7 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 
 ### How people talk
 
-Nora is written this way. The others still have the shorter lines.
+Everybody has an entry in [voices.md](voices.md): read it first. The numbers here describe somebody who talks as much as Nora. The entry says who does, and who stays short.
 
 - "What happened?" gets a story of 60 to 120 words over two to four balloons, with the detective nudging in between. "What time?" gets a plain answer.
 - Sentences are joined with "and", "so", "because" and "but". A story has one small detail in it that nobody needs.
