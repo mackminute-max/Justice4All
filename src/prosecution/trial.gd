@@ -50,6 +50,7 @@ var retracted: Array = []  # statements their speaker has given up in court
 var changed := {}  # witness -> the card they changed their answer about
 var settled := {}  # changes that have been dealt with
 var called: Array = []
+var first_question := {}  # witness -> subject picked at counsel table, without a preparation bonus
 var witness := ""
 var nerves := {}  # witness -> half dots
 var nerves_before := {}
@@ -192,7 +193,7 @@ func _apply(c: Dictionary) -> String:
 		"begin": return _begin(c["team"], c.get("choose", false))
 		"openings_done": return _openings_done()
 		"order": return _reorder(c["witness"], c["to"])
-		"call": return _call(c["witness"], c["by"])
+		"call": return _call(c["witness"], c["by"], c.get("subject", ""))
 		"say": return _say(c["verb"], c["subject"], c.get("with", ""))
 		"pass": return _pass()
 		"object": return _object(c["ground"])
@@ -365,6 +366,8 @@ func could_call() -> Array:
 
 func subjects(who: String) -> Array:
 	var ids := []
+	if first_question.has(who):
+		ids.append(first_question[who])
 	for part: String in rules["order"]:
 		for piece: Dictionary in plan[part]:
 			if piece["witness"] == who and piece["card"] not in ids:
@@ -840,7 +843,7 @@ func can_call_more() -> bool:
 	return called.size() < rules["witnesses"]
 
 
-func _call(id: String, who: String) -> String:
+func _call(id: String, who: String, subject := "") -> String:
 	if stage != "state" or rested:
 		return "you can't call anyone now"
 	if id not in could_call() or id in called:
@@ -849,6 +852,10 @@ func _call(id: String, who: String) -> String:
 		return "the judge has heard enough witnesses"
 	if who not in team:
 		return "choose who asks the questions"
+	if subject != "":
+		if pre.place_problem(subject) != "" or not can_bring(id, subject):
+			return "choose something this witness can tell the jury"
+		first_question[id] = subject
 	called.append(id)
 	if id not in order:
 		order.append(id)
@@ -1474,14 +1481,21 @@ func _rest() -> String:
 
 func _missing_part() -> String:
 	for part: String in rules["charges"][charge]["parts"]:
-		if part in let_through:
-			continue
-		if part == "identity":
-			if minds.tie() < int(rules["tie"]):
-				return part
-		elif not court["parts_of_charge"][part].any(func(id: String) -> bool: return heard.has(id)):
+		if part not in let_through and not covered(part):
 			return part
 	return ""
+
+
+## A check on what reached the record. It says nothing about how a juror will vote.
+func covered(part: String) -> bool:
+	if part == "identity":
+		return minds.tie() >= int(rules["tie"])
+	return court["parts_of_charge"][part].any(func(id: String) -> bool: return heard.has(id))
+
+
+func on_record(part: String) -> Array:
+	return heard.keys().filter(func(id: String) -> bool:
+		return id in court["parts_of_charge"].get(part, []) or _comes_close(part, id))
 
 
 ## Something the jury heard that comes close to proving a part, without anybody having said it.

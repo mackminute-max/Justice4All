@@ -59,6 +59,46 @@ func _to_dutton(items := ["i_shards"], squad := ["cruz", "price"], custody := fa
 	return game
 
 
+func test_rush_slip_replays_and_only_the_last_choice_runs() -> void:
+	var game := _game()
+	var slip := {"type": "rush", "item": "i_tape", "test": "violet"}
+	_do(game, [ROLES] + _list(game) + [{"type": "mark", "item": "i_tape", "on": true}])
+	ok(game.dispatch(slip) != "", "a marker alone isn't enough")
+	_do(game, [{"type": "look", "item": "i_tape"}] + _look(["i_shoe"]))
+	for test: String in ["match_tread", "unknown"]:
+		ok(game.dispatch({"type": "rush", "item": "i_shoe", "test": test}) != "", "no comparisons or unknown tests")
+	_do(game, [{"type": "rush", "item": "i_shoe", "test": "cast"}, slip])
+	var again: Investigation = Investigation.restore(game.to_save())
+	equal(again.rush, {"item": "i_tape", "test": "violet"}, "the rush slip survives a save")
+	_do(again, [{"type": "release"}])
+	equal(again.reports.keys(), ["i_tape"], "only the last test ran")
+	equal(again.reports["i_tape"][0]["block"], 1, "back at the first desk")
+	ok(again.lifts.has("i_tape") and not again.matches.has("i_tape"), "no name until prints are on file")
+	ok(again.dispatch(slip) != "" and again.dispatch(_forms({"i_tape": "violet"})[0]) != "", "no second run")
+	equal(again.favors, game.favors, "no favor spent")
+
+
+func test_rush_collection_limit_and_removing_markers() -> void:
+	var game := _game()
+	var slip := {"type": "rush", "item": "i_tape", "test": "powder"}
+	_do(game, [ROLES] + _list(game) + _look(["i_tape"]))
+	var items := game.visible_items()
+	items.erase("i_tape")
+	for id: String in items.slice(0, 11):
+		_do(game, [{"type": "mark", "item": id, "on": true}])
+	_do(game, [slip, {"type": "mark", "item": items[11], "on": true}])
+	ok(game.dispatch(slip) != "", "a thirteenth item ties up the crew")
+	var heavy: Investigation = Investigation.restore(game.to_save())
+	_do(heavy, [{"type": "release"}])
+	ok(heavy.reports.is_empty() and heavy.marked.size() == 13, "all collected without a rush")
+	_do(game, [{"type": "mark", "item": items[11], "on": false}])
+	ok(game.rush_room() and not game.rush.is_empty(), "back down to twelve restores the slip")
+	_do(game, [{"type": "mark", "item": "i_tape", "on": false}])
+	ok(game.rush.is_empty() and game.dispatch(slip) != "", "leaving the evidence cancels the slip")
+	_do(game, [{"type": "mark", "item": "i_tape", "on": true}, slip, {"type": "release"}])
+	ok(game.reports.has("i_tape") and not game.lifts.has("i_tape"), "powder on glue still gives an empty result")
+
+
 func test_investigation_roles() -> void:
 	var game := _game()
 	for wrong: Dictionary in [{"cruz": "canvass"}, {"cruz": "canvass", "price": "canvass"}, {"cruz": "search", "price": "search"}]:

@@ -69,7 +69,9 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 **The notebook.** The Case File stays at the District. Anywhere else, the partners have one notebook without pictures.
 
-**The lab.** Nothing is tested until the player fills in a form and ticks tests. The tests on one thing are done in the order they were ticked, and some spoil the thing for the next one. Each section has its own pile. A pointless test gets an honest, empty answer. A favor brings one thing back in the next half shift, and Records shares the favors.
+**The first collection.** Choose Release the scene to review the markers and photographs. You can still examine a marked item if there's time, put a marker on something photographed or remove a marker. If there are at most 12 markers (`scene.rush_limit`), the crew can run one test on a marked, examined item. Pick a test on the rush slip. The result appears in What has come in on your first return, without using a favor. Going over the limit puts the slip on hold until you're back under it. Removing that item's marker cancels the slip. Later searches have no rush slip.
+
+**The lab.** The tests on one thing are done in the order they were requested, starting with any rush test, and some spoil the thing for the next one. Each section has its own pile. A pointless test gets an honest, empty answer. A favor brings one thing back in the next half shift, and Records shares the favors.
 
 **Fingerprints.** The lab says whose a print is only once that person's fingerprints are on file: they agreed, Records had an old set, or they were arrested. An arrest puts them on file at the start of the next half shift.
 

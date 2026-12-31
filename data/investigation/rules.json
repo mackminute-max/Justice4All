@@ -337,7 +337,7 @@
   "fingerprints": ["Fingerprints", "The lab can compare a print from the scene only with somebody whose fingerprints are on file. That takes their permission, an earlier arrest, or an arrest in this case."],
   "bolo": ["BOLO", "Be on the lookout. Every patrol car gets the name and the description."]
  },
- "scene": {"looks": 20, "alone": 25, "interviews": 4},
+ "scene": {"looks": 20, "alone": 25, "interviews": 4, "rush_limit": 12},
  "lines": {
   "cruz": {
    "lineup": ["I've got six photographs here. Take your time. Do you know anybody?", "Six pictures. Nobody's in a hurry. Do you know any of them?", "I'd like you to look at some faces. If there's nobody, say there's nobody."],
