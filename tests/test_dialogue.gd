@@ -105,7 +105,7 @@ func test_dialogue_nobody_repeats_their_interview_in_court() -> void:
 		for line: Array in _spoken(Catalog.load_json("res://data/investigation/interviews/%s.json" % person)):
 			if line[0] == "a":
 				heard[line[1].to_lower()] = person
-	for name_: String in ["starlite", "starlite_b"]:
+	for name_: String in ["starlite", "starlite_b", "starlite_m"]:
 		for words: String in _strings(Catalog.load_json("res://data/prosecution/%s.json" % name_)):
 			var parts := words.split("\"")
 			for i in range(1, parts.size() - 1, 2):

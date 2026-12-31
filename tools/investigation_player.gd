@@ -17,6 +17,7 @@ var game: Investigation
 var style: String
 var skip: Array  # items never marked
 var replying := -1  # always the first answer, or the second, or -1 for a different one each time
+var hurry := 1  # how many half days are left when it settles for enough
 var only := ""  # the one person it goes after, whatever the file says
 var _dice: RngStream
 
@@ -308,7 +309,7 @@ func _file() -> bool:
 		return false
 	_build(best)
 	var cause := Affidavit.probable_cause(game, best)
-	if cause == "strong" or cause == "enough" and game.blocks_left() <= 1:
+	if cause == "strong" or cause == "enough" and game.blocks_left() <= hurry:
 		return _do({"type": "arrest", "person": best, "how": "go"})
 	_ask_judge(best)
 	return false

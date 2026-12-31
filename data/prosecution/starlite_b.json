@@ -70,7 +70,19 @@
    "w_sboots",
    "r_photos",
    "i_coat",
-   "i_cassette"
+   "i_cassette",
+   "i_ticket",
+   "s_manny_door",
+   "s_manny_ticket",
+   "s_manny_there",
+   "s_manny_notthere",
+   "s_tina_manny",
+   "s_manny_size",
+   "s_artie_order",
+   "w_orders",
+   "w_mroll",
+   "w_mshoes",
+   "w_mstub"
   ],
   "crime": [
    "s_nora_robbery",
@@ -114,7 +126,15 @@
    "s_dutton_hialeah",
    "r_hialeah",
    "r_flamenco",
-   "s_marek_flamenco"
+   "s_marek_flamenco",
+   "s_nora_unsure",
+   "s_nora_threat",
+   "s_nora_change",
+   "s_manny_change",
+   "s_manny_night",
+   "s_raul_couch",
+   "s_denny_voice",
+   "s_cabrera_two"
   ],
   "away": [
    "s_denny_van",
@@ -147,7 +167,15 @@
    "s_tina_home",
    "i_oil",
    "i_paintcan",
-   "r_payphone"
+   "r_payphone",
+   "s_manny_couch",
+   "s_manny_order",
+   "s_artie_backward",
+   "s_artie_key",
+   "r_bakery",
+   "w_bakery",
+   "s_driver_runner",
+   "w_scrap"
   ],
   "after": [
    "w_crib",
@@ -164,7 +192,16 @@
    "s_denny_notthere",
    "s_denny_wrong",
    "r_nora",
-   "r_denny_1981"
+   "r_denny_1981",
+   "s_manny_heard",
+   "s_manny_home",
+   "s_artie_road",
+   "s_artie_manny",
+   "s_fine_late",
+   "r_manny",
+   "r_artie",
+   "w_timecard",
+   "w_mphoto"
   ]
  },
  "also": {
@@ -2391,7 +2428,8 @@
   "s_skip_admit": "He counted it. He sat there and counted it.",
   "s_skip_closet": "Who told him about the mops?",
   "s_ronnie_truck_b": "His own cousin said the truck was gone.",
-  "r_station_none": "He never made that call."
+  "r_station_none": "He never made that call.",
+  "x_ten": "My husband's a ten. My brother's a ten."
  },
  "panels": {
   "w_bag": null,

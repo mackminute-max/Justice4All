@@ -12,7 +12,7 @@ const WANTED := [
 	{"who": "dutton", "style": "careful", "needs": "denny"},
 	{"who": "dutton", "style": "mark_all", "needs": "lab"},
 	{"who": "dutton", "style": "mark_nothing", "needs": ""},
-	{"who": "denny", "style": "mark_all", "needs": "denny"},
+	{"who": "denny", "style": "mark_all", "needs": "denny", "hurry": 3},
 	{"who": "denny", "style": "mark_nothing", "needs": ""},
 	{"who": "denny", "style": "intimidate", "needs": "threat", "squad": ["price", "bell"]},
 	{"who": "skip", "style": "bluffer", "needs": ""},
@@ -34,6 +34,7 @@ func _initialize() -> void:
 		for seed_ in 60:
 			var player := Player.new(Investigation.new({"case": "starlite", "detectives": want.get("squad", ["cruz", "price"]), "seed": seed_, "version": want.get("version", "")}), want["style"])
 			player.only = want["who"]
+			player.hurry = want.get("hurry", 1)
 			var game: Investigation = player.play()
 			if game.ending.get("arrested", "") == want["who"] and "s_nora_robbery" in game.case_file and _fits(game, want):
 				found = {"setup": game.setup, "commands": [], "filed": {}}
