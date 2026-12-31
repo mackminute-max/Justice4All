@@ -17,7 +17,7 @@
   "dutton": [{"gives": ["s_tolliver_cards"], "lines": [
     ["q", "Does Cal Dutton come in on Wednesdays?", "cruz"],
     ["q", "Dutton says he plays cards there. That right?", "price"],
-    ["a", "Every Wednesday. Twenty years. That man's never cheated at a hand and he's never won one. What's he supposed to have done?"],
+    ["a", "Every Wednesday. Twenty years. That man's never cheated at a hand and he's never won one."],
     ["q", "I'm only asking about this last Wednesday.", "cruz"],
     ["q", "This Wednesday?", "price"],
     ["a", "I said every Wednesday."]
@@ -48,7 +48,7 @@
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Did you hear about the rink?", "cruz"],
     ["q", "You hear about the rink?", "price"],
-    ["a", "Cal told me. Friday. He was real broken up about it. That's a friend of his over there, you know that?"]
+    ["a", "Cal told me. Friday. He was real broken up about it. She's a friend of his. He'd known her eleven years."]
   ]}, {"gives": ["s_tolliver_friday"], "verb": "pin", "lines": [
     ["q", "What did he say about it?", "cruz"],
     ["q", "What'd he tell you?", "price"],
@@ -87,7 +87,7 @@
   "p_dutton_wedding": [{"gives": [], "lines": [
     ["q", "You must be looking forward to the wedding.", "cruz"],
     ["q", "Wedding's in June. He got the money for it?", "price"],
-    ["a", "I offered him the lodge for free. I said I'd do the roast beef myself. He thanked me, and he never brought it up again. That's his business. Why's it yours?"]
+    ["a", "I offered him the lodge for free. I said I'd do the roast beef myself. He thanked me, and he never brought it up again. That's his business, and I don't see that it's yours."]
   ]}],
   "s_dutton_alone": [{"gives": [], "lines": [
     ["q", "He says now that he was at home.", "cruz"],
@@ -105,7 +105,7 @@
   "s_tolliver_week": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Did Cal know it was closed?", "cruz"],
     ["q", "Anybody tell the members?", "price"],
-    ["a", "I put a card on the door. I put it in the newsletter. Does anybody read a newsletter?"]
+    ["a", "I put a card on the door, and I put it in the newsletter. I don't know why I write the damn thing."]
   ]}],
   "s_tolliver_friday": [{"gives": [], "verb": "pin", "lines": [
     ["q", "What did he pay with?", "cruz"],
@@ -137,7 +137,7 @@
   "weak": [{"gives": [], "lines": [
     ["q", "You sound busy.", "cruz"],
     ["q", "So. You a football man?", "price"],
-    ["a", "Colts. Seven and seven. Is that what you called about?"]
+    ["a", "Colts. They were seven and seven, same as us, and I wouldn't cross the street to see either one."]
   ]}],
   "strong": [{"gives": [], "lines": [
     ["q", "I won't keep you from the bar.", "cruz"],

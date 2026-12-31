@@ -225,3 +225,27 @@ The habits and lines in the character bible stand. In the jury room each one arg
 - Denny speaks at length about his work. Before, he was short about everything.
 - Dutton says "fellas" once an interview.
 - Artie, Tina, Embry, Moss, Gaines and Cabrera have hometowns and work histories they didn't have. They're suggestions and can change.
+
+
+## What the comparison found
+
+What the check after the full rewrite found, and what changed.
+
+**Blind names.** 88 answers from the interviews, four from each of 22 people, shuffled with the names off. 75 were placed right the first time. The writer did the placing, so it flatters the result: try it on somebody who hasn't read them. Most of the misses were lines with nothing of the person in them (a time, a yes, a joke anybody could make). Four were rewritten: Manny's room, Walt's flat, Denny's quarters and Mrs. Fine's clock.
+
+**Against the samples.**
+
+| Person | Sample does | Ours did | Changed |
+| --- | --- | --- | --- |
+| Dutton | Loops, prices, "so he says to me" | One joke, then stopped, in about a dozen small answers | They run on now, and end on what he meant to skip |
+| Marek | Statements. Asks rarely, and then it matters | Closed one answer in four with a question | Ten became statements. The ones left are the ones he needs answered |
+| Moss, Tolliver | Never ask | Asked at the end out of habit | Statements. Moss still asks for a measurement |
+| Tina | One long breath, true things short | Three or four chopped sentences when nervous | Joined. The true line stays short |
+| Walt | A story with a fool in it | Several one-word dismissals | Stories, or a reason |
+| Nora, Denny, Manny, Mrs. Pruitt, Artie, Mrs. Fine | As above | Matched | Little |
+
+**Facts that moved.** Embry has 26 years with the county and nine with this truck. Marek is 62.
+
+**In court.** A leading question from the other side gets a short answer, because it would. The room to talk is when the witness's own side stands up again, so that is where the rewritten words are.
+
+**Average words to an answer, interviews.** Fine 26, Nora 24, Hendry 24, Embry 23, Whitaker 22, Artie 22, Pruitt 22, Manny 21, Marek 19, Tina 18, Dutton 17, Skip 15, Moss 15, Tolliver 15, Denny 14. Before the rewrite the longest answer in the game was 37 words. The longest is now 75, and it's Denny, about how he learned to fix a wheel.

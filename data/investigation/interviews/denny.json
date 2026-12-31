@@ -925,7 +925,7 @@
   "i_quarters": [{"gives": ["dutton", "t_games"], "lines": [
     ["q", "Why are some of these red?", "cruz"],
     ["q", "What's with the red ones?", "price"],
-    ["a", "That's Cal. It's nail polish. If one's red it's his, and he gets it back. Tina keeps some in a cup."]
+    ["a", "That's nail polish, ma'am. If one's red, it's Mr. Dutton's, and you're supposed to give it back. I find them when I sweep. Tina keeps a cup."]
   ]}],
   "i_sums": [{"gives": [], "lines": [
     ["q", "Is this your writing?", "cruz"],

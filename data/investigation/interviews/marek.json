@@ -75,7 +75,7 @@
   "t_robber": [{"gives": [], "lines": [
     ["q", "Has anyone threatened the building, or you?", "cruz"],
     ["q", "Anybody got it in for the place?", "price"],
-    ["a", "It is a roller rink, Detective. People are happy there for two hours, and then they give back the shoes. Who would hate it?"]
+    ["a", "It is a roller rink, Detective. People are happy there for two hours, and then they give back the shoes. I cannot think who would hate it."]
   ]}],
   "t_closing": [{"gives": [], "lines": [
     ["q", "Do you know how they close at night?", "cruz"],
@@ -96,7 +96,7 @@
     ["a", "They are buying the building."],
     ["q", "The rink.", "cruz"],
     ["q", "The rink.", "price"],
-    ["a", "Yes. Mrs. Pell does not know. Would you let me be the one to tell her?"]
+    ["a", "Yes. Mrs. Pell does not know, and I would like to be the one to tell her, if you will let me."]
   ], "replies": [
     {"only": "cruz", "say": "She won't hear it from me.", "patience": 1, "record": "promise", "lines": [
       ["a", "Thank you. That is more than I have earned."]
@@ -115,7 +115,7 @@
   "t_door": [{"gives": [], "lines": [
     ["q", "Do you know that back door?", "cruz"],
     ["q", "Back door. When'd you last look at it?", "price"],
-    ["a", "It is a good door. I put it in myself in 1971, after the fire at the furniture store. Two men could not get out of there, and I used to say good morning to one of them. It locks when it is shut, and it opens when you push it, and that is all I wanted from a door. Did it not lock?"]
+    ["a", "It is a good door. I put it in myself in 1971, after the fire at the furniture store. Two men could not get out of there, and I used to say good morning to one of them. It locks when it is shut, and it opens when you push it, and that is all I wanted from a door."]
   ]}],
   "t_money": [{"gives": [], "lines": [
     ["q", "Did you know how she handles the cash?", "cruz"],
@@ -156,7 +156,7 @@
     ["q", "And now?", "cruz"],
     ["q", "So you're going back on it.", "price"],
     ["n", "He looks at the photograph on the wall. It's two men with a tape measure."],
-    ["a", "Now I am sixty-three. Do you know what a roof costs?"]
+    ["a", "Now I am sixty-two, and they have told me what the roof will cost."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Does she know?", "cruz"],
     ["q", "When's she find out?", "price"],
@@ -190,12 +190,12 @@
   "whitaker": [{"gives": [], "lines": [
     ["q", "Do you know Mr. Whitaker?", "cruz"],
     ["q", "Know Whitaker? The pawn man.", "price"],
-    ["a", "He asked me last week, across the street, in a loud voice, what I would take for the building. I had told no one that it was for sale. How does such a man find out?"]
+    ["a", "He asked me last week, across the street, in a loud voice, what I would take for the building. I had told no one that it was for sale. I went home and looked to see if I had left a paper somewhere."]
   ]}],
   "pruitt": [{"gives": [], "lines": [
     ["q", "Is Mrs. Pruitt a friend of yours?", "cruz"],
     ["q", "Lady across the road. She know you're selling?", "price"],
-    ["a", "Mrs. Pruitt? She would have telephoned."]
+    ["a", "If it was a thing Mrs. Pruitt could see from her window, she would have telephoned me about it."]
   ]}],
   "tolliver": [{"gives": [], "lines": [
     ["q", "Have you ever been to the Tamiami Lodge?", "cruz"],
@@ -240,7 +240,7 @@
   "i_insurance": [{"gives": [], "lines": [
     ["q", "Is this for the whole building?", "cruz"],
     ["q", "You raise the insurance lately?", "price"],
-    ["a", "No. It is the same each year. I insure all of my buildings, because I have seen what is left of a building that nobody insured. Do you not insure your house?"]
+    ["a", "No. It is the same each year. I insure all of my buildings, because I have seen what is left of a building that nobody insured."]
   ]}],
   "i_keys": [{"gives": ["s_marek_key"], "lines": [
     ["q", "Do you know where the spare front key is?", "cruz"],
@@ -255,7 +255,7 @@
   "i_gate": [{"gives": [], "lines": [
     ["q", "Did you know this was cut?", "cruz"],
     ["q", "Your gate's got no lock.", "price"],
-    ["a", "Mrs. Pell sent me a copy of her letter to the garbage company. It was a very strong letter, and I was glad that it was not to me. Was there a second one?"]
+    ["a", "Mrs. Pell sent me a copy of her letter to the garbage company. It was a very strong letter, and I was glad that it was not to me."]
   ]}],
   "i_tape": [{"gives": [], "lines": [
     ["q", "Did you notice this?", "cruz"],
@@ -290,7 +290,7 @@
   "i_banned": [{"gives": [], "lines": [
     ["q", "Did you know she'd banned him?", "cruz"],
     ["q", "She put his face on the glass.", "price"],
-    ["a", "Is that who that is?"]
+    ["a", "So that is who that is. I have been nodding to that photograph for a month."]
   ]}],
   "s_nora_out": [{"gives": [], "lines": [
     ["q", "Nora thinks it's only the games you want out.", "cruz"],
@@ -300,7 +300,7 @@
   "s_nora_knew": [{"gives": [], "lines": [
     ["q", "Very few people knew about that drawer.", "cruz"],
     ["q", "You know about the bottom drawer?", "price"],
-    ["a", "I believed there was a safe. Is there no safe?"]
+    ["a", "I believed there was a safe. For eleven years I have believed there was a safe."]
   ]}],
   "s_nora_pay": [{"gives": [], "lines": [
     ["q", "Did you know what Denny's paid?", "cruz"],
@@ -418,13 +418,13 @@
     ["a", "Please. I have the bill of fare. I took it for my sister."]
   ]}],
   "s_marek_sale": [{"gives": [], "lines": [
-    ["a", "It is all true. Why would I invent a thing I am ashamed of?"]
+    ["a", "It is all true. If I were inventing, I would have invented something that made me look better."]
   ]}],
   "s_marek_games": [{"gives": [], "lines": [
     ["a", "I gave him thirty days. The law says fifteen."]
   ]}],
   "s_marek_key": [{"gives": [], "lines": [
-    ["a", "The envelope is there. The date is on it. What more would you like from an envelope?"]
+    ["a", "The envelope is there, and the date is on it. That is as much as one can ask of an envelope."]
   ]}],
   "s_marek_called": [{"gives": [], "lines": [
     ["a", "I did not answer because I was not there. I would not have answered if I had been."]
@@ -483,7 +483,7 @@
   "strong": [{"gives": ["p_marek_frank"], "lines": [
     ["q", "Who's this with you in the picture?", "cruz"],
     ["q", "So. That you with the tape measure?", "price"],
-    ["a", "That is Frank Pell and me, in 1959. We are measuring a thing that we could not afford. He held one end and I held the other, and he called out the number, and it was wrong, he was reading it upside down. So the building is nine inches too long. You may go and measure it. Do I look so young?"],
+    ["a", "That is Frank Pell and me, in 1959. We are measuring a thing that we could not afford. He held one end and I held the other, and he called out the number, and it was wrong, he was reading it upside down. So the building is nine inches too long. You may go and measure it."],
     ["q", "You look happy.", "cruz"],
     ["q", "You had hair.", "price"]
   ]}],

@@ -29,7 +29,7 @@
   "t_robber": [{"gives": [], "lines": [
     ["q", "Do you ever see anyone back here, that early?", "cruz"],
     ["q", "You ever run into anybody back there?", "price"],
-    ["a", "The tall boy. He's up before me, and he comes out with the bags and he hands them up. Now, let's face it, nobody hands you the bags. They throw it at the truck, or they set it down so the bottom goes. You know anybody else who hands you the bags?"]
+    ["a", "The tall boy. He's up before me, and he comes out with the bags and he hands them up. Now, let's face it, nobody hands you the bags. They throw it at the truck, or they set it down so the bottom goes, and then they watch you pick it up."]
   ]}],
   "t_door": [{"gives": [], "lines": [
     ["q", "Do you use the back door?", "cruz"],
@@ -67,7 +67,7 @@
     ["a", "I drive a green truck. No. That's somebody backing up, in a hurry."],
     ["q", "How can you tell?", "cruz"],
     ["q", "Says who?", "price"],
-    ["a", "It starts deep and it goes shallow. He hit it, and he panicked, and he pulled off with his wheel cut. I've been looking at bad driving for thirty years, I ride behind it."],
+    ["a", "It starts deep and it goes shallow. He hit it, and he panicked, and he pulled off with his wheel cut. I've been looking at bad driving for twenty-six years, I ride behind it."],
     ["q", "When was it done?", "cruz"],
     ["q", "When?", "price"],
     ["a", "Wasn't there Wednesday morning. I'd have heard about it from my supervisor, and he'd have said it was me."]
@@ -75,7 +75,7 @@
   "i_shards": [{"gives": ["s_walt_lamp"], "lines": [
     ["q", "Did you see these on Wednesday?", "cruz"],
     ["q", "This plastic here Wednesday morning?", "price"],
-    ["a", "On my alley? With my tires? No."],
+    ["a", "No, sir. I'd have felt it. I know every bump on that alley, and I'd have got down and picked it up before it got in my tires."],
     ["q", "So it came after.", "cruz"],
     ["q", "So it's after that.", "price"],
     ["a", "It's after five on Wednesday, and it's before five on Thursday. That any good to you?"]
@@ -88,7 +88,7 @@
   "i_glove": [{"gives": [], "lines": [
     ["q", "Is this yours?", "cruz"],
     ["q", "Your glove?", "price"],
-    ["a", "That's Leon's. He's been looking for that since Labor Day, he accused me. Where's the other one?"],
+    ["a", "That's Leon's. He's been looking for that since Labor Day, and he stood in the barn and accused me in front of nine men."],
     ["q", "On the roof.", "cruz"],
     ["q", "Roof.", "price"],
     ["a", "Now, how'd he do that?"]
@@ -126,7 +126,7 @@
   "denny": [{"gives": [], "lines": [
     ["q", "Do you know Denny?", "cruz"],
     ["q", "The kid. You trust him?", "price"],
-    ["a", "He washed my mirrors. I didn't ask him. I was up the way at the church, and I came back and they were washed, both sides, and he was standing off by the door like it wasn't him. Thirty years, nobody ever washed my mirrors."]
+    ["a", "He washed my mirrors. I didn't ask him. I was up the way at the church, and I came back and they were washed, both sides, and he was standing off by the door like it wasn't him. Twenty-six years, nobody ever washed my mirrors."]
   ]}],
   "dutton": [{"gives": [], "lines": [
     ["q", "Have you ever seen Mr. Dutton's van?", "cruz"],
@@ -151,7 +151,7 @@
   "p_walt_truck": [{"gives": [], "lines": [
     ["q", "How long have you had that truck?", "cruz"],
     ["q", "That your own truck?", "price"],
-    ["a", "Nine years. Her name's Dorothy. My wife knows. She picked it."]
+    ["a", "Nine years. Her name's Dorothy, and my wife knows about it, because she's the one that picked it. That was her aunt's name. The aunt was loud, too."]
   ]}],
   "s_walt_scrape": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Would you say that in court?", "cruz"],
@@ -161,7 +161,7 @@
   "s_walt_lamp": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Do you sweep up after yourself?", "cruz"],
     ["q", "Could you have missed it?", "price"],
-    ["a", "I had a flat in October off a piece of glass that big. I look."]
+    ["a", "I had a flat in October off a piece of glass that big, and I sat out there two hours with a load on, and it was a warm day. Now I look."]
   ]}],
   "s_walt_chain": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Did anyone ask you to fix it?", "cruz"],

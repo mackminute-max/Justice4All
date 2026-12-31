@@ -147,7 +147,7 @@
   "t_look": [{"gives": [], "lines": [
     ["q", "Would it be all right if we came by your place and looked around?", "cruz"],
     ["q", "Mind if we look at your apartment?", "price"],
-    ["a", "It's a mess. I'm not just saying that. Could you let me clean up first? I don't mean clean up. I mean there's dishes."]
+    ["a", "No, yeah, you could. The thing is, it's a mess. Could I get up there first, just for a minute? I don't mean like that. I mean there's dishes, and there's half a carburetor in the sink."]
   ]}, {"gives": ["manny_room"], "verb": "pin", "lines": [
     ["q", "Where do you live, Manny?", "cruz"],
     ["q", "Where's home?", "price"],

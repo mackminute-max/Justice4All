@@ -360,7 +360,7 @@
   "i_note": [{"gives": [], "when": {"lacks": ["s_skip_met"]}, "lines": [
     ["q", "Did you write this?", "cruz"],
     ["q", "\"Out back after. S.\" Who's S?", "price"],
-    ["a", "Steve. Sally. How should I know?"]
+    ["a", "It's an S. It could be Steve, it could be Sally, it could be a guy who got tired after one letter. How should I know?"]
   ]}, {"gives": [], "when": {"has": ["s_skip_met"]}, "lines": [
     ["q", "How did this get to her?", "cruz"],
     ["q", "How'd you get this in there?", "price"],
@@ -450,7 +450,7 @@
     ["a", "I said I wanted my money."],
     ["q", "It frightened people.", "cruz"],
     ["q", "It sounded like a threat.", "price"],
-    ["a", "I was mad. It's four hundred dollars. You don't get mad? What do you do, write a letter?"]
+    ["a", "I was mad. It's four hundred dollars, and she's standing there wiping the counter like I'm a spill. You don't get mad? What do you do, write a letter?"]
   ]}],
   "s_dutton_skip": [{"gives": [], "lines": [
     ["q", "Mr. Dutton remembers it too.", "cruz"],
@@ -531,7 +531,7 @@
   "r_station": [{"gives": [], "lines": [
     ["q", "We talked to the station.", "cruz"],
     ["q", "Station keeps a log of who calls.", "price"],
-    ["a", "Every night. Is there a law? That's what it's there for, it's a request line. Wait. They write me down? What do they put?"]
+    ["a", "Every night. That's what it's there for, it's a request line, I'm making requests. Wait, they write me down? What do they put?"]
   ], "replies": [
     {"only": "cruz", "say": "Your name, and the time, and what you asked for.", "patience": 1, "lines": [
       ["a", "My name. Do they spell it right?"]

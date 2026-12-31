@@ -144,7 +144,7 @@
   "i_gate": [{"gives": [], "lines": [
     ["q", "Has the alley gate been open long?", "cruz"],
     ["q", "That gate always open?", "price"],
-    ["a", "Since July. I told them. Did anybody come? You came. In December."]
+    ["a", "That chain has been cut since July. I telephoned about it, and I wrote, and I was told somebody would be by. And here you are, in December."]
   ]}],
   "i_paint": [{"gives": [], "lines": [
     ["q", "Did you hear something hit the dumpster?", "cruz"],

@@ -69,17 +69,17 @@
   "skip": [{"gives": [], "lines": [
     ["q", "Did you know the man who played the music?", "cruz"],
     ["q", "Know Lanier?", "price"],
-    ["a", "He ordered purple wheels. I sent the red. Did he complain?"]
+    ["a", "He ordered purple wheels, and I sent him the red. Nobody races on purple."]
   ]}],
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Did you hear about the robbery?", "cruz"],
     ["q", "You hear what happened over there?", "price"],
-    ["a", "I heard it was a tall man, and I thought of Mr. Rusk. Then I heard there was a shoe print. What size is it?"]
+    ["a", "I heard it was a tall man, and I thought of Mr. Rusk. Then I heard there was a shoe print, and I thought, nobody has asked me the size."]
   ]}],
   "s_moss_size": [{"gives": [], "verb": "pin", "lines": [
     ["q", "How did you measure him?", "cruz"],
     ["q", "You measure that yourself?", "price"],
-    ["a", "With a steel rule. Twice, seated and standing. A foot spreads."]
+    ["a", "With a steel rule, twice, once seated and once standing. A foot spreads under weight, a quarter of an inch on most men and near a half on him."]
   ]}],
   "s_moss_print": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Would you put that in writing?", "cruz"],
@@ -106,7 +106,7 @@
   "strong": [{"gives": [], "lines": [
     ["q", "It sounds like careful work.", "cruz"],
     ["q", "You keep good records.", "price"],
-    ["a", "I have every order since 1961. The first one was four pair, to a church. Would you like to hear one?"]
+    ["a", "I have every order since 1961. The first one was four pair, to a church. They sent back one pair, and I wrote that down too."]
   ]}]
  }
 }

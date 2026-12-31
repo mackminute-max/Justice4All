@@ -42,7 +42,7 @@
   ]}, {"gives": ["s_fine_late"], "verb": "pin", "lines": [
     ["q", "You're sure it was after midnight?", "cruz"],
     ["q", "What time? Exactly.", "price"],
-    ["a", "Carson was over. I don't look at the clock, I look at who's on."]
+    ["a", "Carson was over. Who looks at a clock? I look at who's on, and he'd said good night, and I was sitting there being annoyed with him."]
   ]}],
   "t_couch": [{"gives": [], "lines": [
     ["q", "Did he say anything to you about a couch?", "cruz"],

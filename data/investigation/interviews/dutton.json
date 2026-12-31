@@ -44,7 +44,7 @@
   "lawyer": ["You know what? Call my attorney. I'm all talked out.", "You heard me the last time. Get the man on the phone."]
  },
  "openers": [{"gives": [], "when": {"visit": 2, "custody": false}, "lines": [
-   ["a", "Look who it is. You're here so much I ought to put you on the payroll. I'd have to have a payroll."],
+   ["a", "Look who it is. You're here so much I ought to put you on the payroll. I'd have to get one first."],
    ["q", "We won't keep you.", "cruz"],
    ["q", "Couple of things.", "price"],
    ["a", "Stay, stay. You want a stool, Miss?", "cruz"],
@@ -258,7 +258,7 @@
   "tina": [{"gives": [], "lines": [
     ["q", "Do you know the girl who runs the snack bar?", "cruz"],
     ["q", "Know the snack bar girl?", "price"],
-    ["a", "Tina? She waters the soda. I don't say anything. She's a good-looking girl, she's quick, she'll do all right. I told her, you want to go into sales, you call me."],
+    ["a", "Tina? She waters the soda, and I don't say anything, because I'd water it myself. She's a good-looking girl, she's quick, she'll do all right. I told her, you want to go into sales, you call me."],
     ["q", "She starts school in January.", "cruz"],
     ["q", "That your idea of a reference?", "price"],
     ["a", "What did I say?"]
@@ -298,12 +298,12 @@
   "pruitt": [{"gives": [], "lines": [
     ["q", "Have you met Mrs. Pruitt, across the road?", "cruz"],
     ["q", "You ever talk to the lady with the dry goods?", "price"],
-    ["a", "The dress lady. She told me my pants were too short."]
+    ["a", "The dress lady. First time I ever met her, she looks me up and down and tells me my pants are too short. Eleven years, I still think about it when I sit down."]
   ]}],
   "walt": [{"gives": [], "lines": [
     ["q", "Do you ever run into the garbage man?", "cruz"],
     ["q", "Know the man on the truck?", "price"],
-    ["a", "We wave. With all our fingers, most days."]
+    ["a", "The garbage fella? We wave. He thinks I'm parked in his way and I think he's driving in mine, and we wave about it."]
   ]}],
   "hendry": [{"gives": [], "lines": [
     ["q", "Do you remember the birthday party?", "cruz"],
@@ -420,12 +420,12 @@
   "i_chair": [{"gives": [], "lines": [
     ["q", "Do you know this chair?", "cruz"],
     ["q", "That chair. Ever sit in it?", "price"],
-    ["a", "I sit on the desk. She hates it."]
+    ["a", "I sit on the desk. She hates it, and I've got a bad back, and she says the desk has one too."]
   ]}],
   "i_tray": [{"gives": [], "lines": [
     ["q", "Did you ever see that tray full?", "cruz"],
     ["q", "Ever see her count the tray?", "price"],
-    ["a", "Not my department."]
+    ["a", "I never go in the register, that's Nora's. I'm quarters. You want to know about bills, you're talking to the wrong end of the business."]
   ]}],
   "i_mug": [{"gives": [], "lines": [
     ["q", "Do you remember this mug?", "cruz"],
@@ -440,7 +440,7 @@
   "i_calendar": [{"gives": [], "lines": [
     ["q", "Did you know Mr. Marek was coming on Friday?", "cruz"],
     ["q", "Marek's got an appointment Friday. Know about that?", "price"],
-    ["a", "Gus on a Friday? Somebody's getting bad news. Is it her?"],
+    ["a", "Gus on a Friday? A man like that comes to see you on a Friday so you've got the weekend to be mad at him. Is it her?"],
     ["q", "I don't know.", "cruz"],
     ["q", "Ask Gus.", "price"]
   ]}],
@@ -597,7 +597,7 @@
   "s_tina_latch": [{"gives": [], "lines": [
     ["q", "Somebody felt that door not catch, at half past ten.", "cruz"],
     ["q", "The girl says that door didn't latch. Half past ten.", "price"],
-    ["a", "It's an old door. It takes two tries. So do I."]
+    ["a", "It's an old door, and it's Florida, and the thing swells up on you. You've got to talk to it. It takes two tries, and then you give it the hip."]
   ]}],
   "s_tina_closet": [{"gives": [], "lines": [
     ["q", "Tina hardly told anybody about the closet.", "cruz"],
@@ -711,7 +711,7 @@
   "w_ash": [{"gives": [], "lines": [
     ["q", "What were you burning?", "cruz"],
     ["q", "Boots. You burned a pair of boots.", "price"],
-    ["a", "They hurt."]
+    ["a", "They hurt. Two years they hurt. You don't give a pair of boots like that to the church, you get even with them."]
   ]}],
   "w_receipt": [{"gives": ["s_dutton_deposit"], "lines": [
     ["q", "You paid the wedding hall in cash.", "cruz"],
@@ -792,7 +792,7 @@
   "s_dutton_cards": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Who else was playing?", "cruz"],
     ["q", "Who was at the table?", "price"],
-    ["a", "The regulars. You don't take attendance at a card game."]
+    ["a", "The regulars. You've got a fella who sells pools, you've got a fella who used to sell pools. Nobody's last name ever comes up. You don't take attendance at a card game."]
   ]}],
   "s_dutton_lodge": [{"gives": [], "verb": "pin", "lines": [
     ["q", "What did you have to drink?", "cruz"],
@@ -818,7 +818,7 @@
   "s_dutton_nospoke": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Did you send word through anybody?", "cruz"],
     ["q", "No message? Nothing?", "price"],
-    ["a", "I bought a card. It's in the van."]
+    ["a", "I bought a card. It's got a kitten on it, it says thinking of you, and I got as far as Dear Nora. It's in the van."]
   ]}],
   "s_dutton_denny": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Has he ever done anything to worry you?", "cruz"],
@@ -833,7 +833,7 @@
   "s_dutton_heels": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Who did the work?", "cruz"],
     ["q", "Who put those on?", "price"],
-    ["a", "Little shop by the courthouse. I don't know his name. I call him Chief."]
+    ["a", "Little shop by the courthouse. I don't know his name, I've been calling him Chief for ten years, and it's too late to ask him now."]
   ]}],
   "s_dutton_van": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Does anybody else drive it?", "cruz"],
@@ -868,7 +868,7 @@
   "s_dutton_drive": [{"gives": [], "verb": "pin", "lines": [
     ["q", "About what time would that be?", "cruz"],
     ["q", "What time?", "price"],
-    ["a", "I don't know. Late. I drive around. Don't you ever just drive around?"]
+    ["a", "I don't know, it was late. I drive around. I've been in that van twenty years, one van or another, I think better with the motor going. Don't you ever just drive around?"]
   ]}],
   "s_dutton_behind": [{"gives": [], "verb": "pin", "lines": [
     ["q", "When do they come for the machines?", "cruz"],

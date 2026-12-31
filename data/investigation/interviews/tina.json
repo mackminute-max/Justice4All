@@ -127,7 +127,7 @@
   ]}, {"gives": ["driver"], "when": {"has": ["s_tina_met"]}, "verb": "pin", "lines": [
     ["q", "Did you make the bus?", "cruz"],
     ["q", "You catch that bus or not?", "price"],
-    ["a", "I ran. He waited. The driver, I mean. He knows me."]
+    ["a", "I ran, and he waited. The driver, I mean. He knows me, he always goes, \"Take your time, it's only a bus.\""]
   ]}],
   "t_door": [{"gives": [], "lines": [
     ["q", "Do you usually leave by the back?", "cruz"],
@@ -137,7 +137,7 @@
     ["q", "Did it shut behind you, on Wednesday?", "cruz"],
     ["q", "Door lock behind you?", "price"],
     ["n", "She folds a napkin in half, and in half again."],
-    ["a", "I guess. It's a door. Why, didn't it?"]
+    ["a", "I guess? I mean, I pulled it, and you kind of have to pull it and then lean, and I had my bag. Why, didn't it?"]
   ]}, {"gives": ["s_tina_latch"], "when": {"has": ["s_tina_met"]}, "verb": "pin", "lines": [
     ["q", "What was the door like when you came out?", "cruz"],
     ["q", "When you came through that door. It latch?", "price"],
@@ -222,7 +222,7 @@
   "skip": [{"gives": [], "when": {"lacks": ["s_tina_met"]}, "lines": [
     ["q", "Were you friends with Skip?", "cruz"],
     ["q", "You and Lanier.", "price"],
-    ["a", "Skip? We worked together. He was a customer. I mean, he worked there, and he was also a customer, like at the counter. I haven't seen him in, what's today?"]
+    ["a", "Skip? We worked together, and he was a customer, I mean, he worked there and he was also a customer, like at the counter. I haven't seen him in, what's today?"]
   ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
     ["q", "Do you like him?", "cruz"],
     ["q", "He your boyfriend?", "price"],
@@ -306,10 +306,10 @@
   "i_cups": [{"gives": [], "when": {"lacks": ["s_tina_met"]}, "lines": [
     ["q", "Who were you sitting with?", "cruz"],
     ["q", "Pink one's yours. Whose is the other?", "price"],
-    ["a", "Me. I had two. I was thirsty."],
+    ["a", "Those are me. I had two, because the ice machine was being weird and it kept giving me, like, one cube, so I started over."],
     ["q", "And the cigarette?", "cruz"],
     ["q", "You smoke?", "price"],
-    ["a", "Somebody left that. People leave things. I don't know who."]
+    ["a", "Somebody must've left that. People leave everything out there, like, one time there was a cake. I don't know who."]
   ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
     ["q", "He came inside?", "cruz"],
     ["q", "So he was in here.", "price"],
@@ -335,7 +335,7 @@
     ["a", "I don't know whose. I don't smoke."],
     ["q", "You sit out here, though.", "cruz"],
     ["q", "But you've seen them.", "price"],
-    ["a", "Not Denny. Not Mrs. Pell, hers have lipstick. I didn't look."]
+    ["a", "Well, they're not Denny's, he doesn't. And they're not Mrs. Pell's, because hers always have lipstick, this one color, I don't think they even make it anymore. So I don't know."]
   ]}],
   "i_register": [{"gives": [], "lines": [
     ["q", "Is this your count?", "cruz"],
@@ -400,7 +400,7 @@
   "i_mug": [{"gives": [], "lines": [
     ["q", "It got broken.", "cruz"],
     ["q", "Boss's mug. Broken.", "price"],
-    ["a", "No! That's her mug. Okay. I know what I'm getting her for Christmas."]
+    ["a", "No! That's her mug, she's had it since, like, before me. Okay. So I know what I'm getting her for Christmas."]
   ]}],
   "s_nora_closing": [{"gives": [], "lines": [
     ["q", "Nora says you left at ten-thirty exactly.", "cruz"],
@@ -558,7 +558,7 @@
     ["a", "I lost track of the time."],
     ["q", "Doing what?", "cruz"],
     ["q", "With who?", "price"],
-    ["a", "Okay. With Skip. Out back. We had a beer. He left first, and I looked at my watch, and I ran."]
+    ["a", "Okay. It was with Skip, out back, and we had a beer, and he left first. And then I looked at my watch, and I ran, and that's the part I didn't tell you."]
   ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
     ["q", "The driver says he turned the heat up for you.", "cruz"],
     ["q", "Driver says you were running.", "price"],
