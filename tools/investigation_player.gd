@@ -10,7 +10,7 @@ const Investigation := preload("res://src/investigation/investigation.gd")
 const RngStream := preload("res://src/core/rng_stream.gd")
 
 ## What an experienced detective would look at first, from the plain names on the lists.
-const FIRST := ["i_tape", "i_shoe", "i_shards", "i_paint", "i_drawer", "i_fuse", "i_sleep", "i_cash", "i_skates", "i_bulb", "i_chair", "i_keys"]
+const FIRST := ["i_ticket", "i_tape", "i_shoe", "i_shards", "i_paint", "i_drawer", "i_fuse", "i_sleep", "i_cash", "i_skates", "i_bulb", "i_chair", "i_keys"]
 const ELSEWHERE := ["cabrera", "marcy", "driver"]
 
 var game: Investigation

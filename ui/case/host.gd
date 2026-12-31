@@ -28,7 +28,7 @@ const SceneScreen := preload("res://ui/case/scene_screen.gd")
 const TalkScreen := preload("res://ui/case/talk_screen.gd")
 
 const CASE := "starlite"
-const VERSIONS := ["", "b"]  # who did it changes with the telling, and so does some of what's there to find. "m" joins once it can be won.
+const VERSIONS := ["", "b", "m"]  # who did it changes with the telling, and so does some of what's there to find
 const NUMBERED := ["m", "", "b"]  # the number Test tools shows for each telling is its place here, counting from 1
 const TABS := {"People": ["person"], "Places": [], "Evidence": ["evidence"], "Statements": ["statement"], "Records": ["record"], "Subjects": ["topic", "personal"]}
 
