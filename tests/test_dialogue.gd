@@ -121,6 +121,10 @@ func test_dialogue_every_pairing_has_its_own_talk() -> void:
 						drives += 1 if at == "car" else 0
 			ok(seen.size() >= 9 and drives == 3, "%s have somebody to talk to: %d, %d in the car" % [two, seen.size(), drives])
 			ok(halls.has("+".join(two)), "%s wait at the courthouse" % [two])
+			for person: String in ["nora", "dutton", "skip"]:
+				for asker: String in two:
+					var partner: String = two[1 - two.find(asker)]
+					ok(Catalog.load_json("%s/%s.json" % [INTERVIEWS, person])["openers"].any(func(one: Dictionary) -> bool: return one["lines"].any(func(line: Array) -> bool: return line.size() > 3 and line[2] == asker and line[3] == partner)), "%s and %s have something to say to %s together" % [asker, partner, person])
 
 
 ## Wherever one detective has words of their own, all four do.
@@ -151,7 +155,7 @@ func _all_four(where: String, all: Variant) -> void:
 		elif all["by"] is Dictionary:
 			equal(all["by"].keys(), DETECTIVES, "%s can be asked in by anybody" % where)
 		if all.get("lines") is Array:
-			_everybody(where, all["lines"], func(line: Variant) -> String: return line[2] if line is Array and line.size() > 2 and line[0] != "p" else "")
+			_everybody(where, all["lines"], func(line: Variant) -> String: return line[2] if line is Array and line.size() == 3 and line[0] != "p" else "")
 		if all.get("replies") is Array:
 			_everybody(where, all["replies"], func(reply: Variant) -> String: return reply.get("only", ""))
 		for key: String in all:

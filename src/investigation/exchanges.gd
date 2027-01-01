@@ -5,7 +5,7 @@ extends RefCounted
 ## An exchange can end with the person waiting for an answer. Then it has "replies", and the player picks what the detective says back:
 ## {only, when, say, lines, gives, patience, law, tells, record, replies}. "tells" is a card the reply gives away. "record" is promise or lie, and stays on file.
 ## only is a detective (the line belongs to that detective's version) or both (it needs the partner in the room).
-## A partner's line can name who is asking and who the partner is: ["p", words, asker, partner].
+## A line can also name the partner it needs in the room, for what two people do together: ["p", words, asker, partner].
 
 const DETECTIVES := ["cruz", "price", "vega", "bell"]
 
@@ -73,7 +73,7 @@ static func spoken(exchange: Dictionary, by: String, partner: String, person: St
 	var out := [] if said == "" else [[by, said]]
 	for line: Array in exchange["lines"]:
 		var only: String = line[2] if line.size() > 2 else ""
-		if only == "both" and partner == "" or only in DETECTIVES and only != by or line[0] == "p" and (partner == "" or line.size() > 3 and line[3] != partner):
+		if only == "both" and partner == "" or only in DETECTIVES and only != by or line[0] == "p" and partner == "" or line.size() > 3 and line[3] != partner:
 			continue
 		out.append([{"q": by, "p": partner, "a": person, "n": ""}[line[0]], line[1]])
 	return out

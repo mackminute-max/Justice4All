@@ -516,10 +516,10 @@ func line(by: String, verb: String, id: String, statement := "", to := "") -> St
 			return _shared(by, "against", fill)
 		"bluff":
 			if data["items"].get(id, {}).has("bluff"):
-				return data["items"][id]["bluff"]
+				return data["items"][id].get("bluff_" + by, data["items"][id]["bluff"])
 			return _shared(by, "prints" if is_item(id) else "seen", fill)
 		"intimidate":
-			return info["threat"] if info.has("threat") else _way(detective(by)["threat"], by + ":threat")
+			return info.get("threat_" + by, info["threat"]) if info.has("threat") else _way(detective(by)["threat"], by + ":threat")
 	return _way(detective(by)["small"], by + ":small")
 
 
