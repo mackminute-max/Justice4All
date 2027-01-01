@@ -1,7 +1,7 @@
 """Packs a Godot web export into one HTML file that opens with a double-click.
 
 godot --headless --path . --export-release Web export/web/index.html
-python3 tools/pack_html.py export/web export/dade-84.html
+python3 tools/pack_html.py export/web export/Dade84_0.01.01.html
 """
 
 import base64

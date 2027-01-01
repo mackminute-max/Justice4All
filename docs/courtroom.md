@@ -56,7 +56,10 @@ The second checks mouse, touch and keyboard. The third presses random buttons fo
 - An objection is the question, the objection and the ruling, each in its own box. Only a witness gets a balloon. Only the judge excuses a witness.
 - `tests/test_prosecution.gd` checks that everything a witness can tell has all of these.
 
-- Each prosecutor asks in their own way. `grant` beside a question holds Paul Grant's version of it, and `lines` under a prosecutor in `rules.json` holds the shorter shared lines. Whatever isn't written for somebody falls back to the usual wording, which is Ana Robles's.
+- Each prosecutor asks in their own way. `grant`, `cole` or `blake` beside a question holds that person's version of it, and `lines` under a prosecutor in `rules.json` holds the shorter shared lines. The usual wording is Ana Robles's. Cole and Blake have their own version of every question and every closing line, and `tests/test_prosecutors.gd` fails if a new one is missing either. Paul Grant still shares Robles's closing lines.
+- A question has to fit the answer that's already written, whoever asks it. An answer that starts with "No" needs a question that can be answered with no.
+- Witnesses answer "sir" or "ma'am" by who is asking (`called` in `rules.json`, `_to` in `trial.gd`).
+- `talk.small` is each prosecutor's easy first question for each witness.
 - `voices` is what each witness says when a question goes nowhere. They run through their own lines before the shared ones in `rules.json`.
 - If the lab has finished a comparison that settled something, Dr. Voss is asked about it when she is pinned down on either half.
 
@@ -74,7 +77,7 @@ The second checks mouse, touch and keyboard. The third presses random buttons fo
 - `hall.detectives` in a case is what the two detectives say on the bench outside, by pairing.
 - `police.promise` in `rules.json`: a promise a detective made in an interview (`court["said"]`) is read back in cross, once the jury has heard from that person. It has no mark, so it isn't held against the case.
 - `fed` in a case: statement -> the things that give it away. If the detective had already told or shown one of them before the statement was made (`first_words[...]["shown"]`), the defense asks who brought it up first, and the statement counts as questioned (`shaken`).
-- `hall` in a case: what the two prosecutors and the defense lawyer say outside the courtroom before the openings, by whoever leads for the State. Nothing said there is about who did it.
+- `data/prosecution/scenes.json` has the prosecutors' scenes between stages: `office` and `hall` by who leads, and `night`, `lunch`, `wait`, `won`, `lost`, `hung` and `plea` by pair. All four people and all six detective pairings are covered. Nothing said there is about who did it. `between` and `meeting` in `ui/court/pages.gd` lay them out, and `_scene` in `ui/court/host.gd` decides when.
 
 ## Pictures in court
 

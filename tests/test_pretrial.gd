@@ -140,9 +140,9 @@ func test_pretrial_promises_say_only_what_is_in_the_story() -> void:
 			for other: String in trial.plan:
 				trial.plan[other] = []
 			var plain: String = trial.pre.promise_line(part)
-			ok(plain != trial.court["parts"][part][trial.defendant] and not plain.contains("{"), "%s is plain with nothing in it" % part)
+			ok(plain != trial.court["parts"][part]["cole"][trial.defendant] and not plain.contains("{"), "%s is plain with nothing in it" % part)
 			trial.plan["crime"] = [{"card": trial.pre.words["promise_needs"][part][trial.defendant][0], "witness": ""}]
-			equal(trial.pre.promise_line(part), trial.court["parts"][part][trial.defendant], "and says more when it can")
+			equal(trial.pre.promise_line(part), trial.court["parts"][part]["cole"][trial.defendant], "and says more when it can")
 
 
 func test_pretrial_half_days_run_out() -> void:

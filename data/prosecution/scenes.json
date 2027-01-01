@@ -1,0 +1,1736 @@
+{
+ "office": {
+  "reyes": {
+   "cruz+price": [
+    [
+     "reyes",
+     "Good morning, Elena. Martin. I've read it once, and I've put a yellow tab on everything I'd like to talk about."
+    ],
+    [
+     "cruz",
+     "There are a lot of yellow tabs, Ana."
+    ],
+    [
+     "reyes",
+     "There were more on Friday. I took some of them off."
+    ],
+    [
+     "price",
+     "One here says \"lunch.\""
+    ],
+    [
+     "reyes",
+     "That one's for you. You don't testify well when you've skipped it. It was in the transcript from March."
+    ],
+    [
+     "price",
+     "Huh."
+    ]
+   ],
+   "cruz+vega": [
+    [
+     "vega",
+     "So that's all of it. I typed the last part myself, so if it says \"statemint,\" that's me, that isn't the witness."
+    ],
+    [
+     "reyes",
+     "I found it. I found four."
+    ],
+    [
+     "cruz",
+     "I told him to let me look at it."
+    ],
+    [
+     "vega",
+     "She did tell me. I was proud of it, I wanted to surprise everybody."
+    ],
+    [
+     "reyes",
+     "It's a complete file, Detective. I can fix the spelling. I can't fix the ones where nobody wrote anything down."
+    ]
+   ],
+   "cruz+bell": [
+    [
+     "reyes",
+     "I don't have many questions for the two of you. It makes me nervous."
+    ],
+    [
+     "bell",
+     "Page six has a date that I corrected. I put my initials next to it."
+    ],
+    [
+     "reyes",
+     "I saw that. I wanted to frame it."
+    ],
+    [
+     "cruz",
+     "She did the same thing to my grocery list."
+    ],
+    [
+     "bell",
+     "You had written \"eggs\" twice."
+    ]
+   ],
+   "price+vega": [
+    [
+     "reyes",
+     "Which one of you keeps the notes?"
+    ],
+    [
+     "vega",
+     "We both do. I write down what everybody said, and he writes down what it was about."
+    ],
+    [
+     "price",
+     "His run long."
+    ],
+    [
+     "vega",
+     "They're full. There's a whole family in there, you could make a show out of it."
+    ],
+    [
+     "reyes",
+     "I read them both. I'm going to ask you to bring them both to court, and I'm going to ask you, Detective Vega, to read from his."
+    ]
+   ],
+   "price+bell": [
+    [
+     "reyes",
+     "Thank you for coming up. Would either of you like some water?"
+    ],
+    [
+     "price",
+     "No."
+    ],
+    [
+     "bell",
+     "No, thank you."
+    ],
+    [
+     "reyes",
+     "Is there anything in here that worries you?"
+    ],
+    [
+     "bell",
+     "Nothing that isn't in here already."
+    ],
+    [
+     "reyes",
+     "I think this may be the shortest meeting I've ever had in this office."
+    ]
+   ],
+   "vega+bell": [
+    [
+     "vega",
+     "We had a system. I talked, and she wrote down what they said while I was talking."
+    ],
+    [
+     "bell",
+     "He's good at it. People correct him."
+    ],
+    [
+     "reyes",
+     "I noticed that. There's a page where a witness corrects you about your own cousin."
+    ],
+    [
+     "vega",
+     "She was right, too. I called him up. It was Hialeah, it wasn't Homestead."
+    ],
+    [
+     "reyes",
+     "I'll want you both on the witness list. Please decide which of you is going first, and please don't flip a coin for it."
+    ]
+   ]
+  },
+  "grant": {
+   "cruz+price": [
+    [
+     "grant",
+     "There they are! Sit down, folks. What's wrong with it? Everybody always tells me what's right with it."
+    ],
+    [
+     "price",
+     "It's in there. Last page."
+    ],
+    [
+     "cruz",
+     "We wrote down everything we didn't like. Martin did the typing."
+    ],
+    [
+     "grant",
+     "One page. I had a detective once who gave me eleven of those, and we still won it. I ever tell you about that?"
+    ],
+    [
+     "price",
+     "Yes."
+    ],
+    [
+     "grant",
+     "Well, it was a hell of a case."
+    ]
+   ],
+   "cruz+vega": [
+    [
+     "grant",
+     "You play any ball, Vega? You've got the shoulders."
+    ],
+    [
+     "vega",
+     "I played second base for a bread company. We had nice shirts."
+    ],
+    [
+     "grant",
+     "Second base. All right. So you know how to stand there and look like nothing gets by you."
+    ],
+    [
+     "cruz",
+     "He can do that part."
+    ],
+    [
+     "grant",
+     "That's all a witness has to do. The rest of it's just telling the truth, and you two don't look like you'd mind that."
+    ]
+   ],
+   "cruz+bell": [
+    [
+     "grant",
+     "I like a thin file. This isn't a thin file. Who did this?"
+    ],
+    [
+     "bell",
+     "I did the index."
+    ],
+    [
+     "grant",
+     "It has an index?"
+    ],
+    [
+     "cruz",
+     "It has an index for the index, Paul. Turn it over."
+    ],
+    [
+     "grant",
+     "You ever want to come and work for a living, Detective Bell, there's a desk right outside that door. Window and everything."
+    ],
+    [
+     "bell",
+     "Thank you. I've seen the window."
+    ]
+   ],
+   "price+vega": [
+    [
+     "grant",
+     "Martin Price. I thought they'd retired you."
+    ],
+    [
+     "price",
+     "They tried."
+    ],
+    [
+     "vega",
+     "He hid. I covered for him, I said he was in the bathroom for a year."
+    ],
+    [
+     "grant",
+     "In 1971 the defense asked this man forty questions, and he gave them forty words. I counted. I used to tell it at parties."
+    ],
+    [
+     "price",
+     "Forty-one."
+    ]
+   ],
+   "price+bell": [
+    [
+     "grant",
+     "You two drive over together? What in hell do you talk about?"
+    ],
+    [
+     "price",
+     "Traffic."
+    ],
+    [
+     "bell",
+     "Not every day."
+    ],
+    [
+     "grant",
+     "Well, I'll do the talking. I'll ask you short ones, and you tell it to the jury and not to me. They like a detective who looks at them."
+    ],
+    [
+     "bell",
+     "Which one should I look at?"
+    ],
+    [
+     "grant",
+     "The one who looks like he'd rather be fishing. There's one every time."
+    ]
+   ],
+   "vega+bell": [
+    [
+     "vega",
+     "I want to say something up front. I get going, sometimes. On the stand."
+    ],
+    [
+     "grant",
+     "I read the Pacheco transcript, son. You got as far as your grandmother's stove."
+    ],
+    [
+     "vega",
+     "The stove had to do with it!"
+    ],
+    [
+     "bell",
+     "It did. It took two pages."
+    ],
+    [
+     "grant",
+     "Here's what we'll do. I'll be walking, and if I stop walking, you stop talking. You watch my feet."
+    ]
+   ]
+  },
+  "cole": {
+   "cruz+price": [
+    [
+     "cole",
+     "You're both still in your coats. Was it that cold in the car?"
+    ],
+    [
+     "cruz",
+     "The heater works on his side."
+    ],
+    [
+     "price",
+     "It's her turn next week."
+    ],
+    [
+     "cole",
+     "It's a very clean file. I'd like to borrow you for an hour, though. I want to know what the rooms smelled like, and who wouldn't look at you."
+    ],
+    [
+     "cruz",
+     "An hour might not be long enough."
+    ],
+    [
+     "cole",
+     "I was hoping you'd say that. I've sent out for sandwiches."
+    ]
+   ],
+   "cruz+vega": [
+    [
+     "cole",
+     "Luis, what did you do to your hand?"
+    ],
+    [
+     "vega",
+     "This? It's nothing, I was helping my sister with a window. How'd you see that? I had it under the folder."
+    ],
+    [
+     "cole",
+     "You had it under the folder. That's how I saw it."
+    ],
+    [
+     "cruz",
+     "You can't hide anything from her. I quit trying."
+    ],
+    [
+     "cole",
+     "I'll ask about the lab reports first, Elena, and then the people. Would you start with whoever you worried about, when you got home?"
+    ]
+   ],
+   "cruz+bell": [
+    [
+     "cole",
+     "Do you two ever finish a sentence when I'm not here?"
+    ],
+    [
+     "cruz",
+     "We do when there's a..."
+    ],
+    [
+     "bell",
+     "When it's important."
+    ],
+    [
+     "cole",
+     "I had an aunt and uncle like that. They ran a beauty parlor for forty years, and nobody ever knew what they charged."
+    ],
+    [
+     "cruz",
+     "What did they charge?"
+    ],
+    [
+     "cole",
+     "It depended on who was asking. May I keep the photographs overnight? I like to look at them in the kitchen, where the light's bad."
+    ]
+   ],
+   "price+vega": [
+    [
+     "cole",
+     "I understand one of you took a very good photograph of a floor."
+    ],
+    [
+     "vega",
+     "That was him. He got down on the floor and everything. It took two of us to get him up."
+    ],
+    [
+     "price",
+     "One."
+    ],
+    [
+     "vega",
+     "It was me and the evidence tech, and he gave us advice the whole way."
+    ],
+    [
+     "cole",
+     "It's a lovely picture, Detective Price. I want them to see it big, on the easel. What were you lying on?"
+    ],
+    [
+     "price",
+     "My good coat."
+    ]
+   ],
+   "price+bell": [
+    [
+     "cole",
+     "I've got you down as my two best listeners, and it's very hard to get a meeting started with you."
+    ],
+    [
+     "bell",
+     "We were waiting for you."
+    ],
+    [
+     "price",
+     "Take your time."
+    ],
+    [
+     "cole",
+     "All right. Somebody in this file is ashamed of something, and it may not be a thing that we care about. Did you see that, too?"
+    ],
+    [
+     "price",
+     "I saw it."
+    ],
+    [
+     "bell",
+     "I marked the places where they stopped talking. There's a small pencil line."
+    ]
+   ],
+   "vega+bell": [
+    [
+     "vega",
+     "She says you draw the jury. Is that true? You draw everybody?"
+    ],
+    [
+     "cole",
+     "Who says?"
+    ],
+    [
+     "bell",
+     "I said it. I used to sit in front of you."
+    ],
+    [
+     "cole",
+     "You did. You had a green sweater on the back of your chair. I've got one of you somewhere, from my first trial."
+    ],
+    [
+     "vega",
+     "I want to see that. What do I have to do to see that?"
+    ],
+    [
+     "cole",
+     "You can tell me about the witnesses. Start with how they sat."
+    ]
+   ]
+  },
+  "blake": {
+   "cruz+price": [
+    [
+     "blake",
+     "Come on in. You can move those. Or, no, leave those, that's the good pile. Sit over there."
+    ],
+    [
+     "cruz",
+     "Is that all from this week, Theo?"
+    ],
+    [
+     "blake",
+     "That's Tuesday. I've got a pad here for the two of you, and it's blank. I thought I'd start by asking what I don't know."
+    ],
+    [
+     "price",
+     "How long you got?"
+    ],
+    [
+     "blake",
+     "I've got a thermos."
+    ],
+    [
+     "cruz",
+     "Martin, take off your coat."
+    ]
+   ],
+   "cruz+vega": [
+    [
+     "vega",
+     "So, I heard you used to be on the other side."
+    ],
+    [
+     "blake",
+     "Two years. I might have crossed you once. Did you have a mustache?"
+    ],
+    [
+     "vega",
+     "No! Well. For about a month. That was you?"
+    ],
+    [
+     "cruz",
+     "I remember that mustache. Everybody remembers it."
+    ],
+    [
+     "blake",
+     "You were good. You told them you didn't know, twice, and I couldn't do a thing with you. I'd like you to do just that again, if it's so."
+    ]
+   ],
+   "cruz+bell": [
+    [
+     "blake",
+     "Can I say the part that bothers me? Then you can tell me I'm wrong."
+    ],
+    [
+     "bell",
+     "Please."
+    ],
+    [
+     "blake",
+     "I can't find anything wrong with the paperwork. I've been through it three times. I always find something, and it makes me feel better."
+    ],
+    [
+     "cruz",
+     "Page nine. The time's in the wrong box."
+    ],
+    [
+     "blake",
+     "Is it? Oh, thank God."
+    ]
+   ],
+   "price+vega": [
+    [
+     "blake",
+     "I don't want to get off on the wrong foot, but there's some jelly on the evidence list."
+    ],
+    [
+     "vega",
+     "That's guava."
+    ],
+    [
+     "price",
+     "His."
+    ],
+    [
+     "vega",
+     "It's from my grandmother. She sent a dozen over to the squad, for everybody, and he ate four. So it could be his."
+    ],
+    [
+     "blake",
+     "I'll tell Mr. Salas it's guava. I have to tell him everything, and I think he'd like to know."
+    ]
+   ],
+   "price+bell": [
+    [
+     "blake",
+     "I got here ahead of you, I thought I'd straighten up. And then, well, you can see."
+    ],
+    [
+     "bell",
+     "There's a chair under that."
+    ],
+    [
+     "price",
+     "I'll stand."
+    ],
+    [
+     "blake",
+     "I read everything you gave me, and there's a lot of white space in it. I like that. Most people would've filled it in with something."
+    ],
+    [
+     "bell",
+     "We didn't know, so we left it."
+    ],
+    [
+     "blake",
+     "That's what I'm going to tell them about you. I'm going to say it just like that."
+    ]
+   ],
+   "vega+bell": [
+    [
+     "blake",
+     "How do you two do it? One of you talks the whole time, and the other one doesn't."
+    ],
+    [
+     "vega",
+     "I ask her that. I go, Jo, say something, and she goes, \"You had your blinker on.\" For nine miles!"
+    ],
+    [
+     "bell",
+     "It was eleven."
+    ],
+    [
+     "blake",
+     "I'd be you, Detective Vega. I'd like to be you, Detective Bell. I've been working on it."
+    ],
+    [
+     "bell",
+     "You could start by putting the pencil down."
+    ]
+   ]
+  }
+ },
+ "hall": {
+  "reyes+grant": [
+   [
+    "reyes",
+    "{victim} called me again last night. You haven't called her once."
+   ],
+   [
+    "grant",
+    "And tell her what? The boss is on the ballot this fall, Ana. Lose this one, and it's us he'll want to see."
+   ],
+   [
+    "salas",
+    "You two need a minute? I still don't have the lab report on Ortiz. You said Friday."
+   ],
+   [
+    "reyes",
+    "It's on your desk, Victor. It's been there since Friday."
+   ]
+  ],
+  "grant+reyes": [
+   [
+    "grant",
+    "One bad witness, and they'll quit listening to the good ones. I'd have cut the list."
+   ],
+   [
+    "reyes",
+    "I sat with them, Paul. All of them. Where were you?"
+   ],
+   [
+    "salas",
+    "Am I in the way? They want us in there. How's your mother, Ana?"
+   ],
+   [
+    "reyes",
+    "Home. Thank you for asking."
+   ]
+  ],
+  "reyes+cole": [
+   [
+    "reyes",
+    "Did you eat anything this morning?"
+   ],
+   [
+    "cole",
+    "I had toast. You had half a cup of coffee, and you've been carrying the other half since the parking lot."
+   ],
+   [
+    "salas",
+    "Good morning. I see that somebody gave them the good chairs this time. Mine has a short leg."
+   ],
+   [
+    "reyes",
+    "I told the clerk about that chair in October, Victor."
+   ],
+   [
+    "salas",
+    "Then I thank you for October. Shall we go in?"
+   ]
+  ],
+  "cole+reyes": [
+   [
+    "cole",
+    "The bailiff has had his shoes shined. He did it himself, last night. You can see where he missed."
+   ],
+   [
+    "reyes",
+    "I have the witness order, two copies, and the exhibits are numbered. What else do we need?"
+   ],
+   [
+    "cole",
+    "You might breathe out, Ana."
+   ],
+   [
+    "salas",
+    "She's right. I've been waiting for it since nine o'clock, and I work for the other side."
+   ]
+  ],
+  "reyes+blake": [
+   [
+    "reyes",
+    "How many of those are you taking in with you?"
+   ],
+   [
+    "blake",
+    "Just the four. Well, and this one, but this one's mostly a drawing."
+   ],
+   [
+    "reyes",
+    "Your tie is over your shoulder."
+   ],
+   [
+    "salas",
+    "Good morning. Theo, Harriet says hello. She said to tell you that it isn't too late."
+   ],
+   [
+    "blake",
+    "Tell her I got the card. I've got it on the icebox."
+   ]
+  ],
+  "blake+reyes": [
+   [
+    "blake",
+    "I had it all worked out, and then I got in the shower and I thought of a better way to start. Is that, would you be upset?"
+   ],
+   [
+    "reyes",
+    "Is it in the file?"
+   ],
+   [
+    "blake",
+    "It's all in the file. It's just in a different order."
+   ],
+   [
+    "reyes",
+    "Then I'd like to hear it, and I'd like to hear it in the next four minutes."
+   ],
+   [
+    "salas",
+    "Please. I'll hold the door, and I won't listen."
+   ]
+  ],
+  "grant+cole": [
+   [
+    "grant",
+    "I feel good. You feel good? I feel like I could go sixty minutes today."
+   ],
+   [
+    "cole",
+    "You told me twelve, Paul."
+   ],
+   [
+    "grant",
+    "Twelve. That's what I said. Twelve good ones."
+   ],
+   [
+    "salas",
+    "I have a client who sells watches, if it would be any help to the State."
+   ],
+   [
+    "cole",
+    "He's got a watch. I'm going to sit where he can see me look at mine."
+   ]
+  ],
+  "cole+grant": [
+   [
+    "cole",
+    "If you lean over and whisper to me in there, they'll all stop and watch you do it."
+   ],
+   [
+    "grant",
+    "I don't whisper."
+   ],
+   [
+    "cole",
+    "No. That's what I mean."
+   ],
+   [
+    "salas",
+    "He's been very quiet since I've been standing here. Is he well?"
+   ],
+   [
+    "grant",
+    "I'm the second chair, Victor. I'm resting my voice. You ought to try it."
+   ]
+  ],
+  "grant+blake": [
+   [
+    "grant",
+    "You did the reading, didn't you? All of it?"
+   ],
+   [
+    "blake",
+    "I did it twice. I marked the places where you'll want to get mad, and then I marked the ones where you shouldn't."
+   ],
+   [
+    "grant",
+    "What's the blue?"
+   ],
+   [
+    "blake",
+    "That's where you shouldn't."
+   ],
+   [
+    "salas",
+    "I hope you'll leave that on the table when you go to lunch. There seems to be a good deal of blue."
+   ]
+  ],
+  "blake+grant": [
+   [
+    "blake",
+    "I don't know what to do with my hands today. Do you ever get that?"
+   ],
+   [
+    "grant",
+    "Put one on the rail and leave it there. Don't pat it. I saw a fellow pat a rail once, and they acquitted."
+   ],
+   [
+    "blake",
+    "Because of the rail?"
+   ],
+   [
+    "grant",
+    "It didn't help him any."
+   ],
+   [
+    "salas",
+    "I remember that man. He's selling boats now. He's very happy."
+   ]
+  ],
+  "cole+blake": [
+   [
+    "cole",
+    "Hold still. There's ink on your chin."
+   ],
+   [
+    "blake",
+    "Is it bad? I've got to talk to these people all day."
+   ],
+   [
+    "cole",
+    "It looks like a beard that gave up. There, now it's only a smudge."
+   ],
+   [
+    "salas",
+    "I liked it. I'd have asked the judge for a little time, so that everybody could get used to it."
+   ],
+   [
+    "blake",
+    "Good morning, Mr. Salas. I left the new witness list on your chair, the one with the short leg."
+   ]
+  ],
+  "blake+cole": [
+   [
+    "blake",
+    "Who've you got, so far? Can I see?"
+   ],
+   [
+    "cole",
+    "That's number one. I can't get the eyebrows. And this is you."
+   ],
+   [
+    "blake",
+    "I've got three hands."
+   ],
+   [
+    "cole",
+    "You've been busy."
+   ],
+   [
+    "salas",
+    "May I? Ah. That's very like you, Theo. Would you do one of my client, Miss Cole? Something with a little sympathy in it."
+   ]
+  ]
+ },
+ "night": {
+  "reyes+grant": [
+   [
+    "reyes",
+    "It's ten o'clock, Paul. You said you'd look at the jury list after dinner."
+   ],
+   [
+    "grant",
+    "I looked. I like all of them. Go home."
+   ],
+   [
+    "reyes",
+    "You haven't opened it. The staple is still in the corner."
+   ],
+   [
+    "grant",
+    "I'll open it in the morning, and I'll know it better than you do, and it'll make you mad. It makes you mad every time."
+   ],
+   [
+    "reyes",
+    "It does. I made you a page. It's one side only, and it's in capital letters."
+   ],
+   [
+    "grant",
+    "I'll read that one."
+   ]
+  ],
+  "reyes+cole": [
+   [
+    "cole",
+    "It's a quarter to nine. We've done that list four times, and it's been right every time."
+   ],
+   [
+    "reyes",
+    "Once more. You read them out, and I'll check them off."
+   ],
+   [
+    "cole",
+    "I'll read them out if you'll take your shoes off. You've been standing on one foot since seven."
+   ],
+   [
+    "reyes",
+    "I'm expecting my mother to telephone. She calls to say good night, and then she asks me if I won."
+   ],
+   [
+    "cole",
+    "What do you tell her?"
+   ],
+   [
+    "reyes",
+    "That we haven't started."
+   ]
+  ],
+  "reyes+blake": [
+   [
+    "blake",
+    "Can I ask you something, and you won't write it down?"
+   ],
+   [
+    "reyes",
+    "You're the one who writes things down."
+   ],
+   [
+    "blake",
+    "What if we're wrong? I don't mean that we are. I only, I like to say it out loud once, the night before. Harriet used to make me."
+   ],
+   [
+    "reyes",
+    "I read it again when I got home last night, from the beginning, to see if I'd sign it again."
+   ],
+   [
+    "blake",
+    "And?"
+   ],
+   [
+    "reyes",
+    "I'm here. Hand me the exhibit list, and then I want you to go and sleep."
+   ]
+  ],
+  "grant+cole": [
+   [
+    "grant",
+    "I've got a story for the closing. There's this fullback..."
+   ],
+   [
+    "cole",
+    "Is it the one with the mud?"
+   ],
+   [
+    "grant",
+    "You've heard it?"
+   ],
+   [
+    "cole",
+    "I've heard you win with it, and I've heard you lose with it. The jury looked about the same both times."
+   ],
+   [
+    "grant",
+    "So which story do you want?"
+   ],
+   [
+    "cole",
+    "I'd like you to try telling them what happened. You're very good at it. You only ever do it by accident."
+   ]
+  ],
+  "grant+blake": [
+   [
+    "grant",
+    "You eat? There's half a Cuban in that bag. It's a little bit flat, I sat on it."
+   ],
+   [
+    "blake",
+    "I'm all right. I'm trying to get the first sentence. I've got eleven of them."
+   ],
+   [
+    "grant",
+    "Read me the shortest."
+   ],
+   [
+    "blake",
+    "\"Good morning.\""
+   ],
+   [
+    "grant",
+    "That's your sentence! Leave it alone. Say that, and then look at them until they say it back."
+   ],
+   [
+    "blake",
+    "And what if they don't say it back?"
+   ]
+  ],
+  "cole+blake": [
+   [
+    "blake",
+    "I thought you'd gone home. Your light was off."
+   ],
+   [
+    "cole",
+    "I think better with it off. You can hear the bus from here, and the man with the floor machine. What are you doing?"
+   ],
+   [
+    "blake",
+    "I'm practicing. I was talking to the coat rack."
+   ],
+   [
+    "cole",
+    "How's it taking it?"
+   ],
+   [
+    "blake",
+    "It's hard to read. I think I've got one of the hats."
+   ],
+   [
+    "cole",
+    "Come and sit down, Theo. Tell it to me, and I'll be all six of them."
+   ]
+  ]
+ },
+ "lunch": {
+  "reyes+grant": [
+   [
+    "grant",
+    "I got you the turkey. They didn't have the turkey, so it's ham."
+   ],
+   [
+    "reyes",
+    "Thank you. You've got mustard on the exhibit list."
+   ],
+   [
+    "grant",
+    "That's the copy."
+   ],
+   [
+    "reyes",
+    "That's the one that I gave you to keep clean. What did you make of number five?"
+   ],
+   [
+    "grant",
+    "Looked hungry to me. They all looked hungry. You want the pickle?"
+   ]
+  ],
+  "reyes+cole": [
+   [
+    "cole",
+    "You're not eating. You're arranging it."
+   ],
+   [
+    "reyes",
+    "I was thinking about the next witness. I'd like to go over the order again."
+   ],
+   [
+    "cole",
+    "There's a man on those steps giving his whole sandwich to one pigeon. He hasn't looked at any of the other ones."
+   ],
+   [
+    "reyes",
+    "Is he on our jury?"
+   ],
+   [
+    "cole",
+    "No, he's just somebody. Eat your half, Ana, and then I'll go over anything you like."
+   ]
+  ],
+  "reyes+blake": [
+   [
+    "blake",
+    "I've got nineteen pages from this morning. Do you want them, or do you want me to just tell you?"
+   ],
+   [
+    "reyes",
+    "Is there an answer in there that I ought to go back to?"
+   ],
+   [
+    "blake",
+    "There's one where he looked at his shoes. I drew the shoes."
+   ],
+   [
+    "reyes",
+    "I can't put that in the record, Theo."
+   ],
+   [
+    "blake",
+    "No. But I thought that you'd want to see them."
+   ]
+  ],
+  "grant+cole": [
+   [
+    "grant",
+    "How'd we do? You were watching them. I thought that they were eating it up."
+   ],
+   [
+    "cole",
+    "They were. And then you went around again, and two of them looked at the door."
+   ],
+   [
+    "grant",
+    "Which two?"
+   ],
+   [
+    "cole",
+    "I'm not going to tell you. You'd go over there and smile at them."
+   ],
+   [
+    "grant",
+    "I might have smiled a little. What's in that? Is that egg salad?"
+   ]
+  ],
+  "grant+blake": [
+   [
+    "blake",
+    "The bailiff says you left your glasses on the witness stand."
+   ],
+   [
+    "grant",
+    "I know I did. I did that on purpose, it gives me a reason to walk back over there."
+   ],
+   [
+    "blake",
+    "So I shouldn't have gotten them for you."
+   ],
+   [
+    "grant",
+    "You got them? Well, hell. Give them here. I'll leave them someplace else."
+   ],
+   [
+    "blake",
+    "You could leave them on my pad. I'd move over."
+   ]
+  ],
+  "cole+blake": [
+   [
+    "blake",
+    "I can't eat on these days. I buy it, and I carry it around, and then I give it to the fellow by the newsstand."
+   ],
+   [
+    "cole",
+    "I know you do. He waits for you. He asked me this morning if we had a trial on."
+   ],
+   [
+    "blake",
+    "What'd you tell him?"
+   ],
+   [
+    "cole",
+    "I told him it was roast beef today."
+   ],
+   [
+    "blake",
+    "He doesn't like the roast beef. I'd better go and tell him I'm sorry."
+   ]
+  ]
+ },
+ "wait": {
+  "reyes+grant": [
+   [
+    "grant",
+    "They've been out a while. I like it when it's a while. I like it when it's quick, too."
+   ],
+   [
+    "reyes",
+    "You've never told me which one you don't like."
+   ],
+   [
+    "grant",
+    "I don't like it when they ask for a magnifying glass."
+   ],
+   [
+    "reyes",
+    "I keep wondering if I should have asked that last question."
+   ],
+   [
+    "grant",
+    "You asked it fine, Ana. Sit down. That bench isn't going to hold itself up."
+   ]
+  ],
+  "reyes+cole": [
+   [
+    "reyes",
+    "Did any of them look at the table, going out?"
+   ],
+   [
+    "cole",
+    "One did. At the water pitcher. They'd been in there since lunch without anything to drink."
+   ],
+   [
+    "reyes",
+    "That's what you saw? The pitcher?"
+   ],
+   [
+    "cole",
+    "That's what there was. I could make you up something better, and then we'd both have to sit here with it."
+   ],
+   [
+    "reyes",
+    "No. I'd rather have the pitcher."
+   ]
+  ],
+  "reyes+blake": [
+   [
+    "blake",
+    "Did you ever get one that you didn't want to win?"
+   ],
+   [
+    "reyes",
+    "I've had some I didn't want to have to try."
+   ],
+   [
+    "blake",
+    "That's better. That's a better way of saying it. I'm going to write that down."
+   ],
+   [
+    "reyes",
+    "You're out of paper, Theo. That's the back of my calendar."
+   ],
+   [
+    "blake",
+    "I'll give it back to you. It's only June."
+   ]
+  ],
+  "grant+cole": [
+   [
+    "grant",
+    "I ever tell you about the jury that was out for two days, and it turned out they'd locked themselves in?"
+   ],
+   [
+    "cole",
+    "You've told me. It was one day, last time."
+   ],
+   [
+    "grant",
+    "It gets longer. What are you drawing? That's not a juror."
+   ],
+   [
+    "cole",
+    "It's you. You've walked past that fountain sixteen times."
+   ],
+   [
+    "grant",
+    "I'm thirsty."
+   ],
+   [
+    "cole",
+    "You haven't had any. Come over here and hold still for me, and it'll go faster."
+   ]
+  ],
+  "grant+blake": [
+   [
+    "grant",
+    "You were good in there. You made somebody cry in the back row. I've never made anybody cry on purpose."
+   ],
+   [
+    "blake",
+    "I didn't do it on purpose."
+   ],
+   [
+    "grant",
+    "I know. That's why it's any good. You want a piece of gum?"
+   ],
+   [
+    "blake",
+    "Do you ever think about what they're saying in there?"
+   ],
+   [
+    "grant",
+    "No. I think about what I'd have said. I've got a much better one now. You want to hear it?"
+   ]
+  ],
+  "cole+blake": [
+   [
+    "blake",
+    "I was all right until they shut the door. It's that sound, when the door shuts."
+   ],
+   [
+    "cole",
+    "My father says the quiet part's for the people outside. I used to think that he meant at work."
+   ],
+   [
+    "blake",
+    "What does he tell them? The families, I mean. When they're waiting?"
+   ],
+   [
+    "cole",
+    "He doesn't tell them anything. He asks if they've had something to eat."
+   ],
+   [
+    "blake",
+    "Have you? Had something to eat?"
+   ]
+  ]
+ },
+ "won": {
+  "reyes+grant": [
+   [
+    "grant",
+    "That's it! That's how it's done. Come on, I'll buy you a drink, and I'll let you tell me how I did."
+   ],
+   [
+    "reyes",
+    "I have to file the exhibits first. Somebody always wants them back."
+   ],
+   [
+    "grant",
+    "They'll keep until tomorrow."
+   ],
+   [
+    "reyes",
+    "They'd keep. I wouldn't. Go ahead, Paul. Tell it to them the way you like, I'll catch up before you get to the closing."
+   ]
+  ],
+  "reyes+cole": [
+   [
+    "reyes",
+    "I counted the jurors when they polled them. I knew there were six, and I counted anyway."
+   ],
+   [
+    "cole",
+    "Six, and one of them was close to crying, and said it out loud all the same."
+   ],
+   [
+    "reyes",
+    "Do you ever feel like celebrating?"
+   ],
+   [
+    "cole",
+    "I feel like sitting in the car for a few minutes with the radio off. You're welcome to come and sit."
+   ]
+  ],
+  "reyes+blake": [
+   [
+    "blake",
+    "I thought that I'd feel, I don't know. Did you see the family? They were holding each other's coats."
+   ],
+   [
+    "reyes",
+    "I saw them."
+   ],
+   [
+    "blake",
+    "I'd like to go and say something, and there isn't anything."
+   ],
+   [
+    "reyes",
+    "No. I'll stay and do the papers with you, and we can lock up together."
+   ]
+  ],
+  "grant+cole": [
+   [
+    "grant",
+    "Twelve minutes! You had the watch. Was that twelve minutes?"
+   ],
+   [
+    "cole",
+    "It was fourteen. I'd have stopped you, but they'd quit looking at the clock."
+   ],
+   [
+    "grant",
+    "I'm going to tell people twelve."
+   ],
+   [
+    "cole",
+    "I know you are. Go and call {victim}, Paul, and use your other voice."
+   ]
+  ],
+  "grant+blake": [
+   [
+    "grant",
+    "What's the matter with you? We won. That's what it looks like, when you win."
+   ],
+   [
+    "blake",
+    "I know. I'm glad. I'm just going to be glad over here for a minute."
+   ],
+   [
+    "grant",
+    "You did your job, and that fellow's lawyer did his. You can't carry everybody home with you."
+   ],
+   [
+    "blake",
+    "How do you do it?"
+   ],
+   [
+    "grant",
+    "I talk a lot. Come on. Bring your damn pads, and I'll carry half of them."
+   ]
+  ],
+  "cole+blake": [
+   [
+    "blake",
+    "Did you believe it? All of it, when I was telling them?"
+   ],
+   [
+    "cole",
+    "I believed you did. I was watching for it."
+   ],
+   [
+    "blake",
+    "That isn't what I asked you."
+   ],
+   [
+    "cole",
+    "I know it isn't. Ask me in a month. I'd like to go on thinking about it, and I'd like you to go on asking me."
+   ]
+  ]
+ },
+ "lost": {
+  "reyes+grant": [
+   [
+    "grant",
+    "They got that wrong. Six nice folks, and they got it wrong."
+   ],
+   [
+    "reyes",
+    "I want the transcript. I'd like to see where it went."
+   ],
+   [
+    "grant",
+    "It went out that door, Ana. You won't find it in the transcript."
+   ],
+   [
+    "reyes",
+    "I'll look anyway. You go home. Somebody has to tell the boss, and I don't mind doing that from my desk."
+   ]
+  ],
+  "reyes+cole": [
+   [
+    "reyes",
+    "What did I leave out?"
+   ],
+   [
+    "cole",
+    "I've been sitting here asking if it was something I saw and didn't tell you."
+   ],
+   [
+    "reyes",
+    "Was there?"
+   ],
+   [
+    "cole",
+    "Number four quit nodding, after lunch. I wrote down \"tired.\""
+   ],
+   [
+    "reyes",
+    "I might have written that, too."
+   ]
+  ],
+  "reyes+blake": [
+   [
+    "blake",
+    "I told them they had to be sure. I said it myself. I can't very well be sore at them for doing it."
+   ],
+   [
+    "reyes",
+    "I can, for this evening. I'll be reasonable about it tomorrow."
+   ],
+   [
+    "blake",
+    "Do you want me to call {victim}?"
+   ],
+   [
+    "reyes",
+    "I'll do it. I'm the one who told her to come in. Would you stay here, though, while I dial?"
+   ]
+  ],
+  "grant+cole": [
+   [
+    "grant",
+    "Well, that's one. I had them, you know. I had them right up until I didn't."
+   ],
+   [
+    "cole",
+    "You were fine, Paul."
+   ],
+   [
+    "grant",
+    "You never say that. You always have something for me. You've got a whole list."
+   ],
+   [
+    "cole",
+    "I've got a list. I thought I'd keep it until Monday."
+   ]
+  ],
+  "grant+blake": [
+   [
+    "grant",
+    "I've lost some. I don't bring it up. Nobody's ever asked me, they just figure I'd have said."
+   ],
+   [
+    "blake",
+    "What do you do?"
+   ],
+   [
+    "grant",
+    "I go to the same place and have the same steak, and I leave a bigger tip. You hungry?"
+   ],
+   [
+    "blake",
+    "Not very."
+   ],
+   [
+    "grant",
+    "Come and watch me, then. You can write down what I ordered."
+   ]
+  ],
+  "cole+blake": [
+   [
+    "cole",
+    "They wouldn't look at us, going out. Did you see?"
+   ],
+   [
+    "blake",
+    "I keep thinking it might've been right. I said that to Harriet once, when I'd won one. She told me to go home and go to bed."
+   ],
+   [
+    "cole",
+    "And did you?"
+   ],
+   [
+    "blake",
+    "I went home. Here, you dropped this. Is that all six of them?"
+   ],
+   [
+    "cole",
+    "It's five. I never did get number three. I think that I should have looked longer."
+   ]
+  ]
+ },
+ "hung": {
+  "reyes+grant": [
+   [
+    "grant",
+    "Couldn't agree! I couldn't get six people to agree on a pizza, but I wouldn't send out a note about it."
+   ],
+   [
+    "reyes",
+    "We have all of our exhibits, and we have all of our witnesses. We could do it again."
+   ],
+   [
+    "grant",
+    "You've already got a folder for it."
+   ],
+   [
+    "reyes",
+    "It's a thin folder. There's only the one page in it so far."
+   ]
+  ],
+  "reyes+cole": [
+   [
+    "reyes",
+    "I don't know how to file this. There isn't a place for it. It isn't won, and it isn't lost."
+   ],
+   [
+    "cole",
+    "They'd been shouting. You could see it on their necks when they came out."
+   ],
+   [
+    "reyes",
+    "Could you tell who it was?"
+   ],
+   [
+    "cole",
+    "I could guess. And then I'd spend the next month building a case for one person, who won't even be there."
+   ]
+  ],
+  "reyes+blake": [
+   [
+    "blake",
+    "I've been trying to be disappointed, and I think that I'm just tired."
+   ],
+   [
+    "reyes",
+    "You have ink on your collar."
+   ],
+   [
+    "blake",
+    "I've had it there since Monday. I thought somebody'd say something if it mattered."
+   ],
+   [
+    "reyes",
+    "It didn't matter. Put your things in the box, and we'll look at it on Monday, when we've both slept."
+   ]
+  ],
+  "grant+cole": [
+   [
+    "grant",
+    "What do you call that? A tie? I don't like a tie. I walked off a field once, over a tie."
+   ],
+   [
+    "cole",
+    "You did not."
+   ],
+   [
+    "grant",
+    "I walked off slowly. So what do we do different?"
+   ],
+   [
+    "cole",
+    "I'd talk less, and I'd start sooner. And I'd like you to let me have the lab."
+   ],
+   [
+    "grant",
+    "You can have the lab. I never liked the lab."
+   ]
+  ],
+  "grant+blake": [
+   [
+    "blake",
+    "Somebody in there wouldn't budge. I've been wondering all day what they were thinking about."
+   ],
+   [
+    "grant",
+    "I've been wondering where they park."
+   ],
+   [
+    "blake",
+    "You have not."
+   ],
+   [
+    "grant",
+    "No. I'd like to buy them a beer, though, and hear it. You can learn something from a stubborn son of a bitch."
+   ]
+  ],
+  "cole+blake": [
+   [
+    "blake",
+    "Nobody lost. I'm trying to look at it like that."
+   ],
+   [
+    "cole",
+    "Nobody got to go home, either. {victim} asked me what it meant, and I had to tell her that it meant not yet."
+   ],
+   [
+    "blake",
+    "What did she say?"
+   ],
+   [
+    "cole",
+    "She asked if she should keep the good dress out."
+   ]
+  ]
+ },
+ "plea": {
+  "reyes+grant": [
+   [
+    "grant",
+    "I had a hell of a closing ready for that one."
+   ],
+   [
+    "reyes",
+    "You had a title. I saw the pad. It said \"Closing,\" and there was a line under it."
+   ],
+   [
+    "grant",
+    "The line's the hard part."
+   ],
+   [
+    "reyes",
+    "Sign here, please, and here. Then it's finished, and nobody had to sit in that chair who didn't want to."
+   ]
+  ],
+  "reyes+cole": [
+   [
+    "cole",
+    "It took four minutes. I had my coat on the back of the chair, and I never sat down."
+   ],
+   [
+    "reyes",
+    "I've read the agreement over three times. It says what we meant it to say."
+   ],
+   [
+    "cole",
+    "I was looking forward to hearing why. You don't get to hear it, when they plead. They just say the word."
+   ],
+   [
+    "reyes",
+    "We can have dinner at a decent hour. I can't remember what people do, after that."
+   ]
+  ],
+  "reyes+blake": [
+   [
+    "blake",
+    "I've been on the other end of that. You stand next to them, and you can hear them swallow."
+   ],
+   [
+    "reyes",
+    "Was it fair?"
+   ],
+   [
+    "blake",
+    "I think so. I'd have told a client to take it. I don't know if that's the same thing."
+   ],
+   [
+    "reyes",
+    "It's close enough to sign. I'll be at home by six, and my mother won't know what to make of me."
+   ]
+  ],
+  "grant+cole": [
+   [
+    "grant",
+    "I wore my good tie."
+   ],
+   [
+    "cole",
+    "I saw that. It's a very nice tie."
+   ],
+   [
+    "grant",
+    "There's a fellow in there pleads out in four minutes, and I've got a tie on, and a story about a fullback."
+   ],
+   [
+    "cole",
+    "Tell me the story, Paul. Go on. I've got my coat, I'll walk down with you, and you can have until the parking lot."
+   ]
+  ],
+  "grant+blake": [
+   [
+    "grant",
+    "You look like somebody gave you a present."
+   ],
+   [
+    "blake",
+    "I was up all night. I had a pad for everybody. I don't know what to do with them now."
+   ],
+   [
+    "grant",
+    "Put them in a box. You never know. I've got a box at home that says \"taxes\" on it."
+   ],
+   [
+    "blake",
+    "What's in it?"
+   ],
+   [
+    "grant",
+    "The ones I never got to try. I wasn't half bad in there."
+   ]
+  ],
+  "cole+blake": [
+   [
+    "blake",
+    "I'm glad nobody had to go through it. I mean that. I'd have liked to know what you saw, though."
+   ],
+   [
+    "cole",
+    "I saw somebody who hadn't slept, and who slept a little better after he'd said it. I think so. I could be wrong."
+   ],
+   [
+    "blake",
+    "You don't usually say that."
+   ],
+   [
+    "cole",
+    "I'm trying it out. You make it look so comfortable."
+   ]
+  ]
+ }
+}

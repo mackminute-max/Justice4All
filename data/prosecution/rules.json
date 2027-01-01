@@ -110,7 +110,8 @@
    "reads": "high",
    "profile": "Reviews every arrest the Robbery Division makes. Prepares for every way it could go wrong, and expects most of them.",
    "small": "Would you like some water before we go on?",
-   "small_theirs": "Thank you for coming in today. Are you comfortable?"
+   "small_theirs": "Thank you for coming in today. Are you comfortable?",
+   "called": "ma'am"
   },
   "grant": {
    "name": "Paul Grant",
@@ -138,7 +139,8 @@
      "Exactly, please."
     ],
     "beside": "You put it next to {the}?"
-   }
+   },
+   "called": "sir"
   },
   "cole": {
    "name": "Nina Cole",
@@ -146,7 +148,83 @@
    "reads": "true",
    "profile": "Watches people the way other lawyers read files.",
    "small": "I know they kept you waiting in that hall. Thank you for staying.",
-   "small_theirs": "They keep it cold in here, don't they?"
+   "small_theirs": "They keep it cold in here, don't they?",
+   "called": "ma'am",
+   "lines": {
+    "first": "There's something they're going to hear sooner or later. I'd like them to hear it from you.",
+    "said": "When you sat down with the detectives, you told them {you}. Does that sound right to you?",
+    "back": "I'd like to go back to {about} for a minute.",
+    "own": "You told the detectives {you}. I saw your face just now. What would you like to say about that?",
+    "raise": "I think that somebody's going to ask you about {about}. What would you want these people to know?",
+    "claim": "They've been told that {short}, too. Where would you put that?",
+    "held_own": "You told the detectives {you}. Has something changed since then?",
+    "held_other": "{who} remembers {about} another way. Why do you think that is?",
+    "held_thing": "I'm holding {show}. Look at it for as long as you like. How does it fit with what you've said?",
+    "show": "{name}, I've got {show} here. Have you seen it before?",
+    "look": "Hold it up to the light, if you want to. Is there anything you notice?",
+    "repair": "{name}, you were in the middle of something, about {about}. I'd like to hear the rest.",
+    "exact": [
+     "Close your eyes if it helps, and tell us what you see.",
+     "Don't leave out the little things.",
+     "Walk us through it, as if we were standing there."
+    ],
+    "beside": "When you set it down next to {the}, what did you see?",
+    "confront": "A minute ago you told us {recall}.",
+    "about": "What did {who} tell you about {about}?",
+    "about_pin": "How did {who} put it?",
+    "person": "How do you know {who}?",
+    "person_pin": "When did the two of you last talk?",
+    "self": "Tell us a little about yourself. What would your neighbors say?",
+    "self_pin": "And what would they leave out?",
+    "then": "Then where does {about} fit in?",
+    "promise": "They told you this, at the start. '{say}' And then you waited, the same as I did, and nobody ever brought it.",
+    "against": "They've told you a story, and it was told very well. Set this down next to it. {plain}",
+    "recall": "You'll remember what {who} told you. '{text}'",
+    "think": "Think about {show}. You've all had a good look at it."
+   },
+   "opening": {
+    "none": "I'm not going to tell you what to think about any of this. I'm going to ask you to look at it with me, and then I'll ask you what you saw.",
+    "first": "Good morning. You've been looking at all of us, and that's good. Keep doing it.",
+    "last": "Watch people's hands. You do it at your own kitchen table, and you know how. I'd like you to do it here."
+   },
+   "closing": {
+    "first": "You've been sitting in those chairs a long time, and you've been looking at the same things that I have.",
+    "last": "I won't tell you that it's easy. I'd only ask you to trust what you saw with your own eyes, and then say so."
+   },
+   "ask": {
+    "first": "When you heard what this was about, what was the first thing you wanted to ask?",
+    "need": "How do you know when you're sure of something? At home, I mean, or at work.",
+    "gap": "Suppose I show you a picture, and there's a corner torn off it. What do you do about the corner?"
+   },
+   "faces": {
+    "good": [
+     "{name} just wrote something down, and underlined it.",
+     "{name} is looking at {who} the way you look at a stain.",
+     "{name} nodded. I don't think {name} knows it.",
+     "{name} has stopped playing with that button."
+    ],
+    "bad": [
+     "{name} crossed both arms. It isn't the cold.",
+     "{name} is looking at our table, and not kindly.",
+     "{name} set the pencil down very carefully.",
+     "{name} feels sorry for {who}. It's all around the eyes."
+    ],
+    "none": [
+     "They've all got their church faces on.",
+     "I can't draw a thing. Nobody in there has moved."
+    ],
+    "tired": [
+     "Two of them are watching the same fly.",
+     "Somebody's shoe is off. Let them rest."
+    ]
+   },
+   "promise": {
+    "why": "I'd like to show you what {who} was carrying around that week.",
+    "in": "We'll look at every door in that building, and you'll see which one {who} used.",
+    "crime": "We'll go into that room together, slowly, and you'll see what was done there, and who did it.",
+    "away": "You'll see how {who} got away, and what was left behind.",
+    "after": "Watch what {who} did in the days after. It tells you a good deal."
+   }
   },
   "blake": {
    "name": "Theo Blake",
@@ -154,7 +232,83 @@
    "reads": "late",
    "profile": "Writes everything down. Looks up when he's finished writing.",
    "small": "I know this isn't easy. Take all the time you need.",
-   "small_theirs": "Is that chair as bad as it looks?"
+   "small_theirs": "Is that chair as bad as it looks?",
+   "called": "sir",
+   "lines": {
+    "first": "I'm going to bring up the part that bothers me, because I think it'll bother them, too.",
+    "said": "I've got it written down that you told the detectives {you}. Have I got that right?",
+    "back": "I skipped over something. Could we go back to {about}?",
+    "own": "You told the detectives {you}. I've read that line a lot of times. What should I make of it?",
+    "raise": "I'd rather that you told them this than somebody else. What about {about}?",
+    "claim": "I've got it down here that {short}, too. I can't get the two of them on the same page. Can you?",
+    "held_own": "You told the detectives {you}. I wrote it down. So which one should I cross out?",
+    "held_other": "{who} told it differently, about {about}. I'm not calling anybody a liar. I'd just like to know how that could be.",
+    "held_thing": "I've got {show} here, and I don't know where to put it, if what you're saying is so. Would you help me?",
+    "show": "{name}, would you look at {show} for me? Have you ever seen it?",
+    "look": "Take as long as you want with it. Is there anything else?",
+    "repair": "{name}, I don't think you got to finish, about {about}. Go ahead. I'll just listen.",
+    "exact": [
+     "I'm writing this down, so go as slow as you like.",
+     "Give me all of it, even the part that doesn't matter.",
+     "Start wherever it started for you."
+    ],
+    "beside": "And what happened when you put it next to {the}?",
+    "confront": "You told these folks {recall}. I've got it right here.",
+    "about": "Did {who} ever say anything to you about {about}?",
+    "about_pin": "Do you remember how {who} said it?",
+    "person": "How'd you come to know {who}?",
+    "person_pin": "When was it that you two last talked?",
+    "self": "Would you tell us something about yourself? Anything you like.",
+    "self_pin": "Is there something I ought to have asked you?",
+    "then": "Then what do I do about {about}?",
+    "promise": "I wrote this down, the first day. They said, '{say}' And I left some room under it, for whoever was going to come and tell you so. It's still empty.",
+    "against": "It's a good story, and I wrote it all down. And then I've got this other thing, and I can't make the two of them fit. {plain}",
+    "recall": "I've got what {who} said right here. '{text}'",
+    "think": "Think about {show}. I know I have. You've seen it now, too."
+   },
+   "opening": {
+    "none": "I had a speech. I've been up half the night with it, and I've decided that I don't want to promise you something and be wrong. So I've got an empty yellow pad here, and I'd just like to show you what we have.",
+    "first": "Good morning. I've got a yellow pad here, and it's empty. I'd like us to fill it up together, and I'll only put down what we can prove.",
+    "last": "That's what I think it'll say, by the time we're through. If there's a line on it that you can't read, then I haven't done my job, and you should tell me so."
+   },
+   "closing": {
+    "first": "I told you I had a yellow pad. It's full. There are some things on it that bother me, and I'm not going to hide those.",
+    "last": "That's all that I've got written down. I'd ask you to read it the way you'd want it read if it had your brother's name on top. And then do what it says."
+   },
+   "ask": {
+    "first": "What would you want to know, if somebody told you this had happened on your street?",
+    "need": "I've been sure of things, and I've been wrong. What would it take for you to be sure, sure enough to say it out loud?",
+    "gap": "I'm going to tell you right now that there'll be something I can't explain. There always is. What are you going to do when we get to it?"
+   },
+   "faces": {
+    "good": [
+     "{name} wrote that down. I wrote down that {name} wrote it down.",
+     "{name} looked at {who} for a good long while, just now.",
+     "I think that {name} nodded. I was writing.",
+     "{name} is leaning in. I think we've got one."
+    ],
+    "bad": [
+     "{name} has both arms crossed. I don't blame anybody for that.",
+     "{name} didn't like that. I didn't like it much, either.",
+     "{name} put the pencil down, and I don't think it's coming back up.",
+     "{name} feels bad for {who}. I do, too, a little."
+    ],
+    "none": [
+     "I don't know. I've looked up twice, and I still don't know.",
+     "They're being very polite. I can't tell you any more than that."
+    ],
+    "tired": [
+     "I've lost them. I'd lose me, too, it's been a long morning.",
+     "Somebody back there is asleep with their eyes open. I've done it."
+    ]
+   },
+   "promise": {
+    "why": "I'm going to do my best to show you why {who} would do a thing like this.",
+    "in": "We'll figure out together how {who} got in there.",
+    "crime": "I'll show you what happened in that room, and who it was. I'll show you what I don't know about it, too.",
+    "away": "We'll show you how {who} got out of there, and what got left behind.",
+    "after": "And I'll show you what {who} did afterward. I think it matters as much as the rest."
+   }
   }
  },
  "match": {
@@ -1021,6 +1175,18 @@
    "Take your time, and be as exact as you can.",
    "I'd like the jury to have every detail.",
    "Start at the beginning, please, and go slowly."
-  ]
+  ],
+  "confront": "You told this jury {recall}.",
+  "about": "What did {who} tell you about {about}?",
+  "about_pin": "Can you remember exactly what {who} said about {about}?",
+  "person": "How do you know {who}?",
+  "person_pin": "When did you last speak to {who}?",
+  "self": "Tell the jury a little about yourself.",
+  "self_pin": "Would you like to add to that?",
+  "then": "Then what about {about}?",
+  "promise": "They promised you this. '{say}' Then they sat down. Who told you that? Nobody did.",
+  "against": "You've heard their story. Now hold it up against this. {plain}",
+  "recall": "Remember what {who} said. '{text}'",
+  "think": "Think about {show}. You've seen it for yourselves."
  }
 }

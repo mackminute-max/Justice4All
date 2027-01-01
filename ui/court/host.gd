@@ -32,6 +32,7 @@ var view := {"open": "", "news": 0}
 var sorts := {}
 var list_memory := {}
 var _shown := ""  # the last day and half the player was told about
+var _last := ""  # the stage that was on the screen before this one
 var number := MINE  # which finished investigation this is, or the player's own
 
 
@@ -56,6 +57,7 @@ func take(investigation: RefCounted) -> void:
 	sorts = {}
 	save()
 	_shown = ""
+	_last = trial.stage
 	_new_day(func() -> void: play(Pages.handoff(trial), "Review the file", refresh))
 
 
@@ -72,6 +74,7 @@ func resume() -> bool:
 	trial = found
 	view = {"open": "", "news": trial.pre.news.size()}
 	_shown = _today()
+	_last = trial.stage
 	refresh()
 	return true
 
@@ -132,8 +135,16 @@ func _verdict() -> void:
 
 func refresh() -> void:
 	var today := _today()
+	var scene := _scene(today)
+	_last = trial.stage
 	if today != "" and today != _shown:
-		_new_day(refresh)
+		if scene.is_empty():
+			_new_day(refresh)
+		else:
+			play(scene, "Proceed", _new_day.bind(refresh))
+		return
+	if not scene.is_empty():
+		play(scene, "Proceed", refresh)
 		return
 	match trial.stage:
 		"handoff": show_screen(OfficeScreen.new(self))
@@ -153,6 +164,20 @@ func refresh() -> void:
 		"chambers": show_screen(ChambersScreen.new(self))
 		"over": show_screen(WrapScreen.new(self))
 		_: show_screen(CourtScreen.new(self))
+
+
+## What the prosecutors have to say to each other on the way from one stage to the next. Somebody who went straight to court has skipped the office and its evenings.
+func _scene(today: String) -> Array:
+	if trial.commands.any(func(command: Dictionary) -> bool: return command["type"] == "begin"):
+		return Pages.between(trial, "lunch") if trial.stage == "recess" and _last != "recess" else []
+	if today != _shown and today.begins_with(trial.pre.words["trial_day"]):
+		return Pages.between(trial, "night")
+	if trial.stage == _last:
+		return []
+	match trial.stage:
+		"office": return Pages.meeting(trial) if _last == "handoff" else []
+		"recess": return Pages.between(trial, "lunch")
+	return []
 
 
 func _pages(pages: Array, last: String, after: Dictionary) -> void:
