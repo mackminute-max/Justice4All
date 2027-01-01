@@ -14,210 +14,146 @@
   "lawyer": []
  },
  "exchanges": {
-  "denny": [
-   {
-    "gives": ["s_carol_gone"],
-    "lines": [
-     ["q", "When did you last see your brother?", "cruz"],
-     ["q", "When was he last here?", "price"],
-     ["a", "Here? Before Thanksgiving. He said he had a room with a fella from work."],
-     ["q", "Did you believe him?", "cruz"],
-     ["q", "And you bought that.", "price"],
-     ["a", "I had a baby on one arm. I believed it as fast as I could."]
-    ]
-   },
-   {
-    "gives": ["s_carol_call"],
-    "lines": [
-     ["q", "Have you talked to him since Wednesday?", "cruz"],
-     ["q", "He call you?", "price"],
-     ["a", "Wednesday night. Late. He never calls late. Ten to twelve, and I'd just got her down."],
-     ["q", "What did he say?", "cruz"],
-     ["q", "What'd he say?", "price"],
-     ["a", "He said, \"Something happened to Mrs. Pell.\" I said what, and he said he didn't do anything, and then his dime ran out."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "t_robbery": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Do you know why we're calling?", "cruz"],
-     ["q", "You know what this is about.", "price"],
-     ["a", "I know whose name you've got. He's a pain in the neck, and he's never taken a thing. Keep your voice down."]
-    ]
-   },
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Could anybody have talked him into something?", "cruz"],
-     ["q", "Somebody put him up to it, maybe?", "price"],
-     ["a", "Denny? You'd have to explain it to him, and then he'd tell you it was wrong, and then he'd tell the other fella's mother."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "t_night": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Was he here on Wednesday night?", "cruz"],
-     ["q", "He sleep there Wednesday?", "price"],
-     ["a", "No. I wish he had. I'd have that to tell you."]
-    ]
-   }
-  ],
-  "t_money": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did he ever ask you for money?", "cruz"],
-     ["q", "He short of cash?", "price"],
-     ["a", "He gives me money. He left forty dollars in the diaper pail once. I nearly washed it."]
-    ]
-   }
-  ],
-  "t_look": [
-   {
-    "gives": ["apartment"],
-    "lines": [
-     ["q", "Would you let us come and look at his things?", "cruz"],
-     ["q", "Mind if we look around? You can say no.", "price"],
-     ["a", "Look at what? He's got one box. Come and look. Take your shoes off."]
-    ],
-    "consent": "apartment"
-   }
-  ],
-  "nora": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Does he talk about Mrs. Pell?", "cruz"],
-     ["q", "He ever talk about his boss?", "price"],
-     ["a", "\"Mrs. Pell says.\" That's every sentence. He wouldn't rob her, he'd ask her permission."]
-    ]
-   }
-  ],
-  "p_denny_sister": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "He worries about being in your way.", "cruz"],
-     ["q", "Two rooms. Three of you. He got crowded out?", "price"],
-     ["a", "I never told him to go. I never told him not to, either."]
-    ]
-   }
-  ],
-  "r_denny_evict": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you know he'd been put out of his apartment?", "cruz"],
-     ["q", "Coral Arms put him out. You know why?", "price"],
-     ["a", "Two months' rent. You know what a crib costs?"],
-     ["q", "He bought it.", "cruz"],
-     ["q", "He bought you the crib.", "price"],
-     ["a", "I said where'd you get it, and he said it was on sale."]
-    ]
-   }
-  ],
-  "r_denny_1981": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "He was arrested, once.", "cruz"],
-     ["q", "The radio. '81. Tell me.", "price"],
-     ["a", "Our dad died that March. Same radio. He stood in that store for an hour first, the man said, just turning it on."]
-    ]
-   }
-  ],
-  "i_sleep": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "He's been sleeping at the rink.", "cruz"],
-     ["q", "He's been sleeping on the floor at work.", "price"],
-     ["a", "He said a fella from work. Oh, that stupid. A fella from work."]
-    ]
-   }
-  ],
-  "i_cash": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "He had some money put away.", "cruz"],
-     ["q", "He had three-ten in an envelope.", "price"],
-     ["a", "That's the first and last on a room. He told me he was close. I said close to what."]
-    ]
-   }
-  ],
-  "s_denny_stayed": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "He was there when it happened. He heard it.", "cruz"],
-     ["q", "He was in the building. Whole time.", "price"],
-     ["a", "Then that's what he was calling about."],
-     ["n", "There's a long scratch on the line, as if she's put the receiver against her shoulder."]
-    ]
-   }
-  ],
-  "s_denny_confess": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "He told us he did it.", "cruz"],
-     ["q", "Your brother confessed.", "price"],
-     ["a", "How long did you have him in there?"],
-     ["q", "A few hours.", "cruz"],
-     ["q", "Couple of hours.", "price"],
-     ["a", "He confessed to me about a goldfish once. It took ten minutes. I'd had it the whole time."]
-    ]
-   }
-  ],
-  "s_pruitt_tall": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Someone tall was seen, going south.", "cruz"],
-     ["q", "Tall fella, heading south, quarter to twelve.", "price"],
-     ["a", "There's a pay phone at the gas station. South."]
-    ]
-   }
-  ],
-  "s_carol_gone": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Does he visit?", "cruz"],
-     ["q", "How often's he come by?", "price"],
-     ["a", "Sundays. He brings back the Tupperware."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "s_carol_call": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "How do you know it was then?", "cruz"],
-     ["q", "Ten to twelve, how do you know?", "price"],
-     ["a", "I write down when she eats. It's on the icebox. \"11:50, phone, D.\""]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "p_carol_dad": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Were they close, Denny and your father?", "cruz"],
-     ["q", "Your father. Him and Denny get on?", "price"],
-     ["a", "He fixed things, and Denny held the flashlight. That's about as close as it got, and it was enough."]
-    ]
-   }
-  ]
+  "denny": [{"gives": ["s_carol_gone"], "lines": [
+    ["q", "When did you last see your brother?", "cruz"],
+    ["q", "When was he last here?", "price"],
+    ["a", "Here? Before Thanksgiving. He ate, and he washed his plate, he always washes the plate, it drives me up the wall. And he said he had a room with a fella from work."],
+    ["q", "Did you believe him?", "cruz"],
+    ["q", "And you bought that.", "price"],
+    ["a", "I had a baby on one arm. I believed it as fast as I could."]
+  ]}, {"gives": ["s_carol_call"], "verb": "pin", "lines": [
+    ["q", "Have you talked to him since Wednesday?", "cruz"],
+    ["q", "He call you?", "price"],
+    ["a", "Wednesday night. Late. He never calls late, he knows better. Ten to twelve, and I'd just got her down."],
+    ["q", "What did he say?", "cruz"],
+    ["q", "What'd he say?", "price"],
+    ["a", "He said, \"Something happened to Mrs. Pell.\" I said what, and he said he didn't do anything, and then his dime ran out. And I stood there with the phone. What did happen to her? Is she hurt?"]
+  ], "replies": [
+    {"only": "cruz", "say": "She's all right. She was locked in a closet.", "patience": 1, "lines": [
+      ["a", "Jesus. All right. Okay."]
+    ]},
+    {"only": "cruz", "say": "What did you think he meant?", "patience": -1, "lines": [
+      ["a", "I thought he meant what he said. That's how he talks."]
+    ]},
+    {"only": "price", "say": "She's back at work.", "patience": 1, "lines": [
+      ["a", "Then somebody tell him that. Did anybody tell him?"]
+    ]},
+    {"only": "price", "say": "He said that first? That he didn't do anything?", "patience": -1, "lines": [
+      ["a", "He says it when a plate breaks. Don't you dare write that down like it means something."]
+    ]}
+  ]}],
+  "t_robbery": [{"gives": [], "lines": [
+    ["q", "Do you know why we're calling?", "cruz"],
+    ["q", "You know what this is about.", "price"],
+    ["a", "I know whose name you've got. He's a pain in the ass, and he's never robbed anybody. Keep your voice down, she's asleep."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Could anybody have talked him into something?", "cruz"],
+    ["q", "Somebody put him up to it, maybe?", "price"],
+    ["a", "Denny? You'd have to explain it to him, and then he'd tell you it was wrong. He took back a library book once in a hurricane. Have you met him?"]
+  ]}],
+  "t_night": [{"gives": [], "lines": [
+    ["q", "Was he here on Wednesday night?", "cruz"],
+    ["q", "He sleep there Wednesday?", "price"],
+    ["a", "No. I wish he had. I'd have that to tell you."]
+  ]}],
+  "t_money": [{"gives": [], "lines": [
+    ["q", "Did he ever ask you for money?", "cruz"],
+    ["q", "He short of cash?", "price"],
+    ["a", "He gives me money. I tell him I don't need it, and he says okay, and then I find it. He left forty dollars in the diaper pail once. I nearly washed it."]
+  ]}],
+  "t_look": [{"gives": ["apartment"], "consent": "apartment", "lines": [
+    ["q", "Would you let us come and look at his things?", "cruz"],
+    ["q", "Mind if we look around? You can say no.", "price"],
+    ["a", "Look at what? He's got one box. Come and look. Then will you leave him alone?"]
+  ]}],
+  "nora": [{"gives": [], "lines": [
+    ["q", "Does he talk about Mrs. Pell?", "cruz"],
+    ["q", "He ever talk about his boss?", "price"],
+    ["a", "\"Mrs. Pell says.\" That's every sentence. Mrs. Pell says you fold a towel in thirds. I'm his sister, and I've been told how to fold a towel. He'd cut his arm off first."]
+  ]}],
+  "p_denny_sister": [{"gives": [], "lines": [
+    ["q", "He worries about being in your way.", "cruz"],
+    ["q", "Two rooms. Three of you. He got crowded out?", "price"],
+    ["a", "I never told him to go. I said it was tight. He heard it, and he had his box packed before I got the baby changed. I never told him not to, either."]
+  ]}],
+  "r_denny_evict": [{"gives": [], "lines": [
+    ["q", "Did you know he'd been put out of his apartment?", "cruz"],
+    ["q", "Coral Arms put him out. You know why?", "price"],
+    ["a", "Two months' rent. You know what a crib costs?"],
+    ["q", "He bought it.", "cruz"],
+    ["q", "He bought you the crib.", "price"],
+    ["a", "I said where'd you get it, and he said it was on sale."]
+  ]}],
+  "r_denny_1981": [{"gives": [], "lines": [
+    ["q", "He was arrested, once.", "cruz"],
+    ["q", "The radio. '81. Tell me.", "price"],
+    ["a", "Our dad died that March, and it was the same radio. Same model. The man in the store said he stood there for an hour first, just turning it on. He wasn't even hiding it when he walked out. That's your big criminal."]
+  ]}],
+  "i_sleep": [{"gives": [], "lines": [
+    ["q", "He's been sleeping at the rink.", "cruz"],
+    ["q", "He's been sleeping on the floor at work.", "price"],
+    ["a", "He said a fella from work. Oh, that stupid. A fella from work."]
+  ]}],
+  "i_cash": [{"gives": [], "lines": [
+    ["q", "He had some money put away.", "cruz"],
+    ["q", "He had three-ten in an envelope.", "price"],
+    ["a", "That's the first and last on a room. He told me he was close. I said close to what?"]
+  ]}],
+  "s_denny_stayed": [{"gives": [], "lines": [
+    ["q", "He was there when it happened. He heard it.", "cruz"],
+    ["q", "He was in the building. Whole time.", "price"],
+    ["a", "Then that's what he was calling about."],
+    ["n", "There's a long scratch on the line."],
+    ["a", "And I said Denny, it's midnight."]
+  ]}],
+  "s_denny_confess": [{"gives": [], "lines": [
+    ["q", "He told us he did it.", "cruz"],
+    ["q", "Your brother confessed.", "price"],
+    ["a", "How long did you have him in there?"],
+    ["q", "A while.", "cruz"],
+    ["q", "Couple of hours.", "price"],
+    ["a", "You sons of bitches. He confessed to me about a goldfish once. It took ten minutes. I'd had it the whole time."]
+  ], "replies": [
+    {"only": "cruz", "say": "He signed it, Carol.", "patience": -1, "lines": [
+      ["a", "He'd sign the phone book. Who was in there with him?"]
+    ]},
+    {"only": "cruz", "say": "Then help me. Tell me something I can check.", "patience": 1, "lines": [
+      ["a", "He called me. Ten to twelve. Go check that."]
+    ]},
+    {"only": "price", "say": "Nobody laid a hand on him.", "patience": -1, "lines": [
+      ["a", "You wouldn't have to. Look at the size of you."]
+    ]},
+    {"only": "price", "say": "That's why I'm calling.", "patience": 1, "lines": [
+      ["a", "Okay. Then I'm not hanging up. Ask me."]
+    ]}
+  ]}],
+  "s_pruitt_tall": [{"gives": [], "lines": [
+    ["q", "Someone tall was seen, going south.", "cruz"],
+    ["q", "Tall fella, heading south, quarter to twelve.", "price"],
+    ["a", "There's a pay phone at the gas station. South. Did any of you walk down there and look?"]
+  ]}],
+  "s_carol_gone": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "Does he visit?", "cruz"],
+    ["q", "How often's he come by?", "price"],
+    ["a", "Sundays. He brings back the Tupperware."]
+  ]}],
+  "s_carol_call": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "How do you know it was then?", "cruz"],
+    ["q", "Ten to twelve, how do you know?", "price"],
+    ["a", "I write down when she eats. It's on the icebox. \"11:50, phone, D.\""]
+  ]}],
+  "p_carol_dad": [{"gives": [], "lines": [
+    ["q", "Were they close, Denny and your father?", "cruz"],
+    ["q", "Your father. Him and Denny get on?", "price"],
+    ["a", "He fixed things, and Denny held the flashlight. Hours, out in that garage. They didn't talk. Does yours?"]
+  ]}],
+  "s_nora_threat": [{"gives": [], "lines": [
+    ["q", "The man told Mrs. Pell that he'd come back if she talked.", "cruz"],
+    ["q", "The man said he'd come back for her.", "price"],
+    ["a", "And Denny knows that?"],
+    ["q", "No."],
+    ["a", "Then don't tell him. He'll sleep in front of her door."]
+  ]}]
  },
  "breaks": {},
  "denials": {},
@@ -225,43 +161,24 @@
  "bluffs": {},
  "intimidate": {},
  "small": {
-  "strong": [
-   {
-    "gives": ["p_carol_dad"],
-    "lines": [
-     ["q", "How's Grace doing?", "cruz"],
-     ["q", "So. How's the baby?", "price"],
-     ["a", "She's got his ears. She's got our dad's temper. I haven't had a hot cup of coffee since October."]
-    ]
-   }
-  ],
-  "fair": [
-   {
-    "gives": ["p_carol_dad"],
-    "lines": [
-     ["q", "How's Grace?", "cruz"],
-     ["q", "So. The baby sleep at all?", "price"],
-     ["a", "Not for me. For Denny she'd go right down. He does this hum. Our dad did it."]
-    ]
-   },
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Have you got any help?", "cruz"],
-     ["q", "You there by yourself?", "price"],
-     ["a", "I had some. He was six foot three, and he did the dishes."]
-    ]
-   }
-  ],
-  "weak": [
-   {
-    "gives": ["p_carol_dad"],
-    "lines": [
-     ["q", "You've got your hands full.", "cruz"],
-     ["q", "So. How about those Dolphins.", "price"],
-     ["a", "Our dad would've liked that. You're not our dad."]
-    ]
-   }
-  ]
+  "strong": [{"gives": ["p_carol_dad"], "lines": [
+    ["q", "How's Grace doing?", "cruz"],
+    ["q", "So. How's the baby?", "price"],
+    ["a", "She's got his ears, and she's got our dad's temper. She threw a bottle at the wall Tuesday, and she's six weeks old. I haven't had a hot cup of coffee since October."]
+  ]}],
+  "fair": [{"gives": ["p_carol_dad"], "lines": [
+    ["q", "How's Grace?", "cruz"],
+    ["q", "So. The baby sleep at all?", "price"],
+    ["a", "Not for me. For Denny she'd go right down. He does this hum, it's not even a song. Our dad did it. I do it and she looks at me like I'm the gas man."]
+  ]}, {"gives": [], "lines": [
+    ["q", "Have you got any help?", "cruz"],
+    ["q", "You there by yourself?", "price"],
+    ["a", "I had some. He was six foot three, and he did the dishes. You want to send him home?"]
+  ]}],
+  "weak": [{"gives": ["p_carol_dad"], "lines": [
+    ["q", "You've got your hands full.", "cruz"],
+    ["q", "So. You two get out much?", "price"],
+    ["a", "Are you serious? My dad talked like that when he wanted something. What do you want?"]
+  ]}]
  }
 }

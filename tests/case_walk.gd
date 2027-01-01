@@ -3,6 +3,7 @@ extends SceneTree
 ## The reopened case has to be the same case. An arrest goes on into court.
 ## godot --headless --path . --script res://tests/case_walk.gd -- 40 1   (seconds, seed)
 
+const CaseHost := preload("res://ui/case/host.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Look := preload("res://ui/look/look.gd")
 const Player := preload("res://tools/investigation_player.gd")
@@ -10,7 +11,7 @@ const RngStream := preload("res://src/core/rng_stream.gd")
 
 ## Pressed less often, so a case lasts long enough to see most of it.
 const HASTY := ["End interview", "Release it", "End it", "Close it", "Never mind", "Close", "Back to work", "Skip", "Release The Scene", "Release the scene", "Release it", "Floor plan", "End Interview"]
-const KEEN := ["Make an arrest", "Search a place", "Ask for a search warrant", "Go and get them", "Put out an APB", "It takes the half day", "It takes the night", "Write the affidavit", "Ask a judge for a warrant", "Type up", "Add something", "Put it in", "Get a warrant", "Search it now", "Serve it", "Search it", "Bring them up", "Ask somebody in", "Ask them in", "Persuade", "Pressure", "Sit down with them", "Polygraph", "In-person lineup"]
+const KEEN := ["Make an arrest", "Search a place", "Ask for a search warrant", "Go and get them", "Put out a BOLO", "It takes the half day", "It takes the night", "Write the affidavit", "Ask a judge for a warrant", "Type up", "Add something", "Put it in", "Get a warrant", "Search it now", "Serve it", "Search it", "Bring them up", "Ask somebody in", "Ask them in", "Persuade", "Pressure", "Sit down with them", "Polygraph", "In-person lineup"]
 
 var _main: Control
 var _dice: RngStream
@@ -34,7 +35,7 @@ func _run() -> void:
 	var seen := {}
 	var presses := 0
 	while Time.get_ticks_msec() < until:
-		_main.start_case(["", "b"][_dice.below(2)])
+		_main.start_case(CaseHost.VERSIONS[_dice.below(CaseHost.VERSIONS.size())])
 		Look.text_scale = Look.SIZES[_dice.below(3)]
 		if _dice.below(3) > 0:
 			_ahead()

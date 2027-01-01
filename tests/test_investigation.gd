@@ -5,6 +5,7 @@ const Catalog := preload("res://src/io/catalog.gd")
 const Affidavit := preload("res://src/investigation/affidavit.gd")
 const Exchanges := preload("res://src/investigation/exchanges.gd")
 const Forensics := preload("res://src/investigation/forensics.gd")
+const CaseHost := preload("res://ui/case/host.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const Player := preload("res://tools/investigation_player.gd")
 
@@ -16,6 +17,7 @@ func _game(squad := ["cruz", "price"], seed_ := 1) -> Investigation:
 func _do(game: Investigation, steps: Array) -> void:
 	for step: Dictionary in steps:
 		equal(game.dispatch(step), "", str(step))
+		answer(game)
 
 
 func _say(by: String, verb: String, card: String, statement := "") -> Dictionary:
@@ -87,7 +89,7 @@ func test_investigation_searching() -> void:
 	ok(game.dispatch({"type": "inventory", "area": "office"}) != "", "a room is listed once")
 	ok("i_fuse" in game.visible_items() and "i_tape" not in game.visible_items(), "only that room's things are on it")
 	_do(game, _list(game))
-	equal(game.visible_items().size(), 58, "everything is there from the start")
+	equal(game.visible_items().size(), 59, "everything is there from the start")
 	_do(game, _look(["i_fuse", "i_mug"], false) + [{"type": "mark", "item": "i_mug", "on": true}, {"type": "mark", "item": "i_gum", "on": true}, {"type": "mark", "item": "i_fuse", "on": true}])
 	equal([game.number("i_mug"), game.number("i_gum"), game.number("i_fuse")], [1, 2, 3], "markers count in the order they're put down")
 	ok("i_fuse" in game.case_file and "i_gum" not in game.case_file, "examining something photographs it")
@@ -291,7 +293,7 @@ func test_investigation_two_ways_to_every_fact() -> void:
 
 ## Everything on the lists has a name that gives nothing away, a description, something to call it by, and tests the lab does.
 func test_investigation_things_are_complete() -> void:
-	for version: String in ["", "b"]:
+	for version: String in CaseHost.VERSIONS:
 		_complete(Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": 1, "version": version}))
 
 
@@ -311,7 +313,7 @@ func _complete(game: Investigation) -> void:
 
 ## Denny has something to say about every last thing, to either detective, and says nothing twice.
 func test_investigation_written_interviews() -> void:
-	for version: String in ["", "b"]:
+	for version: String in CaseHost.VERSIONS:
 		_written(Investigation.load_case("starlite", version))
 
 
@@ -331,6 +333,8 @@ func _written(data: Dictionary) -> void:
 		all += info.get("accuse", []) + info.get("bluff_other", []) + info.get("personal_threat", []) + info["breaks"].values() + info.get("openers", []) + info.get("asked_in", {}).get("opener", []) + info.get("asked_in", {}).get("opener_pressed", [])
 		for end: String in ["confession", "false_confession"]:
 			all += [info[end]] if info.has(end) else []
+		for exchange: Dictionary in all.duplicate():
+			_check_replies(person, exchange.get("replies", []), all)
 		for exchange: Dictionary in all:
 			for id: String in exchange.get("gives", []):
 				ok(data["cards"].has(id) or data["places"].has(id), "%s gives %s" % [person, id])
@@ -351,6 +355,20 @@ func _written(data: Dictionary) -> void:
 				if line[0] == "a" and line[1].length() > 12:
 					ok(not said.has(line[1]) , "said twice: %s" % line[1])
 					said[line[1]] = true
+
+
+## Whoever asked gets two or three things to say back, in their own words, and each one is answered.
+func _check_replies(person: String, replies: Array, all: Array) -> void:
+	if replies.is_empty():
+		return
+	for who: String in ["cruz", "price"]:
+		var own: Array = replies.filter(func(reply: Dictionary) -> bool: return reply.get("only", who) == who)
+		ok(own.size() in [2, 3], "%s has a choice of answers for %s: %s" % [who, person, replies[0]["say"]])
+	for reply: Dictionary in replies:
+		ok(reply["say"] != "" and reply["say"].length() < 130 and reply["lines"].size() > 0, "it's short, and it's answered: %s" % reply["say"])
+		ok(reply.get("record", "promise") in ["promise", "lie"], "it's kept as something the court knows")
+		all.append(reply.merged({"lines": [["q", reply["say"]]] + reply["lines"]}, true))
+		_check_replies(person, reply.get("replies", []), all)
 
 
 func test_investigation_dots() -> void:
@@ -552,16 +570,50 @@ func test_investigation_pin_down_does_not_quote() -> void:
 		ok(data["words"].has(id), "%s has words to be spoken of" % id)
 		if info["kind"] != "statement":
 			continue
-		var words: Dictionary = data["words"][id]
-		if not words.has("press"):
-			ok(words["you"] != "", "%s can be held against them" % id)
-			continue
-		ok(words["press"][0].ends_with("?") and words["press"][1] != "" and words["you"] != "", "%s has a question and an answer" % id)
-		# Somebody with a written interview has their own questions, checked with the rest of it.
-		for verb: String in ["ask", "pin", "confront"]:
-			var said := game.line("cruz", verb, id if verb != "confront" else "i_tape", id if verb == "confront" else "", info["by"])
-			ok(not said.contains(info["text"]) and not said.contains("How do you know that?"), "%s about %s doesn't read it back: %s" % [verb, id, said])
-			ok(not said.contains(words["press"][1].replace("\"", "")), "and doesn't answer itself")
+		ok(not data["words"][id].has("you") and not data["words"][id].has("press"), "%s isn't read back by anybody" % id)
+		for by: String in ["cruz", "price"]:
+			for verb: String in ["ask", "pin", "confront"]:
+				var said := game.line(by, verb, id if verb != "confront" else "i_tape", id if verb == "confront" else "", info["by"])
+				ok(not said.contains(info["text"]) and "{" not in said, "%s about %s doesn't read it back: %s" % [verb, id, said])
+
+
+## No detective has only one way of saying something, and none comes round again until the others have been used.
+func test_investigation_shared_lines_vary() -> void:
+	var game := Investigation.new({"case": "starlite", "seed": 1, "detectives": ["cruz", "price"]})
+	var all := {}
+	for by: String in game.rules["lines"]:
+		for kind: String in game.rules["lines"][by]:
+			var ways: Array = game.rules["lines"][by][kind]
+			ok(ways.size() >= 3, "%s has several ways to %s" % [by, kind])
+			for way: String in ways:
+				ok(not all.has(way), "two of them are the same: %s" % way)
+				all[way] = true
+	_do(game, [{"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}, {"type": "approach", "detective": "cruz", "person": "nora"}])
+	var before := game.line("cruz", "intimidate", "t_robbery", "", "nora")
+	equal(game.line("cruz", "intimidate", "t_robbery", "", "nora"), before, "looking at the words doesn't use them up")
+	_do(game, [_say("cruz", "intimidate", "t_robbery")])
+	equal(game.people["nora"]["log"].back()["said"], before, "what was shown is what was said")
+	ok(game.line("cruz", "intimidate", "t_robbery", "", "nora") != before, "and next time it's something else")
+
+
+## Somebody who asks something back waits for an answer, and the player picks it.
+func test_investigation_replies() -> void:
+	var game := Investigation.new({"case": "starlite", "seed": 1, "detectives": ["cruz", "price"]})
+	_do(game, [{"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}, {"type": "inventory", "area": "office"}, {"type": "look", "item": "i_fuse"}, {"type": "approach", "detective": "cruz", "person": "nora"}])
+	var state: Dictionary = game.people["nora"]
+	game._await("nora", "cruz", [{"only": "price", "say": "Mine.", "lines": []}, {"say": "I promise.", "record": "promise", "tells": "i_fuse", "patience": -2, "gives": ["s_nora_out"], "lines": [["a", "All right."]], "replies": [{"say": "Good.", "lines": [["a", "Is it?"]]}]}])
+	equal(game.waiting("nora").size(), 1, "each detective only has their own words")
+	equal(game.dispatch(_say("cruz", "ask", "t_robbery")), "they're waiting for an answer", "nothing else comes first")
+	ok(game.dispatch({"type": "reply", "person": "nora", "choice": 1}) != "", "and it has to be one of the answers")
+	var patience: int = state["patience"]
+	equal(game.dispatch({"type": "reply", "person": "nora", "choice": 0}), "", "it's said")
+	equal(state["patience"], patience - 2, "it can cost something")
+	ok("s_nora_out" in game.case_file and game.first_words["s_nora_out"]["asked"] == "I promise.", "or bring something out")
+	equal(game.court["said"], [{"person": "nora", "by": "cruz", "block": 0, "kind": "promise", "said": "I promise."}], "a promise stays on file")
+	equal(game.told["nora"].map(func(entry: Dictionary) -> String: return entry["card"]), ["i_fuse"], "and so does what it gave away")
+	equal(state["log"].back()["lines"], [["cruz", "I promise."], ["nora", "All right."]], "both of them are heard")
+	equal(game.dispatch({"type": "reply", "person": "nora", "choice": 0}), "", "one answer can lead to another")
+	_do(game, [_say("cruz", "ask", "t_robbery")])
 
 
 ## A call fits between two trips. Nobody can show anything, and only some people can be reached that way.

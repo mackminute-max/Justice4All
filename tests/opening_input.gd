@@ -43,6 +43,8 @@ func _run() -> void:
 		_check(_where().ends_with("report_screen.gd"), "the report follows the crime by %s" % how)
 		await _use("Send them out", how)
 		_check(_main._screen.inv != null, "two detectives are sent out by %s" % how)
+		if _where().ends_with("squad_screen.gd"):
+			await _use("Skip", how)
 		await _use("Skip", how)
 		_check(_where().ends_with("scene_screen.gd"), "and arrive by %s" % how)
 	var before := JSON.stringify(_main._screen.inv.to_save())

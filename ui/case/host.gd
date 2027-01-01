@@ -10,6 +10,7 @@ const BoardSide := preload("res://ui/case/board_side.gd")
 const CaseFile := preload("res://ui/look/case_file.gd")
 const Catalog := preload("res://src/io/catalog.gd")
 const EndScreen := preload("res://ui/case/end_screen.gd")
+const Flags := preload("res://ui/look/flags.gd")
 const HubScreen := preload("res://ui/case/hub_screen.gd")
 const Investigation := preload("res://src/investigation/investigation.gd")
 const LabSheet := preload("res://ui/case/lab_sheet.gd")
@@ -21,11 +22,14 @@ const ReportScreen := preload("res://ui/case/report_screen.gd")
 const RadioSheet := preload("res://ui/case/radio_sheet.gd")
 const RoomView := preload("res://ui/case/room_view.gd")
 const RollCallScreen := preload("res://ui/case/roll_call_screen.gd")
+const Squad := preload("res://src/investigation/squad.gd")
+const SquadScreen := preload("res://ui/case/squad_screen.gd")
 const SceneScreen := preload("res://ui/case/scene_screen.gd")
 const TalkScreen := preload("res://ui/case/talk_screen.gd")
 
 const CASE := "starlite"
-const VERSIONS := ["", "b"]  # who did it changes with the telling, and so does some of what's there to find
+const VERSIONS := ["", "b", "m"]  # who did it changes with the telling, and so does some of what's there to find
+const NUMBERED := ["m", "", "b"]  # the number Test tools shows for each telling is its place here, counting from 1
 const TABS := {"People": ["person"], "Places": [], "Evidence": ["evidence"], "Statements": ["statement"], "Records": ["record"], "Subjects": ["topic", "personal"]}
 
 signal to_court(investigation: RefCounted)
@@ -36,6 +40,8 @@ var telling := "any"  # a particular one can be asked for, for testing
 var saves := SafeSave.new(CASE)
 ## What the player has open and has already seen. Saved with the case, and never read by the rules.
 var view := {}
+## The filters on the lists, while the Case File or notebook stays open.
+var list_memory := {}
 var _queue: Array = []  # comic pages still to play, each {pages, last}
 var _tying := {}  # {card, to}: something being pinned to the board
 
@@ -65,7 +71,7 @@ func start() -> void:
 
 
 static func _fresh() -> Dictionary:
-	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}}
+	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}, "sorts": {}, "squad": {}}
 
 
 ## The case begins when two detectives have been picked.
@@ -77,8 +83,10 @@ func send_out(detectives: Array) -> void:
 	view["who"] = detectives[0]
 	for id: String in inv.case_file:
 		view["read"][id] = true
+	_queue = []
+	_squad("start", 0)
+	_queue.append({"pages": Pages.arrival(inv), "last": "Go in"})
 	save()
-	_queue = [{"pages": Pages.arrival(inv), "last": "Go in"}]
 	refresh()
 
 
@@ -163,12 +171,15 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 	# A bulletin can bring somebody in at the end of anything.
 	if before["arrest"] and not inv.arrest.is_empty():
 		_queue.append({"pages": Pages.arrest(inv), "last": "Proceed"})
+	if inv.block != before["block"]:
+		_squad("end", before["block"])
 	if inv.phase == "over":
 		if inv.arrest.is_empty():
 			_queue.append({"pages": Pages.unsolved(inv), "last": "Proceed"})
 	elif inv.block != before["block"]:
 		view["open"] = ""
 		_queue.append({"pages": Pages.shift(inv), "last": "Proceed"})
+		_squad("start", inv.block)
 
 
 ## What somebody said, drawn. Told again only if a part of it is new.
@@ -190,9 +201,25 @@ func _end_of_talk(person: String) -> void:
 		view["versions"][person] = seen + fresh.map(func(entry: Array) -> String: return entry[0])
 
 
+## Lines up what somebody on the squad has to ask, if anybody does.
+func _squad(at: String, block: int) -> void:
+	var scene := Squad.pick(inv, at, block, view["squad"])
+	if not scene.is_empty():
+		view["squad"][scene["id"]] = -1
+		_queue.append({"squad": scene.merged({"block": block})})
+
+
+## Anybody on the squad, whether or not they're on this case: {name, ...}.
+func squad(id: String) -> Dictionary:
+	return inv.rules["detectives"].get(id, inv.rules["squad"].get(id, {}))
+
+
 func refresh() -> void:
 	if not _queue.is_empty():
 		var next: Dictionary = _queue.pop_front()
+		if next.has("squad"):
+			show_screen(SquadScreen.new(self, next["squad"], refresh))
+			return
 		play(next["pages"], next["last"], refresh)
 		return
 	match inv.phase:
@@ -285,6 +312,7 @@ func file_name() -> String:
 func _notebook(start_at: String) -> NotebookSheet:
 	var book := NotebookSheet.new(self, start_at)
 	book.closed.connect(func() -> void:
+		list_memory = {}
 		close_sheet()
 		if screen.has_method("_build"):
 			screen._build())
@@ -304,6 +332,7 @@ func file_at(id: String) -> void:
 		return
 	var file := _file("Case File", func(_id: String) -> bool: return true, id)
 	file.actions = _actions
+	file.flag_to = func(card: String, key: String) -> void: file_send(Flags.command(inv, card, key), card)
 	file.left_title = "The board"
 	file.left = BoardSide.new(self, id)
 	if inv.phase in ["desk", "warrant"]:
@@ -338,10 +367,8 @@ func _file(title: String, fits: Callable, start_at: String) -> CaseFile:
 	file.lines = ["%s / %s" % [inv.data["number"], inv.data["title"].to_upper()], "%s. %s" % [inv.time_name(), _left()], "Detectives %s" % " and ".join(inv.setup["detectives"].map(func(by: String) -> String: return title_of(by).get_slice(" ", 1)))]
 	for name_: String in TABS:
 		var ids: Array = inv.topics().filter(func(id: String) -> bool: return inv.card(id)["kind"] in TABS[name_] and fits.call(id))
-		match name_:
-			"Places": ids = inv.places.filter(fits)
-			"Evidence": ids.sort_custom(func(a: String, b: String) -> bool: return _rank(a) < _rank(b))
-			"Statements": ids = _by_speaker(ids)
+		if name_ == "Places":
+			ids = inv.places.filter(fits)
 		file.tabs.append({"name": name_, "ids": ids})
 	file.entry = _entry
 	file.words = func(id: String, text: String) -> Control: return linked(text, 15, id)
@@ -349,32 +376,21 @@ func _file(title: String, fits: Callable, start_at: String) -> CaseFile:
 		view["page"] = id
 		view["read"][id] = true
 	file.mark = _mark
+	file.flags = func(id: String) -> Dictionary: return Flags.state(inv, id)
+	file.sorts = view["sorts"]
+	file.sorts_changed = save
+	file.memory = list_memory
 	file.show_tab(0)
 	for i in file.tabs.size():
 		if start_at in file.tabs[i]["ids"]:
 			file.show_tab(i, start_at)
 	file.closed.connect(func() -> void:
 		_tying = {}
+		list_memory = {}
 		close_sheet()
 		if screen.has_method("_build"):
 			screen._build())
 	return file
-
-
-## Marked things in the order of their numbers, then the rest as they came in.
-func _rank(id: String) -> int:
-	return inv.number(id) if inv.number(id) > 0 else 100 + inv.topics().find(id)
-
-
-func _by_speaker(ids: Array) -> Array:
-	var speakers := []
-	for id: String in ids:
-		if inv.card(id)["by"] not in speakers:
-			speakers.append(inv.card(id)["by"])
-	var out := []
-	for who: String in speakers:
-		out.append_array(ids.filter(func(id: String) -> bool: return inv.card(id)["by"] == who))
-	return out
 
 
 func _left() -> String:
@@ -388,10 +404,10 @@ func taken_back(id: String) -> bool:
 
 func _mark(id: String) -> String:
 	if not view["read"].has(id) and not inv.data["places"].has(id):
-		return "star"
+		return "dot"
 	if taken_back(id):
 		return "no"
-	if id in inv.waiting_at_lab() or inv.requests.any(func(entry: Dictionary) -> bool: return entry["card"] == id):
+	if inv.requests.any(func(entry: Dictionary) -> bool: return entry["card"] == id):
 		return "clock"
 	return "pin" if inv.on_board(view["board"], id) or inv.boards[view["board"]]["subject"] == id else ""
 
@@ -509,11 +525,6 @@ func _actions(id: String) -> Array:
 			show_screen(HubScreen.new(self))})
 	if kind == "person" and not Pages.story(inv, id).is_empty():
 		out.append({"text": "See their version", "call": func() -> void: replay(Pages.version(inv, Pages.story(inv, id), false), "Back to the file", file_at.bind(id))})
-	if kind == "statement":
-		var now: String = inv.stances.get(id, "")
-		for value: String in ["believed", "doubted", "contradicted"]:
-			out.append({"text": {"believed": "I believe it", "doubted": "I doubt it", "contradicted": "It's contradicted"}[value], "fill": Look.TEAL if value == now else Look.PAPER,
-				"call": func() -> void: file_send({"type": "stance", "statement": id, "value": "" if value == now else value}, id)})
 	if inv.phase not in ["desk", "warrant"]:
 		return out
 	if inv.phase == "desk" and kind in ["person", "statement"] and inv.blocks_left() > 0:

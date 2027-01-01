@@ -3,6 +3,10 @@ extends "res://ui/case/case_screen.gd"
 ## The person is in the middle, both detectives' readings are on the left, the clipboard holds what to ask about, and the six actions are along the bottom.
 
 const VERBS := {"ask": "talk", "pin": "pin", "confront": "confront", "bluff": "bluff", "intimidate": "intimidate", "small": "small"}
+const Flags := preload("res://ui/look/flags.gd")
+const RoomView := preload("res://ui/case/room_view.gd")
+
+const REPLY := "reply:"  # an action's name, when they're waiting for the detective to say something back
 const STORY := "story:"  # an action's name, when the player is choosing which statement to confront
 
 var _person := ""
@@ -10,6 +14,8 @@ var _picking := false
 var _popup: Control  # what the subject being pointed at is
 var _scroller: Control  # the list of subjects, and how far down it is
 var _at := 0
+var _filter := ""
+var _sorting := {}
 
 
 func _ready() -> void:
@@ -38,6 +44,8 @@ func _build() -> void:
 	var heard := _exchange()
 	if heard and inv.is_silent(_person):
 		_say_caption("", "They're leaving. Nobody is under arrest, so nobody can stop them." if inv.walked_out(_person) else "They've said all they're going to say for now.")
+	elif heard and not inv.waiting(_person).is_empty():
+		_replies()
 	elif heard:
 		_subjects()
 		_actions()
@@ -51,9 +59,11 @@ func _place() -> Control:
 	if inv.phoning:
 		return Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 else "night"), "")
 	var at: Array = inv.data["sits"][_person]
-	if inv.setup.get("version", "") == "b" and Look.texture("res://art/rooms/%s-scene-b.png" % at[0]) != null and str(at[0]).begins_with("lanier"):
-		return Look.backdrop("res://art/rooms/%s-scene-b.png" % at[0], "")
-	return Look.backdrop("res://art/rooms/%s.png" % at[0], "")
+	var room := "res://art/rooms/%s.png" % at[0]
+	# At Lanier's the things in the picture differ from telling to telling, so the searched picture stands in.
+	if str(at[0]).begins_with("lanier"):
+		room = RoomView.versioned("res://art/rooms/%s-scene" % at[0], inv.setup.get("version", ""), room)
+	return Look.backdrop(room, "")  # the title card already says where this is
 
 
 func _where() -> String:
@@ -93,7 +103,7 @@ func _top_button(text: String, icon: String, fill: Color, action: Callable, x: f
 
 ## Anybody who might be a suspect, until they've given an answer.
 func _can_ask_in() -> bool:
-	return not inv.in_room() and not inv.is_silent(_person) and not inv.data["people"][_person].get("minor", false) and not inv.coming.has(_person) and not inv.answered_today(_person)
+	return not inv.in_room() and not inv.is_silent(_person) and inv.waiting(_person).is_empty() and not inv.data["people"][_person].get("minor", false) and not inv.coming.has(_person) and not inv.answered_today(_person)
 
 
 # --- What the detectives see ---
@@ -135,9 +145,25 @@ func _exchange() -> bool:
 	var log: Array = inv.people[_person]["log"].filter(func(entry: Dictionary) -> bool: return entry["block"] == inv.block)
 	var first := []
 	if inv.custody:
-		first.append(Look.Speech.told("%s reads them their rights, one line at a time. They sign the card." % host.first_name(inv.talks.keys()[0]), 366))
-	first.append_array(Look.Speech.shown(_first_look(), 366, most))
+		first = _rights(most)
+	else:
+		first.append_array(Look.Speech.shown(_first_look(), 366, most))
 	return _talk([first] + log.map(_answer.bind(most)), AREA)
+
+
+## The warning, out loud, before the first question. The second time it's shorter.
+func _rights(most: float) -> Array:
+	var by: String = inv.talks.keys()[0]
+	var time := "first" if inv.court["custody"].filter(func(visit: Dictionary) -> bool: return visit["person"] == _person).size() < 2 else "again"
+	var out := Look.Speech.shown(_first_look(), 366, most)
+	for words: String in inv.rules["warning"]["price" if by == "price" else "cruz"][time]:
+		out.append_array(_asked(by, words, most))
+	var said: Dictionary = inv.data["people"][_person].get("rights", {}).get(time, {"lines": []})
+	for line: Array in inv.Exchanges.spoken(said, by, "", _person):
+		out.append_array(_asked(line[0], line[1], most) if inv.rules["detectives"].has(line[0]) else Look.Speech.says(line[1], 366, most) if line[0] == _person else [Look.Speech.told(line[1], 366)])
+	if time == "first":
+		out.append(Look.Speech.told("The card is signed.", 366))
+	return out
 
 
 ## What the detectives notice before anybody speaks. On the telephone it's only what they can hear.
@@ -203,6 +229,7 @@ func _hide_about() -> void:
 
 func _subjects() -> void:
 	_lifted = true
+	var tools: Control
 	var list := Look.column([], 7)
 	if _picking:
 		for id: String in _stories():
@@ -222,7 +249,21 @@ func _subjects() -> void:
 				ids.append(id)
 		if view["topic"] not in ids:
 			ids.push_front(view["topic"])
+		# Everything that could be asked about is counted, and a filter looks through all of it.
+		var all: Array = ids.duplicate()
+		for id: String in inv.topics():
+			if id not in all and id != _person and _worth_showing(id):
+				all.append(id)
+		var how: String = view["sorts"].get("Interview", "usual")
+		tools = _sorting_tools(all, how)
+		if _filter != "":
+			ids = all.filter(func(id: String) -> bool: return Flags.matches(Flags.state(inv, id), _filter))
+		if how != "usual":
+			var added: Array = inv.topics()
+			ids.sort_custom(func(a: String, b: String) -> bool: return added.find(a) < added.find(b))
+			ids = Flags.sorted(ids, how, func(id: String) -> Dictionary: return Flags.state(inv, id).merged({"title": inv.card(id)["title"], "by": ""}))
 		for id: String in ids:
+			var state := Flags.state(inv, id)
 			var words := Look.row([], 8)
 			if inv.number(id) > 0:
 				words.add_child(Look.tag(inv, id, 24))
@@ -231,19 +272,48 @@ func _subjects() -> void:
 				words.add_child(Look.symbol("star", 16))
 			elif ["ask", "pin"].all(func(verb: String) -> bool: return _used_up(verb, id)):
 				words.add_child(Look.symbol("check", 16))
-			var card := Look.card(words, _take.bind(id), Look.TEAL if id == view["topic"] else Look.PAPER, 9)
+			if state["flag"] != "" or state["lab"] != "":
+				words.add_child(Flags.badges(state, 19))
+			var card := Look.card(words, _take.bind(id), Flags.fill(state), 9)
+			card.accessibility_name = inv.card(id)["title"]
 			card.mouse_entered.connect(_about.bind(id))
 			card.focus_entered.connect(_about.bind(id))
 			card.mouse_exited.connect(_hide_about)
 			card.focus_exited.connect(_hide_about)
-			list.add_child(card)
+			list.add_child(Flags.slid(card, id == view["topic"]))
 			if id == view["topic"]:
 				_stay(card, _at)
-	add_child(Look.place(Look.clipboard("Which doesn't fit?" if _picking else "Subjects", list, Vector2(340, 486), 352 if _picking else 300), 924, 234))
+		if ids.is_empty():
+			list.add_child(Look.wrapped("Nothing flagged that way.", 12.5))
+	add_child(Look.place(Look.clipboard("Which doesn't fit?" if _picking else "Subjects", list, Vector2(340, 486), 352 if _picking else 276, tools), 924, 234))
 	if not _picking:
 		var more := Look.button("Something else", func() -> void:
 			host.choose("Ask about", func(id: String) -> bool: return not inv.data["places"].has(id) and id != _person, "Ask about this", _take, view["topic"]), Look.PAPER, 19 / Look.text_scale)
 		add_child(Look.place(more, 960, 652, 200, 42))
+
+
+## The sort button and filters on the clipboard.
+func _sorting_tools(ids: Array, how: String) -> Control:
+	var states: Array = ids.map(func(id: String) -> Dictionary: return Flags.state(inv, id))
+	var filters := []
+	for key: String in Flags.COLORS:
+		var found: Array = states.filter(Flags.matches.bind(key))
+		if found.is_empty() and key != _filter:
+			continue
+		var names := []
+		for state: Dictionary in found:
+			var word := Flags.name_of(key, state["kind"])
+			if word not in names:
+				names.append(word)
+		filters.append({"key": key, "count": found.size(), "name": " / ".join(names)})
+	return Flags.tools(_sorting, how, ["usual", "old", "new", "abc", "flag"], filters, _filter, func(to: String) -> void:
+		view["sorts"]["Interview"] = to
+		host.save()
+		_at = 0
+		_build(), func(key: String) -> void:
+		_filter = key
+		_at = 0
+		_build(), _build)
 
 
 ## Somebody whose interview is written has things they know nothing about. Those stay off the list, and can still be found under Something else.
@@ -273,7 +343,11 @@ func _fresh() -> Array:
 
 func _story_card(text: String, id: String) -> Button:
 	var key := STORY + id
-	var card := Look.card(Look.wrapped(text, 13), _press.bind(key), Look.PAPER, 9)
+	var state := Flags.state(inv, id) if id != "" else {"flag": "", "lab": ""}
+	var words := Look.row([Look.wrapped(text, 13)], 8)
+	if state["flag"] != "":
+		words.add_child(Flags.badges(state, 19))
+	var card := Look.card(words, _press.bind(key), Flags.fill(state), 9)
 	card.mouse_entered.connect(_arm.bind(key))
 	card.focus_entered.connect(_arm.bind(key))
 	if _focus == null:
@@ -289,6 +363,28 @@ func _take(id: String) -> void:
 	_build()
 	if host.by_touch:
 		_about(id)
+
+
+# --- When they ask something back ---
+
+
+## They want to hear something before they go on. The exact words are on the cards, and nothing says which is better.
+func _replies() -> void:
+	_lifted = true
+	view["who"] = inv.people[_person]["pending"]["by"]
+	var list := Look.column([], 9)
+	var options: Array = inv.waiting(_person)
+	for i in options.size():
+		var key := REPLY + str(i)
+		var card := Look.card(Look.wrapped("\"%s\"" % options[i]["say"], 15, Look.LETTERER), _press.bind(key), Look.PAPER, 11)
+		card.accessibility_name = options[i]["say"]
+		card.mouse_entered.connect(_arm.bind(key))
+		card.focus_entered.connect(_arm.bind(key))
+		if _focus == null:
+			_focus = card
+		list.add_child(card)
+	add_child(Look.place(Look.clipboard("Your answer", list, Vector2(340, 486), 352), 924, 234))
+	_arm(REPLY + "0")
 
 
 # --- Saying it ---
@@ -326,6 +422,9 @@ func _used_up(verb: String, id: String) -> bool:
 
 func _arm(verb: String) -> void:
 	_now(verb)
+	if verb.begins_with(REPLY):
+		_say_caption(host.title_of(view["who"]), inv.waiting(_person)[int(verb.trim_prefix(REPLY))]["say"], "%s is waiting for an answer." % host.title_of(_person), 128, true)
+		return
 	var action := "confront" if verb.begins_with(STORY) else verb
 	if not verb.begins_with(STORY) and _problem(verb) != "":
 		var why := _problem(verb)
@@ -343,6 +442,12 @@ func _arm(verb: String) -> void:
 
 func _press(verb: String) -> void:
 	if _only_shown(verb):
+		return
+	if verb.begins_with(REPLY):
+		if host.send({"type": "reply", "person": _person, "choice": int(verb.trim_prefix(REPLY))}, true):
+			_verb = ""
+			_hear()
+			_build()
 		return
 	if verb == "confront" and not _stories().is_empty():
 		_picking = not _picking
@@ -362,7 +467,7 @@ func _finish() -> void:
 	var words := []
 	for by: String in inv.talks:
 		if inv.talks[by] == _person:
-			words.append("%s: %s" % [host.first_name(by), inv.data["people"][_person]["opinions"][by]])
+			words.append("%s: %s" % [host.first_name(by), inv.opinion(by, _person)])
 	words.append("Put %s on the witness list? They'd be told to expect a follow-up. The defense can question anyone on the list before a trial." % host.title_of(_person))
 	host.note(host.title_of(_person), "\n\n".join(words), [{"text": "List them", "call": _end.bind(true)}, {"text": "Leave them off", "fill": Look.PAPER, "call": _end.bind(false)}], true)
 

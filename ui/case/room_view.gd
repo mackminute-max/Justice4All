@@ -19,7 +19,7 @@ func _init(inv: RefCounted, area: String, outlined: Array, items: Array, names: 
 	if scene != null:
 		add_child(Look.picture(scene, "", Look.STAGE))
 	else:
-		add_child(Look.backdrop(room, ""))
+		add_child(Look.backdrop(room, str(inv.data["rooms"][area][1])))
 		if Look.texture(room) == null:
 			for fixture: Array in inv.area_info(area)["fixtures"]:
 				_block(fixture[0], fixture.slice(1), DARK, true)
@@ -36,29 +36,33 @@ func _init(inv: RefCounted, area: String, outlined: Array, items: Array, names: 
 			add_child(Look.place(Look.tag(inv, id, 28), clampf(at.x - 14, 4, Look.STAGE.x - 32), clampf(at.y - 14, 4, Look.STAGE.y - 32)))
 
 
-## Somebody who was warned has cleaned up, and in the second telling a few things differ. Both have pictures of their own.
+## A telling of the case may have its own drawing of something: <name>-<version>.png. Anything without one uses `otherwise`.
+static func versioned(name_: String, version: String, otherwise: String) -> String:
+	var own := "%s-%s.png" % [name_, version]
+	return own if version != "" and Look.texture(own) != null else otherwise
+
+
+## Somebody who was warned has cleaned up, and in some tellings a few things differ. Both have pictures of their own.
 static func scene_picture(inv: RefCounted, area: String) -> Texture2D:
 	var room: String = "res://art/rooms/%s-scene" % inv.data["rooms"][area][0]
 	if inv.site_of(area) in inv.cleaned and Look.texture(room + "-warned.png") != null:
 		return Look.texture(room + "-warned.png")
-	if inv.setup.get("version", "") == "b" and Look.texture(room + "-b.png") != null:
-		return Look.texture(room + "-b.png")
-	return Look.texture(room + ".png")
+	return Look.texture(versioned(room, inv.setup.get("version", ""), room + ".png"))
 
 
-## A drawn photograph of an item, if there is one. "i_ash" is ash.png and "w_ash" is w-ash.png, and the second telling may have its own.
-static func own_photo(id: String, second := false) -> Texture2D:
+## A drawn photograph of an item, if there is one. "i_ash" is ash.png and "w_ash" is w-ash.png, and a telling may have its own.
+static func own_photo(id: String, version := "") -> Texture2D:
 	var name_ := id.trim_prefix("i_")
+	if id == "i_ticket":
+		name_ = "carbon"  # "ticket" is the pawn ticket's
 	if id.begins_with("w_"):
 		name_ = "w-" + id.trim_prefix("w_") if id in ["w_ash", "w_tape"] else id.trim_prefix("w_")
-	if second and Look.texture("res://art/photos/%s-b.png" % name_) != null:
-		return Look.texture("res://art/photos/%s-b.png" % name_)
-	return Look.texture("res://art/photos/%s.png" % name_)
+	return Look.texture(versioned("res://art/photos/%s" % name_, version, "res://art/photos/%s.png" % name_))
 
 
 ## The photograph a detective took of something: its own picture, or that part of the scene, or a gray box until either is drawn.
 static func photo(inv: RefCounted, id: String, name_: String, area: Vector2) -> Control:
-	var own := own_photo(id, inv.setup.get("version", "") == "b")
+	var own := own_photo(id, inv.setup.get("version", ""))
 	var scene: Texture2D = scene_picture(inv, inv.data["items"][id]["area"]) if own == null and inv.is_item(id) else null
 	if scene != null:
 		var box: Array = inv.data["items"][id]["box"]

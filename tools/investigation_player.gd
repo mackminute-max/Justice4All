@@ -10,11 +10,14 @@ const Investigation := preload("res://src/investigation/investigation.gd")
 const RngStream := preload("res://src/core/rng_stream.gd")
 
 ## What an experienced detective would look at first, from the plain names on the lists.
-const FIRST := ["i_tape", "i_shoe", "i_shards", "i_paint", "i_drawer", "i_fuse", "i_sleep", "i_cash", "i_skates", "i_bulb", "i_chair", "i_keys"]
+const FIRST := ["i_ticket", "i_tape", "i_shoe", "i_shards", "i_paint", "i_drawer", "i_fuse", "i_sleep", "i_cash", "i_skates", "i_bulb", "i_chair", "i_keys"]
+const ELSEWHERE := ["cabrera", "marcy", "driver"]
 
 var game: Investigation
 var style: String
 var skip: Array  # items never marked
+var replying := -1  # always the first answer, or the second, or -1 for a different one each time
+var hurry := 1  # how many half days are left when it settles for enough
 var only := ""  # the one person it goes after, whatever the file says
 var _dice: RngStream
 
@@ -40,7 +43,13 @@ func play() -> Investigation:
 
 
 func _do(command: Dictionary) -> bool:
-	return game.dispatch(command) == ""
+	var done := game.dispatch(command) == ""
+	# Somebody who asks something back gets an answer, a different one from game to game.
+	for person: String in game.talks.values():
+		while not game.waiting(person).is_empty():
+			if game.dispatch({"type": "reply", "person": person, "choice": replying if replying >= 0 and replying < game.waiting(person).size() else (int(game.setup["seed"]) + game.commands.size()) % game.waiting(person).size()}) != "":
+				return done
+	return done
 
 
 # --- At the scene ---
@@ -218,7 +227,10 @@ func _desk() -> void:
 			_do({"type": "favor", "desk": "lab", "card": id})
 	if _file():
 		return
-	for person: String in game.callable():
+	# People who only know about something else come after everybody tied to the case.
+	var phones := game.callable()
+	phones.sort_custom(func(a: String, b: String) -> bool: return int(a in ELSEWHERE) < int(b in ELSEWHERE) if (a in ELSEWHERE) != (b in ELSEWHERE) else game.case_file.find(a) < game.case_file.find(b))
+	for person: String in phones:
 		if not game.people.has(person) and game.calls_left > 0 and _do({"type": "call", "by": game.setup["detectives"][1], "person": person}):
 			_interview(person, [game.setup["detectives"][1]], true)
 			_do({"type": "finish_talks"})
@@ -297,7 +309,7 @@ func _file() -> bool:
 		return false
 	_build(best)
 	var cause := Affidavit.probable_cause(game, best)
-	if cause == "strong" or cause == "enough" and game.blocks_left() <= 1:
+	if cause == "strong" or cause == "enough" and game.blocks_left() <= hurry:
 		return _do({"type": "arrest", "person": best, "how": "go"})
 	_ask_judge(best)
 	return false

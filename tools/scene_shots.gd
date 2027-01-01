@@ -1,6 +1,6 @@
 extends SceneTree
 ## Saves a picture of every room with all its markers down, to check where they sit.
-## xvfb-run godot --path . --rendering-driver opengl3 --script res://tools/scene_shots.gd -- <folder> [b|warned]
+## xvfb-run godot --path . --rendering-driver opengl3 --script res://tools/scene_shots.gd -- <folder> [b|m|warned]
 
 const Investigation := preload("res://src/investigation/investigation.gd")
 const RoomView := preload("res://ui/case/room_view.gd")
@@ -14,7 +14,7 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var mode: String = args[1] if args.size() > 1 else ""
 	root.size = Vector2i(1280, 720)
-	var inv: RefCounted = Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": 1, "version": "b" if mode == "b" else ""})
+	var inv: RefCounted = Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": 1, "version": "" if mode == "warned" else mode})
 	for id: String in inv.data["items"]:
 		inv.marked[id] = true
 	for area: String in inv.data["rooms"]:

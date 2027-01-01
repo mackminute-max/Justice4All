@@ -9,8 +9,8 @@ The Starlite robbery from jury selection to the record that goes in the drawer. 
 | `src/prosecution/defense.gd` | What the defense promises, asks and calls. It uses the investigation's own record: threats, bluffs, sworn mistakes, missed evidence |
 | `src/prosecution/jury.gd` | What six jurors believe and how they talk it out |
 | `data/prosecution/starlite.json` | Every line of testimony, each defendant's defense, and what the lawyers ask |
-| `data/prosecution/starlite_b.json` | Only what is different in the second telling of the case. It is laid over the first |
-| `data/prosecution/starlite_ready.json` | Ten finished investigations to try the courtroom with. `tools/make_ready.gd` plays and files them again |
+| `data/prosecution/starlite_b.json`, `starlite_m.json` | Only what is different in the other tellings of the case. Each is laid over the first |
+| `data/prosecution/starlite_ready.json` | Eleven finished investigations to try the courtroom with (the last is Manny Delgado). `tools/make_ready.gd` plays and files them again |
 | `data/prosecution/rules.json` | Costs, jurors, prosecutors, objections and shared lines |
 | `ui/look` | Shared by every new screen: paper boxes, buttons, portraits, comic panels, the Case File |
 | `ui/court` | The courtroom's screens |
@@ -63,3 +63,11 @@ The second checks mouse, touch and keyboard. The third presses random buttons fo
 - Mack's colors: coral #EE8189 is the main button, teal #75C3B3 is chosen, paper #FFFBF0 is everything else, and dark teal #206170 with light lettering is pointed at. Outlines never change.
 - What the keyboard is on has the same dark color, but only while the keyboard is in use.
 - Openings and closings show the courtroom (`COURT` in `ui/court/pages.gd`), never the evidence.
+
+## Words in court
+
+- A witness never tells the jury something in the same words as in the interview. `talk.own` is written again for court, and `tests/test_dialogue.gd` compares the two.
+- Witnesses can push back at a lawyer. When a judge steps in, it is said in the narration ("The judge tells him to answer").
+- `police.promise` in `rules.json`: a promise a detective made in an interview (`court["said"]`) is read back in cross, once the jury has heard from that person. It has no mark, so it isn't held against the case.
+- `fed` in a case: statement -> the things that give it away. If the detective had already told or shown one of them before the statement was made (`first_words[...]["shown"]`), the defense asks who brought it up first, and the statement counts as questioned (`shaken`).
+- `hall` in a case: what the two prosecutors and the defense lawyer say outside the courtroom before the openings, by whoever leads for the State. Nothing said there is about who did it.

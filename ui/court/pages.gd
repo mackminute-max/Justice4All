@@ -58,6 +58,16 @@ static func plea(trial: Trial) -> Array:
 		{"moment": "sentence-lectern", "see": "The judge's hands on a closed file", "who": trial.court["judge"], "words": "\"%s.\"" % (deal["sentence"].left(1).to_upper() + deal["sentence"].substr(1))}]}]
 
 
+## The two prosecutors and the other side, out in the hall. Nothing said here is about who did it.
+static func hall(trial: Trial) -> Array:
+	var said: Array = trial.court.get("hall", {}).get(trial.team[0] if not trial.team.is_empty() else "", [])
+	if said.is_empty():
+		return []
+	return [{"title": "Outside the courtroom", "note": "", "panels": said.map(func(line: Array) -> Dictionary:
+		var name_: String = trial.lawyer()["name"] if line[0] == trial.court["lawyer"] else trial.title_of(line[0])
+		return {"person": [line[0], "calm"], "see": name_, "who": name_, "says": line[1].trim_prefix("\"").trim_suffix("\"")})}]
+
+
 static func openings(trial: Trial) -> Array:
 	var ours: Array = trial.promises.map(func(part: String) -> Dictionary: return {"words": trial.pre.promise_line(part), "who": trial.court["parts"][part]["name"]})
 	if ours.is_empty():
@@ -190,7 +200,7 @@ static func picture(trial: Trial, id: String) -> Dictionary:
 
 
 static func _photograph(trial: Trial, id: String) -> Dictionary:
-	var own := RoomView.own_photo(id, trial.inv.setup.get("version", "") == "b")
+	var own := RoomView.own_photo(id, trial.inv.setup.get("version", ""))
 	if own != null:
 		return {"image": own}
 	var info: Dictionary = trial.inv.data["items"].get(id, {})

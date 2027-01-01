@@ -2,6 +2,8 @@ extends RefCounted
 ## Interviews written as short conversations instead of single answers. Each one is said once, so nobody ever repeats a line.
 ## Somebody whose interview is written this way has "exchanges" in their data. A line is [who, words, only]:
 ## who is q (whoever is asking), p (their partner), a (the person) or n (something the detectives can see).
+## An exchange can end with the person waiting for an answer. Then it has "replies", and the player picks what the detective says back:
+## {only, when, say, lines, gives, patience, law, tells, record, replies}. "tells" is a card the reply gives away. "record" is promise or lie, and stays on file.
 ## only is cruz or price (the line belongs to that detective's version) or both (it needs the partner in the room).
 
 
@@ -22,7 +24,7 @@ static func next(game: RefCounted, person: String, by: String, verb: String, id:
 				return {}
 			var weak: Dictionary = info["breaks"].get(statement, {})
 			if id in weak.get("cards", []) and game.is_solid(id):
-				return {"key": "break:" + statement, "lines": weak["lines"], "gives": weak["gives"], "broke": true}
+				return {"key": "break:" + statement, "lines": weak["lines"], "gives": weak["gives"], "replies": weak.get("replies", []), "broke": true}
 			var why := _first(game, person, "explain:" + id, info["explains"].get(id, []))
 			return why if not why.is_empty() else _first(game, person, "deny:" + statement, info["denials"].get(statement, []))
 		"bluff":
@@ -56,6 +58,12 @@ static func _first(game: RefCounted, person: String, key: String, options: Array
 		if not game.people[person]["played"].has(name_) and game.holds(options[i].get("when", {}), person):
 			return options[i].merged({"key": name_})
 	return {}
+
+
+## What the detective can say back when the person has asked something and is waiting: [{say, lines, gives, ...}]. Each detective has their own words.
+static func replies(game: RefCounted, person: String, by: String, options: Array) -> Array:
+	var asker := "price" if by == "price" else "cruz"
+	return options.filter(func(option: Dictionary) -> bool: return option.get("only", asker) == asker and game.holds(option.get("when", {}), person))
 
 
 ## The lines as they'll be spoken: [speaker, words]. "said" is the detective's opening line when the exchange doesn't write its own.

@@ -7,6 +7,7 @@ var _host := preload("res://ui/court/host.gd")
 const Options := preload("res://ui/look/options.gd")
 const Settings := preload("res://ui/look/settings.gd")
 const Slots := preload("res://src/io/slots.gd")
+const CaseHost := preload("res://ui/case/host.gd")
 var _panel: Control  # the options or the saves, over the main menu
 var _case := preload("res://ui/case/host.gd")
 
@@ -134,10 +135,11 @@ func _new_game(saved: bool) -> void:
 
 ## Ways into the parts of the game that are still being tested by themselves.
 func _tools() -> void:
-	note("Test tools", "Shortcuts for trying one part at a time.", [
-		{"text": "Starlite, no opening", "call": _main.start_case, "fill": Look.TEAL},
-		{"text": "Starlite, culprit 1", "call": _main.start_case.bind(""), "fill": Look.TEAL},
-		{"text": "Starlite, culprit 2", "call": _main.start_case.bind("b"), "fill": Look.TEAL},
+	var choices := [{"text": "Starlite, no opening", "call": _main.start_case, "fill": Look.TEAL}]
+	for i in CaseHost.NUMBERED.size():
+		if CaseHost.NUMBERED[i] in CaseHost.VERSIONS:
+			choices.append({"text": "Starlite, culprit %d" % (i + 1), "call": _main.start_case.bind(CaseHost.NUMBERED[i]), "fill": Look.TEAL})
+	note("Test tools", "Shortcuts for trying one part at a time.", choices + [
 		{"text": "Trial test", "call": _files, "fill": Look.TEAL},
 		{"text": "Case generator", "call": _main.show_casegen, "fill": Look.TEAL}])
 
@@ -147,8 +149,13 @@ func _files() -> void:
 	var page := Control.new()
 	page.add_child(Look.backdrop("res://art/rooms/district_day.png", "The squad room"))
 	page.add_child(Look.title_card("Trial test", "Choose a file", "Starlite, December 1983", Look.GOLD))
-	page.add_child(Look.place(Look.box(Look.wrapped("Six investigations of the same robbery, worked by different detectives. Each one found different things. You can try the same file again and argue it differently.", 15), Look.PAPER, 12), 300, 20, 700, 66))
+	page.add_child(Look.place(Look.box(Look.wrapped("Investigations of the same robbery, worked by different detectives. Each one found different things. You can try the same file again and argue it differently.", 15), Look.PAPER, 12), 300, 20, 700, 66))
 	var cases: Array = _host.ready_cases()
+	# However many there are, they stay on the screen.
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 14)
 	for i in cases.size():
 		var game = _host.Trial.Investigation.restore(cases[i])
 		var count := func(kind: String) -> int: return game.case_file.filter(func(id: String) -> bool: return game.card(id)["kind"] == kind).size()
@@ -157,8 +164,11 @@ func _files() -> void:
 			Look.wrapped("Detectives %s." % " and ".join(game.setup["detectives"].map(func(id: String) -> String: return str(game.detective(id)["name"]).get_slice(" ", 1))), 14),
 			Look.wrapped("%d statements, %d pieces of evidence, %d records." % [count.call("statement"), count.call("evidence"), count.call("record")], 14)], 6)
 		var card := Look.card(Look.row([Look.portrait(who, "calm", game.card(who)["title"], Vector2(120, 180)), side], 12), _main.start_court.bind(i), Look.PAPER, 14)
-		page.add_child(Look.place(card, 16 + (i % 3) * 418, 150 + (i / 3) * 262, 406, 246))
+		card.set_meta("least", 246.0)
+		card.custom_minimum_size = Vector2(398, 246)
+		grid.add_child(card)
 		if i == 0:
-			Look.focus(card)
+			Look.focus.call_deferred(card)
+	page.add_child(Look.place(Look.scroll(grid), 8, 130, 1264, 586))
 	page.add_child(Look.place(Look.button("Back", menu, Look.PAPER, 24), 1150, 24, 110, 48))
 	show_screen(page)

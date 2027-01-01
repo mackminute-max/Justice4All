@@ -1,0 +1,120 @@
+{
+ "cues": {
+  "patience": [
+   ["I'm at work. I've got two lines blinking.", "One more, and then I have to put somebody through."],
+   ["Can you hold? No. Go ahead. I'll let it ring.", "Is there a reason you're not asking him this?"],
+   []
+  ],
+  "law": [
+   [],
+   [],
+   []
+  ],
+  "done": ["I'm going to hang up and call my dad.", "I don't want to talk about him any more. I'm sorry."],
+  "lawyer": []
+ },
+ "exchanges": {
+  "dutton": [{"gives": ["s_marcy_small"], "lines": [
+    ["q", "How's your father been lately?", "cruz"],
+    ["q", "How's your dad doing?", "price"],
+    ["a", "He says he's fine too. He doesn't sleep. I told him, make it a hundred people. I told him my in-laws' yard, they've got a yard. And he said two hundred. He does this. He got me a pony once, for a day, and there were no lights when we got home."],
+    ["q", "He's fine. We're talking to everybody who worked there.", "cruz"],
+    ["q", "He's fine. We talk to everybody.", "price"],
+    ["a", "He says he's fine too. He doesn't sleep. I told him make it a hundred people. I told him my in-laws' yard. He said two hundred."]
+  ], "replies": [
+    {"only": "cruz", "say": "It sounds as though he wants it to be nice.", "patience": 1, "lines": [
+      ["a", "He wants it to be nice for the people he owes a wedding to. I just want him to sit down."]
+    ]},
+    {"only": "cruz", "say": "Did he say how he'd pay for it?", "patience": -1, "lines": [
+      ["a", "You'd have to ask him that. Why would you ask me that?"]
+    ]},
+    {"only": "price", "say": "It's his party too.", "patience": 1, "lines": [
+      ["a", "That's what my mother said. And then she moved to Ocala."]
+    ]},
+    {"only": "price", "say": "Two hundred costs money.", "law": 1, "lines": [
+      ["a", "I know what it costs. I'm the one who called the hall."]
+    ]}
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "When did you talk to him last?", "cruz"],
+    ["q", "Last time you talked to him?", "price"],
+    ["a", "Thursday. He calls Thursdays. He sang to me, he did the whole song. He does that when it's been a bad week."]
+  ]}],
+  "p_dutton_wedding": [{"gives": ["s_marcy_small"], "lines": [
+    ["q", "Congratulations, by the way. When is it?", "cruz"],
+    ["q", "So. June.", "price"],
+    ["a", "June sixteenth. Do you know, everybody I talk to says \"Good luck\"? What happened to \"Congratulations\"?"]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Is your mother helping?", "cruz"],
+    ["q", "Your mother in on this?", "price"],
+    ["a", "She's in Ocala. Since Easter. He tells people she's at the store."]
+  ]}],
+  "t_robbery": [{"gives": [], "lines": [
+    ["q", "Did he tell you about the robbery?", "cruz"],
+    ["q", "What'd he say about the rink?", "price"],
+    ["a", "That somebody robbed Nora, and it was terrible, a woman her age, and did I want chicken or beef."]
+  ]}, {"gives": [], "verb": "pin", "lines": [
+    ["q", "Did he say how he'd heard about it?", "cruz"],
+    ["q", "He say how he knew?", "price"],
+    ["a", "The radio, I think. I wasn't, I was trying to talk about the chicken. Should I have been listening?"]
+  ]}],
+  "t_night": [{"gives": [], "lines": [
+    ["q", "Would you know where he was on Wednesday night?", "cruz"],
+    ["q", "Where's your dad on a Wednesday?", "price"],
+    ["a", "The lodge. He's always at the lodge. I don't know. I'm twenty-two, I don't check up on him."]
+  ]}],
+  "t_games": [{"gives": [], "lines": [
+    ["q", "Did you ever work with him, on the machines?", "cruz"],
+    ["q", "You grow up around those machines?", "price"],
+    ["a", "I counted quarters on the kitchen floor. I could do a fifty-dollar bag by feel, with the TV on. I thought that's what everybody's dad had. I went to Lisa's house and I said, where's your quarters?"]
+  ]}],
+  "t_money": [{"gives": [], "lines": [
+    ["q", "Has he ever had money trouble that you knew of?", "cruz"],
+    ["q", "He broke?", "price"],
+    ["a", "He'd never tell me. If I ask, he gives me twenty dollars. So I quit asking, because then he'd have the twenty."]
+  ]}],
+  "nora": [{"gives": [], "lines": [
+    ["q", "Do you know Mrs. Pell?", "cruz"],
+    ["q", "Know Nora Pell?", "price"],
+    ["a", "I had my ninth birthday there. She found my tooth. Did he hurt her? The man?"],
+    ["q", "No. She's all right.", "cruz"],
+    ["q", "No.", "price"]
+  ]}],
+  "tolliver": [{"gives": [], "lines": [
+    ["q", "Do you know Ray Tolliver?", "cruz"],
+    ["q", "Tolliver. Friend of your dad's.", "price"],
+    ["a", "Uncle Ray. He's giving a toast. We're all scared of it."]
+  ]}],
+  "w_invite": [{"gives": [], "lines": [
+    ["q", "The invitations are still in the box.", "cruz"],
+    ["q", "Two hundred invitations. Nobody's mailed any.", "price"],
+    ["a", "He said they went out! He said he took them to the post office himself. I've been wondering why no one's called."]
+  ]}],
+  "s_marcy_small": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "What did he say, when you asked for a smaller one?", "cruz"],
+    ["q", "Why wouldn't he cut it down?", "price"],
+    ["a", "He said, \"What'll I tell Buffalo?\" That's Kevin's family. Kevin doesn't care. Kevin would do it at the courthouse."]
+  ]}]
+ },
+ "breaks": {},
+ "denials": {},
+ "explains": {},
+ "bluffs": {},
+ "intimidate": {},
+ "small": {
+  "fair": [{"gives": [], "lines": [
+    ["q", "Is this a bad time to call?", "cruz"],
+    ["q", "So. This your work number?", "price"],
+    ["a", "Yes, and she's looking at me. It's insurance. Do you need any?"]
+  ]}],
+  "strong": [{"gives": [], "lines": [
+    ["q", "What's he like, your fiancé?", "cruz"],
+    ["q", "So. He treat you right?", "price"],
+    ["a", "Kevin? He fixes furnaces. In Florida. I said, Kevin, think about it. He's thinking about it. He's very sweet."]
+  ]}],
+  "weak": [{"gives": [], "lines": [
+    ["q", "You sound like him. Your father.", "cruz"],
+    ["q", "You've got his voice.", "price"],
+    ["a", "Is that supposed to be nice? I'm asking."]
+  ]}]
+ }
+}

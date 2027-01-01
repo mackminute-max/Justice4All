@@ -62,6 +62,7 @@ var turned_down := {}  # "person:how" -> how often they've given that answer, so
 var _replaying := false  # a save is being opened. Older ones brought people in without asking.
 var used := {}  # "ability:detective:person" or "ability:detective:scene" -> true
 var stances := {}  # statement -> believed, doubted or contradicted
+var flags := {}  # card -> yes, no or witness: the player's own notes. No rule reads them.
 var boards: Array[Dictionary] = []  # {subject, pins: [{card, to, rel}], places: {card: [x, y]}}
 var draft := {}  # the affidavit: {board, subject, lines: [{card, to, rel, in}], wants: {thing: the card behind it}}
 var news: Array[Dictionary] = []  # {title, text, gives}
@@ -78,10 +79,12 @@ var spoken: Array[String] = []  # people who had nothing more to say by the time
 var radioed := false  # the one call from the car
 var by_radio := false  # that call is being made now
 var submitted: Array[Dictionary] = []  # locked copies: {kind, place, block, draft, approved, words, wants, struck}
-var court := {"witnesses": [], "threats": [], "bluffs": [], "overstated": [], "left_out": [], "searches": [], "custody": [], "voluntary": [], "lineups": [], "polygraph": []}
+var court := {"witnesses": [], "threats": [], "bluffs": [], "overstated": [], "left_out": [], "searches": [], "custody": [], "voluntary": [], "lineups": [], "polygraph": [], "said": []}
 var ending := {}
 var first_words := {}  # statement -> {by, block, verb, asked, shown}: who asked, when, and what this person had been shown or told by then
 var told := {}  # person -> [{card, by, block, claimed}], in the order the detectives brought things up
+var turns := {}  # which of a detective's ways of saying something comes next
+var _way_of := ""  # the one about to be said
 var replaced := {}  # statement -> the statement that took its place, when somebody changed their story
 var _filed := {}  # a finished investigation kept as it was filed, for trying the courtroom by itself
 
@@ -97,11 +100,18 @@ func _init(run_setup: Dictionary) -> void:
 	requests_left = rules["records_per_shift"]
 	subpoenas_left = rules["subpoenas_per_block"]
 	case_file.assign(data["start"])
+	# For testing one interview by itself: what the detectives already have to ask about.
+	for id: String in setup.get("known", []):
+		if id not in case_file:
+			case_file.append(id)
 	for id: String in data["places"]:
 		if data["places"][id].get("known", false):
 			places.append(id)
 	boards = [_new_board()]
 
+
+const UNWRITTEN_OPINIONS := {"lawyer": "\"They asked for a lawyer. That's the end of them talking to us.\"",
+	"lost": "\"They ran out of patience with us. We won't get any more out of them today.\""}
 
 static var _loaded := {}  # "case:version" -> its data. Every game reads the same copy, and nothing in play ever writes to it.
 
@@ -191,7 +201,8 @@ func dispatch(command: Dictionary) -> String:
 
 
 func _apply(c: Dictionary) -> String:
-	if phase == "over":
+	# The player's notes can still change while the case is being tried.
+	if phase == "over" and c["type"] not in ["stance", "flag"]:
 		return "the case is finished"
 	match c["type"]:
 		"roles": return _roles(c["roles"])
@@ -200,6 +211,7 @@ func _apply(c: Dictionary) -> String:
 		"mark": return _mark(c["item"], c["on"])
 		"approach": return _approach(c["detective"], c["person"])
 		"talk": return _talk(c["by"], c["verb"], c["card"], c.get("statement", ""))
+		"reply": return _reply(c["person"], c["choice"])
 		"ability": return _ability(c["by"])
 		"end_talk": return _end_talk(c["person"], c["witness"])
 		"release": return _release()
@@ -229,6 +241,7 @@ func _apply(c: Dictionary) -> String:
 		"book_polygraph": return _book_polygraph()
 		"polygraph": return _polygraph(c["person"])
 		"stance": return _stance(c["statement"], c["value"])
+		"flag": return _flag(c["card"], c["value"])
 		"board_new": return _board_new()
 		"board_subject": return _board_subject(c["board"], c["subject"])
 		"pin": return _pin(c["board"], c["card"], c["to"], c["rel"])
@@ -305,7 +318,7 @@ func area_info(area: String) -> Dictionary:
 	return scene(site_of(area))["areas"][area]
 
 
-## What is really in a place. Somebody who was warned has had time to move things.
+## What is really in a place. Somebody who was warned has had time to move things, and some places change on their own.
 func is_there(id: String) -> bool:
 	var only: String = data["items"][id].get("only", "")
 	return only == "" or (only == "warned") == (site_of(data["items"][id]["area"]) in cleaned)
@@ -423,7 +436,7 @@ func reading(by: String, person: String) -> Dictionary:
 	return out
 
 
-## How the case's own writing speaks of a card: {the, you: a statement told back in the second person, press: [a question about one detail, its answer]}.
+## How the case's own writing speaks of a card: {the: what a detective calls it in the middle of a sentence}.
 func words(id: String) -> Dictionary:
 	return data.get("words", {}).get(id, {})
 
@@ -433,42 +446,64 @@ func about(id: String) -> String:
 	return words(id).get("the", "this: " + str(card(id)["title"]).left(1).to_lower() + str(card(id)["title"]).substr(1))
 
 
+## The next of a detective's own ways of saying something. Each is used once before any comes round again.
+## Nothing counts as said until _spoken() is told, so the screen can show the words first.
+func _way(ways: Array, of: String) -> String:
+	_way_of = of
+	return ways[int(turns.get(of, 0)) % ways.size()]
+
+
+func _spoken() -> void:
+	if _way_of != "":
+		turns[_way_of] = int(turns.get(_way_of, 0)) + 1
+	_way_of = ""
+
+
+func _shared(by: String, kind: String, fill := {}) -> String:
+	var who := "price" if by == "price" else "cruz"
+	var filled := _way(rules["lines"][who][kind], "%s:%s" % [who, kind]).format(fill)
+	# A thing's name can land at the start of a sentence.
+	for i in filled.length() - 2:
+		if filled[i] in ".?!" and filled[i + 1] == " ":
+			filled[i + 2] = filled[i + 2].to_upper()
+	return filled[0].to_upper() + filled.substr(1)
+
+
 ## The exact words the detective will say.
 func line(by: String, verb: String, id: String, statement := "", to := "") -> String:
+	_way_of = ""
 	var info := card(id)
 	if card(id).has("lineup"):
-		return "I've got six photographs here. Take your time. Do you know anybody?"
+		return _shared(by, "lineup")
 	if to != "" and people.has(to) and Exchanges.written_for(self, to):
 		var written := Exchanges.next(self, to, by, verb, id, statement)
 		if not written.is_empty() and written["lines"][0][0] == "q":
 			return Exchanges.spoken(written, by, "", to)[0][1]
+	# Nobody wants their own words read back to them, so these only name what was talked about.
+	var fill := {"it": about(id), "st": about(statement) if statement != "" else "", "name": ""}
+	if info["kind"] == "statement":
+		fill["name"] = str(card(info["by"])["title"]).trim_prefix("Officer ").get_slice(" ", 0)
 	match verb:
 		"ask", "pin":
 			if info["kind"] in ["topic", "person", "personal"]:
-				return info[verb]
+				return info.get("%s_%s" % [verb, by], info[verb])
 			if info["kind"] == "statement":
-				if info["by"] == to:
-					# Nobody wants their own words read back to them. Each statement has a question about one detail of it.
-					return "Let's go back to %s. Is there anything you left out?" % about(id) if verb == "ask" else str(words(id).get("press", ["How do you know that?"])[0])
-				return "%s told us this: \"%s\" %s" % [card(info["by"])["title"], info["text"], "What do you say to that?" if verb == "ask" else "What can you tell me about that, exactly?"]
-			if verb == "ask":
-				return "I'd like to show you something. What can you tell me about %s?" % about(id)
-			return "Take a good look at %s. %s" % [about(id), "Have you ever handled that, or moved it?" if info["kind"] == "evidence" else "Is there anything in there you can explain?"]
+				return _shared(by, "back" if info["by"] == to else "other", fill)
+			return _shared(by, "show" if verb == "ask" or info["kind"] != "evidence" else "handled", fill)
 		"confront":
-			var claim := "You're not telling me the truth." if statement == "" else "You told us %s." % words(statement)["you"] if words(statement).has("you") else "You said, \"%s\"" % card(statement)["text"]
+			if statement == "":
+				return _shared(by, "accuse")
 			match info["kind"]:
-				"topic", "person", "personal":
-					return "%s I don't believe you." % claim if statement != "" else claim
-				"statement":
-					if info["by"] == to:
-						return "%s You also told us %s. Which is it?" % [claim, words(id)["you"]] if words(id).has("you") else "%s But you also said, \"%s\"" % [claim, info["text"]]
-					return "%s %s says, \"%s\"" % [claim, card(info["by"])["title"], info["text"]]
-			return "%s Then explain %s." % [claim, about(id)]
+				"topic", "person", "personal": return _shared(by, "doubt", fill)
+				"statement": return _shared(by, "own" if info["by"] == to else "told", fill)
+			return _shared(by, "against", fill)
 		"bluff":
-			return data["items"].get(id, {}).get("bluff", "The lab found your prints on the %s." % info["title"].to_lower() if is_item(id) else "We've got somebody who saw you there.")
+			if data["items"].get(id, {}).has("bluff"):
+				return data["items"][id]["bluff"]
+			return _shared(by, "prints" if is_item(id) else "seen", fill)
 		"intimidate":
-			return info["threat"] if info.has("threat") else detective(by)["threat"]
-	return detective(by)["small"]
+			return info["threat"] if info.has("threat") else _way(detective(by)["threat"], by + ":threat")
+	return _way(detective(by)["small"], by + ":small")
 
 
 ## Which of the six pictures to show. The same rules apply to everyone, so it says nothing about guilt.
@@ -496,6 +531,8 @@ func ability_problem(by: String, person := "") -> String:
 		return "already used here" if used.has("%s:%s:scene:%s" % [kind, by, site]) else ""
 	if person == "" or talks.get(by, "") != person or is_silent(person):
 		return "only while talking to somebody"
+	if not waiting(person).is_empty():
+		return "they're waiting for an answer"
 	return "already used in this interview" if used.has("%s:%s:%s:%d" % [kind, by, person, block]) else ""
 
 
@@ -853,6 +890,8 @@ func ask_in_problem(by: String, person: String) -> String:
 		return "they've already said they'll come"
 	if in_room():
 		return "they're already here"
+	if not waiting(person).is_empty():
+		return "they're waiting for an answer"
 	if asked.has(_asked_in(person)):
 		return "you've had their answer for this half shift"
 	if phase in ["scene", "talk"]:
@@ -874,8 +913,13 @@ func _asked_in(person: String) -> String:
 
 
 ## The exact words.
-func ask_in_line(by: String, how: String) -> String:
-	return detective(by)["invite" if how == "persuade" else "press_in"]
+func ask_in_line(by: String, how: String, person := "") -> String:
+	_way_of = ""
+	var own: Dictionary = data["people"].get(person, {}).get("asked_in", {}).get("by", {}).get(by, {})
+	if own.has(how) and not turns.has("%s:%s:%s" % [by, how, person]):
+		_way_of = "%s:%s:%s" % [by, how, person]
+		return own[how]
+	return _way(detective(by)["invite" if how == "persuade" else "press_in"], "%s:%s" % [by, how])
 
 
 ## Whether they'll come. It depends on what sort of person they are, how accused they feel, and who is asking. It never looks at what they did.
@@ -902,7 +946,8 @@ func _ask_in(by: String, person: String, how: String) -> String:
 		calls_left -= 1
 	asked[_asked_in(person)] = true
 	var yes := willing(person, by, how)
-	var said := ask_in_line(by, how)
+	var said := ask_in_line(by, how, person)
+	_spoken()
 	var words_: Array = data["people"][person]["asked_in"][("" if how == "persuade" else "pressed_") + ("yes" if yes else "no")]
 	var key := "%s:%s:%s" % [person, how, yes]
 	var reply: String = words_[mini(turned_down.get(key, 0), words_.size() - 1)]
@@ -952,7 +997,7 @@ func _go_home() -> void:
 			coming.erase(person)
 		elif block > int(coming[person]["block"]) + 1:
 			coming.erase(person)
-			news.append({"title": card(person)["title"], "text": "Came in, sat on the bench for an hour, and went home. You'd have to ask again.", "gives": []})
+			news.append({"title": card(person)["title"], "text": "Sgt. Varney: \"%s\"" % _varney("bench"), "gives": []})
 
 
 ## Somebody who came in on their own feet can leave the same way.
@@ -991,13 +1036,14 @@ func _open_with(person: String) -> void:
 	var lines := Exchanges.spoken(first, here_[0], here_[1] if here_.size() > 1 else "", person)
 	_remember_words(person, here_[0], "ask", person, "", first.get("gives", []))
 	state["log"].append({"by": here_[0], "verb": "open", "card": "", "said": "", "text": Exchanges.as_text(lines, person), "lines": lines, "gives": _gain(first.get("gives", [])), "tag": "", "cue": "", "block": block, "face": expression(person)})
+	_await(person, here_[0], first.get("replies", []))
 
 
 func _meet(person: String) -> void:
 	var info: Dictionary = data["people"][person]
 	if not people.has(person):
 		people[person] = {"patience": info["patience"] * 2, "law": info["law"] * 2, "was": {"patience": info["patience"], "law": info["law"]},
-			"played": {}, "broken": [], "flags": {}, "pressure": 0, "pressed": 0, "lawyer": false, "lawyer_block": -1, "returned": false, "block": block, "last": "", "log": [], "witness": null, "visits": 1, "opened": -1}
+			"played": {}, "broken": [], "flags": {}, "pressure": 0, "pressed": 0, "lawyer": false, "lawyer_block": -1, "returned": false, "block": block, "last": "", "log": [], "witness": null, "visits": 1, "opened": -1, "pending": {}}
 	elif people[person]["block"] != block:
 		var state: Dictionary = people[person]
 		state["patience"] = maxi(state["patience"], info["back"] * 2)
@@ -1008,6 +1054,7 @@ func _meet(person: String) -> void:
 		state["last"] = ""
 		state["flags"].erase("threatened")
 		state["pressure"] = 0
+		state["pending"] = {}
 	else:
 		return
 	if leaned.has(person):
@@ -1028,6 +1075,8 @@ func talk_problem(by: String, verb: String, id: String, statement := "") -> Stri
 		return "they've asked for a lawyer"
 	if is_silent(person):
 		return "that conversation is over"
+	if not waiting(person).is_empty():
+		return "they're waiting for an answer"
 	if verb not in VERBS:
 		return "unknown action"
 	if verb not in data["people"][person].get("verbs", VERBS):
@@ -1058,6 +1107,7 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 	var state: Dictionary = people[person]
 	var cost: Dictionary = rules["cost"]
 	var said := line(by, verb, id, statement, person)
+	_spoken()
 	var whole := Exchanges.next(self, person, by, verb, id, statement) if Exchanges.written_for(self, person) and not card(id).has("lineup") else {}
 	# Threats and small talk are the same whatever the subject, unless something personal is behind them.
 	var subject := id
@@ -1113,6 +1163,7 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 				answer = _match_reply(person, by, "small", id, whole)
 	state["patience"] = maxi(0, state["patience"])
 	state["law"] = maxi(0, state["law"])
+	var confessed: bool = state["flags"].has("confessed")
 	answer = _breaking_point(person, verb, answer)
 	_remember_words(person, by, verb, id, said, answer.get("gives", []))
 	if tag == "broke":
@@ -1131,6 +1182,55 @@ func _talk(by: String, verb: String, id: String, statement: String) -> String:
 		lines = Exchanges.spoken(answer, by, partner, person, "" if answer["lines"][0][0] == "q" else said)
 		answer = answer.merged({"text": Exchanges.as_text(lines, person)}, true)
 	state["log"].append({"by": by, "verb": verb, "card": id, "said": said, "text": answer["text"], "lines": lines, "gives": gained, "tag": tag, "cue": _cue(person, before), "block": block, "face": expression(person)})
+	# Somebody who has just given it all up isn't waiting for anything.
+	if confessed == state["flags"].has("confessed"):
+		_await(person, by, answer.get("replies", []))
+	return ""
+
+
+## The person has asked something, or won't go on until they hear something back.
+func _await(person: String, by: String, options: Array) -> void:
+	people[person]["pending"] = {}
+	var fits := Exchanges.replies(self, person, by, options)
+	if not fits.is_empty() and not is_silent(person):
+		people[person]["pending"] = {"by": by, "replies": fits}
+
+
+## What the detective could say back, while somebody is waiting for it.
+func waiting(person: String) -> Array:
+	return people[person]["pending"].get("replies", []) if people.has(person) and not is_silent(person) else []
+
+
+## Says one of them. What it does to the person is up to the case. What it gives away, promises or makes up stays on file.
+func _reply(person: String, choice: int) -> String:
+	if person not in talks.values() or waiting(person).is_empty():
+		return "nobody is waiting for an answer"
+	if choice < 0 or choice >= waiting(person).size():
+		return "choose one of the answers"
+	var state: Dictionary = people[person]
+	var by: String = state["pending"]["by"]
+	var picked: Dictionary = waiting(person)[choice]
+	var most: Dictionary = data["people"][person]
+	var before := {"patience": dots(state["patience"]), "law": dots(state["law"])}
+	state["pending"] = {}
+	state["was"] = before
+	for key: String in ["patience", "law"]:
+		state[key] = clampi(state[key] + int(picked.get(key, 0)), 0, maxi(state[key], int(most[key]) * 2))
+	if picked.has("face"):
+		state["last"] = picked["face"]
+	var gives: Array = picked.get("gives", [])
+	_remember_words(person, by, "reply", person, picked["say"], gives)
+	if picked.has("tells") and not told.get(person, []).any(func(entry: Dictionary) -> bool: return entry["card"] == picked["tells"]):
+		told[person] = told.get(person, []) + [{"card": picked["tells"], "by": by, "block": block, "claimed": false}]
+	if picked.has("record"):
+		court["said"].append({"person": person, "by": by, "block": block, "kind": picked["record"], "said": picked["say"]})
+	var partner := ""
+	for other: String in talks:
+		if other != by and talks[other] == person:
+			partner = other
+	var lines := Exchanges.spoken(picked, by, partner, person, picked["say"])
+	state["log"].append({"by": by, "verb": "reply", "card": "", "said": picked["say"], "text": Exchanges.as_text(lines, person), "lines": lines, "gives": _gain(gives), "tag": "", "cue": _cue(person, before), "block": block, "face": expression(person)})
+	_await(person, by, picked.get("replies", []))
 	return ""
 
 
@@ -1158,8 +1258,6 @@ func _answer(person: String, verb: String, id: String) -> Dictionary:
 	if kind == "statement" and card(id)["by"] == person:
 		if id in people[person]["broken"]:
 			return {"text": info["misc"].get("changed", info["misc"]["repeat"]), "waste": true}
-		if verb == "pin" and words(id).has("press"):
-			return {"text": words(id)["press"][1], "gives": []}
 		return {"text": info["misc"].get("more", info["misc"].get("own", "")), "waste": true}
 	elif verb == "pin":
 		kind = "pin"
@@ -1191,7 +1289,14 @@ func holds(when: Dictionary, person: String) -> bool:
 		return false
 	if when.has("flag") and not people[person]["flags"].has(when["flag"]):
 		return false
+	if when.has("promised") and not promised(person, when["promised"]):
+		return false
 	return not (when.has("not_flag") and people[person]["flags"].has(when["not_flag"]))
+
+
+## Whether somebody was promised something with this word in it.
+func promised(person: String, word: String) -> bool:
+	return court["said"].any(func(said: Dictionary) -> bool: return said["person"] == person and said["kind"] == "promise" and word in said["said"])
 
 
 func _confront(person: String, statement: String, id: String, whole: Dictionary) -> Dictionary:
@@ -1404,6 +1509,15 @@ func conflict(person: String) -> Array:
 
 
 ## Ends an interview. The player decides if this person goes on the witness list.
+## What a detective made of somebody, going by how the interview went: "opinions", or "opinions_lawyer" once they've asked
+## for one, or "opinions_lost" once they've run out of patience. Each is {detective: line}.
+func opinion(by: String, person: String) -> String:
+	var how := "lawyer" if people.has(person) and people[person]["lawyer"] else "lost" if people.has(person) and people[person]["patience"] <= 0 else ""
+	if how == "":
+		return data["people"][person]["opinions"][by]
+	return data["people"][person].get("opinions_" + how, {}).get(by, UNWRITTEN_OPINIONS[how])
+
+
 func _end_talk(person: String, witness: bool) -> String:
 	if person not in talks.values() or person in closed:
 		return "nobody is talking to them"
@@ -1484,6 +1598,19 @@ func _stance(id: String, value: String) -> String:
 	if id not in case_file or card(id)["kind"] != "statement" or value not in STANCES:
 		return "mark a statement"
 	stances[id] = value
+	return ""
+
+
+## Relevant or not for a thing or a subject. Involved, not or a witness for a person.
+func _flag(id: String, value: String) -> String:
+	var kind: String = card(id)["kind"] if id in case_file else ""
+	var allowed: Array = ["", "yes", "no", "witness"] if kind == "person" else ["", "yes", "no"] if kind in ["evidence", "topic", "personal"] else []
+	if value not in allowed:
+		return "that can't be flagged that way"
+	if value == "":
+		flags.erase(id)
+	else:
+		flags[id] = value
 	return ""
 
 
@@ -1666,7 +1793,7 @@ func _broadcast(target: String, hurry: bool) -> String:
 	asked["broadcast:" + target] = true
 	var found: Dictionary = data.get("broadcasts", {}).get(target, {})
 	var name_: String = data["places"][target]["name"] if data["places"].has(target) else card(target)["title"]
-	var reply := {"title": "Patrol: %s" % name_, "text": found.get("text", "Patrol drove around for an hour and has nothing to report."), "gives": found.get("gives", [])}
+	var reply := {"title": "Patrol: %s" % name_, "text": found.get("text", "\"Drove around an hour. QRU. You want them to try it again tomorrow, or you want the car back?\""), "gives": found.get("gives", [])}
 	if hurry:
 		favors -= 1
 		answer = {"title": reply["title"], "text": reply["text"], "gives": _gain(reply["gives"])}
@@ -1933,9 +2060,18 @@ func _radio(request: Dictionary) -> String:
 	if problem != "":
 		return problem
 	radioed = true
+	if not answer.has("varney"):
+		answer = {"title": "Sgt. Varney", "text": "\"%s\"%s" % [_varney(request["type"]), "\n\n%s" % answer["text"] if answer.has("text") else ""], "gives": answer.get("gives", [])}
 	if request["type"] != "book_polygraph":
 		calls_left -= 1
 	return ""
+
+
+## The desk sergeant answers every call from the car, and never the same way twice running.
+func _varney(kind: String) -> String:
+	var said := _way(rules["varney"][kind], "varney:" + kind)
+	_spoken()
+	return said
 
 
 # --- The arrest ---
@@ -1967,7 +2103,7 @@ func _arrest(person: String, how: String) -> String:
 	var last := blocks_left() <= 0
 	if how == "apb" and not last:
 		apb = person
-		answer = {"title": "All points bulletin", "text": "Every car in the county has the name and the description. Patrol will bring %s in." % card(person)["title"], "gives": []}
+		answer = {"title": "Sgt. Varney", "text": "\"%s\"" % _varney("arrest"), "gives": [], "varney": true}
 		return ""
 	# What they knew when they put the cuffs on is what counts. Nothing that comes back afterward can help.
 	if _book(person, how, block if last else block + 1):
@@ -2004,9 +2140,12 @@ func _hand_over() -> String:
 ## Opening a place up. It gets a half day of its own, and is worked like the first scene. Somebody who knew what the police had may have cleaned up first.
 func _serve(place: String, consent: String) -> void:
 	var owner: String = data["place_of"][place]
-	if warned.has(owner) and warned[owner] < (int(arrest["block"]) if in_custody(owner) else block) and data["sites"][place].get("cleans", false):
+	var site_info: Dictionary = data["sites"][place]
+	var tipped: bool = warned.has(owner) and warned[owner] < (int(arrest["block"]) if in_custody(owner) else block) and site_info.get("cleans", false)
+	# Some places change by themselves as time goes by, with nobody having been warned of anything.
+	if tipped or site_info.has("cleans_from") and block >= int(site_info["cleans_from"]):
 		cleaned.append(place)
-	court["searches"].append({"place": place, "block": block, "finds": [], "warned": place in cleaned, "consent": consent, "wants": warrants.get(place, []) if consent == "" else [], "outside": []})
+	court["searches"].append({"place": place, "block": block, "finds": [], "warned": tipped, "consent": consent, "wants": warrants.get(place, []) if consent == "" else [], "outside": []})
 	site = place
 	news = []
 	roles = {}

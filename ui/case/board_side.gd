@@ -2,6 +2,7 @@ extends Control
 ## The left side of the Case File: the corkboard, or the two steps that tie something to it.
 ## The subject is at the top center. A string and its label take their color from the relationship the player chose, right or wrong.
 
+const Flags := preload("res://ui/look/flags.gd")
 const Look := preload("res://ui/look/look.gd")
 
 const CORK := Color("C9975C")
@@ -96,17 +97,22 @@ func _board() -> void:
 
 
 func _add(id: String, content: Control) -> void:
-	var chosen: bool = id == _chosen or id == "subject" and _chosen == inv.boards[_index]["subject"]
+	var who: String = inv.boards[_index]["subject"] if id == "subject" else id
+	var state: Dictionary = Flags.state(inv, who) if who != "" else {"flag": "", "lab": ""}
 	var node := Look.sheet_of(content, "res://art/interface/index-card.png", 9, 16)
-	if chosen:
-		var ring := Panel.new()
-		var line := StyleBoxFlat.new()
-		line.draw_center = false
-		line.border_color = Look.HOVER
-		line.set_border_width_all(4)
-		ring.add_theme_stylebox_override("panel", line)
-		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		node.add_child(ring)
+	if state["flag"] != "" or state["lab"] != "":
+		# The card takes the flag's color, with its symbol at the corner.
+		var paper := node.get_theme_stylebox("panel")
+		if paper is StyleBoxTexture:
+			paper.modulate_color = Flags.fill(state)
+		else:
+			content.get_parent().remove_child(content)
+			node.queue_free()
+			node = Look.box(content, Flags.fill(state), 9, 4)
+		var signs := Flags.badges(state, 18)
+		node.draw.connect(func() -> void:
+			signs.position = Vector2(node.size.x - 14, -6))
+		node.add_child(signs, false, Node.INTERNAL_MODE_BACK)
 	var pin := Look.texture("res://art/interface/pushpin.png")
 	if pin != null:
 		# The pin is drawn over the card, which lays out only its words.

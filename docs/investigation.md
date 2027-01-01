@@ -46,7 +46,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 | Search warrant | Free, written at the desk ahead of time | Next half shift |
 | Arrest in person | A half shift, booking included. Can also be made on the last evening | Same half shift |
 | Ask somebody in | A phone call, or nothing if a detective is already talking to them. The interview takes a half shift | At once. A yes holds through the next half shift |
-| APB | Free | Under arrest by the next half shift |
+| BOLO | Free | Under arrest by the next half shift |
 | Photo lineup | Free. Records must have sent a booking record for that person, or they are under arrest | At once, as a card to show in interviews |
 | In-person lineup | A half shift, if the suspect will stand in it. Somebody under arrest has no choice | Same half shift |
 | Patrol broadcast | Free | Next half shift, or at once for a favor |
@@ -57,13 +57,13 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 **The scene.** One partner searches and the other talks to up to four people. If nobody is there, both search. A room is listed first, and everything in it is there from the start, under a plain name. There is time to examine 20 things, or 25 with both searching. Examining something photographs it for the Case File. Markers are free, on anything listed. On release, Forensics takes what has a marker to the District and the rest is gone, except in the photographs. Interviews never add things to a room.
 
-**Two tellings.** A new game quietly picks one of two versions of the case, with a different person responsible in each. `starlite_b.json` holds only what differs, and is laid over the first. Nothing on screen says which one is being played.
+**Three tellings.** A new game quietly picks one of three versions of the case, with a different person responsible in each: Cal Dutton (the base files), Skip Lanier (`_b`) and Manny Delgado (`_m`). The later files hold only what differs, and are laid over the first. Nothing on screen says which one is being played. Test tools numbers them 1 Manny, 2 Dutton, 3 Skip.
 
 **Searches.** A place is searched with a warrant, or because somebody who lives or works there agreed. A search is its own half shift, with its own rooms. When somebody agrees during a visit, the search can start then and there. When they refuse, one partner can stay at the door while the other goes to the judge: the answer is immediate, and an approved search happens in the same half shift. An owner who was warned may have cleaned up first, and a yes that follows a threat can be fought in court.
 
 **What a warrant covers.** The affidavit names up to three things to look for, each with a card from the board behind it. The judge strikes the ones the card doesn't back up. Anything found can still be taken. What wasn't on the warrant is marked, and the defense can challenge it as outside plain view. A refused application can't go in again until the board has something new.
 
-**The radio.** Each trip has one call to the District, which counts as one of the phone calls. It can ask Records for something, put out a broadcast or an APB, call in a favor or book the polygraph examiner. `radio` in the rules lists them.
+**The radio.** Each trip has one call to the District, which counts as one of the phone calls. It can ask Records for something, put out a broadcast or a BOLO, call in a favor or book the polygraph examiner. `radio` in the rules lists them.
 
 **Phone calls.** Between shifts there is time for two short calls, to anybody with a telephone. They use the same written conversations as an interview.
 
@@ -90,6 +90,8 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 Nothing says whether a person is honest. The detectives give opinions, with their own bias, and the player marks a statement as believed or doubted.
 
+**Flags and sorting.** The player's own notes, in `ui/look/flags.gd`. No rule reads them, apart from the statement stances, which the affidavit already used. Statements are believed, doubted or contradicted; evidence and subjects relevant or not; people involved, not involved or witness. Each has a color and a symbol, and evidence with no flag shows where the lab is with it. The Case File, the notebook and the interview's subjects can be sorted and filtered by them, and flags can still be changed during the trial.
+
 **The board.** The subject, or John Doe, is at the top. The player pins things and picks the relationship. A string shows its color even if the connection is wrong.
 
 **The affidavit.** It asks for a search, and nothing else. It is blank until a board is committed, and lines can be left out. It needs enough support, and something that ties the person to the place. Claiming more than a thing shows, or a result the lab hasn't given, counts against it.
@@ -97,6 +99,32 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 **The arrest.** There is no paperwork before it, and the desk only warns that it takes probable cause. `probable_cause()` in `affidavit.gd` weighs the whole Case File, not one board. Without it a judge throws the case out at the first appearance, and the case is lost. With it, there are two more half shifts of police work, even if the arrest came at the very end. Then the file goes to the State Attorney. It can be sent early. An arrest can be of the wrong person.
 
 **No random rolls.** The same choices always give the same case.
+
+### Talking back
+
+- An exchange can end with `replies`. The person waits, and nothing else can be said until one is picked (`reply {person, choice}`). Ending the interview is allowed. `only` keeps a reply to one detective. A reply has `say` and `lines`, and may have `patience`, `law`, `gives`, `tells` (a detail of the case it gives away), `record` (`promise` or `lie`, kept in `court["said"]`) and more `replies`.
+- Nothing needed for the case is behind a single reply, and no reply is marked as the right one.
+- The detectives' shared lines are in `rules.json` under `lines`, and take turns so the same words don't come back. A person's own invitation is in their `asked_in.by`.
+- The rights warning is spoken: `warning` in `rules.json`, and the person's `rights`.
+
+### How people talk
+
+Everybody has an entry in [voices.md](voices.md): read it first. The numbers here describe somebody who talks as much as Nora. The entry says who does, and who stays short.
+
+- "What happened?" gets a story of 60 to 120 words over two to four balloons, with the detective nudging in between. "What time?" gets a plain answer.
+- Sentences are joined with "and", "so", "because" and "but". A story has one small detail in it that nobody needs.
+- An answer ends on the thought, not on a joke. A short answer means something.
+- A longer answer never gives away what another question is for.
+- The end of an interview has a line for each detective: `opinions`, or `opinions_lost` once patience is gone, or `opinions_lawyer` once they ask for a lawyer.
+- A site with `cleans_from` counts as cleaned from that half shift on, with nobody warned of anything. Artie fits the van's new lamp this way.
+- How each person talks is in [voices.md](voices.md).
+
+### The squad
+
+- `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Bell, Vega and Sgt. Varney ask; Cruz and Price answer them, never each other. The case doesn't change. They're only written for Cruz and Price. `"when": {"promised": [person, word]}` holds once somebody was promised something with that word in it; in an interview it is `"promised": word`.
+- A topic, a person or a personal card can have `ask_price` and `pin_price` beside `ask` and `pin`. They are what Price says when nothing is written for the person being asked.
+- `opinions_lost` and `opinions_lawyer`, beside `opinions`, are what the detectives say when the interview ended because patience ran out or a lawyer was asked for.
+- Sgt. Varney answers the radio, sends patrol out, puts out a BOLO and books people in: `varney` in `rules.json` and `broadcasts` in the case file.
 
 ## Files
 
@@ -108,8 +136,8 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 | Board to affidavit, what a judge says, and probable cause | `src/investigation/affidavit.gd` |
 | Numbers, detectives, relationships, wording shared by all cases | `data/investigation/rules.json` |
 | The case | `data/investigation/starlite.json` |
-| The second telling, only what differs | `data/investigation/starlite_b.json` |
-| What happened, read only by the closed door and the report | `data/investigation/starlite_truth.json`, `starlite_truth_b.json` |
+| The other tellings, only what differs | `data/investigation/starlite_b.json`, `starlite_m.json` |
+| What happened, read only by the closed door and the report | `data/investigation/starlite_truth.json`, `starlite_truth_b.json`, `starlite_truth_m.json` |
 | Screens | `ui/case/` |
 
 The engine takes commands through `dispatch()`, which returns an empty string or the reason it refused. A save is the setup and the list of commands. After a rule or case change, an old save may not replay to the same place.
@@ -155,23 +183,27 @@ godot --headless --path . --script res://tests/desk_walk.gd
 godot --headless --path . --script res://tools/investigation_report.gd -- 16
 ```
 
-The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The fifth goes through every tile on the desk, asking somebody in, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` for the second telling. Eight games for each pair of detectives, in the first telling:
+The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The fifth goes through every tile on the desk, asking somebody in, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` or `m` for another telling. How often the right person is arrested, over eight games for each pair of detectives:
 
-| Way of playing | Right person | Wrong person | Nobody | Thrown out | Strong case | Average half shift of arrest |
-|---|---|---|---|---|---|---|
-| Careful | 100% | 0% | 0% | 0% | 98% | 6.0 |
-| Mark everything | 100% | 0% | 0% | 0% | 98% | 6.0 |
-| Mark nothing | 42% | 58% | 0% | 0% | 42% | 6.8 |
-| Threaten everyone | 50% | 50% | 0% | 0% | 50% | 6.8 |
-| Confront first | 50% | 50% | 0% | 0% | 50% | 6.5 |
-| Careful, but never bluff | 100% | 0% | 0% | 0% | 98% | 6.0 |
-| Bluff often | 100% | 0% | 0% | 0% | 98% | 6.0 |
-| Release the scene before talking | 84% | 0% | 16% | 0% | 81% | 6.6 |
-| Random | 0% | 0% | 52% | 48% | 0% | 8.0 |
+| Way of playing | Dutton | Skip | Manny |
+|---|---|---|---|
+| Careful | 98% | 38% | 100% |
+| Mark everything | 98% | 71% | 100% |
+| Mark nothing | 46% | 2% | 0% |
+| Threaten everyone | 52% | 0% | 8% |
+| Confront first | 46% | 0% | 0% |
+| Careful, but never bluff | 98% | 38% | 100% |
+| Bluff often | 98% | 83% | 100% |
+| Release the scene before talking | 96% | 19% | 100% |
+| Random | 0% | 0% | 0% |
 
-The second telling is harder on purpose, because its evidence points at the wrong person first. There the careful player arrests the right one 67% of the time, and marking everything or bluffing gets there every time.
+The Skip telling is harder on purpose, because its evidence points at the wrong person first. The test player also calls on everybody it knows of in turn, so Manny and Artie take half shifts from it there. Left to skip them, it finds Skip about 62% of the time when careful.
 
 How to read it:
 
 - The player in this report knows which proof breaks which story and what each thing is worth on a board. A person doesn't, so real results will be lower. Use it to compare rows.
-- **Bluffing pays in the second telling, and not in the first.**
+- **Bluffing pays in the Skip telling, and not in the others.**
+
+### People from outside the case
+
+Hilda Cabrera (robbed in October, her market can be visited), Marcy Dutton (Cal's daughter, by phone) and Lloyd Gaines (drives the 11:05, by phone) fill in the road around the rink. Nothing they say points at anybody, both tellings have them saying the same things, and their cards carry `no_court`, so the prosecution never sees them. Mrs. Cabrera's portrait and market are gray until they are drawn. Marcy says her mother has been in Ocala since Easter, which is why Cal says "she used to" about his wife.

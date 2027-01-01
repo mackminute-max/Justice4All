@@ -4,7 +4,7 @@ extends SceneTree
 ## Add "-- trial" to run only the tests with that word in their name.
 
 const SUITES := [
-	preload("res://tests/test_core.gd"),
+	preload("res://tests/test_core.gd"), preload("res://tests/test_dialogue.gd"),
 	preload("res://tests/test_field.gd"),
 	preload("res://tests/test_court.gd"),
 	preload("res://tests/test_run.gd"),
@@ -15,6 +15,7 @@ const SUITES := [
 	preload("res://tests/test_investigation.gd"),
 	preload("res://tests/test_arrest.gd"),
 	preload("res://tests/test_ask_in.gd"),
+	preload("res://tests/test_flags.gd"),
 	preload("res://tests/test_case.gd"),
 	preload("res://tests/test_pretrial.gd"),
 	preload("res://tests/test_rest_of_trial.gd"),

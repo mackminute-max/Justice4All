@@ -53,10 +53,10 @@ func _interview_marks(y := 138.0) -> void:
 	for i in most:
 		var on := i < left
 		var mark := Look.box(Look.symbol("talk", 24, Look.INK if on else Color("B5B0A6")), Look.TEAL if on else Look.PAPER, 6, 0, 2)
-		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mark.tooltip_text = Look.tip(("Time for an interview." if on else "An interview already used.") + " %d of %d left here this half shift." % [left, most])
 		row.add_child(mark)
 	var paper := Look.box(row, Look.PAPER, 9, 4)
-	paper.tooltip_text = "Interviews left here this half shift: %d of %d" % [left, most]
+	paper.tooltip_text = Look.tip("Interviews left here this half shift: %d of %d" % [left, most])
 	paper.accessibility_name = paper.tooltip_text
 	add_child(Look.place(paper, 16, y))
 
@@ -100,13 +100,15 @@ func _ability(by: String, person: String) -> Button:
 	if inv.ability_problem(by, person) != "":
 		return null
 	var info: Dictionary = inv.rules["abilities"][inv.detective(by)["ability"]]
-	return Look.button(info["name"], func() -> void:
+	var button := Look.button(info["name"], func() -> void:
 		host.note(info["name"], info["text"], [{"text": "Use it", "call": func() -> void:
 			if inv.dispatch({"type": "ability", "by": by}) != "":
 				host.note(host.first_name(by), "%s doesn't see anything out of place right now." % host.first_name(by) if info["at"] == "scene" else "%s has nothing to go on yet." % host.first_name(by))
 				return
 			host.save()
 			_build()}]), Look.PAPER, 16 / Look.text_scale)
+	button.tooltip_text = Look.tip(info["text"])
+	return button
 
 
 func _build() -> void:

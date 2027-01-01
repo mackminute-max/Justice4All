@@ -70,7 +70,19 @@
    "w_sboots",
    "r_photos",
    "i_coat",
-   "i_cassette"
+   "i_cassette",
+   "i_ticket",
+   "s_manny_door",
+   "s_manny_ticket",
+   "s_manny_there",
+   "s_manny_notthere",
+   "s_tina_manny",
+   "s_manny_size",
+   "s_artie_order",
+   "w_orders",
+   "w_mroll",
+   "w_mshoes",
+   "w_mstub"
   ],
   "crime": [
    "s_nora_robbery",
@@ -114,7 +126,15 @@
    "s_dutton_hialeah",
    "r_hialeah",
    "r_flamenco",
-   "s_marek_flamenco"
+   "s_marek_flamenco",
+   "s_nora_unsure",
+   "s_nora_threat",
+   "s_nora_change",
+   "s_manny_change",
+   "s_manny_night",
+   "s_raul_couch",
+   "s_denny_voice",
+   "s_cabrera_two"
   ],
   "away": [
    "s_denny_van",
@@ -147,7 +167,15 @@
    "s_tina_home",
    "i_oil",
    "i_paintcan",
-   "r_payphone"
+   "r_payphone",
+   "s_manny_couch",
+   "s_manny_order",
+   "s_artie_backward",
+   "s_artie_key",
+   "r_bakery",
+   "w_bakery",
+   "s_driver_runner",
+   "w_scrap"
   ],
   "after": [
    "w_crib",
@@ -164,7 +192,16 @@
    "s_denny_notthere",
    "s_denny_wrong",
    "r_nora",
-   "r_denny_1981"
+   "r_denny_1981",
+   "s_manny_heard",
+   "s_manny_home",
+   "s_artie_road",
+   "s_artie_manny",
+   "s_fine_late",
+   "r_manny",
+   "r_artie",
+   "w_timecard",
+   "w_mphoto"
   ]
  },
  "also": {
@@ -245,7 +282,7 @@
     "blunts": [
      "debt"
     ],
-    "text": "\"Sure, I'm behind with the bank. Anybody in games is behind.\"",
+    "text": "\"Sure, I'm behind,\" he says. \"Everybody in games is behind. You buy the machine on time, and by the time you own it the kids want a different one. I'm telling you before he does.\"",
     "why": "The jury heard it from him first"
    },
    {
@@ -256,7 +293,7 @@
     "blunts": [
      "closet"
     ],
-    "text": "\"Somebody told me about the closet. I don't recall who.\" It doesn't help much.",
+    "text": "\"The closet, all right,\" he says. \"You go in ten places a day, and everybody's got a piece of it, and by supper you couldn't tell me who gave you what.\" He looks for who it was. It doesn't help much.",
     "why": "The jury heard it from him first"
    }
   ],
@@ -269,7 +306,7 @@
      "when",
      "print"
     ],
-    "text": "\"A fingerprint doesn't have a date on it. I can tell you whose. I can't tell you when.\"",
+    "text": "\"Whose, I can tell you. When, I can't. There's no date on a fingerprint.\"",
     "why": "The jury heard it from your own expert"
    },
    {
@@ -291,7 +328,7 @@
     "blunts": [
      "cousin"
     ],
-    "text": "\"He's four months behind on the garage. If I was going to lie for somebody, it wouldn't be him.\"",
+    "text": "\"He's my cousin, and he's into me for four months,\" he says. \"If I thought he had any money I'd have been the first one to look. I love the guy. I'd love him better in somebody else's garage.\"",
     "why": "The jury heard it from him first"
    }
   ]
@@ -372,7 +409,8 @@
     "Could he squeeze into a ten?",
     "You sell him boots?",
     "You there that night?"
-   ]
+   ],
+   "close": "The man who ordered his skates told you. He couldn't stand up in a ten."
   },
   "x_skip_phone": {
    "breaks": {
@@ -471,7 +509,7 @@
    "title": "It was a Ford",
    "text": "The paint and the plastic came from a Ford. Cal Dutton drives a Chevrolet.",
    "short": "it wasn't his van",
-   "close": "What hit that dumpster was a Ford. He drives a Chevrolet. The State's own laboratory told you that.",
+   "close": "What hit that dumpster was a Ford. He drives a Chevrolet.",
    "like": "paint"
   },
   "x_dutton_hialeah": {
@@ -498,7 +536,7 @@
    "outs": [
     [
      "So you were stealing from a bank that night, and not from a rink?",
-     "\"When you say it like that.\""
+     "\"When you say it like that. Yes.\""
     ],
     [
      "And that isn't the first place you told the police you were. Or the second?",
@@ -535,7 +573,7 @@
     "cards": [
      "s_dutton_heard"
     ],
-    "text": "\"I said the radio, first,\" he says. \"I say the radio about everything.\""
+    "text": "\"I said the radio, first,\" he says. \"Where do you hear anything? I say the radio.\""
    },
    "counter": [
     "s_dutton_nospoke"
@@ -553,14 +591,14 @@
    "slip": "\"I heard it from somebody. I heard it from her.\"",
    "open": [
     "Why did you call?",
-    "\"My cup. It says World's Okayest Dad. My daughter gave it to me.\"",
+    "\"My cup. It says World's Greatest Dad. My daughter gave it to me.\"",
     [
      "s_dutton_tina"
     ]
    ],
    "lead": "Tina Moreau told you about that closet, didn't she?",
    "recall": "Tina Moreau told you",
-   "close": "He knew about the closet because the girl at the snack bar told him, on the telephone, in tears. She'll tell you so herself.",
+   "close": "He knew about the closet because the girl at the snack bar told him, on the telephone, in tears.",
    "grant": [
     "Why'd you call?",
     "You tell the detectives that?",
@@ -571,9 +609,9 @@
    "part": "crime",
    "worth": 3,
    "title": "Up a flight of stairs",
-   "text": "He came at ten, and he left after midnight. Two machines, one flight of stairs. I have a bill of sale. I'd like to know if I still own them.",
+   "text": "Luis Ortega. I have a bar, in Hialeah, a small one. This man came at ten o'clock that night to sell me two games, a bowling one and one with a cowboy, and we had to carry them up my stairs, and he left after midnight. I have the paper here. It's signed. I would like to know if they're mine.",
    "short": "a man saw him in Hialeah",
-   "ask": "Did you see Calvin Dutton on December seventh?",
+   "ask": "Would you give the jury your name, sir, and tell them how you know Calvin Dutton?",
    "told": [],
    "breaks": {
     "cards": [],
@@ -582,18 +620,18 @@
    "counter": [],
    "outs": [
     [
-     "How do you know it was that Wednesday?",
-     "\"The date's on the paper. He wrote it.\""
+     "How do you know that it was that Wednesday?",
+     "\"It's written on the receipt. He wrote it. He has a very nice seven.\""
     ],
     [
-     "You were behind the bar. You had customers?",
-     "\"I had four. He's the one who dropped a machine on my foot.\""
+     "You had a bar to run. You weren't watching him the whole time?",
+     "\"I had the other end of the machine. I was watching my foot.\""
     ]
    ],
-   "slip": "\"It's on the paper,\" he says.",
+   "slip": "\"It's on the paper,\" he says. He unfolds it again to be sure.",
    "open": [
     "What do you think of Mr. Dutton now?",
-    "\"I think he owes me for two machines.\"",
+    "\"I think he's a nice man, and I think he should give me my money.\" He holds up the receipt, in case anybody wants to see it.",
     [
      "r_hialeah"
     ]
@@ -793,7 +831,7 @@
    "part": "crime",
    "worth": 2,
    "title": "He was happy",
-   "text": "He was happy. He'd made me a tape. He sang the whole way down the alley. You don't sing if you're going to do something like that. I don't think you do.",
+   "text": "He was happy, he'd made me this tape, and he was singing the whole way down the alley, and I could hear him till I got to the corner. You don't sing if you're going to do something like that. I don't think you do.",
    "short": "he was happy when he left her",
    "ask": "How did he seem when he left you, Tina?",
    "told": [],
@@ -1346,7 +1384,7 @@
      "minus": {
       "w_sbag": 2
      },
-     "line": "\"You're going to hear how this was investigated. When you've heard it, ask yourselves if you'd want it done to you.\"",
+     "line": "\"Pay attention to the detectives in this case. Watch what they did, and what they didn't bother to do.\"",
      "parts": {
       "why": {
        "say": "He was loud. Loud isn't a motive.",
@@ -1426,7 +1464,7 @@
       "unproven"
      ],
      "text": "The first thing you told the police about that night was a lie, wasn't it?",
-     "answer": "\"Yes, sir.\" You can hardly hear him.",
+     "answer": "\"Yes, sir.\" You can hardly hear him. The judge asks him to say it again, and he does.",
      "admits": [
       "x_liar"
      ],
@@ -1446,7 +1484,7 @@
       "s_denny_noplace",
       "s_denny_stayed"
      ],
-     "repaired": "\"I didn't want Mrs. Pell to know I was sleeping there,\" he says. \"I didn't have anywhere.\""
+     "repaired": "\"If I said I heard it, they'd ask where I was,\" he says. \"And then she'd know. I thought about that the whole time they were asking. I thought she'd have to get somebody else for the floor.\""
     },
     {
      "id": "dark",
@@ -1455,7 +1493,7 @@
       "unproven"
      ],
      "text": "It was dark, and you saw a van go by. Did you see a license plate? Did you see who was driving?",
-     "answer": "\"No, sir. I just saw the van.\"",
+     "answer": "\"No, sir. Was I supposed to?\"",
      "admits": [
       "x_dark"
      ],
@@ -1469,7 +1507,7 @@
       "i_paint",
       "w_van"
      ],
-     "repaired": "\"It hit the dumpster on the way out,\" he says. \"I heard the lamp break. That's the lamp, right there.\""
+     "repaired": "\"I heard it hit,\" he says. \"And then in the morning I went to sweep, and there was plastic, red and some white. I'd swept there Wednesday. There wasn't any Wednesday.\""
     },
     {
      "id": "slept",
@@ -1477,7 +1515,7 @@
       "other"
      ],
      "text": "You were in the building when she was robbed, and you had the keys. Who did you tell?",
-     "answer": "\"Nobody, sir. Not that night.\"",
+     "answer": "\"Nobody, sir.\" He waits. \"Is that a question about what I did, or what I should have done?\"",
      "admits": [
       "x_kid"
      ],
@@ -1488,7 +1526,7 @@
       "s_nora_size",
       "s_denny_size"
      ],
-     "repaired": "\"I was scared,\" he says. \"I'm still sorry about it.\""
+     "repaired": "\"I called my sister,\" he says. \"I had the one dime. I know you're supposed to call the police. I know that. But I know her number.\""
     },
     {
      "id": "loyal",
@@ -1513,7 +1551,7 @@
       "unproven"
      ],
      "text": "My client is in that building every Wednesday. Can you tell this jury when he touched that tape?",
-     "answer": "\"No. Only that he did.\"",
+     "answer": "\"No. Nobody can. I can tell them that he did.\"",
      "admits": [
       "x_when"
      ],
@@ -1527,7 +1565,7 @@
       "s_dutton_cracked",
       "s_denny_door"
      ],
-     "repaired": "\"I can tell you it was over the latch,\" she says, \"and it was still there when the police arrived.\""
+     "repaired": "\"What I can tell you is where it was,\" she says. \"It lay across the latch, pressed down flat, and it was still there when the first officer arrived. It was doing its work all evening.\""
     },
     {
      "id": "shoe_d",
@@ -1536,7 +1574,7 @@
       "unproven"
      ],
      "text": "What size was the boot that made that print?",
-     "answer": "\"A ten. I'm told he wears a nine.\"",
+     "answer": "\"A ten. Mr. Dutton's boots are nines. I measured them, too.\"",
      "admits": [
       "x_notnine"
      ],
@@ -1555,7 +1593,7 @@
       "unproven"
      ],
      "text": "And the paint on the dumpster, Doctor? Is it off a Chevrolet?",
-     "answer": "\"No. It's Ford enamel.\"",
+     "answer": "\"It's from a Ford. General Motors never made it.\"",
      "admits": [
       "x_ford"
      ],
@@ -1574,7 +1612,7 @@
       "unproven"
      ],
      "text": "Those bits of plastic, Doctor. Could they have come off my client's van?",
-     "answer": "\"No. They're from a Ford pickup.\"",
+     "answer": "\"No. Ford pickup. The part number's on it.\"",
      "admits": [
       "x_ford"
      ],
@@ -1596,7 +1634,7 @@
       "loan"
      ],
      "text": "Your lieutenant tells people you settled on my client the day you met him. Isn't that so?",
-     "answer": "\"That's not how it works.\" It comes out sharp.",
+     "answer": "\"You'd have to call the lieutenant.\"",
      "trust": -2,
      "objection": "hearsay",
      "repair": [],
@@ -1609,7 +1647,7 @@
       "unproven"
      ],
      "text": "You searched his shop. Did you find the money? Did you find a gun?",
-     "answer": "\"No. We didn't.\"",
+     "answer": "\"No, we didn't.\"",
      "admits": [
       "x_empty"
      ],
@@ -1619,7 +1657,7 @@
       ]
      },
      "repair": [],
-     "repaired": "\"He'd cleaned up before we got there,\" the detective says. \"The drum was still warm.\""
+     "repaired": "\"No, sir, and we looked,\" the detective says. \"But he'd had days before we ever got to that door. The floor of that shop had been swept, and I don't think it got swept often.\""
     },
     {
      "id": "other_man",
@@ -1627,7 +1665,7 @@
       "other"
      ],
      "text": "There was another man in that building, with his own keys, and he lied to you about it. Isn't that right?",
-     "answer": "\"At first, he did.\"",
+     "answer": "\"He did, at first. A lot of people do.\"",
      "admits": [
       "x_kid"
      ],
@@ -1642,7 +1680,7 @@
       "s_denny_size",
       "s_denny_van"
      ],
-     "repaired": "\"He told us why. And it checked out,\" the detective says."
+     "repaired": "\"Then he told us where he'd been, and why he hadn't wanted to say,\" the detective says. \"So we went and looked, and there were the blankets, and his toothbrush in a cup. That part of it was true.\""
     }
    ],
    "tina": [
@@ -1653,7 +1691,7 @@
       "unproven"
      ],
      "text": "Who else was standing at that back door, Miss Moreau, while it wouldn't shut?",
-     "answer": "\"Me.\" It takes her a second. \"And Skip.\"",
+     "answer": "\"Me.\" It takes her a second. \"And Skip. But he was just sitting there. Can I say that?\"",
      "admits": [
       "x_there"
      ],
@@ -1667,7 +1705,7 @@
       "i_shoe",
       "s_skip_size"
      ],
-     "repaired": "\"He went home,\" she says. \"I watched him go. He was singing.\""
+     "repaired": "\"But he left,\" she says. \"He went off down the alley, and he was singing, and I could hear him the whole way, because he does the horns too. You can't sneak anyplace doing the horns.\""
     },
     {
      "id": "birdcage",
@@ -1676,7 +1714,7 @@
       "unproven"
      ],
      "text": "You told the police you went straight home on the bus. Was that so?",
-     "answer": "\"No, sir.\" It's very small.",
+     "answer": "\"No, sir. I already told them it wasn't. Do I have to do it again?\"",
      "admits": [
       "x_story"
      ],
@@ -1690,7 +1728,7 @@
       "r_bus",
       "s_tina_latch"
      ],
-     "repaired": "\"I was scared my mother would find out about Skip,\" she says. \"That's the only thing I was scared of.\""
+     "repaired": "\"I was scared I'd lose my job,\" she says. \"I'm not supposed to be seeing him, and Mrs. Pell would've had a cow. So I said the bus. That's all it was, it was a boy. It wasn't a robbery.\""
     },
     {
      "id": "tina_nice",
@@ -1700,7 +1738,7 @@
       "loan"
      ],
      "text": "Isn't it true that everybody at the rink likes Cal Dutton?",
-     "answer": "\"He's funny. He made me laugh when my cat died.\"",
+     "answer": "\"He's funny. He was nice when my cat died.\"",
      "trust": -1,
      "repair": [],
      "repaired": ""
@@ -1714,7 +1752,7 @@
       "unproven"
      ],
      "text": "You told the police you hadn't been near that rink since October. That was a lie, wasn't it?",
-     "answer": "\"It was a, yeah. It was a lie.\"",
+     "answer": "\"It was a, yeah.\" He pulls at his cuffs. \"You want me to say it? It was a lie.\"",
      "admits": [
       "x_there"
      ],
@@ -1726,7 +1764,7 @@
      "repair": [
       "s_tina_met"
      ],
-     "repaired": "\"I'm not allowed there,\" he says. \"That's all I was lying about. Tina was with me.\""
+     "repaired": "\"There's a letter, with a judge on it,\" he says. \"If I'm on that lot, I'm in jail. So a cop says, when were you last there, and out comes October. I heard myself say it. I even did it in a nice voice.\""
     },
     {
      "id": "skip_debt",
@@ -1734,14 +1772,14 @@
       "other"
      ],
      "text": "How much did you say she owed you, Mr. Lanier?",
-     "answer": "\"Four hundred.\" He looks at the jury box, and quits talking.",
+     "answer": "\"Four hundred.\" He looks at the jury box. \"What? She did.\"",
      "admits": [
       "x_skipmoney"
      ],
      "repair": [
       "s_skip_size"
      ],
-     "repaired": "\"I wanted a check,\" he says. \"I wanted her to write it.\""
+     "repaired": "\"I worked four Fridays for that,\" he says. \"I didn't want it out of a drawer. I wanted a check with my name on it, so I could show it to my cousin.\""
     }
    ],
    "pruitt": [
@@ -1753,7 +1791,7 @@
       "loan"
      ],
      "text": "Did you see who was driving, Mrs. Pruitt?",
-     "answer": "\"I saw the top half. I've got an awning.\"",
+     "answer": "\"Through an awning? Could you?\" The judge asks her to answer it. \"No,\" she says.",
      "admits": [
       "x_dark"
      ],
@@ -1763,7 +1801,7 @@
       "w_van",
       "s_denny_van"
      ],
-     "repaired": "\"I don't need the driver,\" she says. \"I saw it, and I heard what it hit.\""
+     "repaired": "\"I don't say I saw him,\" she says. \"I say it came out high off the road, with no lamps on, and I heard what it hit. I've cut patterns for forty years, dear. I tell you what I measured, and not what I supposed.\""
     },
     {
      "id": "tallman",
@@ -1772,7 +1810,7 @@
       "unproven"
      ],
      "text": "You did see a man on foot, though. Was he Cal Dutton's size?",
-     "answer": "\"No. He was a tall young man.\"",
+     "answer": "\"That man? Certainly not. The one I saw was tall.\"",
      "admits": [
       "x_tallman"
      ],
@@ -1786,7 +1824,7 @@
       "s_denny_left",
       "r_payphone"
      ],
-     "repaired": "\"I know who that was now,\" she says. \"He was looking for a telephone.\""
+     "repaired": "\"I had him running from something,\" she says. \"It seems he was going for the telephone. I'd have liked to be told that sooner. I've crossed the street from that boy twice since, and I'm ashamed of it.\""
     }
    ],
    "walt": [
@@ -1798,7 +1836,7 @@
       "loan"
      ],
      "text": "Between five in the morning and midnight, how many people could have backed into that dumpster?",
-     "answer": "\"On that alley? Anybody with a car.\"",
+     "answer": "\"On that alley? You could've. Where were you?\" The judge doesn't smile. \"Anybody with a car, sir.\"",
      "admits": [
       "x_dark"
      ],
@@ -1807,7 +1845,7 @@
       "i_paint",
       "w_van"
      ],
-     "repaired": "\"Anybody with that lamp and that paint,\" he says. \"You'd be surprised how few.\""
+     "repaired": "\"Sure, anybody could,\" he says. \"But they didn't come away clean. That box is green, and whoever hit it is wearing some. I'd go around looking at bumpers.\""
     },
     {
      "id": "walt_mind",
@@ -1816,7 +1854,7 @@
       "unproven"
      ],
      "text": "What do you suppose was in the driver's mind?",
-     "answer": "\"Not much, by the look of it.\"",
+     "answer": "\"Backing up. And not looking.\"",
      "trust": -1,
      "objection": "speculation",
      "repair": [],
@@ -1830,10 +1868,10 @@
       "other"
      ],
      "text": "You'd do a good deal for your cousin, wouldn't you, Mr. Lanier?",
-     "answer": "\"I'd do more if he paid the rent.\"",
+     "answer": "\"Would I? You've met him.\"",
      "trust": -1,
      "repair": [],
-     "repaired": "\"The truck was in the yard,\" he says. \"I had to look at it all night.\""
+     "repaired": "\"But the truck never went,\" he says. \"I came in from work and put my car right up behind it, same as every night. He'd have had to come upstairs and ask me to move. And he'd have done it, too, he's got no shame about that.\""
     }
    ]
   },
@@ -1846,7 +1884,7 @@
       "pushed"
      ],
      "text": "You were a week from losing every machine you own, weren't you, Mr. Dutton?",
-     "answer": "\"That's got nothing to do with this.\" He looks at you for help.",
+     "answer": "\"What's that got to do with me being here?\" He looks over at your table. \"I came here to help.\"",
      "admits": [
       "x_debtor"
      ],
@@ -1859,7 +1897,7 @@
       "s_dutton_lodge",
       "s_dutton_alone"
      ],
-     "repaired": "\"I was nowhere near the place,\" he says."
+     "repaired": "\"Machines I've got, a bank I've got, who hasn't?\" he says. \"But I wasn't there. You're going to lock up everybody who's behind, you'll need a bigger building.\""
     },
     {
      "id": "closet",
@@ -1868,7 +1906,7 @@
       "pushed"
      ],
      "text": "You told the police she was shut in a closet. Who told you that?",
-     "answer": "\"Somebody. The radio.\" He has stopped smiling.",
+     "answer": "\"Who told you?\" He has stopped smiling. The judge tells him to answer. \"Somebody. The radio.\"",
      "admits": [
       "x_knew"
      ],
@@ -1878,7 +1916,7 @@
       ]
      },
      "repair": [],
-     "repaired": "\"The kid told me,\" he says. The defense writes it down."
+     "repaired": "\"It must have been the kid,\" he says. \"Who else would have told me? He was there, wasn't he?\" The defense writes it down."
     },
     {
      "id": "mind",
@@ -1887,7 +1925,7 @@
       "pushed"
      ],
      "text": "What was Denny Rusk thinking when he hid that money, Mr. Dutton? You seem to know him so well.",
-     "answer": "\"That he'd get caught, I guess.\"",
+     "answer": "\"You'd have to ask him. That he'd get caught, I guess.\"",
      "trust": -1,
      "objection": "speculation",
      "repair": [],
@@ -1902,7 +1940,7 @@
       "pushed"
      ],
      "text": "You measured the shoe print in the wax. Is my client's foot anywhere near that size?",
-     "answer": "\"No. The print is a ten. I'm told he wears a thirteen.\"",
+     "answer": "\"No. It's a ten. Mr. Rusk's foot wouldn't go into it.\"",
      "admits": [
       "x_shoe"
      ],
@@ -1921,7 +1959,7 @@
       "pushed"
      ],
      "text": "Somebody taped that door open. Whose print was on the tape?",
-     "answer": "\"Calvin Dutton's.\"",
+     "answer": "\"Calvin Dutton's. His thumb.\"",
      "admits": [
       "x_tape"
      ],
@@ -1933,7 +1971,7 @@
      "repair": [
       "s_dutton_excuse"
      ],
-     "repaired": "\"Mr. Dutton tapes that door every week, to carry his cans out. He said so.\""
+     "repaired": "\"A print tells me who touched the tape,\" she says. \"It doesn't tell me the hour, and it doesn't tell me why. I'm told there's a reason he tapes it. You'd have to ask somebody who isn't a chemist.\""
     },
     {
      "id": "lamp",
@@ -1942,7 +1980,7 @@
       "pushed"
      ],
      "text": "Those pieces of plastic came off a truck. Did anybody ever bring you a truck of my client's to compare them to?",
-     "answer": "\"No. I'm told he doesn't own a car.\"",
+     "answer": "\"Nobody did. I'm told there isn't one.\"",
      "admits": [
       "x_lamp"
      ],
@@ -1955,7 +1993,7 @@
      "repair": [
       "i_tires"
      ],
-     "repaired": "\"At least six vehicles use that lot,\" she says. \"One is the garbage truck.\""
+     "repaired": "\"I can't put a date on plastic,\" she says. \"I had tracks from six vehicles at least in that lot, and any one of them might have left it. It isn't milk. It doesn't turn.\""
     }
    ],
    "detective": [
@@ -1966,7 +2004,7 @@
       "pushed"
      ],
      "text": "Didn't the other officers have a name for my client? Didn't they call him the easy one?",
-     "answer": "\"I never called him that.\" It comes out sharp.",
+     "answer": "\"Not me, counselor. And not where I could hear it.\"",
      "trust": -2,
      "objection": "hearsay",
      "repair": [],
@@ -1979,7 +2017,7 @@
       "pushed"
      ],
      "text": "When my client told you he'd done it, what color did he say the bag was?",
-     "answer": "\"Red,\" the detective says. \"It's blue.\"",
+     "answer": "\"Red,\" the detective says. The lawyer waits for the rest of it. \"It's blue.\"",
      "admits": [
       "x_wrong"
      ],
@@ -1997,7 +2035,7 @@
       "other"
      ],
      "text": "Cal Dutton owed the bank, and he knew things about that night. What did you do about Cal Dutton?",
-     "answer": "\"We talked to him.\" The lawyer waits, and nothing else comes.",
+     "answer": "\"We talked to him.\" The lawyer turns a page, and lets the jury think about that.",
      "admits": [
       "x_knew"
      ],
@@ -2009,7 +2047,7 @@
      "repair": [
       "s_dutton_lodge"
      ],
-     "repaired": "\"He had an answer for it,\" the detective says."
+     "repaired": "\"We asked him where he was that night, and he told us,\" the detective says. \"We asked him about the bank, too. Owing money isn't evidence, counselor. Half the squad would be in jail.\""
     },
     {
      "id": "shoeknown",
@@ -2018,7 +2056,7 @@
       "pushed"
      ],
      "text": "Did you ever find a shoe of my client's that fit that print?",
-     "answer": "\"No,\" the detective says. \"We didn't.\"",
+     "answer": "\"We did not.\"",
      "admits": [
       "x_shoe"
      ],
@@ -2039,7 +2077,7 @@
       "pushed"
      ],
      "text": "You were at that door yourself that night, Mr. Lanier, after telling the police you weren't. Isn't that right?",
-     "answer": "\"I was having a beer.\"",
+     "answer": "\"I was having a beer. You ever have a beer?\"",
      "admits": [
       "x_there"
      ],
@@ -2052,7 +2090,7 @@
      "repair": [
       "s_tina_met"
      ],
-     "repaired": "\"I was gone by eleven,\" he says. \"Ask the girl. Ask the station.\""
+     "repaired": "\"But then I went home, and I was on with the station,\" he says. \"Ask Rick Dolan. I gave him ten solid minutes, and he hung up on the big finish.\""
     },
     {
      "id": "skip_tape_q",
@@ -2061,7 +2099,7 @@
       "pushed"
      ],
      "text": "Who used to put tape on the latch of that door?",
-     "answer": "\"On Fridays?\" He looks around for somebody to say no. \"Me.\"",
+     "answer": "\"On Fridays?\" He looks around for somebody to say no. \"Me. Everybody's got to get in somehow.\"",
      "admits": [
       "x_tape"
      ],
@@ -2074,7 +2112,7 @@
      "repair": [
       "i_tape"
      ],
-     "repaired": "\"That's not my tape,\" he says. \"Mine's the cheap stuff.\""
+     "repaired": "\"But that one isn't mine,\" he says. \"That's got cloth in it, that's the professional stuff. I used the kind you wrap a birthday present with. It held about half the time.\""
     }
    ],
    "ronnie": [
@@ -2084,12 +2122,12 @@
       "other"
      ],
      "text": "Your cousin had a quarrel with Mrs. Pell over money, didn't he?",
-     "answer": "\"He's got a quarrel with everybody over money.\"",
+     "answer": "\"Who hasn't he got a quarrel with? He owes me four months.\"",
      "admits": [
       "x_skipmoney"
      ],
      "repair": [],
-     "repaired": "\"He was home,\" he says. \"I heard him through the wall.\""
+     "repaired": "\"But he was in the garage by the time I went to bed,\" he says. \"I lie there, and it comes up through the floor. He was being Wolfman Jack. I had work in the morning.\""
     }
    ]
   },
@@ -2103,7 +2141,7 @@
       "owed"
      ],
      "text": "Whose thumbprint is on the tape, Mr. Dutton?",
-     "answer": "\"I tape it for the cans.\" He looks at you for help. \"Mine.\"",
+     "answer": "\"Mine. Whose would it be? I'm the one with the cans.\"",
      "admits": [
       "x_print"
      ],
@@ -2118,7 +2156,7 @@
       "s_dutton_excuse",
       "s_dutton_cracked"
      ],
-     "repaired": "\"In the afternoon,\" he says. \"I forgot to pull it off. I've been sick about it.\""
+     "repaired": "\"It's my tape, and I left it there,\" he says. \"I'd give you both my arms to have that back. I had the last can, my hands were full, and I walked right by it. You think I don't know what came in that door?\""
     },
     {
      "id": "debt_d",
@@ -2126,7 +2164,7 @@
       "other"
      ],
      "text": "You were a week from losing every machine you own, weren't you, Mr. Dutton?",
-     "answer": "\"That's got nothing to do with this.\"",
+     "answer": "\"Where'd you get that?\" The lawyer waits. \"I was behind. That's got nothing to do with this.\"",
      "admits": [
       "x_debtor"
      ],
@@ -2139,7 +2177,7 @@
      "repair": [
       "s_dutton_alone"
      ],
-     "repaired": "\"I was nowhere near the place,\" he says."
+     "repaired": "\"So I owe a bank,\" he says. \"I've owed people my whole life, and I've known Nora Pell for eleven years of it. I was no place near there that night. You can ask me till supper.\""
     }
    ],
    "lab": [
@@ -2151,7 +2189,7 @@
       "owed"
      ],
      "text": "There was a clear thumbprint on that tape. Whose is it, Doctor?",
-     "answer": "\"Calvin Dutton's.\"",
+     "answer": "\"Calvin Dutton's. It's a very good print.\"",
      "admits": [
       "x_print"
      ],
@@ -2164,7 +2202,7 @@
       "s_dutton_excuse",
       "s_skip_tape"
      ],
-     "repaired": "\"I can tell you who touched it,\" she says. \"I can't tell you who walked past it afterward.\""
+     "repaired": "\"It's a good print, and I'd stand behind it,\" she says. \"But if I put my hand on a doorknob in the morning, you can't blame me for everybody who comes in after lunch.\""
     },
     {
      "id": "ten",
@@ -2173,7 +2211,7 @@
       "unproven"
      ],
      "text": "How many men in this county would you say wear a size ten?",
-     "answer": "\"A great many.\"",
+     "answer": "\"I couldn't give you a number. I'd need a bigger bench.\"",
      "admits": [
       "x_ten"
      ],
@@ -2196,7 +2234,7 @@
       "owed"
      ],
      "text": "There must be thousands of white Fords in this county. If you had to guess, whose was it?",
-     "answer": "\"I couldn't tell you whose. There are a great many.\"",
+     "answer": "\"I don't guess, Mr. Salas. There are a great many of them.\"",
      "admits": [
       "x_dark"
      ],
@@ -2222,7 +2260,7 @@
       "owed"
      ],
      "text": "Your lieutenant says you never liked his jacket. Isn't that so?",
-     "answer": "\"That's not how it works.\" It comes out sharp.",
+     "answer": "\"It's a loud jacket. We don't arrest people for that.\"",
      "trust": -2,
      "objection": "hearsay",
      "repair": [],
@@ -2235,7 +2273,7 @@
       "unproven"
      ],
      "text": "Did you find the money, Detective? Did you find a gun?",
-     "answer": "\"No. We didn't.\"",
+     "answer": "\"No. We looked.\"",
      "admits": [
       "x_empty_s"
      ],
@@ -2249,7 +2287,7 @@
       "s_skip_met",
       "s_skip_inside"
      ],
-     "repaired": "\"He'd had time,\" the detective says. \"He'd also told us he wasn't there.\""
+     "repaired": "\"No, we didn't,\" the detective says. \"But he'd told us October, and we lost time believing it. By the time we knew he'd been at that door, he'd had days to put things wherever he liked.\""
     },
     {
      "id": "other_man",
@@ -2257,7 +2295,7 @@
       "other"
      ],
      "text": "Cal Dutton's print was on that tape, and he owed a bank. Why isn't he sitting here?",
-     "answer": "\"We looked at him.\" The lawyer waits, and nothing else comes.",
+     "answer": "\"We looked at him.\" The lawyer writes that down, slowly.",
      "admits": [
       "x_debtor"
      ],
@@ -2271,7 +2309,7 @@
       "s_dutton_alone",
       "s_dutton_excuse"
      ],
-     "repaired": "\"He tapes it every week, for his cans,\" the detective says. \"He told us so.\""
+     "repaired": "\"We looked at him hard,\" the detective says. \"That tape goes on every Wednesday, for his quarters, and there are ten people who'll tell you so. It was his tape. That doesn't make it his robbery.\""
     }
    ]
   }
@@ -2390,7 +2428,10 @@
   "s_skip_admit": "He counted it. He sat there and counted it.",
   "s_skip_closet": "Who told him about the mops?",
   "s_ronnie_truck_b": "His own cousin said the truck was gone.",
-  "r_station_none": "He never made that call."
+  "r_station_none": "He never made that call.",
+  "x_ten": "My husband's a ten. My brother's a ten.",
+  "s_dutton_closet": "He talked about that closet like it was the weather.",
+  "s_tina_closet": "So she'd told him. She told him herself, over the telephone, crying."
  },
  "panels": {
   "w_bag": null,
@@ -2402,13 +2443,13 @@
    "s_dutton_admit": null,
    "s_ronnie_truck": null,
    "s_tina_closet": {
-    "firm": "\"My mother. And Cal, because he called up on Thursday, and I was a mess.\"",
+    "firm": "\"My mom. And Cal, because he called up about his mug, and I was still crying, so it just came out. Was I not supposed to?\"",
     "you": "you'd told your mother about the closet, and Cal Dutton, and nobody else",
     "close": "Tina Moreau told two people about that closet. She counted them for you."
    },
    "s_skip_closet": {
     "ask": "Did you ever hear how the robbery happened?",
-    "say": "\"Guy in a mask, a gun, some money. And he puts her in with the mops and walks.\"",
+    "say": "\"Some guy in a mask holds her up. Takes the cash, sticks her in there with the mops, and he's gone.\"",
     "pin": "Who told you that part?",
     "firm": "\"It's what I heard.\"",
     "grant": {
@@ -2416,7 +2457,7 @@
      "pin": "From who?"
     },
     "you": "the man had put her in with the mops",
-    "close": "\"In with the mops.\" It wasn't on the radio. It wasn't in the paper. He said it in his own words."
+    "close": "\"With the mops.\" It wasn't on the radio, and it wasn't in the paper."
    },
    "s_skip_told": {
     "ask": "Who told you about the closet?",
@@ -2428,7 +2469,7 @@
      "pin": "When?"
     },
     "you": "Tina Moreau had told you about the closet",
-    "close": "He said Tina told him. She says she didn't. One of them had a reason to say it."
+    "close": "He said Tina told him. She says she didn't."
    },
    "s_skip_walked": {
     "ask": "How did you get home that night?",
@@ -2468,7 +2509,7 @@
    },
    "s_skip_admit": {
     "ask": "What did you tell the detectives, at the end?",
-    "say": "\"I said I counted out four hundred. In the truck. I was going to go back and leave the rest on the step.\"",
+    "say": "\"That I had it. That I sat in the truck and took out four hundred, and the rest I was bringing back.\"",
     "pin": "Did you go back?",
     "firm": "\"No.\"",
     "grant": {
@@ -2476,11 +2517,11 @@
      "pin": "Did you?"
     },
     "you": "you'd counted out four hundred dollars in the truck, and you were going to leave the rest on the step",
-    "close": "He counted out four hundred dollars, in the truck, in the dark. Those are his words."
+    "close": "Four hundred dollars, in the truck, in the dark. He counted it."
    },
    "s_nora_notskip": {
     "ask": "Have you spoken to Skip Lanier since the robbery?",
-    "say": "\"I haven't said two words to that boy since October.\"",
+    "say": "\"I have not. He's called the rink. I hang up.\"",
     "pin": "Did you tell anybody it was a room with mops in it?",
     "firm": "\"No. I said a closet.\"",
     "grant": {
@@ -2492,19 +2533,19 @@
    },
    "s_ronnie_truck_b": {
     "ask": "Where was your truck that night?",
-    "say": "\"It wasn't there. I got in at ten past eleven, and I took its spot.\"",
+    "say": "\"Gone. I came home, ten after eleven, and there was a place to park for once.\"",
     "pin": "When did it come back?",
-    "firm": "\"Midnight, about. No headlights. I figured he didn't want to wake my wife.\"",
+    "firm": "\"Around midnight. He came in with his lights off. Would you want to wake up my wife?\"",
     "grant": {
      "ask": "Where was the truck?",
      "pin": "When'd it come home?"
     },
     "you": "the truck was gone at ten past eleven, and came back at midnight without its headlights",
-    "close": "It was gone at ten past eleven, and it came home at midnight with its lights off. His own cousin told you. He didn't want to."
+    "close": "It was gone at ten past eleven, and it came home at midnight with its lights off. That's his own cousin talking."
    },
    "s_dutton_tina": {
     "ask": "How did you know about the closet?",
-    "say": "\"The girl told me. Tina. I called up Thursday, about my cup.\"",
+    "say": "\"Tina, at the snack bar. I telephoned over there for something I'd left, and the poor kid was in pieces.\"",
     "pin": "How long did you talk?",
     "firm": "\"Twenty minutes. She was crying. I told her the one about the duck.\"",
     "grant": {
@@ -2512,13 +2553,13 @@
      "pin": "When?"
     },
     "you": "Tina Moreau had told you about the closet, on the telephone",
-    "close": "He knew about the closet because somebody told him, and she says so too."
+    "close": "He knew about the closet because somebody told him. She remembers it, too."
    },
    "s_dutton_hialeah": {
     "ask": "Where were you that Wednesday night?",
-    "say": "\"In Hialeah. I was selling a man two machines that belong to a bank.\"",
+    "say": "\"Hialeah. There's a fellow with a bar who wanted two of my machines. They weren't strictly mine by then.\"",
     "pin": "Did anybody see you?",
-    "firm": "\"He's got a bar. He made me carry them up a flight of stairs.\"",
+    "firm": "\"The fellow with the bar. He watched me haul them up his stairs. He held the door, I'll give him that.\"",
     "grant": {
      "ask": "Where were you?",
      "pin": "Who saw you?"
@@ -2532,7 +2573,7 @@
    "s_dutton_admit": null,
    "s_skip_closet": {
     "ask": "Did he tell you how he thought it had happened?",
-    "say": "\"He said the man had a mask and a gun, and put her in with the mops.\"",
+    "say": "\"He said a man in a mask had taken the cash and stuck her in with the mops.\"",
     "grant": {
      "ask": "What did he say about how it went?"
     }
@@ -2567,7 +2608,7 @@
    },
    "s_skip_admit": {
     "ask": "What did he tell you at the end?",
-    "say": "\"He said he'd counted out four hundred dollars in the truck, and he was going to leave the rest on the step.\"",
+    "say": "\"He'd sat in the truck and taken out four hundred dollars. He was going to bring back the rest, he said.\"",
     "grant": {
      "ask": "What did he say, in the end?"
     }
@@ -2807,6 +2848,11 @@
    "s_skip_told",
    "r_hall",
    "w_receipt"
+  ]
+ },
+ "fed": {
+  "s_skip_closet": [
+   "i_chair"
   ]
  }
 }

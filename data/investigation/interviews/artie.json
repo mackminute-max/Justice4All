@@ -1,0 +1,252 @@
+{
+ "cues": {
+  "patience": [
+   ["You see that lady? She's been here since eight o'clock. One more, and then I got to talk to that lady.", "Ask me while I do this. I can do two things."],
+   ["Listen to me, I got four cars and one lift.", "Come back at lunch. I'll give you half a sandwich. But not now."],
+   ["You said that already. What's the matter with you?", "I told you this. I was holding this same wrench."]
+  ],
+  "law": [
+   ["Why are you asking me like that? This is my place. I bought it.", "I came here so nobody would talk to me like that."],
+   ["You want to see papers? I got papers for everything, even the dog, and the dog died.", "What are you trying to make me say?"],
+   ["Now you made me drop it.", "Don't do that with your face. I've seen that face before, in another country."]
+  ],
+  "done": ["Enough. I got to work. You got to work. Go to work.", "No more. I don't like where this goes, and I got a transmission."],
+  "lawyer": ["I got a lawyer. He owes me for a clutch. You can talk to him.", "The lawyer said don't talk, and he's right for once."]
+ },
+ "exchanges": {
+  "t_robbery": [{"gives": ["manny"], "lines": [
+    ["q", "Did you hear about the robbery at the Starlite?", "cruz"],
+    ["q", "You hear about the rink?", "price"],
+    ["a", "On the radio. I turned it up, I said, Manny, that's your place, and he came out from under a car so fast he hit his head. Who does that? A woman by herself. I did her brakes. I would have gone over there, but what do you say?"]
+  ]}, {"gives": ["s_artie_road"], "verb": "pin", "lines": [
+    ["q", "What are your customers saying about it?", "cruz"],
+    ["q", "What's the talk, in here?", "price"],
+    ["a", "One man, a gun. Somebody said he locked her in a room. Every person comes in here, he adds something, and by five o'clock it's a war."]
+  ]}],
+  "t_robber": [{"gives": [], "lines": [
+    ["q", "Does anybody come through here who worries you?", "cruz"],
+    ["q", "Anybody come around here you wouldn't turn your back on?", "price"],
+    ["a", "I turn my back on everybody. I'm under the car. If they want to hit me, they had fifteen years."]
+  ]}],
+  "t_night": [{"gives": [], "lines": [
+    ["q", "Where were you on Wednesday night?", "cruz"],
+    ["q", "And you? Wednesday night?", "price"],
+    ["a", "Home. My wife had her sister. You want an alibi, I'll give you the sister, you can keep her."]
+  ]}],
+  "t_bakery": [{"gives": ["s_artie_backward"], "lines": [
+    ["q", "Was anything different when you opened up on Thursday?", "cruz"],
+    ["q", "Thursday morning. Anything not where you left it?", "price"],
+    ["a", "Hand me that rag. Thank you. The bakery's van was in backwards. I put them in nose first, all of them, because the front brakes are in the front, and you can't work on a front with the front hanging out in the street. I've told him a hundred times."],
+    ["q", "Told who?", "cruz"],
+    ["q", "Told who?", "price"],
+    ["a", "Manny. Who else have I got to tell?"]
+  ]}, {"gives": ["s_artie_order", "manny"], "verb": "pin", "lines": [
+    ["q", "Who worked on it?", "cruz"],
+    ["q", "Whose job was that van?", "price"],
+    ["a", "Manny's. It came in Wednesday morning. Pads, one hose, sixty-two dollars, and he did it right, I didn't have to look. It's in the book. He writes like a doctor, but it's in the book."]
+  ]}],
+  "t_money": [{"gives": [], "lines": [
+    ["q", "How's business?", "cruz"],
+    ["q", "Making a living?", "price"],
+    ["a", "I'm open. What can I tell you. When people got money they buy a car, and when they don't got money they fix the one they have, so somebody always hates to see me."]
+  ]}],
+  "t_look": [{"gives": ["reyes"], "consent": "reyes", "lines": [
+    ["q", "Would you mind if we looked around the lot?", "cruz"],
+    ["q", "All right if we look around?", "price"],
+    ["a", "Look. Look at everything. If you find a ten millimeter socket, it's mine, there's six of them in here someplace. Only watch the Buick, it isn't really on there."]
+  ]}],
+  "t_prints": [{"gives": [], "lines": [
+    ["q", "Could we take your fingerprints, to rule you out?", "cruz"],
+    ["q", "Can we get your prints?", "price"],
+    ["a", "They took them already, in 1961. At the airport. I remember because nobody had a towel."]
+  ]}],
+  "manny": [{"gives": ["s_artie_manny"], "lines": [
+    ["q", "Tell me about Manny.", "cruz"],
+    ["q", "What kind of worker is he?", "price"],
+    ["a", "He's late. He eats at my desk. He puts every tool I own someplace that God himself couldn't find it. And I can give him a set of brakes and not look at it after, and I've had this place fifteen years, and I can say that about two people, and the other one was my brother."],
+    ["q", "You've known him a long time.", "cruz"],
+    ["q", "Known him long?", "price"],
+    ["a", "I knew the grandfather. In Cárdenas he had a cart, with ice. So when the boy comes to me and says do I need somebody, what am I going to say?"]
+  ]}, {"gives": ["s_artie_advance"], "verb": "pin", "lines": [
+    ["q", "Has he been having any trouble lately?", "cruz"],
+    ["q", "He short of money?", "price"],
+    ["a", "Who isn't? He asked me for something ahead. Two months' rent, he wanted. I said, Manny, wait till Monday. I always say Monday. By Monday most of the time they figure it out by themselves."],
+    ["q", "When was this?", "cruz"],
+    ["q", "When'd he ask?", "price"],
+    ["a", "A week ago. Last Thursday, Friday. He said okay. He said, okay, Artie, don't worry about it, and he went back and finished the car."]
+  ]}],
+  "nora": [{"gives": [], "lines": [
+    ["q", "Do you know Nora Pell?", "cruz"],
+    ["q", "You know Mrs. Pell?", "price"],
+    ["a", "I did her brakes, and they squeaked, and I did them again. She wanted to pay me two times. I said, lady, go home. She sent me a pie. It was a terrible pie. I finished it."]
+  ]}],
+  "dutton": [{"gives": [], "lines": [
+    ["q", "Do you do any work for Cal Dutton?", "cruz"],
+    ["q", "Dutton bring that van in here?", "price"],
+    ["a", "Cal? He comes, he talks. He's got a cracked lamp in the back I could fix for him in five minutes, and he says next week, Artie. I like him. I wouldn't lend him anything."]
+  ]}],
+  "i_ticket": [{"gives": ["s_artie_order", "manny", "t_bakery"], "lines": [
+    ["q", "Is this from here?", "cruz"],
+    ["q", "This one of yours?", "price"],
+    ["a", "That's mine. That's the yellow. The white stays in the book, and the yellow goes in that box, and you can look in the box, there's nothing in it, because he puts them in his pocket. M.D. That's Manny. Where did you get it?"]
+  ], "replies": [
+    {"only": "cruz", "say": "At the Starlite. On the floor.", "lines": [
+      ["a", "So he dropped it. He goes there, he skates. He likes to skate. What's wrong with that?"]
+    ]},
+    {"only": "cruz", "say": "I can't tell you that yet.", "law": 1, "lines": [
+      ["a", "Then I don't know what I'm looking at. I'm looking at a piece of paper."]
+    ]},
+    {"only": "price", "say": "Rink. Back hall.", "lines": [
+      ["a", "He goes there all the time. He's a kid. Don't tell him I said kid."]
+    ]},
+    {"only": "price", "say": "You tell me.", "patience": -1, "lines": [
+      ["a", "I'm telling you. It's a brake job."]
+    ]}
+  ]}],
+  "i_shards": [{"gives": [], "lines": [
+    ["q", "Could you tell what this came from?", "cruz"],
+    ["q", "What's this off?", "price"],
+    ["a", "Marker lamp. Give it here. That's a rear one, a van or a truck. If you had the piece with the number on it I could tell you the year. They make the number so small."]
+  ]}],
+  "i_tape": [{"gives": [], "lines": [
+    ["q", "Do you stock this kind of tape?", "cruz"],
+    ["q", "This your kind of tape?", "price"],
+    ["a", "Everybody buys that. A dollar. I buy it by the box, and they walk out of here by themselves."]
+  ]}],
+  "i_shoe": [{"gives": [], "lines": [
+    ["q", "What do you make of this print?", "cruz"],
+    ["q", "That look like one of your floors?", "price"],
+    ["a", "I look at tires, not shoes. The tire I could tell you if he turns left too much."]
+  ]}],
+  "s_denny_van": [{"gives": ["t_bakery"], "lines": [
+    ["q", "Somebody saw a light-colored van behind the rink, late Wednesday.", "cruz"],
+    ["q", "Light van, no headlights, Wednesday, eleven-thirty.", "price"],
+    ["a", "I got one here right now, the bakery's. I had three last month. It was locked up, though. There's a gate, there's a chain on the gate."]
+  ]}],
+  "s_pruitt_white": [{"gives": ["t_bakery"], "lines": [
+    ["q", "Whatever it was, it was white, and it turned north.", "cruz"],
+    ["q", "White, headed north. That's this way.", "price"],
+    ["a", "Half of Miami is this way."]
+  ]}],
+  "s_artie_backward": [{"gives": ["s_artie_key"], "verb": "pin", "lines": [
+    ["q", "Who has a key to the gate?", "cruz"],
+    ["q", "Who's got keys?", "price"],
+    ["a", "Me and Manny."],
+    ["n", "He goes on wiping the same wrench. It has been clean for a while."],
+    ["a", "What are you asking me about Manny for?"]
+  ], "replies": [
+    {"only": "cruz", "say": "I'm asking about everybody who was there that night.", "lines": [
+      ["a", "Then ask about them. Ask about them first."]
+    ]},
+    {"only": "cruz", "say": "I think you know, Mr. Reyes.", "patience": -1, "lines": [
+      ["a", "I don't know anything. I fix cars."]
+    ]},
+    {"only": "price", "say": "Because it's my job. I don't like it either.", "patience": 1, "lines": [
+      ["a", "No. You don't look like you like it."]
+    ]},
+    {"only": "price", "say": "Because he's got the other key.", "law": 1, "lines": [
+      ["a", "I gave him that key. I put it in his hand."]
+    ]}
+  ]}],
+  "s_manny_couch": [{"gives": [], "lines": [
+    ["q", "Did you know Manny had borrowed the van?", "cruz"],
+    ["q", "He took that van out Wednesday. For a couch, he says.", "price"],
+    ["a", "A customer's van? For a couch?"],
+    ["n", "He puts the wrench down."],
+    ["a", "He could have asked me. I got a truck. I'd have gone with him, I'd have carried the other end."]
+  ]}],
+  "s_artie_advance": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "Did he say what would happen if he didn't get it?", "cruz"],
+    ["q", "He tell you what happens Friday?", "price"],
+    ["a", "He said she'd put him out. Say it isn't a big thing, he says to me. I thought, he's twenty-one, he's going to be put out of better places than that one. That's what I thought. I didn't say it."]
+  ]}],
+  "w_timecard": [{"gives": [], "lines": [
+    ["q", "Is this clock right?", "cruz"],
+    ["q", "That clock keep time?", "price"],
+    ["a", "It's four minutes fast. I keep it like that. Four minutes, five days, it's twenty minutes. Don't put that in the report."]
+  ]}],
+  "w_petty": [{"gives": [], "lines": [
+    ["q", "You've lent him money before.", "cruz"],
+    ["q", "This M.D. That's Manny, every time.", "price"],
+    ["a", "Forty, twenty-five, sixty. And look across. Paid, paid, paid. He pays me back in the envelope I gave it to him in."]
+  ]}],
+  "w_bakery": [{"gives": [], "lines": [
+    ["q", "We looked over the bakery's van.", "cruz"],
+    ["q", "We checked the van.", "price"],
+    ["a", "It's clean, no? He washed it. I didn't ask him to wash it."]
+  ]}],
+  "w_orders": [{"gives": ["s_artie_order"], "lines": [
+    ["q", "Is this Manny's writing?", "cruz"],
+    ["q", "Who wrote this one up?", "price"],
+    ["a", "That's Manny. You see that four? I thought it was a chair."]
+  ]}],
+  "s_fine_rent": [{"gives": [], "lines": [
+    ["q", "His landlady says he's still two months behind.", "cruz"],
+    ["q", "He still owes the landlady.", "price"],
+    ["a", "Monday came, and I forgot. You believe that? I told him Monday, and it was Monday, and I had a guy with a radiator."]
+  ]}]
+ },
+ "denials": {
+  "s_artie_backward": [{"gives": [], "lines": [
+    ["a", "It was backwards. I'm not saying a ghost did it."]
+  ]}],
+  "s_artie_key": [{"gives": [], "lines": [
+    ["a", "Two keys. You want me to make you one? Then it'll be three."]
+  ]}],
+  "s_artie_advance": [{"gives": [], "lines": [
+    ["a", "I said Monday. I told you what I said. You don't have to keep saying it to me."]
+  ]}],
+  "s_artie_order": [{"gives": [], "lines": [
+    ["a", "It's in the book. The book doesn't get tired."]
+  ]}]
+ },
+ "bluffs": {
+  "i_shards": [{"gives": ["t_bakery"], "believed": true, "lines": [
+    ["a", "Off one of mine? No. I'd know. I'd have seen it. Wait, which one?"]
+  ]}]
+ },
+ "intimidate": {
+  "strong": [{"gives": [], "lines": [
+    ["a", "They took a garage from me already, once. A man in a uniform came in, and he had a list. You think I'm going to fall down because you talk loud?"]
+  ]}],
+  "fair": [{"gives": ["s_artie_key"], "lines": [
+    ["a", "What do you want, who has a key? Me, and the boy. That's who has a key. Now get out of my light."]
+  ]}],
+  "weak": [{"gives": [], "lines": [
+    ["a", "You should hear my wife."]
+  ]}],
+  "backfire": [{"gives": [], "lines": [
+    ["n", "He says something in Spanish to the engine. It isn't about the engine."]
+  ]}]
+ },
+ "small": {
+  "strong": [{"gives": ["s_artie_manny"], "lines": [
+    ["q", "How long have you been in this spot?", "cruz"],
+    ["q", "How'd you end up with a place like this?", "price"],
+    ["a", "I pumped gas for six years for a man named Hutton. He called me Pancho. I said, my name is Arturo, and he says, that's what I said. So when he wanted to sell, I made him write it on the paper, my whole name. I got it in the office. He spelled it wrong, but he wrote it."]
+  ]}],
+  "fair": [{"gives": [], "lines": [
+    ["q", "What's wrong with this one?", "cruz"],
+    ["q", "What's the matter with the Buick?", "price"],
+    ["a", "Nothing. She drives with one foot on the gas and one foot on the brake. I fix it, she comes back. I love that woman."]
+  ]}, {"gives": [], "lines": [
+    ["q", "Is that your family, in the picture?", "cruz"],
+    ["q", "Those your kids?", "price"],
+    ["a", "The big one's a dentist. The little one wants to be on television. I told them, somebody has to do an oil change."]
+  ]}],
+  "weak": [{"gives": [], "lines": [
+    ["q", "It's a nice day.", "cruz"],
+    ["q", "Hot in here.", "price"],
+    ["a", "It's a tin roof. In August you could make eggs on Manny."]
+  ]}, {"gives": [], "lines": [
+    ["a", "What? I got the compressor going. What did you say?"]
+  ]}]
+ },
+ "bluff_other": [{"gives": [], "believed": false, "lines": [
+   ["a", "You're selling me something. I know, because that's how the parts man stands."]
+ ]}, {"gives": [], "believed": false, "lines": [
+   ["a", "So show me. No? In Cárdenas we had a word for that, and I'm not going to say it in front of a customer."]
+ ]}],
+ "breaks": {},
+ "explains": {}
+}

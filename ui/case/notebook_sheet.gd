@@ -5,6 +5,7 @@ extends Control
 
 signal closed
 
+const Flags := preload("res://ui/look/flags.gd")
 const Look := preload("res://ui/look/look.gd")
 
 const LINE := Color("A9C9C4")
@@ -21,6 +22,7 @@ var fits: Callable
 var picked: Callable
 var _start := ""
 var _start_row: Control
+var _filter := ""
 
 
 func _init(on: Control, start_at := "") -> void:
@@ -47,28 +49,58 @@ func _build() -> void:
 	add_child(Look.place(Look.label("%s / %s" % [inv.data["number"], inv.time_name()], 14 / Look.text_scale, Look.TYPED, Look.PAPER), 34, 62))
 	var close := Look.sign_button("Close" if not picked.is_valid() else "Never mind", "back", closed.emit, Look.CORAL, 26)
 	add_child(close)
-	var things: Array = inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] in ["evidence", "record"] and _may(id))
+	_tools()
+	var things: Array = _sorted(inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] in ["evidence", "record"] and _may(id) and _passes(id)))
 	var left := Look.column([], 4)
 	left.add_child(_heading("Things", Look.PRICE_HAND, 27))
 	for id: String in things:
 		left.add_child(_thing(id))
 	if things.is_empty():
-		left.add_child(_hand("Nothing yet.", 17, Look.PRICE_HAND))
+		left.add_child(_hand("Nothing yet." if _filter == "" else "Nothing flagged that way.", 17, Look.PRICE_HAND))
 	var right := Look.column([], 4)
 	if picked.is_valid():
 		_group(right, "Ask about", inv.topics().filter(func(id: String) -> bool: return inv.card(id)["kind"] in ["topic", "personal"] and _may(id)))
-	for id: String in inv.case_file:
-		if inv.card(id)["kind"] == "person":
-			var said: Array = inv.case_file.filter(func(other: String) -> bool: return inv.card(other).get("by", "") == id and _may(other))
-			if _may(id) or not said.is_empty():
-				_person(right, id, said)
+	for id: String in _sorted(inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == "person")):
+		var said: Array = _sorted(inv.case_file.filter(func(other: String) -> bool: return inv.card(other).get("by", "") == id and _may(other) and _passes(other)))
+		if _may(id) and _passes(id) or not said.is_empty():
+			_person(right, id, said)
 	if not picked.is_valid():
-		_group(right, "Places", inv.places)
+		_group(right, "Places", inv.places if _filter == "" else [])
 		_group(right, "Something personal", inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == "personal"))
 	_book()
 	_page(left, LEFT_PAGE)
 	_page(right, RIGHT_PAGE)
 	Look.focus(_start_row if _start_row != null else close)
+
+
+func _passes(id: String) -> bool:
+	return _filter == "" or Flags.matches(Flags.state(inv, id), _filter)
+
+
+func _sorted(ids: Array) -> Array:
+	return Flags.sorted(ids, host.view["sorts"].get("Notebook", "old"), func(id: String) -> Dictionary: return Flags.state(inv, id).merged({"title": host.title_of(id), "by": ""}))
+
+
+## The sort button and filters along the top, over both pages.
+func _tools() -> void:
+	var ids: Array = inv.case_file.filter(_may)
+	var states: Array = ids.map(func(id: String) -> Dictionary: return Flags.state(inv, id))
+	var filters := []
+	for key: String in Flags.COLORS:
+		var found: Array = states.filter(Flags.matches.bind(key))
+		var names := []
+		for state: Dictionary in found:
+			var word := Flags.name_of(key, state["kind"])
+			if word not in names:
+				names.append(word)
+		filters.append({"key": key, "count": found.size(), "name": " / ".join(names)})
+	var tools := Flags.tools(host.list_memory, host.view["sorts"].get("Notebook", "old"), ["old", "new", "abc", "flag"], filters, _filter, func(how: String) -> void:
+		host.view["sorts"]["Notebook"] = how
+		host.save()
+		_build(), func(key: String) -> void:
+		_filter = key
+		_build(), _build, true)
+	add_child(Look.place(tools, 330, 28))
 
 
 func _may(id: String) -> bool:
@@ -111,8 +143,52 @@ func _heading(text: String, font: Font, points: float) -> Control:
 	return Look.column([_hand(text, points, font), Look.line()], 0)
 
 
-## A line of handwriting. It can be pressed only while something is being chosen.
+## A line of handwriting in its flag's color, with a round button at the end that changes the flag.
+## It can be pressed only while something is being chosen.
 func _written(id: String, inside: Control) -> Control:
+	var state := Flags.state(inv, id)
+	var line := _pressable(id, inside)
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if state["flag"] != "" or state["lab"] != "":
+		var tint := StyleBoxFlat.new()
+		tint.bg_color = Flags.fill(state)
+		tint.set_corner_radius_all(6)
+		tint.set_content_margin_all(4)
+		var paper := PanelContainer.new()
+		paper.add_theme_stylebox_override("panel", tint)
+		paper.mouse_filter = Control.MOUSE_FILTER_PASS
+		paper.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		paper.add_child(line)
+		line = paper
+	var row := Look.row([line], 5)
+	if state["lab"] != "" and state["flag"] != "":
+		row.add_child(Flags.badge(state["lab"], 20, Flags.COLORS[state["lab"]]))
+	var choices := Flags.choices(state["kind"])
+	if choices.is_empty():
+		return row
+	var keys: Array = [""] + choices.keys()
+	var now: String = state["flag"]
+	var next: String = keys[(keys.find(now) + 1) % keys.size()]
+	var flag := Look.button("", func() -> void:
+		# The command for the flag it already has takes it off.
+		if host.send(Flags.command(inv, id, next if next != "" else now), true):
+			_start = id if picked.is_valid() else _start
+			_build(), Look.PAPER, 12)
+	flag.custom_minimum_size = Vector2(30, 30)
+	flag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if now != "":
+		flag.add_child(Look.place(Flags.badge(now, 24, Flags.COLORS[now]), 3, 3, 24, 24))
+	elif state["lab"] != "":
+		flag.add_child(Look.place(Flags.badge(state["lab"], 24, Flags.COLORS[state["lab"]]), 3, 3, 24, 24))
+	else:
+		flag.add_child(Look.place(Look.symbol("flag", 18), 6, 6, 18, 18))
+	flag.tooltip_text = "%s. Press for %s." % [choices.get(now, "Not flagged"), choices.get(next, "no flag").to_lower()]
+	flag.accessibility_name = "Flag: %s" % host.title_of(id)
+	row.add_child(flag)
+	return row
+
+
+func _pressable(id: String, inside: Control) -> Control:
 	if not picked.is_valid() or not _may(id):
 		return inside
 	var row := Look.hotspot(host.title_of(id), picked.bind(id), id == _start)

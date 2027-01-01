@@ -1,8 +1,8 @@
 {
  "cues": {
   "patience": [
-   ["I've got to call in. They'll think I got lost again.", "One more, and then I should be on Coral Way."],
-   ["Is this going in a file, sir? Ma'am?", "My sergeant said ten minutes."],
+   ["I've got to call in.", "One more, and then I should be on Coral Way."],
+   ["Is this going in a file, sir? Ma'am?", "My sergeant said ten minutes. He counts."],
    []
   ],
   "law": [
@@ -14,324 +14,205 @@
   "lawyer": []
  },
  "exchanges": {
-  "t_robbery": [
-   {
-    "gives": ["s_hutch_time"],
-    "lines": [
-     ["q", "What did you find when you got here?", "cruz"],
-     ["q", "Go ahead. From the call.", "price"],
-     ["a", "At 2350 hours, I arrived at the premises, and at that time I observed..."],
-     ["q", "You can just tell me.", "cruz"],
-     ["q", "English.", "price"],
-     ["a", "She was sitting right there. She had a cigarette in her mouth, and it was the wrong way around."]
-    ]
-   },
-   {
-    "gives": ["s_hutch_chair"],
-    "lines": [
-     ["q", "Did you move anything?", "cruz"],
-     ["q", "What'd you touch?", "price"],
-     ["n", "He looks at his shoes."],
-     ["a", "I set the chair back up. It was in the way. Was that wrong?"],
-     ["q", "Before or after the photographs?", "cruz"],
-     ["q", "Tell me you did that after the photographs.", "price"],
-     ["a", "Before. Then I remembered the class, and I laid it back down. About where it was."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "t_door": [
-   {
-    "gives": ["s_hutch_door"],
-    "lines": [
-     ["q", "Did you check the doors?", "cruz"],
-     ["q", "What'd you do about the back door?", "price"],
-     ["a", "The front was locked. The back was shut. I pushed it, and it opened."],
-     ["q", "It opened?", "cruz"],
-     ["q", "It was locked or it wasn't.", "price"],
-     ["a", "I thought I'd broken it. I pulled it shut again. I put in my notes that the door was secured."]
-    ]
-   },
-   {
-    "gives": ["s_hutch_told"],
-    "lines": [
-     ["q", "What did Mrs. Pell tell you about the door?", "cruz"],
-     ["q", "What'd she tell you about that door?", "price"],
-     ["a", "She said she checked it before she sat down. I wrote that in full. She waited while I wrote."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "t_robber": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did she describe him to you?", "cruz"],
-     ["q", "You get a description?", "price"],
-     ["a", "\"Big.\" I asked how big, and she said, \"Bigger than you.\" So I put six foot. I'm five-eleven."]
-    ]
-   }
-  ],
-  "t_closing": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you see anyone else?", "cruz"],
-     ["q", "Anybody around when you pulled up?", "price"],
-     ["a", "A lady across the road in a robe, on her step. I waved. She pointed south. I thought she was telling me where to park."]
-    ]
-   }
-  ],
-  "t_night": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Where were you when the call came?", "cruz"],
-     ["q", "How far off were you?", "price"],
-     ["a", "Eighty-seventh and Coral Way. I came up Bird Road with the lights on. If he went by me, he went by me with his hat on."]
-    ]
-   },
-   {
-    "gives": ["s_hutch_phone"],
-    "lines": [
-     ["q", "Did you call from here?", "cruz"],
-     ["q", "Whose phone'd you use?", "price"],
-     ["a", "Hers. On the desk. My radio doesn't work in here, it's the roof."],
-     ["q", "So yours are on it now.", "cruz"],
-     ["q", "So now it's got your prints on it.", "price"],
-     ["a", "I could draw you a picture of where."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "t_money": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you see the drawer that night?", "cruz"],
-     ["q", "Drawer open when you got there?", "price"],
-     ["a", "All the way out. I stepped over it. I stepped over everything else."]
-    ]
-   }
-  ],
-  "i_shoe": [
-   {
-    "gives": ["s_hutch_wax"],
-    "lines": [
-     ["q", "Did you walk through here?", "cruz"],
-     ["q", "You step in this?", "price"],
-     ["a", "On the edge. The tall kid yelled at me in the morning. That's my heel, there, at the side. That big one isn't me."]
-    ]
-   }
-  ],
-  "i_chair": [
-   {
-    "gives": ["s_hutch_chair"],
-    "lines": [
-     ["q", "Is that how you found it?", "cruz"],
-     ["q", "That how it was?", "price"],
-     ["a", "Mostly. It was on its side. Then it was up, and then it was on its side again."]
-    ]
-   }
-  ],
-  "i_drawer": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you try the cabinet?", "cruz"],
-     ["q", "You touch the cabinet?", "price"],
-     ["a", "No. I had my hands in my pockets by then."]
-    ]
-   }
-  ],
-  "i_tape": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you notice tape on the latch?", "cruz"],
-     ["q", "You see this tape?", "price"],
-     ["a", "No. I'd have, I'd like to think I'd have said. Is that why it opened?"]
-    ]
-   }
-  ],
-  "i_mug": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Was the coffee still wet?", "cruz"],
-     ["q", "Coffee wet when you got there?", "price"],
-     ["a", "Wet, yes. I got her some paper towels, and she said to leave it, because you'd want it."]
-    ]
-   }
-  ],
-  "i_bulb": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Was this light on when you came in?", "cruz"],
-     ["q", "Hall light on or off?", "price"],
-     ["a", "Off. I used my flashlight. I thought that's how she kept it."]
-    ]
-   }
-  ],
-  "i_tires": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you drive around the back?", "cruz"],
-     ["q", "You go around back?", "price"],
-     ["a", "No. That's in my notes under \"should have.\""]
-    ]
-   }
-  ],
-  "i_shards": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you see these?", "cruz"],
-     ["q", "See this plastic?", "price"],
-     ["a", "I heard it. I walked on something out there, and I thought, please let that be nothing."]
-    ]
-   }
-  ],
-  "nora": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "How did she seem to you?", "cruz"],
-     ["q", "How was she?", "price"],
-     ["a", "Mad. She asked me if I'd had dinner."]
-    ]
-   }
-  ],
-  "denny": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you talk to Denny Rusk?", "cruz"],
-     ["q", "You talk to the kid?", "price"],
-     ["a", "In the morning. He told me about wax for eleven minutes."]
-    ]
-   }
-  ],
-  "marek": [
-   {
-    "gives": ["s_hutch_called"],
-    "lines": [
-     ["q", "Did anyone call the owner?", "cruz"],
-     ["q", "Owner get a call?", "price"],
-     ["a", "Twice. No answer. Then an old lady picked up, and she said it was late, and I said yes, ma'am, it is."]
-    ]
-   }
-  ],
-  "s_nora_untested": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Mrs. Pell says she never tried that door.", "cruz"],
-     ["q", "She never checked that door. She told you wrong.", "price"],
-     ["a", "Oh. I underlined it and everything."]
-    ]
-   }
-  ],
-  "s_pruitt_tall": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Mrs. Pruitt saw someone running, just before you came.", "cruz"],
-     ["q", "Somebody ran south, five minutes ahead of you.", "price"],
-     ["a", "South. She was pointing south."]
-    ]
-   }
-  ],
-  "p_hutch_new": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Does it get easier, do you think?", "cruz"],
-     ["q", "Four months. Anybody tell you it gets better?", "price"],
-     ["a", "My dad says no. He was a mailman.", "cruz"],
-     ["a", "My sergeant says it gets longer.", "price"]
-    ]
-   }
-  ],
-  "s_hutch_time": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "How sure are you of the time?", "cruz"],
-     ["q", "Ten to twelve. By what?", "price"],
-     ["a", "By the radio log. I called in from the lot, before the roof got me."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "s_hutch_chair": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Could you show me where it was?", "cruz"],
-     ["q", "How far off is it?", "price"],
-     ["a", "Six inches. Maybe eight. I've been thinking about it in bed."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "s_hutch_door": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you tell anyone it opened?", "cruz"],
-     ["q", "You report that?", "price"],
-     ["a", "I'm reporting it now."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "s_hutch_told": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Did you go and look?", "cruz"],
-     ["q", "And you took her word.", "price"],
-     ["a", "She's older than my mother. I took her word."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "s_hutch_phone": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Were you wearing gloves?", "cruz"],
-     ["q", "Gloves?", "price"],
-     ["a", "They didn't issue me any. They issued me a whistle."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "s_hutch_wax": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "Was the other print already there?", "cruz"],
-     ["q", "That big print there before you?", "price"],
-     ["a", "It was there. I looked at it and thought, somebody's going to be in trouble."]
-    ],
-    "verb": "pin"
-   }
-  ],
-  "s_hutch_called": [
-   {
-    "gives": [],
-    "lines": [
-     ["q", "What time was that?", "cruz"],
-     ["q", "When'd you call him?", "price"],
-     ["a", "Midnight, and ten past. She said Mr. Marek was at a restaurant and it was none of my business which."]
-    ],
-    "verb": "pin"
-   }
-  ]
+  "t_robbery": [{"gives": ["s_hutch_time"], "lines": [
+    ["q", "What did you find when you got here?", "cruz"],
+    ["q", "Go ahead. From the call.", "price"],
+    ["a", "At 2350 hours, in reference to a 29, I arrived at the premises, at which time I made contact with the victim, and I observed the victim to be, I observed that she was..."],
+    ["q", "You can just tell me.", "cruz"],
+    ["q", "English.", "price"],
+    ["a", "She was sitting right there. She had a cigarette in her mouth, and it was the wrong way around, and she was looking at me like I was the one who'd come about the plumbing."]
+  ]}, {"gives": ["s_hutch_chair"], "verb": "pin", "lines": [
+    ["q", "Did you move anything?", "cruz"],
+    ["q", "What'd you touch?", "price"],
+    ["n", "He looks at his shoes."],
+    ["a", "I set the chair back up. It was in the way. Was that wrong?"],
+    ["q", "Before or after the photographs?", "cruz"],
+    ["q", "Tell me you did that after the photographs.", "price"],
+    ["a", "Before. And then I remembered the class, and I thought, oh, shoot, and I laid it back down. About where it was."]
+  ], "replies": [
+    {"only": "cruz", "say": "Thank you for telling me. Put it in the report.", "patience": 2, "lines": [
+      ["a", "Yes, ma'am. Does my sergeant read those?"],
+      ["q", "Yes."],
+      ["a", "Okay."]
+    ]},
+    {"only": "cruz", "say": "You'll be asked about that on a witness stand.", "patience": -1, "lines": [
+      ["a", "In front of a judge? What do I say?"],
+      ["q", "What you just told me."]
+    ]},
+    {"only": "price", "say": "Write it down. All of it.", "lines": [
+      ["a", "Even the part where I put it back?"],
+      ["q", "That part most."]
+    ]},
+    {"only": "price", "say": "What class was that?", "patience": -1, "lines": [
+      ["a", "Scenes, sir. I got an eighty-one."]
+    ]}
+  ]}],
+  "t_door": [{"gives": ["s_hutch_door"], "lines": [
+    ["q", "Did you check the doors?", "cruz"],
+    ["q", "The back door.", "price"],
+    ["a", "Front was locked. Back door, secured."],
+    ["q", "You tried it?", "cruz"],
+    ["q", "You tried it?", "price"],
+    ["a", "I pushed on it, and it opened. I thought I'd broken it. So I pulled it shut, and I stood there a second, and I wrote it down the way it was when I left it."],
+    ["q", "And you wrote down secured.", "cruz"],
+    ["q", "And wrote down \"secured.\"", "price"],
+    ["a", "Yes, sir. Ma'am. I did."]
+  ]}, {"gives": ["s_hutch_told"], "verb": "pin", "lines": [
+    ["q", "What did Mrs. Pell tell you about the door?", "cruz"],
+    ["q", "What'd she tell you about that door?", "price"],
+    ["a", "She said she checked it before she sat down. I wrote that in full. She waited while I wrote."]
+  ]}],
+  "t_robber": [{"gives": [], "lines": [
+    ["q", "Did she describe him to you?", "cruz"],
+    ["q", "You get a description?", "price"],
+    ["a", "\"Big.\" I asked how big, and she looked me up and down and said, \"Bigger than you.\" So I put six foot. Should I have put a question mark?"]
+  ]}],
+  "t_closing": [{"gives": [], "lines": [
+    ["q", "Did you see anyone else?", "cruz"],
+    ["q", "Anybody around when you pulled up?", "price"],
+    ["a", "There was a lady across the road in a robe, out on her step. I waved. She pointed south, she kept on pointing, and I thought she was telling me where to park."]
+  ]}],
+  "t_night": [{"gives": [], "lines": [
+    ["q", "Where were you when the call came?", "cruz"],
+    ["q", "What was your QTH?", "price"],
+    ["a", "Eighty-seventh and Coral Way. I came up Bird Road with the lights on. If he went by me, I missed him."]
+  ]}, {"gives": ["s_hutch_phone"], "verb": "pin", "lines": [
+    ["q", "Did you call from here?", "cruz"],
+    ["q", "Whose phone'd you use?", "price"],
+    ["a", "Hers. On the desk. My radio doesn't work in here, it's the roof. I wiped it off after. I thought that was polite."],
+    ["q", "So yours are on it now.", "cruz"],
+    ["q", "So now it's got your prints on it.", "price"],
+    ["a", "Yes, sir. I mean, yes. Can you take mine off?"]
+  ]}],
+  "t_money": [{"gives": [], "lines": [
+    ["q", "Did you see the drawer that night?", "cruz"],
+    ["q", "Drawer open when you got there?", "price"],
+    ["a", "All the way out. I stepped over it."]
+  ]}],
+  "i_shoe": [{"gives": ["s_hutch_wax"], "lines": [
+    ["q", "Did you walk through here?", "cruz"],
+    ["q", "You step in this?", "price"],
+    ["a", "On the edge. The tall kid yelled at me about it in the morning, and then he apologized for yelling. That's my heel, there, at the side. That big one isn't me."]
+  ]}],
+  "i_chair": [{"gives": ["s_hutch_chair"], "lines": [
+    ["q", "Is that how you found it?", "cruz"],
+    ["q", "That how it was?", "price"],
+    ["a", "Mostly. It was on its side. Then I picked it up. Then I put it back on its side."]
+  ]}],
+  "i_drawer": [{"gives": [], "lines": [
+    ["q", "Did you try the cabinet?", "cruz"],
+    ["q", "You touch the cabinet?", "price"],
+    ["a", "No. I had my hands in my pockets by then."]
+  ]}],
+  "i_tape": [{"gives": [], "lines": [
+    ["q", "Did you notice tape on the latch?", "cruz"],
+    ["q", "You see this tape?", "price"],
+    ["a", "No. I'd have, I'd like to think I'd have said. Is that why it opened?"]
+  ]}],
+  "i_mug": [{"gives": [], "lines": [
+    ["q", "Was the coffee still wet?", "cruz"],
+    ["q", "Coffee wet when you got there?", "price"],
+    ["a", "Wet, yes. I got her some paper towels, and she said to leave it, because you'd want it."]
+  ]}],
+  "i_bulb": [{"gives": [], "lines": [
+    ["q", "Was this light on when you came in?", "cruz"],
+    ["q", "Hall light on or off?", "price"],
+    ["a", "Off. I used my flashlight. Is it supposed to be on?"]
+  ]}],
+  "i_tires": [{"gives": [], "lines": [
+    ["q", "Did you drive around the back?", "cruz"],
+    ["q", "You go around back?", "price"],
+    ["a", "No. I should have. My sergeant already mentioned it."]
+  ]}],
+  "i_shards": [{"gives": [], "lines": [
+    ["q", "Did you see these?", "cruz"],
+    ["q", "See this plastic?", "price"],
+    ["a", "I heard it. I walked on something out there, and I thought, please let that not be anything."]
+  ]}],
+  "nora": [{"gives": [], "lines": [
+    ["q", "How did she seem to you?", "cruz"],
+    ["q", "How was she?", "price"],
+    ["a", "Mad. She was shaking so she couldn't hold the pencil, and she asked me if I'd had dinner. I said no, ma'am. She told me that was stupid."]
+  ]}],
+  "denny": [{"gives": [], "lines": [
+    ["q", "Did you talk to Denny Rusk?", "cruz"],
+    ["q", "You talk to the kid?", "price"],
+    ["a", "In the morning. He was upset about the floor. He's not the guy, is he?"]
+  ]}],
+  "marek": [{"gives": ["s_hutch_called"], "lines": [
+    ["q", "Did anyone call the owner?", "cruz"],
+    ["q", "Owner get a call?", "price"],
+    ["a", "Twice. No answer. Then an old lady picked up, and she said it was late, and I said yes, ma'am, it is."]
+  ]}],
+  "s_nora_untested": [{"gives": [], "lines": [
+    ["q", "Mrs. Pell says she never tried that door.", "cruz"],
+    ["q", "She never checked that door. She told you wrong.", "price"],
+    ["a", "Oh. I underlined it. Do I have to do the report over?"]
+  ]}],
+  "s_pruitt_tall": [{"gives": [], "lines": [
+    ["q", "Mrs. Pruitt saw someone running, just before you came.", "cruz"],
+    ["q", "Somebody ran south, five minutes ahead of you.", "price"],
+    ["a", "South. She was pointing south."]
+  ]}],
+  "p_hutch_new": [{"gives": [], "lines": [
+    ["q", "Does it get easier, do you think?", "cruz"],
+    ["q", "Four months. Anybody tell you it gets better?", "price"],
+    ["a", "My dad says no. He was a mailman. He says you just get so you know which dogs.", "cruz"],
+    ["a", "My sergeant says it gets longer. Does it?", "price"]
+  ]}],
+  "s_hutch_time": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "How sure are you of the time?", "cruz"],
+    ["q", "Ten to twelve. By what?", "price"],
+    ["a", "By the radio log. I called in from the lot. You can check it with Sergeant Varney."]
+  ]}],
+  "s_hutch_chair": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "Could you show me where it was?", "cruz"],
+    ["q", "How far off is it?", "price"],
+    ["a", "Six inches. Maybe eight. I've been thinking about it in bed. I get it right, in bed."]
+  ]}],
+  "s_hutch_door": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "Did you tell anyone it opened?", "cruz"],
+    ["q", "You report that?", "price"],
+    ["a", "I'm reporting it now."]
+  ]}],
+  "s_hutch_told": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "Did you go and look?", "cruz"],
+    ["q", "And you took her word.", "price"],
+    ["a", "She's older than my mother. Was I supposed to say I didn't believe her?"]
+  ]}],
+  "s_hutch_phone": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "Were you wearing gloves?", "cruz"],
+    ["q", "Gloves?", "price"],
+    ["a", "I didn't have gloves on me, ma'am.", "cruz"],
+    ["a", "I didn't have gloves on me, sir.", "price"]
+  ]}],
+  "s_hutch_wax": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "Was the other print already there?", "cruz"],
+    ["q", "That big print there before you?", "price"],
+    ["a", "It was there. I walked around it. I got that one right."]
+  ]}],
+  "s_hutch_called": [{"gives": [], "verb": "pin", "lines": [
+    ["q", "What time was that?", "cruz"],
+    ["q", "When'd you call him?", "price"],
+    ["a", "Midnight, and ten past. She said Mr. Marek was at a restaurant and it was none of my business which."]
+  ]}],
+  "manny": [{"gives": [], "lines": [
+    ["q", "Did anyone mention a Manny Delgado to you?", "cruz"],
+    ["q", "Name Delgado come up that night?", "price"],
+    ["a", "Manny? From Reyes? He fixed my sister's Pinto. He had it done by lunch, and he'd vacuumed it. He's not in this, is he?"]
+  ]}],
+  "i_ticket": [{"gives": ["artie"], "lines": [
+    ["q", "Did you see this on the floor that night?", "cruz"],
+    ["q", "This ticket. You see it that night?", "price"],
+    ["a", "No, sir. Ma'am. If it was under there I'd have stepped on it, I stepped on everything else. It says Reyes Auto. That's Artie Reyes, he's the one who yells."]
+  ]}],
+  "s_nora_threat": [{"gives": [], "lines": [
+    ["q", "He told Mrs. Pell he'd come back if she talked. Did she tell you that?", "cruz"],
+    ["q", "He threatened her. That in your report?", "price"],
+    ["a", "No. It isn't. She started to say something, and then she asked did I want a paper towel."],
+    ["n", "He gets out his notebook, and finds the page, and looks at it."],
+    ["a", "I wrote down \"paper towel.\""]
+  ]}]
  },
  "breaks": {},
  "denials": {},
@@ -339,44 +220,25 @@
  "bluffs": {},
  "intimidate": {},
  "small": {
-  "fair": [
-   {
-    "gives": ["p_hutch_new"],
-    "lines": [
-     ["q", "How long have you been out on your own?", "cruz"],
-     ["q", "So. How long have you been on?", "price"],
-     ["a", "Four months. This is my first real one. The rest were raccoons."]
-    ]
-   },
-   {
-    "gives": [],
-    "lines": [
-     ["q", "You did all right, you know.", "cruz"],
-     ["q", "You get any sleep?", "price"],
-     ["a", "That's nice of you. I put her cigarette the right way around, at least.", "cruz"],
-     ["a", "No, sir. I ironed.", "price"]
-    ]
-   }
-  ],
-  "weak": [
-   {
-    "gives": ["p_hutch_new"],
-    "lines": [
-     ["q", "Is this your first robbery?", "cruz"],
-     ["q", "So. You catch the game Sunday?", "price"],
-     ["a", "No. I've worked every Sunday since August. That's when I started."]
-    ]
-   }
-  ],
-  "strong": [
-   {
-    "gives": ["p_hutch_new"],
-    "lines": [
-     ["q", "Have you got somebody to talk to about it?", "cruz"],
-     ["q", "Your folks proud?", "price"],
-     ["a", "My dad keeps asking if I've drawn my gun. I drew it once. It was a raccoon."]
-    ]
-   }
-  ]
+  "fair": [{"gives": ["p_hutch_new"], "lines": [
+    ["q", "How long have you been out on your own?", "cruz"],
+    ["q", "So. How long have you been on?", "price"],
+    ["a", "Four months. This is my first real one. Is it always this quiet, after?"]
+  ]}, {"gives": [], "lines": [
+    ["q", "You did all right, you know.", "cruz"],
+    ["q", "You get any sleep?", "price"],
+    ["a", "Would you tell my sergeant that?", "cruz"],
+    ["a", "No, sir. I ironed.", "price"]
+  ]}],
+  "weak": [{"gives": ["p_hutch_new"], "lines": [
+    ["q", "Is this your first robbery?", "cruz"],
+    ["q", "So. You catch the game Sunday?", "price"],
+    ["a", "No. I've worked every Sunday since August. That's when I started."]
+  ]}],
+  "strong": [{"gives": ["p_hutch_new"], "lines": [
+    ["q", "Have you got somebody to talk to about it?", "cruz"],
+    ["q", "Your folks proud?", "price"],
+    ["a", "My dad. He calls Sundays, and he asks if I've drawn my gun, and I keep saying no, sir. I did draw it once. It was three in the morning, behind a Winn-Dixie, and I told it to come out with its hands up. It was a raccoon."]
+  ]}]
  }
 }
