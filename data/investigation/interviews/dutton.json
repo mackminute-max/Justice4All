@@ -741,7 +741,7 @@
       ["a", "That's good. I'm going to use that."]
     ]},
     {"only": "vega", "say": "Low. He couldn't get what he was saying.", "tells": "s_denny_heard", "lines": [["a", "Well, that's a shame. That could've been something."]]},
-    {"only": "vega", "say": "Nobody who'd work a party.", "patience": -1, "lines": [["a", "That's good. I'm going to use that."]]},
+    {"only": "vega", "say": "Nobody who'd work a party.", "patience": -1, "lines": [["a", "Say, that's not bad. Can I have that?"]]},
     {"only": "bell", "say": "Why do you ask?", "patience": -1, "lines": [["a", "I'm only asking. I'm a listener. I talk a lot, but I'm a listener."]]},
     {"only": "bell", "say": "What would you expect him to sound like?", "law": 1, "lines": [["a", "Me? I wouldn't know. I was playing cards."]]}
   ]}],
@@ -1124,7 +1124,7 @@
     ["q", "What are they pouring over there?", "vega"],
     ["a", "One beer. I nurse it. It's practically family by midnight.", "vega"],
     ["q", "What was the game?", "bell"],
-    ["a", "Hearts. Then somebody says poker, and I'm out forty bucks.", "bell"]
+    ["a", "It starts out hearts. It always ends up poker, and I always end up out forty bucks.", "bell"]
   ]}],
   "s_dutton_fine": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Would the bank tell us the same thing?", "cruz"],
@@ -1267,7 +1267,7 @@
     ["q", "When were you going to tell Nora?", "vega"],
     ["a", "Every day. I'd get as far as the parking lot, and I'd sit there.", "vega"],
     ["q", "What became of the rest of it?", "bell"],
-    ["a", "The hall wanted a deposit. The lady gave me a mint.", "bell"]
+    ["a", "They wanted something down on the hall. I got a receipt and a mint.", "bell"]
   ]}],
   "marcy": [{"gives": [], "lines": [
     ["q", "Your daughter must be excited.", "cruz"],
@@ -1627,7 +1627,7 @@
     ["a", "A daughter. She's getting married, and I'm getting poor.", "cruz"],
     ["a", "I couldn't tell you. My girl's getting married. All I've seen since August is napkins.", "price"],
     ["q", "You got kids, Cal?", "vega"],
-    ["a", "A daughter. She's getting married, and I'm getting poor.", "vega"],
+    ["a", "One daughter, and she's getting married. Ask me how I'm sleeping.", "vega"],
     ["q", "You've had a busy autumn.", "bell"],
     ["a", "You could say. My girl's getting married. All I've seen since August is napkins.", "bell"]
   ]}, {"gives": [], "lines": [

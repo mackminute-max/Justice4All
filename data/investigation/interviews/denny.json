@@ -638,7 +638,7 @@
     ["q", "How'd you go home, the bus?", "vega"],
     ["a", "I walk. It's ten, eleven blocks. I like it, there's dogs.", "vega"],
     ["q", "Which door did you use?", "bell"],
-    ["a", "The front. You have to lift it and turn, or it sticks.", "bell"]
+    ["a", "The front one. It sticks if you don't lift it.", "bell"]
   ]}],
   "s_denny_address": [{"gives": [], "when": {"lacks": ["s_denny_stayed"]}, "verb": "pin", "lines": [
     ["q", "Which apartment is yours?", "cruz"],
@@ -1881,9 +1881,9 @@
     ["a", "I come here. Where would I go?", "cruz"],
     ["a", "When it's closed. I'm all right going forward.", "price"],
     ["q", "They let you skate for free?", "vega"],
-    ["a", "When it's closed. I'm all right going forward.", "vega"],
+    ["a", "After closing. I can only go forward, but I can go forward.", "vega"],
     ["q", "What do you do on a Monday?", "bell"],
-    ["a", "I come here. Where would I go?", "bell"]
+    ["a", "I just come here. There isn't anyplace else.", "bell"]
   ]}],
   "weak": [{"gives": [], "lines": [
     ["q", "How are you holding up, Denny?", "cruz"],

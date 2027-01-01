@@ -156,7 +156,7 @@ func _rights(most: float) -> Array:
 	var by: String = inv.talks.keys()[0]
 	var time := "first" if inv.court["custody"].filter(func(visit: Dictionary) -> bool: return visit["person"] == _person).size() < 2 else "again"
 	var out := Look.Speech.shown(_first_look(), 366, most)
-	for words: String in inv.rules["warning"]["price" if by == "price" else "cruz"][time]:
+	for words: String in inv.rules["warning"][by][time]:
 		out.append_array(_asked(by, words, most))
 	var said: Dictionary = inv.data["people"][_person].get("rights", {}).get(time, {"lines": []})
 	for line: Array in inv.Exchanges.spoken(said, by, "", _person):

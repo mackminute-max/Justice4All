@@ -20,6 +20,11 @@ const WANTED := [
 	{"who": "dutton", "style": "mark_all", "needs": "", "version": "b"},
 	{"who": "denny", "style": "mark_nothing", "needs": "", "version": "b"},
 	{"who": "manny", "style": "mark_all", "needs": "", "version": "m"},
+	# The other pairings, so that every detective takes the stand in some file.
+	{"who": "manny", "style": "intimidate", "needs": "", "version": "m", "squad": ["vega", "bell"]},
+	{"who": "dutton", "style": "careful", "needs": "", "squad": ["cruz", "vega"]},
+	{"who": "skip", "style": "mark_all", "needs": "", "version": "b", "squad": ["cruz", "bell"]},
+	{"who": "denny", "style": "intimidate", "needs": "threat", "squad": ["price", "vega"]},
 ]
 const KEPT := ["phase", "block", "case_file", "places", "inventoried", "looked", "marked", "rush", "released", "site", "finished", "cleaned", "consents", "press", "lab", "reports", "results", "lifts",
 	"cards", "matches", "requests", "requested", "requests_left", "favors", "people", "stances", "boards", "warned", "submitted", "court", "ending", "arrest", "released_from", "hearings", "until", "warrants", "refusals", "first_words", "told", "replaced"]

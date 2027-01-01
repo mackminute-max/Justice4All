@@ -2090,7 +2090,7 @@
     ["a", "My two thousand dollars.", "cruz"],
     ["a", "It's from Wednesday. Help yourself.", "price"],
     ["q", "You want me to run across the street, get you a coffee, a sandwich, something?", "vega"],
-    ["a", "My two thousand dollars.", "vega"],
+    ["a", "Two thousand dollars, and it was mine.", "vega"],
     ["q", "Would you like to stop for a minute?", "bell"],
     ["a", "I'd like to stop since Wednesday. Go ahead.", "bell"]
   ]}]

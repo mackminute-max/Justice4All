@@ -60,12 +60,22 @@ static func plea(trial: Trial) -> Array:
 
 ## The two prosecutors and the other side, out in the hall. Nothing said here is about who did it.
 static func hall(trial: Trial) -> Array:
-	var said: Array = trial.court.get("hall", {}).get(trial.team[0] if not trial.team.is_empty() else "", [])
+	var halls: Dictionary = trial.court.get("hall", {})
+	var said: Array = halls.get(trial.team[0] if not trial.team.is_empty() else "", [])
 	if said.is_empty():
 		return []
-	return [{"title": "Outside the courtroom", "note": "", "panels": said.map(func(line: Array) -> Dictionary:
+	var pages := [_in_the_hall(trial, "Outside the courtroom", said)]
+	# The two detectives are down the hall, waiting to be called. It's never about the case.
+	for pair: String in halls.get("detectives", {}):
+		if Array(pair.split("+")).all(func(id: String) -> bool: return id in trial.inv.setup["detectives"]):
+			pages.append(_in_the_hall(trial, "On the bench down the hall", halls["detectives"][pair]))
+	return pages
+
+
+static func _in_the_hall(trial: Trial, title: String, said: Array) -> Dictionary:
+	return {"title": title, "note": "", "panels": said.map(func(line: Array) -> Dictionary:
 		var name_: String = trial.lawyer()["name"] if line[0] == trial.court["lawyer"] else trial.title_of(line[0])
-		return {"person": [line[0], "calm"], "see": name_, "who": name_, "says": line[1].trim_prefix("\"").trim_suffix("\"")})}]
+		return {"person": [line[0], "calm"], "see": name_, "who": name_, "says": line[1].trim_prefix("\"").trim_suffix("\"")})}
 
 
 static func openings(trial: Trial) -> Array:

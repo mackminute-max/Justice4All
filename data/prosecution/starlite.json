@@ -14537,6 +14537,152 @@
     "reyes",
     "\"Home. Thank you for asking.\""
    ]
-  ]
+  ],
+  "detectives": {
+   "cruz+price": [
+    [
+     "price",
+     "They still have the same bench. Sat on this bench in 1966."
+    ],
+    [
+     "cruz",
+     "Is that a new tie?"
+    ],
+    [
+     "price",
+     "Wilma."
+    ],
+    [
+     "cruz",
+     "It's nice. It has little ducks on it."
+    ],
+    [
+     "price",
+     "They're mallards."
+    ]
+   ],
+   "cruz+vega": [
+    [
+     "vega",
+     "I don't know what to do with my hands. What do you do with yours?"
+    ],
+    [
+     "cruz",
+     "Hold your notebook."
+    ],
+    [
+     "vega",
+     "I'm holding it. Look at this, it's wet."
+    ],
+    [
+     "cruz",
+     "Talk to the lady in the second row. There's always a lady in the second row. And slow down, Luis."
+    ],
+    [
+     "vega",
+     "I'm going to slow down. I'm slow right now."
+    ],
+    [
+     "cruz",
+     "That's you slow?"
+    ]
+   ],
+   "cruz+bell": [
+    [
+     "bell",
+     "Kessler has a new chair."
+    ],
+    [
+     "cruz",
+     "How do you know?"
+    ],
+    [
+     "bell",
+     "I heard it."
+    ],
+    [
+     "cruz",
+     "Do you want my tissue, or do you have one?"
+    ],
+    [
+     "bell",
+     "I have yours from March."
+    ]
+   ],
+   "price+vega": [
+    [
+     "vega",
+     "You going to tell them your joke?"
+    ],
+    [
+     "price",
+     "No."
+    ],
+    [
+     "vega",
+     "You got one, though. You've got one ready. I can see it in your neck."
+    ],
+    [
+     "price",
+     "It's for after."
+    ],
+    [
+     "vega",
+     "If I die in here, I want to have heard it."
+    ],
+    [
+     "price",
+     "Button your collar."
+    ]
+   ],
+   "price+bell": [
+    [
+     "price",
+     "You miss sitting up front?"
+    ],
+    [
+     "bell",
+     "The coffee was better."
+    ],
+    [
+     "price",
+     "This is the same coffee."
+    ],
+    [
+     "bell",
+     "They gave us cream."
+    ],
+    [
+     "price",
+     "Huh. Twenty years."
+    ]
+   ],
+   "vega+bell": [
+    [
+     "vega",
+     "They're going to ask me something, and I'm going to tell them about my cousin. I can feel it coming."
+    ],
+    [
+     "bell",
+     "Count to three before you answer."
+    ],
+    [
+     "vega",
+     "What do I do during the three?"
+    ],
+    [
+     "bell",
+     "Breathe."
+    ],
+    [
+     "vega",
+     "Is that what you're doing? All those times? You were breathing?"
+    ],
+    [
+     "bell",
+     "Yes."
+    ]
+   ]
+  }
  }
 }

@@ -478,8 +478,7 @@ func _spoken() -> void:
 
 
 func _shared(by: String, kind: String, fill := {}) -> String:
-	var who := "price" if by == "price" else "cruz"
-	var filled := _way(rules["lines"][who][kind], "%s:%s" % [who, kind]).format(fill)
+	var filled := _way(rules["lines"][by][kind], "%s:%s" % [by, kind]).format(fill)
 	# A thing's name can land at the start of a sentence.
 	for i in filled.length() - 2:
 		if filled[i] in ".?!" and filled[i + 1] == " ":

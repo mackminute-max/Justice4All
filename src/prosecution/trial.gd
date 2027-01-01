@@ -14,6 +14,7 @@ const Pretrial := preload("res://src/prosecution/pretrial.gd")
 const RngStream := preload("res://src/core/rng_stream.gd")
 const Selection := preload("res://src/prosecution/selection.gd")
 
+const OWN_WORDS := "res://data/prosecution/detectives.json"  # detective -> what anybody would say on the stand -> how they say it
 const VERBS := ["ask", "pin", "confront", "small"]
 const LAB := "lab"
 
@@ -415,14 +416,29 @@ func talk(who: String, id: String) -> Dictionary:
 			var names: Array = inv.matches[id].keys().map(func(person: String) -> String: return title_of(person) + "'s")
 			words = words.merged({"firm": str(words["matched"]).format({"who": " and ".join(names)})}, true)
 		var beside := _compared(id) if who == LAB else {}
+		if is_detective(who):
+			return spoken_by(who, words)
 		return words if beside.is_empty() or words.is_empty() else words.merged({"pin": _phrase("beside", {"the": about(beside["with"])}), "firm": "\"%s\"" % beside["text"]}, true)
 	if card(id).get("by", "") == who:
 		return _in_their_way(written["own"].get(id, {}))
 	if is_detective(who) and card(id).get("by", "") == defendant and written["told"].has(id):
 		# A detective is only repeating what they wrote down, so the follow-up is about the notes.
 		var follow: Array = rules["replies"]["wrote"][written["told"].keys().find(id) % rules["replies"]["wrote"].size()]
-		return _in_their_way(written["told"][id]).merged({"pin": follow[0], "firm": follow[1]})
+		return spoken_by(who, _in_their_way(written["told"][id]).merged({"pin": follow[0], "firm": follow[1]}))
 	return {}
+
+
+## A detective's testimony is written once, for whoever is on the stand. This puts it in that detective's own words, where they have some.
+func in_own_words(who: String, text: String) -> String:
+	return Catalog.load_json(OWN_WORDS).get(who, {}).get(text, text) if is_detective(who) else text
+
+
+func spoken_by(who: String, words: Dictionary) -> Dictionary:
+	var out := words.duplicate()
+	for part: String in ["say", "firm", "a", "text", "answer", "repaired"]:
+		if out.get(part) is String:
+			out[part] = in_own_words(who, out[part])
+	return out
 
 
 ## Every prosecutor has their own way of asking. Somebody without words of their own for a question asks it the usual way.
@@ -440,7 +456,7 @@ func _reply(kind: String) -> String:
 	var ways: Array = court["voices"].get("detective" if is_detective(witness) else witness, {}).get(kind, []) + rules["replies"][kind]
 	var key := "%s:%s" % [witness, kind]
 	_replies[key] = _replies.get(key, -1) + 1
-	return ways[_replies[key] % ways.size()]
+	return in_own_words(witness, ways[_replies[key] % ways.size()])
 
 
 func _exactly(id: String) -> String:
@@ -925,7 +941,7 @@ func _swear(id: String) -> void:
 	nerves[id] = start
 	nerves_before[id] = start
 	log = []
-	_note(id, "", "%s swears to tell the truth. %s" % [title_of(id), court["look"].get("detective" if is_detective(id) else id, "")])
+	_note(id, "", "%s swears to tell the truth. %s" % [title_of(id), in_own_words(id, court["look"].get("detective" if is_detective(id) else id, ""))])
 
 
 func say_problem(verb: String, id: String, with := "") -> String:
@@ -1031,7 +1047,7 @@ func _hear(id: String, extra := {}) -> void:
 
 
 func _introduce(verb: String, said: String) -> void:
-	var info: Dictionary = court["basic"]["detective" if is_detective(witness) else witness]
+	var info := spoken_by(witness, court["basic"]["detective" if is_detective(witness) else witness])
 	if verb != "ask":
 		_note(witness, said, info["firm"])
 		if verb == "pin":
@@ -1185,7 +1201,7 @@ func _raise_first(id: String, with: String, said: String) -> void:
 		if with in spot["with"] and spot["blunts"].any(func(what: String) -> bool: return what not in blunted):
 			blunted.append_array(spot["blunts"])
 			_moment = "You raised %s's weak spot before the defense could" % title_of(witness)
-			_note(witness, said, spot["text"], spot["why"], "good")
+			_note(witness, said, in_own_words(witness, spot["text"]), spot["why"], "good")
 			return
 	trust -= 1
 	_moment = "You challenged your own witness, and nobody could see why"

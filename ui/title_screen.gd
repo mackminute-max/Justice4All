@@ -2,11 +2,13 @@ extends "res://ui/look/stage.gd"
 ## The title screen, and the main menu behind it.
 
 var _main: Control
+var _partners := []  # the two picked in Test tools. Empty is the usual pair
 var _cover := false  # the title screen is showing
 var _host := preload("res://ui/court/host.gd")
 const Options := preload("res://ui/look/options.gd")
 const Settings := preload("res://ui/look/settings.gd")
 const Slots := preload("res://src/io/slots.gd")
+const Catalog := preload("res://src/io/catalog.gd")
 const CaseHost := preload("res://ui/case/host.gd")
 var _panel: Control  # the options or the saves, over the main menu
 var _case := preload("res://ui/case/host.gd")
@@ -135,13 +137,33 @@ func _new_game(saved: bool) -> void:
 
 ## Ways into the parts of the game that are still being tested by themselves.
 func _tools() -> void:
-	var choices := [{"text": "Starlite, no opening", "call": _main.start_case, "fill": Look.TEAL}]
+	var two: Array = _partners if not _partners.is_empty() else CaseHost.opening()["report"]["detectives"]
+	var choices := [{"text": "Detectives: %s" % _pair(two), "call": _choose_partners, "fill": Look.GOLD},
+		{"text": "Starlite, no opening", "call": _main.start_case.bind("any", _partners), "fill": Look.TEAL}]
 	for i in CaseHost.NUMBERED.size():
 		if CaseHost.NUMBERED[i] in CaseHost.VERSIONS:
-			choices.append({"text": "Starlite, culprit %d" % (i + 1), "call": _main.start_case.bind(CaseHost.NUMBERED[i]), "fill": Look.TEAL})
+			choices.append({"text": "Starlite, culprit %d" % (i + 1), "call": _main.start_case.bind(CaseHost.NUMBERED[i], _partners), "fill": Look.TEAL})
 	note("Test tools", "Shortcuts for trying one part at a time.", choices + [
 		{"text": "Trial test", "call": _files, "fill": Look.TEAL},
 		{"text": "Case generator", "call": _main.show_casegen, "fill": Look.TEAL}])
+
+
+## Any two of the four can have the case. The next one started from Test tools goes to whoever is picked here.
+func _choose_partners() -> void:
+	var ids: Array = CaseHost.opening()["roll_call"]["on_duty"]
+	var choices := []
+	for i in ids.size():
+		for j in range(i + 1, ids.size()):
+			var two := [ids[i], ids[j]]
+			choices.append({"text": _pair(two), "call": func() -> void:
+				_partners = two
+				_tools(), "fill": Look.TEAL})
+	note("Who takes the case?", "Each detective asks in their own words. Each pair has its own talk at the District, and in the car.", choices)
+
+
+func _pair(two: Array) -> String:
+	var rules: Dictionary = Catalog.load_json("res://data/investigation/rules.json")["detectives"]
+	return " and ".join(two.map(func(id: String) -> String: return str(rules[id]["name"]).get_slice(" ", 1)))
 
 
 ## The finished investigations to try the case from. Nothing here says if the arrest was right.

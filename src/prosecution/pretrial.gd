@@ -364,7 +364,7 @@ func _prepare(who: String, chosen: Array) -> String:
 	if chosen.is_empty() or chosen.size() > int(game.rules["subjects"]) or chosen.size() == 2 and chosen[0] == chosen[1] or not chosen.all(func(id: String) -> bool: return id in can):
 		return "choose one or two subjects"
 	game.ready[who] = chosen.duplicate()
-	var lines: Array = [words["prep"].get("detective" if game.is_detective(who) else who, "")]
+	var lines: Array = [game.in_own_words(who, words["prep"].get("detective" if game.is_detective(who) else who, ""))]
 	if game.inv.court["threats"].any(func(threat: Dictionary) -> bool: return threat["person"] == who):
 		lines.append(rules["words"]["prep_threatened"])
 	for id: String in chosen:

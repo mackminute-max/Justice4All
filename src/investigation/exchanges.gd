@@ -4,7 +4,10 @@ extends RefCounted
 ## who is q (whoever is asking), p (their partner), a (the person) or n (something the detectives can see).
 ## An exchange can end with the person waiting for an answer. Then it has "replies", and the player picks what the detective says back:
 ## {only, when, say, lines, gives, patience, law, tells, record, replies}. "tells" is a card the reply gives away. "record" is promise or lie, and stays on file.
-## only is cruz or price (the line belongs to that detective's version) or both (it needs the partner in the room).
+## only is a detective (the line belongs to that detective's version) or both (it needs the partner in the room).
+## A partner's line can name who is asking and who the partner is: ["p", words, asker, partner].
+
+const DETECTIVES := ["cruz", "price", "vega", "bell"]
 
 
 static func written_for(game: RefCounted, person: String) -> bool:
@@ -62,17 +65,15 @@ static func _first(game: RefCounted, person: String, key: String, options: Array
 
 ## What the detective can say back when the person has asked something and is waiting: [{say, lines, gives, ...}]. Each detective has their own words.
 static func replies(game: RefCounted, person: String, by: String, options: Array) -> Array:
-	var asker := "price" if by == "price" else "cruz"
-	return options.filter(func(option: Dictionary) -> bool: return option.get("only", asker) == asker and game.holds(option.get("when", {}), person))
+	return options.filter(func(option: Dictionary) -> bool: return option.get("only", by) == by and game.holds(option.get("when", {}), person))
 
 
 ## The lines as they'll be spoken: [speaker, words]. "said" is the detective's opening line when the exchange doesn't write its own.
 static func spoken(exchange: Dictionary, by: String, partner: String, person: String, said := "") -> Array:
-	var asker := "price" if by == "price" else "cruz"
 	var out := [] if said == "" else [[by, said]]
 	for line: Array in exchange["lines"]:
 		var only: String = line[2] if line.size() > 2 else ""
-		if only == "both" and partner == "" or only in ["cruz", "price"] and only != asker or line[0] == "p" and partner == "":
+		if only == "both" and partner == "" or only in DETECTIVES and only != by or line[0] == "p" and (partner == "" or line.size() > 3 and line[3] != partner):
 			continue
 		out.append([{"q": by, "p": partner, "a": person, "n": ""}[line[0]], line[1]])
 	return out
