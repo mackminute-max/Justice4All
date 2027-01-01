@@ -32,7 +32,7 @@ func _ready() -> void:
 
 func _build() -> void:
 	_clear()
-	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 and inv.blocks_left() > 0 else "night"), "The squad room"))
+	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.first_half() and inv.blocks_left() > 0 else "night"), "The squad room"))
 	_wall_signs()
 	add_child(Look.title_card("The District", "Robbery Division", host.when(), Look.TEAL, _counts()))
 	_top_signs()
@@ -61,7 +61,7 @@ func _top_signs() -> void:
 		var arrested: bool = not inv.arrest.is_empty()
 		host.signs(self, "Send the file" if arrested else "Close the case", _end_shift, "scales" if arrested else "stop")
 		return
-	var first: bool = inv.block % 2 == 0
+	var first: bool = inv.first_half()
 	host.signs(self, "Signal 12" if first else "Signal 06", _end_shift, "clock", "Ends First Half" if first else "Ends Second Half")
 
 
@@ -208,7 +208,7 @@ func _end_shift() -> void:
 	if inv.blocks_left() <= 0:
 		host.note("Close the case?", "Nobody is charged. The file goes in a drawer.", [{"text": "Close it", "call": func() -> void: host.send({"type": "close"})}])
 		return
-	var half := "First Half" if inv.block % 2 == 0 else "Second Half"
+	var half := "First Half" if inv.first_half() else "Second Half"
 	var after := ""
 	if inv.blocks_left() == 1:
 		after = " After that, there's only the night left to make an arrest." if inv.arrest.is_empty() and inv.apb == "" else " After that, the file goes to the State Attorney." if not inv.arrest.is_empty() else ""
@@ -427,7 +427,7 @@ func _bring(page: VBoxContainer) -> void:
 
 
 func _who_to_bring(page: VBoxContainer, id: String, rank: int) -> void:
-	var half := "First Half" if inv.block % 2 == 0 else "Second Half"
+	var half := "First Half" if inv.first_half() else "Second Half"
 	match rank:
 		0: _row(page, id, "In a cell downstairs.", [_button("Bring them up", func() -> void:
 			var both := {}

@@ -34,7 +34,7 @@ func _build() -> void:
 
 ## The half shift, by its name.
 func _half() -> String:
-	return "First Half" if inv.block % 2 == 0 else "Second Half"
+	return "First Half" if inv.first_half() else "Second Half"
 
 
 ## The scene is released. Somewhere that was searched is only left.

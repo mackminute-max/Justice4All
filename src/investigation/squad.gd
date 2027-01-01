@@ -27,7 +27,7 @@ static func _holds(game: RefCounted, when: Dictionary, block: int, seen: Diction
 		var fine := false
 		match key:
 			"blocks": fine = block >= int(want[0]) and block <= int(want[1])
-			"half": fine = block % 2 == int(want)
+			"half": fine = game.first_half(block) == (int(want) == 0)
 			"just": fine = want.any(just)
 			"met": fine = want.all(met)
 			"unmet": fine = not want.any(met)

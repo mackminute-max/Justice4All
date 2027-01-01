@@ -6,7 +6,7 @@ This page has no spoilers. `data/investigation/starlite.json` and `starlite_trut
 
 ## Play it
 
-A click on the title screen opens the main menu, and "New Game" starts. The opening pages and roll call come first, from `data/campaign/opening.json`. "Test tools" in the menu starts Starlite without them. It saves after every choice, and "Continue" brings it back to the same screen.
+A click on the title screen opens the main menu, and "New Game" starts. The opening pages come first, from `data/campaign/opening.json`, then the call that night. Roll call is the next morning, once the scene's half shift is over. "Test tools" in the menu starts Starlite without the opening or roll call. It saves after every choice, and "Continue" brings it back to the same screen.
 
 ## Screens
 
@@ -14,7 +14,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 |---|---|
 | `ui/case/host.gd` | Holds the case, sends commands, saves, and plays the comic pages one after another |
 | `ui/case/pages.gd` | Which comic page follows which moment |
-| `ui/case/roll_call_screen.gd` | The roll call sheet, after the opening |
+| `ui/case/roll_call_screen.gd` | The roll call sheet, the morning after the case comes in |
 | `ui/case/report_screen.gd` | The first report, and the two detectives who take it. `data/campaign/opening.json` names them |
 | `ui/case/scene_screen.gd` | The scene: who searches and who talks, the rooms, examining, marking, and releasing it |
 | `ui/case/floor_plan.gd` | The floor plan, drawn from `scene.plan` like a courtroom exhibit |
@@ -37,7 +37,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 ## Rules
 
-**Time.** The case has eight half shifts. A shift is a day, and the screen calls its halves First Half and Second Half. The first scene, each trip to talk, each wait, each in-person lineup, each polygraph and an arrest made in person costs one. Reading and pinning are free. A trip always takes both detectives. When more than one person is at the place, each detective picks who to talk to there.
+**Time.** The case has eight half shifts. A shift is a day, and the screen calls its halves First Half and Second Half. The case comes in at night, so the first is Wednesday's Second Half and the last is Sunday's First Half. Because of that, code asks `first_half()` rather than counting odd and even. The first scene, each trip to talk, each wait, each in-person lineup, each polygraph and an arrest made in person costs one. Reading and pinning are free. A trip always takes both detectives. When more than one person is at the place, each detective picks who to talk to there.
 
 **The desk.** Six menu buttons sit at the bottom right: What has come in, Go out, Interview room, Telephone, Records and lab, and Legal. The Case File and the end button are at the top right. The end button reads Signal 12 in the First Half and Signal 06 in the Second, and the counters for half shifts, calls and favors are in the District's title card. Every action can always be pressed. A request for something that doesn't exist gets a plain no.
 

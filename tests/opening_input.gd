@@ -32,13 +32,11 @@ func _run() -> void:
 			await create_timer(2.1).timeout
 			_check(_main._screen.screen._shown == 2, "and the next one comes by itself")
 		var presses := 0
-		while _find("Roll call") == null and presses < 60:
+		while _find("That night") == null and presses < 60:
 			await _use("Next", how)
 			presses += 1
 		_check(presses == 9, "one press fills a page and one turns it, five times, by %s: %d" % [how, presses])
-		await _use("Roll call", how)
-		_check(_where().ends_with("roll_call_screen.gd"), "roll call follows the opening by %s" % how)
-		await _use("Dismissed", how)
+		await _use("That night", how)
 		await _use("Skip", how)
 		_check(_where().ends_with("report_screen.gd"), "the report follows the crime by %s" % how)
 		await _use("Send them out", how)

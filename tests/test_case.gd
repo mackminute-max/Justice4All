@@ -87,8 +87,10 @@ func test_case_opening_is_complete() -> void:
 	var opening: Dictionary = Catalog.load_json("res://data/campaign/opening.json")
 	equal(opening["pages"].size(), 5, "five pages")
 	for page: Dictionary in Pages.opening(opening):
-		equal(page["panels"].size(), 5, "five panels on %s" % page["title"])
-		equal(page["frames"].size(), 5, "a frame for every panel on %s" % page["title"])
+		# Park's two panels on the last page moved to roll call, the morning after.
+		var many := 3 if page["title"] == "First week" else 5
+		equal(page["panels"].size(), many, "%d panels on %s" % [many, page["title"]])
+		equal(page["frames"].size(), many, "a frame for every panel on %s" % page["title"])
 		for i in page["frames"].size():
 			var at := Rect2(page["frames"][i][0], page["frames"][i][1], page["frames"][i][2], page["frames"][i][3])
 			ok(Rect2(0, 60, 1280, 594).encloses(at), "frame %d of %s is on the page and clear of the buttons" % [i + 1, page["title"]])

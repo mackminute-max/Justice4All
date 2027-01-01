@@ -48,7 +48,7 @@ static func release() -> Array:
 
 
 static func shift(inv: Investigation) -> Array:
-	var morning: bool = inv.block % 2 == 0
+	var morning: bool = inv.first_half()
 	var words: String = "%d half shift%s left%s." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s", "" if inv.arrest.is_empty() else " before the file goes to the State Attorney"]
 	if inv.blocks_left() <= 0:
 		words = "The lieutenant wants an arrest tonight, or the case goes in a drawer." if inv.arrest.is_empty() else "The State Attorney's Office is waiting for the file."

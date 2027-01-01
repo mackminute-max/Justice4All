@@ -529,7 +529,7 @@ func test_investigation_the_wrong_person_can_be_charged() -> void:
 	var game := _game()
 	_do(game, [{"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}, {"type": "approach", "detective": "cruz", "person": "nora"},
 		_say("cruz", "ask", "t_robber"), _say("cruz", "ask", "denny"), _say("cruz", "pin", "denny")] + _list(game) + _look(["i_sleep", "i_cash"]) + [{"type": "release"}, {"type": "records", "card": "denny"}] + _forms({"i_sleep": "fibers", "i_cash": "ninhydrin"}) + [
-		{"type": "wait"}, {"type": "board_subject", "board": 0, "subject": "denny"}])
+		{"type": "wait"}, {"type": "wait"}, {"type": "board_subject", "board": 0, "subject": "denny"}])  # Records, asked on a morning, answers the next
 	for pin: Array in [["s_nora_tall", "id"], ["s_nora_keys", "means"], ["i_sleep", "scene"], ["i_cash", "possession"], ["r_denny_evict", "motive"]]:
 		_do(game, [{"type": "pin", "board": 0, "card": pin[0], "to": "subject", "rel": pin[1]}])
 	_do(game, [{"type": "arrest", "person": "denny", "how": "go"}, {"type": "hand_over"}])
@@ -649,7 +649,7 @@ func test_investigation_consent() -> void:
 func test_investigation_the_press() -> void:
 	for answer: String in ["nothing", "confirm", "trade"]:
 		var game := _past_scene([])
-		_do(game, [{"type": "wait"}, {"type": "wait"}])
+		_do(game, [{"type": "wait"}, {"type": "wait"}, {"type": "wait"}])
 		ok(game.press_waiting(), "the Herald calls once")
 		_do(game, [{"type": "press", "answer": answer}])
 		ok(not game.press_waiting() and game.dispatch({"type": "press", "answer": answer}) != "", "and not again")

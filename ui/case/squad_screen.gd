@@ -25,10 +25,9 @@ func _build() -> void:
 		child.queue_free()
 	_focus = null
 	_buttons = {}
-	var night: bool = int(_scene["block"]) % 2 == 1 or int(_scene["block"]) >= 8
+	var night: bool = not host.inv.first_half(int(_scene["block"]))
 	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("night" if night else "day"), "The squad room"))
 	add_child(Look.title_card("The front desk" if _scene["from"] == "varney" else "The squad room", "Tamiami District", host.inv.name_of_time(int(_scene["block"])).replace(", ", " / ")))
-	host.signs(self, "Skip" if _open() else "Proceed", _done, "next")
 	var info: Dictionary = host.squad(_scene["from"])
 	_speaker(_scene["from"], "calm", info["name"])
 	var said := [_spoken(_scene["lines"])]
@@ -37,6 +36,8 @@ func _build() -> void:
 		said.append(_spoken([[reply["by"], reply["say"]]] + reply["lines"]))
 	if _talk(said, Rect2(536, 84, 382, 560)) and _open():
 		_choices()
+	# After the talk has had its say, which is when it knows whether the end has been seen.
+	host.signs(self, "Skip" if _open() else "Proceed", _done, "next")
 	if _focus != null:
 		Look.focus(_focus)
 

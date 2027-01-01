@@ -50,23 +50,24 @@ func has_save() -> bool:
 	return saves.exists()
 
 
-## A new game: the opening, roll call, and then the first case.
+## A new game: the opening, and then the first case, which comes in that night.
 func open_game() -> void:
 	data = Investigation.load_case(CASE)
 	inv = null
 	view = _fresh()
-	var campaign := opening()
-	play(Pages.opening(campaign), "Roll call", func() -> void: show_screen(RollCallScreen.new(self, campaign["roll_call"])))
+	play(Pages.opening(opening()), "That night", start.bind(true))
 
 
 static func opening() -> Dictionary:
 	return Catalog.load_json(OPENING)
 
 
-func start() -> void:
+## The first case. In a new game, roll call waits until the night's half shift is over.
+func start(campaign := false) -> void:
 	data = Investigation.load_case(CASE)
 	inv = null
 	view = _fresh()
+	view["roll_call"] = campaign
 	play(Pages.intro(data), "Read the report", func() -> void: show_screen(ReportScreen.new(self)))
 
 
@@ -105,6 +106,9 @@ func resume() -> bool:
 	inv = found
 	data = inv.data
 	_queue = []
+	# Closed before roll call was over: it's read again.
+	if view.get("roll_call", false) and inv.block > 0 and inv.phase != "over":
+		_roll_call()
 	refresh()
 	return true
 
@@ -179,6 +183,8 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 	elif inv.block != before["block"]:
 		view["open"] = ""
 		_queue.append({"pages": Pages.shift(inv), "last": "Proceed"})
+		if view.get("roll_call", false):
+			_roll_call()
 		_squad("start", inv.block)
 
 
@@ -201,6 +207,19 @@ func _end_of_talk(person: String) -> void:
 		view["versions"][person] = seen + fresh.map(func(entry: Array) -> String: return entry[0])
 
 
+## The morning after the case comes in: Park's two panels, and then the sheet.
+func _roll_call() -> void:
+	var sheet: Dictionary = opening()["roll_call"]
+	_queue.append({"pages": [{"title": "Roll call", "note": "", "panels": sheet["panels"]}], "last": "Roll call"})
+	_queue.append({"roll_call": sheet})
+
+
+func _dismissed() -> void:
+	view["roll_call"] = false
+	save()
+	refresh()
+
+
 ## Lines up what somebody on the squad has to ask, if anybody does.
 func _squad(at: String, block: int) -> void:
 	var scene := Squad.pick(inv, at, block, view["squad"])
@@ -217,6 +236,9 @@ func squad(id: String) -> Dictionary:
 func refresh() -> void:
 	if not _queue.is_empty():
 		var next: Dictionary = _queue.pop_front()
+		if next.has("roll_call"):
+			show_screen(RollCallScreen.new(self, next["roll_call"], _dismissed))
+			return
 		if next.has("squad"):
 			show_screen(SquadScreen.new(self, next["squad"], refresh))
 			return

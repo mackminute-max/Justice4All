@@ -274,6 +274,11 @@ func time_name() -> String:
 	return name_of_time(block)
 
 
+## Whether a half shift is a day one. The case starts at night, so this goes by the name and not by the count.
+func first_half(at := -1) -> bool:
+	return name_of_time(block if at < 0 else at).ends_with("First Half")
+
+
 ## What a half day is called. The days after an arrest at the end of the week have names of their own.
 func name_of_time(at: int) -> String:
 	var last: int = data["times"].size() - 1
@@ -298,8 +303,10 @@ func in_custody(person: String) -> bool:
 	return person != "" and arrest.get("person", "") == person
 
 
-func shift() -> int:
-	return block / 2
+## The first day half shift after this one, which is when the slow things come back. The night the case comes in is half shift 0,
+## so the day halves are the odd ones.
+func next_morning() -> int:
+	return (block + 1) / 2 * 2 + 1
 
 
 ## The place being searched: the crime scene, or somewhere a warrant opened.
@@ -721,7 +728,7 @@ func _press(answer: String) -> String:
 	var gained := _gain(said.get("gives", []))
 	news.push_front({"title": data["press"]["title"], "text": said["text"], "gives": gained})
 	if said.has("printed"):
-		requests.append({"card": "", "due": (shift() + 1) * 2, "gives": said["printed"], "title": data["press"]["paper"], "text": ""})
+		requests.append({"card": "", "due": next_morning(), "gives": said["printed"], "title": data["press"]["paper"], "text": ""})
 	return ""
 
 
@@ -748,7 +755,7 @@ func _next_block(steps := 1) -> void:
 	subpoenas_left = rules["subpoenas_per_block"]
 	testing = ""
 	flagged = {}
-	if block % 2 == 0:
+	if first_half():
 		requests_left = rules["records_per_shift"]
 	if apb != "":
 		var found := apb
@@ -1564,7 +1571,7 @@ func _records(id: String) -> String:
 		return "Records takes two requests a day"
 	requests_left -= 1
 	requested[id] = true
-	var due := (shift() + 1) * 2
+	var due := next_morning()
 	requests.append({"card": id, "due": due, "late": too_late(due)})
 	return ""
 
@@ -1840,7 +1847,7 @@ func _old_files(target: String) -> String:
 	asked["files:" + target] = true
 	var found: Dictionary = data.get("old_files", {}).get(target, {})
 	var name_: String = data["places"][target]["name"] if data["places"].has(target) else card(target)["title"]
-	var due := (shift() + 1) * 2
+	var due := next_morning()
 	requests.append({"card": "", "due": due, "late": too_late(due), "title": "Old files: %s" % name_,
 		"text": found.get("text", "Nothing in the old files connects to this."), "gives": found.get("gives", [])})
 	return ""

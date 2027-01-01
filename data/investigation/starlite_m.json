@@ -73,7 +73,7 @@
   },
   "sites": {
    "shop": {"cleans": false},
-   "reyes": {"cleans_from": 4}
+   "reyes": {"cleans_from": 5}
   },
   "polygraph": {
    "dutton": {"refuses": null, "text": "No deception about the robbery. Deception indicated on where he was on Wednesday night."},
