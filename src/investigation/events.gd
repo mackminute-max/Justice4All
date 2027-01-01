@@ -64,7 +64,7 @@ static func begin(game: RefCounted) -> void:
 				entry["late"] = game.too_late(entry["due"])
 		for entry: Dictionary in game.requests:
 			if entry.has("late") and not entry.has("favor"):
-				entry["late"] = game.too_late(entry["due"])
+				entry["late"] = game.due_too_late(entry)
 
 
 static func _desk_of(entry: Dictionary) -> String:

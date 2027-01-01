@@ -537,7 +537,7 @@ func test_investigation_many_strings_are_not_enough() -> void:
 	for item: String in ["i_tray", "i_mug", "i_ash", "i_gum", "i_ext"]:
 		_do(game, [{"type": "pin", "board": 0, "card": item, "to": "subject", "rel": "scene"}])
 	_do(game, [{"type": "arrest", "person": "dutton", "how": "go"}])
-	equal(game.ending.get("thrown_out", ""), "dutton", "five wrong strings convince nobody")
+	equal(game.arrest["strength"], "", "five wrong strings convince nobody")
 
 
 func test_investigation_a_warning_changes_the_search() -> void:

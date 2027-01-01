@@ -49,7 +49,7 @@ static func release() -> Array:
 
 static func shift(inv: Investigation) -> Array:
 	var morning: bool = inv.first_half()
-	var words: String = "%d half shift%s left%s." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s", "" if inv.arrest.is_empty() else " before the file goes to the State Attorney"]
+	var words: String = "%d half shift%s left%s." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s", "" if inv.arrest.is_empty() else " before the first appearance"]
 	if inv.blocks_left() <= 0:
 		words = "The lieutenant wants an arrest tonight, or the case goes in a drawer." if inv.arrest.is_empty() else "The State Attorney's Office is waiting for the file."
 	return [{"title": inv.time_name(), "note": "", "panels": [(DAY if morning and inv.blocks_left() > 0 else NIGHT).merged({"words": words})]}]
@@ -92,19 +92,22 @@ static func consent(inv: Investigation, place: String) -> Array:
 	return [{"title": "With permission", "note": "", "panels": [DOOR.merged({"words": "%s. %s has said the detectives may look around, and signs a form that says so." % [inv.data["places"][place]["name"], inv.card(inv.consents[place])["title"]]})]}]
 
 
-## The cuffs, the ride, the booking desk, and the judge who only wants to know one thing.
+## The cuffs, the ride and the booking desk.
 static func arrest(inv: Investigation) -> Array:
 	var who: String = inv.card(inv.arrest["person"])["title"]
-	var out: bool = inv.arrest["strength"] == ""
-	var words: Dictionary = inv.rules["first_appearance"]
-	var bench: Array = [{"room": "courtroom", "see": "A courtroom, nearly empty", "who": "The judge", "words": words["thrown_out" if out else "held"].format({"who": who})}]
-	if out:
-		bench.append(DOOR.merged({"words": "%s goes home, and the case goes too." % who}))
 	return [
 		{"title": "The arrest", "note": "", "panels": [HANDCUFFS.merged({"words": "%s. %s is under arrest." % [inv.arrest["when"], who] if inv.arrest["how"] == "go" else "%s. A patrol car picks up %s and calls in a 39." % [inv.arrest["when"], who]}),
 			BACK_SEAT.merged({"words": "Nobody says anything on the way in."}), STATION.merged({"words": "Photograph, fingerprints, property envelope."}), _varney(inv, inv.rules["varney"]["booking"][0])]},
-		{"title": "First appearance", "note": "", "panels": bench},
 	]
+
+
+## The judge, about a day later, who only wants to know one thing.
+static func first_appearance(inv: Investigation, hearing: Dictionary) -> Array:
+	var who: String = inv.card(hearing["person"])["title"]
+	var bench: Array = [{"room": "courtroom", "see": "A courtroom, nearly empty", "who": "The judge", "words": inv.rules["first_appearance"]["held" if hearing["held"] else "released"].format({"who": who})}]
+	if not hearing["held"]:
+		bench.append(DOOR.merged({"words": "%s walks out beside a public defender. From now on, the police talk to the lawyer." % who}))
+	return [{"title": "First appearance", "note": "", "panels": bench}]
 
 
 ## The file goes across town.

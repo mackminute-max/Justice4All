@@ -808,6 +808,7 @@
    "never_sent": "The defense was never shown it.",
    "motion_plain_view": "You draw the room, mark where everybody stood, and write down what they could see from there and why it caught their eye.",
    "motion_consent": "You find out who said yes, who was in the room, and how it was asked, and you put all of it on paper.",
+   "motion_arrest": "You write down what was known on the day of the arrest, and everything else the State could have had without it.",
    "motion_photographs": "You write down how the six were chosen, who held them, and that nobody said a word until she'd finished."
   },
   "motions": {
@@ -827,9 +828,14 @@
     "plain_out": "A warrant is a list. This wasn't on it, and nobody would have seen it without going through things. It stays out.",
     "consent_in": "People can open their own doors. I've read who was asked, and what they were told. The jury may hear it.",
     "consent_out": "A person who has just been threatened doesn't invite the police in. They let them in. I'm keeping it out.",
+    "arrest_in": "The arrest was unlawful, and I'll say so on the record. But the State could have had this without it. The jury may hear it.",
+    "arrest_some": "Some of this the State could have had without that arrest, and the jury may hear it. What was said in custody, they may use to decide who to believe, and for nothing else.",
+    "arrest_limited": "They arrested first and found a reason afterward. The jury may use what was said in custody to decide who to believe, and for nothing else.",
+    "arrest_out": "They arrested first and found a reason afterward. It doesn't work in that order. Whatever came from that arrest stays out.",
     "photo_in": "Six photographs, and nobody pointed. Whatever she knew before that, you can ask her about it in front of the jury.",
     "photo_out": "She picked the one man she knew. That isn't recognizing a robber. The jury won't hear about it."
    },
+   "arrest": "The defense wants to keep out {what}. It says the police had no probable cause when they arrested {who}, {when}, and that all of this came from it.",
    "plain_view": "The defense wants to keep out {what}. It says the warrant for {place} never mentioned anything of the kind, and nobody had any business picking it up.",
    "consent": "The defense wants to throw out the search of {place}, and everything it turned up. That means {what}. It says {who} never understood that the answer could be no.",
    "photographs": "The defense wants to keep out the photograph {by} picked. It says {by} already knew {who}, so it was never a fair test."

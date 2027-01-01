@@ -22,7 +22,7 @@ const WANTED := [
 	{"who": "manny", "style": "mark_all", "needs": "", "version": "m"},
 ]
 const KEPT := ["phase", "block", "case_file", "places", "inventoried", "looked", "marked", "rush", "released", "site", "finished", "cleaned", "consents", "press", "lab", "reports", "results", "lifts",
-	"cards", "matches", "requests", "requested", "requests_left", "favors", "people", "stances", "boards", "warned", "submitted", "court", "ending", "arrest", "until", "warrants", "refusals", "first_words", "told", "replaced"]
+	"cards", "matches", "requests", "requested", "requests_left", "favors", "people", "stances", "boards", "warned", "submitted", "court", "ending", "arrest", "released_from", "hearings", "until", "warrants", "refusals", "first_words", "told", "replaced"]
 
 
 func _initialize() -> void:

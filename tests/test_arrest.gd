@@ -67,17 +67,86 @@ func test_arrest_needs_probable_cause() -> void:
 		_do(game, [{"type": "arrest", "person": "dutton", "how": how}])
 		if how == "apb":
 			_do(game, [{"type": "wait"}])
-		equal([game.phase, game.ending["arrested"], game.ending["thrown_out"]], ["over", "", "dutton"], "without it the case is lost, even with the right person")
-		equal(game.record()["strength"], "", "and the record says so")
+		equal([game.phase, game.arrest["strength"], game.blocks_left()], ["desk", "", 2], "nobody says there wasn't enough")
+		ok(not JSON.stringify(game.news).contains("robable cause"), "not even in the messages")
+		_do(game, [{"type": "wait"}, {"type": "wait"}])
+		equal([game.phase, game.arrest.is_empty(), game.hearings.back()["held"], game.block, game.blocks_left()], ["desk", true, false, 4, 4], "the judge lets him go, and the case goes on")
+		ok(game.people["dutton"]["lawyer"] and "dutton" not in game.reachable(), "he has a lawyer now, so nobody can just ask him things")
+		equal(game.record()["released"][0]["person"], "dutton", "and the record says so")
+		game._gain(AGAINST_DUTTON)
+		_do(game, [{"type": "arrest", "person": "dutton", "how": "go"}, {"type": "hand_over"}])
+		equal([game.phase, game.ending["arrested"], game.arrest["strength"] != ""], ["over", "dutton", true], "he can be arrested again")
 	var game := _desk(["dutton"], ["i_tape"])
 	ok(game.dispatch({"type": "arrest", "person": "pruitt", "how": "go"}) != "", "nobody arrests a witness")
 
 
-## Results that come back after the cuffs are on can't make up for what wasn't known before.
-func test_arrest_is_judged_on_what_was_known() -> void:
-	var game := _desk(["dutton", "s_dutton_swap", "s_dutton_van", "s_denny_van"], ["i_tape"])
-	_do(game, [{"type": "lab", "item": "i_tape", "tests": [{"test": "violet"}]}, {"type": "arrest", "person": "dutton", "how": "go"}])
-	equal(game.ending.get("thrown_out", ""), "dutton", "the tape would have done it, a half day later")
+## The judge looks at everything there is by the first appearance, whenever it came in.
+func test_arrest_is_judged_on_what_is_known_by_the_hearing() -> void:
+	for early: bool in [false, true]:
+		var game := _desk(["nora", "s_nora_robbery", "s_nora_money", "dutton", "s_dutton_swap", "s_dutton_van", "s_denny_van"], ["i_tape"])
+		_do(game, [{"type": "lab", "item": "i_tape", "tests": [{"test": "violet"}]}, {"type": "arrest", "person": "dutton", "how": "go"}])
+		equal(game.arrest["strength"], "", "there wasn't enough when the cuffs went on")
+		_do(game, ([] if early else [{"type": "wait"}, {"type": "wait"}]) + [{"type": "hand_over"}])
+		equal([game.phase, game.ending["arrested"], game.hearings.size()], ["over", "dutton", 1], "the tape is enough to hold him")
+		# His prints were only taken because of the arrest, so the defense fights over the match.
+		for answered: bool in [false, true]:
+			var trial := Trial.new(game)
+			equal(trial.from_bad_arrests(), {"i_tape": "prints"}, "what came from the arrest")
+			for step: Dictionary in [{"type": "charge", "charge": "theft"}, {"type": "team", "team": ["cole", "grant"]}, {"type": "serve", "hold": []}]:
+				equal(trial.dispatch(step), "", str(step))
+			ok(trial.pre.motions[0]["kind"] == "arrest", "the defense brings it up then")
+			if answered:
+				equal(trial.dispatch({"type": "answer_motion", "motion": "arrest"}), "", "the State can answer")
+			equal(trial.dispatch({"type": "hearing"}), "", "the judge rules")
+			equal(trial.kept_out.has("i_tape"), not answered, "and prints can be taken again")
+
+
+## Sent early without enough, the time passes and the judge lets them go. The file doesn't.
+func test_arrest_sent_early_without_enough() -> void:
+	var game := _desk(["dutton", "s_dutton_swap"])
+	_do(game, [{"type": "arrest", "person": "dutton", "how": "go"}, {"type": "hand_over"}])
+	equal([game.phase, game.block, game.arrest.is_empty()], ["desk", 4, true], "two half days are gone and so is he")
+	ok(game.dispatch({"type": "hand_over"}) != "", "there's nobody to charge")
+
+
+## What somebody says in a cell after an arrest like that can be fought over, and so can a lineup they couldn't refuse. What they said before can't.
+func test_arrest_without_cause_spoils_what_came_of_it() -> void:
+	var game := _desk(["dutton", "s_dutton_swap", "nora", "t_robbery", "s_nora_robbery"])
+	_do(game, [{"type": "arrest", "person": "dutton", "how": "go"}, {"type": "go", "plan": {"cruz": "dutton", "price": "dutton"}, "custody": true}, _say("ask", "t_robbery"), _say("pin", "t_robbery")] + _finish_talk("dutton"))
+	var said: Array = game.people["dutton"]["log"].reduce(func(all: Array, entry: Dictionary) -> Array: return all + entry["gives"], []).filter(func(id: String) -> bool: return game.card(id).get("by", "") == "dutton")
+	ok(not said.is_empty(), "he said something")
+	_do(game, [{"type": "showup", "witness": "nora", "suspect": "dutton"}])
+	game._gain(AGAINST_DUTTON)
+	if game.arrest.is_empty():
+		_do(game, [{"type": "arrest", "person": "dutton", "how": "go"}])
+	_do(game, [{"type": "hand_over"}])
+	var trial := Trial.new(game)
+	var out: Dictionary = trial.from_bad_arrests()
+	for id: String in said:
+		equal(out.get(id, ""), "statement", "%s came from it" % id)
+	ok(not out.has("s_dutton_swap"), "what he said at his shop didn't")
+	equal(trial.rule_on_arrest(out, false), "arrest_out", "it stays out")
+	ok(said.all(func(id: String) -> bool: return trial.kept_out.has(id)), "all of it")
+	trial = Trial.new(game)
+	ok(trial.rule_on_arrest(out, true) in ["arrest_limited", "arrest_some"], "or is only good for testing him")
+	ok(said.all(func(id: String) -> bool: return trial.limited.has(id) and not trial.kept_out.has(id)), "if the State answers")
+	# An arrest with probable cause has nothing like this to fight over.
+	var good := _desk(AGAINST_DUTTON)
+	_do(good, [{"type": "arrest", "person": "dutton", "how": "go"}, {"type": "hand_over"}])
+	ok(Trial.new(good).from_bad_arrests().is_empty(), "a good arrest leaves nothing to fight over")
+
+
+## The week can only be stretched so far.
+func test_arrest_cannot_go_on_forever() -> void:
+	var game := _desk(["dutton", "denny"])
+	_wait(game, 8)
+	for who: String in ["dutton", "denny"]:
+		_do(game, [{"type": "arrest", "person": who, "how": "go"}, {"type": "wait"}, {"type": "wait"}])
+		ok(game.time_name().ends_with("Night"), "the time is up: %s" % game.time_name())
+	equal([game.released_from.size(), game.time_name()], [2, "Tuesday, Night"], "both let go")
+	ok(game.dispatch({"type": "arrest", "person": "dutton", "how": "go"}).contains("lieutenant"), "nobody signs for a third")
+	_do(game, [{"type": "close"}])
+	equal([game.phase, game.ending["arrested"]], ["over", ""], "and the file goes in the drawer")
 
 
 func test_arrest_by_bulletin() -> void:

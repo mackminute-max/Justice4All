@@ -630,6 +630,54 @@ func threatened() -> Array:
 	return found.filter(func(talk_: Dictionary) -> bool: return not talk_["cards"].is_empty())
 
 
+## Every time the police took the defendant in without probable cause.
+func bad_arrests() -> Array:
+	return (inv.released_from + [inv.arrest]).filter(func(one: Dictionary) -> bool: return one.get("person", "") == defendant and one.get("strength", "strong") == "" and one.has("free"))
+
+
+## card -> "statement", "lineup" or "prints": what the police only have because of one of those arrests.
+func from_bad_arrests() -> Dictionary:
+	var out := {}
+	for one: Dictionary in bad_arrests():
+		var from: int = one["free"]
+		var to: int = one.get("released", 1000)
+		for entry: Dictionary in inv.people.get(defendant, {"log": []})["log"]:
+			for id: String in entry.get("gives", []) if entry["block"] >= from and entry["block"] < to else []:
+				# What they had already said before the arrest didn't come from it.
+				if data["cards"].get(id, {}).get("by", "") == defendant and inv.first_words.get(id, entry)["block"] >= from:
+					out[id] = "statement"
+		for shown: Dictionary in inv.court["lineups"]:
+			if shown["suspect"] == defendant and shown["in_person"] and shown["block"] >= from and shown["block"] < to:
+				for id: String in shown.get("gives", []):
+					if id in case_file:
+						out[id] = "lineup"
+		for item: String in inv.matches if one.get("prints", false) else {}:
+			if inv.matches[item].get(defendant, -1) >= from and data["support"][defendant].any(func(entry: Dictionary) -> bool: return entry["card"] == item and "exculpatory" not in entry["rel"]):
+				out[item] = "prints"
+	return out
+
+
+## What was said in a cell can at best be used to test the speaker. The State can take prints again, and a witness can point at somebody in the courtroom, if it answers.
+func rule_on_arrest(cards: Dictionary, answered: bool) -> String:
+	var out := 0
+	for id: String in cards:
+		if answered and cards[id] != "statement":
+			continue
+		out += 1
+		if answered:
+			limited[id] = "It came from an unlawful arrest."
+		else:
+			kept_out[id] = "It came from an unlawful arrest."
+			limited.erase(id)
+	if out == 0:
+		_link(true, "The arrest was unlawful, but the State had another way to what came from it.")
+	elif answered:
+		_link(false, "The arrest was unlawful. The jury could use what %s said in custody only to decide who to believe." % title_of(defendant))
+	else:
+		_link(false, "The judge kept out what came from an unlawful arrest.")
+	return "arrest_in" if out == 0 else "arrest_out" if not answered else "arrest_limited" if out == cards.size() else "arrest_some"
+
+
 ## A statement the judge has ruled on. One that's limited may only be used to test the speaker.
 func rule_on_statement(id: String, ruling: String) -> void:
 	match ruling:

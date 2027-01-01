@@ -1004,7 +1004,7 @@
   "w_mroll": "open",
   "w_mshoes": "open"
  },
- "after_times": ["Monday, First Half", "Monday, Second Half", "Monday, Night"],
+ "after_times": ["Monday, First Half", "Monday, Second Half", "Tuesday, First Half", "Tuesday, Second Half"],
  "may_consent": {
   "apartment": ["carol"],
   "shop": ["dutton"],

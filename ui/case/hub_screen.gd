@@ -211,7 +211,7 @@ func _end_shift() -> void:
 	var half := "First Half" if inv.first_half() else "Second Half"
 	var after := ""
 	if inv.blocks_left() == 1:
-		after = " After that, there's only the night left to make an arrest." if inv.arrest.is_empty() and inv.apb == "" else " After that, the file goes to the State Attorney." if not inv.arrest.is_empty() else ""
+		after = " After that, there's only the night left to make an arrest." if inv.arrest.is_empty() and inv.apb == "" else " After that comes the first appearance." if not inv.arrest.is_empty() else ""
 	host.note("End the %s?" % half, "Nobody goes out. The %s passes at the desk, and you see what comes in.%s" % [half, after],
 		[{"text": "End it", "call": func() -> void: host.send({"type": "wait"})}])
 
@@ -222,7 +222,7 @@ func _hand_over() -> void:
 		host.note("Send the file?", "Nobody is under arrest.")
 		return
 	var left: int = inv.blocks_left()
-	host.note("Send the file?", "The State Attorney's Office reviews it and files the charges. The detectives are finished.%s" % ("" if left <= 0 else " You'd be giving up %s." % ("your last half shift" if left == 1 else "%d half shifts" % left)),
+	host.note("Send the file?", "%sThe State Attorney's Office reviews it and files the charges. The detectives are finished.%s" % ["" if left <= 0 else "First a judge looks at what you have. If it's enough to hold them, the file goes across town. ", "" if left <= 0 else " You'd be giving up %s." % ("your last half shift" if left == 1 else "%d half shifts" % left)],
 		[{"text": "Send it", "call": func() -> void: host.send({"type": "hand_over"})}])
 
 
@@ -448,7 +448,7 @@ func _arrest(page: VBoxContainer) -> void:
 		var who: String = inv.arrest.get("person", inv.apb)
 		_row(page, who, "Under arrest since %s." % inv.arrest["when"] if not inv.arrest.is_empty() else "Every patrol car is looking for them.", [])
 		return
-	page.add_child(host.linked("An arrest takes probable cause. A judge looks for it at the first appearance, and without it the case is thrown out for good.", 15))
+	page.add_child(host.linked("An arrest takes probable cause. Two half shifts later, at the first appearance, a judge decides if there's enough to hold them. Without it they go home, and the case stays open.", 15))
 	var evening: bool = inv.blocks_left() <= 0
 	# Whoever the board is about comes first.
 	var subjects: Array = inv.boards.map(func(board: Dictionary) -> String: return board["subject"])
@@ -456,7 +456,7 @@ func _arrest(page: VBoxContainer) -> void:
 	for id: String in people.filter(func(one: String) -> bool: return one in subjects) + people.filter(func(one: String) -> bool: return one not in subjects):
 		if inv.data["people"][id].get("minor", false):
 			continue
-		var go := _button("Go and get them", func() -> void: host.note("Arrest %s?" % host.title_of(id), "Both detectives go. %s, and includes the booking. Then you have two half shifts before the file goes to the State Attorney." % ("It takes the night" if evening else "It takes the half shift"),
+		var go := _button("Go and get them", func() -> void: host.note("Arrest %s?" % host.title_of(id), "Both detectives go. %s, and includes the booking. Then you have two half shifts before the first appearance." % ("It takes the night" if evening else "It takes the half shift"),
 			[{"text": "Make the arrest", "call": func() -> void: host.send({"type": "arrest", "person": id, "how": "go"})}]))
 		go.accessibility_name = "Go and get %s" % host.title_of(id)
 		var apb := _button("Put out a BOLO", func() -> void: host.note("Put out a BOLO on %s?" % host.title_of(id), "Every patrol car gets the name. They'll be under arrest by the %s, and it takes none of your time." % ("First Half" if evening else "start of the next half shift"),

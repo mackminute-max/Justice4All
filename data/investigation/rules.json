@@ -212,7 +212,7 @@
  },
  "first_appearance": {
   "held": "\"I find probable cause. Bail is set at twenty thousand dollars.\"",
-  "thrown_out": "\"I've listened for probable cause, and I haven't heard any. This arrest was unlawful. {who} is released.\""
+  "released": "\"I've read what there is, and it isn't probable cause. I can't hold {who} on it. Released on recognizance. That's all I decide this morning.\""
  },
  "types": {
   "scared": {
@@ -326,7 +326,7 @@
   "state attorney": ["State Attorney", "Florida's name for the district attorney. The office reviews what the police bring in, files the charges, and then tries the case."],
   "warrant": ["Search warrant", "A judge's permission to search a place. The affidavit has to tie the place to the crime, and say what the police expect to find there."],
   "plain view": ["Plain view", "Police who are lawfully in a place may take something that isn't on their warrant, if it's in the open and anybody can see it belongs to a crime. The defense can argue that it wasn't."],
-  "first appearance": ["First appearance", "Within a day of an arrest, a judge decides if there was probable cause and sets bail."],
+  "first appearance": ["First appearance", "About a day after an arrest, a judge decides if there's probable cause to hold somebody, and sets bail. Nobody's case ends there."],
   "canvass": ["Canvassing Witnesses", "Finding the people who were there, and talking to them."],
   "held back": ["Held back", "A detail the police keep out of the news. Only the people who were there should know it."],
   "patience": ["Patience", "How long they'll keep talking, as your detective sees it. Every question uses a little. Repeating yourself uses more."],

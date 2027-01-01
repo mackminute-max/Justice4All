@@ -127,7 +127,7 @@ func snapshot() -> Dictionary:
 
 ## Sends a command and saves. A second click on the same button carries the same count and is refused.
 func send(command: Dictionary, stay := false) -> bool:
-	var before := {"phase": inv.phase, "block": inv.block, "commands": inv.commands.size(), "site": inv.site, "arrest": inv.arrest.is_empty()}
+	var before := {"phase": inv.phase, "block": inv.block, "commands": inv.commands.size(), "site": inv.site, "arrest": inv.arrest.is_empty(), "hearings": inv.hearings.size()}
 	command["at"] = inv.commands.size()
 	var error := inv.dispatch(command)
 	if error != "":
@@ -171,12 +171,15 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 		"submit":
 			if inv.phase == "briefing":
 				_queue.append({"pages": Pages.warrant(inv, command["place"]), "last": "Go in"})
-		"hand_over": _queue.append({"pages": Pages.handed_over(inv), "last": "Close the folder"})
 	# A bulletin can bring somebody in at the end of anything.
 	if before["arrest"] and not inv.arrest.is_empty():
 		_queue.append({"pages": Pages.arrest(inv), "last": "Proceed"})
 	if inv.block != before["block"]:
 		_squad("end", before["block"])
+	for hearing: Dictionary in inv.hearings.slice(before["hearings"]):
+		_queue.append({"pages": Pages.first_appearance(inv, hearing), "last": "Proceed"})
+	if command["type"] == "hand_over" and inv.phase == "over":
+		_queue.append({"pages": Pages.handed_over(inv), "last": "Close the folder"})
 	if inv.phase == "over":
 		if inv.arrest.is_empty():
 			_queue.append({"pages": Pages.unsolved(inv), "last": "Proceed"})
