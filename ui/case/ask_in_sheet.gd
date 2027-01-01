@@ -36,7 +36,7 @@ func _build() -> void:
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
-	var room := "district_%s" % ("day" if inv.block % 2 == 0 else "night") if _calling() else str(inv.data["sits"][_person][0])
+	var room := "district_%s" % ("day" if inv.daylight() else "night") if _calling() else str(inv.data["sits"][_person][0])
 	add_child(Look.backdrop("res://art/rooms/%s.png" % room, ""))
 	add_child(Look.title_card("Ask them in", "On the telephone" if _calling() else "Face to face", host.when()))
 	var close := Look.sign_button("Back" if _reply != "" else "Never mind", "back", _done, Look.PAPER, 19)
@@ -107,3 +107,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not host.has_note():
 		get_viewport().set_input_as_handled()
 		_done()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["ask_in"]

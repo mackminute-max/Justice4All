@@ -25,7 +25,7 @@ func _build() -> void:
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
-	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 else "night"), ""))
+	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.daylight() else "night"), ""))
 	add_child(Look.title_card("The radio", "One call to the District", host.when()))
 	var close := Look.sign_button("Never mind", "back", host.close_sheet, Look.PAPER, 19)
 	add_child(close)
@@ -82,7 +82,7 @@ func _send(request: Dictionary) -> void:
 		host.note("Not now", why.left(1).to_upper() + why.substr(1) + ".")
 		return
 	if request["type"] == "arrest":
-		host.note("Put out a BOLO on %s?" % host.title_of(request["person"]), "Every patrol car gets the name, and they'll be under arrest by the start of the next half shift. If a judge finds no probable cause, the case is thrown out for good.", [{"text": "Put it out", "call": _call.bind(request)}])
+		host.note("Put out a BOLO on %s?" % host.title_of(request["person"]), "Every patrol car gets the name, and they'll be under arrest by the start of the next half shift. Two half shifts after that, a judge decides if there's enough to hold them.", [{"text": "Put it out", "call": _call.bind(request)}])
 	else:
 		_call(request)
 
@@ -102,3 +102,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not host.has_note():
 		get_viewport().set_input_as_handled()
 		host.close_sheet()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["radio"]

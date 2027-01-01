@@ -59,7 +59,7 @@ static func request(game: RefCounted, item: String, tests: Array) -> String:
 			free = maxi(free, entry["due"])
 	for wanted: Dictionary in tests:
 		var section := section_of(game, wanted["test"])
-		var due: int = maxi(free, game.block) + int(section["wait"]) + waiting_in(game, section["id"]) / int(section["load"])
+		var due: int = maxi(free, game.Events.due(game, maxi(free, game.block) + int(section["wait"]) + waiting_in(game, section["id"]) / int(section["load"]), "lab", section["id"]))
 		# Whatever isn't back by the last evening comes too late, unless a favor moves it up or an arrest gives the lab more time.
 		free = due
 		game.lab.append({"item": item, "test": wanted["test"], "with": wanted.get("with", ""), "due": free, "late": game.too_late(due)})
@@ -70,8 +70,11 @@ static func waiting_in(game: RefCounted, section: String) -> int:
 	return game.lab.filter(func(entry: Dictionary) -> bool: return entry.has("test") and section_of(game, entry["test"])["id"] == section).size()
 
 
-## How a section answers the phone. Never a date.
+## How a section answers the phone, or what is holding it up. Never a date.
 static func mood(game: RefCounted, section: Dictionary) -> String:
+	var event: Dictionary = game.Events.at(game, "lab", section["id"])
+	if not event.is_empty():
+		return event["sign"]
 	var pile := waiting_in(game, section["id"]) / int(section["load"]) + int(section["wait"]) - 1
 	return game.rules["lab"]["moods"][mini(pile, 2)]
 

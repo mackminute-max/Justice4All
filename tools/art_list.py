@@ -58,7 +58,10 @@ def starlite() -> list[str]:
                 names.add(f"{FOLDERS[key]}/{name}.png")
         names |= set(re.findall(r'res://art/([\w/-]+\.png)', text))
     names |= {f"rooms/{room[0]}.png" for room in list(case["rooms"].values()) + list(case["sits"].values())}
-    names |= {f"props/{item.removeprefix('i_')}.png" for item in case["items"]}
+    short = lambda item: {"i_ticket": "carbon", "w_ash": "w-ash", "w_tape": "w-tape"}.get(item, item[2:])  # as own_photo() in ui/case/room_view.gd
+    names |= {f"photos/{short(item)}.png" for item in case["items"]}
+    transitions = json.loads((ROOT / "data/transitions.json").read_text(encoding="utf-8"))
+    names |= {f"transitions/{one['picture']}.png" for one in transitions["pictures"]}
     return sorted(names)
 
 

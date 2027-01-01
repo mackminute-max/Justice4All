@@ -118,6 +118,8 @@ func questions(who: String) -> Array:
 		_police(found, "held", 9, {"the": game.about(hidden)})
 		if not found.is_empty() and found[-1]["id"] == "police:held":
 			found[-1].merge({"hidden": hidden, "trust": int(game.rules["pretrial"]["held"])})
+	if role == "detective":
+		found.assign(found.map(func(ask: Dictionary) -> Dictionary: return game.spoken_by(who, ask)))
 	found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["rank"] > b["rank"] or a["rank"] == b["rank"] and a["id"] < b["id"])
 	return found
 

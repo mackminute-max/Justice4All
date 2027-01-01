@@ -24,12 +24,10 @@
    {"moment": "open-4-3-dust-sheets", "see": "Two workers pull a dust sheet off a desk in the squad room"},
    {"moment": "open-4-4-basement", "see": "A basement aisle of old case boxes. At the end, an evidence cage stands open and bare", "words": "No one paid."},
    {"moment": "open-4-5-phone", "see": "A phone on a bare desk. A hand plugs it in, and a line lights up"}]},
-  {"title": "First week", "frames": [[24, 66, 610, 285], [646, 66, 610, 285], [24, 363, 560, 285], [596, 363, 300, 285], [908, 363, 348, 285]], "panels": [
+  {"title": "First week", "frames": [[24, 66, 610, 285], [646, 66, 610, 285], [24, 363, 1232, 285]], "panels": [
    {"moment": "open-5-1-keough", "see": "Major Keough walks past pictures of the District's commanders. The one in focus is a young Walter Hale, 1961-1966"},
    {"moment": "open-5-2-lieutenants", "see": "Lieutenants Park, Brooks and Lozano wait in a conference room. Major Keough is coming in", "words": "Park has Robbery. Brooks has Homicide. Lozano has Narcotics."},
-   {"moment": "open-5-3-detectives", "see": "Four detectives walk in with boxes. Price is the only one who isn't looking around", "cast": ["cruz", "price", "bell", "vega"]},
-   {"moment": "open-5-4-park", "balloon": [8, 9, 230], "tip": [124, 117], "see": "Lieutenant Park at the front of the squad room, clipboard in hand, eyes on us", "says": "Listen up! We have our first case."},
-   {"moment": "open-5-5-sheet", "see": "A roll call sheet on a clipboard, close", "sheet": ["Starlite Rink", "Case 83-1208"]}]}
+   {"moment": "open-5-3-detectives", "see": "Four detectives walk in with boxes. Price is the only one who isn't looking around", "cast": ["cruz", "price", "bell", "vega"]}]}
  ],
  "front_pages": {
   "opening": {"date": "Thursday, December 1, 1983", "headline": "State Attorney under fire", "below": "Cases collapse as election year nears", "by": "By Frances Dunne", "picture": "open-3-3-front-page", "see": "Walter Hale, one hand up against the cameras",
@@ -43,14 +41,21 @@
   "lieutenant": "park",
   "name": "Lt. Ruth Park",
   "says": "Settle down. It's a short sheet. It won't stay short.",
+    "remark": {
+      "price": {"who": "Martin", "words": "Back on days. I was just getting good at nights."},
+      "vega": {"who": "Luis", "words": "Did anybody sleep? I closed my eyes at a red light. It was nice."},
+      "bell": {"who": "Jo", "words": "Good morning. I believe that it's still the same one."}},
+    "panels": [
+      {"moment": "open-5-4-park", "balloon": [8, 9, 230], "tip": [124, 117], "see": "Lieutenant Park at the front of the squad room, clipboard in hand, eyes on us", "says": "Listen up! We have our first case."},
+      {"moment": "open-5-5-sheet", "see": "A roll call sheet on a clipboard, close", "sheet": ["Starlite Rink", "Case 83-1208"]}],
   "on_duty": ["cruz", "bell", "price", "vega"],
   "notes": [
-   "Open cases: none. We've been here three days.",
+   "Open cases: one. Starlite Roller Rink, Bird Road. {first} and {second} have it.",
    "The shops on Bird Road want a car after dark. We have one car. Give it to them.",
    "Calls from the Courier go to the Major's office. All of them.",
    "The basement stays locked until somebody finds the inventory.",
    "The coffee machine upstairs takes dimes. It doesn't give them back."
   ]
  },
- "report": {"lieutenant": "park", "name": "Lt. Ruth Park", "detectives": ["cruz", "price"], "says": "This came in overnight. Cruz and Price, you're up. You get until you go Signal 12, today."}
+ "report": {"lieutenant": "park", "name": "Lt. Ruth Park", "says": ["This just came in, and I can spare two of you until you go Signal 06, tonight. Who am I sending?", "{first}. And who's going with you?", "{first} and {second}, you're up. You get until you go Signal 06, tonight."]}
 }

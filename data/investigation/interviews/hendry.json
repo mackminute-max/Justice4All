@@ -17,20 +17,30 @@
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Did you hear what happened after your party?", "cruz"],
     ["q", "You heard what happened there?", "price"],
+    ["q", "You hear about the rink, Mrs. Hendry?", "vega"],
+    ["q", "How did you learn what happened at the rink?", "bell"],
     ["a", "It was on in the kitchen, and I had my hands in the meat loaf, and I said, but we were just there! I said it to the radio. Is she all right, the lady? Was it one of the people we saw? Kelly, not now."],
     ["q", "She's all right. I don't know yet.", "cruz"],
-    ["q", "She's fine. That's what I'm asking.", "price"]
+    ["q", "She's fine. That's what I'm asking.", "price"],
+    ["q", "She's okay. We're still figuring out who.", "vega"],
+    ["q", "She's all right. I can't say who, yet.", "bell"]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Was anything going on, while you were there?", "cruz"],
     ["q", "You see anything odd that afternoon?", "price"],
+    ["q", "You see anything weird over there, at the party?", "vega"],
+    ["q", "What do you remember that wasn't the children?", "bell"],
     ["a", "Eleven children, on wheels. I was looking at the floor. You could have carried a piano out of there."]
   ]}],
   "t_door": [{"gives": ["s_hendry_cans"], "lines": [
     ["q", "Did you use the back door?", "cruz"],
     ["q", "Anybody going in and out the back?", "price"],
+    ["q", "Anybody go in or out the back, that you saw?", "vega"],
+    ["q", "Who used the back door, while you were there?", "bell"],
     ["a", "There was a man with cans. Well, first there was cake, and Todd had two, and then the man with the cans, and he was saying excuse me to everybody, and then the balloon. No. The balloon, and then the cans, because she was still crying and he did a trick for her with a quarter."],
     ["q", "Do you remember the time?", "cruz"],
     ["q", "Time?", "price"],
+    ["q", "You know about what time that was?", "vega"],
+    ["q", "What time was it?", "bell"],
     ["a", "Half past four, because we were half an hour over and Emily's shoe was gone. Why, does it matter which?"]
   ], "replies": [
     {"only": "cruz", "say": "It might. You're doing fine.", "patience": 1, "lines": [
@@ -44,69 +54,99 @@
     ]},
     {"only": "price", "say": "Just the order. Take your time.", "lines": [
       ["a", "I don't have any. Balloon, cans, shoe."]
-    ]}
+    ]},
+    {"only": "vega", "say": "It could. You should see what I go through to get three sisters to agree on lunch.", "patience": 1, "lines": [["a", "Oh, don't. Balloon, cans, shoe. I'm sticking to it."]]},
+    {"only": "vega", "say": "Could be it's nothing. I'd still like to get it right.", "lines": [["a", "I had a list, for the party. I should've had you do the list."]]},
+    {"only": "bell", "say": "Say them once more, please. I'm taking it down.", "patience": -1, "lines": [["a", "You're taking it down? The balloon. The cans. The shoe. Oh, Lord, Todd wasn't even invited."]]},
+    {"only": "bell", "say": "What were you holding, when he went by with the cans?", "lines": [["a", "The cake knife. No, a shoe. I had the one shoe, and I was looking for the other one. So it's before the shoe. Is that good?"]]}
   ]}],
   "t_games": [{"gives": [], "lines": [
     ["q", "Did the children play the games?", "cruz"],
     ["q", "Kids play the machines?", "price"],
+    ["q", "The kids get to play the machines?", "vega"],
+    ["q", "What did the man with the machines do, during the party?", "bell"],
     ["a", "I gave them each a quarter, and the man gave them each another one. Red ones. And then he sat down, he looked worn out, and he asked me what I'd paid for the cake."]
   ]}],
   "i_photo": [{"gives": ["r_photos"], "lines": [
     ["q", "You left one of your pictures behind. Do you have the others?", "cruz"],
     ["q", "You took a lot of pictures. Where are they?", "price"],
+    ["q", "You got more of these? Pictures?", "vega"],
+    ["q", "What became of the rest of the photographs?", "bell"],
     ["a", "Three packs. The kind that come out in your hand. The last party, I got eleven pictures of my thumb, so I took extra. They're in an envelope someplace. They're with the coupons."],
     ["q", "Could an officer pick them up?", "cruz"],
     ["q", "I'll send a car.", "price"],
+    ["q", "I'll get a guy to come by. He'll take his hat off.", "vega"],
+    ["q", "May I send an officer for them?", "bell"],
     ["a", "Can he use the siren? No, forget it, they'd never go to bed."]
   ]}],
   "i_partysheet": [{"gives": ["r_photos"], "lines": [
     ["q", "Did you take many pictures that day?", "cruz"],
     ["q", "You had a camera.", "price"],
+    ["q", "You took pictures, right? Somebody always takes pictures.", "vega"],
+    ["q", "Who was taking photographs at the party?", "bell"],
     ["a", "I've got a whole envelope of the backs of heads. Do you want them? Send somebody over."]
   ]}],
   "i_ext": [{"gives": [], "lines": [
     ["q", "Did one of the children knock over the fire extinguisher?", "cruz"],
     ["q", "Fire extinguisher. One of yours?", "price"],
+    ["q", "One of your kids get the fire extinguisher?", "vega"],
+    ["q", "How did the fire extinguisher come to be on the floor?", "bell"],
     ["a", "That was Todd. He's not ours. He came with somebody, and I called around after, and nobody'd brought him."]
   ]}],
   "i_balloon": [{"gives": [], "lines": [
     ["q", "When did the balloon break?", "cruz"],
     ["q", "When'd that balloon go?", "price"],
+    ["q", "What time'd the balloon pop?", "vega"],
+    ["q", "When did the balloon go?", "bell"],
     ["a", "Just before the shoe. The lady in the office said a word, and now they all know it."]
   ]}],
   "i_gum": [{"gives": [], "lines": [
     ["q", "Do any of them make little paper boats?", "cruz"],
     ["q", "Paper boats. One of yours?", "price"],
+    ["q", "Somebody was making boats. Out of gum wrappers.", "vega"],
+    ["q", "There were folded paper boats in the booth. Who made them?", "bell"],
     ["a", "Lisa Barrow. She makes them out of anything. Did she leave them all over?"]
   ]}],
   "nora": [{"gives": [], "lines": [
     ["q", "How was Mrs. Pell with the children?", "cruz"],
     ["q", "How'd the manager treat you?", "price"],
+    ["q", "How was Nora with the kids? She used to scare me.", "vega"],
+    ["q", "What was Mrs. Pell like, that afternoon?", "bell"],
     ["a", "She told them no running, and they ran, and she told them once more, and they didn't run. I'd like to know how you do that. And then she found the shoe. It was in the freezer."]
   ]}],
   "denny": [{"gives": [], "lines": [
     ["q", "Did you meet Denny?", "cruz"],
     ["q", "Tall fella there. You talk to him?", "price"],
+    ["q", "You meet Denny? He's about nine feet tall.", "vega"],
+    ["q", "What did you see of the young man on the floor?", "bell"],
     ["a", "Oh, he was lovely. He held the little ones up on the turns, one on each hand, like he was carrying buckets. I tried to tip him, and he gave it to the birthday girl. It wasn't him, was it?"]
   ]}],
   "dutton": [{"gives": [], "lines": [
     ["q", "Did you talk to the man with the cans?", "cruz"],
     ["q", "The pinball man. You talk to him?", "price"],
+    ["q", "You talk to Cal? The guy with the pinball?", "vega"],
+    ["q", "What did the man with the cans say to you?", "bell"],
     ["a", "He's got a daughter getting married. He got down on the floor to get Emily's other shoe off, and he said they go from this to a wedding in about a minute, and did I think two hundred was a lot of people. I said, who's paying? And he laughed. He laughed kind of a long time."]
   ]}],
   "tina": [{"gives": [], "lines": [
     ["q", "And the girl at the snack bar?", "cruz"],
     ["q", "The snack bar girl?", "price"],
+    ["q", "How about Tina, with the hot dogs?", "vega"],
+    ["q", "What do you remember of the girl at the snack bar?", "bell"],
     ["a", "She got ketchup out of my skirt. I don't know what with. I've tried it since with everything under the sink."]
   ]}],
   "r_photos": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Were they taken in order?", "cruz"],
     ["q", "You remember when you took that one?", "price"],
+    ["q", "When'd you take this one?", "vega"],
+    ["q", "When was this one taken, and what had just happened?", "bell"],
     ["a", "Right before we left. I wanted one with her crown still on. It's got half a thumb in it."]
   ]}],
   "s_hendry_cans": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Did he come back in, after?", "cruz"],
     ["q", "He leave for good, or come back?", "price"],
+    ["q", "He come back for anything?", "vega"],
+    ["q", "How many trips did he make?", "bell"],
     ["a", "Two trips. The door was just standing there open. I remember, because I stood in front of it so nobody'd skate into the street."]
   ]}]
  },
@@ -119,21 +159,31 @@
   "fair": [{"gives": [], "lines": [
     ["q", "How old is she now?", "cruz"],
     ["q", "So. That's a lot of kids for one party.", "price"],
+    ["q", "So how old's the birthday girl?", "vega"],
+    ["q", "How many children did you invite?", "bell"],
     ["a", "Seven, on Wednesday. You think you'll only ask four of them, and then somebody's mother's standing next to you at the bus. I took a sleeping pill Tuesday, and I took one Wednesday."]
   ]}, {"gives": [], "lines": [
     ["q", "Are you managing to sit down?", "cruz"],
     ["q", "You ever get them all to look at the camera?", "price"],
     ["a", "I'm sitting now. I'm on the washing machine.", "cruz"],
-    ["a", "Once. They were all looking at the dog. Do you have kids?", "price"]
+    ["a", "Once. They were all looking at the dog. Do you have kids?", "price"],
+    ["q", "You sitting down? You sound like you're not sitting down.", "vega"],
+    ["a", "I've got one in the tub. I've got the phone in the crook of my neck. Go ahead.", "vega"],
+    ["q", "Who blew out the candles?", "bell"],
+    ["a", "All of them. I lit them again, and they all did it again.", "bell"]
   ]}],
   "strong": [{"gives": [], "lines": [
     ["q", "It sounds like a full house.", "cruz"],
     ["q", "Sounds loud over there.", "price"],
+    ["q", "How many you got over there right now?", "vega"],
+    ["q", "I can hear a good many people.", "bell"],
     ["a", "This is the good part of the day."]
   ]}],
   "weak": [{"gives": [], "lines": [
     ["q", "Is it a bad time?", "cruz"],
     ["q", "So. You got a minute?", "price"],
+    ["q", "I catch you in the middle of something?", "vega"],
+    ["q", "Have you got five minutes?", "bell"],
     ["a", "Is there a good one? Go on. I've got the cord as far as the sink."]
   ]}]
  }

@@ -1,7 +1,6 @@
 extends RefCounted
 ## Turns moments of the trial into comic pages. Each panel comes from the case's own data, so nothing here is about one case.
 
-const RoomView := preload("res://ui/case/room_view.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 
 
@@ -60,12 +59,22 @@ static func plea(trial: Trial) -> Array:
 
 ## The two prosecutors and the other side, out in the hall. Nothing said here is about who did it.
 static func hall(trial: Trial) -> Array:
-	var said: Array = trial.court.get("hall", {}).get(trial.team[0] if not trial.team.is_empty() else "", [])
+	var halls: Dictionary = trial.court.get("hall", {})
+	var said: Array = halls.get(trial.team[0] if not trial.team.is_empty() else "", [])
 	if said.is_empty():
 		return []
-	return [{"title": "Outside the courtroom", "note": "", "panels": said.map(func(line: Array) -> Dictionary:
+	var pages := [_in_the_hall(trial, "Outside the courtroom", said)]
+	# The two detectives are down the hall, waiting to be called. It's never about the case.
+	for pair: String in halls.get("detectives", {}):
+		if Array(pair.split("+")).all(func(id: String) -> bool: return id in trial.inv.setup["detectives"]):
+			pages.append(_in_the_hall(trial, "On the bench down the hall", halls["detectives"][pair]))
+	return pages
+
+
+static func _in_the_hall(trial: Trial, title: String, said: Array) -> Dictionary:
+	return {"title": title, "note": "", "panels": said.map(func(line: Array) -> Dictionary:
 		var name_: String = trial.lawyer()["name"] if line[0] == trial.court["lawyer"] else trial.title_of(line[0])
-		return {"person": [line[0], "calm"], "see": name_, "who": name_, "says": line[1].trim_prefix("\"").trim_suffix("\"")})}]
+		return {"person": [line[0], "calm"], "see": name_, "who": name_, "says": line[1].trim_prefix("\"").trim_suffix("\"")})}
 
 
 static func openings(trial: Trial) -> Array:
@@ -144,7 +153,7 @@ static func verdict(trial: Trial) -> Array:
 	match trial.outcome:
 		"guilty", "lesser":
 			panels.append({"moment": "verdict-chair", "see": "An empty chair at the defense table, pushed back", "says": "We find the defendant guilty." if trial.outcome == "guilty" else "Not guilty as charged. We find the defendant guilty of %s." % trial.rules["charges"][trial.charge]["short"]})
-			return [{"title": "The verdict", "note": "", "panels": panels}, sentencing(trial)]
+			pass
 		"acquitted":
 			panels.append({"moment": "verdict-chair", "see": "An empty chair at the defense table, pushed back", "says": "We find the defendant not guilty."})
 			panels.append({"moment": "court-doors", "see": "The courtroom doors, swinging shut", "words": "%s walks out past the benches. Nobody tries to stop him." % who})
@@ -160,7 +169,7 @@ static func sentencing(trial: Trial) -> Dictionary:
 	var victim: Dictionary = trial.court["victim"]
 	var name_: String = trial.title_of(victim["who"])
 	var words: Array = victim["words"][trial.outcome]
-	return {"title": "The sentence", "note": "Some weeks later, in the same room.", "panels": [
+	return {"title": "The sentence", "note": "", "panels": [
 		{"person": [victim["art"], "calm"], "see": name_, "who": name_, "words": words[0]},
 		{"moment": "court-gallery", "see": "The public benches, half empty", "who": name_, "words": words[1]},
 		{"moment": "sentence-lectern", "see": "The judge's hands on a closed file", "who": trial.court["judge"], "words": "\"%s\"" % trial.sentencing_words()}]}
@@ -182,34 +191,20 @@ static func _charged(trial: Trial) -> String:
 	return trial.charge
 
 
-## The picture for a card in the Case File.
+## The picture for a card in the Case File: who said it. Nobody draws what a witness says, and a thing has its photograph instead.
 static func picture(trial: Trial, id: String) -> Dictionary:
-	var panels: Dictionary = trial.court["panels"]
-	# A thing is shown by its photograph, the one the detectives took or the drawn one.
-	if trial.is_item(id) and trial.card(id)["kind"] == "evidence" and not (panels.get(id, {}).has("room") or panels.get(id, {}).has("moment")):
-		var shot := _photograph(trial, id)
-		if not shot.is_empty():
-			return shot.merged({"see": trial.card(id)["title"]})
-	if panels.has(id):
-		return panels[id]
-	if trial.card(id)["kind"] == "evidence":
-		return {"prop": id.trim_prefix("i_").trim_prefix("w_"), "color": "FFFBF0", "see": trial.card(id)["title"]}
-	if trial.card(id)["kind"] == "person":
-		return {"person": [trial.court["special"].get(id, {"art": id})["art"], "calm"], "see": trial.card(id)["title"]}
+	var info := trial.card(id)
+	match info["kind"]:
+		"person": return _face(trial, id)
+		"statement": return _face(trial, info["by"])
+		"claim":
+			var by: String = trial.standing.get(id, {}).get("by", "")
+			return _face(trial, by) if by != "" else {"person": [trial.court["lawyer"], "calm"], "see": trial.lawyer()["name"]}
 	return {}
 
 
-static func _photograph(trial: Trial, id: String) -> Dictionary:
-	var own := RoomView.own_photo(id, trial.inv.setup.get("version", ""))
-	if own != null:
-		return {"image": own}
-	var info: Dictionary = trial.inv.data["items"].get(id, {})
-	var scene := RoomView.scene_picture(trial.inv, info["area"]) if info.has("area") else null
-	if scene == null:
-		return {}
-	var box: Array = info["box"]
-	var crop := Rect2(box[0], box[1], box[2], box[3]).grow(0.03).intersection(Rect2(0, 0, 1, 1))
-	return {"image": scene, "crop": [crop.position.x, crop.position.y, crop.size.x, crop.size.y]}
+static func _face(trial: Trial, id: String) -> Dictionary:
+	return {"person": [trial.court["special"].get(id, {"art": id})["art"], "calm"], "see": trial.title_of(id)}
 
 
 static func _theirs(trial: Trial, part: String) -> Dictionary:

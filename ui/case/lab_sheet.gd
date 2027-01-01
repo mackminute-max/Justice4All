@@ -38,7 +38,7 @@ func _build() -> void:
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
-	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 and inv.blocks_left() > 0 else "night"), ""))
+	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.daylight() else "night"), ""))
 	add_child(Look.title_card("Forensics", "Lab requests", host.when()))
 	var close := Look.sign_button("Back to work", "back", host.close_sheet, Look.PAPER, 19)
 	add_child(close)
@@ -92,7 +92,7 @@ func _choose(id: String) -> void:
 func _request() -> void:
 	var page := Look.column([Look.label("METRO-DADE CRIME LAB / REQUEST FOR EXAMINATION", 13), Look.line()], 9)
 	var head := Look.row([Look.tag(inv, _item, 32), Look.wrapped(str(host.title_of(_item)).to_upper(), 30, Look.TITLE)], 10)
-	page.add_child(Look.row([RoomView.photo(inv, _item, host.title_of(_item), Vector2(190, 116)), Look.column([head, Look.wrapped(inv.card(_item)["text"], 14)], 4)], 14))
+	page.add_child(Look.row([RoomView.photo(inv, _item, host.title_of(_item), Vector2(190, 124)), Look.column([head, Look.wrapped(inv.card(_item)["text"], 14)], 4)], 14))
 	var open: bool = inv.phase == "desk" and inv.blocks_left() > 0
 	if not open:
 		page.add_child(Look.wrapped("There's no time left for the lab to answer.", 15))
@@ -210,3 +210,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_build()
 		else:
 			host.close_sheet()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["lab"] + (["favors"] if not inv.lab.is_empty() else []) + (["prints"] if not inv.lifts.is_empty() else [])

@@ -85,7 +85,10 @@ func _run() -> void:
 ## Somebody who knows how to investigate plays the first part of it, or nearly all of it.
 func _ahead() -> void:
 	var host: Control = _main._screen
-	host.send_out(["cruz", "price"])
+	# Any two of the four.
+	var all := ["cruz", "price", "vega", "bell"]
+	var first: String = all.pop_at(_dice.below(4))
+	host.send_out([first, all[_dice.below(3)]])
 	var player := Player.new(Investigation.new(host.inv.setup), ["careful", "bluffer", "intimidate", "random"][_dice.below(4)])
 	var commands: Array = player.play().commands
 	for command: Dictionary in commands.slice(0, commands.size() if _dice.below(3) == 0 else _dice.below(commands.size() + 1)):

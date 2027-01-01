@@ -217,60 +217,88 @@
     "t_robbery": [{"gives": [], "when": {"lacks": ["s_skip_met"]}, "lines": [
       ["q", "How did you hear about it?", "cruz"],
       ["q", "You know why we're here.", "price"],
+      ["q", "Who told you about it?", "vega"],
+      ["q", "How did the news come to you?", "bell"],
       ["a", "Ronnie's wife had the radio on in the kitchen, and the guy says, \"Bird Road roller rink,\" and he says it like it's Cleveland. And I'm standing there with a fork. I thought, that's my rink."],
       ["q", "How did you feel about it?", "cruz"],
       ["q", "And?", "price"],
+      ["q", "So what goes through your head?", "vega"],
+      ["q", "And what did you feel, with the fork in your hand?", "bell"],
       ["a", "How do you think? I used to work there. Is she okay?"]
     ]}, {"gives": [], "when": {"has": ["s_skip_met"]}, "lines": [
       ["q", "You were back there that night. Did you hear anything? See anybody?", "cruz"],
       ["q", "You were forty feet from it. What'd you see?", "price"],
+      ["q", "You were sitting right out back, Skip. What was going on back there?", "vega"],
+      ["q", "You were behind the building that night. What was there, besides you and Tina?", "bell"],
       ["a", "A cat. A light on in the office. Tina. What time did it happen?"],
       ["q", "I can't tell you that.", "cruz"],
-      ["q", "After you say you left.", "price"]
+      ["q", "After you say you left.", "price"],
+      ["q", "After you left. That's what you told me.", "vega"],
+      ["q", "It was after the time you gave me for leaving.", "bell"]
     ]}, {"gives": ["s_skip_closet"], "when": {"lacks": ["r_paper"]}, "verb": "pin", "lines": [
       ["q", "What have you heard about how it happened?", "cruz"],
       ["q", "Tell me what you know about it.", "price"],
+      ["q", "So how'd it go, from what you heard?", "vega"],
+      ["q", "Tell me how it was done, as you understand it.", "bell"],
       ["a", "Guy in a mask, a gun, some money. And he puts her in with the mops and walks. What's that do to a person, you know? She doesn't even take elevators."]
     ]}, {"gives": [], "when": {"has": ["r_paper"]}, "verb": "pin", "lines": [
       ["q", "What have you heard about how it happened?", "cruz"],
       ["q", "Tell me what you know about it.", "price"],
+      ["q", "So how'd it go, from what you heard?", "vega"],
+      ["q", "Tell me how it was done, as you understand it.", "bell"],
       ["a", "What's in the paper. They gave it four inches. You read it?"]
     ]}],
     "t_truck": [{"gives": ["s_skip_truck", "ronnie"], "lines": [
       ["q", "Is that your truck?", "cruz"],
       ["q", "Whose truck?", "price"],
+      ["q", "Whose truck is that? It looks like my uncle's. My uncle's is in a canal.", "vega"],
+      ["q", "Who owns the truck outside?", "bell"],
       ["a", "My cousin Ronnie's. '76 Ford. He lets me use it if I put gas in it, so mostly I walk."]
     ]}, {"gives": ["s_skip_walked", "ronnie"], "verb": "pin", "lines": [
       ["q", "Did you have it on Wednesday?", "cruz"],
       ["q", "Who had the truck Wednesday?", "price"],
+      ["q", "You take it out Wednesday?", "vega"],
+      ["q", "Where was the truck on Wednesday night?", "bell"],
       ["a", "Not me. I walked. It was sitting right there the whole night, you can ask it."]
     ]}],
     "i_shoe": [{"gives": ["s_skip_size"], "lines": [
       ["q", "What size do you wear?", "cruz"],
       ["q", "What size are you?", "price"],
+      ["q", "What are you, a ten? An eleven?", "vega"],
+      ["q", "What size shoe do you take?", "bell"],
       ["a", "Tens. Those are boots, though, right? I don't own boots. What size is that?"]
     ]}],
     "i_shards": [{"gives": [], "lines": [
       ["q", "Somebody broke a lamp in the back lot.", "cruz"],
       ["q", "Broken plastic. By the dumpster.", "price"],
+      ["q", "Somebody busted a light out in back there.", "vega"],
+      ["q", "This is from the lot behind the rink. Is it off your cousin's truck?", "bell"],
       ["a", "That could be off anything. What's it off?"]
     ]}],
     "i_paint": [{"gives": [], "lines": [
       ["q", "Somebody backed into the dumpster.", "cruz"],
       ["q", "White paint on the dumpster. That's a white truck.", "price"],
+      ["q", "Somebody left some paint on the dumpster. White.", "vega"],
+      ["q", "What color is the truck, under the primer?", "bell"],
       ["a", "It was white. Now it's mostly primer."]
     ]}],
     "w_pickup": [{"gives": [], "lines": [
       ["q", "When did this happen to the truck?", "cruz"],
       ["q", "What'd the truck hit?", "price"],
+      ["q", "This one's fresh. What'd you hit?", "vega"],
+      ["q", "Which of these is the newest?", "bell"],
       ["a", "A mailbox."],
       ["q", "A green one?", "cruz"],
       ["q", "What color mailbox?", "price"],
+      ["q", "And the mailbox was green?", "vega"],
+      ["q", "This one has green paint in it.", "bell"],
       ["a", "They've got green ones. Don't they?"]
     ]}],
     "w_sbag": [{"gives": [], "lines": [
       ["q", "Skip.", "cruz"],
       ["q", "Behind the speaker. That's the rink's bag.", "price"],
+      ["q", "Skip, man. That's the rink's bag.", "vega"],
+      ["q", "This is the bank bag from the Starlite. It was behind the speaker.", "bell"],
       ["n", "He reaches over and turns off the tape deck. There wasn't any tape in it."],
       ["a", "I was only going to take what she owed me. That was the whole idea. I even had it worked out what I'd say."]
     ], "replies": [
@@ -285,63 +313,91 @@
       ]},
       {"only": "price", "say": "Sit down before you fall down.", "patience": 1, "lines": [
         ["a", "Is Ronnie home? Does he have to see this?"]
-      ]}
+      ]},
+      {"only": "vega", "say": "Skip. Talk to me. How much is out of there?", "patience": 1, "lines": [["a", "What she owed me. I counted it on the seat. I counted it, like, five times."]]},
+      {"only": "vega", "say": "Hey, hey. Sit. Put your head down a minute.", "patience": 1, "lines": [["a", "You're going to tell Ronnie, aren't you? Let me tell Ronnie."]]},
+      {"only": "bell", "say": "Where was she, when you left?", "law": 1, "lines": [["a", "You know where. You know where she was. Please don't make me say it."]]},
+      {"only": "bell", "say": "What did you do with the rest?", "law": 1, "lines": [["a", "Nothing. I couldn't even look at it. I put a speaker in front of it."]]}
     ]}],
     "w_sgun": [{"gives": [], "lines": [
       ["q", "Whose is this?", "cruz"],
       ["q", "This yours?", "price"],
+      ["q", "Whose gun is that?", "vega"],
+      ["q", "Whose is this?", "bell"],
       ["a", "Ronnie's. It's for snakes. I never put anything in it."]
     ]}],
     "w_sboots": [{"gives": [], "lines": [
       ["q", "These are worn right down on one side.", "cruz"],
       ["q", "You told us you don't own boots.", "price"],
+      ["q", "These boots yours? They're all worn down on the one side.", "vega"],
+      ["q", "You told me that you had no boots.", "bell"],
       ["a", "They're Ronnie's. They were Ronnie's. He gave them to me."]
     ]}],
     "r_station_none": [{"gives": [], "lines": [
       ["q", "The station writes down every call. You're not there until one in the morning.", "cruz"],
       ["q", "Five after one. That's your first call.", "price"],
+      ["q", "I saw the log, Skip. You're not on there till one in the morning.", "vega"],
+      ["q", "Your first call that night is at five past one.", "bell"],
       ["a", "They write them down?"]
     ]}],
     "s_ronnie_truck_b": [{"gives": [], "lines": [
       ["q", "Your cousin says the truck was gone when he got home.", "cruz"],
       ["q", "Ronnie got in at ten past eleven. No truck.", "price"],
+      ["q", "Ronnie says he came home and the truck was gone.", "vega"],
+      ["q", "Your cousin came home at ten past eleven. He says the truck wasn't there.", "bell"],
       ["a", "Ronnie said that? He's half asleep when he gets in. Did he say he was sure?"]
     ]}],
     "s_tina_closet": [{"gives": [], "lines": [
       ["q", "Tina told her mother about the closet, and Mr. Dutton. That's all.", "cruz"],
       ["q", "The girl never told you about any closet.", "price"],
+      ["q", "Tina told two people about the closet. You weren't one of them.", "vega"],
+      ["q", "Tina has told me whom she told. She didn't name you.", "bell"],
       ["a", "Then I read it someplace."]
     ]}],
     "s_skip_closet": [{"gives": [], "verb": "pin", "lines": [
       ["q", "Who told you about that?", "cruz"],
       ["q", "Mops. Who said mops?", "price"],
+      ["q", "Who told you mops? I didn't say mops.", "vega"],
+      ["q", "Where did the mops come from?", "bell"],
       ["a", "It's a supply closet. What else would be in there?"]
     ]}],
     "s_skip_walked": [{"gives": [], "verb": "pin", "lines": [
       ["q", "It's a long way.", "cruz"],
       ["q", "Two miles. In that jacket.", "price"],
+      ["q", "That's two miles, man. I get tired looking at it.", "vega"],
+      ["q", "What route did you walk?", "bell"],
       ["a", "I like to walk. What, nobody walks?"]
     ]}],
     "s_skip_size": [{"gives": [], "verb": "pin", "lines": [
       ["q", "Do you have any boots?", "cruz"],
       ["q", "Where are the boots?", "price"],
+      ["q", "You got boots someplace?", "vega"],
+      ["q", "What do you wear when it rains?", "bell"],
       ["a", "What boots? I've got these, and my good ones."]
     ]}],
     "s_skip_nocall": [{"gives": [], "verb": "pin", "lines": [
       ["q", "So where were you, at a quarter past eleven?", "cruz"],
       ["q", "So quarter past eleven, nobody can put you anyplace.", "price"],
+      ["q", "So it's a quarter after eleven. Where are you?", "vega"],
+      ["q", "Where were you at a quarter past eleven?", "bell"],
       ["a", "I was sitting someplace. Thinking. I was mad, okay? I was thinking about being mad, and then I was thinking about how long I'd been mad."]
     ]}],
     "s_skip_drove": [{"gives": [], "verb": "pin", "lines": [
       ["q", "Which way did you go?", "cruz"],
       ["q", "Drove where?", "price"],
+      ["q", "Where'd you drive to?", "vega"],
+      ["q", "Name one street that you were on.", "bell"],
       ["a", "Around. Out to the beach, and back. Why's it matter which way?"]
     ]}],
     "s_skip_admit": [{"gives": [], "verb": "pin", "lines": [
       ["q", "When did you decide?", "cruz"],
       ["q", "Where'd you get the gun?", "price"],
       ["a", "When I saw the tape. I was halfway home. I'd gone by it, and I'd said good night to Tina, and I just kept seeing it, this one little piece of tape.", "cruz"],
-      ["a", "Ronnie's. It's for snakes. I never even looked if it worked.", "price"]
+      ["a", "Ronnie's. It's for snakes. I never even looked if it worked.", "price"],
+      ["q", "When'd you get the idea?", "vega"],
+      ["a", "I was halfway down the block. I kept seeing the tape. I thought, she doesn't even know it's open, and she won't talk to me, and I was so mad I went home and got the truck.", "vega"],
+      ["q", "When did you put the gun in the truck?", "bell"],
+      ["a", "After I said good night to Tina. It was in the closet, with Ronnie's boots. I didn't think about it. I just had my arms full.", "bell"]
     ]}],
     "s_ronnie_truck": null,
     "r_station": null
@@ -351,6 +407,8 @@
       ["a", "So I didn't get through."],
       ["q", "You told us you talked to him.", "cruz"],
       ["q", "You said he was playing the long version.", "price"],
+      ["q", "You said he was playing the long one.", "vega"],
+      ["q", "You told me what record was on.", "bell"],
       ["a", "It was busy. It's always busy. You sit there with the thing in your ear for an hour, going, mm, mm, mm. You think I wanted to tell you it was busy?"]
     ]},
     "s_skip_walked": {"gives": ["s_skip_drove"], "cards": ["s_ronnie_truck_b", "i_shards", "i_paint", "w_pickup"], "lines": [
@@ -358,15 +416,21 @@
       ["a", "Okay. I had the truck."],
       ["q", "Where did you take it?", "cruz"],
       ["q", "Took it where?", "price"],
+      ["q", "So where'd you go with it?", "vega"],
+      ["q", "At what time did you take it out?", "bell"],
       ["a", "I drove around. I didn't feel like coming home. It's a garage. That's not against the law."]
     ]},
     "s_skip_closet": {"gives": ["s_skip_told"], "cards": ["s_tina_closet", "s_nora_notskip", "r_radio"], "lines": [
       ["a", "Tina told me."],
       ["q", "She says she didn't.", "cruz"],
       ["q", "No, she didn't.", "price"],
+      ["q", "I asked her, Skip. She says no.", "vega"],
+      ["q", "She says that she hasn't spoken to you since.", "bell"],
       ["a", "Then somebody else told me."],
       ["q", "Who?", "cruz"],
       ["q", "Who?", "price"],
+      ["q", "Who's somebody?", "vega"],
+      ["q", "Who else was there to tell you?", "bell"],
       ["a", "I don't know. Somebody. Why are you looking at me like that?"]
     ]}
    },
@@ -406,6 +470,8 @@
      ["a", "I counted out four hundred. In the truck, with the dome light on. I had it in my hand. I was going to go back and leave the rest on the step, and knock, and run, like a kid."],
      ["q", "Why didn't you?", "cruz"],
      ["q", "But you didn't.", "price"],
+     ["q", "So how come you didn't?", "vega"],
+     ["q", "What did you do instead?", "bell"],
      ["a", "I'd already hit the thing. And she was kicking. I could hear it from the lot. I turned the radio up."]
    ]}
   },
@@ -414,18 +480,26 @@
     "t_night": [{"gives": [], "verb": "pin", "lines": [
       ["q", "Is there a way to be sure of the time?", "cruz"],
       ["q", "You sure what time?", "price"],
+      ["q", "You sure it was that time?", "vega"],
+      ["q", "What do you go by, for the time?", "bell"],
       ["a", "I punch a clock, man. Ten-forty I'm out, and it's half an hour. Six years. You want to call my foreman?"]
     ]}, {"gives": ["s_ronnie_truck_b"], "lines": [
       ["q", "Did you see your truck on Wednesday night?", "cruz"],
       ["q", "Where was your truck Wednesday night?", "price"],
+      ["q", "Where was the truck on Wednesday?", "vega"],
+      ["q", "Where was your truck on Wednesday night, and when did you see it?", "bell"],
       ["a", "It wasn't here. I got in from work at ten past eleven, and I took his spot, and I was glad to have it. I never get the spot."],
       ["q", "When did it come back?", "cruz"],
       ["q", "When'd you see it again?", "price"],
+      ["q", "So when'd it show up?", "vega"],
+      ["q", "When did it come back, and how?", "bell"],
       ["a", "Midnight, about. No headlights. My wife's a light sleeper, so I figured he was being nice. Why, what is it?"]
     ]}],
     "s_ronnie_truck_b": [{"gives": [], "verb": "pin", "lines": [
       ["q", "Did you ask him where he'd been?", "cruz"],
       ["q", "You ask him about it?", "price"],
+      ["q", "You say anything to him?", "vega"],
+      ["q", "What did he tell you about it?", "bell"],
       ["a", "He said he'd been sitting in it, listening to the radio. In my truck, man. For an hour. On my gas."]
     ]}],
     "s_ronnie_truck": null
@@ -436,17 +510,25 @@
     "s_dutton_closet": [{"gives": ["s_tina_closet"], "lines": [
       ["q", "Somebody knew that Mrs. Pell was in the closet. Did you talk about it with anyone?", "cruz"],
       ["q", "The closet. Who'd you tell?", "price"],
+      ["q", "The closet. You tell anybody about that?", "vega"],
+      ["q", "Who have you told about the closet?", "bell"],
       ["a", "Is that a secret? Nobody said it was a secret. She told me when I came in, and I told my mother. And Cal."],
       ["q", "How did you come to tell Cal?", "cruz"],
       ["q", "Dutton?", "price"],
+      ["q", "How'd Cal come into it?", "vega"],
+      ["q", "What did you tell Mr. Dutton, and when?", "bell"],
       ["a", "He called on Thursday to see could he get his cup back, and he did the chef thing, and I was crying, and he goes, \"Honey, what is it,\" so I told him. Was that bad?"]
     ]}],
     "s_skip_closet": [{"gives": ["s_tina_closet"], "lines": [
       ["q", "Skip knew about the closet. Did he hear that from you?", "cruz"],
       ["q", "Lanier knows about the closet. You tell him?", "price"],
+      ["q", "Skip knows she was in the closet, Tina. You say something to him?", "vega"],
+      ["q", "Skip knew which room she was in. What have you said to him about it?", "bell"],
       ["a", "Skip? No. I haven't talked to him since. I told my mother, and I told Cal, because he called and I was a mess. And that's it. That's two."],
       ["q", "You're sure?", "cruz"],
       ["q", "Not Lanier.", "price"],
+      ["q", "Not even by accident? I do that.", "vega"],
+      ["q", "Only those two.", "bell"],
       ["n", "She stops with the cloth in her hand."],
       ["a", "How does he know about the closet?"]
     ], "replies": [
@@ -461,7 +543,11 @@
       ]},
       {"only": "price", "say": "Get some sleep.", "patience": 1, "lines": [
         ["a", "That's not an answer."]
-      ]}
+      ]},
+      {"only": "vega", "say": "I don't know. I thought maybe it was you.", "patience": -1, "lines": [["a", "It wasn't me. I swear to God. I haven't even called him."]]},
+      {"only": "vega", "say": "Maybe he read it. I'm going to go ask him.", "patience": 1, "lines": [["a", "Okay. Yeah. He reads the paper. He reads the comics."]]},
+      {"only": "bell", "say": "I don't know yet.", "lines": [["a", "You do that thing where you stop. I don't like it when you stop."]]},
+      {"only": "bell", "say": "Did you walk here? I'll have someone drive you home.", "patience": 1, "lines": [["a", "Why? Why do I need somebody to drive me home?"]]}
     ]}]
    },
    "denials": {
@@ -475,6 +561,8 @@
     "s_skip_closet": [{"gives": ["s_nora_notskip"], "lines": [
       ["q", "Skip knew about the closet. Did you tell him?", "cruz"],
       ["q", "Lanier says the guy put you in with the mops. How's he know that?", "price"],
+      ["q", "Skip said the guy put you in with the mops. You tell him that?", "vega"],
+      ["q", "Mr. Lanier told me that you were put in with the mops. Whom did you tell about the mops?", "bell"],
       ["a", "Mops?"],
       ["n", "She puts the cigarette down, still not lit."],
       ["a", "I haven't said two words to that boy since October. And I never told anybody about any mops but you. I didn't care to have it get around. Who told him mops?"]
@@ -482,14 +570,20 @@
     "s_nora_notskip": [{"gives": [], "verb": "pin", "lines": [
       ["q", "Could he have heard it from Tina?", "cruz"],
       ["q", "Girl might have told him.", "price"],
+      ["q", "Maybe Tina told him?", "vega"],
+      ["q", "What might Tina have said to him?", "bell"],
       ["a", "Then ask her. She'll tell you. She can't help it."]
     ]}],
     "w_sbag": [{"gives": [], "lines": [
       ["q", "We found the bank bag. Four hundred was missing.", "cruz"],
       ["q", "Got your bag back. It's four hundred short.", "price"],
+      ["q", "We got your bag back. Somebody took four hundred out.", "vega"],
+      ["q", "This was found behind a speaker in Mr. Lanier's room. Four hundred dollars is missing from it.", "bell"],
       ["a", "Four hundred."],
       ["q", "That's what he said you owed him.", "cruz"],
       ["q", "To the dollar.", "price"],
+      ["q", "That's what he kept saying you owed him.", "vega"],
+      ["q", "It's the figure on his I.O.U.", "bell"],
       ["a", "I'd have written him the check. If he'd come in the front door and asked me, I'd have been mad for an hour, and then I'd have written it. Why didn't he come in the front?"]
     ]}],
     "w_bag": null
@@ -500,54 +594,78 @@
     "t_robbery": [{"gives": ["s_dutton_heard", "t_door"], "lines": [
       ["q", "How did you hear about it?", "cruz"],
       ["q", "What do you know about the robbery?", "price"],
+      ["q", "So where were you when you heard about it?", "vega"],
+      ["q", "When did you first hear that she'd been robbed?", "bell"],
       ["a", "It was on the radio. I'm in the van, I'm on my way to a laundromat, and the fella says a roller rink on Bird Road, and I'm thinking, how many can there be? I had to pull over. Eleven years I've known her. Poor Nora."],
       ["q", "What did they say?", "cruz"],
       ["q", "What'd they say about it?", "price"],
+      ["q", "They tell it right? They never tell it right.", "vega"],
+      ["q", "What did the announcer say? As much as you remember.", "bell"],
       ["a", "A man with a gun, that's what they said. And I'll tell you, I've been after that woman since I don't know when to put a real lock on that back door. I said, Nora, I'll bring you one, I'll put it on myself, I'll give it to you at cost. Did she listen? You've met her."]
     ]}, {"gives": ["s_dutton_closet"], "when": {"lacks": ["r_paper"]}, "verb": "pin", "lines": [
       ["q", "Do you know how it went, in there?", "cruz"],
       ["q", "Tell me what you heard. All of it.", "price"],
+      ["q", "What are they saying on the road, how it went?", "vega"],
+      ["q", "Please tell me what you know of how it happened.", "bell"],
       ["a", "Guy walks in there with a mask on, he sticks a gun in her face, and he cleans her out."],
       ["q", "That's a frightening thing.", "cruz"],
       ["q", "And?", "price"],
+      ["q", "With a mask. In December.", "vega"],
+      ["q", "And after that?", "bell"],
       ["a", "And then he shuts her up in the closet. A woman her age. I've sold machines to crooks, and I never met one yet who'd do that. The girl was still crying about it."]
     ]}],
     "s_dutton_closet": [{"gives": ["s_dutton_tina"], "verb": "pin", "lines": [
       ["q", "Which girl was that?", "cruz"],
       ["q", "What girl?", "price"],
+      ["q", "Who was crying?", "vega"],
+      ["q", "Who was it that was crying?", "bell"],
       ["a", "Tina. With the hot dogs. I called up Thursday about my cup, I'd left my cup, and she picks up the phone and I say, \"My compliments to the chef,\" and she's bawling. What did I say?"]
     ]}],
     "s_dutton_hialeah": [{"gives": [], "verb": "pin", "lines": [
       ["q", "Would he tell us that?", "cruz"],
       ["q", "What time were you there?", "price"],
+      ["q", "This guy in Hialeah, would he say you were there?", "vega"],
+      ["q", "Between what hours were you there?", "bell"],
       ["a", "Ten till after midnight. He's got a bar. He made me carry them up a flight of stairs, eleven steps and a landing, and I'm forty-six years old, and then he looks at them up there and he beats me down thirty dollars."]
     ]}],
     "s_dutton_tina": [{"gives": [], "verb": "pin", "lines": [
       ["q", "What did she say, exactly?", "cruz"],
       ["q", "Exactly what'd she tell you?", "price"],
+      ["q", "So what'd Tina tell you?", "vega"],
+      ["q", "What were Tina's words?", "bell"],
       ["a", "\"She was in the closet, Cal.\" And then a lot of crying. I didn't know what to do. I've got a daughter, and I never knew what to do then, either. I told her go wash her face."]
     ]}],
     "w_van": [{"gives": [], "lines": [
       ["q", "What happened to this lamp?", "cruz"],
       ["q", "Taillight's cracked.", "price"],
+      ["q", "What'd you do to your light?", "vega"],
+      ["q", "When was this broken, and how?", "bell"],
       ["a", "I told you. Somebody clipped me. It was a shopping cart, all right? It got away from me in the wind."]
     ]}],
     "w_boots": [{"gives": [], "lines": [
       ["q", "Are these your other pair?", "cruz"],
       ["q", "Those your boots?", "price"],
+      ["q", "You got another pair someplace? Or just these?", "vega"],
+      ["q", "How many pairs of boots do you own?", "bell"],
       ["a", "They're my boots. I wear them every day of my life. What about them?"]
     ]}],
     "w_gun": [{"gives": [], "lines": [
       ["q", "Whose is this, Mr. Dutton?", "cruz"],
       ["q", "Yours?", "price"],
+      ["q", "Whose gun is this, Cal?", "vega"],
+      ["q", "When did you last load this?", "bell"],
       ["a", "I got broken into in '81. It's got no bullets. I didn't like having them near the kids' machines."]
     ]}],
     "w_receipt": [{"gives": ["s_dutton_deposit"], "lines": [
       ["q", "You paid the wedding hall in cash.", "cruz"],
       ["q", "Two hundred thirty-five, cash. The day after.", "price"],
+      ["q", "You paid the hall cash, the day after.", "vega"],
+      ["q", "This is for two hundred and thirty-five dollars, in cash. It's dated the day after the robbery.", "bell"],
       ["a", "I sold something."],
       ["q", "What did you sell?", "cruz"],
       ["q", "Sold what?", "price"],
+      ["q", "What'd you sell, Cal? The van's still here.", "vega"],
+      ["q", "To whom, and what was it?", "bell"],
       ["a", "Something I used to own. Can we leave it there?"]
     ]}],
     "w_bag": null,
@@ -565,6 +683,8 @@
       ["a", "All right. I was in Hialeah."],
       ["q", "What's in Hialeah?", "cruz"],
       ["q", "Doing what?", "price"],
+      ["q", "Who do you know in Hialeah?", "vega"],
+      ["q", "What were you doing in Hialeah?", "bell"],
       ["n", "He looks at two clean squares on the floor, where something heavy used to stand."],
       ["a", "Selling a man two machines that belong to a bank. A bowling game, and one with a cowboy on it. That's a crime, isn't it? That's why I said cards. I thought, cards, who's going to mind cards?"]
     ]},

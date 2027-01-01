@@ -377,6 +377,8 @@ func _random() -> Investigation:
 		_do({"type": "wait"})
 	_do({"type": "close"})
 	_do({"type": "hand_over"})
+	# A judge may have let them go.
+	_do({"type": "close"})
 	return game
 
 

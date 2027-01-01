@@ -5,11 +5,13 @@ const Look := preload("res://ui/look/look.gd")
 
 var host: Control
 var _sheet: Dictionary
+var _next: Callable
 
 
-func _init(on: Control, sheet: Dictionary) -> void:
+func _init(on: Control, sheet: Dictionary, next: Callable) -> void:
 	host = on
 	_sheet = sheet
+	_next = next
 
 
 func _ready() -> void:
@@ -21,8 +23,8 @@ func _build() -> void:
 		remove_child(child)
 		child.queue_free()
 	add_child(Look.backdrop("res://art/rooms/district_day.png", "The squad room"))
-	add_child(Look.title_card("Roll Call", _sheet["station"], "Thursday / First Half"))
-	host.signs(self, "Dismissed", host.start, "next")
+	add_child(Look.title_card("Roll Call", _sheet["station"], host.when()))
+	host.signs(self, "Dismissed", _next, "next")
 	add_child(Look.place(Look.portrait(_sheet["lieutenant"], "calm", _sheet["name"], Vector2(220, 300)), 34, 330))
 	add_child(Look.place(Look.balloon(_sheet["says"], 256, Vector2(0, 1)), 16, 172))
 	var page := Look.column([
@@ -40,6 +42,10 @@ func _build() -> void:
 		one.custom_minimum_size.x = 170
 		row.add_child(one)
 	page.add_child(row)
+	# Somebody has been up all night.
+	var remark: Dictionary = _sheet["remark"]
+	for piece: Control in Look.Speech.voice(remark["who"], remark["words"], 520, 200):
+		page.add_child(piece)
 	page.add_child(Look.title("Read out", 21))
 	for words: String in _sheet["notes"]:
 		page.add_child(Look.wrapped("- " + words, 15))

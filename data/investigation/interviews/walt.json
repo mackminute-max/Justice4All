@@ -17,30 +17,44 @@
   "t_robbery": [{"gives": [], "lines": [
     ["q", "When did you hear about it?", "cruz"],
     ["q", "You hear about the robbery?", "price"],
+    ["q", "So how'd you find out? You see the cop cars?", "vega"],
+    ["q", "How did you learn about the robbery?", "bell"],
     ["a", "I drove right up on it. Thursday, five in the morning, and there's a rope across my alley, and a boy with a flashlight tells me, \"You can't come in here.\" I said, son, I'm in here. So I had to back out forty feet of truck, with Leon behind me in the dark going, \"You're good, you're good,\" and I wasn't good."]
   ]}, {"gives": ["s_walt_scrape"], "verb": "pin", "lines": [
     ["q", "When was the last time you'd been here before that?", "cruz"],
     ["q", "When'd you last touch that dumpster?", "price"],
+    ["q", "When'd you come through before that?", "vega"],
+    ["q", "When had you last emptied that dumpster?", "bell"],
     ["a", "Wednesday morning, five o'clock. I've put that dumpster down in the same spot for nine years. You could draw a line round it. They sent me a fella one time to teach me where to put it, and he had a map."],
     ["q", "What shape was it in?", "cruz"],
     ["q", "Any marks on it?", "price"],
+    ["q", "That thing have any dings in it, Wednesday?", "vega"],
+    ["q", "What marks were on it, that morning?", "bell"],
     ["a", "Old marks. I know them all, I could tell you who. There wasn't any white on it. I'd have been mad."]
   ]}],
   "t_robber": [{"gives": [], "lines": [
     ["q", "Do you ever see anyone back here, that early?", "cruz"],
     ["q", "You ever run into anybody back there?", "price"],
+    ["q", "Anybody else up at five in the morning, back there?", "vega"],
+    ["q", "Whom do you see here at that hour?", "bell"],
     ["a", "The tall boy. He's up before me, and he comes out with the bags and he hands them up. Now, let's face it, nobody hands you the bags. They throw it at the truck, or they set it down so the bottom goes, and then they watch you pick it up."]
   ]}],
   "t_door": [{"gives": [], "lines": [
     ["q", "Do you use the back door?", "cruz"],
     ["q", "You ever go in by that door?", "price"],
+    ["q", "They let you use that door?", "vega"],
+    ["q", "Do you have any use of the back door?", "bell"],
     ["a", "Not allowed. She thinks we'll track in. She's right, we would."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Is it ever open when you come?", "cruz"],
     ["q", "Ever find it open?", "price"],
+    ["q", "You ever come by and it's hanging open?", "vega"],
+    ["q", "When have you found it open?", "bell"],
     ["a", "Couple of Thursdays. I push it shut with my foot. I figured it was the boy, airing the place."],
     ["q", "Always Thursdays?", "cruz"],
     ["q", "Thursdays.", "price"],
+    ["q", "Every Thursday?", "vega"],
+    ["q", "Which Thursdays?", "bell"],
     ["a", "Huh. Yeah. Always Thursdays. What's Wednesday night?"]
   ], "replies": [
     {"only": "cruz", "say": "I don't know yet. You've been a help.", "patience": 1, "lines": [
@@ -54,128 +68,184 @@
     ]},
     {"only": "price", "say": "You should've been a cop.", "patience": 1, "lines": [
       ["a", "With my back? What do you fellas pay?"]
-    ]}
+    ]},
+    {"only": "vega", "say": "You ever want to switch? You drive the truck, and I'll show you where to sit in the office.", "patience": 1, "lines": [["a", "You'd last a day. You'd last till the fish market."]]},
+    {"only": "vega", "say": "You ever say that to Nora?", "lines": [["a", "I don't say good morning to Mrs. Pell without my hat on. No."]]},
+    {"only": "bell", "say": "That's a good question. How many would you say? Two?", "lines": [["a", "Two I'm sure of. Might be a third, but I wouldn't swear to the third."]]},
+    {"only": "bell", "say": "Most people only remember that it was open.", "patience": 1, "lines": [["a", "Well. You drive the same road long enough, you quit looking at the road."]]}
   ]}],
   "t_games": [{"gives": [], "lines": [
     ["q", "Do you know the man who does the games?", "cruz"],
     ["q", "Know the pinball man?", "price"],
+    ["q", "You know Cal, with the pinball?", "vega"],
+    ["q", "What do you know of Mr. Dutton?", "bell"],
     ["a", "He gave me a red quarter once and said it was lucky. I had a flat that same day. I put that quarter in the collection plate, and the week after that the roof leaked."]
   ]}],
   "i_paint": [{"gives": ["s_walt_scrape"], "lines": [
     ["q", "Is that yours?", "cruz"],
     ["q", "This your work?", "price"],
+    ["q", "That white paint on there, is that from you?", "vega"],
+    ["q", "Did your truck leave this?", "bell"],
     ["a", "I drive a green truck. No. That's somebody backing up, in a hurry."],
     ["q", "How can you tell?", "cruz"],
     ["q", "Says who?", "price"],
+    ["q", "You can tell that from the scratch?", "vega"],
+    ["q", "What tells you that?", "bell"],
     ["a", "It starts deep and it goes shallow. He hit it, and he panicked, and he pulled off with his wheel cut. I've been looking at bad driving for twenty-six years, I ride behind it."],
     ["q", "When was it done?", "cruz"],
     ["q", "When?", "price"],
+    ["q", "When'd he do that?", "vega"],
+    ["q", "When was it put there?", "bell"],
     ["a", "Wasn't there Wednesday morning. I'd have heard about it from my supervisor, and he'd have said it was me."]
   ]}],
   "i_shards": [{"gives": ["s_walt_lamp"], "lines": [
     ["q", "Did you see these on Wednesday?", "cruz"],
     ["q", "This plastic here Wednesday morning?", "price"],
+    ["q", "These on the ground when you came by Wednesday?", "vega"],
+    ["q", "What was on the ground there on Wednesday?", "bell"],
     ["a", "No, sir. I'd have felt it. I know every bump on that alley, and I'd have got down and picked it up before it got in my tires."],
     ["q", "So it came after.", "cruz"],
     ["q", "So it's after that.", "price"],
+    ["q", "So some time after that.", "vega"],
+    ["q", "Then it was later.", "bell"],
     ["a", "It's after five on Wednesday, and it's before five on Thursday. That any good to you?"]
   ]}],
   "i_gate": [{"gives": ["s_walt_chain"], "lines": [
     ["q", "Do you know who cut this?", "cruz"],
     ["q", "Who cut the chain?", "price"],
+    ["q", "Who busted the gate? Kids?", "vega"],
+    ["q", "How did the lock come to be cut?", "bell"],
     ["a", "That was us. July. Somebody gave us the wrong key, and it was ninety-six degrees, and Leon had the bolt cutters out before I'd got my foot on the ground."]
   ]}],
   "i_glove": [{"gives": [], "lines": [
     ["q", "Is this yours?", "cruz"],
     ["q", "Your glove?", "price"],
+    ["q", "You drop a glove?", "vega"],
+    ["q", "Whose glove is this?", "bell"],
     ["a", "That's Leon's. He's been looking for that since Labor Day, and he stood in the barn and accused me in front of nine men."],
     ["q", "On the roof.", "cruz"],
     ["q", "Roof.", "price"],
+    ["q", "It was up on the roof, man.", "vega"],
+    ["q", "It was on the roof.", "bell"],
     ["a", "Now, how'd he do that?"]
   ]}],
   "i_tires": [{"gives": [], "lines": [
     ["q", "Can you tell which of these are yours?", "cruz"],
     ["q", "Which ones are you?", "price"],
+    ["q", "Which tracks are you guys?", "vega"],
+    ["q", "Which of these tires belong to your truck?", "bell"],
     ["a", "The wide ones. The skinny ones on top, somebody turned the wheel standing still. That's hell on a tire."]
   ]}],
   "i_oil": [{"gives": [], "lines": [
     ["q", "Is this off the truck?", "cruz"],
     ["q", "Your truck leak?", "price"],
+    ["q", "That your oil back there?", "vega"],
+    ["q", "Does your truck leak oil?", "bell"],
     ["a", "Leak? You could eat off my engine. That's some old man's Oldsmobile."]
   ]}],
   "i_bottle": [{"gives": [], "lines": [
     ["q", "Do people leave bottles out here?", "cruz"],
     ["q", "Bottles out here much?", "price"],
+    ["q", "You see bottles back here a lot?", "vega"],
+    ["q", "Would this bottle have been here on Wednesday morning?", "bell"],
     ["a", "The tall boy gets them before I do. If there's one standing up, somebody sat there after he took the bags out."]
   ]}],
   "i_crate2": [{"gives": [], "lines": [
     ["q", "Do you know who sits here?", "cruz"],
     ["q", "Whose chair?", "price"],
+    ["q", "Who sits on this, you know?", "vega"],
+    ["q", "Whose seat is that?", "bell"],
     ["a", "I don't know, but I go around it."]
   ]}],
   "i_butts": [{"gives": [], "lines": [
     ["q", "Do you or Leon smoke?", "cruz"],
     ["q", "Either of you smoke?", "price"],
+    ["q", "You guys smoke, you and Leon?", "vega"],
+    ["q", "Do either of you smoke?", "bell"],
     ["a", "On that truck? You know what people throw out?"]
   ]}],
   "nora": [{"gives": [], "lines": [
     ["q", "Does Mrs. Pell give you any trouble?", "cruz"],
     ["q", "Mrs. Pell. She writes letters about you.", "price"],
+    ["q", "Nora wrote the company about you. Like, a lot.", "vega"],
+    ["q", "What has Mrs. Pell written about you?", "bell"],
     ["a", "She writes a beautiful letter. She called me \"your Mr. Embry\" and she used the word \"cavalier.\" My supervisor's got it up on the wall. She all right?"]
   ]}],
   "denny": [{"gives": [], "lines": [
     ["q", "Do you know Denny?", "cruz"],
     ["q", "The kid. You trust him?", "price"],
+    ["q", "You and Denny wave, right? What's he like?", "vega"],
+    ["q", "What can you tell me about Denny?", "bell"],
     ["a", "He washed my mirrors. I didn't ask him. I was up the way at the church, and I came back and they were washed, both sides, and he was standing off by the door like it wasn't him. Twenty-six years, nobody ever washed my mirrors."]
   ]}],
   "dutton": [{"gives": [], "lines": [
     ["q", "Have you ever seen Mr. Dutton's van?", "cruz"],
     ["q", "Dutton says you can't park.", "price"],
+    ["q", "Cal says you take up the whole alley.", "vega"],
+    ["q", "What is it like to share the alley with Mr. Dutton?", "bell"],
     ["a", "He says that? Him? He takes up two spaces, and then he takes up mine, and then he tells me a joke about it. It's not a bad joke."]
   ]}],
   "pruitt": [{"gives": [], "lines": [
     ["q", "Does Mrs. Pruitt ever talk to you?", "cruz"],
     ["q", "Lady on the corner says you sing.", "price"],
+    ["q", "Mrs. Pruitt says she can hear you singing.", "vega"],
+    ["q", "Mrs. Pruitt mentioned that you sing.", "bell"],
     ["a", "Did she say if I was any good?"]
   ]}],
   "s_denny_van": [{"gives": [], "lines": [
     ["q", "Somebody saw a light-colored van or truck hit it.", "cruz"],
     ["q", "Light van or truck, backing up, no lights. That fit?", "price"],
+    ["q", "Say it's a van, or a truck. It's backing up, lights off. You buy that?", "vega"],
+    ["q", "A light-colored van or truck may have struck it, in the dark. What do you think?", "bell"],
     ["a", "That fits. High bumper, too, look where he hit. That isn't a car."]
   ]}],
   "s_dutton_clip": [{"gives": [], "lines": [
     ["q", "Would you call that parking-lot damage?", "cruz"],
     ["q", "Fella says he got clipped in a parking lot.", "price"],
+    ["q", "Say a guy tells you he got hit in a parking lot.", "vega"],
+    ["q", "A man says the damage was done to him in a parking lot.", "bell"],
     ["a", "They all got clipped in a parking lot. You ever meet one who did the clipping?"]
   ]}],
   "p_walt_truck": [{"gives": [], "lines": [
     ["q", "How long have you had that truck?", "cruz"],
     ["q", "That your own truck?", "price"],
+    ["q", "That's a good truck. You name it?", "vega"],
+    ["q", "How long have you driven this one?", "bell"],
     ["a", "Nine years. Her name's Dorothy, and my wife knows about it, because she's the one that picked it. That was her aunt's name. The aunt was loud, too."]
   ]}],
   "s_walt_scrape": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Would you say that in court?", "cruz"],
     ["q", "You'd swear to that?", "price"],
+    ["q", "You'd get up in court and say that?", "vega"],
+    ["q", "Would you repeat that under oath?", "bell"],
     ["a", "What do they pay for that? No, I'd do it. I'd wear the suit."]
   ]}],
   "s_walt_lamp": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Do you sweep up after yourself?", "cruz"],
     ["q", "Could you have missed it?", "price"],
+    ["q", "You sure you didn't just miss it?", "vega"],
+    ["q", "How would you have known, if you'd run over it?", "bell"],
     ["a", "I had a flat in October off a piece of glass that big, and I sat out there two hours with a load on, and it was a warm day. Now I look."]
   ]}],
   "s_walt_chain": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Did anyone ask you to fix it?", "cruz"],
     ["q", "Why not put it back?", "price"],
+    ["q", "So nobody fixed the chain. Who'd you ask?", "vega"],
+    ["q", "What was done about the chain?", "bell"],
     ["a", "I put in for a chain. It's on a list. There's a man, and he has a list."]
   ]}],
   "manny": [{"gives": [], "lines": [
     ["q", "Do you know Manny Delgado, at Reyes Auto?", "cruz"],
     ["q", "Delgado. Works at Reyes. You know him?", "price"],
+    ["q", "You know Manny, over at the garage?", "vega"],
+    ["q", "What dealings have you had with Manny Delgado?", "bell"],
     ["a", "That boy fixed Dorothy's mirror for nothing. Leon had put it through a palm tree. And he comes out on his own break with a screwdriver in his teeth, and he won't take a dollar. I tell everybody that."]
   ]}],
   "artie": [{"gives": ["reyes"], "lines": [
     ["q", "Is Reyes Auto on your route?", "cruz"],
     ["q", "You pick up at Reyes?", "price"],
+    ["q", "You get Artie's garbage, too?", "vega"],
+    ["q", "Is Mr. Reyes on your route?", "bell"],
     ["a", "Tuesdays and Fridays. That's a clean stop. The man keeps his oil in drums, with lids, with the date on. And he hollers at me the whole time I'm there, and I don't know about what, it's in Spanish."]
   ]}]
  },
@@ -188,23 +258,35 @@
   "fair": [{"gives": ["p_walt_truck"], "lines": [
     ["q", "How's the job treating you?", "cruz"],
     ["q", "So. How long have you been on this route?", "price"],
+    ["q", "So you know everybody's business, huh? From the can?", "vega"],
+    ["q", "What do you learn about people, on a route?", "bell"],
     ["a", "Nine years on this route, thirty on a truck. You get so you know who's eating steak. You know who's quit drinking, and who says he quit. I don't tell. That's between a man and his can."]
   ]}, {"gives": [], "lines": [
     ["q", "Do you ever sleep?", "cruz"],
     ["q", "You ever get used to the smell?", "price"],
     ["a", "Four in the afternoon. My wife hangs a blanket on the window.", "cruz"],
-    ["a", "You don't. Fellas say they do. They don't.", "price"]
+    ["a", "You don't. Fellas say they do. They don't.", "price"],
+    ["q", "You want half a doughnut?", "vega"],
+    ["a", "You're all right. Leon! He's got doughnuts!", "vega"],
+    ["q", "What time did you start today?", "bell"],
+    ["a", "Three-thirty. I'm up with the bakers and the burglars.", "bell"]
   ]}],
   "strong": [{"gives": ["p_walt_truck"], "lines": [
     ["q", "She's a good-looking truck.", "cruz"],
     ["q", "Nice truck.", "price"],
+    ["q", "Somebody takes care of this thing. Look at that chrome.", "vega"],
+    ["q", "You keep that very clean.", "bell"],
     ["a", "Thank you. People don't say it. I wax her on Sundays. You want to see inside?"]
   ]}],
   "weak": [{"gives": ["p_walt_truck"], "lines": [
     ["q", "You're up early.", "cruz"],
     ["q", "So. You get the game on that radio?", "price"],
     ["a", "You're up early. This is my lunch.", "cruz"],
-    ["a", "Radio's been out since Labor Day. I sing.", "price"]
+    ["a", "Radio's been out since Labor Day. I sing.", "price"],
+    ["q", "What time do you go to bed, man? It's five in the morning.", "vega"],
+    ["a", "Right after the cartoons. My grandson thinks I'm seven.", "vega"],
+    ["q", "What were you singing, just now?", "bell"],
+    ["a", "\"Precious Lord.\" I only know the one verse, so I go around.", "bell"]
   ]}]
  }
 }

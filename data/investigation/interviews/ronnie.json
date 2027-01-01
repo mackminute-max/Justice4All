@@ -17,42 +17,60 @@
   "skip": [{"gives": [], "lines": [
     ["q", "How's Skip as a tenant?", "cruz"],
     ["q", "Lanier lives out back of you. How's that?", "price"],
+    ["q", "How's it going, with your cousin out there?", "vega"],
+    ["q", "What is it like, having Skip in the garage?", "bell"],
     ["a", "He's four months behind and he sings. He does a weather report to my dog. What'd he do?"]
   ]}],
   "t_night": [{"gives": ["s_ronnie_truck"], "lines": [
     ["q", "Did you see your truck on Wednesday night?", "cruz"],
     ["q", "Where was your truck Wednesday night?", "price"],
+    ["q", "Where was the truck on Wednesday?", "vega"],
+    ["q", "Where was your truck on Wednesday night, and when did you see it?", "bell"],
     ["a", "In the yard. I got in from work at ten past eleven, and I parked behind it. It couldn't have gone anyplace."],
     ["q", "Was Skip home?", "cruz"],
     ["q", "And him?", "price"],
+    ["q", "How about Skip? He home?", "vega"],
+    ["q", "When did you see Skip?", "bell"],
     ["a", "He came up the walk about twenty past. I heard him on the garage phone after that, doing his voice."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Is there a way to be sure of the time?", "cruz"],
     ["q", "You sure what time?", "price"],
+    ["q", "You sure it was that time?", "vega"],
+    ["q", "What do you go by, for the time?", "bell"],
     ["a", "I punch a clock, man. Ten-forty I'm out, and it's half an hour. Six years. You want to call my foreman?"]
   ]}],
   "t_truck": [{"gives": [], "lines": [
     ["q", "Tell me about the truck.", "cruz"],
     ["q", "What shape's that truck in?", "price"],
+    ["q", "What's the deal with the truck? It run?", "vega"],
+    ["q", "Describe the truck for me.", "bell"],
     ["a", "'76 Ford. It runs. If you find a dent he put in it, he still owes me for the last one."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Does he borrow it a lot?", "cruz"],
     ["q", "He take it without asking?", "price"],
+    ["q", "He take it out a lot?", "vega"],
+    ["q", "When does he use it?", "bell"],
     ["a", "He asks. He asks when he's already got the keys."]
   ]}],
   "t_look": [{"gives": ["garage"], "consent": "garage", "lines": [
     ["q", "Would it be all right if we looked at the garage?", "cruz"],
     ["q", "Mind if we take a look in that garage?", "price"],
+    ["q", "Would you care if we looked in the garage?", "vega"],
+    ["q", "May we see the garage?", "bell"],
     ["a", "It's my garage. Go ahead. I mean, he pays me rent for it, though. Well. He's supposed to. Do I have to ask him, man? I don't know how that works."]
   ]}],
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Did he say anything about the robbery?", "cruz"],
     ["q", "He talk about the rink?", "price"],
+    ["q", "He say anything to you about the rink?", "vega"],
+    ["q", "What did Skip say about the robbery?", "bell"],
     ["a", "He came in the kitchen Thursday and asked was Nora hurt. My wife read him the whole piece out of the Courier, with her glasses on. He made her read it twice."]
   ]}],
   "r_skip_record": [{"gives": [], "lines": [
     ["q", "You know about his probation.", "cruz"],
     ["q", "You know he's on probation.", "price"],
+    ["q", "You know he's on probation, right?", "vega"],
+    ["q", "What do you know about his probation?", "bell"],
     ["a", "I drive him there. First Tuesday. Is this going to be another one of those?"]
   ], "replies": [
     {"only": "cruz", "say": "I hope not.", "patience": 1, "lines": [
@@ -66,16 +84,24 @@
     ]},
     {"only": "price", "say": "Not if he was home when you say.", "patience": 1, "lines": [
       ["a", "He was. I'd say so if he wasn't. I would."]
-    ]}
+    ]},
+    {"only": "vega", "say": "I had a brother like that. I drove him, too.", "patience": 1, "lines": [["a", "Yeah? How'd that come out?"], ["q", "He drives a bread truck. He's okay."]]},
+    {"only": "vega", "say": "Kind of up to him, man.", "patience": -1, "lines": [["a", "That's what the last guy said. Exactly like that."]]},
+    {"only": "bell", "say": "What would you want me to know about him?", "patience": -1, "lines": [["a", "He's an idiot. He's not a crook. You can write both."]]},
+    {"only": "bell", "say": "What time did you say you got in?", "patience": 1, "lines": [["a", "Ten past eleven. Same as I said before. You checking if I'd change it?"]]}
   ]}],
   "s_skip_owed": [{"gives": [], "lines": [
     ["q", "He says the rink owes him money.", "cruz"],
     ["q", "He tell you about the four hundred?", "price"],
+    ["q", "He tell you about the four hundred bucks?", "vega"],
+    ["q", "What has he told you about money from the rink?", "bell"],
     ["a", "Every day, man. He says that's my rent, when he gets it. I quit waiting. My wife's still waiting."]
   ]}],
   "s_ronnie_truck": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Could anyone have moved it later?", "cruz"],
     ["q", "Could he have moved it after?", "price"],
+    ["q", "Could he have snuck it out after you went to bed?", "vega"],
+    ["q", "Could the truck have gone out after that?", "bell"],
     ["a", "Not without moving mine, man, and I'd hear that. It's a Pinto. My whole block would hear that."]
   ]}]
  },
@@ -88,16 +114,22 @@
   "fair": [{"gives": [], "lines": [
     ["q", "Is he a good kid?", "cruz"],
     ["q", "So. You two close?", "price"],
+    ["q", "He your favorite cousin? I got about thirty. I got a list.", "vega"],
+    ["q", "How did he come to live with you?", "bell"],
     ["a", "He's a grown man. My aunt asked me to look out for him, for a couple weeks. That was in the spring. How long do you do that?"]
   ]}],
   "weak": [{"gives": [], "lines": [
     ["q", "I'm sorry to wake you.", "cruz"],
     ["q", "So. They work you hard, over there?", "price"],
+    ["q", "You just get up?", "vega"],
+    ["q", "Did I wake you?", "bell"],
     ["a", "It's nights. What do you think?"]
   ]}],
   "strong": [{"gives": [], "lines": [
     ["q", "You've been good to him.", "cruz"],
     ["q", "Not everybody'd take him in.", "price"],
+    ["q", "You take him in, you feed him. That's a lot.", "vega"],
+    ["q", "Your wife leaves a plate out for him.", "bell"],
     ["a", "My wife says that. She doesn't say it nice."]
   ]}]
  }

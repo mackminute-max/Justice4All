@@ -352,7 +352,7 @@ func _the_rest() -> void:
 	await _wait()
 	await _shot("office")
 
-	# And the way to lose it.
+	# And an arrest a judge won't hold anybody on.
 	_main.start_case("")
 	await _wait()
 	host = _main._screen
@@ -363,8 +363,18 @@ func _the_rest() -> void:
 	host.send({"type": "arrest", "person": "dutton", "how": "go"})
 	_clear(host)
 	await _wait()
-	_check(host.inv.ending.get("thrown_out", "") == "dutton", "no probable cause, no case")
-	await _shot("thrown_out")
+	host.view["open"] = ""
+	host.send({"type": "wait"})
+	host.send({"type": "wait"})
+	_check(host.inv.arrest.is_empty() and host.inv.phase == "desk", "the judge lets him go, and the case stays open")
+	while not host._queue.is_empty() and not JSON.stringify(host._queue[0]).contains("First appearance"):
+		host._queue.pop_front()
+	host.refresh()
+	await create_timer(4.5).timeout
+	await _shot("first_appearance")
+	_clear(host)
+	await _wait()
+	await _shot("let_go")
 	_whole = true
 
 

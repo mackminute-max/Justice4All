@@ -24,19 +24,16 @@ func _build() -> void:
 		child.queue_free()
 	var who: String = inv.ending["arrested"]
 	add_child(Look.backdrop("res://art/rooms/district_night.png", ""))
-	var tossed: String = inv.ending.get("thrown_out", "")
-	add_child(Look.title_card("Arrested" if who != "" else "Thrown out" if tossed != "" else "Unsolved", "Robbery Division", host.when()))
+	add_child(Look.title_card("Arrested" if who != "" else "Unsolved", "Robbery Division", host.when()))
 	if who != "":
 		host.signs(self, "To the State", func() -> void: host.to_court.emit(inv), "next")
 	else:
 		host.signs(self, "Back to the start", host.left.emit, "next")
-	var one := _page("%s is under arrest" % host.title_of(who) if who != "" else "No probable cause" if tossed != "" else "Nobody charged", 0)
-	if tossed != "":
-		_lines(one, ["%s was arrested on %s" % [host.title_of(tossed), inv.ending["when"]], "The judge found no probable cause at the first appearance. The case is lost, whoever did it", "What you knew that day is what counted"])
-	elif who == "":
-		_lines(one, [inv.data["closed_text"]])
+	var one := _page("%s is under arrest" % host.title_of(who) if who != "" else "Nobody charged", 0)
+	if who == "":
+		_lines(one, [inv.data["closed_text"]] + _let_go())
 	else:
-		_lines(one, ["Arrested on %s%s" % [inv.arrest["when"], ", by the detectives" if inv.arrest["how"] == "go" else ", by patrol, on a bulletin"], "The file goes to the State Attorney's Office, which reviews it and files the charges"])
+		_lines(one, ["Arrested on %s%s" % [inv.arrest["when"], ", by the detectives" if inv.arrest["how"] == "go" else ", by patrol, on a bulletin"], "The file goes to the State Attorney's Office, which reviews it and files the charges"] + _let_go())
 		var signed: Array = inv.submitted.filter(func(old: Dictionary) -> bool: return old["approved"])
 		if not signed.is_empty():
 			one.add_child(Look.title("What you swore to", 21))
@@ -62,6 +59,11 @@ func _build() -> void:
 			_lines(two, left.map(func(id: String) -> String: return "%s%s" % [host.title_of(id), "" if id in inv.looked else ". Nobody examined it"]))
 	var three := _page("What goes with the file", 2)
 	_court(three)
+
+
+## Anybody a judge wouldn't hold.
+func _let_go() -> Array:
+	return inv.released_from.map(func(old: Dictionary) -> String: return "%s was arrested on %s, and a judge let them go" % [host.title_of(old["person"]), old["when"]])
 
 
 func _court(page: VBoxContainer) -> void:

@@ -17,13 +17,19 @@
   "tina": [{"gives": ["s_driver_runner"], "lines": [
     ["q", "There's a girl from the rink who rides with you. Do you remember her on Wednesday?", "cruz"],
     ["q", "Girl from the snack bar. She on your bus Wednesday?", "price"],
+    ["q", "You pick up a girl over by the rink, nights? She on there Wednesday?", "vega"],
+    ["q", "Who got on at the rink, on your last run Wednesday?", "bell"],
     ["a", "Pink shirt? She runs for it. Every night I say don't run, I'll wait. She get home all right?"],
     ["q", "She did. She's fine.", "cruz"],
     ["q", "She's fine.", "price"],
+    ["q", "Yeah, she got home. She's good.", "vega"],
+    ["q", "She did. She's well.", "bell"],
     ["a", "Okay. You scared me."]
   ]}, {"gives": ["s_driver_runner"], "verb": "pin", "lines": [
     ["q", "Was anybody with her?", "cruz"],
     ["q", "She alone?", "price"],
+    ["q", "Was she with anybody?", "vega"],
+    ["q", "How did she seem to you?", "bell"],
     ["a", "By herself, no coat, out of breath. I turned the heat up and I didn't say so. She a witness, or she in trouble?"]
   ], "replies": [
     {"only": "cruz", "say": "She's a witness.", "patience": 1, "lines": [
@@ -37,62 +43,90 @@
     ]},
     {"only": "price", "say": "Just what you saw.", "patience": -1, "lines": [
       ["a", "I told you what I saw. A girl, running. That's all it was."]
-    ]}
+    ]},
+    {"only": "vega", "say": "No trouble. She told somebody she took the bus, and I'm checking on the bus.", "patience": 1, "lines": [["a", "The bus was there. You can put that down. The bus is always there."]]},
+    {"only": "vega", "say": "I can't say. I'd say if I could.", "patience": -1, "lines": [["a", "You sound like my dispatcher."]]},
+    {"only": "bell", "say": "She's a witness. I'm asking you so that no one can say she wasn't there.", "patience": 1, "lines": [["a", "Well, she was there. One fare, one girl. I'd say it anyplace."]]},
+    {"only": "bell", "say": "Which would worry you?", "patience": -1, "lines": [["a", "Either one. I've got two of my own."]]}
   ]}],
   "s_tina_home": [{"gives": [], "lines": [
     ["q", "She mentioned a lady with a birdcage.", "cruz"],
     ["q", "There a woman on with a birdcage?", "price"],
+    ["q", "She says there was a lady with a birdcage.", "vega"],
+    ["q", "Who was the woman with the birdcage?", "bell"],
     ["a", "The bird lady? That was back in October. That's a parrot, he's green, he's got a mouth on him. That bird told me my own route. He had two of the stops wrong, but still."]
   ]}],
   "t_night": [{"gives": ["s_driver_runner"], "lines": [
     ["q", "What do you remember about that last run?", "cruz"],
     ["q", "Your 11:05, Wednesday. Go.", "price"],
+    ["q", "So what's it like, that last run? Wednesday?", "vega"],
+    ["q", "Describe that last run.", "bell"],
     ["a", "One passenger. One. I had the whole bus to look at. I ate my sandwich at the light on Eighty-seventh, and it stayed red for all of it, and I thought, well, that's somebody being nice."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Did you go by the rink again, after that?", "cruz"],
     ["q", "You come back that way?", "price"],
+    ["q", "You go back past there, after?", "vega"],
+    ["q", "What was your way back?", "bell"],
     ["a", "No, ma'am. No, sir. Whichever. I go in to the barn. I was in by twenty to twelve."]
   ]}],
   "t_robber": [{"gives": [], "lines": [
     ["q", "Did you see anybody standing around, near the stop?", "cruz"],
     ["q", "Anybody hanging around out there?", "price"],
+    ["q", "You see a guy standing around, over by the stop?", "vega"],
+    ["q", "Who was near the stop?", "bell"],
     ["a", "It's Bird Road at eleven o'clock. There's a dog. I know the dog."]
   ]}],
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Had you heard about the rink?", "cruz"],
     ["q", "You hear about the rink?", "price"],
+    ["q", "People on the bus talk about the robbery?", "vega"],
+    ["q", "What have you heard about the robbery?", "bell"],
     ["a", "Next morning, from a lady who got it wrong. She had two dead. Nobody's dead?"],
     ["q", "Nobody's dead.", "cruz"],
-    ["q", "No.", "price"]
+    ["q", "No.", "price"],
+    ["q", "Nobody's dead.", "vega"],
+    ["q", "No one is dead.", "bell"]
   ]}],
   "denny": [{"gives": [], "lines": [
     ["q", "Does a tall young man ever ride with you?", "cruz"],
     ["q", "Tall kid, works at the rink. He ride?", "price"],
+    ["q", "A real tall kid ever get on? Quiet?", "vega"],
+    ["q", "Who else from the rink rides with you?", "bell"],
     ["a", "Not mine. I've seen him walking, though. I open the door, and he waves me on. I don't think he's got the fare."]
   ]}],
   "skip": [{"gives": [], "lines": [
     ["q", "What about a young man in a purple jacket?", "cruz"],
     ["q", "Purple jacket. Ever see him?", "price"],
+    ["q", "How about a guy in a purple jacket? You'd remember.", "vega"],
+    ["q", "Have you ever carried a young man in a purple satin jacket?", "bell"],
     ["a", "He got on once with a record player under his arm. He asked could he plug it in. I said, son, it's a bus."]
   ]}],
   "nora": [{"gives": [], "lines": [
     ["q", "Do you ever see Mrs. Pell?", "cruz"],
     ["q", "Know the boss over there?", "price"],
+    ["q", "You know Nora? She runs the place.", "vega"],
+    ["q", "What do you see of Mrs. Pell?", "bell"],
     ["a", "She stands in the door till the girl gets on. She thinks I don't see her. I flash my lights, and she goes in. Not lately. Lately she just leaves the light on."]
   ]}],
   "r_bus": [{"gives": [], "lines": [
     ["q", "You wrote down that you waited.", "cruz"],
     ["q", "\"Waited for a runner.\" That you?", "price"],
+    ["q", "You wrote down \"waited for a runner.\" That's nice. Who's the runner?", "vega"],
+    ["q", "You made a note on your log. What does it say?", "bell"],
     ["a", "I've got to put something. It was forty seconds. You going to tell them forty seconds?"]
   ]}],
   "s_driver_runner": [{"gives": [], "verb": "pin", "lines": [
     ["q", "You're sure of the time?", "cruz"],
     ["q", "11:05. Sure?", "price"],
+    ["q", "You sure about 11:05?", "vega"],
+    ["q", "What is your clock set by?", "bell"],
     ["a", "I left at 11:05 and forty seconds. I've got a clock on the dash and a man with a clipboard."]
   ]}],
   "manny": [{"gives": [], "lines": [
     ["q", "Does a mechanic from Reyes Auto ride with you? Manny?", "cruz"],
     ["q", "Delgado. Mechanic. He ride?", "price"],
+    ["q", "Manny ever ride with you? Kid from the garage?", "vega"],
+    ["q", "Do you carry a young man from Reyes Auto?", "bell"],
     ["a", "Manny? Two, three nights a week. He falls asleep with his hands turned up, so he won't get grease on the seat. He wasn't on Wednesday. I'd have remembered, I'd have had two."]
   ]}]
  },
@@ -105,16 +139,22 @@
   "fair": [{"gives": [], "lines": [
     ["q", "How long have you been driving?", "cruz"],
     ["q", "So. How many years?", "price"],
+    ["q", "They ever give you one of the good routes?", "vega"],
+    ["q", "How did you come to have this line?", "bell"],
     ["a", "Fourteen on this line. I had Biscayne before that. Tourists. They hold the map upside down and tell me I'm lost, and I say yes, ma'am, we'll be lost together, and I let them off at the Fontainebleau."]
   ]}],
   "strong": [{"gives": [], "lines": [
     ["q", "It's kind of you, waiting for her.", "cruz"],
     ["q", "Good of you to wait.", "price"],
+    ["q", "My sister takes the late bus. I like that you wait.", "vega"],
+    ["q", "You held a bus for one girl.", "bell"],
     ["a", "I've got two girls. One's going to be a dentist, and she's out nights at the library till I don't know when. Who's waiting for them? Somebody, I hope."]
   ]}],
   "weak": [{"gives": [], "lines": [
     ["q", "It must be a long night.", "cruz"],
     ["q", "So. Long shift.", "price"],
+    ["q", "You on your break? I won't keep you.", "vega"],
+    ["q", "When does your shift end?", "bell"],
     ["a", "You called me on my supper to ask me that?"]
   ]}]
  }

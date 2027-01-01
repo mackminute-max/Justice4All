@@ -60,6 +60,46 @@ func _to_dutton(items := ["i_shards"], squad := ["cruz", "price"], custody := fa
 	return game
 
 
+func test_rush_slip_replays_and_only_the_last_choice_runs() -> void:
+	var game := _game()
+	var slip := {"type": "rush", "item": "i_tape", "test": "violet"}
+	_do(game, [ROLES] + _list(game) + [{"type": "mark", "item": "i_tape", "on": true}])
+	ok(game.dispatch(slip) != "", "a marker alone isn't enough")
+	_do(game, [{"type": "look", "item": "i_tape"}] + _look(["i_shoe"]))
+	for test: String in ["match_tread", "unknown"]:
+		ok(game.dispatch({"type": "rush", "item": "i_shoe", "test": test}) != "", "no comparisons or unknown tests")
+	_do(game, [{"type": "rush", "item": "i_shoe", "test": "cast"}, slip])
+	var again: Investigation = Investigation.restore(game.to_save())
+	equal(again.rush, {"item": "i_tape", "test": "violet"}, "the rush slip survives a save")
+	_do(again, [{"type": "release"}])
+	equal(again.reports.keys(), ["i_tape"], "only the last test ran")
+	equal(again.reports["i_tape"][0]["block"], 1, "back at the first desk")
+	ok(again.lifts.has("i_tape") and not again.matches.has("i_tape"), "no name until prints are on file")
+	ok(again.dispatch(slip) != "" and again.dispatch(_forms({"i_tape": "violet"})[0]) != "", "no second run")
+	equal(again.favors, game.favors, "no favor spent")
+
+
+func test_rush_collection_limit_and_removing_markers() -> void:
+	var game := _game()
+	var slip := {"type": "rush", "item": "i_tape", "test": "powder"}
+	_do(game, [ROLES] + _list(game) + _look(["i_tape"]))
+	var items := game.visible_items()
+	items.erase("i_tape")
+	for id: String in items.slice(0, 14):
+		_do(game, [{"type": "mark", "item": id, "on": true}])
+	_do(game, [slip, {"type": "mark", "item": items[14], "on": true}])
+	ok(game.dispatch(slip) != "", "a sixteenth item ties up the crew")
+	var heavy: Investigation = Investigation.restore(game.to_save())
+	_do(heavy, [{"type": "release"}])
+	ok(heavy.reports.is_empty() and heavy.marked.size() == 16, "all collected without a rush")
+	_do(game, [{"type": "mark", "item": items[14], "on": false}])
+	ok(game.rush_room() and not game.rush.is_empty(), "back down to fifteen restores the slip")
+	_do(game, [{"type": "mark", "item": "i_tape", "on": false}])
+	ok(game.rush.is_empty() and game.dispatch(slip) != "", "leaving the evidence cancels the slip")
+	_do(game, [{"type": "mark", "item": "i_tape", "on": true}, slip, {"type": "release"}])
+	ok(game.reports.has("i_tape") and not game.lifts.has("i_tape"), "powder on glue still gives an empty result")
+
+
 func test_investigation_roles() -> void:
 	var game := _game()
 	for wrong: Dictionary in [{"cruz": "canvass"}, {"cruz": "canvass", "price": "canvass"}, {"cruz": "search", "price": "search"}]:
@@ -157,7 +197,7 @@ func test_investigation_fingerprints() -> void:
 ## An earlier arrest leaves a card behind, and so does this one.
 func test_investigation_fingerprints_on_file() -> void:
 	var game := _past_scene(["i_bulb"])
-	_do(game, [{"type": "records", "card": "denny"}, {"type": "wait"}])
+	_do(game, [{"type": "records", "card": "denny"}, {"type": "wait"}, {"type": "wait"}])
 	equal(game.cards["denny"]["how"], "an earlier arrest", "Records sends his old set")
 	game = Player.new(_game(["cruz", "price"], 3), "careful").play()
 	if game.ending["arrested"] != "":
@@ -497,7 +537,7 @@ func test_investigation_many_strings_are_not_enough() -> void:
 	for item: String in ["i_tray", "i_mug", "i_ash", "i_gum", "i_ext"]:
 		_do(game, [{"type": "pin", "board": 0, "card": item, "to": "subject", "rel": "scene"}])
 	_do(game, [{"type": "arrest", "person": "dutton", "how": "go"}])
-	equal(game.ending.get("thrown_out", ""), "dutton", "five wrong strings convince nobody")
+	equal(game.arrest["strength"], "", "five wrong strings convince nobody")
 
 
 func test_investigation_a_warning_changes_the_search() -> void:
@@ -529,7 +569,7 @@ func test_investigation_the_wrong_person_can_be_charged() -> void:
 	var game := _game()
 	_do(game, [{"type": "roles", "roles": {"cruz": "canvass", "price": "search"}}, {"type": "approach", "detective": "cruz", "person": "nora"},
 		_say("cruz", "ask", "t_robber"), _say("cruz", "ask", "denny"), _say("cruz", "pin", "denny")] + _list(game) + _look(["i_sleep", "i_cash"]) + [{"type": "release"}, {"type": "records", "card": "denny"}] + _forms({"i_sleep": "fibers", "i_cash": "ninhydrin"}) + [
-		{"type": "wait"}, {"type": "board_subject", "board": 0, "subject": "denny"}])
+		{"type": "wait"}, {"type": "wait"}, {"type": "board_subject", "board": 0, "subject": "denny"}])  # Records, asked on a morning, answers the next
 	for pin: Array in [["s_nora_tall", "id"], ["s_nora_keys", "means"], ["i_sleep", "scene"], ["i_cash", "possession"], ["r_denny_evict", "motive"]]:
 		_do(game, [{"type": "pin", "board": 0, "card": pin[0], "to": "subject", "rel": pin[1]}])
 	_do(game, [{"type": "arrest", "person": "denny", "how": "go"}, {"type": "hand_over"}])
@@ -649,7 +689,7 @@ func test_investigation_consent() -> void:
 func test_investigation_the_press() -> void:
 	for answer: String in ["nothing", "confirm", "trade"]:
 		var game := _past_scene([])
-		_do(game, [{"type": "wait"}, {"type": "wait"}])
+		_do(game, [{"type": "wait"}, {"type": "wait"}, {"type": "wait"}])
 		ok(game.press_waiting(), "the Herald calls once")
 		_do(game, [{"type": "press", "answer": answer}])
 		ok(not game.press_waiting() and game.dispatch({"type": "press", "answer": answer}) != "", "and not again")
@@ -705,3 +745,50 @@ func test_investigation_desk_actions() -> void:
 	ok("r_dutton_debt" in game.case_file, "and the bank has answered")
 	_do(game, [{"type": "go", "plan": {"cruz": "nora"}}])
 	equal(game.talks.size(), 2, "a trip takes both of them")
+
+
+## Outside events move the lab, Records and patrol. They come from the seed alone, and a favor gets around them.
+func test_investigation_outside_events() -> void:
+	var seen := {}
+	for seed_ in 60:
+		var plans := ["", "b", "m"].map(func(version: String) -> Array: return Investigation.Events.plan({"seed": seed_, "version": version, "events": true}))
+		equal([plans[1], plans[2]], [plans[0], plans[0]], "the telling never changes them")
+		equal(plans[0].size(), 2, "two in a case")
+		ok(plans[0][0]["until"] < plans[0][1]["from"], "never on top of each other")
+		for event: Dictionary in plans[0]:
+			seen[event["id"]] = true
+	equal(seen.size(), 8, "all of them turn up")
+	ok(Investigation.new({"case": "starlite", "detectives": ["cruz", "price"], "seed": 1}).events.is_empty(), "an older save has none")
+	var all: Array = Investigation.Catalog.load_json(Investigation.Events.PATH)["events"]
+	for id: String in ["double", "clean_table", "teletype", "oranges"]:
+		var event: Dictionary = all.filter(func(one: Dictionary) -> bool: return one["id"] == id)[0]
+		for favor: bool in [false, true]:
+			var games := [_game(), _game()]
+			for game: Investigation in games:
+				if game == games[1]:
+					game.events = [event.merged({"from": 1, "until": 3})]
+				_do(game, [ROLES] + _list(game) + [{"type": "mark", "item": "i_paint", "on": true}, {"type": "release"}, {"type": "lab", "item": "i_paint", "tests": [{"test": "materials"}]}, {"type": "records", "card": "nora"}, {"type": "broadcast", "target": "nora"}])
+				if favor and event["desk"] != "patrol":
+					_do(game, [{"type": "favor", "desk": event["desk"], "card": "i_paint" if event["desk"] == "lab" else "nora"}])
+			ok(games[1].news.any(func(item: Dictionary) -> bool: return item.get("event", "") == id), "somebody calls about it")
+			var due := func(game: Investigation) -> int:
+				if event["desk"] == "lab":
+					return game.lab[0]["due"]
+				return game.requests.filter(func(entry: Dictionary) -> bool: return (entry["card"] == "nora") == (event["desk"] == "records"))[0]["due"]
+			equal(due.call(games[1]) - due.call(games[0]), 0 if favor and event["desk"] != "patrol" else int(event["delay"]), "%s, favor %s" % [id, favor])
+			for other: String in ["lab", "records", "patrol"]:
+				if other != event["desk"]:
+					ok(Investigation.Events.at(games[1], other).is_empty(), "nobody else notices")
+
+
+## Something already waiting moves when the trouble starts, and the tests on it stay in order.
+func test_investigation_events_move_what_is_waiting() -> void:
+	var event: Dictionary = Investigation.Catalog.load_json(Investigation.Events.PATH)["events"].filter(func(one: Dictionary) -> bool: return one["id"] == "hallway")[0]
+	var game := _game()
+	game.events = [event.merged({"from": 2, "until": 3})]
+	_do(game, [ROLES] + _list(game) + [{"type": "mark", "item": "i_ticket", "on": true}, {"type": "release"},
+		{"type": "lab", "item": "i_ticket", "tests": [{"test": "fibers"}, {"test": "ninhydrin"}, {"test": "handwriting"}]}])
+	var before: Array = game.lab.map(func(entry: Dictionary) -> int: return entry["due"])
+	_do(game, [{"type": "wait"}])
+	var after: Array = game.lab.map(func(entry: Dictionary) -> int: return entry["due"])
+	equal(after, [before[0], before[1] + 1, maxi(before[2], before[1] + 1)], "prints are late, and the handwriting waits for them")

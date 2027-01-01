@@ -7,8 +7,13 @@ const Player := preload("res://tools/prosecution_player.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 
 
+static var _files: Array = []
+
+
 func _trial(which: int) -> Trial:
-	return Trial.new(Trial.Investigation.restore(Catalog.load_json("res://data/prosecution/starlite_ready.json")[which]))
+	if _files.is_empty():
+		_files = Catalog.load_json("res://data/prosecution/starlite_ready.json")
+	return Trial.new(Trial.Investigation.restore(_files[which].duplicate(true)))
 
 
 ## A trial in the State Attorney's Office, with the charge filed.
@@ -33,7 +38,7 @@ func _state(trial: Trial) -> String:
 
 func test_pretrial_plays_to_the_end() -> void:
 	var endings := {}
-	for which in 11:
+	for which in 15:
 		for skill: String in ["good", "plain", "random"]:
 			for deals: String in ["never", "fair", "cheap"]:
 				var trial := _trial(which)
@@ -93,7 +98,7 @@ func test_pretrial_never_reads_the_truth() -> void:
 
 
 func test_pretrial_every_file_supports_a_charge() -> void:
-	for which in 11:
+	for which in 15:
 		var trial := _trial(which)
 		ok(trial.rules["charges"].keys().any(trial.pre.can_file), "file %d can be charged" % which)
 		for charge: String in trial.rules["charges"]:
@@ -152,15 +157,16 @@ func test_pretrial_half_days_run_out() -> void:
 func test_pretrial_errand_can_bring_something_new() -> void:
 	var trial := _office(2, "armed", true)
 	var fresh := ""
+	var again := _office(2, "armed", true)  # a refused errand changes nothing, so a new office is only needed after one that went ahead
 	for who: String in trial.pre.can_see():
 		for id: String in trial.case_file:
-			var again := _office(2, "armed", true)
 			var had := again.case_file.size()
 			if again.dispatch({"type": "errand", "by": again.inv.setup["detectives"][0], "see": who, "card": id}) == "":
 				ok(again.pre.news[-1]["text"].length() > 20, "%s about %s is written down" % [who, id])
 				if again.case_file.size() > had:
 					fresh = again.case_file[-1]
 					ok(not again.pre.is_paper(fresh) or again.pre.unsent.has(fresh), "the defense hasn't seen it")
+				again = _office(2, "armed", true)
 	ok(fresh != "", "somebody has something to add")
 	ok(trial.dispatch({"type": "errand", "by": trial.inv.setup["detectives"][0], "see": trial.defendant, "card": "i_tape"}) != "", "the defendant has a lawyer")
 
@@ -237,7 +243,7 @@ func test_pretrial_depositions() -> void:
 func test_pretrial_pleas() -> void:
 	var first := _office(1)
 	ok(first.dispatch({"type": "offer", "charge": "armed", "rec": "low"}) != "", "not before they've seen the file")
-	for which in 11:
+	for which in 15:
 		var most := 99
 		for charge: String in ["armed", "robbery", "theft"]:
 			for rec: String in ["none", "middle", "low"]:
@@ -283,7 +289,7 @@ func test_pretrial_dropping_the_case() -> void:
 
 
 func test_pretrial_goes_to_court_unprepared() -> void:
-	for which in 11:
+	for which in 15:
 		var trial := _office(which, "theft", true)
 		_do(trial, [{"type": "order", "witness": "nora", "to": 0}])
 		if not trial.pre.motions.is_empty():

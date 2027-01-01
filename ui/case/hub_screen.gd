@@ -32,7 +32,7 @@ func _ready() -> void:
 
 func _build() -> void:
 	_clear()
-	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 and inv.blocks_left() > 0 else "night"), "The squad room"))
+	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.daylight() else "night"), "The squad room"))
 	_wall_signs()
 	add_child(Look.title_card("The District", "Robbery Division", host.when(), Look.TEAL, _counts()))
 	_top_signs()
@@ -61,8 +61,8 @@ func _top_signs() -> void:
 		var arrested: bool = not inv.arrest.is_empty()
 		host.signs(self, "Send the file" if arrested else "Close the case", _end_shift, "scales" if arrested else "stop")
 		return
-	var first: bool = inv.block % 2 == 0
-	host.signs(self, "Signal 12" if first else "Signal 06", _end_shift, "clock", "Ends First Half" if first else "Ends Second Half")
+	var first: bool = inv.first_half()
+	host.signs(self, "Signal 12" if first else "Signal 06", _end_shift, "clock", "Ends the %s" % inv.part_of_day())
 
 
 ## The picture leaves the signs blank, so the letters stay sharp.
@@ -208,10 +208,10 @@ func _end_shift() -> void:
 	if inv.blocks_left() <= 0:
 		host.note("Close the case?", "Nobody is charged. The file goes in a drawer.", [{"text": "Close it", "call": func() -> void: host.send({"type": "close"})}])
 		return
-	var half := "First Half" if inv.block % 2 == 0 else "Second Half"
+	var half: String = inv.part_of_day()
 	var after := ""
 	if inv.blocks_left() == 1:
-		after = " After that, there's only the night left to make an arrest." if inv.arrest.is_empty() and inv.apb == "" else " After that, the file goes to the State Attorney." if not inv.arrest.is_empty() else ""
+		after = " After that, there's only the night left to make an arrest." if inv.arrest.is_empty() and inv.apb == "" else " After that comes the first appearance." if not inv.arrest.is_empty() else ""
 	host.note("End the %s?" % half, "Nobody goes out. The %s passes at the desk, and you see what comes in.%s" % [half, after],
 		[{"text": "End it", "call": func() -> void: host.send({"type": "wait"})}])
 
@@ -222,7 +222,7 @@ func _hand_over() -> void:
 		host.note("Send the file?", "Nobody is under arrest.")
 		return
 	var left: int = inv.blocks_left()
-	host.note("Send the file?", "The State Attorney's Office reviews it and files the charges. The detectives are finished.%s" % ("" if left <= 0 else " You'd be giving up %s." % ("your last half shift" if left == 1 else "%d half shifts" % left)),
+	host.note("Send the file?", "%sThe State Attorney's Office reviews it and files the charges. The detectives are finished.%s" % ["" if left <= 0 else "First a judge looks at what you have. If it's enough to hold them, the file goes across town. ", "" if left <= 0 else " You'd be giving up %s." % ("your last half shift" if left == 1 else "%d half shifts" % left)],
 		[{"text": "Send it", "call": func() -> void: host.send({"type": "hand_over"})}])
 
 
@@ -427,7 +427,7 @@ func _bring(page: VBoxContainer) -> void:
 
 
 func _who_to_bring(page: VBoxContainer, id: String, rank: int) -> void:
-	var half := "First Half" if inv.block % 2 == 0 else "Second Half"
+	var half: String = inv.part_of_day()
 	match rank:
 		0: _row(page, id, "In a cell downstairs.", [_button("Bring them up", func() -> void:
 			var both := {}
@@ -448,7 +448,7 @@ func _arrest(page: VBoxContainer) -> void:
 		var who: String = inv.arrest.get("person", inv.apb)
 		_row(page, who, "Under arrest since %s." % inv.arrest["when"] if not inv.arrest.is_empty() else "Every patrol car is looking for them.", [])
 		return
-	page.add_child(host.linked("An arrest takes probable cause. A judge looks for it at the first appearance, and without it the case is thrown out for good.", 15))
+	page.add_child(host.linked("An arrest takes probable cause. Two half shifts later, at the first appearance, a judge decides if there's enough to hold them. Without it they go home, and the case stays open.", 15))
 	var evening: bool = inv.blocks_left() <= 0
 	# Whoever the board is about comes first.
 	var subjects: Array = inv.boards.map(func(board: Dictionary) -> String: return board["subject"])
@@ -456,10 +456,10 @@ func _arrest(page: VBoxContainer) -> void:
 	for id: String in people.filter(func(one: String) -> bool: return one in subjects) + people.filter(func(one: String) -> bool: return one not in subjects):
 		if inv.data["people"][id].get("minor", false):
 			continue
-		var go := _button("Go and get them", func() -> void: host.note("Arrest %s?" % host.title_of(id), "Both detectives go. %s, and includes the booking. Then you have two half shifts before the file goes to the State Attorney." % ("It takes the night" if evening else "It takes the half shift"),
+		var go := _button("Go and get them", func() -> void: host.note("Arrest %s?" % host.title_of(id), "Both detectives go. %s, and includes the booking. Then you have two half shifts before the first appearance." % ("It takes the night" if evening else "It takes the half shift"),
 			[{"text": "Make the arrest", "call": func() -> void: host.send({"type": "arrest", "person": id, "how": "go"})}]))
 		go.accessibility_name = "Go and get %s" % host.title_of(id)
-		var apb := _button("Put out a BOLO", func() -> void: host.note("Put out a BOLO on %s?" % host.title_of(id), "Every patrol car gets the name. They'll be under arrest by the %s, and it takes none of your time." % ("First Half" if evening else "start of the next half shift"),
+		var apb := _button("Put out a BOLO", func() -> void: host.note("Put out a BOLO on %s?" % host.title_of(id), "Every patrol car gets the name. They'll be under arrest by the %s, and it takes none of your time." % ("morning" if evening else "start of the next half shift"),
 			[{"text": "Put it out", "call": func() -> void: _bulletin(id)}]))
 		apb.accessibility_name = "Put out a BOLO on %s" % host.title_of(id)
 		_row(page, id, "There's a board on them in the Case File." if id in subjects else "", [go, apb])
@@ -535,8 +535,16 @@ func _informant(page: VBoxContainer) -> void:
 		page.add_child(subjects)
 
 
+## What else in the county is slowing a desk down.
+func _held_up(page: VBoxContainer, desk: String) -> void:
+	var event: Dictionary = inv.Events.at(inv, desk)
+	if not event.is_empty():
+		page.add_child(Look.row([Look.symbol("clock", 22), Look.wrapped(event["sign"], 15)], 10))
+
+
 func _broadcast(page: VBoxContainer) -> void:
 	_nothing(page, "Patrol reports next half shift. A favor gets it now.")
+	_held_up(page, "patrol")
 	var targets: Array = _named_things(["person"], false) + inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == "topic")
 	for id: String in targets:
 		var sent: bool = inv.asked.has("broadcast:" + id)
@@ -545,6 +553,7 @@ func _broadcast(page: VBoxContainer) -> void:
 
 
 func _records(page: VBoxContainer) -> void:
+	_held_up(page, "records")
 	for entry: Dictionary in inv.requests.filter(func(waiting: Dictionary) -> bool: return waiting["card"] != ""):
 		page.add_child(_waiting(entry["card"], "records"))
 	var can_ask := func(kind: String) -> Array: return inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == kind)
@@ -641,3 +650,35 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		view["open"] = ""
 		_build()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	if inv.phase == "warrant":
+		return ["hold_place"]
+	match view["open"]:
+		"":
+			var out := ["desk", "half_shifts"]
+			if inv.events.any(func(event: Dictionary) -> bool: return event["from"] <= inv.block):
+				out.append("events")
+			if not inv.arrest.is_empty() or not inv.hearings.is_empty():
+				out.append("appearance")
+			if inv.blocks_left() <= 0 and inv.arrest.is_empty():
+				out.append("last_night")
+			return out
+		"news": return ["news"]
+		"go", "arrive": return ["trips"]
+		"search": return ["searching"]
+		"arrest": return ["arrest"]
+		"bring": return ["ask_in"]
+		"lineup": return ["lineup"]
+		"showup": return ["showup"]
+		"polygraph": return ["polygraph"]
+		"call": return ["calls"]
+		"informant": return ["informant"]
+		"reporter": return ["paper"]
+		"broadcast": return ["broadcast", "favors"]
+		"records": return ["records", "favors"]
+		"oldfiles": return ["oldfiles"]
+		"subpoena": return ["subpoena"]
+	return []

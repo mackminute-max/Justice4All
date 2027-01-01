@@ -24,6 +24,8 @@ const RoomView := preload("res://ui/case/room_view.gd")
 const RollCallScreen := preload("res://ui/case/roll_call_screen.gd")
 const Squad := preload("res://src/investigation/squad.gd")
 const SquadScreen := preload("res://ui/case/squad_screen.gd")
+const Summary := preload("res://src/investigation/summary.gd")
+const SummarySheet := preload("res://ui/case/summary_sheet.gd")
 const SceneScreen := preload("res://ui/case/scene_screen.gd")
 const TalkScreen := preload("res://ui/case/talk_screen.gd")
 
@@ -50,35 +52,42 @@ func has_save() -> bool:
 	return saves.exists()
 
 
-## A new game: the opening, roll call, and then the first case.
+## A new game: the opening, and then the first case, which comes in that night.
 func open_game() -> void:
 	data = Investigation.load_case(CASE)
 	inv = null
 	view = _fresh()
-	var campaign := opening()
-	play(Pages.opening(campaign), "Roll call", func() -> void: show_screen(RollCallScreen.new(self, campaign["roll_call"])))
+	play(Pages.opening(opening()), "That night", start.bind(true))
 
 
 static func opening() -> Dictionary:
 	return Catalog.load_json(OPENING)
 
 
-func start() -> void:
+## The first case. In a new game, roll call waits until the night's half shift is over.
+func start(campaign := false) -> void:
 	data = Investigation.load_case(CASE)
 	inv = null
 	view = _fresh()
+	view["roll_call"] = campaign
 	play(Pages.intro(data), "Read the report", func() -> void: show_screen(ReportScreen.new(self)))
 
 
 static func _fresh() -> Dictionary:
-	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}, "sorts": {}, "squad": {}}
+	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "summaries": {}, "read": {}, "finds": {}, "sorts": {}, "squad": {}}
+
+
+## Puts the two detectives' last names where something read out at the District has room for them.
+func with_names(words: String, two: Array) -> String:
+	var last := func(id: String) -> String: return str(_rules()["detectives"][id]["name"]).get_slice(" ", 1)
+	return words.format({"first": last.call(two[0]), "second": last.call(two[-1])})
 
 
 ## The case begins when two detectives have been picked.
 ## Nobody is told which telling of the case this is.
 func send_out(detectives: Array) -> void:
 	var version: String = VERSIONS.pick_random() if telling == "any" else telling
-	inv = Investigation.new({"case": CASE, "detectives": detectives, "seed": randi() % 100000, "version": version})
+	inv = Investigation.new({"case": CASE, "detectives": detectives, "seed": randi() % 100000, "version": version, "events": true})
 	data = inv.data
 	view["who"] = detectives[0]
 	for id: String in inv.case_file:
@@ -105,6 +114,9 @@ func resume() -> bool:
 	inv = found
 	data = inv.data
 	_queue = []
+	# Closed before roll call was over: it's read again.
+	if view.get("roll_call", false) and inv.block > 0 and inv.phase != "over":
+		_roll_call()
 	refresh()
 	return true
 
@@ -123,7 +135,7 @@ func snapshot() -> Dictionary:
 
 ## Sends a command and saves. A second click on the same button carries the same count and is refused.
 func send(command: Dictionary, stay := false) -> bool:
-	var before := {"phase": inv.phase, "block": inv.block, "commands": inv.commands.size(), "site": inv.site, "arrest": inv.arrest.is_empty()}
+	var before := {"phase": inv.phase, "block": inv.block, "commands": inv.commands.size(), "site": inv.site, "arrest": inv.arrest.is_empty(), "hearings": inv.hearings.size()}
 	command["at"] = inv.commands.size()
 	var error := inv.dispatch(command)
 	if error != "":
@@ -154,6 +166,8 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 			view["topic"] = ""
 			if inv.custody:
 				_queue.append({"pages": Pages.interrogation(inv, inv.talks.values()[0]), "last": "Sit down"})
+			else:
+				_squad("car", inv.block)
 		"sit_down":
 			view["who"] = inv.talks.keys()[0]
 			view["topic"] = ""
@@ -167,22 +181,27 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 		"submit":
 			if inv.phase == "briefing":
 				_queue.append({"pages": Pages.warrant(inv, command["place"]), "last": "Go in"})
-		"hand_over": _queue.append({"pages": Pages.handed_over(inv), "last": "Close the folder"})
 	# A bulletin can bring somebody in at the end of anything.
 	if before["arrest"] and not inv.arrest.is_empty():
 		_queue.append({"pages": Pages.arrest(inv), "last": "Proceed"})
 	if inv.block != before["block"]:
 		_squad("end", before["block"])
+	for hearing: Dictionary in inv.hearings.slice(before["hearings"]):
+		_queue.append({"pages": Pages.first_appearance(inv, hearing), "last": "Proceed"})
+	if command["type"] == "hand_over" and inv.phase == "over":
+		_queue.append({"pages": Pages.handed_over(inv), "last": "Close the folder"})
 	if inv.phase == "over":
 		if inv.arrest.is_empty():
 			_queue.append({"pages": Pages.unsolved(inv), "last": "Proceed"})
 	elif inv.block != before["block"]:
 		view["open"] = ""
-		_queue.append({"pages": Pages.shift(inv), "last": "Proceed"})
+		_queue.append({"time": inv.time_name(), "below": Pages.time_left(inv)})
+		if view.get("roll_call", false):
+			_roll_call()
 		_squad("start", inv.block)
 
 
-## What somebody said, drawn. Told again only if a part of it is new.
+## How an interview ended, and then a page of what was said in it that was new.
 func _end_of_talk(person: String) -> void:
 	var state: Dictionary = inv.people[person]
 	var here: Array = state["log"].filter(func(entry: Dictionary) -> bool: return entry["block"] == inv.block)
@@ -193,15 +212,36 @@ func _end_of_talk(person: String) -> void:
 		_queue.append({"pages": Pages.wants_lawyer(inv, person), "last": "Proceed"})
 	if inv.walked_out(person):
 		_queue.append({"pages": Pages.walks_out(inv, person), "last": "Proceed"})
-	var seen: Array = view["versions"].get(person, [])
-	var story := Pages.story(inv, person)
-	var fresh: Array = story.filter(func(entry: Array) -> bool: return entry[0] not in seen)
-	if not fresh.is_empty():
-		_queue.append({"pages": Pages.version(inv, fresh if not seen.is_empty() else story, not seen.is_empty()), "last": "Proceed"})
-		view["versions"][person] = seen + fresh.map(func(entry: Array) -> String: return entry[0])
+	if Summary.has(inv, person):
+		var before: Dictionary = view["summaries"].get(person, {"log": 0, "broken": 0})
+		var page := Summary.since(inv, person, before)
+		if not Summary.is_empty(page):
+			_queue.append({"summary": page, "person": person, "first": int(before["log"]) == 0})
+			view["summaries"][person] = Summary.mark(inv, person)
 
 
-## Lines up what somebody on the squad has to ask, if anybody does.
+## The morning after the case comes in: Park's two panels, and then the sheet.
+func _roll_call() -> void:
+	var sheet: Dictionary = opening()["roll_call"].duplicate(true)
+	sheet["notes"][0] = with_names(sheet["notes"][0], inv.setup["detectives"])
+	for id: String in sheet["remark"]:
+		if id in inv.setup["detectives"]:
+			sheet["remark"] = sheet["remark"][id]
+			break
+	for event: Dictionary in inv.events:
+		if event["from"] == inv.block:
+			sheet["notes"].insert(1, event["roll_call"])
+	_queue.append({"pages": [{"title": "Roll call", "note": "", "panels": sheet["panels"]}], "last": "Roll call"})
+	_queue.append({"roll_call": sheet})
+
+
+func _dismissed() -> void:
+	view["roll_call"] = false
+	save()
+	refresh()
+
+
+## Lines up what somebody on the squad has to ask, if anybody does, or what the two of them talk about on the way somewhere.
 func _squad(at: String, block: int) -> void:
 	var scene := Squad.pick(inv, at, block, view["squad"])
 	if not scene.is_empty():
@@ -217,6 +257,17 @@ func squad(id: String) -> Dictionary:
 func refresh() -> void:
 	if not _queue.is_empty():
 		var next: Dictionary = _queue.pop_front()
+		if next.has("roll_call"):
+			show_screen(RollCallScreen.new(self, next["roll_call"], _dismissed))
+			return
+		if next.has("summary"):
+			var page := SummarySheet.new(self, next["person"], next["summary"], next["first"])
+			page.finished.connect(refresh)
+			show_screen(page)
+			return
+		if next.has("time"):
+			pass_time(next["time"], next["below"], refresh)
+			return
 		if next.has("squad"):
 			show_screen(SquadScreen.new(self, next["squad"], refresh))
 			return
@@ -523,8 +574,11 @@ func _actions(id: String) -> Array:
 			for by: String in inv.setup["detectives"]:
 				view["plan"][by] = id
 			show_screen(HubScreen.new(self))})
-	if kind == "person" and not Pages.story(inv, id).is_empty():
-		out.append({"text": "See their version", "call": func() -> void: replay(Pages.version(inv, Pages.story(inv, id), false), "Back to the file", file_at.bind(id))})
+	if kind == "person" and Summary.has(inv, id) and not Summary.is_empty(Summary.whole(inv, id)):
+		out.append({"text": "Interview summary", "call": func() -> void:
+			var page := SummarySheet.new(self, id, Summary.whole(inv, id), true, "Back to the file")
+			page.finished.connect(file_at.bind(id))
+			open_sheet(page)})
 	if inv.phase not in ["desk", "warrant"]:
 		return out
 	if inv.phase == "desk" and kind in ["person", "statement"] and inv.blocks_left() > 0:

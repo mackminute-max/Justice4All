@@ -6,7 +6,7 @@ This page has no spoilers. `data/investigation/starlite.json` and `starlite_trut
 
 ## Play it
 
-A click on the title screen opens the main menu, and "New Game" starts. The opening pages and roll call come first, from `data/campaign/opening.json`. "Test tools" in the menu starts Starlite without them. It saves after every choice, and "Continue" brings it back to the same screen.
+A click on the title screen opens the main menu, and "New Game" starts. The opening pages come first, from `data/campaign/opening.json`, then the call that night. Roll call is the next morning, once the scene's half shift is over. "Test tools" in the menu starts Starlite without the opening or roll call. It saves after every choice, and "Continue" brings it back to the same screen.
 
 ## Screens
 
@@ -14,7 +14,7 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 |---|---|
 | `ui/case/host.gd` | Holds the case, sends commands, saves, and plays the comic pages one after another |
 | `ui/case/pages.gd` | Which comic page follows which moment |
-| `ui/case/roll_call_screen.gd` | The roll call sheet, after the opening |
+| `ui/case/roll_call_screen.gd` | The roll call sheet, the morning after the case comes in |
 | `ui/case/report_screen.gd` | The first report, and the two detectives who take it. `data/campaign/opening.json` names them |
 | `ui/case/scene_screen.gd` | The scene: who searches and who talks, the rooms, examining, marking, and releasing it |
 | `ui/case/floor_plan.gd` | The floor plan, drawn from `scene.plan` like a courtroom exhibit |
@@ -29,7 +29,8 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 | `ui/look` | Shared with the courtroom |
 
 - The exact words are shown before they are said. With a finger, the first tap shows them and the second says them.
-- Comic panels are data in the case file: `intro`, `arrives`, `later` and `versions`. A panel only shows what somebody has said or found, and one that comes from a person says whose version it is. `tests/test_case.gd` checks this.
+- Comic panels are data in the case file: `intro`, `arrives` and `later`. `tests/test_case.gd` checks them.
+- After an interview comes one typed page of what was said in it, for the eight people in `starlite_summaries.json`. That file has one plain sentence for every statement, the order by paragraph, and the sentences that differ in the other tellings (`versions`). `src/investigation/summary.gd` puts a page together: after a later interview only what's new, what changed (before and now) and what was taken back; in the Case File the whole story in the newest words. It never says what's true. A new statement by one of them needs a sentence there, and a test checks.
 - Panels are black and white: a panel uses `name_ink.png` if there is one, and `name.png` if not. The newspaper is set in type by `ui/look/front_page.gd`, so its headline is data.
 - Comic pages show a panel each second. A click or the button shows the rest of the page, and the next one turns it.
 - Balloons and captions follow Mack's lettering standard: VTC Letterer Pro at 21 pixels, sized to the words, with a short pointer toward the speaker. `balloon` and `tip` place one in a panel.
@@ -37,9 +38,9 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 ## Rules
 
-**Time.** The case has eight half shifts. A shift is a day, and the screen calls its halves First Half and Second Half. The first scene, each trip to talk, each wait, each in-person lineup, each polygraph and an arrest made in person costs one. Reading and pinning are free. A trip always takes both detectives. When more than one person is at the place, each detective picks who to talk to there.
+**Time.** The case has eight half shifts. A shift is a day, and the screen calls its halves Morning and Afternoon. The case comes in at night, so the first is "Wednesday, Night" and the last is "Sunday, Morning". Because of that, code asks `first_half()` or `daylight()` rather than counting odd and even. Between half shifts there's a full-screen picture of Miami with the new day and time on it (`ui/look/transition.gd`, pictures in `data/transitions.json`). None comes back until all have been seen, and a picture whose `light` is `night` is used for nights as soon as there is one. The first scene, each trip to talk, each wait, each in-person lineup, each polygraph and an arrest made in person costs one. Reading and pinning are free. A trip always takes both detectives. When more than one person is at the place, each detective picks who to talk to there.
 
-**The desk.** Six menu buttons sit at the bottom right: What has come in, Go out, Interview room, Telephone, Records and lab, and Legal. The Case File and the end button are at the top right. The end button reads Signal 12 in the First Half and Signal 06 in the Second, and the counters for half shifts, calls and favors are in the District's title card. Every action can always be pressed. A request for something that doesn't exist gets a plain no.
+**The desk.** Six menu buttons sit at the bottom right: What has come in, Go out, Interview room, Telephone, Records and lab, and Legal. The Case File and the end button are at the top right. The end button reads Signal 12 in the morning and Signal 06 in the afternoon, and the counters for half shifts, calls and favors are in the District's title card. Every action can always be pressed. A request for something that doesn't exist gets a plain no.
 
 | Action | Cost and limit | Comes back |
 |---|---|---|
@@ -69,7 +70,9 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 **The notebook.** The Case File stays at the District. Anywhere else, the partners have one notebook without pictures.
 
-**The lab.** Nothing is tested until the player fills in a form and ticks tests. The tests on one thing are done in the order they were ticked, and some spoil the thing for the next one. Each section has its own pile. A pointless test gets an honest, empty answer. A favor brings one thing back in the next half shift, and Records shares the favors.
+**The first collection.** Choose Release the scene to review the markers and photographs. You can still examine a marked item if there's time, put a marker on something photographed or remove a marker. If there are at most 15 markers (`scene.rush_limit`), the crew can run one test on a marked, examined item. Pick a test on the rush slip. The result appears in What has come in on your first return, without using a favor. Going over the limit puts the slip on hold until you're back under it. Removing that item's marker cancels the slip. Later searches have no rush slip.
+
+**The lab.** The tests on one thing are done in the order they were requested, starting with any rush test, and some spoil the thing for the next one. Each section has its own pile. A pointless test gets an honest, empty answer. A favor brings one thing back in the next half shift, and Records shares the favors.
 
 **Fingerprints.** The lab says whose a print is only once that person's fingerprints are on file: they agreed, Records had an old set, or they were arrested. An arrest puts them on file at the start of the next half shift.
 
@@ -96,7 +99,13 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 
 **The affidavit.** It asks for a search, and nothing else. It is blank until a board is committed, and lines can be left out. It needs enough support, and something that ties the person to the place. Claiming more than a thing shows, or a result the lab hasn't given, counts against it.
 
-**The arrest.** There is no paperwork before it, and the desk only warns that it takes probable cause. `probable_cause()` in `affidavit.gd` weighs the whole Case File, not one board. Without it a judge throws the case out at the first appearance, and the case is lost. With it, there are two more half shifts of police work, even if the arrest came at the very end. Then the file goes to the State Attorney. It can be sent early. An arrest can be of the wrong person.
+**The arrest.** There is no paperwork before it, and the desk only says that it takes probable cause. `probable_cause()` in `affidavit.gd` weighs the whole Case File, not one board. After the booking there are two more half shifts of police work, even if the arrest came at the very end. Then comes the first appearance, where a judge weighs everything found by then. With probable cause the person is held, and the file goes to the State Attorney. Without it they're released with a lawyer, the case stays open, and they can be arrested again. A judge never ends a case there. Once the week is over, a second release past it leaves only closing the case. The file can be sent early: if there isn't enough in it yet, the two half shifts pass anyway and the judge decides then.
+
+An arrest made without probable cause is never pointed out at the time. The engine keeps what there was (`arrest.strength`), and if that person is charged, the defense files a motion against what came from it: what they said in custody, an in-person lineup, and a match with prints taken at that booking. With an answer from the State, prints and lineups stay in and the statements can only be used to test the speaker. Without one, all of it is kept out (`from_bad_arrests()` and `rule_on_arrest()` in `trial.gd`). An arrest can be of the wrong person.
+
+**Outside events.** Two things happen in the county during each case, chosen from `data/investigation/events.json` by the seed and never by who did it. Most add a half shift to what a lab section, Records or patrol is doing, including what's already waiting, and one speeds a section up. Varney calls when one starts, roll call mentions the one that starts that morning, and a note stays on that desk's page. A favor gets around it. Subpoenas, old case files and a BOLO aren't affected.
+
+**Tutorials.** `data/tutorials.json` holds the short notes that pop up over a screen the first time it's met, and that the pause menu keeps under Help with an index, a search and bookmarks. A screen names its own in `lessons()`, and `ui/look/table.gd` shows whichever is new. What has been seen belongs to the player, in `user://options.cfg`, and not to a save. They explain how something works and what it costs, never what matters in the case. Tests check the numbers in them against the rules. When a rule changes, change its tutorial.
 
 **No random rolls.** The same choices always give the same case.
 
@@ -121,8 +130,11 @@ Everybody has an entry in [voices.md](voices.md): read it first. The numbers her
 
 ### The squad
 
-- `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Bell, Vega and Sgt. Varney ask; Cruz and Price answer them, never each other. The case doesn't change. They're only written for Cruz and Price. `"when": {"promised": [person, word]}` holds once somebody was promised something with that word in it; in an interview it is `"promised": word`.
-- A topic, a person or a personal card can have `ask_price` and `pin_price` beside `ask` and `pin`. They are what Price says when nothing is written for the person being asked.
+- `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Sgt. Varney and the two detectives who aren't on the case ask; the two who are answer them, never each other. The case doesn't change. From the second day Park passes on the pressure from above in three steps (`push_first`, `push_who`, `push_win`): the Major wants the first robbery closed, then it's Hale who wants it, then why. Each pairing has its own, and each step waits for the one before. `"when": {"promised": [person, word]}` holds once somebody was promised something with that word in it; in an interview it is `"promised": word`.
+- Every pairing has its own scenes: `"pair": ["vega", "bell"]`, or Cruz and Price without one. `"at": "car"` is the two of them alone on the way somewhere, up to three times in a case. They never talk about the case there.
+- Park's report (`report_screen.gd`) is where the player picks any two of the four. They stay partners for the whole case.
+- A topic, a person or a personal card can have `ask_` and `pin_` with a detective's id beside `ask` and `pin`, which are Cruz's. They are what that detective says when nothing is written for the person being asked. `bluff_` and `threat_` work the same way.
+- In an interview, the third part of a line is the detective it belongs to, and a fourth is the partner who has to be in the room: `["p", words, "vega", "price"]`.
 - `opinions_lost` and `opinions_lawyer`, beside `opinions`, are what the detectives say when the interview ended because patience ran out or a lawyer was asked for.
 - Sgt. Varney answers the radio, sends patrol out, puts out a BOLO and books people in: `varney` in `rules.json` and `broadcasts` in the case file.
 
@@ -134,6 +146,8 @@ Everybody has an entry in [voices.md](voices.md): read it first. The numbers her
 | The lab and fingerprints | `src/investigation/forensics.gd` |
 | Interviews written as conversations | `src/investigation/exchanges.gd`, `data/investigation/interviews/` |
 | Board to affidavit, what a judge says, and probable cause | `src/investigation/affidavit.gd` |
+| What else the county has going on | `src/investigation/events.gd` |
+| Tutorials and the help pages | `ui/look/tutorials.gd`, `ui/look/help_page.gd` |
 | Numbers, detectives, relationships, wording shared by all cases | `data/investigation/rules.json` |
 | The case | `data/investigation/starlite.json` |
 | The other tellings, only what differs | `data/investigation/starlite_b.json`, `starlite_m.json` |
@@ -178,12 +192,13 @@ To add a case, write its two files. `ui/case/host.gd` names the one that is play
 godot --headless --path . --script res://tests/opening_input.gd
 godot --headless --path . --script res://tests/run_all.gd -- investigation case
 godot --headless --path . --script res://tests/case_input.gd
+godot --headless --path . --script res://tests/tutorial_input.gd
 godot --headless --path . --script res://tests/case_walk.gd -- 40 1
 godot --headless --path . --script res://tests/desk_walk.gd
 godot --headless --path . --script res://tools/investigation_report.gd -- 16
 ```
 
-The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The fifth goes through every tile on the desk, asking somebody in, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` or `m` for another telling. How often the right person is arrested, over eight games for each pair of detectives:
+The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview, and the fourth with the tutorials and the help pages. The fifth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The sixth goes through every tile on the desk, asking somebody in, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` or `m` for another telling. How often the right person is arrested, over eight games for each pair of detectives:
 
 | Way of playing | Dutton | Skip | Manny |
 |---|---|---|---|

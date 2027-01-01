@@ -133,3 +133,8 @@ func _accept() -> void:
 		host.note("Not yet", "The defense isn't content. %s" % " ".join(host.trial.log.filter(func(entry: Dictionary) -> bool: return entry["said"] == "").map(func(entry: Dictionary) -> String: return entry["text"])))
 	else:
 		host.refresh()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["jury"]

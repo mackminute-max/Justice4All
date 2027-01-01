@@ -3,9 +3,11 @@ extends "res://ui/case/case_screen.gd"
 
 const FloorPlan := preload("res://ui/case/floor_plan.gd")
 const RoomView := preload("res://ui/case/room_view.gd")
+const Forensics := preload("res://src/investigation/forensics.gd")
 
 var _item := ""
 var _leaving := false
+var _review := ""
 var _roles := {}
 
 
@@ -34,7 +36,7 @@ func _build() -> void:
 
 ## The half shift, by its name.
 func _half() -> String:
-	return "First Half" if inv.block % 2 == 0 else "Second Half"
+	return inv.part_of_day()
 
 
 ## The scene is released. Somewhere that was searched is only left.
@@ -115,6 +117,7 @@ func _enter(area: String) -> void:
 
 
 func _leave() -> void:
+	_review = inv.rush.get("item", inv.marked.keys()[0] if not inv.marked.is_empty() else "")
 	_leaving = true
 	_build()
 
@@ -124,6 +127,9 @@ func _time_left() -> void:
 	var left: int = inv.looks_left()
 	var words := "There's time to examine %d more thing%s." % [left, "" if left == 1 else "s"] if left > 0 else "There's no time to examine anything else. You can still put markers down."
 	var page := Look.column([Look.wrapped(words, 14)], 8)
+	if not inv.released:
+		page.add_child(Look.line())
+		page.add_child(Look.wrapped("%d marked. Keep it to %d or fewer for one rush test before you leave." % [inv.marked.size(), inv.rules["scene"]["rush_limit"]], 14))
 	for id: String in _pointed():
 		var area: String = inv.data["items"][id]["area"]
 		var where: String = str(inv.scene()["areas"][area]["name"]).to_lower()
@@ -199,7 +205,7 @@ func _close_up() -> void:
 		off.get_child(1).autowrap_mode = TextServer.AUTOWRAP_OFF
 		body.add_child(off)
 	if seen:
-		body.add_child(RoomView.photo(inv, _item, host.title_of(_item), Vector2(372, 190)))
+		body.add_child(RoomView.photo(inv, _item, host.title_of(_item), Vector2(372, 214)))
 		body.add_child(Look.wrapped(inv.card(_item)["text"], 17))
 	var ways := HFlowContainer.new()
 	ways.add_theme_constant_override("h_separation", 12)
@@ -260,20 +266,33 @@ func _release() -> void:
 	add_child(Look.title_card("Before you go", "Robbery Division", host.when()))
 	var first: bool = inv.site == inv.data["scene"]["place"]
 	host.signs(self, "Release it" if first else "Leave", func() -> void:
-		host.note("Release the scene?" if first else "Finish the search?", "Forensics takes what has a marker to the District. Everything else %s, and nobody can come back for it." % ("is cleaned up" if first else "stays here"), [{"text": _done(), "call": func() -> void: host.send({"type": "release"})}]), "done")
+		var words := "Forensics takes what has a marker to the District. Everything else %s, and nobody can come back for it." % ("is cleaned up" if first else "stays here")
+		if first:
+			words += "\n\n" + (_rush_name() if inv.rush_room() and not inv.rush.is_empty() else "No rush test. You can order tests at the District.")
+		host.note("Release the scene?" if first else "Finish the search?", words, [{"text": _done(), "call": func() -> void: host.send({"type": "release"})}]), "done")
 	var page := Look.column([], 9)
+	if first:
+		page.add_child(Look.wrapped("Pick an item to review it. A check means examined. Only numbered items go to the District.", 14))
 	for area: String in inv.scene()["areas"]:
 		page.add_child(Look.title(inv.scene()["areas"][area]["name"], 22))
-		var flags := HFlowContainer.new()
-		flags.add_theme_constant_override("h_separation", 16)
-		flags.add_theme_constant_override("v_separation", 6)
-		for id: String in inv.marked:
-			if inv.data["items"][id]["area"] == area:
-				flags.add_child(Look.row([Look.tag(inv, id, 24), Look.label(host.title_of(id), 14)], 7))
-		if flags.get_child_count() == 0:
+		var listed := false
+		for id: String in inv.visible_items(area):
+			if not inv.marked.has(id) and (not first or id not in inv.looked):
+				continue
+			listed = true
+			var tag := Look.row([Look.tag(inv, id, 24) if inv.marked.has(id) else Look.label("Photo only", 13), Look.wrapped(host.title_of(id), 14)], 7)
+			if first:
+				if id in inv.looked:
+					tag.add_child(Look.symbol("check", 16))
+				var pick := Look.card(tag, _review_item.bind(id), Look.TEAL if id == _review else Look.PAPER, 8)
+				pick.accessibility_name = host.title_of(id)
+				page.add_child(pick)
+				if id == _review:
+					_focus = pick
+			else:
+				page.add_child(tag)
+		if not listed:
 			page.add_child(Look.wrapped("Nobody has been in here." if area not in inv.inventoried else "Nothing has a marker.", 14))
-		else:
-			page.add_child(flags)
 		page.add_child(Look.line())
 	for person: String in inv.present():
 		if not inv.people.has(person):
@@ -283,8 +302,77 @@ func _release() -> void:
 	var stay := Look.button("Keep working", func() -> void:
 		_leaving = false
 		_build(), Look.PAPER, 22)
-	add_child(Look.place(Look.box(Look.column([Look.scroll(page), Look.row([stay])], 12), Look.PAPER, 18, 8), 284, 92, 712, 610))
-	_focus = stay
+	add_child(Look.place(Look.box(Look.column([Look.scroll(page), Look.row([stay])], 12), Look.PAPER, 18, 8), 16 if first else 284, 146, 600 if first else 712, 556))
+	if _focus == null:
+		_focus = stay
+	if first:
+		_rush_form()
+
+
+func _review_item(id: String) -> void:
+	_review = id
+	_build()
+
+
+func _rush_name() -> String:
+	return "Rush: %s / %s" % [host.title_of(inv.rush["item"]), Forensics.info(inv, inv.rush["test"])["name"]]
+
+
+func _rush_form() -> void:
+	var limit: int = inv.rules["scene"]["rush_limit"]
+	var page := Look.column([Look.title("Forensics  /  Rush slip", 26), Look.wrapped(
+		"%d marked. With %d or fewer, pick one examined item. The result will be at the District when you get back." % [inv.marked.size(), limit] if inv.rush_room() else
+		"%d marked. The crew needs the whole shift to pack them. Leave %d behind for a rush test." % [inv.marked.size(), inv.marked.size() - limit], 15)], 10)
+	if not inv.rush.is_empty():
+		page.add_child(Look.box(Look.row([Look.wrapped(("" if inv.rush_room() else "On hold. ") + _rush_name(), 15), Look.button("Cancel test", _set_test.bind(""), Look.PAPER, 16)]), Look.TEAL if inv.rush_room() else Look.GOLD, 10))
+	page.add_child(Look.line())
+	var form := Look.column([], 9)
+	if _review == "":
+		form.add_child(Look.wrapped("Pick an item on the left or keep working at the scene.", 16))
+	else:
+		var id := _review
+		var marked: bool = inv.marked.has(id)
+		var head := Look.row([Look.tag(inv, id, 28)] if marked else [])
+		head.add_child(Look.wrapped(str(host.title_of(id)).to_upper(), 23, Look.TITLE))
+		head.add_child(Look.button("Remove marker" if marked else "Mark it", func() -> void:
+			host.send({"type": "mark", "item": id, "on": not marked}, true)
+			_review_item(id if id in inv.looked or not marked else ""), Look.PAPER, 16))
+		form.add_child(head)
+		if id not in inv.looked:
+			if inv.looks_left() > 0:
+				_focus = Look.button("Examine it", func() -> void:
+					host.send({"type": "look", "item": id}, true)
+					_build(), Look.CORAL, 20)
+				form.add_child(_focus)
+				form.add_child(Look.wrapped("This uses one of your %d remaining examinations." % inv.looks_left(), 14))
+			else:
+				form.add_child(Look.wrapped("No time to examine it. Pick a checked item for the lab.", 15))
+		else:
+			form.add_child(Look.row([RoomView.photo(inv, id, host.title_of(id), Vector2(150, 104)), Look.wrapped(inv.card(id)["text"], 14)]))
+			if marked and inv.rush_room():
+				_tests(form)
+	page.add_child(Look.scroll(form))
+	add_child(Look.place(Look.box(page, Look.PAPER, 16, 8), 630, 146, 632, 556))
+
+
+func _tests(form: VBoxContainer) -> void:
+	for section: Dictionary in Forensics.sections(inv):
+		form.add_child(Look.title(section["name"], 19))
+		for test: String in section["tests"]:
+			var info: Dictionary = section["tests"][test]
+			if info.get("with", false):
+				continue
+			var chosen: bool = inv.rush.get("item") == _review and inv.rush.get("test") == test
+			var detail: String = info["text"]
+			if info.has("spoils"):
+				detail += " This spoils later writing tests."
+			var pick := Look.button(info["name"], _set_test.bind(test), Look.TEAL if chosen else Look.PAPER, 17)
+			form.add_child(Look.row([pick, Look.wrapped(detail, 14)]))
+
+
+func _set_test(test: String) -> void:
+	host.send({"type": "rush", "item": "" if test == "" else _review, "test": test}, true)
+	_build()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -295,3 +383,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			_item = ""
 		_build()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	if inv.roles.is_empty():
+		return ["roles"]
+	if _leaving:
+		return ["release"] + (["rush"] if inv.site == inv.data["scene"]["place"] and inv.rush_room() else [])
+	if inv.roles[view["who"]] != "search":
+		return ["canvass"]
+	return ["search"] if view["area"] == "" else ["markers"] + (["ability"] if inv.looked.size() > 2 and inv.ability_problem(view["who"]) == "" else [])

@@ -1,0 +1,1197 @@
+{
+ "groups": [
+  "Getting around",
+  "The scene",
+  "Talking to people",
+  "The District",
+  "Warrants and arrests",
+  "The State Attorney's Office",
+  "The courtroom"
+ ],
+ "tutorials": [
+  {
+   "id": "basics",
+   "group": "Getting around",
+   "icon": "file",
+   "title": "Finding your way",
+   "lines": [
+    "Click something to use it. Point at it first to see what it is.",
+    "Underlined words explain themselves when you click them.",
+    "Esc opens the pause menu. Every one of these notes is kept there, under Help."
+   ],
+   "more": [
+    "The game saves after everything you do. The pause menu also has three save slots of its own.",
+    "Space opens the Case File or the notebook from anywhere, and closes it again.",
+    "F11 turns the full screen on and off.",
+    "The keyboard works everywhere: Tab or the arrows to move, Enter to choose. With a finger, the first tap on an action shows the words and the second one says them.",
+    "On a comic page, one click fills in the page and the next one turns it."
+   ],
+   "index": [
+    "Controls",
+    "Pause menu",
+    "Saving",
+    "Keyboard",
+    "Touch",
+    "Comic pages",
+    "Full screen",
+    "F11",
+    "Skip and Proceed"
+   ]
+  },
+  {
+   "id": "case_file",
+   "group": "Getting around",
+   "icon": "file",
+   "title": "The Case File",
+   "lines": [
+    "Everything you find or hear goes in here. The tabs sort it by kind.",
+    "Flag a page to remember what you think of it. The flags are only your notes, and nothing in the game reads them as right or wrong.",
+    "The list can be sorted and filtered by flag."
+   ],
+   "more": [
+    "The Case File stays at the District. Anywhere else you have the notebook.",
+    "Statements can be believed, doubted or contradicted. Evidence and subjects can be relevant or not. People can be involved, not involved or a witness.",
+    "A statement you mark as doubted is worded as a claim in an affidavit, and starts out left off it.",
+    "A statement somebody takes back stays on file."
+   ],
+   "index": [
+    "Case File",
+    "Flags",
+    "Sorting and filters",
+    "Statements, believed or doubted"
+   ]
+  },
+  {
+   "id": "notebook",
+   "group": "Getting around",
+   "icon": "paper",
+   "title": "The notebook",
+   "lines": [
+    "The Case File stays at the District, so this is what the partners carry.",
+    "It has the same pages without the pictures. Both of them write in it."
+   ],
+   "index": [
+    "Notebook"
+   ]
+  },
+  {
+   "id": "detectives",
+   "group": "Getting around",
+   "icon": "person",
+   "title": "Choosing two detectives",
+   "lines": [
+    "Each one has an ability, a personality, and a way of reading people.",
+    "Who gets along with whom depends on both personalities. The same small talk or threat lands differently from each of them.",
+    "Click two, and then send them out. They work this case together from start to finish."
+   ],
+   "more": [
+    "Click somebody again to take them off the case. With two already picked, a third takes the place of the first.",
+    "Each pair gets along in its own way, at the District and in the car.",
+    "Some informants only talk to their own detective. Without that detective on the case, asking them takes a favor."
+   ],
+   "index": [
+    "Detectives",
+    "Personality",
+    "Partners"
+   ]
+  },
+  {
+   "id": "half_shifts",
+   "group": "Getting around",
+   "icon": "clock",
+   "title": "Half shifts",
+   "lines": [
+    "A shift is a day, in two halves. The case has eight half shifts, and the count is in the corner.",
+    "Some things take a half shift and some are free. A clock beside something means it takes one.",
+    "Signal 12 ends the morning, and Signal 06 ends the afternoon. Whatever was due comes in with the next one."
+   ],
+   "cost": "A trip, a search, an interview at the District, an in-person lineup, a polygraph and an arrest in person each take a half shift.",
+   "more": [
+    "Free: reading, flags, the board, the lab form, Records, subpoenas, broadcasts, photo lineups, a BOLO and applying for a warrant.",
+    "Two calls fit in each half shift.",
+    "When the eighth half shift is over, there's only the night left to make an arrest."
+   ],
+   "index": [
+    "Half shift",
+    "Shift",
+    "Signal 12",
+    "Signal 06",
+    "Time",
+    "Deadline"
+   ]
+  },
+  {
+   "id": "roles",
+   "group": "The scene",
+   "icon": "search",
+   "title": "Who does what",
+   "lines": [
+    "One partner searches, and the other talks to the people here.",
+    "The square portraits at the top switch between them. They work at the same time, so nothing is lost by going back and forth.",
+    "If nobody is here, both of them search."
+   ],
+   "cost": "Working a scene takes the half shift, however much you do in it.",
+   "more": [
+    "Two people searching have time to examine 25 things. One has time for 20."
+   ],
+   "index": [
+    "Canvassing",
+    "Searching",
+    "Partners, switching"
+   ]
+  },
+  {
+   "id": "search",
+   "group": "The scene",
+   "icon": "search",
+   "title": "Working the scene",
+   "lines": [
+    "Pick a room on the floor plan and take its inventory. Everything in the room is listed from the start, under a plain name.",
+    "Nothing new appears in a room later."
+   ],
+   "more": [
+    "A room nobody has listed can't be searched, and nobody can be asked about what's in it."
+   ],
+   "index": [
+    "Crime scene",
+    "Floor plan",
+    "Inventory",
+    "Rooms"
+   ]
+  },
+  {
+   "id": "markers",
+   "group": "The scene",
+   "icon": "flag",
+   "title": "Examining and marking",
+   "lines": [
+    "Examine something to see it up close. It goes in the Case File with a photograph.",
+    "Mark it, and Forensics collects it when you leave. Without a marker it stays behind, and you can't come back for it.",
+    "You can mark something without examining it."
+   ],
+   "cost": "There's time to examine 20 things, or 25 if both of you search. Markers are free.",
+   "more": [
+    "A photograph stays in the Case File even if the thing itself is left behind.",
+    "The lab can only test what was collected.",
+    "On a search with a warrant, something that isn't named in it says so. You can still take it, and the defense can argue about it later."
+   ],
+   "index": [
+    "Examining",
+    "Evidence markers",
+    "Collecting evidence",
+    "Photographs"
+   ]
+  },
+  {
+   "id": "canvass",
+   "group": "The scene",
+   "icon": "talk",
+   "title": "Talking to people at the scene",
+   "lines": [
+    "These are the people who are here now. Pick one to start an interview.",
+    "Anybody you don't get to can be found later."
+   ],
+   "cost": "There's time for four interviews at a place in one half shift.",
+   "index": [
+    "Canvassing witnesses",
+    "Interviews, how many"
+   ]
+  },
+  {
+   "id": "release",
+   "group": "The scene",
+   "icon": "flask",
+   "title": "Before you go",
+   "lines": [
+    "Go over what has a marker. You can still examine something, or change a marker.",
+    "Once the scene is released, everything without a marker is gone for good."
+   ],
+   "more": [
+    "A later search works the same way, without the rush test."
+   ],
+   "index": [
+    "Releasing the scene",
+    "Leaving a scene"
+   ]
+  },
+  {
+   "id": "rush",
+   "group": "The scene",
+   "icon": "flask",
+   "title": "The rush test",
+   "lines": [
+    "If Forensics doesn't have much to pack, they can run one test on the way. Pick an examined item that has a marker, and one test for it.",
+    "The answer is on your desk when you get back, and it takes no favor."
+   ],
+   "cost": "Only with 15 markers or fewer. With more than that, the crew spends its time packing. It's one test, at the first scene only.",
+   "more": [
+    "Going over 15 puts the slip on hold. Take markers away and it's good again.",
+    "Taking away the item's own marker cancels the slip.",
+    "It's an ordinary test. The wrong one still comes back empty, and one that spoils something still spoils it."
+   ],
+   "index": [
+    "Rush test",
+    "Marker limit for a rush test",
+    "Fifteen markers"
+   ]
+  },
+  {
+   "id": "talk",
+   "group": "Talking to people",
+   "icon": "talk",
+   "title": "An interview",
+   "lines": [
+    "Pick a subject on the clipboard, then one of the six actions. Pointing at an action shows the exact words before you say them.",
+    "Ask is an open question. Pin Down gets exact times and places, and a story with exact details can be broken later.",
+    "Small Talk can win back some patience, if the two of them get along."
+   ],
+   "cost": "Every question uses a little patience. Asking the same thing again uses twice as much.",
+   "more": [
+    "Nothing here tells you who is honest. Nobody's face does either.",
+    "Somebody you've finished with can be seen again in a later half shift. Some of their patience comes back.",
+    "End Interview asks if you want them on the witness list."
+   ],
+   "index": [
+    "Ask",
+    "Pin Down",
+    "Small Talk",
+    "Actions",
+    "Interviews",
+    "Witness list"
+   ]
+  },
+  {
+   "id": "summary",
+   "group": "Talking to people",
+   "icon": "paper",
+   "title": "The interview summary",
+   "lines": [
+    "A page of what they told you, in short. It only repeats what was said, and doesn't say if it's true.",
+    "The tags at the bottom are what you learned about from them. Click one to read it."
+   ],
+   "more": [
+    "After another interview, the page only has what's new or changed.",
+    "The whole summary is on the person's page in the Case File, under Interview summary, with their newest answers.",
+    "The exact words are in the Case File too, under Statements."
+   ],
+   "index": [
+    "Summary of an interview",
+    "Tags"
+   ]
+  },
+  {
+   "id": "readings",
+   "group": "Talking to people",
+   "icon": "person",
+   "title": "What your detective sees",
+   "lines": [
+    "Patience is how long they'll keep talking. At zero, they stop.",
+    "Lawyer threshold is how accused they feel. At zero they ask for a lawyer, and the questions are over.",
+    "Each detective reads these in their own way, and every one of them can be a little off. What the person says follows the real count."
+   ],
+   "cost": "Pin Down, Confront, Bluff and Intimidate all bring a lawyer closer.",
+   "more": [
+    "The lawyer threshold recovers a little between half shifts.",
+    "Somebody in a cell starts out closer to asking for a lawyer."
+   ],
+   "index": [
+    "Patience",
+    "Lawyer threshold",
+    "Dots",
+    "Asking for a lawyer"
+   ]
+  },
+  {
+   "id": "confronting",
+   "group": "Talking to people",
+   "icon": "confront",
+   "title": "Confront, Bluff and Intimidate",
+   "lines": [
+    "Confront holds something you have against something they said. The right proof breaks the story.",
+    "Bluff claims something you don't have. They may know better.",
+    "Intimidate depends on who is threatening whom."
+   ],
+   "cost": "The wrong proof, a failed bluff or a threat that backfires costs a lot of patience and brings a lawyer much closer.",
+   "more": [
+    "The lab can later prove a bluff wrong, and the person hears about it.",
+    "Threats and bluffs go on the record, and the defense can use them in court.",
+    "Somebody who is pushed too hard may confess to something they didn't do."
+   ],
+   "index": [
+    "Confront",
+    "Bluff",
+    "Intimidate",
+    "Threats",
+    "False confession",
+    "Breaking a story"
+   ]
+  },
+  {
+   "id": "replies",
+   "group": "Talking to people",
+   "icon": "talk",
+   "title": "They're waiting for an answer",
+   "lines": [
+    "Sometimes people ask something back. Pick what to say, and nothing else happens until you do.",
+    "You can also end the interview."
+   ],
+   "more": [
+    "A promise or a lie is remembered, by them and by the defense.",
+    "No answer is marked as the right one."
+   ],
+   "index": [
+    "Replies",
+    "Promises"
+   ]
+  },
+  {
+   "id": "ability",
+   "group": "Talking to people",
+   "icon": "star",
+   "title": "A detective's ability",
+   "lines": [
+    "The small button with a name on it is an ability. Point at it to see what it does."
+   ],
+   "cost": "Once in each interview, or once at each scene for the ones that work on a place.",
+   "index": [
+    "Abilities",
+    "Reassure",
+    "Read",
+    "Good Ear",
+    "Sharp Eye"
+   ]
+  },
+  {
+   "id": "calls",
+   "group": "Talking to people",
+   "icon": "phone",
+   "title": "On the telephone",
+   "lines": [
+    "A call is a short interview with one detective. Nobody can be shown anything over the telephone."
+   ],
+   "cost": "Two calls in each half shift. A call takes none of the half shift itself.",
+   "more": [
+    "Calling an informant, booking the polygraph examiner, asking somebody in by telephone and using the car radio each count as a call."
+   ],
+   "index": [
+    "Telephone",
+    "Calls"
+   ]
+  },
+  {
+   "id": "ask_in",
+   "group": "Talking to people",
+   "icon": "recorder",
+   "title": "Asking somebody in",
+   "lines": [
+    "Anybody who isn't under arrest can say no.",
+    "Persuade is safe. Pressure works more often, and it brings them closer to a lawyer."
+   ],
+   "cost": "By telephone it takes a call, and face to face it's free. They answer once in a half shift. The interview itself takes a half shift.",
+   "more": [
+    "A yes holds through the next half shift. After that you'd have to ask again.",
+    "Pressure goes on the record as a threat. If they're ever charged, the defense can ask a judge to keep out what they said that day."
+   ],
+   "index": [
+    "Persuade",
+    "Pressure",
+    "Voluntary interview",
+    "Asking somebody in"
+   ]
+  },
+  {
+   "id": "voluntary",
+   "group": "Talking to people",
+   "icon": "recorder",
+   "title": "Here by choice",
+   "lines": [
+    "They aren't under arrest, so nobody reads them their rights.",
+    "When their patience runs out they can get up and leave, and nobody can stop them."
+   ],
+   "index": [
+    "Walking out",
+    "Rights"
+   ]
+  },
+  {
+   "id": "interrogation",
+   "group": "Talking to people",
+   "icon": "cuffs",
+   "title": "An interrogation",
+   "lines": [
+    "They're under arrest, and they've been read their rights. They can still ask for a lawyer at any time.",
+    "Both detectives are in the room, and either one can ask."
+   ],
+   "cost": "Bringing somebody up from a cell takes a half shift. They start out closer to asking for a lawyer.",
+   "index": [
+    "Interrogation",
+    "Rights"
+   ]
+  },
+  {
+   "id": "desk",
+   "group": "The District",
+   "icon": "drawer",
+   "title": "The District",
+   "lines": [
+    "Everything the office can do for you is under these six buttons. You can always ask. Something that doesn't exist gets a plain no.",
+    "The counters show the half shifts, calls and favors you have left."
+   ],
+   "more": [
+    "Park and the rest of the squad ask about the case between half shifts. What you tell them doesn't change it."
+   ],
+   "index": [
+    "Desk",
+    "Menus",
+    "Squad room"
+   ]
+  },
+  {
+   "id": "news",
+   "group": "The District",
+   "icon": "envelope",
+   "title": "What has come in",
+   "lines": [
+    "Results, records and messages land here at the start of a half shift.",
+    "Each one is also filed in the Case File."
+   ],
+   "index": [
+    "Messages",
+    "Results"
+   ]
+  },
+  {
+   "id": "favors",
+   "group": "The District",
+   "icon": "star",
+   "title": "Favors",
+   "lines": [
+    "A favor moves one thing at the lab or Records to the front. It comes back in the next half shift, whatever else is going on.",
+    "It also gets you an answer from a patrol broadcast right away."
+   ],
+   "cost": "You start with two. They belong to the District, and the next case may need them.",
+   "more": [
+    "Asking the lab for six tests or fewer on a case earns the District a favor for the next one. Asking for more than 20 costs one."
+   ],
+   "index": [
+    "Favors"
+   ]
+  },
+  {
+   "id": "trips",
+   "group": "The District",
+   "icon": "car",
+   "title": "Going out",
+   "lines": [
+    "Both partners go together. If there's more than one person at the place, each of them can talk to somebody different."
+   ],
+   "cost": "A trip takes a half shift.",
+   "index": [
+    "Trips",
+    "Visiting people"
+   ]
+  },
+  {
+   "id": "radio",
+   "group": "The District",
+   "icon": "radio",
+   "title": "The car radio",
+   "lines": [
+    "Away from the District, you have one call to Sgt. Varney. He can ask Records for something, put out a broadcast or a BOLO, call in a favor, or book the polygraph examiner."
+   ],
+   "cost": "One on each trip. It counts as one of your two calls.",
+   "index": [
+    "Radio",
+    "Sgt. Varney"
+   ]
+  },
+  {
+   "id": "lab",
+   "group": "The District",
+   "icon": "flask",
+   "title": "The lab",
+   "lines": [
+    "Pick something, then tick tests. They're done in the order you tick them, and some of them spoil the thing for the next one. The form says which are for what.",
+    "Each section has its own pile, and the note beside its name says how busy it is. Everything you send makes your own wait longer."
+   ],
+   "cost": "Most sections take at least one half shift, and Trace Evidence and Serology at least two. Every few items already waiting in a section add another half shift.",
+   "more": [
+    "The lab only slows down with what you send it, not with what you marked.",
+    "A test that doesn't suit the thing comes back empty.",
+    "Whatever hasn't come back by the last evening is too late, unless there's an arrest. That gives the lab more time.",
+    "Six tests or fewer earns the District a favor for the next case. More than 20 costs one."
+   ],
+   "index": [
+    "Forensics",
+    "Lab waits",
+    "Lab tests",
+    "Comparing two things",
+    "Spoiled evidence"
+   ]
+  },
+  {
+   "id": "prints",
+   "group": "The District",
+   "icon": "eye",
+   "title": "Fingerprints",
+   "lines": [
+    "A print from the scene is only a print until there's somebody to compare it with.",
+    "The lab needs that person's fingerprints on file. They can agree to it, Records may have an old set, or an arrest gets them."
+   ],
+   "cost": "New fingerprints reach the lab in the next half shift.",
+   "index": [
+    "Fingerprints"
+   ]
+  },
+  {
+   "id": "records",
+   "group": "The District",
+   "icon": "drawer",
+   "title": "Records",
+   "lines": [
+    "Records can look up a person, a place, or something somebody said."
+   ],
+   "cost": "Two requests a day, shared with old case files. The answer comes the next morning.",
+   "index": [
+    "Records"
+   ]
+  },
+  {
+   "id": "oldfiles",
+   "group": "The District",
+   "icon": "box",
+   "title": "Old case files",
+   "lines": [
+    "An old file may mention somebody in this case, or something like it."
+   ],
+   "cost": "It takes one of Records' two requests for the day, and comes the next morning. A favor can't hurry it.",
+   "index": [
+    "Old case files"
+   ]
+  },
+  {
+   "id": "subpoena",
+   "group": "The District",
+   "icon": "seal",
+   "title": "Subpoenas",
+   "lines": [
+    "A subpoena gets somebody's phone or bank records, if there's anything in them."
+   ],
+   "cost": "One each half shift. It takes two half shifts to come back, and a favor can't hurry it.",
+   "index": [
+    "Subpoenas",
+    "Phone records",
+    "Bank records"
+   ]
+  },
+  {
+   "id": "broadcast",
+   "group": "The District",
+   "icon": "radio",
+   "title": "Patrol broadcasts",
+   "lines": [
+    "Patrol keeps an eye out for a person or a subject, and reports what they see."
+   ],
+   "cost": "Free, and back in the next half shift. A favor gets it now.",
+   "index": [
+    "Patrol broadcast"
+   ]
+  },
+  {
+   "id": "lineup",
+   "group": "The District",
+   "icon": "lineup",
+   "title": "Photo lineups",
+   "lines": [
+    "Six photographs on a card. Once it's built it goes in the Case File, and you show it to a witness in an interview."
+   ],
+   "cost": "Free. You need their booking photograph from Records first, or they have to be under arrest.",
+   "more": [
+    "If a witness already knew the person, a pick proves less, and the defense can ask a judge to keep it out."
+   ],
+   "index": [
+    "Photo lineup"
+   ]
+  },
+  {
+   "id": "showup",
+   "group": "The District",
+   "icon": "showup",
+   "title": "In-person lineups",
+   "lines": [
+    "A witness sees the suspect in a row of people. They may remember something a photograph wouldn't bring back.",
+    "Somebody who isn't under arrest can refuse to stand in it."
+   ],
+   "cost": "It takes a half shift.",
+   "index": [
+    "In-person lineup"
+   ]
+  },
+  {
+   "id": "polygraph",
+   "group": "The District",
+   "icon": "polygraph",
+   "title": "The polygraph",
+   "lines": [
+    "It's an interview with the needles running. It can point you somewhere, but a jury never hears about it."
+   ],
+   "cost": "Booking the examiner takes a call in the half shift before. The test takes a whole half shift.",
+   "index": [
+    "Polygraph"
+   ]
+  },
+  {
+   "id": "informant",
+   "group": "The District",
+   "icon": "hat",
+   "title": "Informants",
+   "lines": [
+    "Each informant hears about certain things, so choose who to ask about what. What they say never goes to court."
+   ],
+   "cost": "One call. It also takes a favor if their own detective isn't on the case.",
+   "index": [
+    "Informants"
+   ]
+  },
+  {
+   "id": "paper",
+   "group": "The District",
+   "icon": "paper",
+   "title": "The newspaper",
+   "lines": [
+    "The Courier asks once. Whatever the District tells it is in the paper the next morning, and everybody in the case can read it."
+   ],
+   "index": [
+    "Newspaper",
+    "Press"
+   ]
+  },
+  {
+   "id": "events",
+   "group": "The District",
+   "icon": "clock",
+   "title": "It isn't the only case",
+   "lines": [
+    "Other things happen in the county while you work. They can slow down the lab, Records or patrol for a while, and now and then they help.",
+    "Sgt. Varney tells you when one starts. A note on that desk's page says so until it's over."
+   ],
+   "cost": "A slow desk usually takes one more half shift.",
+   "more": [
+    "A favor still gets one thing back in the next half shift.",
+    "A BOLO on somebody you want to arrest isn't held up.",
+    "These have nothing to do with your case or who did it."
+   ],
+   "index": [
+    "Outside events",
+    "Delays"
+   ]
+  },
+  {
+   "id": "last_night",
+   "group": "The District",
+   "icon": "clock",
+   "title": "The last night",
+   "lines": [
+    "The half shifts are used up, and the other desks have gone home. You can read what came in, make an arrest, or close the case."
+   ],
+   "cost": "Anything the lab or Records hasn't sent back by now stays there, unless there's an arrest.",
+   "index": [
+    "Closing the case",
+    "Unsolved"
+   ]
+  },
+  {
+   "id": "board",
+   "group": "Warrants and arrests",
+   "icon": "pin",
+   "title": "The board",
+   "lines": [
+    "Put somebody at the top, or leave it as John Doe. Then pin things to them and say how each one is connected.",
+    "A string shows your idea, not whether it's right."
+   ],
+   "more": [
+    "An affidavit is typed up from the board.",
+    "Two things that only mean something together count once you've tied them to each other.",
+    "There's room for four boards."
+   ],
+   "index": [
+    "Board",
+    "Strings",
+    "John Doe",
+    "Connections"
+   ]
+  },
+  {
+   "id": "affidavit",
+   "group": "Warrants and arrests",
+   "icon": "form",
+   "title": "Asking for a search",
+   "lines": [
+    "Commit a board and it becomes the affidavit. Leave out any line you wouldn't swear to.",
+    "Tie something on the board to the place you want to search. Then name what you're looking for, and the card that says it's there."
+   ],
+   "cost": "Applying is free. The answer comes with the next half shift. You can name three things.",
+   "more": [
+    "Claiming more than a thing shows counts against you with the judge, and later in court.",
+    "The judge strikes anything the card doesn't back up.",
+    "After a no, the judge won't look at that place again until you know something new."
+   ],
+   "index": [
+    "Affidavit",
+    "Search warrant",
+    "Judge, search warrants"
+   ]
+  },
+  {
+   "id": "searching",
+   "group": "Warrants and arrests",
+   "icon": "search",
+   "title": "Searching a place",
+   "lines": [
+    "You need a warrant, or somebody who lives or works there to agree.",
+    "The search works like the first scene, with its own rooms and markers."
+   ],
+   "cost": "A search takes a half shift.",
+   "more": [
+    "You can take something that isn't on the warrant. The defense can argue it wasn't in plain view.",
+    "An owner who knows you're interested may clean up first.",
+    "Permission that came after a threat can be fought in court."
+   ],
+   "index": [
+    "Searches",
+    "Consent",
+    "Plain view"
+   ]
+  },
+  {
+   "id": "hold_place",
+   "group": "Warrants and arrests",
+   "icon": "seal",
+   "title": "Holding a place",
+   "lines": [
+    "They said no. One of you can stay at the door while the other takes an affidavit to the judge, who answers right away.",
+    "If the judge says yes, you search in this same half shift. If it's no, the visit is over."
+   ],
+   "index": [
+    "Holding a place",
+    "Warrant on the spot"
+   ]
+  },
+  {
+   "id": "arrest",
+   "group": "Warrants and arrests",
+   "icon": "cuffs",
+   "title": "Making an arrest",
+   "lines": [
+    "Anybody in the Case File can be arrested, if there's probable cause. Go and get them, or put out a BOLO and let patrol do it.",
+    "They're photographed and fingerprinted at the booking. From then on they can't refuse a lineup, or an interview."
+   ],
+   "cost": "Going yourselves takes a half shift. A BOLO is free, and patrol has them by the next half shift.",
+   "more": [
+    "One person can be under arrest at a time.",
+    "You can still make an arrest on the last night. The case goes on for two more half shifts after it."
+   ],
+   "index": [
+    "Arrest",
+    "BOLO",
+    "Booking",
+    "Probable cause"
+   ]
+  },
+  {
+   "id": "appearance",
+   "group": "Warrants and arrests",
+   "icon": "scales",
+   "title": "The first appearance",
+   "lines": [
+    "Two half shifts after the booking, the person goes before a judge. The judge looks at everything you have by then, including what came in after the arrest.",
+    "With probable cause they're held, and the file goes to the State Attorney. Without it they're released, and the case stays open. You can arrest them again."
+   ],
+   "cost": "Somebody who's released has a lawyer from then on, and won't be interviewed.",
+   "more": [
+    "The file can go early. You give up the time that's left.",
+    "If the week is already over, the lieutenant signs for one more arrest at most. After that the case is closed."
+   ],
+   "index": [
+    "First appearance",
+    "Released",
+    "Probable cause",
+    "Sending the file"
+   ]
+  },
+  {
+   "id": "charge",
+   "group": "The State Attorney's Office",
+   "icon": "scales",
+   "title": "Filing the charge",
+   "lines": [
+    "Each sheet lists what the State would have to prove, and what the file has for it.",
+    "A heavier charge has more to prove. The jury can fall back on the lighter one under it."
+   ],
+   "cost": "Once it's filed, the charge can only change in a plea.",
+   "index": [
+    "Charges",
+    "Filing"
+   ]
+  },
+  {
+   "id": "team",
+   "group": "The State Attorney's Office",
+   "icon": "person",
+   "title": "Who asks the questions",
+   "lines": [
+    "One prosecutor asks, and the other watches the jury. Each of them gets on better with some witnesses than others."
+   ],
+   "more": [
+    "You choose again each time a witness is called."
+   ],
+   "index": [
+    "Prosecutors"
+   ]
+  },
+  {
+   "id": "office",
+   "group": "The State Attorney's Office",
+   "icon": "scales",
+   "title": "Getting ready for trial",
+   "lines": [
+    "The docket on the left lists everything you can do here. So do the things in the room.",
+    "The defense has to have your file before there's a plea talk, a motion or a trial."
+   ],
+   "cost": "You have two sessions. Preparing a witness, preparing for the other side, sending a detective out and answering a motion each take one. Everything else is free.",
+   "more": [
+    "Whatever the lab and Records still had comes in after the first one.",
+    "Going to court early gives up the time you have left."
+   ],
+   "index": [
+    "Pretrial",
+    "Preparation time"
+   ]
+  },
+  {
+   "id": "disclosure",
+   "group": "The State Attorney's Office",
+   "icon": "box",
+   "title": "The defense's copy",
+   "lines": [
+    "The whole file goes to the defense. You can hold something back, but the law says anything that helps the defendant has to go."
+   ],
+   "cost": "What you hold back, you can't use. If it helps the defendant, it may come out in court.",
+   "more": [
+    "The defense questions some witnesses under oath before the trial. You can sit in, and it takes no time."
+   ],
+   "index": [
+    "Sending the file",
+    "Holding something back",
+    "Depositions"
+   ]
+  },
+  {
+   "id": "prepare",
+   "group": "The State Attorney's Office",
+   "icon": "clock",
+   "title": "Using your time",
+   "lines": [
+    "Prepare a witness on one or two subjects, and they answer those better and stay steadier.",
+    "You can also write out questions for somebody the defense may call, send a detective back out, or answer a motion."
+   ],
+   "cost": "Each of these takes one of your two sessions.",
+   "more": [
+    "What a detective learns now may help either side, and the defense gets to see it."
+   ],
+   "index": [
+    "Preparing a witness",
+    "Errands"
+   ]
+  },
+  {
+   "id": "story",
+   "group": "The State Attorney's Office",
+   "icon": "file",
+   "title": "The State's story",
+   "lines": [
+    "Put what you have where it belongs in the story, and choose who tells the jury. Only somebody with a real connection to a thing can bring it in.",
+    "You can promise the jury up to three parts in your opening."
+   ],
+   "cost": "Three witnesses at most. A promise you don't keep counts against you.",
+   "more": [
+    "Your board's strings are already on the pad, right or wrong.",
+    "You can change all of it until the trial."
+   ],
+   "index": [
+    "Story",
+    "Opening promises",
+    "Witnesses, how many",
+    "Opening statement"
+   ]
+  },
+  {
+   "id": "plea",
+   "group": "The State Attorney's Office",
+   "icon": "phone",
+   "title": "Plea talks",
+   "lines": [
+    "Choose what they'd plead to and what sentence the State asks for. They weigh it against how strong your file looks to them.",
+    "The judge has the last word on the sentence."
+   ],
+   "cost": "Three offers. A plea ends the case, and counts for less than a verdict.",
+   "more": [
+    "A new deposition, lab result or ruling can open the talks for one more offer.",
+    "A very generous first offer makes them hold out for more."
+   ],
+   "index": [
+    "Plea",
+    "Offers",
+    "Sentence"
+   ]
+  },
+  {
+   "id": "motions",
+   "group": "The State Attorney's Office",
+   "icon": "form",
+   "title": "Motions",
+   "lines": [
+    "The defense asks the judge to keep something away from the jury. An answer from you gives the judge a reason to let it in."
+   ],
+   "cost": "An answer takes one of your sessions.",
+   "more": [
+    "Threats, thin affidavits, an arrest made without probable cause, and things taken from outside a warrant are the usual reasons."
+   ],
+   "index": [
+    "Motions",
+    "Evidence kept out"
+   ]
+  },
+  {
+   "id": "hearing",
+   "group": "The State Attorney's Office",
+   "icon": "scales",
+   "title": "The judge rules",
+   "lines": [
+    "Each motion gets a ruling before the trial. Kept out means the jury never hears about it.",
+    "Limited use means the jury can only use it to decide if somebody can be believed."
+   ],
+   "more": [
+    "A search, a threat, an arrest and a photo lineup can each be questioned here."
+   ],
+   "index": [
+    "Kept out",
+    "Limited use",
+    "Hearing"
+   ]
+  },
+  {
+   "id": "jury",
+   "group": "The courtroom",
+   "icon": "person",
+   "title": "Choosing the jury",
+   "lines": [
+    "The first six chairs are your jury. Pick somebody to read what they've said, ask them something, or send them home.",
+    "Everybody hears the answers, and so does the defense."
+   ],
+   "cost": "Five questions and three people sent home, for each side.",
+   "index": [
+    "Jury selection",
+    "Jurors"
+   ]
+  },
+  {
+   "id": "state_case",
+   "group": "The courtroom",
+   "icon": "talk",
+   "title": "Between witnesses",
+   "lines": [
+    "Call your witnesses in any order. The pad shows both stories, and a check means the jury has heard it.",
+    "When you've proved what you can, rest the State's case."
+   ],
+   "cost": "Three witnesses at most. After you rest, you can't call anybody else.",
+   "more": [
+    "After the second witness there's a recess, with time for one thing.",
+    "You can drop the case, and that's final once the jury is sworn."
+   ],
+   "index": [
+    "Calling witnesses",
+    "Resting the case"
+   ]
+  },
+  {
+   "id": "counsel",
+   "group": "The courtroom",
+   "icon": "scales",
+   "title": "The counsel table",
+   "lines": [
+    "On the left is the charge, with what the jury has heard for each part of it. On the record means it's covered. A point to argue means it may be enough to answer the judge.",
+    "You can call somebody who wasn't on your list, and pick the first thing to ask them about."
+   ],
+   "cost": "Anybody you add uses one of your three witnesses. Picking a subject doesn't prepare them.",
+   "more": [
+    "A covered part only means the jury heard something. Jurors can still doubt it."
+   ],
+   "index": [
+    "Counsel table",
+    "Proof, part by part",
+    "Calling somebody new"
+   ]
+  },
+  {
+   "id": "stand",
+   "group": "The courtroom",
+   "icon": "talk",
+   "title": "Your witness",
+   "lines": [
+    "Ask lets them tell it or show an exhibit. Pin Down makes a detail hard to shake, unless they aren't sure of it.",
+    "Confront raises a weak spot before the defense does. Small Talk settles them.",
+    "The clipboard has your subjects. Something Else opens the rest of the Case File."
+   ],
+   "cost": "Every question uses some of the jury's attention. A subject nobody prepared uses twice as much, and so does a repeated question.",
+   "more": [
+    "A witness can only tell the jury what they know for themselves. A detective can say where something was, and the lab says what was found on it."
+   ],
+   "index": [
+    "Questioning in court",
+    "Exhibits"
+   ]
+  },
+  {
+   "id": "court_readings",
+   "group": "The courtroom",
+   "icon": "eye",
+   "title": "Composure and attention",
+   "lines": [
+    "Composure is how steady the witness is. When it runs out, the judge lets them go.",
+    "Attention is how much more the jury will take in. When it's low, less of what you say gets through.",
+    "The prosecutors read these for you, and they can be wrong."
+   ],
+   "index": [
+    "Composure",
+    "Attention"
+   ]
+  },
+  {
+   "id": "objections",
+   "group": "The courtroom",
+   "icon": "bang",
+   "title": "Objections",
+   "lines": [
+    "The defense has asked something, and nobody has answered yet. Let them answer, or object and give the right reason.",
+    "The note on each button says what it's for."
+   ],
+   "cost": "A wrong objection is a warning from the judge. After three, you can't object again while this witness is on the stand.",
+   "index": [
+    "Objections",
+    "Hearsay",
+    "Leading",
+    "Speculation",
+    "Foundation",
+    "Cross-examination"
+   ]
+  },
+  {
+   "id": "repair",
+   "group": "The courtroom",
+   "icon": "talk",
+   "title": "One more question",
+   "lines": [
+    "After the defense is done with your witness, you get one question about something it raised. Use it to put back what was shaken."
+   ],
+   "index": [
+    "One more question",
+    "Redirect"
+   ]
+  },
+  {
+   "id": "their_witness",
+   "group": "The courtroom",
+   "icon": "confront",
+   "title": "The defense's witness",
+   "lines": [
+    "Pin Down takes a yes or no, and closes off a way out. Confront puts proof against what they said, and works best once there's no way out left.",
+    "Ask is an open question here, and the answer may hurt you."
+   ],
+   "cost": "Every question uses attention, and so does each answer the defense gets.",
+   "index": [
+    "Questioning the defense's witnesses"
+   ]
+  },
+  {
+   "id": "recess",
+   "group": "The courtroom",
+   "icon": "clock",
+   "title": "The recess",
+   "lines": [
+    "The jury rests, and you have an hour. Get a witness ready, prepare for the other side, or have Records look something up."
+   ],
+   "cost": "There's time for one thing.",
+   "index": [
+    "Recess"
+   ]
+  },
+  {
+   "id": "chambers",
+   "group": "The courtroom",
+   "icon": "scales",
+   "title": "In chambers",
+   "lines": [
+    "The lawyers argue here about what the jury shouldn't hear.",
+    "If the judge asks what proves part of the charge, point to something the jury has heard."
+   ],
+   "cost": "You get one answer. Bringing up something that was kept out a second time ends the trial.",
+   "index": [
+    "Chambers",
+    "Mistrial"
+   ]
+  },
+  {
+   "id": "rebuttal",
+   "group": "The courtroom",
+   "icon": "talk",
+   "title": "Rebuttal",
+   "lines": [
+    "One witness may answer one thing the defense brought up. Pick the claim, then what answers it, then who says so."
+   ],
+   "index": [
+    "Rebuttal"
+   ]
+  },
+  {
+   "id": "closing",
+   "group": "The courtroom",
+   "icon": "talk",
+   "title": "Your closing",
+   "lines": [
+    "Argue a part of your story with something the jury heard, or answer a part of theirs."
+   ],
+   "cost": "Three arguments at most, one for each part of a story.",
+   "index": [
+    "Closing argument"
+   ]
+  },
+  {
+   "id": "last_offer",
+   "group": "The courtroom",
+   "icon": "phone",
+   "title": "No verdict",
+   "lines": [
+    "All six jurors have to agree. Without a verdict, the other side will hear one more offer, or you let the case go."
+   ],
+   "cost": "There is no second trial.",
+   "index": [
+    "Hung jury",
+    "Last offer"
+   ]
+  },
+  {
+   "id": "wrap",
+   "group": "The courtroom",
+   "icon": "file",
+   "title": "The end of the case",
+   "lines": [
+    "The pages say what moved the jury. Pick a reason to open what it was about.",
+    "Nobody tells you if the verdict was right."
+   ],
+   "index": [
+    "Case record"
+   ]
+  }
+ ]
+}

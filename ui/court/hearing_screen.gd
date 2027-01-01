@@ -48,3 +48,8 @@ func _build() -> void:
 			_build(), Look.CORAL, 26)
 	add_child(Look.place(next, 1050, 600, 212, 58))
 	Look.focus(next)
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["hearing"]

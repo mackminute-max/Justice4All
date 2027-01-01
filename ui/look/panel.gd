@@ -36,9 +36,6 @@ static func make(spec: Dictionary, area: Vector2) -> Control:
 static func _scene(spec: Dictionary, area: Vector2) -> Control:
 	if spec.has("person"):
 		return _face(spec["person"][0], spec["person"][1], spec.get("see", ""), area)
-	if spec.has("image"):
-		var cut: Array = spec.get("crop", [0, 0, 1, 1])
-		return Look.picture(spec["image"], spec.get("see", ""), area, Rect2(cut[0], cut[1], cut[2], cut[3]))
 	if spec.has("cast") and _ink("panels/%s" % spec.get("moment", "")) == null:
 		return _cast(spec["cast"], area)
 	if spec.get("front_page") is Dictionary:

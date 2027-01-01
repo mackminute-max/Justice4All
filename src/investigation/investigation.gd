@@ -6,6 +6,7 @@ extends RefCounted
 
 const Affidavit := preload("res://src/investigation/affidavit.gd")
 const Catalog := preload("res://src/io/catalog.gd")
+const Events := preload("res://src/investigation/events.gd")
 const Exchanges := preload("res://src/investigation/exchanges.gd")
 const Forensics := preload("res://src/investigation/forensics.gd")
 
@@ -20,13 +21,14 @@ var commands: Array[Dictionary] = []
 
 var phase := "briefing"  # briefing, scene, desk, talk, warrant, over. "warrant" is one partner holding a place while the other is at the office.
 var block := 0  # index into data["times"]. The last one is the evening after the final block.
-var until := 0  # the block in which the time runs out. An arrest moves it to two half days after the booking.
+var until := 0  # the block in which the time runs out. An arrest moves it to the first appearance, two half days after the booking.
 var roles := {}  # detective -> canvass or search
 var case_file: Array[String] = []
 var places: Array[String] = []
 var inventoried: Array[String] = []  # rooms somebody has made a list of
 var looked: Array[String] = []  # items somebody has examined, in order. Each one is photographed for the Case File.
 var marked := {}  # item -> its number, in the order the markers were put down
+var rush := {}  # one optional lab slip held until the first scene is released
 var released := false  # the first scene
 var site := ""  # the place being searched
 var finished: Array[String] = []  # places that were searched later and left again
@@ -66,9 +68,12 @@ var flags := {}  # card -> yes, no or witness: the player's own notes. No rule r
 var boards: Array[Dictionary] = []  # {subject, pins: [{card, to, rel}], places: {card: [x, y]}}
 var draft := {}  # the affidavit: {board, subject, lines: [{card, to, rel, in}], wants: {thing: the card behind it}}
 var news: Array[Dictionary] = []  # {title, text, gives}
+var events: Array = []  # what else the county has going on, and when. See events.gd
 var flagged := {}  # what an ability pointed at this block: {person or "scene": [ids]}
 var warned := {}  # person -> block in which they learned what the police have
-var arrest := {}  # {person, block, when, how, strength}, once somebody has been booked
+var arrest := {}  # {person, block, when, how, strength, free, prints}, once somebody has been booked. "strength" is what there was when they put the cuffs on, "free" the first half day after the booking, and "prints" whether that booking is why the lab has theirs.
+var released_from: Array[Dictionary] = []  # arrests that ended with a judge letting somebody go: {..., released}
+var hearings: Array[Dictionary] = []  # first appearances: {person, block, held}
 var apb := ""  # who every patrol car is looking for
 var refusals := {}  # place -> {person, block}: who said the detectives may not look around, and when
 var securing := ""  # the place one partner is holding while the other sees the judge
@@ -108,6 +113,7 @@ func _init(run_setup: Dictionary) -> void:
 		if data["places"][id].get("known", false):
 			places.append(id)
 	boards = [_new_board()]
+	events = Events.plan(setup)
 
 
 const UNWRITTEN_OPINIONS := {"lawyer": "\"They asked for a lawyer. That's the end of them talking to us.\"",
@@ -209,6 +215,7 @@ func _apply(c: Dictionary) -> String:
 		"inventory": return _inventory(c["area"])
 		"look": return _look(c["item"])
 		"mark": return _mark(c["item"], c["on"])
+		"rush": return _rush(c["item"], c["test"])
 		"approach": return _approach(c["detective"], c["person"])
 		"talk": return _talk(c["by"], c["verb"], c["card"], c.get("statement", ""))
 		"reply": return _reply(c["person"], c["choice"])
@@ -274,10 +281,29 @@ func time_name() -> String:
 	return name_of_time(block)
 
 
+## Whether a half shift is a morning. The case starts at night, so this goes by the name and not by the count.
+func first_half(at := -1) -> bool:
+	return name_of_time(block if at < 0 else at).ends_with("Morning")
+
+
+## Whether the sun is up, which is every half shift but the first and the last night.
+func daylight(at := -1) -> bool:
+	return not name_of_time(block if at < 0 else at).ends_with("Night")
+
+
+## "morning", "afternoon" or "night", for a sentence.
+func part_of_day() -> String:
+	return time_name().get_slice(", ", 1).to_lower()
+
+
 ## What a half day is called. The days after an arrest at the end of the week have names of their own.
 func name_of_time(at: int) -> String:
 	var last: int = data["times"].size() - 1
-	return data["times"][at] if at < last or at == last and until <= last else data["after_times"][at - last]
+	if at < last or at == last and until <= last:
+		return data["times"][at]
+	# The evening when the time has run out belongs to the day before.
+	var past := at - last
+	return "%s, Night" % str(data["after_times"][past - 1]).get_slice(",", 0) if at >= until and past % 2 == 0 and past > 0 else data["after_times"][past]
 
 
 func blocks_left() -> int:
@@ -298,8 +324,10 @@ func in_custody(person: String) -> bool:
 	return person != "" and arrest.get("person", "") == person
 
 
-func shift() -> int:
-	return block / 2
+## The first day half shift after this one, which is when the slow things come back. The night the case comes in is half shift 0,
+## so the day halves are the odd ones.
+func next_morning() -> int:
+	return (block + 1) / 2 * 2 + 1
 
 
 ## The place being searched: the crime scene, or somewhere a warrant opened.
@@ -460,8 +488,7 @@ func _spoken() -> void:
 
 
 func _shared(by: String, kind: String, fill := {}) -> String:
-	var who := "price" if by == "price" else "cruz"
-	var filled := _way(rules["lines"][who][kind], "%s:%s" % [who, kind]).format(fill)
+	var filled := _way(rules["lines"][by][kind], "%s:%s" % [by, kind]).format(fill)
 	# A thing's name can land at the start of a sentence.
 	for i in filled.length() - 2:
 		if filled[i] in ".?!" and filled[i + 1] == " ":
@@ -499,10 +526,10 @@ func line(by: String, verb: String, id: String, statement := "", to := "") -> St
 			return _shared(by, "against", fill)
 		"bluff":
 			if data["items"].get(id, {}).has("bluff"):
-				return data["items"][id]["bluff"]
+				return data["items"][id].get("bluff_" + by, data["items"][id]["bluff"])
 			return _shared(by, "prints" if is_item(id) else "seen", fill)
 		"intimidate":
-			return info["threat"] if info.has("threat") else _way(detective(by)["threat"], by + ":threat")
+			return info.get("threat_" + by, info["threat"]) if info.has("threat") else _way(detective(by)["threat"], by + ":threat")
 	return _way(detective(by)["small"], by + ":small")
 
 
@@ -603,6 +630,30 @@ func _mark(id: String, on: bool) -> String:
 		marked[id] = true
 	else:
 		marked.erase(id)
+		if rush.get("item") == id:
+			rush.clear()
+	return ""
+
+
+## The crew has time for one early test if the collection fits in one load.
+func rush_room() -> bool:
+	return not released and phase == "scene" and marked.size() <= int(rules["scene"]["rush_limit"])
+
+
+func _rush(id: String, test: String) -> String:
+	if phase != "scene" or released:
+		return "the first collection has gone"
+	if id == "" and test == "":
+		rush.clear()
+		return ""
+	if not rush_room():
+		return "the crew is busy packing the evidence"
+	if not marked.has(id) or id not in looked:
+		return "examine it and mark it first"
+	var why := Forensics.problem(self, id, test)
+	if why != "":
+		return why
+	rush = {"item": id, "test": test}
 	return ""
 
 
@@ -623,7 +674,7 @@ func _approach(by: String, person: String) -> String:
 	return ""
 
 
-## Forensics collects whatever has a marker and takes it to the District. The rest stays behind. Nothing goes to the lab until the player asks for a test.
+## The rush slip goes through the ordinary lab, including spoilage and later print matches.
 func _release() -> String:
 	if phase != "scene":
 		return "not at the scene"
@@ -631,6 +682,9 @@ func _release() -> String:
 	for id: String in marked:
 		_gain([id] + data["items"][id].get("leads", []))
 	if site == data["scene"]["place"]:
+		if not rush.is_empty() and rush_room():
+			lab.append(rush.merged({"with": "", "due": block + 1, "late": false}))
+		rush.clear()
 		released = true
 	else:
 		finished.append(site)
@@ -721,7 +775,7 @@ func _press(answer: String) -> String:
 	var gained := _gain(said.get("gives", []))
 	news.push_front({"title": data["press"]["title"], "text": said["text"], "gives": gained})
 	if said.has("printed"):
-		requests.append({"card": "", "due": (shift() + 1) * 2, "gives": said["printed"], "title": data["press"]["paper"], "text": ""})
+		requests.append({"card": "", "due": next_morning(), "gives": said["printed"], "title": data["press"]["paper"], "text": ""})
 	return ""
 
 
@@ -748,15 +802,17 @@ func _next_block(steps := 1) -> void:
 	subpoenas_left = rules["subpoenas_per_block"]
 	testing = ""
 	flagged = {}
-	if block % 2 == 0:
+	if first_half():
 		requests_left = rules["records_per_shift"]
 	if apb != "":
 		var found := apb
 		apb = ""
-		if not _book(found, "apb", block):
-			return
+		_book(found, "apb", block)
 	_deliver()
+	Events.begin(self)
 	_go_home()
+	if not arrest.is_empty() and block >= until:
+		_first_appearance()
 	for person: String in people:
 		var again: Dictionary = data["people"][person].get("talks_again", {})
 		if people[person]["lawyer"] and not again.is_empty() and not people[person]["returned"] and block > people[person]["lawyer_block"] + int(again["after"]) - 1:
@@ -1564,14 +1620,14 @@ func _records(id: String) -> String:
 		return "Records takes two requests a day"
 	requests_left -= 1
 	requested[id] = true
-	var due := (shift() + 1) * 2
+	var due := Events.due(self, next_morning(), "records")
 	requests.append({"card": id, "due": due, "late": too_late(due)})
 	return ""
 
 
 ## The last evening is for deciding, and the lab and Records have gone home. An arrest gives them two more half days.
 func too_late(due: int) -> bool:
-	return arrest.is_empty() and due >= int(rules["blocks"])
+	return arrest.is_empty() and due >= until
 
 
 ## Moves one thing to the front. It comes back in the next block.
@@ -1587,6 +1643,7 @@ func _favor(desk: String, id: String) -> String:
 			# It may have been next in line anyway. The player can't know that, so the favor is still spent.
 			entry["due"] = mini(entry["due"], block + 1)
 			entry["late"] = false
+			entry["favor"] = true
 			hurried = true
 	if not hurried:
 		return "it isn't waiting there"
@@ -1745,7 +1802,8 @@ func _recognize(witness: String, suspect: String, in_person: bool) -> Dictionary
 	if found.is_empty():
 		var theirs: Dictionary = data.get("lineups", {}).get(witness, {})
 		found = theirs.get(suspect, theirs.get("default", data.get("lineups", {}).get("default", {})))
-	court["lineups"].append({"witness": witness, "suspect": suspect, "block": block, "in_person": in_person})
+	var fresh: Array = found.get("gives", []).filter(func(id: String) -> bool: return id not in case_file)
+	court["lineups"].append({"witness": witness, "suspect": suspect, "block": block, "in_person": in_person, "gives": fresh})
 	return {"text": found.get("text", "\"I don't know any of them.\""), "gives": found.get("gives", [])}
 
 
@@ -1799,7 +1857,7 @@ func _broadcast(target: String, hurry: bool) -> String:
 		answer = {"title": reply["title"], "text": reply["text"], "gives": _gain(reply["gives"])}
 		news.push_front(answer)
 	else:
-		requests.append(reply.merged({"card": "", "due": block + 1}))
+		requests.append(reply.merged({"card": "", "desk": "patrol", "due": Events.due(self, block + 1, "patrol")}))
 	return ""
 
 
@@ -1820,7 +1878,7 @@ func _subpoena(target: String, kind: String) -> String:
 	var found: Dictionary = data.get("subpoenas", {}).get(target, {}).get(kind, {})
 	var name_: String = data["places"][target]["name"] if data["places"].has(target) else card(target)["title"]
 	var due := block + 2
-	requests.append({"card": "", "due": due, "late": arrest.is_empty() and due > int(rules["blocks"]), "title": "%s records: %s" % [kind.capitalize(), name_],
+	requests.append({"card": "", "due": due, "late": arrest.is_empty() and due > until, "evening": true, "title": "%s records: %s" % [kind.capitalize(), name_],
 		"text": found.get("text", "Nothing in them bears on this case."), "gives": found.get("gives", [])})
 	return ""
 
@@ -1840,7 +1898,7 @@ func _old_files(target: String) -> String:
 	asked["files:" + target] = true
 	var found: Dictionary = data.get("old_files", {}).get(target, {})
 	var name_: String = data["places"][target]["name"] if data["places"].has(target) else card(target)["title"]
-	var due := (shift() + 1) * 2
+	var due := next_morning()
 	requests.append({"card": "", "due": due, "late": too_late(due), "title": "Old files: %s" % name_,
 		"text": found.get("text", "Nothing in the old files connects to this."), "gives": found.get("gives", [])})
 	return ""
@@ -2089,6 +2147,9 @@ func arrest_problem(person: String, how: String) -> String:
 		return "choose somebody from the Case File"
 	if data["people"][person].get("minor", false):
 		return "nobody thinks %s did this" % card(person)["title"]
+	# The week is over, and it has been stretched once already.
+	if released_from.filter(func(old: Dictionary) -> bool: return old["released"] > int(rules["blocks"])).size() > 1:
+		return "the lieutenant won't sign for another arrest on this case"
 	if how not in ["go", "apb"]:
 		return "choose how"
 	return "they're standing in front of you" if how == "apb" and person in talks.values() else ""
@@ -2105,32 +2166,65 @@ func _arrest(person: String, how: String) -> String:
 		apb = person
 		answer = {"title": "Sgt. Varney", "text": "\"%s\"" % _varney("arrest"), "gives": [], "varney": true}
 		return ""
-	# What they knew when they put the cuffs on is what counts. Nothing that comes back afterward can help.
-	if _book(person, how, block if last else block + 1):
-		_next_block(0 if last else 1)
+	_book(person, how, block if last else block + 1)
+	_next_block(0 if last else 1)
 	return ""
 
 
-## Booking, and then a judge who looks at one thing: whether there was probable cause. Without it the case is over, even with the right person.
-func _book(person: String, how: String, free: int) -> bool:
-	var strength := Affidavit.probable_cause(self, person)
-	arrest = {"person": person, "block": block, "when": time_name(), "how": how, "strength": strength}
+## Booking. Nobody says anything about what there was to arrest them on. The defense may ask about it later.
+func _book(person: String, how: String, free: int) -> void:
+	arrest = {"person": person, "block": block, "when": time_name(), "how": how, "strength": Affidavit.probable_cause(self, person), "free": free, "prints": not cards.has(person)}
 	Forensics.take(self, person, "the arrest", free)
 	cards[person]["due"] = mini(cards[person]["due"], free)
-	if strength == "":
-		phase = "over"
-		ending = {"arrested": "", "thrown_out": person, "block": block, "when": arrest["when"]}
-		return false
 	until = free + int(rules["after_arrest"])
 	for entry: Dictionary in requests + lab:
 		entry["late"] = false
-	return true
 
 
-## The file goes to the State Attorney. After an arrest it can go early, and it goes when the time is up.
+## Two half days after the booking, a judge looks at everything the detectives have by then. With probable cause the person is held.
+## Without it they go home with a lawyer, and the case stays open. A judge can't dismiss anything here.
+func _first_appearance() -> bool:
+	var person: String = arrest["person"]
+	if not hearings.is_empty() and hearings.back()["held"]:
+		return true
+	var held := Affidavit.probable_cause(self, person) != ""
+	hearings.append({"person": person, "block": block, "held": held})
+	if held:
+		return true
+	released_from.append(arrest.merged({"released": block}))
+	arrest = {}
+	until = maxi(int(rules["blocks"]), block)
+	for entry: Dictionary in requests + lab:
+		if not entry.has("favor"):
+			entry["late"] = due_too_late(entry)
+	_meet(person)
+	people[person]["lawyer"] = true
+	people[person]["lawyer_block"] = block
+	people[person]["let_go"] = true
+	coming.erase(person)
+	if not warned.has(person):
+		warned[person] = block
+	return false
+
+
+## Phone and bank records can still be read on the last evening. Nothing else can.
+func due_too_late(entry: Dictionary) -> bool:
+	return entry["due"] > until if entry.has("evening") else too_late(entry["due"])
+
+
+## The file goes to the State Attorney, by way of a judge. After an arrest it can go early, and it goes when the time is up.
+## If it goes early and there isn't enough in it, the time passes anyway, and the judge sees whatever has come in by then.
 func _hand_over() -> String:
 	if phase != "desk" or arrest.is_empty():
 		return "nobody is under arrest"
+	if hearings.is_empty() or not hearings.back()["held"]:
+		if Affidavit.probable_cause(self, arrest["person"]) == "":
+			while not arrest.is_empty() and block < until:
+				_next_block()
+			if arrest.is_empty():
+				return ""
+		else:
+			_first_appearance()
 	phase = "over"
 	ending = {"arrested": arrest["person"], "block": arrest["block"], "when": arrest["when"], "handed_over": block}
 	Forensics._compare(self)
@@ -2178,7 +2272,7 @@ func missed() -> Array:
 ## What a campaign and the trial would keep. The truth is kept apart, in its own file.
 func record() -> Dictionary:
 	return {"case": setup["case"], "title": data["title"], "date": data["date"], "detectives": setup["detectives"], "seed": setup["seed"],
-		"arrested": ending.get("arrested", ""), "strength": arrest.get("strength", ""), "arrest": arrest.duplicate(), "thrown_out": ending.get("thrown_out", ""),
+		"arrested": ending.get("arrested", ""), "strength": arrest.get("strength", ""), "arrest": arrest.duplicate(), "released": released_from.duplicate(true),
 		"affidavits": submitted.duplicate(true), "court": court.duplicate(true), "stances": stances.duplicate(),
 		"inventoried": inventoried.duplicate(), "looked": looked.duplicate(), "marked": marked.keys(), "prints": cards.duplicate(true), "results": results.keys(), "missed": missed(), "case_file": case_file.duplicate(), "favors": favors_after(), "opened": false,
 		"first_words": first_words.duplicate(true), "told": told.duplicate(true), "replaced": replaced.duplicate(), "press": press, "consents": consents.duplicate()}

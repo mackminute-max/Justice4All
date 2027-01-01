@@ -969,43 +969,6 @@
   "s_dutton_closet": "He talked about that closet like it was the weather.",
   "s_tina_closet": "So she'd told him. She told him herself, over the telephone, crying."
  },
- "panels": {
-  "i_ticket": {
-   "see": "A slip of yellow paper on a wet, waxed floor"
-  },
-  "w_bag": null,
-  "w_gun": null,
-  "s_dutton_admit": null,
-  "w_van": {
-   "prop": null,
-   "see": "The back of a white van, one lamp cracked and taped"
-  },
-  "s_manny_admit": {
-   "moment": "moment-recorder",
-   "color": "7E6F8C",
-   "see": "A tape recorder, running"
-  },
-  "s_manny_chair": {
-   "room": "starlite-office",
-   "crop": [
-    0.02,
-    0.1,
-    0.4,
-    0.85
-   ],
-   "color": "B5788B",
-   "see": "The supply closet, with a chair under the knob"
-  },
-  "w_mcash": {
-   "color": "B7A22A",
-   "see": "An open toolbox, and under the sockets, money"
-  },
-  "w_bakery": {
-   "moment": "starlite-version-van",
-   "color": "3A3373",
-   "see": "The back of a white van, one lamp smashed"
-  }
- },
  "doubts": {
   "face": {
    "dutton": [

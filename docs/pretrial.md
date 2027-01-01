@@ -5,7 +5,7 @@ Everything between the arrest and the first witness: the State Attorney's review
 | Where | What |
 |---|---|
 | `src/prosecution/pretrial.gd` | The rules. `trial.gd` passes it every command first, so there is one list of commands and one save |
-| `pretrial` in `data/prosecution/rules.json` | Half shifts, plea terms, rulings and shared wording |
+| `pretrial` in `data/prosecution/rules.json` | Sessions, plea terms, rulings and shared wording |
 | `pretrial` in `data/prosecution/<case>.json` | Dates, the handoff, depositions, how witnesses prepare, and what each defendant would accept |
 | `ui/court/office_screen.gd` | Choosing which of the case's two prosecutors asks the questions |
 | `ui/court/charge_screen.gd` | The State Attorney's review of the file, and the charge sheets |
@@ -23,7 +23,7 @@ Everything between the arrest and the first witness: the State Attorney's review
 - Strings tied to the defendant on the detectives' board are already on the pad, right or wrong, with nobody chosen to tell them. The game never comments on where something is put.
 - Only somebody with a real connection to a thing can bring it in. Asking somebody new to tell something puts them on the list, up to three.
 - A promise in the opening only goes into detail if something behind it is in the story. Otherwise it stays general.
-- The two half shifts buy a prepared witness, prepared questions for a defense witness, a detective's errand, or an answer to a motion. Everything else is free. Whatever the lab and Records still had arrives after the first one.
+- The two sessions (the court side never says shift) buy a prepared witness, prepared questions for a defense witness, a detective's errand, or an answer to a motion. Everything else is free. Whatever the lab and Records still had arrives after the first one.
 - The defense knows what it was sent, what witnesses say under oath, and what comes out in court. It picks its version from that. What was held back can't be used, and if it helps the defendant it comes out when somebody who knows about it testifies.
 - Depositions happen whether or not the player sits in. The questions fit the defense's version, and nobody says so.
 - An offer is weighed against how the file looks to the defense, which includes only what it was sent. `accepts` pairs a file's strength with the heaviest offer the defendant would take. Three offers, and one more after a deposition, a lab result or a ruling. A very generous first offer makes them hold out for more.

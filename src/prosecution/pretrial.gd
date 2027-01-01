@@ -76,6 +76,12 @@ func when() -> String:
 	return days[-1] if ruled else days[mini(spent.size(), days.size() - 1)]
 
 
+## A day in court with its weekday and no date, and the date by itself: ["Wednesday, Morning", "January 11, 1984"].
+func day(at: String) -> Array:
+	var date := at.get_slice(" / ", 0)
+	return ["%s, %s" % [words["weekdays"][date], at.get_slice(" / ", 1)], "%s, 1984" % date]
+
+
 func _tell(title: String, text: String, gives: Array = []) -> void:
 	news.append({"title": title, "text": text, "gives": gives, "at": game.commands.size()})
 
@@ -364,7 +370,7 @@ func _prepare(who: String, chosen: Array) -> String:
 	if chosen.is_empty() or chosen.size() > int(game.rules["subjects"]) or chosen.size() == 2 and chosen[0] == chosen[1] or not chosen.all(func(id: String) -> bool: return id in can):
 		return "choose one or two subjects"
 	game.ready[who] = chosen.duplicate()
-	var lines: Array = [words["prep"].get("detective" if game.is_detective(who) else who, "")]
+	var lines: Array = [game.in_own_words(who, words["prep"].get("detective" if game.is_detective(who) else who, ""))]
 	if game.inv.court["threats"].any(func(threat: Dictionary) -> bool: return threat["person"] == who):
 		lines.append(rules["words"]["prep_threatened"])
 	for id: String in chosen:
@@ -643,6 +649,7 @@ func _plead() -> String:
 ## What the defense asks the judge to keep out: anything said after a threat, and searches it thinks were built on a thin affidavit.
 func _find_motions() -> void:
 	motions = []
+	_question_arrest()
 	for talk: Dictionary in game.threatened():
 		var cards: Dictionary = talk["cards"]
 		motions.append({"id": "threat:%d" % talk["block"], "kind": "threat", "cards": cards, "place": "", "answered": false, "ruling": "", "said": "",
@@ -674,6 +681,16 @@ func _find_motions() -> void:
 	if not pick.is_empty() and pick["card"] in game.case_file and not game.taken_back(pick["card"]):
 		motions.append({"id": "photographs", "kind": "photographs", "cards": {pick["card"]: "photographs"}, "place": "", "answered": false, "ruling": "", "said": "",
 			"text": rules["motions"]["photographs"].format({"by": game.title_of(pick["by"]), "who": game.title_of(game.defendant)})})
+
+
+## An arrest made without probable cause takes down what came from it: what they said in the cell, a lineup they couldn't refuse, and a match with prints taken at the booking.
+## What the judge found at the first appearance doesn't mend that. Nobody brought it up at the time.
+func _question_arrest() -> void:
+	var cards: Dictionary = game.from_bad_arrests()
+	if cards.is_empty():
+		return
+	motions.append({"id": "arrest", "kind": "arrest", "cards": cards, "place": "", "answered": false, "ruling": "", "said": "",
+		"text": rules["motions"]["arrest"].format({"who": game.title_of(game.defendant), "when": str(game.bad_arrests()[0]["when"]), "what": _together(cards.keys().map(game.about))})})
 
 
 ## Anybody can let the police in. The defense only has an argument if they were frightened into it.
@@ -714,7 +731,7 @@ func _answer_motion(id: String) -> String:
 		if motion["id"] == id and not motion["answered"]:
 			motion["answered"] = true
 			_tell("Your answer is filed", rules["words"]["motion_" + motion["kind"]])
-			_spend("motion", "The judge has your answer to the motion about %s." % {"search": "the search", "consent": "the search", "plain_view": "what wasn't on the warrant", "photographs": "the photographs", "threat": "the interview"}[motion["kind"]])
+			_spend("motion", "The judge has your answer to the motion about %s." % {"search": "the search", "consent": "the search", "plain_view": "what wasn't on the warrant", "photographs": "the photographs", "threat": "the interview", "arrest": "the arrest"}[motion["kind"]])
 			return ""
 	return "there's nothing to answer"
 
@@ -743,6 +760,8 @@ func _rule(motion: Dictionary) -> String:
 		var holds: bool = game.warrant_strength(motion["place"]) >= needs
 		game.rule_on_search(motion["cards"].keys(), holds)
 		return "search_in" if holds else "search_out"
+	if motion["kind"] == "arrest":
+		return game.rule_on_arrest(motion["cards"], motion["answered"])
 	if motion["kind"] == "consent":
 		var agreed_to: bool = motion["answered"] and not motion["hard"]
 		game.rule_on_consent(motion["cards"].keys(), agreed_to)

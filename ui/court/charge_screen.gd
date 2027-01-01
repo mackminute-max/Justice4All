@@ -51,3 +51,8 @@ func _build() -> void:
 			first = false
 			Look.focus(file)
 		x += 418
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["charge"]

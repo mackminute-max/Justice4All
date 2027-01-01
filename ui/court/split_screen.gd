@@ -54,3 +54,8 @@ func _send(command: Dictionary) -> void:
 			_build()
 		else:
 			host.refresh()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["last_offer"]

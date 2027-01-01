@@ -121,7 +121,7 @@ func _record() -> void:
 	var page := _page("The case record", 2)
 	var rows := [["Case", "%s, %s" % [trial.data["number"], trial.court["title"]]],
 		["Arrested", "%s, on %s, by %s" % [trial.title_of(trial.defendant), record["arrested"], " and ".join(record["detectives"].map(trial.title_of))]],
-		["Time used", "%d of %d half shifts" % [mini(record["shifts"], record["of"]), record["of"]]]]
+		["Police time used", "%d of %d half shifts" % [mini(record["shifts"], record["of"]), record["of"]]]]
 	if trial.filed != "":
 		rows.append(["Charged", trial.rules["charges"][trial.filed]["name"]])
 		rows.append(["Proved", trial.rules["charges"][trial.charge]["name"] if trial.outcome in ["guilty", "lesser"] else "%s, by a plea" % trial.rules["charges"][trial.charge]["name"] if trial.outcome == "plea" else "Nothing"])
@@ -160,3 +160,8 @@ func _lines(page: VBoxContainer, texts: Array) -> void:
 func _sentence(text: String) -> String:
 	var words := text.left(1).to_upper() + text.substr(1)
 	return words if words.right(1) in [".", "?", "\""] else words + "."
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["wrap"]

@@ -13,6 +13,7 @@ const HubScreen := preload("res://ui/court/hub_screen.gd")
 const OfficeScreen := preload("res://ui/court/office_screen.gd")
 const Pages := preload("res://ui/court/pages.gd")
 const RecessScreen := preload("res://ui/court/recess_screen.gd")
+const RoomView := preload("res://ui/case/room_view.gd")
 const SelectionScreen := preload("res://ui/court/selection_screen.gd")
 const SplitScreen := preload("res://ui/court/split_screen.gd")
 const StoryScreen := preload("res://ui/court/story_screen.gd")
@@ -30,6 +31,7 @@ var view := {"open": "", "news": 0}
 ## How each list of the Case File was last sorted, which is saved, and its filters, which aren't.
 var sorts := {}
 var list_memory := {}
+var _shown := ""  # the last day and half the player was told about
 var number := MINE  # which finished investigation this is, or the player's own
 
 
@@ -53,7 +55,8 @@ func take(investigation: RefCounted) -> void:
 	# The sorts chosen during the investigation carry over.
 	sorts = {}
 	save()
-	play(Pages.handoff(trial), "Review the file", refresh)
+	_shown = ""
+	_new_day(func() -> void: play(Pages.handoff(trial), "Review the file", refresh))
 
 
 func resume() -> bool:
@@ -68,6 +71,7 @@ func resume() -> bool:
 		return false
 	trial = found
 	view = {"open": "", "news": trial.pre.news.size()}
+	_shown = _today()
 	refresh()
 	return true
 
@@ -92,12 +96,45 @@ func send(command: Dictionary, stay := false) -> bool:
 		note("Not now", error.left(1).to_upper() + error.substr(1) + ".")
 		return false
 	save()
-	if not stay:
+	if not stay or _today() != _shown:
 		refresh()
 	return true
 
 
+## The day and half the case is in, or nothing once it's over. The jury is picked and hears everything on one day.
+func _today() -> String:
+	if trial.stage in ["verdict", "over"]:
+		return ""
+	return trial.pre.when() if _before_trial() else "%s / Morning" % trial.pre.words["trial_day"]
+
+
+func _before_trial() -> bool:
+	return trial.jury.is_empty() and trial.stage != "selection"
+
+
+## A picture of Miami whenever the case moves to another session before the trial, or to the day of the trial.
+func _new_day(after: Callable) -> void:
+	_shown = _today()
+	var day: Array = trial.pre.day(_shown)
+	pass_time(day[0], "%s. %s" % [day[1], "The trial starts today." if _shown.begins_with(trial.pre.words["trial_day"]) else ["No sessions left before the trial.", "One session left to prepare.", "Two sessions to prepare."][trial.pre.half_days()]], after)
+
+
+## The verdict, and then the sentence, which comes some weeks later.
+func _verdict() -> void:
+	var pages := Pages.verdict(trial)
+	if trial.outcome not in ["guilty", "lesser"]:
+		_pages(pages, "Close the case" if trial.outcome != "hung" else "What happens now?", {"type": "finish"})
+		return
+	var day: Array = trial.pre.day("%s / Morning" % trial.pre.words["sentencing_day"])
+	play(pages, "Proceed", func() -> void:
+		pass_time(day[0], "%s. The sentence." % day[1], func() -> void: _pages([Pages.sentencing(trial)], "Close the case", {"type": "finish"})))
+
+
 func refresh() -> void:
+	var today := _today()
+	if today != "" and today != _shown:
+		_new_day(refresh)
+		return
 	match trial.stage:
 		"handoff": show_screen(OfficeScreen.new(self))
 		"charge": show_screen(ChargeScreen.new(self))
@@ -109,7 +146,7 @@ func refresh() -> void:
 		"openings": _pages(Pages.hall(trial) + Pages.openings(trial), "Call the first witness", {"type": "openings_done"})
 		"closings": _pages(Pages.closings(trial), "The jury goes out", {"type": "closings_done"})
 		"deliberation": _pages(Pages.deliberation(trial), "They have an answer", {"type": "verdict"})
-		"verdict": _pages(Pages.verdict(trial), "Close the case" if trial.outcome != "hung" else "What happens now?", {"type": "finish"})
+		"verdict": _verdict()
 		"split": show_screen(SplitScreen.new(self))
 		"state", "rebuttal", "closing": show_screen(EaselScreen.new(self))
 		"recess": show_screen(RecessScreen.new(self))
@@ -123,9 +160,9 @@ func _pages(pages: Array, last: String, after: Dictionary) -> void:
 
 
 func when() -> String:
-	if trial.jury.is_empty():
+	if _before_trial():
 		return trial.pre.when()
-	return "%s / %s" % [trial.court["day"], "Second Half" if trial.recessed else "First Half"]
+	return "%s / %s" % [trial.court["day"], "Afternoon" if trial.recessed else "Morning"]
 
 
 func explain(term: String) -> void:
@@ -213,7 +250,13 @@ func _entry(id: String) -> Dictionary:
 		if not said.is_empty():
 			notes.append("What they've said: %s." % ", ".join(said.map(func(other: String) -> String: return trial.card(other)["title"])))
 	return {"kicker": {"person": "Person", "evidence": "Evidence", "statement": "Statement", "record": "Record", "claim": "Heard from the defense"}.get(info["kind"], "Subject"),
-		"title": info["title"], "from": trial.title_of(info["by"]) if info["kind"] == "statement" else "", "number": trial.inv.number(id), "floor": trial.inv.data["items"].get(id, {}).get("floor", false), "panel": Pages.picture(trial, id), "text": words, "notes": notes}
+		"title": info["title"], "from": trial.title_of(info["by"]) if info["kind"] == "statement" else "", "number": trial.inv.number(id), "floor": trial.inv.data["items"].get(id, {}).get("floor", false), "panel": Pages.picture(trial, id), "text": words, "notes": notes}.merged(
+			{"picture": func(area: Vector2) -> Control: return RoomView.photo(trial.inv, id, info["title"], area)} if has_photo(id) else {})
+
+
+## Only things have pictures in court: the photograph that goes in with them.
+func has_photo(id: String) -> bool:
+	return id != "" and id != "basic" and trial.is_item(id)
 
 
 ## What the player has put on the pad.

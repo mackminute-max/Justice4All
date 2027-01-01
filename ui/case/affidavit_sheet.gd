@@ -26,7 +26,7 @@ func _build(from := 0) -> void:
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
-	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.block % 2 == 0 and inv.blocks_left() > 0 else "night"), ""))
+	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.daylight() else "night"), ""))
 	add_child(Look.title_card("Affidavit", "Robbery Division", host.when()))
 	var close := Look.sign_button("Leave it for now", "back", host.close_sheet, Look.PAPER, 19)
 	add_child(close)
@@ -178,3 +178,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not host.has_note():
 		get_viewport().set_input_as_handled()
 		host.close_sheet()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["affidavit"]

@@ -1,0 +1,343 @@
+{
+ "order": {
+  "nora": [
+   [
+    "s_nora_robbery",
+    "s_nora_time",
+    "s_nora_squeak",
+    "s_nora_kneeling",
+    "s_nora_tall",
+    "s_nora_unsure",
+    "s_nora_denny",
+    "s_nora_threat"
+   ],
+   [
+    "s_nora_straight",
+    "s_nora_money",
+    "s_nora_knew",
+    "s_nora_change"
+   ],
+   [
+    "s_nora_closing",
+    "s_nora_door",
+    "s_nora_untested",
+    "s_nora_pipes",
+    "s_nora_keys",
+    "s_nora_early",
+    "s_nora_pay",
+    "s_nora_size"
+   ],
+   [
+    "s_nora_notseen",
+    "s_nora_out",
+    "s_nora_fuse",
+    "s_nora_skip",
+    "s_nora_skipback",
+    "s_nora_notskip",
+    "s_nora_manny"
+   ]
+  ],
+  "denny": [
+   [
+    "s_denny_confess",
+    "s_denny_wrong",
+    "s_denny_notthere",
+    "s_denny_home",
+    "s_denny_address",
+    "s_denny_noplace",
+    "s_denny_stayed",
+    "s_denny_heard",
+    "s_denny_voice",
+    "s_denny_van",
+    "s_denny_left"
+   ],
+   [
+    "s_denny_wax",
+    "s_denny_front",
+    "s_denny_door",
+    "s_denny_key",
+    "s_denny_calvan"
+   ],
+   [
+    "s_denny_drawer",
+    "s_denny_pay",
+    "s_denny_size"
+   ]
+  ],
+  "dutton": [
+   [
+    "s_dutton_admit",
+    "s_dutton_cards",
+    "s_dutton_lodge",
+    "s_dutton_alone",
+    "s_dutton_hialeah",
+    "s_dutton_drive",
+    "s_dutton_heard",
+    "s_dutton_closet",
+    "s_dutton_told",
+    "s_dutton_tina",
+    "s_dutton_nospoke"
+   ],
+   [
+    "s_dutton_swap",
+    "s_dutton_gone",
+    "s_dutton_excuse",
+    "s_dutton_cracked",
+    "s_dutton_notape",
+    "s_dutton_fuse"
+   ],
+   [
+    "s_dutton_fine",
+    "s_dutton_behind",
+    "s_dutton_time",
+    "s_dutton_deposit",
+    "s_dutton_van",
+    "s_dutton_clip",
+    "s_dutton_boots",
+    "s_dutton_heels",
+    "s_dutton_denny",
+    "s_dutton_skip"
+   ]
+  ],
+  "tina": [
+   [
+    "s_tina_closing",
+    "s_tina_home",
+    "s_tina_met",
+    "s_tina_said",
+    "s_tina_latch"
+   ],
+   [
+    "s_tina_closet",
+    "s_tina_drawer",
+    "s_tina_manny",
+    "s_tina_denny",
+    "s_tina_tape"
+   ]
+  ],
+  "skip": [
+   [
+    "s_skip_admit",
+    "s_skip_october",
+    "s_skip_met",
+    "s_skip_inside",
+    "s_skip_tape",
+    "s_skip_station",
+    "s_skip_nocall",
+    "s_skip_walked",
+    "s_skip_drove",
+    "s_skip_closet",
+    "s_skip_told"
+   ],
+   [
+    "s_skip_owed",
+    "s_skip_drawer",
+    "s_skip_key",
+    "s_skip_truck",
+    "s_skip_booth",
+    "s_skip_size"
+   ]
+  ],
+  "marek": [
+   [
+    "s_marek_flamenco",
+    "s_marek_called"
+   ],
+   [
+    "s_marek_sale",
+    "s_marek_games",
+    "s_marek_key"
+   ]
+  ],
+  "pruitt": [
+   [
+    "s_pruitt_awake",
+    "s_pruitt_white",
+    "s_pruitt_tall",
+    "s_pruitt_skip"
+   ],
+   [
+    "s_pruitt_pick",
+    "s_pruitt_unsure"
+   ]
+  ],
+  "manny": [
+   [
+    "s_manny_admit",
+    "s_manny_notthere",
+    "s_manny_there",
+    "s_manny_home",
+    "s_manny_night",
+    "s_manny_couch",
+    "s_manny_tuesday",
+    "s_manny_heard",
+    "s_manny_chair",
+    "s_manny_always"
+   ],
+   [
+    "s_manny_ticket",
+    "s_manny_jacket",
+    "s_manny_order",
+    "s_manny_door",
+    "s_manny_lean"
+   ],
+   [
+    "s_manny_change",
+    "s_manny_glass",
+    "s_manny_behind",
+    "s_manny_friday",
+    "s_manny_square",
+    "s_manny_paid",
+    "s_manny_nopaid",
+    "s_manny_size"
+   ]
+  ]
+ },
+ "lines": {
+  "s_nora_robbery": "A man came in from the back hall with a gun. It took four minutes, start to finish.",
+  "s_nora_time": "She looked at the clock when the door opened, and it said 11:18.",
+  "s_nora_squeak": "She heard shoes in the hall, sticking to the floor, and thought it was Denny coming back.",
+  "s_nora_kneeling": "She was in her chair, and then she was on her knees, with the man over her the whole time.",
+  "s_nora_tall": "He was a big man, six foot or more, and he hardly spoke.",
+  "s_nora_unsure": "She told everybody six foot, but she was on her knees, and she doesn't know that she ever really saw it.",
+  "s_nora_denny": "She was up all night with how tall he was, asking herself how many people she knows that tall.",
+  "s_nora_threat": "He spoke to her through the closet door: \"You tell them about me and I'll come back. You're here every night.\"",
+  "s_nora_straight": "The man went straight to the bottom drawer. She never told him it was there.",
+  "s_nora_money": "There was $1,820 for the bank, and $320 in the bottom drawer, which is change for the games.",
+  "s_nora_knew": "The people who know about the drawer are her, Denny, Tina and Cal Dutton, who swaps her quarters for bills out of it every week. Skip knew about it too, before October.",
+  "s_nora_change": "She made Manny's change out of the bottom drawer while he was sitting right there.",
+  "s_nora_closing": "Denny said good night at eleven, and she heard the front door.",
+  "s_nora_door": "The back door locks itself, and she heard it shut on Wednesday afternoon.",
+  "s_nora_untested": "She heard the back door shut, but she never tried the handle. She had told the officer that she did.",
+  "s_nora_pipes": "She heard something knock, back by the skates, and told herself it was the pipes.",
+  "s_nora_keys": "Denny has keys to the front, the back and the repair room.",
+  "s_nora_early": "Whatever time she opens up, Denny is already in the repair room.",
+  "s_nora_pay": "She pays Denny in cash, $155 a week, in an envelope.",
+  "s_nora_size": "Denny wears a 13, and they had to send away for his skates.",
+  "s_nora_notseen": "Cal Dutton left by the back about four-thirty on Wednesday, and she hasn't seen or talked to him since.",
+  "s_nora_out": "The owner wants Cal's machines out by the end of the month. Nobody plays them now.",
+  "s_nora_fuse": "The fuses go in the games, and Cal drops them wherever he stands.",
+  "s_nora_skip": "Skip was letting his friends in the back door on Fridays, and she kept his last four hundred dollars to cover it.",
+  "s_nora_skipback": "Skip came back before Halloween, stood out front and hollered that he'd get paid one way or the other.",
+  "s_nora_manny": "Manny Delgado went through her candy case in the spring. He paid for it, and she threw him out. She let him back in September.",
+  "s_denny_confess": "He said that he took it. He came in the front and he took it, and then he asked if they could stop.",
+  "s_denny_wrong": "He said the bag was red, that he left Mrs. Pell in her chair, and that he threw the bag in the canal.",
+  "s_denny_notthere": "He wasn't there. Mrs. Pell told him about it in the morning.",
+  "s_denny_home": "He did the floor, and he went home at eleven o'clock.",
+  "s_denny_address": "He lives at the Coral Arms, off Bird Road, and he went straight to bed.",
+  "s_denny_noplace": "He doesn't really have a place to live right now.",
+  "s_denny_stayed": "He has been sleeping in the repair room, and he was in there on Wednesday night, the whole time.",
+  "s_denny_heard": "He heard a man, and he heard Mrs. Pell. He didn't move, and he said he should have.",
+  "s_denny_voice": "He nearly knew the man's voice, talking to her through the closet door, and then he didn't.",
+  "s_denny_van": "He saw a van or a truck, a light color, with no headlights. It hit the dumpster on the way out.",
+  "s_denny_left": "He went out the front when he heard Mrs. Pell on the phone, and called his sister from the gas station.",
+  "s_denny_wax": "He waxed the back hall at quarter to eleven. Nobody can step on it for an hour.",
+  "s_denny_front": "He finishes up front so that he doesn't walk on the wet wax.",
+  "s_denny_door": "He took the trash out at ten. The back door was shut when he came back, and he had his key out already.",
+  "s_denny_key": "He has a key to the back door, and he asked what he would tape it for.",
+  "s_denny_calvan": "Cal parks his van in back on Wednesdays, and carries his cans out that way.",
+  "s_denny_drawer": "Everybody who works there knows about the change drawer, and so does Cal.",
+  "s_denny_pay": "The cash is two weeks' pay. He doesn't have a bank.",
+  "s_denny_size": "He wears a 13, and he can't borrow anybody's.",
+  "s_dutton_admit": "He said it was a loan, and that he'd have put it back after June. He said the gun wasn't even loaded.",
+  "s_dutton_cards": "On Wednesday he was out with friends, playing cards.",
+  "s_dutton_lodge": "He was at the Tamiami Lodge from eight till midnight, and he lost forty dollars.",
+  "s_dutton_alone": "The card game was the week before. On Wednesday he was home, by himself.",
+  "s_dutton_drive": "He may have driven past the rink that night. It's on his way.",
+  "s_dutton_heard": "He heard about the robbery on the radio. He has been telling them for years to put a real lock on that back door.",
+  "s_dutton_closet": "The way he tells it, a guy stuck a gun in her face, shut her up in that closet and walked off with the bag. He called that low.",
+  "s_dutton_told": "He said that Denny must have told him about the closet, and that he doesn't remember.",
+  "s_dutton_nospoke": "He hasn't talked to Nora since Wednesday afternoon. He keeps meaning to call.",
+  "s_dutton_swap": "Every Wednesday he swaps Nora his quarters for bills from the bottom drawer. He said every route man in town does the same.",
+  "s_dutton_gone": "He pulled the back door shut at four-thirty and hasn't been back. He never touched the lock.",
+  "s_dutton_excuse": "He tapes the latch every week so that he can carry his cans out, and he must have forgotten to pull the tape off.",
+  "s_dutton_cracked": "He taped the latch in the afternoon, for the cans, and he drove off and left it on there.",
+  "s_dutton_fuse": "The fuse could be his. He was in the office on Wednesday afternoon, swapping quarters, and he drops them everywhere.",
+  "s_dutton_fine": "Business is fine. It goes up and down, and he doesn't owe anybody a dime.",
+  "s_dutton_behind": "He is behind on the note. The bank can have the machines, because nobody else wants them.",
+  "s_dutton_time": "He asked Gus Marek for six months, till June, and was told that it was business.",
+  "s_dutton_deposit": "He took the deposit down to the wedding hall in quarters.",
+  "s_dutton_van": "The van is his, a '78 Chevy, and it runs like a watch.",
+  "s_dutton_clip": "Somebody clipped his van in a parking lot last week, and he's getting it fixed.",
+  "s_dutton_boots": "He wears a 9, and the boots are the best he ever owned.",
+  "s_dutton_heels": "He had new heels put on in October.",
+  "s_dutton_denny": "He said he wasn't saying anything, but that Denny has a key and is broke.",
+  "s_dutton_skip": "He was there when Skip told the whole sidewalk he'd get his money one way or the other.",
+  "s_tina_closing": "She clocked out at ten-thirty. Mrs. Pell was counting, and Denny was getting his mop wet.",
+  "s_tina_home": "She took the bus and went home. There was a lady with a birdcage.",
+  "s_tina_met": "Skip was out back. They had one beer, half each, and he left down the alley at five to eleven.",
+  "s_tina_said": "Skip wanted her to ask Mrs. Pell about his money.",
+  "s_tina_latch": "The back door didn't click behind her, and it always clicks. She thought she should go back and tell Mrs. Pell.",
+  "s_tina_closet": "Mrs. Pell told her about the closet. She told her mother, and nobody else.",
+  "s_tina_drawer": "When she runs out of ones she gets change out of the bottom drawer, and counts it in front of Mrs. Pell.",
+  "s_tina_manny": "Manny was there that night. He had a soda, the big one, and he was gone before the last song.",
+  "s_tina_denny": "Denny pays for his soda every time, even when she tells him not to.",
+  "s_tina_tape": "The cassette is songs, with Skip talking in between about how good they are.",
+  "s_skip_october": "He left the booth in October, and he hasn't been near the place since.",
+  "s_skip_met": "He was out back on Wednesday with Tina. They split a beer, and he was gone before eleven.",
+  "s_skip_inside": "He was inside for five minutes, during the last song. He went past the office window on his hands and knees.",
+  "s_skip_tape": "When Tina came out, he saw black tape over the latch.",
+  "s_skip_station": "He was on the phone with the request line at WKDZ, where there's an overnight guy who knows his work.",
+  "s_skip_owed": "Nora Pell owes him four hundred dollars, for two weeks and the speakers he fixed.",
+  "s_skip_drawer": "The change was in the bottom of the cabinet, and he used to borrow lunch out of it.",
+  "s_skip_key": "He mailed the front key to Mr. Marek, with a note.",
+  "s_skip_truck": "The truck is his cousin Ronnie's, a white '76 Ford.",
+  "s_skip_booth": "He taped everything in that booth: wires, the mike stand, his left shoe.",
+  "s_skip_size": "He wears a 10, and he doesn't own boots.",
+  "s_marek_flamenco": "He was at the Flamenco, on the Beach, with four gentlemen, from eight until after midnight.",
+  "s_marek_called": "The police telephoned his house in the night, and he was not at home.",
+  "s_marek_sale": "The building is being sold, and Mrs. Pell does not know.",
+  "s_marek_games": "He gave Mr. Dutton until the last day of December. Dutton asked him for six months, and he said no.",
+  "s_marek_key": "The young man mailed him the key in November. It is in his drawer, in its envelope.",
+  "s_pruitt_awake": "She heard a crash behind the rink, after eleven, and put her feet on the floor.",
+  "s_pruitt_white": "Something white came out of the alley with no lights on, and turned north. It was taller than a car.",
+  "s_pruitt_tall": "At quarter to twelve a tall young man came around the front, going south in a hurry. She hems trousers, and she knows tall.",
+  "s_pruitt_skip": "She has seen the purple jacket this month, going up that alley with the collar turned up.",
+  "s_pruitt_pick": "She picked one of the photographs. He's sitting down in it, and she'd want to see him walk.",
+  "s_pruitt_unsure": "He buys thread from her, and she supposes she would know his face before she saw the picture.",
+  "s_manny_notthere": "He wasn't there on Wednesday. He goes more on the weekend.",
+  "s_manny_there": "He was there, and he left at ten-fifteen, out the front.",
+  "s_manny_home": "He walked home, which takes twenty minutes, had a bowl of cereal and went to bed.",
+  "s_manny_night": "He was with Raúl till midnight.",
+  "s_manny_couch": "He borrowed the bakery's van, because his cousin had a couch. They were there practically till midnight.",
+  "s_manny_heard": "What he heard is that it was one guy, who locked her up someplace, and that she had to kick her way out.",
+  "s_manny_ticket": "The ticket must have come out of his jacket when he was skating, and somebody must have kicked it.",
+  "s_manny_order": "He had front brakes to do on Wednesday, and he wrote it up. He always ends up with the yellow copy in his pocket.",
+  "s_manny_door": "He goes in the front and out the front. The back door is for people who work there.",
+  "s_manny_change": "His change came out of the cabinet, down at the bottom, and he asked if she doesn't lock that.",
+  "s_manny_glass": "He went through her candy case, and he paid her for it. Then he was out till September.",
+  "s_manny_behind": "He's two months behind, and he's good for it.",
+  "s_manny_friday": "He had till Friday, so he asked Artie, and he asked him nicely.",
+  "s_manny_square": "He's about square, and he's got it worked out.",
+  "s_manny_size": "He's five foot seven, and his shoes are an 8."
+ },
+ "versions": {
+  "b": {
+   "s_dutton_tina": "He said that Tina told him about the closet, when he called up on Thursday about his cup.",
+   "s_dutton_hialeah": "He was in Hialeah, selling a man two machines that belong to a bank.",
+   "s_tina_closet": "She told her mother about the closet, and she told Cal, because he called on Thursday.",
+   "s_nora_notskip": "She hasn't said two words to Skip since October, and she asked who told him about the mops.",
+   "s_skip_admit": "He counted out four hundred dollars in the truck. He said he was going to go back and leave the rest on the step.",
+   "s_skip_nocall": "He never got through to the station. The line was busy.",
+   "s_skip_walked": "He walked, and the truck was sitting there the whole night.",
+   "s_skip_drove": "He had the truck, and he drove around.",
+   "s_skip_closet": "The way he tells it, a guy in a mask with a gun took some money, put her in with the mops and walked.",
+   "s_skip_told": "He said that Tina told him about the closet."
+  },
+  "m": {
+   "s_dutton_tina": "He said that Tina told him about the closet, when he called up on Thursday about his cup.",
+   "s_dutton_hialeah": "He was in Hialeah, selling a man two machines that belong to a bank.",
+   "s_tina_closet": "She told her mother about the closet, and she told Cal, because he called on Thursday.",
+   "s_dutton_notape": "He had the big can that day, so he used that, and he never taped the latch.",
+   "s_manny_behind": "He was two months behind, and now he isn't. He took care of it.",
+   "s_manny_chair": "He said she could have been in there all night, with that chair jammed up under the knob.",
+   "s_manny_lean": "He might have leaned on the back door, if somebody left it open and he went by.",
+   "s_manny_tuesday": "The couch was on Tuesday.",
+   "s_manny_jacket": "Somebody picked the ticket up and dropped it again, he said. People do that.",
+   "s_manny_always": "If a door doesn't lock, he said, a chair is how you'd keep it shut.",
+   "s_manny_paid": "Raúl lent him the money. He had it put away.",
+   "s_manny_nopaid": "Raúl didn't give him anything. He went and paid everybody.",
+   "s_manny_admit": "He asked nicely, and was told Monday. He had it all figured out, he said. Then he opened the door, and it was her."
+  }
+ }
+}

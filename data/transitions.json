@@ -1,0 +1,14 @@
+{
+ "pictures": [
+  {"picture": "transition-causeway", "light": "day", "see": "A causeway over the bay, full of cars"},
+  {"picture": "transition-coconut-grove", "light": "day", "see": "A street in Coconut Grove"},
+  {"picture": "transition-domino-park", "light": "day", "see": "Men playing dominoes in the park on Calle Ocho"},
+  {"picture": "transition-freedom-tower", "light": "day", "see": "The Freedom Tower"},
+  {"picture": "transition-little-haiti", "light": "day", "see": "A market in Little Haiti"},
+  {"picture": "transition-metrorail", "light": "day", "see": "A Metrorail train on its new track"},
+  {"picture": "transition-miami-river", "light": "day", "see": "Boats on the Miami River"},
+  {"picture": "transition-ocean-drive", "light": "day", "see": "Ocean Drive, and the old hotels"},
+  {"picture": "transition-orange-bowl", "light": "day", "see": "The Orange Bowl, with a crowd going in"},
+  {"picture": "transition-venetian-pool", "light": "day", "see": "Swimmers at the Venetian Pool"}
+ ]
+}

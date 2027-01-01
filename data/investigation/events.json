@@ -1,0 +1,29 @@
+{
+ "count": 2,
+ "events": [
+  {"id": "double", "desk": "lab", "blocks": [1, 4], "lasts": 2, "delay": 1, "title": "Sgt. Varney, about the lab",
+   "text": "\"Homicide caught a double up by the turnpike, and they've sent the lab everything but the road. Theirs goes first. Yours is on a shelf with your name on it, I had him go and look. If there's one you can't wait for, somebody over there has to owe you.\"",
+   "sign": "Homicide's goes first.", "roll_call": "The lab has a double homicide. Everybody else waits behind it."},
+  {"id": "back", "desk": "lab", "sections": ["trace", "serology"], "blocks": [1, 6], "lasts": 2, "delay": 1, "title": "Sgt. Varney, about the lab",
+   "text": "\"The lab called. The man on the microscope is out with his back, and I asked how he did it, and he was lifting a microscope. So there's one fellow for hair and paint and blood, and he's taking them in the order they came in the door.\"",
+   "sign": "One technician out sick.", "roll_call": "The lab is a man short in Trace and Serology until he can stand up."},
+  {"id": "hallway", "desk": "lab", "sections": ["prints"], "blocks": [2, 6], "lasts": 1, "delay": 1, "title": "Sgt. Varney, about the lab",
+   "text": "\"Latent Prints is up in Broward today, in court. That's all of Latent Prints, it's two people. They're sitting in a hallway with a box of cards, waiting to be sworn, and he calls me from the pay phone to say they brought sandwiches.\"",
+   "sign": "In court in Broward today.", "roll_call": "Latent Prints is in court in Broward."},
+  {"id": "clean_table", "desk": "lab", "blocks": [2, 6], "lasts": 1, "delay": -1, "title": "Sgt. Varney, about the lab",
+   "text": "\"The lab has a clean table. I don't know how. The man called me, and he says, 'Have you got anything for us?' and I wrote down the time. I'd send it over now, because I've been here nineteen years and I've seen that table once.\"",
+   "sign": "Nothing ahead of you today.", "roll_call": "The lab is caught up. Nobody is to ask why."},
+  {"id": "friday", "desk": "records", "blocks": [3, 3], "lasts": 2, "delay": 1, "title": "Sgt. Varney, about Records",
+   "text": "\"I walked your slip down to Records, and she says to me, 'Friday,' like I hadn't got a calendar. Everybody in the county wants a name run before the weekend, and there's two of them down there and one typewriter. You'll get it. You'll get it after.\"",
+   "sign": "Everybody wants something before the weekend. It'll take longer.", "roll_call": "Records is slow on Fridays, and has asked me to say so."},
+  {"id": "teletype", "desk": "records", "blocks": [1, 6], "lasts": 2, "delay": 1, "title": "Sgt. Varney, about Records",
+   "text": "\"The teletype to Tallahassee is down. You can still run a name, only it goes over the telephone, and then somebody up there has to get up and walk to a drawer. I met him once. He's a nice man. He's not a quick walker.\"",
+   "sign": "The teletype is down. It'll take longer.", "roll_call": "The teletype to Tallahassee is down. Names go by telephone."},
+  {"id": "oranges", "desk": "patrol", "blocks": [1, 6], "lasts": 1, "delay": 1, "title": "Sgt. Varney, about patrol",
+   "text": "\"There's an orange truck on its side on the Palmetto, and every car I have is standing in oranges. A BOLO I can find you two cars for. If you only want them to look at something, I'll read it out, but nobody's going to get to it till they've got the road open.\"",
+   "sign": "Patrol is clearing the Palmetto. A broadcast will take longer.", "roll_call": "Patrol has a truck over on the Palmetto. Go around."},
+  {"id": "airport", "desk": "patrol", "blocks": [1, 6], "lasts": 1, "delay": 1, "title": "Sgt. Varney, about patrol",
+   "text": "\"Somebody's landing at the airport. They won't tell me who, they only tell me how many cars, and it's all of them. For a BOLO I'll take two back and say I miscounted. Anything else I'll put out, and they'll look when he's gone.\"",
+   "sign": "Patrol is out at the airport. A broadcast will take longer.", "roll_call": "Patrol is at the airport until somebody leaves it."}
+ ]
+}

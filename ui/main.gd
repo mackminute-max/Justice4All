@@ -19,6 +19,7 @@ const Run := preload("res://src/run/run.gd")
 const RecordsScreen := preload("res://ui/inquiry/records_screen.gd")
 const SetupScreen := preload("res://ui/setup_screen.gd")
 const Tips := preload("res://ui/inquiry/tips.gd")
+const Tutorials := preload("res://ui/look/tutorials.gd")
 const TitleScreen := preload("res://ui/title_screen.gd")
 const TrialScreen := preload("res://ui/inquiry/trial_screen.gd")
 const VisitScreen := preload("res://ui/inquiry/visit_screen.gd")
@@ -42,6 +43,8 @@ func _ready() -> void:
 	theme = Kit.theme()
 	add_child(Music.new())
 	Options.restore()
+	Options.take_f11()
+	Tutorials.restore()
 	var backdrop := ColorRect.new()
 	backdrop.color = Kit.NIGHT
 	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -55,6 +58,14 @@ func _ready() -> void:
 	if kept is Array:
 		records = Catalog.integers(kept)
 	show_title()
+
+
+## F11 turns the full screen on and off, whatever is showing. In a browser the page takes the key before it gets here.
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_F11 and not OS.has_feature("web"):
+		get_viewport().set_input_as_handled()
+		if event.pressed and not event.echo:
+			Options.full_screen(not Options.is_full())
 
 
 # --- The Blue Marlin case, from the scene to the verdict ---

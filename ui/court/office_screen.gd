@@ -78,3 +78,8 @@ func _pick(id: String) -> void:
 			_team.pop_back()
 		_team.append(id)
 	_build()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["team"]

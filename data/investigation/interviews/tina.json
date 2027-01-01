@@ -8,7 +8,9 @@
    "price": {
     "persuade": "Come by the District. I don't bite. I've got the teeth to prove it.",
     "pressure": "You can talk to me by yourself, or with your boss in the room. Pick one."
-   }
+   },
+   "vega": {"persuade": "Come by, Tina. Bring one of the cousins. I've got a couple of hours and nobody good to talk to.", "pressure": "If I've got to come to the house, your mother's going to put out the good plates, and then she's going to ask me what it's about."},
+   "bell": {"persuade": "Would you come and talk to me, Tina? I'd like to hear all of it, in whatever order it comes.", "pressure": "You told somebody else something that you haven't told me. I'd rather that you were the one to tell me."}
   },
   "look": "She's in a blouse with the fold lines still in it. She has already read everything on the wall.",
   "yes": ["Okay. Okay, sure. Is there parking? I don't drive. I don't know why I asked.", "Again? Okay. My mother's going to want to meet you."],
@@ -20,12 +22,16 @@
     ["a", "Hi! So, I've never been in here. I thought there'd be, like, a gate or something. Do I sit there, or is that yours?"],
     ["q", "Sit anywhere you like.", "cruz"],
     ["q", "That one. This one's mine.", "price"],
+    ["q", "That one's good. The other one leans, my cousin broke it. I mean, he was under arrest.", "vega"],
+    ["q", "That one is yours.", "bell"],
     ["a", "Okay. It smells like my school."]
   ]}],
   "opener_pressed": [{"gives": [], "lines": [
     ["a", "I told my mother I was at the library. I've been at that library a lot. Is somebody going to call her?"],
     ["q", "Nobody's going to call your mother.", "cruz"],
     ["q", "Not me.", "price"],
+    ["q", "Not from here. You want me to say you were at the library?", "vega"],
+    ["q", "No. You're nineteen. Nobody will call.", "bell"],
     ["n", "She puts her purse on her lap and holds it with both hands."]
   ]}]
  },
@@ -47,68 +53,100 @@
    ["a", "Oh. Hi. Is it about the, is it bad?"],
    ["q", "Just a few more questions, Tina.", "cruz"],
    ["q", "Couple more things.", "price"],
+   ["q", "No, no. I just forgot some stuff.", "vega"],
+   ["q", "It's only questions.", "bell"],
    ["a", "Okay. Do you want coffee? I made coffee. I don't drink it."]
  ]}, {"gives": [], "when": {"custody": true}, "lines": [
    ["a", "My mother's in the hall. Is she still in the hall?"],
    ["q", "She's right outside. I gave her my chair.", "cruz"],
    ["q", "She's in the hall. She brought food.", "price"],
+   ["q", "She's right there. She asked me am I married.", "vega"],
+   ["q", "She's outside the door. She has asked me for the time, twice.", "bell"],
    ["a", "That's rice. She thinks you're keeping me, so she made rice for, like, nine people, there's some for you too. Are you keeping me?"]
  ]}],
  "exchanges": {
   "t_robbery": [{"gives": [], "when": {"lacks": ["s_tina_met"]}, "lines": [
     ["q", "How did you find out?", "cruz"],
     ["q", "When'd you hear about it?", "price"],
+    ["q", "So who told you?", "vega"],
+    ["q", "How did you hear of it?", "bell"],
     ["a", "Mrs. Pell called my house, Thursday, and she never calls, she thinks the telephone's for if somebody dies. So my mother answers, and she holds it out to me like it's hot, and Mrs. Pell goes, \"Don't come in the back.\" And that was all. And I stood there and I thought, okay, what did I do?"]
   ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
     ["q", "You'd only just gone. Did you see anybody coming in?", "cruz"],
     ["q", "You were out there twenty minutes before. Who'd you see?", "price"],
+    ["q", "You were right there, and then he was. You see anybody?", "vega"],
+    ["q", "As you were leaving, what did you see in the lot?", "bell"],
     ["a", "Nobody. I looked back once, because I always look back, and it was just the light. Was he already there? Was he, like, watching us?"],
     ["q", "I don't know.", "cruz"],
-    ["q", "Can't say.", "price"]
+    ["q", "Can't say.", "price"],
+    ["q", "I wish I knew.", "vega"],
+    ["q", "I can't say yet.", "bell"]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "What did Mrs. Pell tell you about it?", "cruz"],
     ["q", "What'd she tell you happened?", "price"],
+    ["q", "Nora tell you about it?", "vega"],
+    ["q", "What has Mrs. Pell said to you about it?", "bell"],
     ["a", "Nothing! That's how I knew it was bad. I go, Mrs. Pell, what happened, and she goes, \"We're low on relish.\" So I counted the relish. And then I turned around and she was looking at the closet, and I just started crying, I don't even know why, she wasn't."]
   ]}],
   "t_robber": [{"gives": [], "lines": [
     ["q", "Did anybody strange come up to the counter that day?", "cruz"],
     ["q", "Any customers bother you?", "price"],
+    ["q", "You get any weirdos, Wednesday?", "vega"],
+    ["q", "Who came to the counter on Wednesday that you didn't know?", "bell"],
     ["a", "Okay, there was a man who only wanted ice, and I was like, uh-oh. But he had a little boy with him with a bump out to here, so, no."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Who eats there and doesn't skate?", "cruz"],
     ["q", "Who hangs around and doesn't skate?", "price"],
+    ["q", "Who just sits there? There's always a guy who sits there.", "vega"],
+    ["q", "Who comes in and doesn't put on skates?", "bell"],
     ["a", "Cal. The meter man. Some of the dads, they get one coffee and they sit there for two hours with, like, the newspaper. Why, do you think it was somebody I fed?"]
   ]}],
   "t_closing": [{"gives": ["s_tina_closing"], "lines": [
     ["q", "What do you do at the end of the night?", "cruz"],
     ["q", "How do you close?", "price"],
+    ["q", "So it's ten o'clock, you got a dirty grill. Then what?", "vega"],
+    ["q", "Describe your last half hour of work.", "bell"],
     ["a", "Okay, so I turn the grill off at ten, and somebody always wants a hot dog at five after, so I turn it back on. And then I do the grill, and the counter, and the register, and I bring the tape to Mrs. Pell, and I say it's right, and she checks it, and it's right, and she goes, \"Hm.\""],
     ["q", "And then you go home?", "cruz"],
     ["q", "Then what?", "price"],
+    ["q", "And then you're free.", "vega"],
+    ["q", "And then?", "bell"],
     ["a", "Ten-thirty. I clock out, I go out the back."]
   ]}, {"gives": ["s_tina_closing"], "verb": "pin", "lines": [
     ["q", "Who was still there when you left?", "cruz"],
     ["q", "Who was in the building at ten-thirty?", "price"],
+    ["q", "So when you're going out the door, who's still inside?", "vega"],
+    ["q", "Who was in the building when you clocked out?", "bell"],
     ["a", "Mrs. Pell was counting, she doesn't look up. And Denny was getting his mop wet, and I said good night, Denny, and he goes, \"Watch the floor,\" and there wasn't anything on it yet. That's it. That's everybody."]
   ]}, {"gives": ["manny"], "when": {"lacks": ["manny"]}, "lines": [
     ["q", "Who else was in that night, skating? Anybody you know by name?", "cruz"],
     ["q", "Regulars. Who was in that night?", "price"],
+    ["q", "Anybody you knew, skating, Wednesday?", "vega"],
+    ["q", "Which of the skaters did you know?", "bell"],
     ["a", "Wednesday? It was dead. Two girls from Coral Park, and a family, and Manny, from the garage. He was going around by himself with his jacket over his arm."]
   ]}],
   "t_night": [{"gives": ["s_tina_home"], "when": {"lacks": ["s_tina_met"]}, "lines": [
     ["q", "Did you go straight home?", "cruz"],
     ["q", "Where'd you go after work?", "price"],
+    ["q", "So you get out of work. Then what'd you do?", "vega"],
+    ["q", "What did you do after you clocked out?", "bell"],
     ["a", "Yeah. I took the bus. And there was this lady on it with a birdcage, a big one, with a towel over the top, like a kitchen towel with a rooster on it. And I sat there the whole way waiting to hear a bird, and there was no bird, or it was asleep, I don't know, do birds sleep?"]
   ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
     ["q", "So what was the bus really like?", "cruz"],
     ["q", "The birdcage. That real?", "price"],
+    ["q", "There was no lady. Was there ever a lady?", "vega"],
+    ["q", "When did you see the birdcage?", "bell"],
     ["a", "That was in October. I felt bad wasting it."]
   ]}, {"gives": ["driver", "s_tina_home"], "when": {"lacks": ["s_tina_met"]}, "verb": "pin", "lines": [
     ["q", "Which bus was it?", "cruz"],
     ["q", "What time's this bus?", "price"],
+    ["q", "What bus do you get?", "vega"],
+    ["q", "What time does your bus come?", "bell"],
     ["a", "The eleven-oh-five."],
     ["q", "You clock out at ten-thirty.", "cruz"],
     ["q", "That's thirty-five minutes. Doing what?", "price"],
+    ["q", "That's a long time to stand around with a bus stop.", "vega"],
+    ["q", "There are thirty-five minutes between those.", "bell"],
     ["a", "So I waited. I'm allowed to wait."]
   ], "replies": [
     {"only": "cruz", "say": "By yourself, out there? At that hour?", "patience": 1, "lines": [
@@ -123,24 +161,36 @@
     ]},
     {"only": "price", "say": "You are.", "patience": 1, "lines": [
       ["a", "Okay. Good. Thank you."]
-    ]}
+    ]},
+    {"only": "vega", "say": "My sister takes that bus. She calls my mother from the pay phone so somebody knows.", "patience": 1, "lines": [["a", "I should do that. I'm going to do that. Nobody called anybody."]]},
+    {"only": "vega", "say": "Was somebody standing there with you?", "law": 1, "lines": [["a", "There's a bench. I stood with the bench."]]},
+    {"only": "bell", "say": "And your coat?", "law": 1, "lines": [["a", "My coat? I had, it wasn't that cold."]]},
+    {"only": "bell", "say": "What did you do while you waited?", "patience": 1, "lines": [["a", "I counted cars. I got to, like, eleven. There's not a lot of cars."]]}
   ]}, {"gives": ["driver"], "when": {"has": ["s_tina_met"]}, "verb": "pin", "lines": [
     ["q", "Did you make the bus?", "cruz"],
     ["q", "You catch that bus or not?", "price"],
+    ["q", "You make the bus?", "vega"],
+    ["q", "What happened with the bus?", "bell"],
     ["a", "I ran, and he waited. The driver, I mean. He knows me, he always goes, \"Take your time, it's only a bus.\""]
   ]}],
   "t_door": [{"gives": [], "lines": [
     ["q", "Do you usually leave by the back?", "cruz"],
     ["q", "You use the back door?", "price"],
+    ["q", "You go out the back, or the front?", "vega"],
+    ["q", "Which door do you leave by?", "bell"],
     ["a", "Every night. It's closer to the bus."]
   ]}, {"gives": [], "when": {"lacks": ["s_tina_met"]}, "verb": "pin", "lines": [
     ["q", "Did it shut behind you, on Wednesday?", "cruz"],
     ["q", "Door lock behind you?", "price"],
+    ["q", "That back door, you have to slam it or what?", "vega"],
+    ["q", "When the door closed behind you, what did you hear?", "bell"],
     ["n", "She folds a napkin in half, and in half again."],
     ["a", "I guess? I mean, I pulled it, and you kind of have to pull it and then lean, and I had my bag. Why, didn't it?"]
   ]}, {"gives": ["s_tina_latch"], "when": {"has": ["s_tina_met"]}, "verb": "pin", "lines": [
     ["q", "What was the door like when you came out?", "cruz"],
     ["q", "When you came through that door. It latch?", "price"],
+    ["q", "So you come out, the door shuts. It shut right?", "vega"],
+    ["q", "You came out, and Skip was there. What did the door do?", "bell"],
     ["a", "It didn't click."],
     ["q", "You noticed."],
     ["a", "It always clicks. It's like, clunk, click. And I got the clunk. And I thought, I should go back and tell her, and then Skip was making a face at me, and I didn't."]
@@ -148,41 +198,59 @@
   "t_money": [{"gives": ["s_tina_drawer"], "lines": [
     ["q", "Did you ever have to get change?", "cruz"],
     ["q", "You ever go in that cabinet for change?", "price"],
+    ["q", "Say you run out of ones. What do you do?", "vega"],
+    ["q", "Where does your change come from?", "bell"],
     ["a", "When I run out of ones. She says, \"Bottom drawer, count it in front of me,\" so I count it in front of her, out loud, and if I don't have them all facing the same way she makes me start over. I do it at home now. My mother thinks I'm losing my mind."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Did you ever tell anyone about that drawer?", "cruz"],
     ["q", "Who'd you tell?", "price"],
+    ["q", "Who knows about the drawer? You ever mention it?", "vega"],
+    ["q", "Who have you told about the drawer?", "bell"],
     ["a", "Who asks about a drawer? I mean, Skip knew. Skip knew before me."]
   ]}],
   "t_games": [{"gives": ["dutton"], "lines": [
     ["q", "Do the games still bring people in?", "cruz"],
     ["q", "Anybody play those things?", "price"],
+    ["q", "Anybody still play those? I was terrible at the space one.", "vega"],
+    ["q", "Who plays the games now?", "bell"],
     ["a", "There's one boy. He's, like, eleven, and he puts his quarters up on the glass in a line so nobody'll take his turn, and there's nobody there. And Cal sits right by him and does his numbers, and he gets a coffee and he doesn't drink it."]
   ]}],
   "t_prints": [{"gives": [], "prints": true, "lines": [
     ["q", "Could we take your fingerprints? So we can tell them from the others.", "cruz"],
     ["q", "We need your prints. You can say no.", "price"],
+    ["q", "Can we get your fingerprints, Tina? It's ink, it comes off.", "vega"],
+    ["q", "May we have your fingerprints? It's so that we can set them aside.", "bell"],
     ["a", "Do they stay on file? Forever? Because I'm going to be applying for things."],
     ["q", "They're only for this.", "cruz"],
     ["q", "They stay in the case.", "price"],
+    ["q", "They go in with this case. Nobody's calling a college.", "vega"],
+    ["q", "They'll be kept with this case.", "bell"],
     ["a", "Okay. Which finger?"]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "What did you touch, that night?", "cruz"],
     ["q", "What'd you put your hands on?", "price"],
+    ["q", "So what'd you touch?", "vega"],
+    ["q", "What did you handle on Wednesday?", "bell"],
     ["a", "Everything. The register, the cups, the mustard. All of it. I work there."]
   ]}],
   "t_look": [{"gives": [], "lines": [
     ["q", "Would you mind if we looked behind your counter?", "cruz"],
     ["q", "We're going to look behind the counter.", "price"],
+    ["q", "Okay if we look back there?", "vega"],
+    ["q", "May we look behind the counter?", "bell"],
     ["a", "Go ahead. Don't look at the fryer. I mean, look, but I was going to clean it Thursday."]
   ]}],
   "nora": [{"gives": [], "lines": [
     ["q", "Is she a good boss?", "cruz"],
     ["q", "What's she like, your boss?", "price"],
+    ["q", "Nora's tough, huh? She yelled at me when I was nine.", "vega"],
+    ["q", "What is Mrs. Pell like to work for?", "bell"],
     ["a", "She's strict. She checks my drawer every night, and every night it's right, and she goes, \"Hm.\" And then the one time I was late, because my mother was sick, I came in and she'd done all my onions. And she never said anything, and I never said anything, and they were terrible, they were like this big. You have to know her."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Is there something you wish you'd told her?", "cruz"],
     ["q", "You keeping anything from her?", "price"],
+    ["q", "There's something you keep not telling Nora, right?", "vega"],
+    ["q", "What have you wanted to tell her?", "bell"],
     ["a", "Why, did she say something?"]
   ], "replies": [
     {"only": "cruz", "say": "No. You looked as if there was something.", "patience": 1, "lines": [
@@ -198,65 +266,97 @@
     ]},
     {"only": "price", "say": "No. She says you count a good drawer.", "lines": [
       ["a", "She said that? Out loud?"]
-    ]}
+    ]},
+    {"only": "vega", "say": "No. I got three sisters. I know the face.", "patience": 1, "lines": [["a", "I don't have a face. What's the face?"], ["q", "That one."]]},
+    {"only": "vega", "say": "What would she have said?", "patience": -1, "law": 1, "lines": [["a", "Nothing! That's what I'm saying! There's nothing she'd say!"]]},
+    {"only": "bell", "say": "You answered with a question.", "law": 1, "lines": [["a", "Did I? Sorry. Is that bad? That was another one."]]},
+    {"only": "bell", "say": "Nothing about you. She asked if you'd been eating.", "lines": [["a", "She asked that? She told me I eat the profits."]]}
   ]}],
   "denny": [{"gives": ["s_tina_denny"], "lines": [
     ["q", "What's Denny like to work with?", "cruz"],
     ["q", "What about Denny?", "price"],
+    ["q", "What's the story with Denny? He's quiet, huh?", "vega"],
+    ["q", "What is it like to work with Denny?", "bell"],
     ["a", "Okay, so Denny gets a grape soda, and he pays for it. Every time. And I go, Denny, you work here, it's syrup, it costs like a penny. And he puts the money down, and he pushes it at me with one finger, and he stands there till I ring it up."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Does he go home when you do?", "cruz"],
     ["q", "Kid ever leave before you?", "price"],
+    ["q", "You ever see him go home?", "vega"],
+    ["q", "When does Denny leave for the night?", "bell"],
     ["a", "I've never seen him leave. I've never seen him get here, either. Like, I come in and he's there, and I go home and he's there. That's strange, isn't it? Now that I say it."]
   ]}],
   "dutton": [{"gives": [], "lines": [
     ["q", "Tell me about Cal.", "cruz"],
     ["q", "What about the games man?", "price"],
+    ["q", "What's Cal do over here all night?", "vega"],
+    ["q", "What does Mr. Dutton order?", "bell"],
     ["a", "He gets a coffee, two sugars, and he leaves it. And he used to get the chili dog, with everything, and he'd do this whole thing, \"My compliments to the chef.\" And then it was a plain hot dog. And now it's just the coffee, and he still says it, about the coffee."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "When did he stop ordering food?", "cruz"],
     ["q", "He tip?", "price"],
     ["a", "September, maybe. I thought it was a diet.", "cruz"],
-    ["a", "He used to leave a red quarter. For luck, he said.", "price"]
+    ["a", "He used to leave a red quarter. For luck, he said.", "price"],
+    ["q", "So when did it get down to just coffee?", "vega"],
+    ["a", "It was the chili dog in the summer, and then plain in September, and then, like, Halloween, it's coffee. I thought he was being good.", "vega"],
+    ["q", "When did that change?", "bell"],
+    ["a", "After Labor Day. And he used to leave a dollar under the cup, and now he leaves, like, a joke.", "bell"]
   ]}],
   "skip": [{"gives": [], "when": {"lacks": ["s_tina_met"]}, "lines": [
     ["q", "Were you friends with Skip?", "cruz"],
     ["q", "You and Lanier.", "price"],
+    ["q", "You and Skip were friends? He's a funny guy.", "vega"],
+    ["q", "How well did you know Skip?", "bell"],
     ["a", "Skip? We worked together, and he was a customer, I mean, he worked there and he was also a customer, like at the counter. I haven't seen him in, what's today?"]
   ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
     ["q", "Do you like him?", "cruz"],
     ["q", "He your boyfriend?", "price"],
+    ["q", "So you like him.", "vega"],
+    ["q", "How would you describe Skip?", "bell"],
     ["a", "He orders for both of us. Like, he'll go, \"And the lady will have,\" and it's a pretzel, he's getting me a pretzel, I made the pretzel. Is that nice? My mother says that isn't nice."]
   ]}, {"gives": ["s_tina_said"], "when": {"has": ["s_tina_met"]}, "verb": "pin", "lines": [
     ["q", "What did he want to talk about?", "cruz"],
     ["q", "What'd he want?", "price"],
+    ["q", "So what was the big talk about?", "vega"],
+    ["q", "What did you and Skip talk about, out there?", "bell"],
     ["a", "He wanted me to ask Mrs. Pell about his money. And I said, you ask her. And he goes, \"I did ask her, I asked her in front of the whole street,\" and I said yeah, I heard you, everybody heard you."],
     ["q", "Was he angry?", "cruz"],
     ["q", "He hot about it?", "price"],
+    ["q", "Was he mad?", "vega"],
+    ["q", "How did he take that?", "bell"],
     ["a", "For about a minute. Then he did the weather. He does this thing where he does the weather, for wherever you are. He goes, \"Dark behind the rink, with a chance of Tina.\""]
   ]}, {"gives": [], "when": {"lacks": ["s_tina_met"]}, "verb": "pin", "lines": [
     ["q", "When did you see him last?", "cruz"],
     ["q", "When'd you see him?", "price"],
+    ["q", "He been around lately?", "vega"],
+    ["q", "When was the last time you saw him?", "bell"],
     ["a", "Halloween. He was a vampire. He was also not allowed in, so he was a vampire in the parking lot."]
   ]}],
   "marek": [{"gives": [], "lines": [
     ["q", "Do you know Mr. Marek?", "cruz"],
     ["q", "The owner ever eat here?", "price"],
+    ["q", "The old guy, Marek, he comes in?", "vega"],
+    ["q", "What is Mr. Marek like, as a customer?", "bell"],
     ["a", "Tea. He brings his own bag, and he asks could he trouble me for hot water, every time, \"Could I trouble you,\" and then he leaves a dollar for it. For water."]
   ]}],
   "hendry": [{"gives": [], "lines": [
     ["q", "How were the Hendrys?", "cruz"],
     ["q", "The party. Any trouble?", "price"],
+    ["q", "That birthday party. Anybody throw up?", "vega"],
+    ["q", "What do you remember about the party?", "bell"],
     ["a", "One of them bit one of them, and nobody would say who. And the mother kept going, \"I'm so sorry, I'm so sorry, is there any more ice?\" And she gave me two dollars and, like, her whole life story. She was nice. She had frosting on her camera."]
   ]}],
   "pruitt": [{"gives": [], "lines": [
     ["q", "Does Mrs. Pruitt ever come over?", "cruz"],
     ["q", "Dress lady across the street. She know you?", "price"],
+    ["q", "Mrs. Pruitt ever fix you up? She put a button on me once with me still in it.", "vega"],
+    ["q", "What dealings have you had with Mrs. Pruitt?", "bell"],
     ["a", "She made my skirt longer. I didn't ask her to. I went over there for a button, and she looked at me, and she goes, \"Stand still, baby,\" and she had pins in her mouth, so what are you going to say?"]
   ]}],
   "p_tina_school": [{"gives": [], "lines": [
     ["q", "What are you going to study?", "cruz"],
     ["q", "When's school start?", "price"],
+    ["q", "So school's in January. For what?", "vega"],
+    ["q", "What will you be studying?", "bell"],
     ["a", "January ninth. Accounting. My mother wants a nurse. She says people are always going to be sick, and I said, Mama, people are always going to have money, and she goes, \"Not us,\" and I said, well, that's why."],
     ["n", "She waits for you to say something about it."]
   ], "replies": [
@@ -272,238 +372,344 @@
     {"only": "price", "say": "My wife went at night. It took her six years.", "patience": 1, "lines": [
       ["a", "Did she finish?"],
       ["q", "She runs the floor now."]
-    ]}
+    ]},
+    {"only": "vega", "say": "My grandmother would put that in the window. She'd put you in the window.", "patience": 1, "lines": [["a", "My mother put the letter on the refrigerator. She put a saint next to it."]]},
+    {"only": "vega", "say": "You're going to do my taxes. I'm calling it right now.", "lines": [["a", "Do you have receipts?"], ["q", "I've got a shoebox."], ["a", "Everybody's got a shoebox!"]]},
+    {"only": "bell", "say": "That's a good answer. What did she say to it?", "lines": [["a", "She said, \"Eat something.\""]]},
+    {"only": "bell", "say": "I went at night, for shorthand. I was the oldest one in the room.", "patience": 1, "lines": [["a", "Was it hard?"], ["q", "The first month. Then it was a job."]]}
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Is there anything that could get in the way of that?", "cruz"],
     ["q", "School know you're mixed up in this?", "price"],
+    ["q", "So nothing messes that up, right?", "vega"],
+    ["q", "What would keep you from starting in January?", "bell"],
     ["a", "Am I mixed up in it?"],
     ["q", "You work there. That's all I mean.", "cruz"],
     ["q", "You work there.", "price"],
+    ["q", "You're fine. I'm only asking.", "vega"],
+    ["q", "I didn't say so. You work in the building.", "bell"],
     ["a", "I need this job until then. I need it to stay a job."]
   ]}],
   "i_coat": [{"gives": [], "lines": [
     ["q", "You went home without this.", "cruz"],
     ["q", "This yours? It was on the hook.", "price"],
+    ["q", "Hey, is this your coat?", "vega"],
+    ["q", "This was on the hook in the back hall.", "bell"],
     ["a", "My coat! Oh my God, I was so cold. I got on the bus like this. I didn't go back for it, because, I just didn't."],
     ["q", "Because?", "cruz"],
     ["q", "Because why?", "price"],
+    ["q", "Because what? It was fifty degrees.", "vega"],
+    ["q", "You were ten steps from it.", "bell"],
     ["a", "Because I'd have had to go back in."]
   ]}],
   "i_note": [{"gives": [], "when": {"lacks": ["s_tina_met"]}, "lines": [
     ["q", "Did somebody leave this for you?", "cruz"],
     ["q", "That for you?", "price"],
+    ["q", "So who writes you notes?", "vega"],
+    ["q", "This was under the napkins, by your register.", "bell"],
     ["a", "That could be anybody. That's a lot of people's S."]
   ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
     ["q", "Did you mean to leave it there?", "cruz"],
     ["q", "You left that lying around.", "price"],
+    ["q", "He folded it up and everything. And you left it out?", "vega"],
+    ["q", "When did you read this?", "bell"],
     ["a", "I meant to throw it out."]
   ]}],
   "i_cassette": [{"gives": ["s_tina_tape"], "lines": [
     ["q", "Is this for you?", "cruz"],
     ["q", "You're T.", "price"],
+    ["q", "T. That's you, right?", "vega"],
+    ["q", "Is the T for you?", "bell"],
     ["a", "It's a tape of songs. And in between he talks about how good they are, like I'm not going to know. He dedicates one to himself."]
   ]}],
   "i_cups": [{"gives": [], "when": {"lacks": ["s_tina_met"]}, "lines": [
     ["q", "Who were you sitting with?", "cruz"],
     ["q", "Pink one's yours. Whose is the other?", "price"],
+    ["q", "You got two cups here. Who got the other one?", "vega"],
+    ["q", "There are two cups. Tell me about the second.", "bell"],
     ["a", "Those are me. I had two, because the ice machine was being weird and it kept giving me, like, one cube, so I started over."],
     ["q", "And the cigarette?", "cruz"],
     ["q", "You smoke?", "price"],
+    ["q", "Okay, and who's smoking in the soda?", "vega"],
+    ["q", "And what is in the bottom of this one?", "bell"],
     ["a", "Somebody must've left that. People leave everything out there, like, one time there was a cake. I don't know who."]
   ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
     ["q", "He came inside?", "cruz"],
     ["q", "So he was in here.", "price"],
+    ["q", "You brought him in? Past Nora?", "vega"],
+    ["q", "When was he inside?", "bell"],
     ["a", "For one song. I put his cigarette out in the cup, and I put him under the counter when Denny came by."]
   ]}],
   "i_bottle": [{"gives": [], "when": {"lacks": ["s_tina_met"]}, "lines": [
     ["q", "Somebody was drinking out by the back door.", "cruz"],
     ["q", "Beer out back. You see it?", "price"],
+    ["q", "Somebody left a beer out by the crate. Not even finished.", "vega"],
+    ["q", "There was half of a beer by the back steps.", "bell"],
     ["a", "I don't drink. I'm nineteen. Nineteen's legal, I looked it up. I don't, though."]
   ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
     ["q", "That's the one you shared?", "cruz"],
     ["q", "That it?", "price"],
+    ["q", "So that's the famous beer.", "vega"],
+    ["q", "And this is from that night?", "bell"],
     ["a", "It tasted like a penny. Do people really like it?"]
   ]}],
   "i_crate2": [{"gives": [], "lines": [
     ["q", "Do you sit out here?", "cruz"],
     ["q", "That your chair?", "price"],
+    ["q", "This where you take your break?", "vega"],
+    ["q", "Who uses this seat?", "bell"],
     ["a", "On my break. You can still hear the music."]
   ]}],
   "i_butts": [{"gives": [], "lines": [
     ["q", "Do you know whose these are?", "cruz"],
     ["q", "Who smokes these?", "price"],
+    ["q", "Somebody smoked about a pack back here. Any idea?", "vega"],
+    ["q", "Do you recognize the brand?", "bell"],
     ["a", "I don't know whose. I don't smoke."],
     ["q", "You sit out here, though.", "cruz"],
     ["q", "But you've seen them.", "price"],
+    ["q", "But it's right where you sit.", "vega"],
+    ["q", "They're beside your seat.", "bell"],
     ["a", "Well, they're not Denny's, he doesn't. And they're not Mrs. Pell's, because hers always have lipstick, this one color, I don't think they even make it anymore. So I don't know."]
   ]}],
   "i_register": [{"gives": [], "lines": [
     ["q", "Is this your count?", "cruz"],
     ["q", "You ring this?", "price"],
+    ["q", "That's your tape, off the register?", "vega"],
+    ["q", "Did you run this total?", "bell"],
     ["a", "That's mine. It balances. You can write that part down."]
   ]}],
   "i_phonewall": [{"gives": [], "lines": [
     ["q", "Is that your writing, by the telephone?", "cruz"],
     ["q", "Skip's number. That's you, with the sun.", "price"],
+    ["q", "That sun by the phone. Who drew the sun?", "vega"],
+    ["q", "Who wrote this number on the wall?", "bell"],
     ["a", "It's a daisy. How'd you know it was me?"]
   ]}],
   "i_schedule": [{"gives": [], "lines": [
     ["q", "You closed with Denny on Wednesday.", "cruz"],
     ["q", "You were on Wednesday.", "price"],
+    ["q", "You and Denny had Wednesday.", "vega"],
+    ["q", "This has you closing on Wednesday, with Denny.", "bell"],
     ["a", "Me and Denny. We always close Wednesdays."]
   ]}],
   "i_notices": [{"gives": [], "lines": [
     ["q", "Denny wrote the bus times out for you.", "cruz"],
     ["q", "Last bus is 11:05. Says so right here.", "price"],
+    ["q", "Who wrote out the bus times? That's nice.", "vega"],
+    ["q", "Is this the schedule you go by?", "bell"],
     ["a", "He made the fives look like S's. I missed it twice."]
   ]}],
   "i_sums": [{"gives": [], "lines": [
     ["q", "Who was sitting there?", "cruz"],
     ["q", "Who does numbers on a napkin?", "price"],
+    ["q", "Somebody's doing homework on your napkins.", "vega"],
+    ["q", "Who wrote these figures?", "bell"],
     ["a", "Cal. It's always the same numbers. I threw one out last week, and I came back from the sink and he had his whole arm in the barrel, and I go, \"Cal, I'll get you another napkin,\" and he goes, \"Not like that one.\""]
   ]}],
   "i_quarters": [{"gives": [], "lines": [
     ["q", "Whose are these?", "cruz"],
     ["q", "Red quarters. Yours?", "price"],
+    ["q", "Who painted the quarters?", "vega"],
+    ["q", "Why are some of these red?", "bell"],
     ["a", "That's my lucky cup. Cal says it isn't luck, it's nail polish."]
   ]}],
   "i_sticker": [{"gives": [], "lines": [
     ["q", "Do you know what these are?", "cruz"],
     ["q", "Bank stickers. When'd those show up?", "price"],
+    ["q", "You know who put the stickers on the games?", "vega"],
+    ["q", "When did these labels go on?", "bell"],
     ["a", "A man came and put them on, he had a list and a little roller, and he was really careful to get the bubbles out. And Cal bought everybody a soda. So I thought it was a good thing. Was it not a good thing?"]
   ]}],
   "i_photo": [{"gives": ["hendry"], "lines": [
     ["q", "Do you remember this?", "cruz"],
     ["q", "Look at the back of this picture.", "price"],
+    ["q", "You see what's on the other side of this?", "vega"],
+    ["q", "What do you see behind the girl?", "bell"],
     ["a", "That's Emily. And that's Cal's cans, and that's my foot."]
   ]}],
   "i_tape": [{"gives": [], "lines": [
     ["q", "Did you see this, on the latch?", "cruz"],
     ["q", "You walk right past that. You see it?", "price"],
+    ["q", "There was tape on that door, right by the lock. You see that?", "vega"],
+    ["q", "This was on the latch when you went out. What did you notice?", "bell"],
     ["a", "No. It's black. I was looking at my watch."]
   ]}],
   "i_partysheet": [{"gives": [], "lines": [
     ["q", "Did the party run late?", "cruz"],
     ["q", "When'd they clear out?", "price"],
+    ["q", "This says four o'clock. They get out at four?", "vega"],
+    ["q", "What time did the party leave?", "bell"],
     ["a", "Way late. It's four-thirty, and they've got the coats on and everything, and one of them's only got the one shoe. So I'm on my stomach under a table looking for a shoe, in my white pants."]
   ]}],
   "i_banned": [{"gives": [], "lines": [
     ["q", "You have to look at this all night.", "cruz"],
     ["q", "That picture's right by your counter.", "price"],
+    ["q", "They got him up right next to your mustard.", "vega"],
+    ["q", "How long has this been by your counter?", "bell"],
     ["a", "I used to turn it around. She'd turn it back."]
   ]}],
   "i_frank": [{"gives": [], "lines": [
     ["q", "Did she ever tell you about Frank?", "cruz"],
     ["q", "Know who that is?", "price"],
+    ["q", "That's Frank, huh? I remember him a little. Big hands.", "vega"],
+    ["q", "What do you know about her husband?", "bell"],
     ["a", "That's her husband. She says good night to him. When she thinks everybody's gone she goes, \"Night, Frank,\" and she does the lights. She doesn't know I know. Don't tell her I know."]
   ]}],
   "i_mug": [{"gives": [], "lines": [
     ["q", "It got broken.", "cruz"],
     ["q", "Boss's mug. Broken.", "price"],
+    ["q", "That's Nora's cup. Somebody broke it.", "vega"],
+    ["q", "Was this Mrs. Pell's?", "bell"],
     ["a", "No! That's her mug, she's had it since, like, before me. Okay. So I know what I'm getting her for Christmas."]
   ]}],
   "s_nora_closing": [{"gives": [], "lines": [
     ["q", "Nora says you left at ten-thirty exactly.", "cruz"],
     ["q", "Boss has you out the door at ten-thirty.", "price"],
+    ["q", "Nora's got you going out at ten-thirty.", "vega"],
+    ["q", "Mrs. Pell says you left at half past ten.", "bell"],
     ["a", "Then I did. She'd know."]
   ]}],
   "s_denny_stayed": [{"gives": [], "lines": [
     ["q", "Denny's been living in the repair room.", "cruz"],
     ["q", "Kid sleeps in the back. You know?", "price"],
+    ["q", "You know where Denny lives? He lives in with the skates.", "vega"],
+    ["q", "Denny sleeps in the repair room. What did you know about that?", "bell"],
     ["a", "Living there? Like, sleeping there? Since when? He told me he had a place. He told me it had a pool. Oh my God, the soup. He asked me about soup."]
   ]}],
   "s_denny_van": [{"gives": [], "lines": [
     ["q", "Somebody drove off through the alley.", "cruz"],
     ["q", "Light-colored van or truck, out the alley, no lights. Later on.", "price"],
+    ["q", "Somebody went out the alley with no lights on.", "vega"],
+    ["q", "A light-colored van or truck went out through the alley, unlit.", "bell"],
     ["a", "I was on the bus by then. What time? I was on the bus."]
   ]}],
   "s_dutton_closet": [{"gives": ["s_tina_closet"], "lines": [
     ["q", "Somebody knew that Mrs. Pell was in the closet. Did you talk about it with anyone?", "cruz"],
     ["q", "The closet. Who'd you tell?", "price"],
+    ["q", "The closet. You tell anybody about that?", "vega"],
+    ["q", "Who have you told about the closet?", "bell"],
     ["a", "Is that a secret? Nobody said it was a secret. She told me when I came in, and I told my mother, and my mother told God."],
     ["q", "Nobody else?", "cruz"],
     ["q", "Not Dutton?", "price"],
+    ["q", "That's it? Not one person at the counter?", "vega"],
+    ["q", "And at work?", "bell"],
     ["a", "I haven't seen Cal. He comes on Wednesdays."]
   ]}],
   "s_nora_skipback": [{"gives": [], "lines": [
     ["q", "Mrs. Pell heard Skip say he'd get paid one way or the other.", "cruz"],
     ["q", "Lanier made threats out front. You hear that?", "price"],
+    ["q", "They all heard Skip, out front. One way or the other, he says.", "vega"],
+    ["q", "Skip said something on the sidewalk in October. Were you there?", "bell"],
     ["a", "He says things. He didn't mean it like that. Did she think he meant it like that?"]
   ]}],
   "s_dutton_skip": [{"gives": [], "lines": [
     ["q", "Mr. Dutton remembers Skip being angry.", "cruz"],
     ["q", "Dutton says watch the DJ.", "price"],
+    ["q", "Cal says Skip was hot.", "vega"],
+    ["q", "Mr. Dutton was there too, he says.", "bell"],
     ["a", "Cal laughed the whole time. He gave him a quarter."]
   ]}],
   "s_skip_october": [{"gives": [], "lines": [
     ["q", "Skip says he hasn't been around since October.", "cruz"],
     ["q", "Lanier says he hasn't been near here in two months.", "price"],
+    ["q", "Skip told me October. He hasn't been by since October.", "vega"],
+    ["q", "Skip says that he was last there in October.", "bell"],
     ["a", "Right. Yes. October. That's what I heard too."]
   ]}],
   "s_skip_met": [{"gives": ["s_tina_met"], "when": {"lacks": ["s_tina_met"]}, "lines": [
     ["q", "Skip told us he was here. You don't have to cover for him any more.", "cruz"],
     ["q", "Lanier gave it up. He was out back with you.", "price"],
+    ["q", "Skip told me, Tina. It's okay. You can let go of it.", "vega"],
+    ["q", "Skip has told me that he was with you.", "bell"],
     ["a", "He told you? I made up a whole bird! I made up a towel!"],
     ["q", "Tell me the real one.", "cruz"],
     ["q", "So let's have it.", "price"],
+    ["q", "It was a great towel. So what happened?", "vega"],
+    ["q", "I liked the towel. What was there instead?", "bell"],
     ["a", "Half past ten. Half a beer. He went down the alley, and I went around the front."]
   ]}],
   "s_skip_tape": [{"gives": [], "lines": [
     ["q", "Skip saw tape on the latch when you came out.", "cruz"],
     ["q", "Lanier saw tape on that door. You didn't?", "price"],
+    ["q", "Skip says there was tape on that latch. He saw it.", "vega"],
+    ["q", "Skip noticed the tape, as you came out.", "bell"],
     ["a", "He never said. He could've said! I'd have gone back in."]
   ]}],
   "s_pruitt_tall": [{"gives": [], "lines": [
     ["q", "Mrs. Pruitt saw somebody tall hurrying off.", "cruz"],
     ["q", "Somebody tall, in a hurry, quarter to twelve.", "price"],
+    ["q", "Mrs. Pruitt saw a tall guy, moving fast.", "vega"],
+    ["q", "Mrs. Pruitt saw a tall person, hurrying.", "bell"],
     ["a", "Skip's not that tall. I mean, whoever it was."]
   ]}],
   "s_nora_out": [{"gives": [], "lines": [
     ["q", "Did you hear the games are going?", "cruz"],
     ["q", "Games are out by the thirty-first.", "price"],
+    ["q", "You know Cal's games are leaving?", "vega"],
+    ["q", "The games have to be out by the end of the month.", "bell"],
     ["a", "Everything's going, I think. There was a man here with a tape measure, and he measured my counter. He wrote it down and he said thank you. What would he want with my counter?"]
   ]}],
   "s_marek_sale": [{"gives": [], "lines": [
     ["q", "Did you know that Mr. Marek's selling?", "cruz"],
     ["q", "Building's getting sold. You hear that?", "price"],
+    ["q", "You know Marek's selling the place?", "vega"],
+    ["q", "Mr. Marek has found a buyer.", "bell"],
     ["a", "I heard him say \"closing\" on the pay phone. I thought he meant ten-thirty. Does Mrs. Pell know?"],
     ["q", "She's hearing it from him.", "cruz"],
-    ["q", "Not your worry.", "price"]
+    ["q", "Not your worry.", "price"],
+    ["q", "She will. He's going to tell her.", "vega"],
+    ["q", "Mr. Marek would like to tell her himself.", "bell"]
   ]}],
   "r_skip_record": [{"gives": [], "lines": [
     ["q", "Skip could go to jail for being here.", "cruz"],
     ["q", "He's on probation. You know that?", "price"],
+    ["q", "You know Skip's not supposed to be anywhere near there?", "vega"],
+    ["q", "There's an order that says Skip can't be on the property.", "bell"],
     ["a", "Why do you think I made up a bird?"]
   ]}],
   "r_dutton_debt": [{"gives": [], "lines": [
     ["q", "Cal owes the bank a lot of money.", "cruz"],
     ["q", "Dutton's three payments behind.", "price"],
+    ["q", "Cal's into the bank for a lot.", "vega"],
+    ["q", "Mr. Dutton has fallen behind with his bank.", "bell"],
     ["a", "So it wasn't a diet."]
   ]}],
   "r_paper": [{"gives": [], "lines": [
     ["q", "Did you see the paper?", "cruz"],
     ["q", "It's in the paper about the closet.", "price"],
+    ["q", "You see they put the closet in the Courier?", "vega"],
+    ["q", "The Courier wrote about the closet. Have you read it?", "bell"],
     ["a", "My mother cut it out. She's mailing it to my grandmother."]
   ]}],
   "s_tina_closing": [{"gives": [], "verb": "pin", "lines": [
     ["q", "How did Mrs. Pell seem?", "cruz"],
     ["q", "Where was the money?", "price"],
     ["a", "Tired. She said \"Take a sweater.\" I should've taken my coat.", "cruz"],
-    ["a", "On the desk. In front of her. In rows.", "price"]
+    ["a", "On the desk. In front of her. In rows.", "price"],
+    ["q", "So you bring her the tape. She say anything?", "vega"],
+    ["a", "She goes, \"Right to the penny,\" and she doesn't look up. And then she goes, \"You look tired.\" And I was so happy. I don't know why I was so happy.", "vega"],
+    ["q", "When you brought her the tape, what was on the desk?", "bell"],
+    ["a", "All the money. In, like, little stacks, with the heads the same way. And her good pen.", "bell"]
   ]}],
   "s_tina_home": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Where did the lady with the birdcage get off?", "cruz"],
     ["q", "Which stop did she get off at?", "price"],
+    ["q", "So this lady, with the cage. What'd she look like?", "vega"],
+    ["q", "Describe the woman with the birdcage.", "bell"],
     ["a", "Um. Before me? It was a big cage. She had to go sideways. I think she had a hat."]
   ]}],
   "s_tina_met": [{"gives": [], "verb": "pin", "lines": [
     ["q", "When did he leave?", "cruz"],
     ["q", "Which way'd he go, and when?", "price"],
+    ["q", "When'd he take off? Which way?", "vega"],
+    ["q", "What time did he leave you, and which way did he walk?", "bell"],
     ["a", "Five to eleven. Down the alley. He walks backward so he can wave."]
   ]}],
   "s_tina_latch": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Have you told Mrs. Pell?", "cruz"],
     ["q", "You felt it, and you kept walking.", "price"],
+    ["q", "You tell Nora about the click?", "vega"],
+    ["q", "Who have you told that the door didn't catch?", "bell"],
     ["a", "I keep starting to. I get as far as \"Mrs. Pell,\" and then I say something about buns. Do I have to?"]
   ], "replies": [
     {"only": "cruz", "say": "Not today. But I'd do it before somebody else does.", "patience": 1, "lines": [
@@ -519,71 +725,105 @@
     ]},
     {"only": "price", "say": "Yes.", "patience": -1, "lines": [
       ["a", "Okay. I knew you'd say yes."]
-    ]}
+    ]},
+    {"only": "vega", "say": "No rush. But bring her a coffee when you do it.", "patience": 1, "lines": [["a", "She'll know. If I bring her a coffee, she'll know right away."], ["q", "So then you're halfway done."]]},
+    {"only": "vega", "say": "Somebody's going to ask you out loud, Tina. With her sitting there.", "patience": -1, "law": 1, "lines": [["a", "Oh my God. In the same room?"]]},
+    {"only": "bell", "say": "She'd want to know. I would.", "patience": 1, "lines": [["a", "Would you be mad?"], ["q", "No. I'd want the time, and the door, and that's all."]]},
+    {"only": "bell", "say": "You should be the one to tell her.", "patience": -1, "lines": [["a", "I know. I know I should. I hate that."]]}
   ]}],
   "s_tina_said": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Did you ask her for him?", "cruz"],
     ["q", "You going to ask her?", "price"],
+    ["q", "So did you ask Nora, about his money?", "vega"],
+    ["q", "What did you say to Mrs. Pell about it?", "bell"],
     ["a", "I was working up to it. Then this happened. You can't ask her now, can you?"]
   ]}],
   "s_tina_drawer": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Would anybody see you do it?", "cruz"],
     ["q", "Who's standing there when she opens it?", "price"],
+    ["q", "Who sees you, when you go in the drawer?", "vega"],
+    ["q", "Who is in the room when you count it?", "bell"],
     ["a", "Whoever's getting a coffee. Cal's usually sitting on the desk."]
   ]}],
   "s_tina_denny": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Has he seemed worried?", "cruz"],
     ["q", "He ever ask to borrow money?", "price"],
+    ["q", "He doing okay, Denny? For money?", "vega"],
+    ["q", "What else have you noticed about him?", "bell"],
     ["a", "He asked me what soup costs. And I go, a dollar ten. And he goes, no, like if you made it yourself."]
   ]}],
   "s_tina_closet": [{"gives": [], "verb": "pin", "lines": [
     ["q", "When did you tell them?", "cruz"],
     ["q", "When was this?", "price"],
+    ["q", "When'd you tell your mom?", "vega"],
+    ["q", "What day was this?", "bell"],
     ["a", "Thursday. Right after I got off the phone with Mrs. Pell. I was upset. I tell people things when I'm upset."]
   ]}],
   "s_tina_tape": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Did you like it?", "cruz"],
     ["q", "When'd he give you that?", "price"],
     ["a", "Side A.", "cruz"],
-    ["a", "It just showed up. In the booth.", "price"]
+    ["a", "It just showed up. In the booth.", "price"],
+    ["q", "He made you a whole tape. Was it any good?", "vega"],
+    ["a", "Side A was. Side B he sings.", "vega"],
+    ["q", "How did this come to you?", "bell"],
+    ["a", "He left it in the booth with a T on it. And Mrs. Pell dusts up there. I about died.", "bell"]
   ]}],
   "driver": [{"gives": [], "lines": [
     ["q", "Do you know the man who drives the 11:05?", "cruz"],
     ["q", "The bus driver. He know you?", "price"],
+    ["q", "The guy on the 11:05, with the thermos. You two are pals?", "vega"],
+    ["q", "What do you know about the driver of the 11:05?", "bell"],
     ["a", "Lloyd. He's got two girls, one of them's going to be a dentist. When it's cold he turns the heat up before my stop so it's warm when I get on. Did he say something about the bird?"]
   ]}],
   "s_driver_runner": [{"gives": ["s_tina_met"], "when": {"lacks": ["s_tina_met"]}, "lines": [
     ["q", "The driver waited for you. You were running.", "cruz"],
     ["q", "You had thirty-five minutes. The driver says you ran.", "price"],
+    ["q", "The bus guy says you came running.", "vega"],
+    ["q", "The driver says he held the bus, and that you were running.", "bell"],
     ["a", "I lost track of the time."],
     ["q", "Doing what?", "cruz"],
     ["q", "With who?", "price"],
+    ["q", "With nobody? You lost it all by yourself?", "vega"],
+    ["q", "What were you doing at the time?", "bell"],
     ["a", "Okay. It was with Skip, out back, and we had a beer, and he left first. And then I looked at my watch, and I ran, and that's the part I didn't tell you."]
   ]}, {"gives": [], "when": {"has": ["s_tina_met"]}, "lines": [
     ["q", "The driver says he turned the heat up for you.", "cruz"],
     ["q", "Driver says you were running.", "price"],
+    ["q", "The bus guy worries about you.", "vega"],
+    ["q", "The driver remembers you from that night.", "bell"],
     ["a", "He always says don't run. Then he looks at his clock."]
   ]}],
   "manny": [{"gives": ["s_tina_manny"], "lines": [
     ["q", "Do you know Manny Delgado?", "cruz"],
     ["q", "Delgado. From the garage. You know him?", "price"],
+    ["q", "You know the kid from Reyes's garage? Manny?", "vega"],
+    ["q", "Who is Manny Delgado?", "bell"],
     ["a", "Manny? Sure. He uses, like, forty napkins, because of his hands, and he says sorry for every one. \"Sorry. Can I get one more? Sorry.\" And he always says \"ma'am,\" and I'm two years younger than him."],
     ["q", "Was he here on Wednesday?", "cruz"],
     ["q", "He in Wednesday?", "price"],
+    ["q", "He come in that night?", "vega"],
+    ["q", "When did you last see him?", "bell"],
     ["a", "Yeah. He had a soda, the big one, and he skated a little. And then he was gone before the last song, which, he always stays for the last song."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "How did he seem to you?", "cruz"],
     ["q", "Anything off about him?", "price"],
+    ["q", "He seem okay?", "vega"],
+    ["q", "How was he different, that night?", "bell"],
     ["a", "He was quiet. He's usually, like, telling me about somebody's car. And he tipped me a dollar, and he doesn't have a dollar. I thought maybe he met somebody."]
   ]}],
   "i_ticket": [{"gives": ["s_tina_manny", "manny"], "lines": [
     ["q", "Did anybody from Reyes Auto come in on Wednesday?", "cruz"],
     ["q", "Who comes in here from Reyes Auto?", "price"],
+    ["q", "This is one of Reyes's tickets. My cousin's got a drawer full. Who dropped it?", "vega"],
+    ["q", "How could this have come to be in the office?", "bell"],
     ["a", "That's got to be Manny's, look, it's got a thumb on it. He was here Wednesday. He got a soda, and he left at, like, ten-ish. He empties his pockets out on my counter to find the quarters, and it's all those yellow papers and a spark plug. Is he in trouble? He's nice."]
   ]}],
   "s_nora_threat": [{"gives": [], "lines": [
     ["q", "The man told Mrs. Pell he'd come back.", "cruz"],
     ["q", "He threatened your boss. She tell you?", "price"],
+    ["q", "He told Nora he'd be back, if she talked. She tell you that?", "vega"],
+    ["q", "He threatened Mrs. Pell, through the door. What has she said to you?", "bell"],
     ["a", "No! He said that to her?"],
     ["n", "She puts the cloth down."],
     ["a", "She's been making me leave at ten. She said it was slow. It wasn't slow."]
@@ -594,11 +834,17 @@
     ["a", "Okay. There was no bird."],
     ["q", "It's all right. What was there?", "cruz"],
     ["q", "Didn't think so.", "price"],
+    ["q", "It was a good bird. So who was out there?", "vega"],
+    ["q", "Take your time. What was there?", "bell"],
     ["a", "Skip was out back. He's not allowed, so I didn't say. We had one beer, half each, and he left at five to eleven, down the alley."],
     ["q", "Thank you for telling me.", "cruz"],
     ["q", "And you?", "price"],
     ["a", "Is he going to know it was me who told?", "cruz"],
-    ["a", "I ran for the bus.", "price"]
+    ["a", "I ran for the bus.", "price"],
+    ["q", "That's all I wanted to know. You did good.", "vega"],
+    ["a", "You're not going to put him in jail, right? For half a beer?", "vega"],
+    ["q", "Thank you, Tina. And after that?", "bell"],
+    ["a", "After that I ran. And I had his jacket smell on me the whole way home, and my mother goes, \"Who smokes?\"", "bell"]
   ]}
  },
  "denials": {
@@ -660,6 +906,8 @@
    ["a", "Oh my God. Was it the bus driver?"],
    ["q", "Tell me what they saw.", "cruz"],
    ["q", "Tell it.", "price"],
+   ["q", "What'd they see? You tell me first.", "vega"],
+   ["q", "What would they have seen?", "bell"],
    ["a", "Me and Skip. Out by the crate. It was twenty minutes and it was half a beer."]
  ]}, {"gives": [], "believed": true, "lines": [
    ["a", "Really? Me? Are you sure they didn't mean my cousin?"]
@@ -701,9 +949,13 @@
   "strong": [{"gives": ["p_tina_school"], "lines": [
     ["q", "You're quick with numbers.", "cruz"],
     ["q", "So. You run this whole counter yourself?", "price"],
+    ["q", "You're fast on that thing. You ever mess up?", "vega"],
+    ["q", "You add in your head, before the register does.", "bell"],
     ["a", "I like when it comes out even. It's, like, the best part of the day. Everybody's yelling, and there's mustard on everything, and then you add it up and it's right, and nobody can say it isn't. I start school in January. Accounting. I've got a jar."],
     ["q", "Good for you.", "cruz"],
     ["q", "A jar.", "price"],
+    ["q", "Good. Hide the jar.", "vega"],
+    ["q", "What's in the jar?", "bell"],
     ["a", "It's a big jar. My mother keeps putting it back with the mayonnaise."]
   ]}, {"gives": [], "lines": [
     ["q", "Where's your family from?", "cruz"],
@@ -711,32 +963,53 @@
     ["a", "Port-au-Prince. I was four. I remember a blue door, and my mother says it was green, and we fight about it. Do you remember when you were four?", "cruz"],
     ["q", "I remember my grandmother's shoes.", "cruz"],
     ["a", "The grilled cheese. Nobody orders it. You want one?", "price"],
-    ["q", "Yes.", "price"]
+    ["q", "Yes.", "price"],
+    ["q", "You got brothers and sisters?", "vega"],
+    ["a", "Two brothers. They eat. That's, like, their whole personality. You?", "vega"],
+    ["q", "Three sisters. They talk.", "vega"],
+    ["q", "What do you do on your break?", "bell"],
+    ["a", "I read the bus schedule. I know that's sad. I like knowing when things are.", "bell"]
   ]}, {"gives": [], "lines": [
     ["q", "Are you warm enough?", "cruz"],
     ["q", "You do this every night?", "price"],
     ["a", "I will be when I get my coat back. When do I get my coat back?", "cruz"],
-    ["a", "Five nights. Mondays I sleep.", "price"]
+    ["a", "Five nights. Mondays I sleep.", "price"],
+    ["q", "You eating anything, besides pretzels?", "vega"],
+    ["a", "My mother sends rice. She sent enough for you, too. She doesn't know you, but she's worried about you.", "vega"],
+    ["q", "Do you ever close by yourself?", "bell"],
+    ["a", "No. Mrs. Pell won't let anybody. She says one person's a mistake and two's a job.", "bell"]
   ]}],
   "fair": [{"gives": ["p_tina_school"], "lines": [
     ["q", "What would you be doing, if you weren't here?", "cruz"],
     ["q", "So. This the career?", "price"],
+    ["q", "You don't want to run this place someday?", "vega"],
+    ["q", "Where would you like to be, in five years?", "bell"],
     ["a", "No. I mean, it's a good job. But I've got school in January, and I'm going to have a desk."]
   ]}, {"gives": [], "lines": [
     ["q", "Who taught you to stack them like that?", "cruz"],
     ["q", "That's a lot of cups.", "price"],
+    ["q", "Look at that. You could charge people to see that.", "vega"],
+    ["q", "How many cups is that?", "bell"],
     ["a", "I do the pyramid when I'm nervous. That's nine levels. I've never done nine. Don't lean on that."]
   ]}],
   "weak": [{"gives": ["p_tina_school"], "lines": [
     ["q", "Do you want to sit down?", "cruz"],
     ["q", "You sleep all right?", "price"],
     ["a", "I've been sitting since Thursday. I've got school in three weeks, and I can't read a page.", "cruz"],
-    ["a", "No. I've got school in three weeks, and I lie there and do sums.", "price"]
+    ["a", "No. I've got school in three weeks, and I lie there and do sums.", "price"],
+    ["q", "You getting any sleep?", "vega"],
+    ["a", "Not a lot. I keep hearing the door. And then I get up and do the chapter on ledgers, and that works pretty good.", "vega"],
+    ["q", "You've cleaned that already.", "bell"],
+    ["a", "I know. I've got a book open back here and I read the same page about, like, debits. So I clean it.", "bell"]
   ]}, {"gives": [], "lines": [
     ["q", "That's a nice color.", "cruz"],
     ["q", "What's in the pot?", "price"],
     ["a", "It's called Bubble Gum. It comes off on everything.", "cruz"],
-    ["a", "Hot water. I just like to have it going.", "price"]
+    ["a", "Hot water. I just like to have it going.", "price"],
+    ["q", "What do you call that, on your nails?", "vega"],
+    ["a", "\"Cotton Candy.\" I chew it off by Friday. My mother says it's cheaper than lunch.", "vega"],
+    ["q", "That's a small book for a large purse.", "bell"],
+    ["a", "It's vocabulary. Accounting has, like, a whole other English.", "bell"]
   ]}]
  },
  "rights": {
@@ -744,6 +1017,8 @@
     ["a", "My mother said don't sign anything."],
     ["q", "She's a careful woman. This only says you heard me. You don't have to talk to me at all.", "cruz"],
     ["q", "It says you heard it. You want to talk?", "price"],
+    ["q", "My mother says that too. It's only so they know I read it to you. So, you want to talk to me, or no?", "vega"],
+    ["q", "That's sound advice. You'd be signing that I read it. Do you want to talk to me?", "bell"],
     ["a", "I'll sign that I heard it. Okay. Ask me."]
   ]},
   "again": {"gives": [], "lines": [

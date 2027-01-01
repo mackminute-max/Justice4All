@@ -24,7 +24,9 @@ The Starlite robbery from jury selection to the record that goes in the drawer. 
 
 - Everybody hears what is asked in jury selection. The defense sends people home for what they have said out loud, never for who they are, and a test checks that the code doesn't look.
 - A defense that can't choose yet between two versions waits with its opening. After the State rests it can choose again, from everything the jury heard, and still only calls the people it had named.
-- When the State rests, the trial checks quietly that something proved each part of the charge. If not, the judge asks once, in chambers, and the answer is something the jury heard. `inferred` in the case data lists what comes close enough. Otherwise the charge comes down or the case is dismissed.
+- Between witnesses, Counsel table shows which parts of the charge the jury has heard evidence for. A point to argue means there may be enough to answer the judge in chambers. A check says nothing about how the jury will vote.
+- You can also call somebody outside the original list. Pick a name and an introduction or a first subject, then choose who asks. The subject goes on the clipboard. You still have to ask, preparation still costs time and the same three-witness limit applies.
+- When the State rests, the trial checks that something proved each part of the charge. If not, the judge asks once, in chambers, and the answer is something the jury heard. `inferred` in the case data lists what comes close enough. Otherwise the charge comes down or the case is dismissed.
 - What the judge kept out, or what the State held back, also leads to chambers. The second time the State brings up something that was kept out, it's a mistrial. There is never a second trial.
 - A promise from an opening counts against whoever didn't keep it, on both sides.
 - The wrap-up says what moved the jury, and opens the thing it was about. It never says if the verdict was right. `record()` is what a campaign can keep.
@@ -68,6 +70,14 @@ The second checks mouse, touch and keyboard. The third presses random buttons fo
 
 - A witness never tells the jury something in the same words as in the interview. `talk.own` is written again for court, and `tests/test_dialogue.gd` compares the two.
 - Witnesses can push back at a lawyer. When a judge steps in, it is said in the narration ("The judge tells him to answer").
+- What a detective says on the stand is written once, for whoever is there. `data/prosecution/detectives.json` has each one's own way of saying it, looked up by the usual words (`in_own_words` in `trial.gd`). Change the usual words and the test says which of these no longer fit. The facts have to be the same in all of them.
+- `hall.detectives` in a case is what the two detectives say on the bench outside, by pairing.
 - `police.promise` in `rules.json`: a promise a detective made in an interview (`court["said"]`) is read back in cross, once the jury has heard from that person. It has no mark, so it isn't held against the case.
 - `fed` in a case: statement -> the things that give it away. If the detective had already told or shown one of them before the statement was made (`first_words[...]["shown"]`), the defense asks who brought it up first, and the statement counts as questioned (`shaken`).
 - `hall` in a case: what the two prosecutors and the defense lawyer say outside the courtroom before the openings, by whoever leads for the State. Nothing said there is about who did it.
+
+## Pictures in court
+
+The trial is testimony. Nothing a witness says is ever drawn. A page in the Case File shows who said it, and a thing shows its black and white photograph, which is also held up beside the witness once somebody has been asked about it. Comic pages in court only show the courtroom, the lawyers and the jury.
+
+A picture of Miami comes before each session of preparation, before the day of the trial and before the sentencing. The days and their weekdays are under `pretrial` in the case's court file.

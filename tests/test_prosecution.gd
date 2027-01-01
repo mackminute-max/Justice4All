@@ -28,9 +28,34 @@ func _state(trial: Trial) -> String:
 	return JSON.stringify([trial.stage, trial.witness, trial.heard, trial.standing, trial.broken, trial.nerves, trial.attention, trial.trust, trial.asked, trial.log, trial.face, trial.outcome, trial.moments, trial.case_file])
 
 
+func test_counsel_table_requires_a_real_witness_and_question() -> void:
+	var trial := _trial(0)
+	for command: Dictionary in [{"type": "begin", "team": ["cole", "grant"]}, {"type": "openings_done"}]:
+		equal(trial.dispatch(command), "", "open the trial")
+	var call_price := {"type": "call", "by": "grant", "witness": "price"}
+	ok("price" not in trial.order, "Price was not on this list")
+	ok(trial.dispatch(call_price.merged({"subject": "s_nora_robbery"})) != "", "he can't repeat Nora's story")
+	ok(trial.called.is_empty() and trial.first_question.is_empty(), "no slot lost on refusal")
+	equal(trial.dispatch(call_price.merged({"subject": "i_tape"})), "", "call someone off the list")
+	var again: Trial = Trial.restore(trial.to_save())
+	equal(again.subjects("price")[0], "i_tape", "the question is on the clipboard after loading")
+	ok(not again.is_ready("i_tape") and not again.heard.has("i_tape"), "neither prepared nor in evidence")
+	equal(again.dispatch({"type": "say", "verb": "ask", "subject": "i_tape"}), "", "ask the question")
+	ok(again.heard.has("i_tape") and not again.heard["i_tape"]["lab"], "the detective can't give the lab result")
+
+
+func test_counsel_table_tracks_heard_proof() -> void:
+	var trial := _in_court(0)
+	ok(not trial.covered("taking") and trial.on_record("taking").is_empty(), "the plan alone proves nothing")
+	equal(trial.dispatch({"type": "say", "verb": "ask", "subject": "s_nora_robbery"}), "", "hear Nora")
+	for part: String in ["taking", "fear", "firearm"]:
+		ok(trial.covered(part) and "s_nora_robbery" in trial.on_record(part), "her account covers " + part)
+	ok(not trial.covered("identity") and trial._missing_part() == "identity", "the record still needs a link")
+
+
 func test_prosecution_plays_to_the_end() -> void:
 	var endings := {}
-	for which in 11:
+	for which in 15:
 		for skill: String in ["good", "plain", "random"]:
 			for run in 3:
 				var trial := _trial(which)
@@ -187,15 +212,16 @@ func test_prosecution_data_is_complete() -> void:
 			for ask: Dictionary in court["cross"][who][role]:
 				ok(ask["text"] != "" and ask["answer"] != "" and (ask["repair"].is_empty() or ask["repaired"] != ""), "%s is a whole question" % ask["id"])
 				ok(ask.get("objection", "") in [""] + trial.rules["objections"].keys(), "%s names a real objection" % ask["id"])
-	for id: String in court["panels"]:
-		ok(court["panels"][id].get("see", "") != "", "the picture for %s has a description" % id)
+	for id: String in trial.case_file:
+		var picture := Pages.picture(trial, id)
+		ok(picture.is_empty() or picture.has("person"), "%s shows nobody doing anything" % id)
 	for info: Dictionary in trial.rules["jurors"]:
 		ok(trial.rules["doubts"].has(info["doubt"]), "%s has a doubt with words" % info["name"])
 
 
 ## A question never gives away its answer, and every subject has words of its own for whoever can tell it.
 func test_prosecution_questions_and_answers() -> void:
-	for which in 11:
+	for which in 15:
 		var first := _trial(which)
 		for who: String in first.could_call():
 			var trial := _in_court(which, who)
@@ -214,7 +240,7 @@ func test_prosecution_questions_and_answers() -> void:
 
 func test_prosecution_judge_excuses_the_witness() -> void:
 	var seen := [0]
-	for which in 11:
+	for which in 15:
 		var trial := _trial(which)
 		var on := [""]
 		Player.new(trial, "plain", which).play(func(_command: Dictionary) -> void:
@@ -229,7 +255,7 @@ func test_prosecution_judge_excuses_the_witness() -> void:
 
 ## Openings and closings stay in the courtroom.
 func test_prosecution_speeches_show_the_courtroom() -> void:
-	for which in 11:
+	for which in 15:
 		var trial := _trial(which)
 		Player.new(trial, "good", 1).play()
 		for page: Dictionary in Pages.openings(trial) + Pages.closings(trial):
