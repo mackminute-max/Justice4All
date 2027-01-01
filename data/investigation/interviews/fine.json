@@ -17,14 +17,20 @@
   "manny": [{"gives": ["s_fine_rent"], "lines": [
     ["q", "How is Manny Delgado as a tenant?", "cruz"],
     ["q", "Delgado. He pay his rent?", "price"],
+    ["q", "How's Manny as a tenant, Mrs. Fine? He pay you?", "vega"],
+    ["q", "What sort of tenant is Manny Delgado?", "bell"],
     ["a", "You're asking me two different things. As a tenant he's a doll. He fixed my ironing board, he carries up the bottles. As a payer, he owes me two months. Six hundred dollars, and he's so nice about it, you'd think I owed him."],
     ["q", "Have you asked him for it?", "cruz"],
     ["q", "You lean on him?", "price"],
+    ["q", "You say something to him about it?", "vega"],
+    ["q", "What have you said to him about the rent?", "bell"],
     ["a", "My son leaned. My son keeps the books, from New Jersey, over the telephone. He says, Ma, Friday. So I told the boy Friday, and Friday I pretended I was asleep."]
   ]}],
   "t_night": [{"gives": [], "lines": [
     ["q", "Do you remember when he came home on Wednesday?", "cruz"],
     ["q", "You hear him come in Wednesday night?", "price"],
+    ["q", "You know when he got in on Wednesday?", "vega"],
+    ["q", "What did you hear on Wednesday night?", "bell"],
     ["a", "I hear everything, I'm over the cleaner's and he's over me. Late. After midnight. He takes his shoes off on the landing so he shouldn't wake me, so I lie there and listen to him not wake me. Why, is a boy not allowed to be late?"]
   ], "replies": [
     {"only": "cruz", "say": "He is. I only need to know when.", "patience": 1, "lines": [
@@ -38,25 +44,37 @@
     ]},
     {"only": "price", "say": "Depends on the night.", "law": 1, "lines": [
       ["a", "What kind of an answer is that?"]
-    ]}
+    ]},
+    {"only": "vega", "say": "I'm thirty-two. My grandmother still asks me what time.", "patience": 1, "lines": [["a", "And you tell her?"], ["q", "I tell her a time."]]},
+    {"only": "vega", "say": "Only if it's that Wednesday.", "patience": -1, "lines": [["a", "Well, it was that Wednesday. I can't make it a Tuesday for you."]]},
+    {"only": "bell", "say": "What did you hear first? The door, or the stairs?", "patience": 1, "lines": [["a", "The van. Then nothing, then the door, then one shoe. Then I waited for the other shoe. It's not a joke, I really waited."]]},
+    {"only": "bell", "say": "No. When did you hear him?", "law": 1, "lines": [["a", "You don't waste a word, do you? After midnight."]]}
   ]}, {"gives": ["s_fine_late"], "verb": "pin", "lines": [
     ["q", "You're sure it was after midnight?", "cruz"],
     ["q", "What time? Exactly.", "price"],
+    ["q", "How do you know what time it was?", "vega"],
+    ["q", "What was on the television?", "bell"],
     ["a", "Carson was over. Who looks at a clock? I look at who's on, and he'd said good night, and I was sitting there being annoyed with him."]
   ]}],
   "t_couch": [{"gives": [], "lines": [
     ["q", "Did he say anything to you about a couch?", "cruz"],
     ["q", "He mention a couch?", "price"],
+    ["q", "He tell you about a couch?", "vega"],
+    ["q", "What did he say to you about a couch?", "bell"],
     ["a", "I told him if he brings a couch up my stairs he should bring it through the window. So he took it to his cousin. He's a good boy. He should eat."]
   ]}],
   "t_look": [{"gives": ["manny_room"], "lines": [
     ["q", "Could we see his apartment?", "cruz"],
     ["q", "Mind letting us in up there?", "price"],
+    ["q", "You mind if we go up and look?", "vega"],
+    ["q", "May we see the room upstairs?", "bell"],
     ["a", "It's his. He pays for it. All right, he doesn't pay for it, but it's his. Bring me a paper from a judge, and I'll bring you the key."]
   ]}],
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Did he talk to you about the robbery at the rink?", "cruz"],
     ["q", "He say anything about the rink?", "price"],
+    ["q", "You two talk about what happened at the rink?", "vega"],
+    ["q", "What did Manny say to you about the robbery?", "bell"],
     ["a", "I talked about it. He carried my groceries. I said, what kind of animal does that to a woman, and he said, I don't know, Mrs. Fine. He put the eggs on the bottom. He never puts the eggs on the bottom."]
   ]}]
  },
@@ -64,11 +82,15 @@
   "strong": [{"gives": ["p_manny_abuela"], "lines": [
     ["q", "That soup smells wonderful.", "cruz"],
     ["q", "What's in the pot?", "price"],
+    ["q", "What is that, chicken soup? I'm standing here dying.", "vega"],
+    ["q", "Is that soup?", "bell"],
     ["a", "Sit, I'll give you some. He hates it. He thinks I don't know. He washes that pot so clean I could cry. He had a grandmother bring him up, you can always tell."]
   ]}],
   "fair": [{"gives": [], "lines": [
     ["q", "What brought you down from New York?", "cruz"],
     ["q", "Brooklyn?", "price"],
+    ["q", "How'd you end up down here?", "vega"],
+    ["q", "When did you leave New York?", "bell"],
     ["a", "Flatbush. My husband had a chest. The doctor said Florida, so we came to Florida, and he died of something else. You have a mother living? Do you call her?"]
   ]}],
   "weak": [{"gives": [], "lines": [

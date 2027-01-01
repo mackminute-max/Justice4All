@@ -17,38 +17,54 @@
   "t_couch": [{"gives": ["s_raul_couch"], "lines": [
     ["q", "Manny told us he helped you move a couch. Do you remember what night?", "cruz"],
     ["q", "You and Manny moved a couch. What night?", "price"],
+    ["q", "Hey, is this Raúl? You know that couch you moved, with Manny? What night was that?", "vega"],
+    ["q", "Which night did Manny help you with the couch?", "bell"],
     ["a", "Wednesday. I remember because I got it off a lady in Hialeah who said it's got to be out by midnight or she's calling the junk man. So he comes by with this van that smells like bread, and we go get it."],
     ["q", "When did you finish?", "cruz"],
     ["q", "Till when?", "price"],
+    ["q", "How late did that go?", "vega"],
+    ["q", "When did you start, and when did you finish?", "bell"],
     ["a", "Midnight, easy. It's two flights. It's still got one leg off. Why, is he in trouble over the van? I told him, bro, whose van is this?"]
   ]}],
   "manny": [{"gives": [], "lines": [
     ["q", "How's he been lately?", "cruz"],
     ["q", "How's your cousin doing?", "price"],
+    ["q", "So how's he been? Manny?", "vega"],
+    ["q", "What have you noticed about Manny lately?", "bell"],
     ["a", "Good. Skinny. He comes Sundays and he eats like it's a contest, and then he fixes something whether it's broke or not. He tell you he's short? He didn't tell me. I had to hear it from my grandmother, and she heard it from God."]
   ]}, {"gives": [], "verb": "pin", "lines": [
     ["q", "Has he ever been in trouble?", "cruz"],
     ["q", "He ever do anything stupid?", "price"],
+    ["q", "He ever get in trouble? Like, real trouble?", "vega"],
+    ["q", "What trouble has he been in?", "bell"],
     ["a", "He put a brake light on our grandmother's shopping cart. He's twenty-one, he doesn't even drink right."]
   ]}],
   "t_night": [{"gives": [], "verb": "pin", "lines": [
     ["q", "You're sure of the day?", "cruz"],
     ["q", "How do you know it was Wednesday?", "price"],
+    ["q", "You sure it wasn't Tuesday?", "vega"],
+    ["q", "What makes it Wednesday?", "bell"],
     ["a", "It was my wife's program. We come through the door with the thing sideways, and she goes, move, you're in front of the television. She doesn't get up. I love her, but she doesn't get up."]
   ]}],
   "t_bakery": [{"gives": [], "lines": [
     ["q", "Whose van did he bring?", "cruz"],
     ["q", "The van. He say whose it was?", "price"],
+    ["q", "That van wasn't his, right? He say whose?", "vega"],
+    ["q", "What did he tell you about the van?", "bell"],
     ["a", "He goes, don't worry about it. So I worried about it. There was crumbs in it."]
   ]}],
   "t_money": [{"gives": [], "lines": [
     ["q", "Have you lent him any money?", "cruz"],
     ["q", "You ever lend him money?", "price"],
+    ["q", "You ever spot him a few bucks?", "vega"],
+    ["q", "What has he said to you about money?", "bell"],
     ["a", "I would. He'd have to ask me, though, and he's not going to ask me. I got three kids and a couch."]
   ]}],
   "p_manny_abuela": [{"gives": [], "lines": [
     ["q", "Does your grandmother live with you?", "cruz"],
     ["q", "The grandmother's at your place?", "price"],
+    ["q", "That your grandmother? She live there?", "vega"],
+    ["q", "Who is that with you?", "bell"],
     ["a", "She's right here. She's asking is it about Manny. I'm telling her it's about the couch."]
   ], "replies": [
     {"only": "cruz", "say": "You can tell her he's all right.", "lines": [
@@ -62,11 +78,17 @@
     ]},
     {"only": "price", "say": "Take it in the other room.", "patience": -1, "lines": [
       ["a", "What other room?"]
-    ]}
+    ]},
+    {"only": "vega", "say": "Tell her I said hi. Tell her Luis, from Wynwood. Somebody'll know somebody.", "lines": [["a", "She says which Luis. She says who's your mother."]]},
+    {"only": "vega", "say": "Don't get her upset, man. Mine hears \"police\" and she starts cooking.", "patience": -1, "lines": [["a", "She's already cooking. She's cooking at me."]]},
+    {"only": "bell", "say": "You may tell her I only asked what night it was.", "lines": [["a", "She says, then why'd you ask about the van."]]},
+    {"only": "bell", "say": "What has she asked you?", "patience": -1, "lines": [["a", "If he ate. Then if he did something. She put the eating first."]]}
   ]}],
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Did he talk about what happened at the rink?", "cruz"],
     ["q", "He say anything about the rink?", "price"],
+    ["q", "He talk about the robbery at all?", "vega"],
+    ["q", "What did Manny say about the robbery?", "bell"],
     ["a", "Sunday. He said it's a shame about the lady. He didn't finish his pork, and my grandmother felt his head."]
   ]}]
  },
@@ -74,11 +96,15 @@
   "strong": [{"gives": ["p_manny_abuela"], "lines": [
     ["q", "He made it sound like a hard couch to move.", "cruz"],
     ["q", "He says you can't go around a corner.", "price"],
+    ["q", "I hear that couch almost killed the two of you.", "vega"],
+    ["q", "Who had the bottom end?", "bell"],
     ["a", "Me? He was on the bottom going, Raúl, I can see my whole life. I carried him and the couch."]
   ]}],
   "fair": [{"gives": [], "lines": [
     ["q", "Do you move furniture every day?", "cruz"],
     ["q", "Hard on the back, that work?", "price"],
+    ["q", "So you're a mover. You ever do a piano?", "vega"],
+    ["q", "What do you do for a living?", "bell"],
     ["a", "Pianos are hard. People are harder. They stand there and watch you, and they go, careful."]
   ]}],
   "weak": [{"gives": [], "lines": [

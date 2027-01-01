@@ -17,22 +17,32 @@
   "denny": [{"gives": ["s_moss_size"], "lines": [
     ["q", "Did you fit Denny Rusk for his skates?", "cruz"],
     ["q", "Big pair of skates went to that rink. Tell me about them.", "price"],
+    ["q", "You the guy who got Denny his skates?", "vega"],
+    ["q", "What size skate did you order for Denny Rusk?", "bell"],
     ["a", "I did. Eleven and seven-eighths inches, heel to toe, and that's a thirteen, wide. He apologized for them."],
     ["q", "Could he get into anything smaller?", "cruz"],
     ["q", "Could he wear a smaller shoe?", "price"],
+    ["q", "Could he squeeze into something?", "vega"],
+    ["q", "What is the smallest shoe he could walk in?", "bell"],
     ["a", "How much smaller?"],
     ["q", "Three sizes. Maybe four.", "cruz"],
     ["q", "Three, four sizes.", "price"],
+    ["q", "Like a ten. Nine and a half.", "vega"],
+    ["q", "Three sizes smaller. Perhaps four.", "bell"],
     ["a", "No. He could get his toes in."]
   ]}],
   "i_skates": [{"gives": ["s_moss_size"], "lines": [
     ["q", "Are these from you?", "cruz"],
     ["q", "These yours?", "price"],
+    ["q", "These skates come from you?", "vega"],
+    ["q", "Did you supply these?", "bell"],
     ["a", "I sold them. The boot was made in Boston. It took five weeks, and they telephoned to ask if the size was correct."]
   ]}],
   "i_shoe": [{"gives": ["s_moss_print"], "lines": [
     ["q", "If I read you the size of a shoe print, could you tell me anything?", "cruz"],
     ["q", "Work boot. New heel. What's that tell you?", "price"],
+    ["q", "I got a boot print here. If I tell you how long it is, can you do anything with that?", "vega"],
+    ["q", "I have a measurement from a shoe print. May I give it to you?", "bell"],
     ["a", "What's the length? With the sole, or the foot alone?"],
     ["q", "The whole boot."],
     ["n", "You read him the number off the lab sheet. A pencil scratches at the other end."],
@@ -49,41 +59,59 @@
     ]},
     {"only": "price", "say": "Whose is it?", "lines": [
       ["a", "I'd have to have his foot."]
-    ]}
+    ]},
+    {"only": "vega", "say": "You'd put money on that?", "patience": 1, "lines": [["a", "I do not put money on things. I would put my name on it."]]},
+    {"only": "vega", "say": "So whose is it? Come on, take a guess.", "lines": [["a", "No."]]},
+    {"only": "bell", "say": "What is your margin?", "patience": 1, "lines": [["a", "One sixteenth. You are the first person who has ever asked me."]]},
+    {"only": "bell", "say": "Thank you. Would you read the figure back to me?", "lines": [["a", "Certainly."], ["n", "He reads it back. He adds the fraction."], ["a", "I prefer to do it that way myself."]]}
   ]}],
   "s_denny_size": [{"gives": [], "lines": [
     ["q", "He says he can't borrow anybody's shoes.", "cruz"],
     ["q", "Kid says nobody else has feet like that.", "price"],
+    ["q", "Denny says he never borrowed a shoe in his life.", "vega"],
+    ["q", "How many men in the county take that size?", "bell"],
     ["a", "In this county I've sold three pair of thirteens. His were one."]
   ]}],
   "nora": [{"gives": [], "lines": [
     ["q", "Do you deal with Mrs. Pell?", "cruz"],
     ["q", "You sell to Mrs. Pell?", "price"],
+    ["q", "You and Nora do a lot of business?", "vega"],
+    ["q", "What is Mrs. Pell like as a customer?", "bell"],
     ["a", "Twenty-two years. She pays in ten days, and she measures what I send. In 1971 I was one wheel short out of two hundred, and she had already telephoned."]
   ]}],
   "t_games": [{"gives": [], "lines": [
     ["q", "How's the skating business?", "cruz"],
     ["q", "Rinks doing all right?", "price"],
+    ["q", "People still skate? You still busy?", "vega"],
+    ["q", "How many rinks do you supply?", "bell"],
     ["a", "I supplied thirty-one in 1979. I supply twelve. Three of those owe me. Hers does not."]
   ]}],
   "skip": [{"gives": [], "lines": [
     ["q", "Did you know the man who played the music?", "cruz"],
     ["q", "Know Lanier?", "price"],
+    ["q", "You know Skip, who did the music over there?", "vega"],
+    ["q", "What did Mr. Lanier order from you?", "bell"],
     ["a", "He ordered purple wheels, and I sent him the red. Nobody races on purple."]
   ]}],
   "t_robbery": [{"gives": [], "lines": [
     ["q", "Did you hear about the robbery?", "cruz"],
     ["q", "You hear what happened over there?", "price"],
+    ["q", "You hear they got robbed over there?", "vega"],
+    ["q", "When did you hear of the robbery?", "bell"],
     ["a", "I heard it was a tall man, and I thought of Mr. Rusk. Then I heard there was a shoe print, and I thought, nobody has asked me the size."]
   ]}],
   "s_moss_size": [{"gives": [], "verb": "pin", "lines": [
     ["q", "How did you measure him?", "cruz"],
     ["q", "You measure that yourself?", "price"],
+    ["q", "How do you measure a foot like that?", "vega"],
+    ["q", "How was the measurement taken?", "bell"],
     ["a", "With a steel rule, twice, once seated and once standing. A foot spreads under weight, a quarter of an inch on most men and near a half on him."]
   ]}],
   "s_moss_print": [{"gives": [], "verb": "pin", "lines": [
     ["q", "Would you put that in writing?", "cruz"],
     ["q", "You'd say that in court?", "price"],
+    ["q", "You'd come in and say that? To a judge?", "vega"],
+    ["q", "Would you sign a statement with those figures?", "bell"],
     ["a", "Yes. Should I bring the rule?"]
   ]}]
  },
@@ -96,16 +124,22 @@
   "fair": [{"gives": [], "lines": [
     ["q", "Have you always sold skates?", "cruz"],
     ["q", "So. How'd you end up in skates?", "price"],
+    ["q", "How do you end up the skate guy?", "vega"],
+    ["q", "What did you do before skates?", "bell"],
     ["a", "I sold shoes. Skates were eleven percent of it. I fitted shoes in the army for six years, and nobody there ever asked how they felt. Children tell you. Now skates are all of it."]
   ]}],
   "weak": [{"gives": [], "lines": [
     ["q", "Do you skate, Mr. Moss?", "cruz"],
     ["q", "So. You ever skate?", "price"],
+    ["q", "You any good on them? The skates?", "vega"],
+    ["q", "When did you last skate?", "bell"],
     ["a", "No."]
   ]}],
   "strong": [{"gives": [], "lines": [
     ["q", "It sounds like careful work.", "cruz"],
     ["q", "You keep good records.", "price"],
+    ["q", "You keep every single order?", "vega"],
+    ["q", "How far back do your books go?", "bell"],
     ["a", "I have every order since 1961. The first one was four pair, to a church. They sent back one pair, and I wrote that down too."]
   ]}]
  }
