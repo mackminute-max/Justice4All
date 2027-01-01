@@ -663,6 +663,20 @@
    ]
   },
   {
+   "id": "last_night",
+   "group": "The District",
+   "icon": "clock",
+   "title": "The last night",
+   "lines": [
+    "The half shifts are used up, and the other desks have gone home. You can read what came in, make an arrest, or close the case."
+   ],
+   "cost": "Anything the lab or Records hasn't sent back by now stays there, unless there's an arrest.",
+   "index": [
+    "Closing the case",
+    "Unsolved"
+   ]
+  },
+  {
    "id": "board",
    "group": "Warrants and arrests",
    "icon": "pin",
@@ -737,6 +751,48 @@
    "index": [
     "Holding a place",
     "Warrant on the spot"
+   ]
+  },
+  {
+   "id": "arrest",
+   "group": "Warrants and arrests",
+   "icon": "cuffs",
+   "title": "Making an arrest",
+   "lines": [
+    "Anybody in the Case File can be arrested, if there's probable cause. Go and get them, or put out a BOLO and let patrol do it.",
+    "They're photographed and fingerprinted at the booking. From then on they can't refuse a lineup, or an interview."
+   ],
+   "cost": "Going yourselves takes a half shift. A BOLO is free, and patrol has them by the next half shift.",
+   "more": [
+    "One person can be under arrest at a time.",
+    "You can still make an arrest on the last night. The case goes on for two more half shifts after it."
+   ],
+   "index": [
+    "Arrest",
+    "BOLO",
+    "Booking",
+    "Probable cause"
+   ]
+  },
+  {
+   "id": "appearance",
+   "group": "Warrants and arrests",
+   "icon": "scales",
+   "title": "The first appearance",
+   "lines": [
+    "Two half shifts after the booking, the person goes before a judge. The judge looks at everything you have by then, including what came in after the arrest.",
+    "With probable cause they're held, and the file goes to the State Attorney. Without it they're released, and the case stays open. You can arrest them again."
+   ],
+   "cost": "Somebody who's released has a lawyer from then on, and won't be interviewed.",
+   "more": [
+    "The file can go early. You give up the time that's left.",
+    "If the week is already over, the lieutenant signs for one more arrest at most. After that the case is closed."
+   ],
+   "index": [
+    "First appearance",
+    "Released",
+    "Probable cause",
+    "Sending the file"
    ]
   },
   {
@@ -875,11 +931,29 @@
    ],
    "cost": "An answer takes one of your half shifts.",
    "more": [
-    "Threats, thin affidavits and things taken from outside a warrant are the usual reasons."
+    "Threats, thin affidavits, an arrest made without probable cause, and things taken from outside a warrant are the usual reasons."
    ],
    "index": [
     "Motions",
     "Evidence kept out"
+   ]
+  },
+  {
+   "id": "hearing",
+   "group": "The State Attorney's Office",
+   "icon": "scales",
+   "title": "The judge rules",
+   "lines": [
+    "Each motion gets a ruling before the trial. Kept out means the jury never hears about it.",
+    "Limited use means the jury can only use it to decide if somebody can be believed."
+   ],
+   "more": [
+    "A search, a threat, an arrest and a photo lineup can each be questioned here."
+   ],
+   "index": [
+    "Kept out",
+    "Limited use",
+    "Hearing"
    ]
   },
   {

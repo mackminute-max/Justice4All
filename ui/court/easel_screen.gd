@@ -279,3 +279,8 @@ func _arguments() -> void:
 		else:
 			inside = Look.fitted("Nothing chosen", 15, Vector2(380, 140), Look.TYPED, Look.INK, true)
 		add_child(Look.place(Look.box(inside, Look.PAPER, 10), 16 + i * 418, 528, 408, 174))
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["counsel"] if _at_table else {"state": ["state_case"], "rebuttal": ["rebuttal"], "closing": ["closing"]}[host.trial.stage]

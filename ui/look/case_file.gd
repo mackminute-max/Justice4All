@@ -314,3 +314,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		closed.emit()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["case_file"] + (["board"] if left_title == "The board" else [])

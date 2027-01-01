@@ -4,6 +4,7 @@ extends Control
 
 signal closed
 
+const HelpPage := preload("res://ui/look/help_page.gd")
 const Look := preload("res://ui/look/look.gd")
 const Settings := preload("res://ui/look/settings.gd")
 const Slots := preload("res://src/io/slots.gd")
@@ -12,6 +13,7 @@ var _host: Control
 var _word := ""  # what became of the last thing done with a save
 var _saves := false  # the saves page is showing
 var _closing := false  # in a browser, the page that says it's safe to close
+var _helping: Control  # the help pages, while they're open
 var _ask := {}  # {words, yes}: something to be sure of first
 
 
@@ -50,8 +52,9 @@ func _front(page: VBoxContainer) -> Array:
 	var spots := [Settings.wide("Resume", closed.emit, Look.CORAL), Settings.wide("Save and load", func() -> void:
 		_saves = true
 		_word = ""
-		_build(), Look.PAPER)]
+		_build(), Look.PAPER), Settings.wide("Help", _help, Look.PAPER)]
 	page.add_child(spots[0])
+	page.add_child(spots[2])
 	page.add_child(spots[1])
 	page.add_child(Look.label("The game also saves after everything you do." if _host.can_save() else "There's nothing to save before the case begins.", 13 / Look.text_scale))
 	page.add_child(Look.line())
@@ -63,6 +66,25 @@ func _front(page: VBoxContainer) -> Array:
 	page.add_child(spots.back())
 	spots.append_array(Settings.radio(page, _again))
 	return spots
+
+
+## Every tutorial, over the menu.
+func _help() -> void:
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	_helping = HelpPage.new()
+	_helping.done.connect(back)
+	add_child(_helping)
+
+
+## Esc goes back from the help pages to the menu, and from the menu to the game.
+func back() -> void:
+	if _helping == null:
+		closed.emit()
+		return
+	_helping = null
+	_build(1)
 
 
 ## Keeps the game, then closes it. A browser won't let a game close its own tab, so there it says it's safe to.

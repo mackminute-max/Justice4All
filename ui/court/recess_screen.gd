@@ -78,3 +78,8 @@ func _toggle(id: String) -> void:
 func _go(task: Dictionary) -> void:
 	if host.send({"type": "recess"}.merged(task)):
 		host.note("Court is back in session", " ".join(host.trial.log.map(func(entry: Dictionary) -> String: return entry["text"])), [], true)
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["recess"]

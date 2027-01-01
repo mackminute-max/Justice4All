@@ -333,3 +333,15 @@ func _repair() -> void:
 		add_child(Look.place(ask, 360, 642, 200, 58))
 		_focus = ask
 	add_child(Look.place(Look.button("Nothing further", func() -> void: _send({"type": "repair", "card": ""}), Look.PAPER, 22), 638, 642, 270, 58))
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	if _after or not _heard:
+		return []
+	match host.trial.stage:
+		"stand": return ["stand"] + (["court_readings"] if not host.trial.log.is_empty() else [])
+		"cross", "direct": return ["objections"]
+		"repair": return ["repair"]
+		"theirs": return ["their_witness"]
+	return []

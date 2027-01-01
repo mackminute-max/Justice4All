@@ -479,3 +479,25 @@ func _end(witness: bool) -> void:
 		host.send({"type": "finish_talks"})
 	elif host.screen == self:
 		host.refresh()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	var said: Array = inv.people.get(_person, {}).get("log", []).filter(func(entry: Dictionary) -> bool: return entry["verb"] != "open")
+	if not _heard:
+		return []
+	if not inv.waiting(_person).is_empty():
+		return ["replies"]
+	if inv.is_silent(_person):
+		return []
+	var out := ["calls"] if inv.phoning else ["polygraph"] if inv.testing != "" else ["interrogation"] if inv.custody else ["voluntary"] if inv.station else []
+	out += ["talk"]
+	if not said.is_empty():
+		out.append("readings")
+	if said.size() > 2:
+		out.append("confronting")
+	if said.size() > 4 and inv.ability_problem(view["who"], _person) == "":
+		out.append("ability")
+	if inv.data["sites"].keys().any(inv.can_secure):
+		out.append("hold_place")
+	return out

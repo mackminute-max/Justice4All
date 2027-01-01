@@ -178,3 +178,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not host.has_note():
 		get_viewport().set_input_as_handled()
 		host.close_sheet()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["affidavit"]

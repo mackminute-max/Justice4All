@@ -212,7 +212,7 @@
  },
  "first_appearance": {
   "held": "\"I find probable cause. Bail is set at twenty thousand dollars.\"",
-  "released": "\"I've read what there is, and it isn't probable cause. I can't hold {who} on it. Released on recognizance. That's all I decide this morning.\""
+  "released": "\"I've read what there is, and it isn't probable cause. I can't hold {who} on it. Released on recognizance. That's all I decide today.\""
  },
  "types": {
   "scared": {

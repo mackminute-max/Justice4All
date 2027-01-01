@@ -160,3 +160,8 @@ func _lines(page: VBoxContainer, texts: Array) -> void:
 func _sentence(text: String) -> String:
 	var words := text.left(1).to_upper() + text.substr(1)
 	return words if words.right(1) in [".", "?", "\""] else words + "."
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["wrap"]

@@ -210,3 +210,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_build()
 		else:
 			host.close_sheet()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["lab"] + (["favors"] if not inv.lab.is_empty() else []) + (["prints"] if not inv.lifts.is_empty() else [])

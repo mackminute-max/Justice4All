@@ -46,3 +46,8 @@ func _build() -> void:
 
 func _answer(id: String) -> void:
 	host.send({"type": "answer", "card": id})
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["chambers"]

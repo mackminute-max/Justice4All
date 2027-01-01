@@ -381,3 +381,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and view["open"] != "" and not host.has_note():
 		get_viewport().set_input_as_handled()
 		_close()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	match view["open"]:
+		"": return ["office"]
+		"news": return ["news"]
+		"defense": return ["disclosure"]
+		"prep": return ["prepare"]
+		"talks": return ["plea"]
+		"motions": return ["motions"]
+	return []

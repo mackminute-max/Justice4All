@@ -98,7 +98,13 @@ Nothing says whether a person is honest. The detectives give opinions, with thei
 
 **The affidavit.** It asks for a search, and nothing else. It is blank until a board is committed, and lines can be left out. It needs enough support, and something that ties the person to the place. Claiming more than a thing shows, or a result the lab hasn't given, counts against it.
 
-**The arrest.** There is no paperwork before it, and the desk only warns that it takes probable cause. `probable_cause()` in `affidavit.gd` weighs the whole Case File, not one board. Without it a judge throws the case out at the first appearance, and the case is lost. With it, there are two more half shifts of police work, even if the arrest came at the very end. Then the file goes to the State Attorney. It can be sent early. An arrest can be of the wrong person.
+**The arrest.** There is no paperwork before it, and the desk only says that it takes probable cause. `probable_cause()` in `affidavit.gd` weighs the whole Case File, not one board. After the booking there are two more half shifts of police work, even if the arrest came at the very end. Then comes the first appearance, where a judge weighs everything found by then. With probable cause the person is held, and the file goes to the State Attorney. Without it they're released with a lawyer, the case stays open, and they can be arrested again. A judge never ends a case there. Once the week is over, a second release past it leaves only closing the case. The file can be sent early: if there isn't enough in it yet, the two half shifts pass anyway and the judge decides then.
+
+An arrest made without probable cause is never pointed out at the time. The engine keeps what there was (`arrest.strength`), and if that person is charged, the defense files a motion against what came from it: what they said in custody, an in-person lineup, and a match with prints taken at that booking. With an answer from the State, prints and lineups stay in and the statements can only be used to test the speaker. Without one, all of it is kept out (`from_bad_arrests()` and `rule_on_arrest()` in `trial.gd`). An arrest can be of the wrong person.
+
+**Outside events.** Two things happen in the county during each case, chosen from `data/investigation/events.json` by the seed and never by who did it. Most add a half shift to what a lab section, Records or patrol is doing, including what's already waiting, and one speeds a section up. Varney calls when one starts, roll call mentions the one that starts that morning, and a note stays on that desk's page. A favor gets around it. Subpoenas, old case files and a BOLO aren't affected.
+
+**Tutorials.** `data/tutorials.json` holds the short notes that pop up over a screen the first time it's met, and that the pause menu keeps under Help with an index, a search and bookmarks. A screen names its own in `lessons()`, and `ui/look/table.gd` shows whichever is new. What has been seen belongs to the player, in `user://options.cfg`, and not to a save. They explain how something works and what it costs, never what matters in the case. Tests check the numbers in them against the rules. When a rule changes, change its tutorial.
 
 **No random rolls.** The same choices always give the same case.
 
@@ -136,6 +142,8 @@ Everybody has an entry in [voices.md](voices.md): read it first. The numbers her
 | The lab and fingerprints | `src/investigation/forensics.gd` |
 | Interviews written as conversations | `src/investigation/exchanges.gd`, `data/investigation/interviews/` |
 | Board to affidavit, what a judge says, and probable cause | `src/investigation/affidavit.gd` |
+| What else the county has going on | `src/investigation/events.gd` |
+| Tutorials and the help pages | `ui/look/tutorials.gd`, `ui/look/help_page.gd` |
 | Numbers, detectives, relationships, wording shared by all cases | `data/investigation/rules.json` |
 | The case | `data/investigation/starlite.json` |
 | The other tellings, only what differs | `data/investigation/starlite_b.json`, `starlite_m.json` |
@@ -180,12 +188,13 @@ To add a case, write its two files. `ui/case/host.gd` names the one that is play
 godot --headless --path . --script res://tests/opening_input.gd
 godot --headless --path . --script res://tests/run_all.gd -- investigation case
 godot --headless --path . --script res://tests/case_input.gd
+godot --headless --path . --script res://tests/tutorial_input.gd
 godot --headless --path . --script res://tests/case_walk.gd -- 40 1
 godot --headless --path . --script res://tests/desk_walk.gd
 godot --headless --path . --script res://tools/investigation_report.gd -- 16
 ```
 
-The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview. The fourth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The fifth goes through every tile on the desk, asking somebody in, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` or `m` for another telling. How often the right person is arrested, over eight games for each pair of detectives:
+The first goes from the title to the scene by mouse, finger and keyboard. The third does the same in an interview, and the fourth with the tutorials and the help pages. The fifth presses random buttons for 40 seconds with seed 1, saving and loading on the way, and goes on into court after an arrest. The sixth goes through every tile on the desk, asking somebody in, a refused search, a warrant and an arrest. The last plays the case in different ways. Add `b` or `m` for another telling. How often the right person is arrested, over eight games for each pair of detectives:
 
 | Way of playing | Dutton | Skip | Manny |
 |---|---|---|---|

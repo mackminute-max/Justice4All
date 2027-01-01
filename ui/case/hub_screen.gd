@@ -650,3 +650,35 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		view["open"] = ""
 		_build()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	if inv.phase == "warrant":
+		return ["hold_place"]
+	match view["open"]:
+		"":
+			var out := ["desk", "half_shifts"]
+			if inv.events.any(func(event: Dictionary) -> bool: return event["from"] <= inv.block):
+				out.append("events")
+			if not inv.arrest.is_empty() or not inv.hearings.is_empty():
+				out.append("appearance")
+			if inv.blocks_left() <= 0 and inv.arrest.is_empty():
+				out.append("last_night")
+			return out
+		"news": return ["news"]
+		"go", "arrive": return ["trips"]
+		"search": return ["searching"]
+		"arrest": return ["arrest"]
+		"bring": return ["ask_in"]
+		"lineup": return ["lineup"]
+		"showup": return ["showup"]
+		"polygraph": return ["polygraph"]
+		"call": return ["calls"]
+		"informant": return ["informant"]
+		"reporter": return ["paper"]
+		"broadcast": return ["broadcast", "favors"]
+		"records": return ["records", "favors"]
+		"oldfiles": return ["oldfiles"]
+		"subpoena": return ["subpoena"]
+	return []

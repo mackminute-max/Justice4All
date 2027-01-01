@@ -383,3 +383,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			_item = ""
 		_build()
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	if inv.roles.is_empty():
+		return ["roles"]
+	if _leaving:
+		return ["release"] + (["rush"] if inv.site == inv.data["scene"]["place"] and inv.rush_room() else [])
+	if inv.roles[view["who"]] != "search":
+		return ["canvass"]
+	return ["search"] if view["area"] == "" else ["markers"] + (["ability"] if inv.looked.size() > 2 and inv.ability_problem(view["who"]) == "" else [])

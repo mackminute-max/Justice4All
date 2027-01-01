@@ -38,3 +38,8 @@ func _build() -> void:
 	add_child(Look.place(Look.balloon(from["says"], 256, Vector2(0, 1)), 30, 172))
 	add_child(Look.place(Look.portrait(from["lieutenant"], "calm", from["name"], Vector2(220, 300)), 48, 330))
 	add_child(Look.place(Look.box(Look.scroll(page), Look.PAPER, 22, 8), 330, 92, 680, 612))
+
+
+## What's here that may be new to the player. See tutorials.gd.
+func lessons() -> Array:
+	return ["basics", "detectives"]

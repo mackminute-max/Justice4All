@@ -1,5 +1,5 @@
 extends RefCounted
-## The player's choices about the game itself: the text size, the full screen and the music. They're kept between games, apart from any case.
+## The player's choices about the game itself: the text size, the full screen, the music and the tutorials. They're kept between games, apart from any case.
 
 const Look := preload("res://ui/look/look.gd")
 const Music := preload("res://ui/look/music.gd")
@@ -16,20 +16,25 @@ static func restore() -> void:
 
 static func text_size(step: int) -> void:
 	Look.text_scale = Look.SIZES[step]
-	_keep("look", {"text": step})
+	keep("look", {"text": step})
 
 
 static func music(volume: int, muted: bool) -> void:
 	Music.set_volume(volume, muted)
-	_keep("music", {"volume": Music.volume, "muted": Music.muted})
+	keep("music", {"volume": Music.volume, "muted": Music.muted})
 
 
-static func _keep(section: String, values: Dictionary) -> void:
+static func keep(section: String, values: Dictionary) -> void:
 	var file := ConfigFile.new()
 	file.load(PATH)
 	for key: String in values:
 		file.set_value(section, key, values[key])
 	file.save(PATH)
+
+
+static func read(section: String, key: String, otherwise: Variant) -> Variant:
+	var file := ConfigFile.new()
+	return file.get_value(section, key, otherwise) if file.load(PATH) == OK else otherwise
 
 
 static func is_full() -> bool:
