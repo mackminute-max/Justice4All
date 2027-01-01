@@ -9,6 +9,7 @@ const FrontPage := preload("res://ui/look/front_page.gd")
 const Look := preload("res://ui/look/look.gd")
 
 const LETTERS := 21.0
+const BESIDE := 1.27  # a panel this much wider than it is tall has room for words next to a face
 const BEHIND := Color("CFCAC0")  # behind somebody drawn without a room
 
 
@@ -97,12 +98,14 @@ static func _ink(name_: String) -> Texture2D:
 static func _face(id: String, expression: String, see: String, area: Vector2, crop := Rect2(0, 0, 1, 0.8)) -> Control:
 	var face := _ink("people/%s_%s" % [id, expression])
 	# In a wide panel, somebody stands at the left with their head and shoulders in, and their words go beside them.
-	if face != null and area.x > area.y * 1.4:
+	if face != null and area.x > area.y * BESIDE:
 		var wide := area.y * 1.25
 		var stand := _face(id, expression, see, Vector2(wide, area.y))
+		stand.position.x = -area.y * _aside(area)
 		var whole := ColorRect.new()
 		whole.color = BEHIND
 		whole.size = area
+		whole.clip_contents = true
 		whole.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		whole.add_child(stand)
 		return whole
@@ -115,6 +118,11 @@ static func _face(id: String, expression: String, see: String, area: Vector2, cr
 		shown.add_child(behind)
 		shown.move_child(behind, 0)
 	return shown
+
+
+## How far somebody moves over in a panel that's barely wide enough, as a part of its height.
+static func _aside(area: Vector2) -> float:
+	return 0.27 if area.x < area.y * 1.8 else 0.0
 
 
 static func _cast(people: Array, area: Vector2) -> Control:
@@ -144,18 +152,18 @@ static func _words(inside: Control, said: String, spec: Dictionary, area: Vector
 	var spoken: bool = spec.has("says")
 	var placed: Array = spec.get("balloon", [])
 	var tip: Array = spec.get("tip", [54, area.y])
-	# Somebody in a wide panel stands at the left, and there's room beside them.
-	if spec.has("person") and area.x > area.y * 1.4:
-		placed = [area.y * 1.05, 14, 300]
-		tip = [area.y * 0.9, area.y * 0.5]
 	var side := 18.0 if spoken else 12.0
+	var points := roundi(LETTERS * Look.text_scale)
+	# Somebody in a wide panel stands at the left, and there's room beside them, unless it's too much to say in a narrow space.
+	if spec.has("person") and area.x > area.y * BESIDE:
+		var over := area.y * (1.05 - _aside(area))
+		var beside := minf(300 * Look.text_scale, area.x - over - 8 - side * 2)
+		if _aside(area) == 0.0 or _fit(said, points, beside, area.y * 0.68) >= points * 0.75:
+			placed = [over, 14, 300]
+			tip = [area.y * (0.9 - _aside(area)), area.y * 0.5]
 	var left: float = placed[0] if not placed.is_empty() else 8.0
 	var room: float = minf(placed[2] * Look.text_scale, area.x - left - 8 - side * 2) if not placed.is_empty() else minf(area.x - 28, 460) - side * 2
-	# Large text shrinks before it covers the picture.
-	var points := roundi(LETTERS * Look.text_scale)
-	var tallest := area.y * (0.4 if placed.is_empty() else 0.6)
-	while points > 12 and _measure(said, points, room).y > tallest:
-		points -= 1
+	points = _fit(said, points, room, area.y * (0.4 if placed.is_empty() else 0.68 if spec.has("person") else 0.6))
 	var words := Look.wrapped(said, points, Look.LETTERER)
 	words.add_theme_font_size_override("font_size", points)
 	words.size = _measure(said, points, room) + Vector2(3, 0)
@@ -187,6 +195,13 @@ static func _pointer(on: Control, box: Vector2, aim: Vector2) -> void:
 	var shape := PackedVector2Array([Vector2(from - 11, box.y - 1.5), Vector2(from + way.x, box.y + maxf(way.y, 11)), Vector2(from + 11, box.y - 1.5)])
 	on.draw_colored_polygon(PackedVector2Array([shape[0] + Vector2(0, -5), shape[0], shape[1], shape[2], shape[2] + Vector2(0, -5)]), Look.PAPER)
 	on.draw_polyline(shape, Look.INK, 3, true)
+
+
+## The largest letters that fit. Large text shrinks before it covers the picture, and no word is ever broken in two.
+static func _fit(said: String, points: int, room: float, tallest: float) -> int:
+	while points > 12 and (_measure(said, points, room).y > tallest or Array(said.split(" ")).any(func(word: String) -> bool: return Look.LETTERER.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > room)):
+		points -= 1
+	return points
 
 
 static func _measure(said: String, points: int, room: float) -> Vector2:

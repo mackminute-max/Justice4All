@@ -5,6 +5,7 @@ extends SceneTree
 const Look := preload("res://ui/look/look.gd")
 
 var _main: Control
+var _scenes := 0
 var _failed := 0
 var _pictures := []  # the times on the pictures of Miami that were clicked away
 
@@ -48,6 +49,8 @@ func _run() -> void:
 		await _press(["Go to court", "Proceed"])
 		_check(_trial().stage == "selection", "and the jury is called in at size %s" % size)
 		_check(_pictures + [_main._screen.screen.when] == ["Wednesday, Afternoon", "Monday, Morning", "Tuesday, Morning"], "with a picture for every session and day: %s" % [_pictures])
+		_check(_scenes > 0, "and the prosecutors have talked along the way")
+		_scenes = 0
 
 	# The keyboard: whatever is in focus can be opened, and Escape puts it away.
 	Look.text_scale = 1.0
@@ -88,6 +91,7 @@ func _where() -> String:
 
 func _press(names: Array) -> void:
 	for name_: String in names:
+		await _hear_them_out()
 		# A picture of Miami comes before every new session and day. A click anywhere leaves it.
 		if _where() == "transition.gd":
 			_pictures.append(_main._screen.screen.when)
@@ -107,6 +111,15 @@ func _press(names: Array) -> void:
 		# Two clicks in the same spot in a quarter of a second count as one.
 		await create_timer(0.26).timeout
 		_click(button.get_global_rect().get_center())
+		await _wait()
+	await _hear_them_out()
+
+
+## The prosecutors talk to each other between one stage and the next. Enter turns the page.
+func _hear_them_out() -> void:
+	while _trial().stage in ["office", "selection"] and _where() == "comic_page.gd":
+		_scenes += 1
+		_key(KEY_ENTER)
 		await _wait()
 
 

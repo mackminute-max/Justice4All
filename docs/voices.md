@@ -225,14 +225,42 @@ Lab: careful, "consistent with," human for one line at the end. Records: bored a
 | --- | --- | --- |
 | Ana Robles | Whole questions, one at a time, polite as pressure. Lets the witness finish | Trial lawyers in the Bundy and McDuffie coverage, Miami, 1979 and 1980 (K) |
 | Paul Grant | Walks and pushes, short on cross, stories for the jury. "Folks" | Older prosecutors in *Fatal Vision*, 1983 (K) |
-| Nina Cole | Names what everybody feels. Turns science into a kitchen | Direct examinations of experts, same period (K) |
-| Theo Blake | Builds a sentence to one place, preacher's timing without the volume | Closing arguments (K); *...And Justice for All*, 1979, for what to avoid |
+| Nina Cole | Calm and amused. Notices hands, faces and who's uncomfortable. Full entry below | Below |
+| Theo Blake | Warm and untidy, and honest about the weak part. Full entry below | Below |
 | Victor Salas | Short and courteous. One fact to a question, a thank you, and then the same fact turned over | Dennis White, a defense lawyer in *The Thin Blue Line* (R): measured, asks how you can believe it; *The Verdict*, 1982 (K) |
 | Judge Kessler | Ruling, then a reason, both short. Long only to jurors | The trial judge in *The Thin Blue Line* (R), as a warning: she never defends herself |
 | Rick Dolan | Overnight man on the request line at WKDZ. Huge voice, small person, wide awake and a little silly at ten in the morning | The disc jockeys above (R) |
 | Luis Ortega | Has a bar in Hialeah and bought Dutton's machines. Baffled, polite, holding his receipt, still owed money | Artie's sources, less talk |
 
 Witnesses in court are themselves in good clothes: a little stiffer for the first two answers, and then the voice comes back. That's how the jury decides.
+
+### Nina Cole
+- **Samples.** John Kochis taking a blood expert through a tray of samples, *People v. Cooper*, San Diego, 1984 (R): short plain steps, questions that start with "And," and sometimes only "Why?" The fiber testimony in the Wayne Williams trial, Atlanta, as an FBI writer described it in 1984 (R), for lab work explained to people who don't do it. Laura Coates, a former prosecutor, on *Fresh Air* (R), for the way she talks outside court: measured, long "and" sentences, fixing a word as she goes. That one is later than 1984 and was used for rhythm only.
+- **Pattern.** Middle. She starts with something in front of everybody: a pair of hands, a cardigan, a picture with a cake in it. She asks for the thing and lets the witness say why it matters. Science turns into string, crumbs or a shoebox, once, and then she gets out of the way. Calls people by name. Jokes at her own expense, never the witness's.
+- **Outside court** she draws jurors on whatever's there, and says what she saw them do. She's the one who notices a partner hasn't eaten.
+- **Never** lectures, never says what a juror ought to feel, never starts with a "So" and a summary.
+- *Question:* "People must talk all day in a garage. What had you heard about it?"
+- *Closing:* "It's like a crumb. You sweep the kitchen in the morning, and if there's a crumb on the floor that night, somebody's been eating."
+
+### Theo Blake
+- **Samples.** James Ferguson's closing in the Wilmington Ten trial, North Carolina, 1972 (R): comes back to a short phrase, ordinary pictures, says out loud what he doesn't know. Randolph Stone, a Chicago public defender, oral history, 1991 (R): hedges, starts over, and gets to something exact. Craig Corgan, a district attorney in Oklahoma, closing in *State v. Allen*, about 1990 (R): long "and" sentences, and he asks himself the question and answers it.
+- **Pattern.** Middle to long. He starts a sentence, finds a better one, and goes with that, about one time in eight and never twice in a row. Everything is on a yellow pad: two columns, a thing underlined, a thing crossed out. He says the weak part of the case before the defense can. "I don't know" and "I think" are honest and cost him nothing.
+- **Outside court** he's the same man, with a pen in the wrong pocket. He asks people about their work because he wants to know.
+- **Never** thunders, never preaches, never pretends a hole isn't there.
+- *Question:* "I don't want to put a word in your mouth. What would you call it?"
+- *Closing:* "I've got two columns here. One's what he said happened, and one's what did. I'd ask you to look across, from the one to the other."
+
+### The prosecutors together
+| Pair | What goes on between them |
+| --- | --- |
+| Robles and Grant | She writes it down, he walks it up and down the hall |
+| Robles and Cole | Robles asks exactly, Cole saw what the answer did to somebody's face |
+| Robles and Blake | She'd like one page. He has eleven |
+| Grant and Cole | He has a story for everything, and she knows which ones are true |
+| Grant and Blake | Grant would leave the weak part out. Blake won't |
+| Cole and Blake | They like each other's odd habits, and trade drawings for notes |
+
+Scenes are in `data/prosecution/scenes.json`, and the one who leads speaks as the one who leads. Nobody in the hall or the office says who did it.
 
 ### Jurors
 The habits and lines in the character bible stand. In the jury room each one argues from work: Birdsong about distance, Teller about sums, Baptiste about charts. Middle length at most. Two or three may swear (Ruiz, Birdsong, Dietz). Nobody sums up the case for the player.
@@ -277,3 +305,9 @@ What the check after the full rewrite found, and what changed.
 **Average words to an answer, interviews.** Fine 26, Nora 24, Hendry 24, Embry 23, Whitaker 22, Artie 22, Pruitt 22, Manny 21, Marek 19, Tina 18, Dutton 17, Skip 15, Moss 15, Tolliver 15, Denny 14. Before the rewrite the longest answer in the game was 37 words. The longest is now 75, and it's Denny, about how he learned to fix a wheel.
 
 **The two new detectives.** 48 of the four detectives' lines, twelve each, shuffled with the names off. 34 were placed right the first time, again by the writer. All but two or three of the misses were plain questions of six words or fewer, which anybody would ask. Vega's ran about ten words to a line, Bell's seven and a half, Cruz's six and a half and Price's five. Against the samples, Vega joins his sentences and names people the way Pratts and Guzman do. He's funnier than they are, and that's the game's doing. Bell is as short and as plain as Huffman, and more formal than any of the reporters. Two places where Bell said "never" were changed.
+
+### Cole and Blake, compared with their samples (January 2027)
+- **Who said it?** Forty questions and 24 closing lines, shuffled with the names off: 29 and 20 were put with the right prosecutor. Four people to choose from for the questions, three for the closings. The same Claude wrote the lines and guessed, so it's a check for sameness and not proof that a player would hear it.
+- **Length.** Questions average 4.8 words for Grant, 7.0 for Robles, 8.4 for Cole and 8.9 for Blake. Closing lines average about 22 for Cole and 24 for Blake.
+- **Habits.** Blake says "I think" or "I don't know" in about one closing line in seven, Cole in one in forty. Cole is the one who says "you know" and "it's like."
+- **What changed.** About 150 questions were rewritten because they gave away the answer, or asked for something the recorded answer doesn't say. Kochis's plain steps were the model for most of them.

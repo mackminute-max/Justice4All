@@ -258,8 +258,8 @@ func promise_line(part: String) -> String:
 	var needs: Array = words["promise_needs"][part][game.defendant]
 	for pieces: Array in game.plan.values():
 		if pieces.any(func(piece: Dictionary) -> bool: return piece["card"] in needs):
-			return game.court["parts"][part][game.defendant]
-	return rules["plain_promise"][part].format({"who": game.title_of(game.defendant)})
+			return game.court["parts"][part].get(game.lead(), {}).get(game.defendant, game.court["parts"][part][game.defendant])
+	return game.rules["prosecutors"].get(game.lead(), {}).get("promise", rules["plain_promise"])[part].format({"who": game.title_of(game.defendant)})
 
 
 # --- The file goes to the defense ---

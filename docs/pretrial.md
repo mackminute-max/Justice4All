@@ -7,7 +7,7 @@ Everything between the arrest and the first witness: the State Attorney's review
 | `src/prosecution/pretrial.gd` | The rules. `trial.gd` passes it every command first, so there is one list of commands and one save |
 | `pretrial` in `data/prosecution/rules.json` | Sessions, plea terms, rulings and shared wording |
 | `pretrial` in `data/prosecution/<case>.json` | Dates, the handoff, depositions, how witnesses prepare, and what each defendant would accept |
-| `ui/court/office_screen.gd` | Choosing which of the case's two prosecutors asks the questions |
+| `ui/court/office_screen.gd` | Choosing two of the four prosecutors, and which of them asks the questions |
 | `ui/court/charge_screen.gd` | The State Attorney's review of the file, and the charge sheets |
 | `ui/court/hub_screen.gd` | The State Attorney's Office, with its papers: the defense, preparation, plea talks, motions and news |
 | `ui/court/story_screen.gd` | The easel pad |

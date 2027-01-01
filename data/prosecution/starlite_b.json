@@ -367,6 +367,16 @@
     "When were you last parked there?",
     "So whose lamp is that?",
     "What happened to yours?"
+   ],
+   "cole": [
+    "When were you last parked back there?",
+    "Whose lamp is that, then, that they swept up?",
+    "What happened to the one on your van?"
+   ],
+   "blake": [
+    "When was the last time that you parked there?",
+    "So is that yours, on the ground?",
+    "And what'd you do to yours?"
    ]
   },
   "x_dutton_closet": {
@@ -410,7 +420,17 @@
     "You sell him boots?",
     "You there that night?"
    ],
-   "close": "The man who ordered his skates told you. He couldn't stand up in a ten."
+   "close": "The man who ordered his skates told you. He couldn't stand up in a ten.",
+   "cole": [
+    "What's the smallest thing you could get that foot into?",
+    "Have you ever sold him anything else for his feet?",
+    "Were you in town that Wednesday?"
+   ],
+   "blake": [
+    "Could he get into something smaller, if he had to?",
+    "And boots, have you ever fit him for boots?",
+    "Were you anywhere near there, that night?"
+   ]
   },
   "x_skip_phone": {
    "breaks": {
@@ -477,6 +497,16 @@
     "When did you last drive it?",
     "Where are the keys?",
     "You have it that night?"
+   ],
+   "cole": [
+    "When did you have it last?",
+    "Where does he leave the keys?",
+    "How did you get around that Wednesday?"
+   ],
+   "blake": [
+    "When was the last time you drove it?",
+    "Could you get at the keys?",
+    "Did you have it, that night?"
    ]
   },
   "x_ronnie_truck": {
@@ -557,7 +587,17 @@
     "So that night you were robbing a bank.",
     "Where else did you say you were?"
    ],
-   "like": "hialeah"
+   "like": "hialeah",
+   "cole": [
+    "What did you get for them?",
+    "Whose machines were they, Mr. Dutton?",
+    "How many places did you tell the detectives you'd been, before this one?"
+   ],
+   "blake": [
+    "How much did you get? I'm only curious.",
+    "So you were, well, were you stealing those?",
+    "Was this the first thing you told them?"
+   ]
   },
   "x_dutton_told": {
    "part": "after",
@@ -603,6 +643,16 @@
     "Why'd you call?",
     "You tell the detectives that?",
     "Why not say so?"
+   ],
+   "cole": [
+    "What were you calling about?",
+    "When did you let the detectives know that?",
+    "What kept you from telling them it was Tina?"
+   ],
+   "blake": [
+    "What'd you call over there for?",
+    "Did you tell them that, when they asked?",
+    "Why not just say that it was her?"
    ]
   },
   "x_ortega_sale": {
@@ -644,7 +694,17 @@
     "How do you know which Wednesday?",
     "You were busy that night?"
    ],
-   "like": "hialeah"
+   "like": "hialeah",
+   "cole": [
+    "What did you make of Mr. Dutton?",
+    "How can you be sure of the date?",
+    "Did you have your eye on him the whole time?"
+   ],
+   "blake": [
+    "What do you think of him, after all this?",
+    "Could it have been some other Wednesday?",
+    "You were busy, I'd think. Could he have slipped out?"
+   ]
   },
   "x_skip_closet": {
    "part": "after",
@@ -691,6 +751,16 @@
     "When'd you talk to her?",
     "It was Tina. You're sure.",
     "Not Mrs. Pell? Not a detective?"
+   ],
+   "cole": [
+    "When did you and Tina talk about it?",
+    "You're telling us it was Tina?",
+    "Who else might it have been? The police?"
+   ],
+   "blake": [
+    "When was it that you talked to her?",
+    "So was it Tina? I need to write down a name.",
+    "And it wasn't Mrs. Pell, or the detectives?"
    ]
   },
   "x_skip_planted": {
@@ -736,6 +806,16 @@
     "Who else goes in there?",
     "That's your family. Who else?",
     "Who touches your speakers?"
+   ],
+   "cole": [
+    "Who goes in and out of that garage?",
+    "Who else would have any business in there?",
+    "Who else gets to touch your speakers?"
+   ],
+   "blake": [
+    "Who else goes in there?",
+    "Is there anybody you've left out?",
+    "And would any of them have moved your speakers?"
    ]
   },
   "x_skip_sorry": {
@@ -781,6 +861,16 @@
     "What stopped you?",
     "You were going to give it back. All of it?",
     "But you didn't."
+   ],
+   "cole": [
+    "What happened to giving back the rest?",
+    "How much was that, to the dollar?",
+    "You had a week, Skip. What did you do with it?"
+   ],
+   "blake": [
+    "Why didn't you go and do it, then?",
+    "How much was left? I had it about seventeen.",
+    "Did you ever get over there, with it?"
    ]
   },
   "x_skip_nogun": {
@@ -825,7 +915,17 @@
     "How'd you get her on the floor?",
     "Pointed what?"
    ],
-   "gun": true
+   "gun": true,
+   "cole": [
+    "What was the mask for, if you were only asking?",
+    "How did she end up on the floor?",
+    "What were you pointing?"
+   ],
+   "blake": [
+    "Why'd you have a mask on, then?",
+    "She got down on her knees. Did you tell her to?",
+    "And what was it you pointed with?"
+   ]
   },
   "x_tina_beer": {
    "part": "crime",
@@ -870,6 +970,16 @@
     "What did you talk about?",
     "Where'd he go after that?",
     "He want anything?"
+   ],
+   "cole": [
+    "What were the two of you talking about?",
+    "Did you see where he went, after the alley?",
+    "Was there anything he wanted from you?"
+   ],
+   "blake": [
+    "What'd you two talk about?",
+    "Did you see where he went, after that?",
+    "Had he asked you to do something for him?"
    ]
   }
  },
@@ -2441,7 +2551,13 @@
    "s_tina_closet": {
     "firm": "\"My mom. And Cal, because he called up about his mug, and I was still crying, so it just came out. Was I not supposed to?\"",
     "you": "you'd told your mother about the closet, and Cal Dutton, and nobody else",
-    "close": "Tina Moreau told two people about that closet. She counted them for you."
+    "close": "Tina Moreau told two people about that closet. She counted them for you.",
+    "cole": {
+     "close": "She told two people about that closet, and she counted them for you. She was sorry about the second one."
+    },
+    "blake": {
+     "close": "She told her mother, and she told Cal. I've got two names here, and there isn't a third. I asked her twice."
+    }
    },
    "s_skip_closet": {
     "ask": "Did you ever hear how the robbery happened?",
@@ -2453,7 +2569,17 @@
      "pin": "From who?"
     },
     "you": "the man had put her in with the mops",
-    "close": "\"With the mops.\" It wasn't on the radio, and it wasn't in the paper."
+    "close": "\"With the mops.\" It wasn't on the radio, and it wasn't in the paper.",
+    "cole": {
+     "ask": "What did you hear about how it was done?",
+     "pin": "Where did that come from?",
+     "close": "\"With the mops.\" Nobody had told him there were mops. You have to have seen a closet to know what's in it."
+    },
+    "blake": {
+     "ask": "What'd you hear about it, Skip? About how it happened.",
+     "pin": "Who was it that told you?",
+     "close": "I wrote down \"mops,\" and I put a circle around it. I went back to the radio, and I went back to the paper, and there aren't any mops."
+    }
    },
    "s_skip_told": {
     "ask": "Who told you about the closet?",
@@ -2465,7 +2591,17 @@
      "pin": "When?"
     },
     "you": "Tina Moreau had told you about the closet",
-    "close": "He said Tina told him. She says she didn't."
+    "close": "He said Tina told him. She says she didn't.",
+    "cole": {
+     "ask": "Who let you know about the closet?",
+     "pin": "When did the two of you talk?",
+     "close": "He gave us Tina's name. Tina gave us two names, and his wasn't one of them."
+    },
+    "blake": {
+     "ask": "Who'd you get that from, about the closet?",
+     "pin": "Do you know when?",
+     "close": "I had to go and ask her. She thought about it, and she said no, and I could see that she didn't like saying it."
+    }
    },
    "s_skip_walked": {
     "ask": "How did you get home that night?",
@@ -2477,7 +2613,17 @@
      "pin": "And the truck?"
     },
     "you": "you'd walked, and the truck was sitting there the whole night",
-    "close": "He walked, he said. Something had walked that truck into a dumpster."
+    "close": "He walked, he said. Something had walked that truck into a dumpster.",
+    "cole": {
+     "ask": "How did you get yourself home?",
+     "pin": "And what was the truck doing?",
+     "close": "He told them that he walked, and he told them that the truck never moved. You've heard from the man whose driveway it is."
+    },
+    "blake": {
+     "ask": "How'd you get home that night?",
+     "pin": "And the truck, where was that?",
+     "close": "I wanted him to have walked. It's a long way, and I thought, well, that's him, he'd do that. But the truck was gone."
+    }
    },
    "s_skip_drove": {
     "ask": "Did you have your cousin's truck that night?",
@@ -2489,7 +2635,17 @@
      "pin": "Drove where?"
     },
     "you": "you'd had the truck that night, and driven around",
-    "close": "First he walked. Then he had the truck."
+    "close": "First he walked. Then he had the truck.",
+    "cole": {
+     "ask": "Did you have the truck that Wednesday night?",
+     "pin": "Where did it take you?",
+     "close": "There's the walk, and there's the drive. It can't have been the both of them."
+    },
+    "blake": {
+     "ask": "I'm going to ask about the truck again. Did you have it?",
+     "pin": "Where'd you go?",
+     "close": "He said he had the radio on, and he wasn't hearing it. That's the truest thing he said to anybody, I think. That's what it'd be like."
+    }
    },
    "s_skip_nocall": {
     "ask": "Did you ever get through to the station?",
@@ -2501,7 +2657,17 @@
      "pin": "So why say it?"
     },
     "you": "you never got through to the station",
-    "close": "He made up a telephone call, and he told them what was playing."
+    "close": "He made up a telephone call, and he told them what was playing.",
+    "cole": {
+     "ask": "Did Mr. Dolan ever pick up?",
+     "pin": "Then why tell them you'd talked to him?",
+     "close": "It would have been a fine alibi, and he gave it up when he had to. The line was busy."
+    },
+    "blake": {
+     "ask": "I've got this phone call in here, with a line through it. Did you get through?",
+     "pin": "Why'd you tell them that you had?",
+     "close": "I think he was embarrassed that it was busy. I do. And I've still got to tell you that he made it up."
+    }
    },
    "s_skip_admit": {
     "ask": "What did you tell the detectives, at the end?",
@@ -2513,7 +2679,17 @@
      "pin": "Did you?"
     },
     "you": "you'd counted out four hundred dollars in the truck, and you were going to leave the rest on the step",
-    "close": "Four hundred dollars, in the truck, in the dark. He counted it."
+    "close": "Four hundred dollars, in the truck, in the dark. He counted it.",
+    "cole": {
+     "ask": "What did you say to them, once you were done with the rest of it?",
+     "pin": "Did you ever bring it back?",
+     "close": "He sat in the dark and he counted out what he thought was his. Then he looked at what was left, and it was still sitting there."
+    },
+    "blake": {
+     "ask": "What did you tell them, at the end there?",
+     "pin": "And did you? Take it back to her?",
+     "close": "He took out four hundred. He was going to put back the rest. I believe him, and it doesn't help him, and I wish it did."
+    }
    },
    "s_nora_notskip": {
     "ask": "Have you spoken to Skip Lanier since the robbery?",
@@ -2525,7 +2701,17 @@
      "pin": "You tell anybody about the mops?"
     },
     "you": "you hadn't spoken to Skip Lanier since October",
-    "close": "She never told him about the closet. She hadn't said two words to him since October."
+    "close": "She never told him about the closet. She hadn't said two words to him since October.",
+    "cole": {
+     "ask": "Has Skip Lanier had a chance to talk to you since?",
+     "pin": "Did you tell people what was in there?",
+     "close": "He didn't get it from Nora Pell. When he calls her, she hangs up the phone."
+    },
+    "blake": {
+     "ask": "Have you talked to Skip at all, since?",
+     "pin": "Did you ever say anything to anybody about what was in there?",
+     "close": "She told them \"closet.\" I've got it in her words, and I've got it in his, and his has got mops in it."
+    }
    },
    "s_ronnie_truck_b": {
     "ask": "Where was your truck that night?",
@@ -2537,7 +2723,17 @@
      "pin": "When'd it come home?"
     },
     "you": "the truck was gone at ten past eleven, and came back at midnight without its headlights",
-    "close": "It was gone at ten past eleven, and it came home at midnight with its lights off. That's his own cousin talking."
+    "close": "It was gone at ten past eleven, and it came home at midnight with its lights off. That's his own cousin talking.",
+    "cole": {
+     "ask": "When you turned into your driveway that night, what did you see?",
+     "pin": "And when did you see it next?",
+     "close": "He's his cousin, and he gave him a garage to live in. He didn't want to tell you about that driveway, and he told you."
+    },
+    "blake": {
+     "ask": "What was in your driveway when you got home?",
+     "pin": "When'd it turn up again?",
+     "close": "I've got the driveway drawn here, and there's nothing in it. Then it's midnight, and there's a truck, with its lights off."
+    }
    },
    "s_dutton_tina": {
     "ask": "How did you know about the closet?",
@@ -2549,7 +2745,17 @@
      "pin": "When?"
     },
     "you": "Tina Moreau had told you about the closet, on the telephone",
-    "close": "He knew about the closet because somebody told him. She remembers it, too."
+    "close": "He knew about the closet because somebody told him. She remembers it, too.",
+    "cole": {
+     "ask": "How did it come to you, about the closet?",
+     "pin": "How much of a talk was that?",
+     "close": "It has a name on it, and it has a day, and she says the same. That's what it sounds like when somebody really did tell you."
+    },
+    "blake": {
+     "ask": "Who told you about the closet?",
+     "pin": "Was it a long call?",
+     "close": "I finally got to fill in that blank. It was Tina, and she was crying, and he told her a joke about a duck."
+    }
    },
    "s_dutton_hialeah": {
     "ask": "Where were you that Wednesday night?",
@@ -2561,7 +2767,17 @@
      "pin": "Who saw you?"
     },
     "you": "you were in Hialeah, selling two of the bank's machines",
-    "close": "He was in Hialeah that night, selling what wasn't his. It's a crime. It isn't this one."
+    "close": "He was in Hialeah that night, selling what wasn't his. It's a crime. It isn't this one.",
+    "cole": {
+     "ask": "Where did that Wednesday night find you?",
+     "pin": "Who would remember you there?",
+     "close": "He was robbing his bank that night, one pinball machine at a time. He can't have been in two places."
+    },
+    "blake": {
+     "ask": "So where were you, really?",
+     "pin": "Is there somebody who'd say so?",
+     "close": "He did do something wrong that night. I've got it written down. It's only that he did it in Hialeah."
+    }
    }
   },
   "told": {
@@ -2572,6 +2788,12 @@
     "say": "\"He said a man in a mask had taken the cash and stuck her in with the mops.\"",
     "grant": {
      "ask": "What did he say about how it went?"
+    },
+    "cole": {
+     "ask": "What did he tell you he knew about the robbery?"
+    },
+    "blake": {
+     "ask": "Did he say what he'd heard, about how it was done?"
     }
    },
    "s_skip_told": {
@@ -2579,6 +2801,12 @@
     "say": "\"He said Tina Moreau had told him.\"",
     "grant": {
      "ask": "How'd he explain knowing that?"
+    },
+    "cole": {
+     "ask": "Where did he say he'd gotten that?"
+    },
+    "blake": {
+     "ask": "Who'd he say told him? I've got a blank here."
     }
    },
    "s_skip_walked": {
@@ -2586,6 +2814,12 @@
     "say": "\"He said he walked. He said the truck was sitting there the whole night.\"",
     "grant": {
      "ask": "How'd he say he got home?"
+    },
+    "cole": {
+     "ask": "How did he say he got himself home?"
+    },
+    "blake": {
+     "ask": "Did he say how he got home?"
     }
    },
    "s_skip_drove": {
@@ -2593,6 +2827,12 @@
     "say": "\"Yes. He said he'd had it, and he drove around.\"",
     "grant": {
      "ask": "He ever change his story about the truck?"
+    },
+    "cole": {
+     "ask": "Was that the last thing he told you about the truck?"
+    },
+    "blake": {
+     "ask": "Did he stay with that, about the truck?"
     }
    },
    "s_skip_nocall": {
@@ -2600,6 +2840,12 @@
     "say": "\"He said he never got through. It was busy.\"",
     "grant": {
      "ask": "What happened to that phone call?"
+    },
+    "cole": {
+     "ask": "What became of the phone call?"
+    },
+    "blake": {
+     "ask": "What about the radio station, did he stay with that?"
     }
    },
    "s_skip_admit": {
@@ -2607,6 +2853,12 @@
     "say": "\"He'd sat in the truck and taken out four hundred dollars. He was going to bring back the rest, he said.\"",
     "grant": {
      "ask": "What did he say, in the end?"
+    },
+    "cole": {
+     "ask": "How did it end, in that room?"
+    },
+    "blake": {
+     "ask": "What did he tell you, at the end?"
     }
    },
    "s_dutton_tina": {
@@ -2614,6 +2866,12 @@
     "say": "\"He said the girl from the snack bar told him, on the telephone.\"",
     "grant": {
      "ask": "How'd he explain knowing that?"
+    },
+    "cole": {
+     "ask": "Where did he say he'd heard about the closet?"
+    },
+    "blake": {
+     "ask": "Who'd he say told him about the closet?"
     }
    },
    "s_dutton_hialeah": {
@@ -2621,6 +2879,12 @@
     "say": "\"In Hialeah. He said he was selling two machines that belonged to the bank.\"",
     "grant": {
      "ask": "Where was he, in the end?"
+    },
+    "cole": {
+     "ask": "Where did he finally tell you he'd been?"
+    },
+    "blake": {
+     "ask": "Did he ever tell you where he was? I had three answers."
     }
    }
   },
@@ -2634,20 +2898,50 @@
    "i_shoe": {
     "lab": {
      "say": "\"It was made by a work boot. A size ten.\"",
-     "firm": "\"The outside edge is worn right down. Whoever wears it walks on the sides of his feet.\""
-    }
+     "firm": "\"The outside edge is worn right down. Whoever wears it walks on the sides of his feet.\"",
+     "cole": {
+      "ask": "Doctor, what sort of shoe makes a print like that?",
+      "pin": "What did you notice about how he walks?"
+     },
+     "blake": {
+      "ask": "What does that print tell you? Go slow, if you would, I'm writing.",
+      "pin": "Is there something about it that isn't like everybody else's?"
+     }
+    },
+    "cole": {
+     "close": "You know how your own shoes wear out. Somebody who loves you could pick them out of a pile. This one's a ten, and it's worn down along the outside."
+    },
+    "blake": {
+     "close": "It's a ten, and it's worn down on the one side. I looked at my own, and they go the other way. Everybody's got a way of walking."
+    },
+    "close": "He walked across wet wax in a size ten work boot, worn down along the outside edge. He left that behind him."
    },
    "i_shards": {
     "lab": {
      "say": "\"A front marker lamp. It fits Ford pickups, from 1973 to 1979.\"",
      "firm": "\"The mold number is on one of the pieces.\""
-    }
+    },
+    "cole": {
+     "close": "It's the corner of a lamp, off the front of a Ford pickup. He left it behind him the way you'd leave an earring."
+    },
+    "blake": {
+     "close": "It was a few chips of plastic, and she could tell us that it was a Ford pickup. I couldn't do that with a whole truck."
+    },
+    "close": "Somebody broke a lamp getting out of that lot. It came off the front of a Ford pickup."
    },
    "i_paint": {
     "lab": {
      "say": "\"White enamel. Ford used it on its trucks.\"",
      "grant": {
       "ask": "Whose paint is that?"
+     },
+     "cole": {
+      "ask": "Whose paint is that, Doctor?",
+      "pin": "Does that take you to one truck?"
+     },
+     "blake": {
+      "ask": "What did you get off the dumpster, Doctor?",
+      "pin": "I'm hoping you'll say that it's his. Can you?"
      }
     }
    },
@@ -2657,6 +2951,14 @@
      "firm": "\"Grease, from the machines.\"",
      "grant": {
       "ask": "What did you get off these boots?"
+     },
+     "cole": {
+      "ask": "Were there any boots at the shop?",
+      "pin": "What did they have on them?"
+     },
+     "blake": {
+      "ask": "I've been carrying this number around. Did you find some boots?",
+      "pin": "Were they clean?"
      }
     },
     "close": "Those are his boots. They're a nine, and there's no wax on them.",
@@ -2667,7 +2969,21 @@
      "firm": "\"Not out of the seams, and not without taking the grease with it.\"",
      "grant": {
       "ask": "Any wax on these boots?"
+     },
+     "cole": {
+      "ask": "Doctor, what had those boots walked through?",
+      "pin": "Couldn't he have washed it out?"
+     },
+     "blake": {
+      "ask": "What did you get off of those, Doctor?",
+      "pin": "He could have cleaned them, couldn't he?"
      }
+    },
+    "cole": {
+     "close": "They're a nine, and they're greasy. They haven't been on that floor."
+    },
+    "blake": {
+     "close": "I had my heart set on those boots. They're a nine, and there isn't any wax on them, and I've had to let it go."
     }
    },
    "w_gun": {
@@ -2678,9 +2994,23 @@
      "firm": "\"There was dust on it.\"",
      "grant": {
       "ask": "What was in the sock?"
+     },
+     "cole": {
+      "ask": "What was underneath the tray in that toolbox?",
+      "pin": "Did it look like somebody had been handling it?"
+     },
+     "blake": {
+      "ask": "Would you tell them about the toolbox?",
+      "pin": "Could you tell if anybody'd had it out?"
      }
     },
-    "close": "He had a gun in a sock, with dust on it."
+    "close": "He had a gun in a sock, with dust on it.",
+    "cole": {
+     "close": "It had been sleeping in a sock. You could have written your name in the dust on it."
+    },
+    "blake": {
+     "close": "He had a gun. I won't skip over that. It was in a sock, and there was dust on it, and that's where it had been."
+    }
    },
    "w_van": {
     "the": "the cracked lamp",
@@ -2691,6 +3021,14 @@
      "firm": "\"Only its own paint.\"",
      "grant": {
       "ask": "What was wrong with the van?"
+     },
+     "cole": {
+      "ask": "When you walked around that van, what did you see?",
+      "pin": "Had it picked up any paint?"
+     },
+     "blake": {
+      "ask": "What about the back of his van?",
+      "pin": "Was there something else? I've got an arrow here, pointing at the bumper."
      }
     },
     "close": "There's a crack in that lamp, and nothing else. It never touched the dumpster.",
@@ -2701,7 +3039,21 @@
      "firm": "\"No. That was Ford.\"",
      "grant": {
       "ask": "Did that van hit the dumpster?"
+     },
+     "cole": {
+      "ask": "Did you look at the paint on his van, Doctor?",
+      "pin": "Is it what was on the dumpster?"
+     },
+     "blake": {
+      "ask": "Did you look at the paint on his van?",
+      "pin": "So was that what you'd found out back?"
      }
+    },
+    "cole": {
+     "close": "That van has a crack in one lamp and some tape across it. It has never met that dumpster."
+    },
+    "blake": {
+     "close": "I drew an arrow to that bumper, and I had to erase it. That isn't the one."
     }
    },
    "w_pickup": {
@@ -2709,7 +3061,15 @@
     "police": {
      "say": "\"We did. It had seven old dents, and a new one. The front marker lamp was smashed.\"",
      "pin": "Was there anything around the break?",
-     "firm": "\"Green paint. The dumpster behind the rink is green.\""
+     "firm": "\"Green paint. The dumpster behind the rink is green.\"",
+     "cole": {
+      "ask": "Did you walk around that truck?",
+      "pin": "What was around that broken lamp?"
+     },
+     "blake": {
+      "ask": "Did you go over his cousin's truck?",
+      "pin": "Was there anything on it, by the lamp?"
+     }
     },
     "close": "The lamp on that truck is smashed, and there's green paint around it. The dumpster is green.",
     "lab": {
@@ -2719,7 +3079,21 @@
      "firm": "\"It's the same paint.\"",
      "grant": {
       "ask": "What was that truck wearing on its bumper?"
+     },
+     "cole": {
+      "ask": "What had that truck picked up, Doctor?",
+      "pin": "Where would it have gotten the green?"
+     },
+     "blake": {
+      "ask": "I want to ask you about two colors, Doctor. What did you find?",
+      "pin": "And have you seen that green someplace?"
      }
+    },
+    "cole": {
+     "close": "There were seven old dents on that truck, and one that hadn't had time to rust. It has the dumpster's paint on it, like lipstick on a collar."
+    },
+    "blake": {
+     "close": "There's seven old dents, with rust in them, and I'd just about quit looking. Then there's the one that's shiny."
     }
    },
    "w_sbag": {
@@ -2732,6 +3106,14 @@
      "firm": "\"Seventeen hundred and forty dollars.\"",
      "grant": {
       "ask": "What did you pull out from behind that speaker?"
+     },
+     "cole": {
+      "ask": "You looked behind his speaker. What was back there?",
+      "pin": "And when you opened it?"
+     },
+     "blake": {
+      "ask": "What was in back of that speaker?",
+      "pin": "I'm almost afraid to ask. Was it empty?"
      }
     },
     "close": "The Starlite's bank bag was behind his speaker. Four hundred dollars was gone. That's the number he'd been saying since October.",
@@ -2742,7 +3124,21 @@
      "firm": "\"On the tag, where you'd hold it to look inside.\"",
      "grant": {
       "ask": "Whose hands had been on this bag?"
+     },
+     "cole": {
+      "ask": "Whose fingers had been on that bag, Doctor?",
+      "pin": "Where were his?"
+     },
+     "blake": {
+      "ask": "Whose prints were on that bag, Doctor?",
+      "pin": "Where, just so they can picture it?"
      }
+    },
+    "cole": {
+     "close": "There was four hundred dollars gone out of it. He'd been saying that number to anybody who would stand still, since October."
+    },
+    "blake": {
+     "close": "I did the subtraction twice. It comes to four hundred dollars. He took what he thought he had coming, and he couldn't figure out what to do with the rest."
     }
    },
    "w_sgun": {
@@ -2755,6 +3151,14 @@
      "firm": "\"No. It was empty.\"",
      "grant": {
       "ask": "What was he keeping in that speaker?"
+     },
+     "cole": {
+      "ask": "You opened up the other speaker, too. What was in it?",
+      "pin": "Was there anything in the chamber?"
+     },
+     "blake": {
+      "ask": "And there were two speakers, weren't there? What about the other one?",
+      "pin": "I've got to ask. Could it have gone off?"
      }
     },
     "close": "A ski mask and a revolver, behind the cloth of his own speaker.",
@@ -2765,7 +3169,21 @@
      "firm": "\"There was dark blond hair in it, to about the collar in length.\"",
      "grant": {
       "ask": "Whose prints on the gun?"
+     },
+     "cole": {
+      "ask": "Doctor, whose hand had been around that revolver?",
+      "pin": "What does a ski mask keep?"
+     },
+     "blake": {
+      "ask": "Did you find any prints on it?",
+      "pin": "Did you get anything from the mask?"
      }
+    },
+    "cole": {
+     "close": "He built those speakers himself. He knew just how much room there was behind the cloth."
+    },
+    "blake": {
+     "close": "I kept hoping for the other speaker to be empty."
     }
    },
    "w_sboots": {
@@ -2778,6 +3196,14 @@
      "firm": "\"Worn right down, on the outside edge.\"",
      "grant": {
       "ask": "Where were the boots?"
+     },
+     "cole": {
+      "ask": "He'd told you he didn't own any boots. What did you find?",
+      "pin": "What did they look like underneath?"
+     },
+     "blake": {
+      "ask": "I had \"no boots\" written down. What did you find?",
+      "pin": "Would you tell them about the bottoms?"
      }
     },
     "close": "Size ten, worn down on the outside, and hidden behind a washing machine.",
@@ -2788,7 +3214,21 @@
      "firm": "\"A ten, and worn right down on the outside edge.\"",
      "grant": {
       "ask": "What was in the seams of these boots?"
+     },
+     "cole": {
+      "ask": "Doctor, what had those boots walked through?",
+      "pin": "Describe the shoe for us, if you would."
+     },
+     "blake": {
+      "ask": "What did you get off of those, Doctor?",
+      "pin": "And the size, so that I can write it down next to the other one?"
      }
+    },
+    "cole": {
+     "close": "You don't keep your boots behind a washing machine. You put them there. They're a ten, and they're worn on the outside, and they have that floor in the seams."
+    },
+    "blake": {
+     "close": "He said he didn't own any. I believed that. I had it written down. They were behind the washer."
     }
    },
    "r_station_none": {
@@ -2801,9 +3241,23 @@
      "firm": "\"Nothing. We read them the times ourselves.\"",
      "grant": {
       "ask": "You call the station?"
+     },
+     "cole": {
+      "ask": "Did the radio station remember him?",
+      "pin": "Could they have missed one?"
+     },
+     "blake": {
+      "ask": "Did he really call that station? I wanted to know.",
+      "pin": "Is there any chance they missed him?"
      }
     },
-    "close": "The station writes down every call. At a quarter past eleven, he isn't there."
+    "close": "The station writes down every call. At a quarter past eleven, he isn't there.",
+    "cole": {
+     "close": "They write down every call that comes in. They had him, and it was two hours late."
+    },
+    "blake": {
+     "close": "I called them up myself, I had them read it to me again. I wanted there to be one at eleven-twenty."
+    }
    },
    "r_hialeah": {
     "the": "the bar owner's account",
@@ -2815,9 +3269,23 @@
      "firm": "\"From ten until after midnight. He has a bill of sale.\"",
      "grant": {
       "ask": "Who saw him in Hialeah?"
+     },
+     "cole": {
+      "ask": "Did anybody see Mr. Dutton that night?",
+      "pin": "How long was he over there?"
+     },
+     "blake": {
+      "ask": "I need to know about Hialeah. Did that check out?",
+      "pin": "From when to when?"
      }
     },
-    "close": "There's a bill of sale, with that night's date on it."
+    "close": "There's a bill of sale, with that night's date on it.",
+    "cole": {
+     "close": "There's a man in Hialeah with two pinball machines and a bill of sale. He isn't likely to forget."
+    },
+    "blake": {
+     "close": "I didn't believe Cal Dutton about Hialeah, either. And then there was a man with a receipt."
+    }
    }
   }
  },

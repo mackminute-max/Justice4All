@@ -235,7 +235,7 @@ func test_prosecution_questions_and_answers() -> void:
 				for verb: String in ["ask", "pin"]:
 					for answer: String in [words["say"], words["firm"], trial.card(id)["text"]]:
 						ok(not trial.line(verb, id).contains(answer.replace("\"", "")), "%s about %s doesn't say the answer" % [verb, id])
-				ok(trial._plain(id) == trial.court["talk"]["own"].get(id, trial.court["talk"]["things"].get(id, {}))["close"], "%s has words for the closing argument" % id)
+				ok(trial._plain(id) == trial.court["talk"]["own"].get(id, trial.court["talk"]["things"].get(id, {}))["cole"]["close"], "%s has words for the closing argument" % id)
 
 
 func test_prosecution_judge_excuses_the_witness() -> void:

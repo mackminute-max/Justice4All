@@ -65,6 +65,7 @@ func _front(page: VBoxContainer) -> Array:
 	spots.append(Settings.wide("Close Game", _close_game, Look.PAPER))
 	page.add_child(spots.back())
 	spots.append_array(Settings.radio(page, _again))
+	page.add_child(Look.label("Version %s" % ProjectSettings.get_setting("application/config/version"), 13 / Look.text_scale))
 	return spots
 
 

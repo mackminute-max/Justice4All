@@ -1,7 +1,11 @@
 extends RefCounted
 ## Turns moments of the trial into comic pages. Each panel comes from the case's own data, so nothing here is about one case.
 
+const Catalog := preload("res://src/io/catalog.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
+
+## What the two prosecutors say to each other, and to the detectives, between the stages of a trial. None of it is about one case.
+const SCENES := "res://data/prosecution/scenes.json"
 
 
 ## The courtroom while somebody is speaking to the jury. The words carry the case, so the pictures stay in the room.
@@ -54,13 +58,31 @@ static func plea(trial: Trial) -> Array:
 		{"moment": "court-plea", "see": "A hand signing a form, very close", "who": trial.lawyer()["name"], "words": "\"To the charge of %s, Your Honor.\"" % trial.rules["charges"][deal["charge"]]["short"]},
 		{"moment": "court-bench", "see": "The judge's bench, from far below", "words": says},
 		{"person": [trial.court["victim"]["art"], "calm"], "see": victim, "who": victim, "words": "\n".join(trial.court["victim"]["words"]["plea"])},
-		{"moment": "sentence-lectern", "see": "The judge's hands on a closed file", "who": trial.court["judge"], "words": "\"%s.\"" % (deal["sentence"].left(1).to_upper() + deal["sentence"].substr(1))}]}]
+		{"moment": "sentence-lectern", "see": "The judge's hands on a closed file", "who": trial.court["judge"], "words": "\"%s.\"" % (deal["sentence"].left(1).to_upper() + deal["sentence"].substr(1))}]}] + between(trial, "plea")
 
 
-## The two prosecutors and the other side, out in the hall. Nothing said here is about who did it.
+## The two prosecutors, by themselves, at one point in the case: night, lunch, wait, won, lost, hung or plea. Each two of them have their own.
+static func between(trial: Trial, when: String) -> Array:
+	var all: Dictionary = Catalog.load_json(SCENES)[when]
+	for pair: String in all:
+		if Array(pair.split("+")).all(func(id: String) -> bool: return id in trial.team):
+			return [_in_the_hall(trial, {"night": "The night before", "lunch": "Lunch on the courthouse steps", "wait": "Outside, while the jury is out"}.get(when, "Afterward, in the hall"), all[pair])]
+	return []
+
+
+## The detectives bring the file up, and the prosecutor who will lead has something to say to them.
+static func meeting(trial: Trial) -> Array:
+	var all: Dictionary = Catalog.load_json(SCENES)["office"].get(trial.lead(), {})
+	for pair: String in all:
+		if Array(pair.split("+")).all(func(id: String) -> bool: return id in trial.inv.setup["detectives"]):
+			return [_in_the_hall(trial, "The detectives come upstairs", all[pair])]
+	return []
+
+
+## The two prosecutors and the other side, out in the hall. Nothing said here is about who did it. It depends on which of them is leading.
 static func hall(trial: Trial) -> Array:
 	var halls: Dictionary = trial.court.get("hall", {})
-	var said: Array = halls.get(trial.team[0] if not trial.team.is_empty() else "", [])
+	var said: Array = Catalog.load_json(SCENES)["hall"].get("+".join(trial.team), [])
 	if said.is_empty():
 		return []
 	var pages := [_in_the_hall(trial, "Outside the courtroom", said)]
@@ -74,13 +96,16 @@ static func hall(trial: Trial) -> Array:
 static func _in_the_hall(trial: Trial, title: String, said: Array) -> Dictionary:
 	return {"title": title, "note": "", "panels": said.map(func(line: Array) -> Dictionary:
 		var name_: String = trial.lawyer()["name"] if line[0] == trial.court["lawyer"] else trial.title_of(line[0])
-		return {"person": [line[0], "calm"], "see": name_, "who": name_, "says": line[1].trim_prefix("\"").trim_suffix("\"")})}
+		return {"person": [line[0], "calm"], "see": name_, "who": name_, "says": str(line[1]).format({"victim": trial.address(trial.court["victim"]["who"])})})}
 
 
 static func openings(trial: Trial) -> Array:
 	var ours: Array = trial.promises.map(func(part: String) -> Dictionary: return {"words": trial.pre.promise_line(part), "who": trial.court["parts"][part]["name"]})
+	var own: Dictionary = trial.rules["prosecutors"].get(trial.lead(), {}).get("opening", {})
 	if ours.is_empty():
-		ours = [{"words": "I'm not going to promise you anything. I'm going to show you, and then you'll decide."}]
+		ours = [{"words": own.get("none", "I'm not going to promise you anything. I'm going to show you, and then you'll decide.")}]
+	elif not own.is_empty():
+		ours = [{"words": own["first"]}] + ours + [{"words": own["last"]}]
 	var waits: bool = trial.their_opening_waits or trial.opened_late or trial.stage == "openings" and trial.defense.waits
 	var sworn: Array = trial.rules["selection"]["sworn"]
 	var pages := [
@@ -108,8 +133,11 @@ static func _their_side(trial: Trial) -> Array:
 
 ## What the player argued and what the defense argued. Whoever has the right to speak last is on the second page.
 static func closings(trial: Trial) -> Array:
-	var ours := {"title": "The State's closing argument", "note": "", "panels": _court("state_end", trial.arguments.map(func(argument: Dictionary) -> Dictionary:
-		return {"words": trial.argument_line(argument), "who": trial.court["parts"][argument["part"]]["name"]}))}
+	var said: Array = trial.arguments.map(func(argument: Dictionary) -> Dictionary: return {"words": trial.argument_line(argument), "who": trial.court["parts"][argument["part"]]["name"]})
+	var own: Dictionary = trial.rules["prosecutors"].get(trial.lead(), {}).get("closing", {})
+	if not own.is_empty():
+		said = [{"words": "\"%s\"" % own["first"]}] + said + [{"words": "\"%s\"" % own["last"]}]
+	var ours := {"title": "The State's closing argument", "note": "", "panels": _court("state_end", said)}
 	var points: Array = trial.defense_closing
 	var theirs := {"title": "The defense's closing argument", "note": "%s stands up slowly, and doesn't use notes." % trial.lawyer()["name"], "panels": _court("defense_end", points.map(func(point: Dictionary) -> Dictionary: return {"words": point["words"], "who": "The defense: %s" % trial.court["parts"][point["part"]]["name"]}))}
 	if points.is_empty():
@@ -123,6 +151,10 @@ static func closings(trial: Trial) -> Array:
 
 ## What can be heard through the door. The quotes come from what the jurors believe, and nobody says whose they are.
 static func deliberation(trial: Trial) -> Array:
+	return between(trial, "wait") + _jury_room(trial)
+
+
+static func _jury_room(trial: Trial) -> Array:
 	var words: Dictionary = trial.rules["deliberation"]
 	var turn := trial.commands.size()
 	var last := []
@@ -161,7 +193,7 @@ static func verdict(trial: Trial) -> Array:
 			panels = [{"moment": "jury-note", "see": "A note on lined paper. 'We can't all agree.'", "words": "The judge reads the note, and asks them to try once more."},
 				{"moment": "court-jury-back", "see": "The back row of the jury box. Nobody is looking at anybody", "words": "An hour later there's another note. It says the same thing."},
 				{"moment": "court-bench", "see": "The judge, folding the note in half", "who": trial.court["judge"], "words": "\"You've done what I asked of you. Thank you. You can go home.\""}]
-	return [{"title": "The verdict", "note": "", "panels": panels}]
+	return [{"title": "The verdict", "note": "", "panels": panels}] + between(trial, {"guilty": "won", "lesser": "won", "acquitted": "lost"}.get(trial.outcome, "hung"))
 
 
 ## The victim speaks, and then the judge gives the sentence. The State had its say when it filed the charge.

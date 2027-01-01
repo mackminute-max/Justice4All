@@ -68,10 +68,15 @@ func _ask(id: String, question: String) -> String:
 	return ""
 
 
+## A question to a juror, the way the State's first chair puts it.
+func wording(question: String) -> String:
+	return game.rules["prosecutors"].get(game.lead(), {}).get("ask", rules["ask"])[question]
+
+
 func _question(side: String, id: String, question: String) -> void:
 	asks[side] -= 1
 	answers.get_or_add(id, []).append(question)
-	game.log.append({"who": id, "from": game.team[0] if side == "state" else "lawyer", "said": rules["ask"][question], "text": info(id)["answers"][question], "tag": "", "tone": ""})
+	game.log.append({"who": id, "from": game.team[0] if side == "state" else "lawyer", "said": wording(question) if side == "state" else rules["ask"][question], "text": info(id)["answers"][question], "tag": "", "tone": ""})
 
 
 func _send_home(id: String) -> String:

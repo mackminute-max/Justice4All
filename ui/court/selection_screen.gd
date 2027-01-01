@@ -105,7 +105,7 @@ func _person() -> void:
 	var foot := Look.column([], 7)
 	for question: String in trial.rules["selection"]["ask"]:
 		if question not in said:
-			var ask := Look.card(Look.wrapped(trial.rules["selection"]["ask"][question], 17, Look.LETTERER), _ask.bind(question), Look.PAPER, 8, picking.asks["state"] > 0)
+			var ask := Look.card(Look.wrapped(picking.wording(question), 17, Look.LETTERER), _ask.bind(question), Look.PAPER, 8, picking.asks["state"] > 0)
 			foot.add_child(ask)
 	var home := Look.button("Send them home", _send_home, Look.PAPER, 20 / Look.text_scale)
 	home.disabled = picking.strikes["state"] <= 0

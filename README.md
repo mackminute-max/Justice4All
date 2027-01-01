@@ -10,7 +10,7 @@ A single-player game set in Miami in 1984. You are a county police district and 
 
 ## Play it
 
-Build the test page with `tools/build_html.sh`, then open `export/dade-84.html` in a browser. It is one file and works offline. You can also open the project in Godot and press F5.
+Build the test page with `tools/build_html.sh`, then open `export/Dade84_<version>.html` in a browser. The version is `config/version` in `project.godot`, and the pause menu shows it. It is one file and works offline. You can also open the project in Godot and press F5.
 
 ## Saves, music and controls
 
