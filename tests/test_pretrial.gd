@@ -33,7 +33,7 @@ func _state(trial: Trial) -> String:
 
 func test_pretrial_plays_to_the_end() -> void:
 	var endings := {}
-	for which in 11:
+	for which in 15:
 		for skill: String in ["good", "plain", "random"]:
 			for deals: String in ["never", "fair", "cheap"]:
 				var trial := _trial(which)
@@ -93,7 +93,7 @@ func test_pretrial_never_reads_the_truth() -> void:
 
 
 func test_pretrial_every_file_supports_a_charge() -> void:
-	for which in 11:
+	for which in 15:
 		var trial := _trial(which)
 		ok(trial.rules["charges"].keys().any(trial.pre.can_file), "file %d can be charged" % which)
 		for charge: String in trial.rules["charges"]:
@@ -237,7 +237,7 @@ func test_pretrial_depositions() -> void:
 func test_pretrial_pleas() -> void:
 	var first := _office(1)
 	ok(first.dispatch({"type": "offer", "charge": "armed", "rec": "low"}) != "", "not before they've seen the file")
-	for which in 11:
+	for which in 15:
 		var most := 99
 		for charge: String in ["armed", "robbery", "theft"]:
 			for rec: String in ["none", "middle", "low"]:
@@ -283,7 +283,7 @@ func test_pretrial_dropping_the_case() -> void:
 
 
 func test_pretrial_goes_to_court_unprepared() -> void:
-	for which in 11:
+	for which in 15:
 		var trial := _office(which, "theft", true)
 		_do(trial, [{"type": "order", "witness": "nora", "to": 0}])
 		if not trial.pre.motions.is_empty():

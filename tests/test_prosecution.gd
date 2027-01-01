@@ -55,7 +55,7 @@ func test_counsel_table_tracks_heard_proof() -> void:
 
 func test_prosecution_plays_to_the_end() -> void:
 	var endings := {}
-	for which in 11:
+	for which in 15:
 		for skill: String in ["good", "plain", "random"]:
 			for run in 3:
 				var trial := _trial(which)
@@ -220,7 +220,7 @@ func test_prosecution_data_is_complete() -> void:
 
 ## A question never gives away its answer, and every subject has words of its own for whoever can tell it.
 func test_prosecution_questions_and_answers() -> void:
-	for which in 11:
+	for which in 15:
 		var first := _trial(which)
 		for who: String in first.could_call():
 			var trial := _in_court(which, who)
@@ -239,7 +239,7 @@ func test_prosecution_questions_and_answers() -> void:
 
 func test_prosecution_judge_excuses_the_witness() -> void:
 	var seen := [0]
-	for which in 11:
+	for which in 15:
 		var trial := _trial(which)
 		var on := [""]
 		Player.new(trial, "plain", which).play(func(_command: Dictionary) -> void:
@@ -254,7 +254,7 @@ func test_prosecution_judge_excuses_the_witness() -> void:
 
 ## Openings and closings stay in the courtroom.
 func test_prosecution_speeches_show_the_courtroom() -> void:
-	for which in 11:
+	for which in 15:
 		var trial := _trial(which)
 		Player.new(trial, "good", 1).play()
 		for page: Dictionary in Pages.openings(trial) + Pages.closings(trial):

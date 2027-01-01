@@ -85,7 +85,7 @@
     {"only": "price", "say": "Not if he was home when you say.", "patience": 1, "lines": [
       ["a", "He was. I'd say so if he wasn't. I would."]
     ]},
-    {"only": "vega", "say": "I had a brother like that. I drove him, too.", "patience": 1, "lines": [["a", "Yeah? How'd that come out?"], ["q", "He's a roofer. He's okay."]]},
+    {"only": "vega", "say": "I had a brother like that. I drove him, too.", "patience": 1, "lines": [["a", "Yeah? How'd that come out?"], ["q", "He drives a bread truck. He's okay."]]},
     {"only": "vega", "say": "Kind of up to him, man.", "patience": -1, "lines": [["a", "That's what the last guy said. Exactly like that."]]},
     {"only": "bell", "say": "What would you want me to know about him?", "patience": -1, "lines": [["a", "He's an idiot. He's not a crook. You can write both."]]},
     {"only": "bell", "say": "What time did you say you got in?", "patience": 1, "lines": [["a", "Ten past eleven. Same as I said before. You checking if I'd change it?"]]}

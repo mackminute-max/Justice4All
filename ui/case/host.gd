@@ -228,6 +228,10 @@ func _end_of_talk(person: String) -> void:
 func _roll_call() -> void:
 	var sheet: Dictionary = opening()["roll_call"].duplicate(true)
 	sheet["notes"][0] = with_names(sheet["notes"][0], inv.setup["detectives"])
+	for id: String in sheet["remark"]:
+		if id in inv.setup["detectives"]:
+			sheet["remark"] = sheet["remark"][id]
+			break
 	for event: Dictionary in inv.events:
 		if event["from"] == inv.block:
 			sheet["notes"].insert(1, event["roll_call"])

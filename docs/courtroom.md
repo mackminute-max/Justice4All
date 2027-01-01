@@ -70,6 +70,8 @@ The second checks mouse, touch and keyboard. The third presses random buttons fo
 
 - A witness never tells the jury something in the same words as in the interview. `talk.own` is written again for court, and `tests/test_dialogue.gd` compares the two.
 - Witnesses can push back at a lawyer. When a judge steps in, it is said in the narration ("The judge tells him to answer").
+- What a detective says on the stand is written once, for whoever is there. `data/prosecution/detectives.json` has each one's own way of saying it, looked up by the usual words (`in_own_words` in `trial.gd`). Change the usual words and the test says which of these no longer fit. The facts have to be the same in all of them.
+- `hall.detectives` in a case is what the two detectives say on the bench outside, by pairing.
 - `police.promise` in `rules.json`: a promise a detective made in an interview (`court["said"]`) is read back in cross, once the jury has heard from that person. It has no mark, so it isn't held against the case.
 - `fed` in a case: statement -> the things that give it away. If the detective had already told or shown one of them before the statement was made (`first_words[...]["shown"]`), the defense asks who brought it up first, and the statement counts as questioned (`shaken`).
 - `hall` in a case: what the two prosecutors and the defense lawyer say outside the courtroom before the openings, by whoever leads for the State. Nothing said there is about who did it.

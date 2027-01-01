@@ -848,7 +848,7 @@
     ["q", "It's warm, for December.", "cruz"],
     ["q", "Hot enough in here.", "price"],
     ["q", "You got a fan in here someplace?", "vega"],
-    ["q", "Is it always this warm?", "bell"],
+    ["q", "Is it this warm every day?", "bell"],
     ["a", "Yeah. It's the tin roof."]
   ]}, {"gives": [], "lines": [
     ["q", "How long have you had that jacket?", "cruz"],

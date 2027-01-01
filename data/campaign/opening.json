@@ -41,7 +41,10 @@
   "lieutenant": "park",
   "name": "Lt. Ruth Park",
   "says": "Settle down. It's a short sheet. It won't stay short.",
-    "remark": {"who": "Martin", "words": "Back on days. I was just getting good at nights."},
+    "remark": {
+      "price": {"who": "Martin", "words": "Back on days. I was just getting good at nights."},
+      "vega": {"who": "Luis", "words": "Did anybody sleep? I closed my eyes at a red light. It was nice."},
+      "bell": {"who": "Jo", "words": "Good morning. I believe that it's still the same one."}},
     "panels": [
       {"moment": "open-5-4-park", "balloon": [8, 9, 230], "tip": [124, 117], "see": "Lieutenant Park at the front of the squad room, clipboard in hand, eyes on us", "says": "Listen up! We have our first case."},
       {"moment": "open-5-5-sheet", "see": "A roll call sheet on a clipboard, close", "sheet": ["Starlite Rink", "Case 83-1208"]}],

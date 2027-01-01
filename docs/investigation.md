@@ -129,8 +129,11 @@ Everybody has an entry in [voices.md](voices.md): read it first. The numbers her
 
 ### The squad
 
-- `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Bell, Vega and Sgt. Varney ask; Cruz and Price answer them, never each other. The case doesn't change. They're only written for Cruz and Price. `"when": {"promised": [person, word]}` holds once somebody was promised something with that word in it; in an interview it is `"promised": word`.
-- A topic, a person or a personal card can have `ask_price` and `pin_price` beside `ask` and `pin`. They are what Price says when nothing is written for the person being asked.
+- `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Sgt. Varney and the two detectives who aren't on the case ask; the two who are answer them, never each other. The case doesn't change. `"when": {"promised": [person, word]}` holds once somebody was promised something with that word in it; in an interview it is `"promised": word`.
+- Every pairing has its own scenes: `"pair": ["vega", "bell"]`, or Cruz and Price without one. `"at": "car"` is the two of them alone on the way somewhere, up to three times in a case. They never talk about the case there.
+- The report goes to Cruz and Price. Test tools on the main menu has "Detectives", which gives the next Starlite started from there to any two of the four.
+- A topic, a person or a personal card can have `ask_` and `pin_` with a detective's id beside `ask` and `pin`, which are Cruz's. They are what that detective says when nothing is written for the person being asked. `bluff_` and `threat_` work the same way.
+- In an interview, the third part of a line is the detective it belongs to, and a fourth is the partner who has to be in the room: `["p", words, "vega", "price"]`.
 - `opinions_lost` and `opinions_lawyer`, beside `opinions`, are what the detectives say when the interview ended because patience ran out or a lawyer was asked for.
 - Sgt. Varney answers the radio, sends patrol out, puts out a BOLO and books people in: `varney` in `rules.json` and `broadcasts` in the case file.
 

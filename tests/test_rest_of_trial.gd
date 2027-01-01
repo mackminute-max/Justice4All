@@ -38,7 +38,7 @@ func _state(trial: Trial) -> String:
 
 
 func test_rest_selection_seats_six() -> void:
-	for which in 11:
+	for which in 15:
 		var trial := _panel(which)
 		var picking := trial.selection
 		equal([trial.stage, picking.chairs.size(), picking.benches.size()], ["selection", 10, 4], "ten in the box and four waiting")
@@ -224,7 +224,7 @@ func test_rest_verdict_pages() -> void:
 
 
 func test_rest_closings_have_their_own_words() -> void:
-	for which in 11:
+	for which in 15:
 		var trial := _trial(which)
 		Player.new(trial, "good", 1).play()
 		if trial.defense_closing.is_empty():

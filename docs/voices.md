@@ -179,10 +179,36 @@ Samples give rhythm and vocabulary. The person's own life gives the content. Not
 54, Black, from Jacksonville. Army, ten years at the post office, patrol from 1963. **Samples:** the older detectives in Simon's *Homicide* and Ed McBain's 87th Precinct (K). **Pattern:** short, subject dropped, from the object to the person. This is the one voice that stays clipped, so nobody else gets to. Two or three times a case he says something long, and people stop to listen. Mild swearing. *"Door. Key. Who had it last?"*
 
 ### Det. Luis Vega
-32, born in Ponce, raised in Wynwood by his grandmother. Quick, starts in the middle, finds the person you both know. **Sample:** Miami scenes in Leonard's *Stick*, 1983 (K). *"So this lady, with the bird, my aunt knows this lady."*
+32, born in Ponce, raised in Wynwood by his grandmother. Three sisters. An older brother, Rubén, who did eighteen months for a stolen car and drives a bread truck now.
+- **Samples.** Francisco Pratts, a Puerto Rican oral history recorded in Brooklyn in 1974 (R): short answers until he gets going, then everything is joined with "and," "so" and "then," everybody has a name, and the hardest thing is said flat. Ray Guzman, born 1954, a Hoboken oral history (R): starts with "So," names neighbors as if you know them, laughs at himself. People who grew up in Wynwood, in an NBC Miami story on the old neighborhood (R). Miami scenes in Leonard's *Stick*, 1983 (K).
+- **Pattern.** The longest questions of the four. Starts in the middle with "So," goes through a cousin or a sister, and arrives. Talks with people, so he gives something away to get something: what he broke, where he fell. "He goes," for "he said." A question and then a second, easier one. "Listen" at most once in an interview. Spanish almost never.
+- **When it's serious** he gets polite and quiet, drops the family, and uses whole names. He doesn't raise his voice, and he says so.
+- **On the stand** he tells it to the jury like something that happened to all of them, and has to be kept to one story.
+- *Easy:* "I lost a baseball glove here in 1961. You still got it?"
+- *Serious:* "I'm going to call you by your whole name from now on. You should think about why."
+- *Court:* "No. First it was, it must have been a different week. And then he was home. By himself."
 
 ### Det. Jo Bell
-41, white, from Orlando, a court reporter for ten years. Very few words, all of them exact, reports what changed and when. *"He said 'we' until ten-thirty. After that he said 'I.'"*
+41, white, from Orlando, a court reporter for ten years.
+- **Samples.** Dorothy Huffman, a career court reporter, interviewed in the *Journal of Court Reporting* (R): short plain sentences, notices the room and the conditions, a dry end. Court reporters' own stories collected by Veritext (R): what they remember is the exact word and who stopped talking. For the other side of the table, the ride-along below.
+- **Pattern.** Complete sentences, correctly finished, with "that" left in. She asks for the moment, the order, the hands, the exact word. She never argues with an answer. She waits, or she reads the clock. "Please" and "thank you" are real. Doesn't say "always," "never" or "obviously" herself, because they're how people lie.
+- **When it's serious** she gets more courteous and slower, and offers to let you change it before she writes it down.
+- **On the stand** she is the witness every lawyer hopes for: the words, the order, the hour. She says what she heard, and not what it meant.
+- *Easy:* "What did you do with your hands?"
+- *Serious:* "I've counted four places where I think that you lied to me. I'm going to read them out, slowly."
+- *Court:* "He did not. After we showed him what we had, he said that he had taped it that afternoon."
+
+### The pairings
+Any two can have the case. **Sample** for two partners in a car: a San Diego Reader ride-along, 1976 (R): pay, the union, food, long quiet stretches, and the radio cutting in. They don't talk about the job much. Renault Robinson in the *Working* tapes (R), for how partners do and don't get along.
+
+| Pair | What it sounds like |
+| --- | --- |
+| Cruz and Price | An old argument about pace, in few words. Each does something kind and won't admit it |
+| Cruz and Vega | Easy and quick. She makes him eat, he makes her laugh, and they both get quiet about brothers |
+| Cruz and Bell | Half sentences. Nobody else can follow it |
+| Price and Vega | Teasing, all day. Vega does the talking and Price gets the last word |
+| Price and Bell | Nearly silent, and both of them like it that way |
+| Vega and Bell | He can't stand the quiet, she doesn't fill it, and it turns out she hears everything he says |
 
 ### Lt. Ruth Park
 45, Korean American, born in Honolulu, Air Force clerk, first lieutenant's job. Whole sentences in order, the joke last and without a sign. Asks the squad's questions so the player hears where the case stands. **Sample:** Furillo's roll calls on *Hill Street Blues* (K), minus the speeches. *"You have a man who was tall until Friday. What do I tell the State Attorney he is today?"*
@@ -249,3 +275,5 @@ What the check after the full rewrite found, and what changed.
 **In court.** A leading question from the other side gets a short answer, because it would. The room to talk is when the witness's own side stands up again, so that is where the rewritten words are.
 
 **Average words to an answer, interviews.** Fine 26, Nora 24, Hendry 24, Embry 23, Whitaker 22, Artie 22, Pruitt 22, Manny 21, Marek 19, Tina 18, Dutton 17, Skip 15, Moss 15, Tolliver 15, Denny 14. Before the rewrite the longest answer in the game was 37 words. The longest is now 75, and it's Denny, about how he learned to fix a wheel.
+
+**The two new detectives.** 48 of the four detectives' lines, twelve each, shuffled with the names off. 34 were placed right the first time, again by the writer. All but two or three of the misses were plain questions of six words or fewer, which anybody would ask. Vega's ran about ten words to a line, Bell's seven and a half, Cruz's six and a half and Price's five. Against the samples, Vega joins his sentences and names people the way Pratts and Guzman do. He's funnier than they are, and that's the game's doing. Bell is as short and as plain as Huffman, and more formal than any of the reporters. Two places where Bell said "never" were changed.

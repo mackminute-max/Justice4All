@@ -18,6 +18,8 @@ const OWN_WORDS := "res://data/prosecution/detectives.json"  # detective -> what
 const VERBS := ["ask", "pin", "confront", "small"]
 const LAB := "lab"
 
+static var _own_words := {}  # read once, because it never changes
+
 var inv: Investigation
 var data: Dictionary
 var rules: Dictionary
@@ -430,7 +432,11 @@ func talk(who: String, id: String) -> Dictionary:
 
 ## A detective's testimony is written once, for whoever is on the stand. This puts it in that detective's own words, where they have some.
 func in_own_words(who: String, text: String) -> String:
-	return Catalog.load_json(OWN_WORDS).get(who, {}).get(text, text) if is_detective(who) else text
+	if not is_detective(who):
+		return text
+	if _own_words.is_empty():
+		_own_words = Catalog.load_json(OWN_WORDS)
+	return _own_words.get(who, {}).get(text, text)
 
 
 func spoken_by(who: String, words: Dictionary) -> Dictionary:
