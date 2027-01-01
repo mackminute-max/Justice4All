@@ -21,7 +21,7 @@ const WANTED := [
 	{"who": "denny", "style": "mark_nothing", "needs": "", "version": "b"},
 	{"who": "manny", "style": "mark_all", "needs": "", "version": "m"},
 ]
-const KEPT := ["phase", "block", "case_file", "places", "inventoried", "looked", "marked", "released", "site", "finished", "cleaned", "consents", "press", "lab", "reports", "results", "lifts",
+const KEPT := ["phase", "block", "case_file", "places", "inventoried", "looked", "marked", "rush", "released", "site", "finished", "cleaned", "consents", "press", "lab", "reports", "results", "lifts",
 	"cards", "matches", "requests", "requested", "requests_left", "favors", "people", "stances", "boards", "warned", "submitted", "court", "ending", "arrest", "until", "warrants", "refusals", "first_words", "told", "replaced"]
 
 

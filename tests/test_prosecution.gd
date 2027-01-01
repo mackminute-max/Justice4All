@@ -28,6 +28,31 @@ func _state(trial: Trial) -> String:
 	return JSON.stringify([trial.stage, trial.witness, trial.heard, trial.standing, trial.broken, trial.nerves, trial.attention, trial.trust, trial.asked, trial.log, trial.face, trial.outcome, trial.moments, trial.case_file])
 
 
+func test_counsel_table_requires_a_real_witness_and_question() -> void:
+	var trial := _trial(0)
+	for command: Dictionary in [{"type": "begin", "team": ["cole", "grant"]}, {"type": "openings_done"}]:
+		equal(trial.dispatch(command), "", "open the trial")
+	var call_price := {"type": "call", "by": "grant", "witness": "price"}
+	ok("price" not in trial.order, "Price was not on this list")
+	ok(trial.dispatch(call_price.merged({"subject": "s_nora_robbery"})) != "", "he can't repeat Nora's story")
+	ok(trial.called.is_empty() and trial.first_question.is_empty(), "no slot lost on refusal")
+	equal(trial.dispatch(call_price.merged({"subject": "i_tape"})), "", "call someone off the list")
+	var again: Trial = Trial.restore(trial.to_save())
+	equal(again.subjects("price")[0], "i_tape", "the question is on the clipboard after loading")
+	ok(not again.is_ready("i_tape") and not again.heard.has("i_tape"), "neither prepared nor in evidence")
+	equal(again.dispatch({"type": "say", "verb": "ask", "subject": "i_tape"}), "", "ask the question")
+	ok(again.heard.has("i_tape") and not again.heard["i_tape"]["lab"], "the detective can't give the lab result")
+
+
+func test_counsel_table_tracks_heard_proof() -> void:
+	var trial := _in_court(0)
+	ok(not trial.covered("taking") and trial.on_record("taking").is_empty(), "the plan alone proves nothing")
+	equal(trial.dispatch({"type": "say", "verb": "ask", "subject": "s_nora_robbery"}), "", "hear Nora")
+	for part: String in ["taking", "fear", "firearm"]:
+		ok(trial.covered(part) and "s_nora_robbery" in trial.on_record(part), "her account covers " + part)
+	ok(not trial.covered("identity") and trial._missing_part() == "identity", "the record still needs a link")
+
+
 func test_prosecution_plays_to_the_end() -> void:
 	var endings := {}
 	for which in 11:

@@ -16,6 +16,8 @@ func _ready() -> void:
 	_who = host.trial.witness
 	_listen()
 	_choose_subject()
+	if host.trial.stage == "stand" and host.trial.first_question.has(_who) and not host.trial.already("ask", host.trial.first_question[_who]):
+		_subject = host.trial.first_question[_who]
 	_build()
 
 

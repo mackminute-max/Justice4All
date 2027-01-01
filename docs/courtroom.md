@@ -24,7 +24,9 @@ The Starlite robbery from jury selection to the record that goes in the drawer. 
 
 - Everybody hears what is asked in jury selection. The defense sends people home for what they have said out loud, never for who they are, and a test checks that the code doesn't look.
 - A defense that can't choose yet between two versions waits with its opening. After the State rests it can choose again, from everything the jury heard, and still only calls the people it had named.
-- When the State rests, the trial checks quietly that something proved each part of the charge. If not, the judge asks once, in chambers, and the answer is something the jury heard. `inferred` in the case data lists what comes close enough. Otherwise the charge comes down or the case is dismissed.
+- Between witnesses, Counsel table shows which parts of the charge the jury has heard evidence for. A point to argue means there may be enough to answer the judge in chambers. A check says nothing about how the jury will vote.
+- You can also call somebody outside the original list. Pick a name and an introduction or a first subject, then choose who asks. The subject goes on the clipboard. You still have to ask, preparation still costs time and the same three-witness limit applies.
+- When the State rests, the trial checks that something proved each part of the charge. If not, the judge asks once, in chambers, and the answer is something the jury heard. `inferred` in the case data lists what comes close enough. Otherwise the charge comes down or the case is dismissed.
 - What the judge kept out, or what the State held back, also leads to chambers. The second time the State brings up something that was kept out, it's a mistrial. There is never a second trial.
 - A promise from an opening counts against whoever didn't keep it, on both sides.
 - The wrap-up says what moved the jury, and opens the thing it was about. It never says if the verdict was right. `record()` is what a campaign can keep.

@@ -79,7 +79,7 @@ static func _fresh() -> Dictionary:
 ## Nobody is told which telling of the case this is.
 func send_out(detectives: Array) -> void:
 	var version: String = VERSIONS.pick_random() if telling == "any" else telling
-	inv = Investigation.new({"case": CASE, "detectives": detectives, "seed": randi() % 100000, "version": version})
+	inv = Investigation.new({"case": CASE, "detectives": detectives, "seed": randi() % 100000, "version": version, "events": true})
 	data = inv.data
 	view["who"] = detectives[0]
 	for id: String in inv.case_file:
@@ -209,7 +209,10 @@ func _end_of_talk(person: String) -> void:
 
 ## The morning after the case comes in: Park's two panels, and then the sheet.
 func _roll_call() -> void:
-	var sheet: Dictionary = opening()["roll_call"]
+	var sheet: Dictionary = opening()["roll_call"].duplicate(true)
+	for event: Dictionary in inv.events:
+		if event["from"] == inv.block:
+			sheet["notes"].insert(1, event["roll_call"])
 	_queue.append({"pages": [{"title": "Roll call", "note": "", "panels": sheet["panels"]}], "last": "Roll call"})
 	_queue.append({"roll_call": sheet})
 

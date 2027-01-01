@@ -18,7 +18,7 @@ func _initialize() -> void:
 		var sum := {"right": 0, "wrong": 0, "nobody": 0, "tossed": 0, "search": 0, "strong": 0, "block": 0, "threats": 0, "warned": 0, "bad": 0}
 		for squad: Array in SQUADS:
 			for seed_ in seeds:
-				var game: Investigation = Player.new(Investigation.new({"case": "starlite", "detectives": squad, "seed": seed_, "version": version}), style).play()
+				var game: Investigation = Player.new(Investigation.new({"case": "starlite", "detectives": squad, "seed": seed_, "version": version, "events": true}), style).play()
 				var who: String = game.ending["arrested"]
 				sum["tossed" if game.ending.has("thrown_out") else "nobody" if who == "" else "right" if who == right else "wrong"] += 1
 				sum["strong"] += 1 if game.record()["strength"] == "strong" else 0

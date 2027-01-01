@@ -535,8 +535,16 @@ func _informant(page: VBoxContainer) -> void:
 		page.add_child(subjects)
 
 
+## What else in the county is slowing a desk down.
+func _held_up(page: VBoxContainer, desk: String) -> void:
+	var event: Dictionary = inv.Events.at(inv, desk)
+	if not event.is_empty():
+		page.add_child(Look.row([Look.symbol("clock", 22), Look.wrapped(event["sign"], 15)], 10))
+
+
 func _broadcast(page: VBoxContainer) -> void:
 	_nothing(page, "Patrol reports next half shift. A favor gets it now.")
+	_held_up(page, "patrol")
 	var targets: Array = _named_things(["person"], false) + inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == "topic")
 	for id: String in targets:
 		var sent: bool = inv.asked.has("broadcast:" + id)
@@ -545,6 +553,7 @@ func _broadcast(page: VBoxContainer) -> void:
 
 
 func _records(page: VBoxContainer) -> void:
+	_held_up(page, "records")
 	for entry: Dictionary in inv.requests.filter(func(waiting: Dictionary) -> bool: return waiting["card"] != ""):
 		page.add_child(_waiting(entry["card"], "records"))
 	var can_ask := func(kind: String) -> Array: return inv.case_file.filter(func(id: String) -> bool: return inv.card(id)["kind"] == kind)

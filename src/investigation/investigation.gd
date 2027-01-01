@@ -6,6 +6,7 @@ extends RefCounted
 
 const Affidavit := preload("res://src/investigation/affidavit.gd")
 const Catalog := preload("res://src/io/catalog.gd")
+const Events := preload("res://src/investigation/events.gd")
 const Exchanges := preload("res://src/investigation/exchanges.gd")
 const Forensics := preload("res://src/investigation/forensics.gd")
 
@@ -27,6 +28,7 @@ var places: Array[String] = []
 var inventoried: Array[String] = []  # rooms somebody has made a list of
 var looked: Array[String] = []  # items somebody has examined, in order. Each one is photographed for the Case File.
 var marked := {}  # item -> its number, in the order the markers were put down
+var rush := {}  # one optional lab slip held until the first scene is released
 var released := false  # the first scene
 var site := ""  # the place being searched
 var finished: Array[String] = []  # places that were searched later and left again
@@ -66,6 +68,7 @@ var flags := {}  # card -> yes, no or witness: the player's own notes. No rule r
 var boards: Array[Dictionary] = []  # {subject, pins: [{card, to, rel}], places: {card: [x, y]}}
 var draft := {}  # the affidavit: {board, subject, lines: [{card, to, rel, in}], wants: {thing: the card behind it}}
 var news: Array[Dictionary] = []  # {title, text, gives}
+var events: Array = []  # what else the county has going on, and when. See events.gd
 var flagged := {}  # what an ability pointed at this block: {person or "scene": [ids]}
 var warned := {}  # person -> block in which they learned what the police have
 var arrest := {}  # {person, block, when, how, strength}, once somebody has been booked
@@ -108,6 +111,7 @@ func _init(run_setup: Dictionary) -> void:
 		if data["places"][id].get("known", false):
 			places.append(id)
 	boards = [_new_board()]
+	events = Events.plan(setup)
 
 
 const UNWRITTEN_OPINIONS := {"lawyer": "\"They asked for a lawyer. That's the end of them talking to us.\"",
@@ -209,6 +213,7 @@ func _apply(c: Dictionary) -> String:
 		"inventory": return _inventory(c["area"])
 		"look": return _look(c["item"])
 		"mark": return _mark(c["item"], c["on"])
+		"rush": return _rush(c["item"], c["test"])
 		"approach": return _approach(c["detective"], c["person"])
 		"talk": return _talk(c["by"], c["verb"], c["card"], c.get("statement", ""))
 		"reply": return _reply(c["person"], c["choice"])
@@ -610,6 +615,30 @@ func _mark(id: String, on: bool) -> String:
 		marked[id] = true
 	else:
 		marked.erase(id)
+		if rush.get("item") == id:
+			rush.clear()
+	return ""
+
+
+## The crew has time for one early test if the collection fits in one load.
+func rush_room() -> bool:
+	return not released and phase == "scene" and marked.size() <= int(rules["scene"]["rush_limit"])
+
+
+func _rush(id: String, test: String) -> String:
+	if phase != "scene" or released:
+		return "the first collection has gone"
+	if id == "" and test == "":
+		rush.clear()
+		return ""
+	if not rush_room():
+		return "the crew is busy packing the evidence"
+	if not marked.has(id) or id not in looked:
+		return "examine it and mark it first"
+	var why := Forensics.problem(self, id, test)
+	if why != "":
+		return why
+	rush = {"item": id, "test": test}
 	return ""
 
 
@@ -630,7 +659,7 @@ func _approach(by: String, person: String) -> String:
 	return ""
 
 
-## Forensics collects whatever has a marker and takes it to the District. The rest stays behind. Nothing goes to the lab until the player asks for a test.
+## The rush slip goes through the ordinary lab, including spoilage and later print matches.
 func _release() -> String:
 	if phase != "scene":
 		return "not at the scene"
@@ -638,6 +667,9 @@ func _release() -> String:
 	for id: String in marked:
 		_gain([id] + data["items"][id].get("leads", []))
 	if site == data["scene"]["place"]:
+		if not rush.is_empty() and rush_room():
+			lab.append(rush.merged({"with": "", "due": block + 1, "late": false}))
+		rush.clear()
 		released = true
 	else:
 		finished.append(site)
@@ -763,6 +795,7 @@ func _next_block(steps := 1) -> void:
 		if not _book(found, "apb", block):
 			return
 	_deliver()
+	Events.begin(self)
 	_go_home()
 	for person: String in people:
 		var again: Dictionary = data["people"][person].get("talks_again", {})
@@ -1571,7 +1604,7 @@ func _records(id: String) -> String:
 		return "Records takes two requests a day"
 	requests_left -= 1
 	requested[id] = true
-	var due := next_morning()
+	var due := Events.due(self, next_morning(), "records")
 	requests.append({"card": id, "due": due, "late": too_late(due)})
 	return ""
 
@@ -1594,6 +1627,7 @@ func _favor(desk: String, id: String) -> String:
 			# It may have been next in line anyway. The player can't know that, so the favor is still spent.
 			entry["due"] = mini(entry["due"], block + 1)
 			entry["late"] = false
+			entry["favor"] = true
 			hurried = true
 	if not hurried:
 		return "it isn't waiting there"
@@ -1806,7 +1840,7 @@ func _broadcast(target: String, hurry: bool) -> String:
 		answer = {"title": reply["title"], "text": reply["text"], "gives": _gain(reply["gives"])}
 		news.push_front(answer)
 	else:
-		requests.append(reply.merged({"card": "", "due": block + 1}))
+		requests.append(reply.merged({"card": "", "desk": "patrol", "due": Events.due(self, block + 1, "patrol")}))
 	return ""
 
 
