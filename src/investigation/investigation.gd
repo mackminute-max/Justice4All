@@ -281,9 +281,19 @@ func time_name() -> String:
 	return name_of_time(block)
 
 
-## Whether a half shift is a day one. The case starts at night, so this goes by the name and not by the count.
+## Whether a half shift is a morning. The case starts at night, so this goes by the name and not by the count.
 func first_half(at := -1) -> bool:
-	return name_of_time(block if at < 0 else at).ends_with("First Half")
+	return name_of_time(block if at < 0 else at).ends_with("Morning")
+
+
+## Whether the sun is up, which is every half shift but the first and the last night.
+func daylight(at := -1) -> bool:
+	return not name_of_time(block if at < 0 else at).ends_with("Night")
+
+
+## "morning", "afternoon" or "night", for a sentence.
+func part_of_day() -> String:
+	return time_name().get_slice(", ", 1).to_lower()
 
 
 ## What a half day is called. The days after an arrest at the end of the week have names of their own.

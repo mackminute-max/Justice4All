@@ -76,6 +76,12 @@ func when() -> String:
 	return days[-1] if ruled else days[mini(spent.size(), days.size() - 1)]
 
 
+## A day in court with its weekday and no date, and the date by itself: ["Wednesday, Morning", "January 11, 1984"].
+func day(at: String) -> Array:
+	var date := at.get_slice(" / ", 0)
+	return ["%s, %s" % [words["weekdays"][date], at.get_slice(" / ", 1)], "%s, 1984" % date]
+
+
 func _tell(title: String, text: String, gives: Array = []) -> void:
 	news.append({"title": title, "text": text, "gives": gives, "at": game.commands.size()})
 

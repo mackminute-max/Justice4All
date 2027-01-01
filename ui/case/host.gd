@@ -24,6 +24,8 @@ const RoomView := preload("res://ui/case/room_view.gd")
 const RollCallScreen := preload("res://ui/case/roll_call_screen.gd")
 const Squad := preload("res://src/investigation/squad.gd")
 const SquadScreen := preload("res://ui/case/squad_screen.gd")
+const Summary := preload("res://src/investigation/summary.gd")
+const SummarySheet := preload("res://ui/case/summary_sheet.gd")
 const SceneScreen := preload("res://ui/case/scene_screen.gd")
 const TalkScreen := preload("res://ui/case/talk_screen.gd")
 
@@ -72,7 +74,7 @@ func start(campaign := false) -> void:
 
 
 static func _fresh() -> Dictionary:
-	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}, "sorts": {}, "squad": {}}
+	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "summaries": {}, "read": {}, "finds": {}, "sorts": {}, "squad": {}}
 
 
 ## Puts the two detectives' last names where something read out at the District has room for them.
@@ -193,13 +195,13 @@ func _after(command: Dictionary, before: Dictionary) -> void:
 			_queue.append({"pages": Pages.unsolved(inv), "last": "Proceed"})
 	elif inv.block != before["block"]:
 		view["open"] = ""
-		_queue.append({"pages": Pages.shift(inv), "last": "Proceed"})
+		_queue.append({"time": inv.time_name(), "below": Pages.time_left(inv)})
 		if view.get("roll_call", false):
 			_roll_call()
 		_squad("start", inv.block)
 
 
-## What somebody said, drawn. Told again only if a part of it is new.
+## How an interview ended, and then a page of what was said in it that was new.
 func _end_of_talk(person: String) -> void:
 	var state: Dictionary = inv.people[person]
 	var here: Array = state["log"].filter(func(entry: Dictionary) -> bool: return entry["block"] == inv.block)
@@ -210,12 +212,12 @@ func _end_of_talk(person: String) -> void:
 		_queue.append({"pages": Pages.wants_lawyer(inv, person), "last": "Proceed"})
 	if inv.walked_out(person):
 		_queue.append({"pages": Pages.walks_out(inv, person), "last": "Proceed"})
-	var seen: Array = view["versions"].get(person, [])
-	var story := Pages.story(inv, person)
-	var fresh: Array = story.filter(func(entry: Array) -> bool: return entry[0] not in seen)
-	if not fresh.is_empty():
-		_queue.append({"pages": Pages.version(inv, fresh if not seen.is_empty() else story, not seen.is_empty()), "last": "Proceed"})
-		view["versions"][person] = seen + fresh.map(func(entry: Array) -> String: return entry[0])
+	if Summary.has(inv, person):
+		var before: Dictionary = view["summaries"].get(person, {"log": 0, "broken": 0})
+		var page := Summary.since(inv, person, before)
+		if not Summary.is_empty(page):
+			_queue.append({"summary": page, "person": person, "first": int(before["log"]) == 0})
+			view["summaries"][person] = Summary.mark(inv, person)
 
 
 ## The morning after the case comes in: Park's two panels, and then the sheet.
@@ -257,6 +259,14 @@ func refresh() -> void:
 		var next: Dictionary = _queue.pop_front()
 		if next.has("roll_call"):
 			show_screen(RollCallScreen.new(self, next["roll_call"], _dismissed))
+			return
+		if next.has("summary"):
+			var page := SummarySheet.new(self, next["person"], next["summary"], next["first"])
+			page.finished.connect(refresh)
+			show_screen(page)
+			return
+		if next.has("time"):
+			pass_time(next["time"], next["below"], refresh)
 			return
 		if next.has("squad"):
 			show_screen(SquadScreen.new(self, next["squad"], refresh))
@@ -564,8 +574,11 @@ func _actions(id: String) -> Array:
 			for by: String in inv.setup["detectives"]:
 				view["plan"][by] = id
 			show_screen(HubScreen.new(self))})
-	if kind == "person" and not Pages.story(inv, id).is_empty():
-		out.append({"text": "See their version", "call": func() -> void: replay(Pages.version(inv, Pages.story(inv, id), false), "Back to the file", file_at.bind(id))})
+	if kind == "person" and Summary.has(inv, id) and not Summary.is_empty(Summary.whole(inv, id)):
+		out.append({"text": "Interview summary", "call": func() -> void:
+			var page := SummarySheet.new(self, id, Summary.whole(inv, id), true, "Back to the file")
+			page.finished.connect(file_at.bind(id))
+			open_sheet(page)})
 	if inv.phase not in ["desk", "warrant"]:
 		return out
 	if inv.phase == "desk" and kind in ["person", "statement"] and inv.blocks_left() > 0:

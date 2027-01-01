@@ -60,14 +60,24 @@ static func own_photo(id: String, version := "") -> Texture2D:
 	return Look.texture(versioned("res://art/photos/%s" % name_, version, "res://art/photos/%s.png" % name_))
 
 
-## The photograph a detective took of something: its own picture, or that part of the scene, or a gray box until either is drawn.
+## The photograph a detective took of something, whole and with its white edge. Until there is one it's that part of the scene, or a gray box.
 static func photo(inv: RefCounted, id: String, name_: String, area: Vector2) -> Control:
 	var own := own_photo(id, inv.setup.get("version", ""))
 	var scene: Texture2D = scene_picture(inv, inv.data["items"][id]["area"]) if own == null and inv.is_item(id) else null
 	if scene != null:
 		var box: Array = inv.data["items"][id]["box"]
 		return Look.picture(scene, "", area, Rect2(box[0], box[1], box[2], box[3]).grow(0.03).intersection(Rect2(0, 0, 1, 1)))
-	return Look.picture(own, "Photograph\n%s" % name_, area)
+	return whole(own, area) if own != null else Look.picture(null, "Photograph\n%s" % name_, area)
+
+
+## A photographic print as big as it fits, with nothing cut off.
+static func whole(print_: Texture2D, area: Vector2) -> Control:
+	var tall := minf(area.y, area.x * print_.get_height() / print_.get_width())
+	var paper := Look.box(Look.picture(print_, "", Vector2(tall * print_.get_width() / print_.get_height(), tall)), Look.PAPER, 0, 3, 1)
+	paper.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	paper.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return paper
 
 
 ## Where an item's marker goes, at its middle. A tent stands on the floor at the item's foot, and a flat square sits by

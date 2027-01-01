@@ -2433,10 +2433,6 @@
   "s_dutton_closet": "He talked about that closet like it was the weather.",
   "s_tina_closet": "So she'd told him. She told him herself, over the telephone, crying."
  },
- "panels": {
-  "w_bag": null,
-  "s_dutton_admit": null
- },
  "talk": {
   "own": {
    "s_dutton_told": null,

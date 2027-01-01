@@ -6,6 +6,7 @@ const Look := preload("res://ui/look/look.gd")
 
 var _main: Control
 var _failed := 0
+var _pictures := []  # the times on the pictures of Miami that were clicked away
 
 
 func _initialize() -> void:
@@ -33,18 +34,20 @@ func _run() -> void:
 				await _wait()
 		_check(_trial().outcome == "plea" and _trial().stage == "over", "a plea ends the case at size %s" % size)
 
+		_pictures = []
 		await _begin(5)
 		await _press(["The State's story", "He came from the back hall", "Nora Pell"] if _find_card("He came from the back hall") else ["The State's story", "Add something", "He came from the back hall", "Put it here", "Nora Pell"])
 		_check(_trial().order == ["nora"], "Nora Pell is on the list at size %s" % size)
 		await _press(["Promise this", "Back to the office", "The defense", "Send the file", "Back to work", "The defense", "Sit in", "Back to work", "Motions", "Write an answer", "Write it", "Back to work"])
 		await _press(["Getting ready", "Prepare a witness", "Nora Pell", "Denny's keys", "Go over it", "Back to work"])
-		_check(_trial().ready.has("nora") and _trial().pre.half_days() == 0, "both half days are spent at size %s" % size)
+		_check(_trial().ready.has("nora") and _trial().pre.half_days() == 0, "both sessions are spent at size %s" % size)
 		await _press(["See the judge", "Proceed", "Proceed"])
 		_check(_trial().pre.ruled and _trial().stage == "office", "the judge has ruled at size %s" % size)
 		if _find("Back to work") != null:
 			await _press(["Back to work"])
 		await _press(["Go to court", "Proceed"])
 		_check(_trial().stage == "selection", "and the jury is called in at size %s" % size)
+		_check(_pictures + [_main._screen.screen.when] == ["Wednesday, Afternoon", "Monday, Morning", "Tuesday, Morning"], "with a picture for every session and day: %s" % [_pictures])
 
 	# The keyboard: whatever is in focus can be opened, and Escape puts it away.
 	Look.text_scale = 1.0
@@ -68,6 +71,9 @@ func _trial() -> RefCounted:
 func _begin(file: int) -> void:
 	_main.start_court(file)
 	await _wait()
+	_check(_where() == "transition.gd" and _main._screen.screen.when == "Wednesday, Morning", "a picture of Miami comes first")
+	_key(KEY_ENTER)
+	await _wait()
 	_key(KEY_ENTER)
 	await _wait()
 	_key(KEY_ENTER)
@@ -76,8 +82,18 @@ func _begin(file: int) -> void:
 	_check(_trial().stage == "office" and _trial().charge == "armed", "the charge is filed")
 
 
+func _where() -> String:
+	return _main._screen.screen.get_script().resource_path.get_file()
+
+
 func _press(names: Array) -> void:
 	for name_: String in names:
+		# A picture of Miami comes before every new session and day. A click anywhere leaves it.
+		if _where() == "transition.gd":
+			_pictures.append(_main._screen.screen.when)
+			await create_timer(0.26).timeout
+			_click(Vector2(900, 300))
+			await _wait()
 		var button := _find(name_)
 		if button == null:
 			_check(false, "there's a button that says %s in %s" % [name_, _trial().stage])

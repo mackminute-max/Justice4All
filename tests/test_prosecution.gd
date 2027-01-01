@@ -212,8 +212,9 @@ func test_prosecution_data_is_complete() -> void:
 			for ask: Dictionary in court["cross"][who][role]:
 				ok(ask["text"] != "" and ask["answer"] != "" and (ask["repair"].is_empty() or ask["repaired"] != ""), "%s is a whole question" % ask["id"])
 				ok(ask.get("objection", "") in [""] + trial.rules["objections"].keys(), "%s names a real objection" % ask["id"])
-	for id: String in court["panels"]:
-		ok(court["panels"][id].get("see", "") != "", "the picture for %s has a description" % id)
+	for id: String in trial.case_file:
+		var picture := Pages.picture(trial, id)
+		ok(picture.is_empty() or picture.has("person"), "%s shows nobody doing anything" % id)
 	for info: Dictionary in trial.rules["jurors"]:
 		ok(trial.rules["doubts"].has(info["doubt"]), "%s has a doubt with words" % info["name"])
 

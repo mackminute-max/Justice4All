@@ -9,6 +9,7 @@ const ATTENTION_DOTS := 9
 var _who := ""  # the witness, kept for a moment after they've stepped down
 var _subject := ""
 var _with := ""  # what the player means to hold up
+var _exhibit := ""  # the last thing that was handed up, whose photograph is held up in front of the witness
 var _after := false  # the witness has gone, and the player is reading how it ended
 
 
@@ -26,6 +27,10 @@ func _send(command: Dictionary) -> void:
 	var before: String = host.trial.witness
 	if not host.send(command, true):
 		return
+	for id: String in [command.get("with", command.get("card", "")), command.get("subject", "")]:
+		if host.has_photo(id):
+			_exhibit = id
+			break
 	_with = ""
 	_verb = ""
 	_hear()
@@ -131,6 +136,12 @@ func _prosecutors() -> void:
 	var second: String = trial.watcher()
 	var eyes := Look.dots(mini(trial.attention_seen(), ATTENTION_DOTS), ATTENTION_DOTS, 12)
 	_side_card(second, trial.title_of(second), "The jury's attention", eyes, "attention", trial.face, 304, 188)
+	if _exhibit != "" and trial.stage in ["stand", "theirs"]:
+		var print_: Control = host.RoomView.photo(trial.inv, _exhibit, trial.card(_exhibit)["title"], Vector2(160, 118))
+		var hit := Look.hotspot(trial.card(_exhibit)["title"], func() -> void: host.choose("Case File", func(_id: String) -> bool: return true, "", Callable(), [], _exhibit))
+		hit.tooltip_text = trial.card(_exhibit)["title"]
+		add_child(Look.place(print_, 372, 308))
+		add_child(Look.place(hit, 372, 308, 156, 120))
 
 
 func _side_card(id: String, name_: String, what: String, dots: Control, term: String, whisper: String, y: float, tall: float) -> void:

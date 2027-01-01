@@ -29,7 +29,8 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 | `ui/look` | Shared with the courtroom |
 
 - The exact words are shown before they are said. With a finger, the first tap shows them and the second says them.
-- Comic panels are data in the case file: `intro`, `arrives`, `later` and `versions`. A panel only shows what somebody has said or found, and one that comes from a person says whose version it is. `tests/test_case.gd` checks this.
+- Comic panels are data in the case file: `intro`, `arrives` and `later`. `tests/test_case.gd` checks them.
+- After an interview comes one typed page of what was said in it, for the eight people in `starlite_summaries.json`. That file has one plain sentence for every statement, the order by paragraph, and the sentences that differ in the other tellings (`versions`). `src/investigation/summary.gd` puts a page together: after a later interview only what's new, what changed (before and now) and what was taken back; in the Case File the whole story in the newest words. It never says what's true. A new statement by one of them needs a sentence there, and a test checks.
 - Panels are black and white: a panel uses `name_ink.png` if there is one, and `name.png` if not. The newspaper is set in type by `ui/look/front_page.gd`, so its headline is data.
 - Comic pages show a panel each second. A click or the button shows the rest of the page, and the next one turns it.
 - Balloons and captions follow Mack's lettering standard: VTC Letterer Pro at 21 pixels, sized to the words, with a short pointer toward the speaker. `balloon` and `tip` place one in a panel.
@@ -37,9 +38,9 @@ A click on the title screen opens the main menu, and "New Game" starts. The open
 
 ## Rules
 
-**Time.** The case has eight half shifts. A shift is a day, and the screen calls its halves First Half and Second Half. The case comes in at night, so the first is Wednesday's Second Half and the last is Sunday's First Half. Because of that, code asks `first_half()` rather than counting odd and even. The first scene, each trip to talk, each wait, each in-person lineup, each polygraph and an arrest made in person costs one. Reading and pinning are free. A trip always takes both detectives. When more than one person is at the place, each detective picks who to talk to there.
+**Time.** The case has eight half shifts. A shift is a day, and the screen calls its halves Morning and Afternoon. The case comes in at night, so the first is "Wednesday, Night" and the last is "Sunday, Morning". Because of that, code asks `first_half()` or `daylight()` rather than counting odd and even. Between half shifts there's a full-screen picture of Miami with the new day and time on it (`ui/look/transition.gd`, pictures in `data/transitions.json`). None comes back until all have been seen, and a picture whose `light` is `night` is used for nights as soon as there is one. The first scene, each trip to talk, each wait, each in-person lineup, each polygraph and an arrest made in person costs one. Reading and pinning are free. A trip always takes both detectives. When more than one person is at the place, each detective picks who to talk to there.
 
-**The desk.** Six menu buttons sit at the bottom right: What has come in, Go out, Interview room, Telephone, Records and lab, and Legal. The Case File and the end button are at the top right. The end button reads Signal 12 in the First Half and Signal 06 in the Second, and the counters for half shifts, calls and favors are in the District's title card. Every action can always be pressed. A request for something that doesn't exist gets a plain no.
+**The desk.** Six menu buttons sit at the bottom right: What has come in, Go out, Interview room, Telephone, Records and lab, and Legal. The Case File and the end button are at the top right. The end button reads Signal 12 in the morning and Signal 06 in the afternoon, and the counters for half shifts, calls and favors are in the District's title card. Every action can always be pressed. A request for something that doesn't exist gets a plain no.
 
 | Action | Cost and limit | Comes back |
 |---|---|---|
@@ -129,7 +130,7 @@ Everybody has an entry in [voices.md](voices.md): read it first. The numbers her
 
 ### The squad
 
-- `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Sgt. Varney and the two detectives who aren't on the case ask; the two who are answer them, never each other. The case doesn't change. `"when": {"promised": [person, word]}` holds once somebody was promised something with that word in it; in an interview it is `"promised": word`.
+- `squad.json` has the scenes at the start and end of half shifts, and `squad.gd` picks one by what has happened. Park, Sgt. Varney and the two detectives who aren't on the case ask; the two who are answer them, never each other. The case doesn't change. From the second day Park passes on the pressure from above in three steps (`push_first`, `push_who`, `push_win`): the Major wants the first robbery closed, then it's Hale who wants it, then why. Each pairing has its own, and each step waits for the one before. `"when": {"promised": [person, word]}` holds once somebody was promised something with that word in it; in an interview it is `"promised": word`.
 - Every pairing has its own scenes: `"pair": ["vega", "bell"]`, or Cruz and Price without one. `"at": "car"` is the two of them alone on the way somewhere, up to three times in a case. They never talk about the case there.
 - Park's report (`report_screen.gd`) is where the player picks any two of the four. They stay partners for the whole case.
 - A topic, a person or a personal card can have `ask_` and `pin_` with a detective's id beside `ask` and `pin`, which are Cruz's. They are what that detective says when nothing is written for the person being asked. `bluff_` and `threat_` work the same way.

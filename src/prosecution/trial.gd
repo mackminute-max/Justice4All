@@ -1661,7 +1661,7 @@ func _next_defense_witness() -> String:
 func _direct_answer() -> void:
 	var step: Dictionary = steps.pop_front()
 	var id: String = step["id"]
-	standing[id] = {"weak": step["weak"]}
+	standing[id] = {"weak": step["weak"], "by": witness}
 	claims_made.append(id)
 	# Whatever the detectives already got them to commit to starts out closed off.
 	outs[id] = 0 if claim(id)["told"].any(_was_pinned) else claim(id)["outs"].size()

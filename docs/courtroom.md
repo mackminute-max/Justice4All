@@ -75,3 +75,9 @@ The second checks mouse, touch and keyboard. The third presses random buttons fo
 - `police.promise` in `rules.json`: a promise a detective made in an interview (`court["said"]`) is read back in cross, once the jury has heard from that person. It has no mark, so it isn't held against the case.
 - `fed` in a case: statement -> the things that give it away. If the detective had already told or shown one of them before the statement was made (`first_words[...]["shown"]`), the defense asks who brought it up first, and the statement counts as questioned (`shaken`).
 - `hall` in a case: what the two prosecutors and the defense lawyer say outside the courtroom before the openings, by whoever leads for the State. Nothing said there is about who did it.
+
+## Pictures in court
+
+The trial is testimony. Nothing a witness says is ever drawn. A page in the Case File shows who said it, and a thing shows its black and white photograph, which is also held up beside the witness once somebody has been asked about it. Comic pages in court only show the courtroom, the lawyers and the jury.
+
+A picture of Miami comes before each session of preparation, before the day of the trial and before the sentencing. The days and their weekdays are under `pretrial` in the case's court file.

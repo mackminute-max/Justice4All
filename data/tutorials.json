@@ -22,6 +22,7 @@
    "more": [
     "The game saves after everything you do. The pause menu also has three save slots of its own.",
     "Space opens the Case File or the notebook from anywhere, and closes it again.",
+    "F11 turns the full screen on and off.",
     "The keyboard works everywhere: Tab or the arrows to move, Enter to choose. With a finger, the first tap on an action shows the words and the second one says them.",
     "On a comic page, one click fills in the page and the next one turns it."
    ],
@@ -32,6 +33,8 @@
     "Keyboard",
     "Touch",
     "Comic pages",
+    "Full screen",
+    "F11",
     "Skip and Proceed"
    ]
   },
@@ -100,7 +103,7 @@
    "lines": [
     "A shift is a day, in two halves. The case has eight half shifts, and the count is in the corner.",
     "Some things take a half shift and some are free. A clock beside something means it takes one.",
-    "Signal 12 ends the First Half, and Signal 06 ends the Second Half. Whatever was due comes in with the next one."
+    "Signal 12 ends the morning, and Signal 06 ends the afternoon. Whatever was due comes in with the next one."
    ],
    "cost": "A trip, a search, an interview at the District, an in-person lineup, a polygraph and an arrest in person each take a half shift.",
    "more": [
@@ -124,7 +127,7 @@
    "title": "Who does what",
    "lines": [
     "One partner searches, and the other talks to the people here.",
-    "The round portraits at the top switch between them. They work at the same time, so nothing is lost by going back and forth.",
+    "The square portraits at the top switch between them. They work at the same time, so nothing is lost by going back and forth.",
     "If nobody is here, both of them search."
    ],
    "cost": "Working a scene takes the half shift, however much you do in it.",
@@ -144,7 +147,7 @@
    "title": "Working the scene",
    "lines": [
     "Pick a room on the floor plan and take its inventory. Everything in the room is listed from the start, under a plain name.",
-    "Nothing new appears in a room later, whatever somebody tells you."
+    "Nothing new appears in a room later."
    ],
    "more": [
     "A room nobody has listed can't be searched, and nobody can be asked about what's in it."
@@ -255,6 +258,25 @@
     "Actions",
     "Interviews",
     "Witness list"
+   ]
+  },
+  {
+   "id": "summary",
+   "group": "Talking to people",
+   "icon": "paper",
+   "title": "The interview summary",
+   "lines": [
+    "A page of what they told you, in short. It only repeats what was said, and doesn't say if it's true.",
+    "The tags at the bottom are what you learned about from them. Click one to read it."
+   ],
+   "more": [
+    "After another interview, the page only has what's new or changed.",
+    "The whole summary is on the person's page in the Case File, under Interview summary, with their newest answers.",
+    "The exact words are in the Case File too, under Statements."
+   ],
+   "index": [
+    "Summary of an interview",
+    "Tags"
    ]
   },
   {
@@ -836,7 +858,7 @@
     "The docket on the left lists everything you can do here. So do the things in the room.",
     "The defense has to have your file before there's a plea talk, a motion or a trial."
    ],
-   "cost": "You have two half shifts. Preparing a witness, preparing for the other side, sending a detective out and answering a motion each take one. Everything else is free.",
+   "cost": "You have two sessions. Preparing a witness, preparing for the other side, sending a detective out and answering a motion each take one. Everything else is free.",
    "more": [
     "Whatever the lab and Records still had comes in after the first one.",
     "Going to court early gives up the time you have left."
@@ -873,7 +895,7 @@
     "Prepare a witness on one or two subjects, and they answer those better and stay steadier.",
     "You can also write out questions for somebody the defense may call, send a detective back out, or answer a motion."
    ],
-   "cost": "Each of these takes one of your two half shifts.",
+   "cost": "Each of these takes one of your two sessions.",
    "more": [
     "What a detective learns now may help either side, and the defense gets to see it."
    ],
@@ -931,7 +953,7 @@
    "lines": [
     "The defense asks the judge to keep something away from the jury. An answer from you gives the judge a reason to let it in."
    ],
-   "cost": "An answer takes one of your half shifts.",
+   "cost": "An answer takes one of your sessions.",
    "more": [
     "Threats, thin affidavits, an arrest made without probable cause, and things taken from outside a warrant are the usual reasons."
    ],

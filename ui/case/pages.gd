@@ -6,8 +6,6 @@ const Investigation := preload("res://src/investigation/investigation.gd")
 const ARRIVE := {"moment": "moment-arrive-day", "see": "A police car outside, seen across an empty parking lot"}
 const FORENSICS := {"moment": "moment-forensics", "see": "A row of paper evidence bags, sealed and labeled"}
 const LIGHTS_OFF := {"moment": "moment-lights-off", "see": "The empty place, with the last light going off"}
-const DAY := {"mood": "mood-city-day", "see": "Miami's skyline in the morning, behind palm trees"}
-const NIGHT := {"mood": "mood-city-night", "see": "Miami at night, all lit windows"}
 const KNOCK := {"moment": "moment-knock", "see": "A fist about to knock, and a folded paper"}
 const DOOR := {"moment": "moment-door", "see": "A door standing open"}
 const RECORDER := {"moment": "moment-recorder", "see": "A tape recorder on a table, both reels turning"}
@@ -47,12 +45,11 @@ static func release() -> Array:
 	return [{"title": "The scene is released", "note": "", "panels": [FORENSICS.merged({"words": "Forensics takes what has a marker to the District."}), LIGHTS_OFF.merged({"words": "The rest is swept up and gone."})]}]
 
 
-static func shift(inv: Investigation) -> Array:
-	var morning: bool = inv.first_half()
-	var words: String = "%d half shift%s left%s." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s", "" if inv.arrest.is_empty() else " before the first appearance"]
-	if inv.blocks_left() <= 0:
-		words = "The lieutenant wants an arrest tonight, or the case goes in a drawer." if inv.arrest.is_empty() else "The State Attorney's Office is waiting for the file."
-	return [{"title": inv.time_name(), "note": "", "panels": [(DAY if morning and inv.blocks_left() > 0 else NIGHT).merged({"words": words})]}]
+## What is left of the case's time, under the day and the time.
+static func time_left(inv: Investigation) -> String:
+	if inv.blocks_left() > 0:
+		return "%d half shift%s left%s." % [inv.blocks_left(), "" if inv.blocks_left() == 1 else "s", "" if inv.arrest.is_empty() else " before the first appearance"]
+	return "The lieutenant wants an arrest tonight, or the case goes in a drawer." if inv.arrest.is_empty() else "The State Attorney's Office is waiting for the file."
 
 
 static func interrogation(inv: Investigation, person: String) -> Array:
@@ -123,21 +120,3 @@ static func secured(inv: Investigation, place: String) -> Array:
 
 static func unsolved(inv: Investigation) -> Array:
 	return [{"title": "Unsolved", "note": "", "panels": [DRAWER.merged({"words": "Nobody is charged. The file goes in a drawer, and stays open."})]}]
-
-
-## The newest thing a person has said in each part of their story: [statement, panel].
-static func story(inv: Investigation, person: String) -> Array:
-	var out := []
-	for part: Array in inv.data["versions"].get(person, []):
-		for entry: Array in part:
-			if entry[0] in inv.case_file and not inv.replaced.has(entry[0]):
-				out.append(entry)
-				break
-	return out
-
-
-## A person's version, drawn from what they have said. Black still means nobody has described it.
-static func version(inv: Investigation, entries: Array, changed: bool) -> Array:
-	var who: String = inv.card(inv.card(entries[0][0])["by"])["title"]
-	return [{"title": "%s, again" % who if changed else "%s's version" % who, "note": "", "panels": entries.map(func(entry: Array) -> Dictionary:
-		return (entry[1] as Dictionary).merged({"who": "%s says" % who, "says": inv.card(entry[0])["text"]}))}]

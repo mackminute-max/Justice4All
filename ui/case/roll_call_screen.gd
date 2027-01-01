@@ -23,7 +23,7 @@ func _build() -> void:
 		remove_child(child)
 		child.queue_free()
 	add_child(Look.backdrop("res://art/rooms/district_day.png", "The squad room"))
-	add_child(Look.title_card("Roll Call", _sheet["station"], "Thursday / First Half"))
+	add_child(Look.title_card("Roll Call", _sheet["station"], host.when()))
 	host.signs(self, "Dismissed", _next, "next")
 	add_child(Look.place(Look.portrait(_sheet["lieutenant"], "calm", _sheet["name"], Vector2(220, 300)), 34, 330))
 	add_child(Look.place(Look.balloon(_sheet["says"], 256, Vector2(0, 1)), 16, 172))

@@ -120,7 +120,7 @@ func _time_left() -> String:
 	var pre = host.trial.pre
 	if pre.ruled:
 		return "The judge has ruled. The trial is next."
-	return ["There's no time left to prepare.", "One half shift left to prepare.", "Two half shifts left to prepare."][pre.half_days()]
+	return ["There's no time left to prepare.", "One session left to prepare.", "Two sessions left to prepare."][pre.half_days()]
 
 
 ## Whatever can still go wrong with leaving now is said here, once.
@@ -136,7 +136,7 @@ func _go() -> void:
 		return
 	var lines := []
 	if pre.half_days() > 0:
-		lines.append("You still have %s to prepare. You won't get it back." % ["", "one half shift", "two half shifts"][pre.half_days()])
+		lines.append("You still have %s to prepare. You won't get it back." % ["", "one session", "two sessions"][pre.half_days()])
 	if judge_first:
 		lines.push_front("The judge will rule on what the defense wants kept out. After that you can still change your story, and then it's the trial.")
 	else:
@@ -253,7 +253,7 @@ func _prep(page: VBoxContainer, foot: HBoxContainer) -> void:
 	_say(page, _time_left())
 	if pre.half_days() <= 0:
 		return
-	_say(page, "Each of these takes a half shift.")
+	_say(page, "Each of these takes a session.")
 	var options := [
 		["Prepare a witness", "Go over one or two subjects with somebody you mean to call. Everybody is ready to say who they are, and why they came.", _pick_witness],
 		["Prepare for the other side", "Write out your questions for somebody the defense may call." if pre.served else "You need the defense's witness list first. It comes once you've sent the file.", _pick_other if pre.served else Callable()],
@@ -325,7 +325,7 @@ func _choose_errand(page: VBoxContainer) -> void:
 func _ask_about(see: String) -> void:
 	var trial = host.trial
 	host.choose("Look up" if see == trial.pre.RECORDS else "Ask about", func(id: String) -> bool: return trial.pre.errand_problem(see, id) == "", "Ask about this", func(id: String) -> void:
-		host.note("Who goes?", "It takes a half shift.", trial.inv.setup["detectives"].map(func(by: String) -> Dictionary:
+		host.note("Who goes?", "It takes a session.", trial.inv.setup["detectives"].map(func(by: String) -> Dictionary:
 			return {"text": trial.title_of(by), "fill": Look.TEAL, "call": _send.bind({"type": "errand", "by": by, "see": see, "card": id})})))
 
 
@@ -346,7 +346,7 @@ func _motions(page: VBoxContainer) -> void:
 			page.add_child(Look.row([Look.symbol("check", 18), Look.wrapped("Your answer is filed.", 15)], 9))
 		elif pre.half_days() > 0:
 			var answer := Look.button("Write an answer", func() -> void:
-				host.note("Write an answer?", "It takes a half shift. The judge is more likely to let it in.", [{"text": "Write it", "call": _send.bind({"type": "answer_motion", "motion": motion["id"]})}]), Look.CORAL, 20)
+				host.note("Write an answer?", "It takes a session. The judge is more likely to let it in.", [{"text": "Write it", "call": _send.bind({"type": "answer_motion", "motion": motion["id"]})}]), Look.CORAL, 20)
 			answer.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			page.add_child(answer)
 			if _focus == null:

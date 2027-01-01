@@ -43,6 +43,7 @@ func _ready() -> void:
 	theme = Kit.theme()
 	add_child(Music.new())
 	Options.restore()
+	Options.take_f11()
 	Tutorials.restore()
 	var backdrop := ColorRect.new()
 	backdrop.color = Kit.NIGHT
@@ -57,6 +58,14 @@ func _ready() -> void:
 	if kept is Array:
 		records = Catalog.integers(kept)
 	show_title()
+
+
+## F11 turns the full screen on and off, whatever is showing. In a browser the page takes the key before it gets here.
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_F11 and not OS.has_feature("web"):
+		get_viewport().set_input_as_handled()
+		if event.pressed and not event.echo:
+			Options.full_screen(not Options.is_full())
 
 
 # --- The Blue Marlin case, from the scene to the verdict ---

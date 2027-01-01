@@ -26,7 +26,7 @@ func _build(from := 0) -> void:
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
-	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.first_half() and inv.blocks_left() > 0 else "night"), ""))
+	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.daylight() else "night"), ""))
 	add_child(Look.title_card("Affidavit", "Robbery Division", host.when()))
 	var close := Look.sign_button("Leave it for now", "back", host.close_sheet, Look.PAPER, 19)
 	add_child(close)

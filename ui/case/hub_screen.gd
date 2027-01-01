@@ -32,7 +32,7 @@ func _ready() -> void:
 
 func _build() -> void:
 	_clear()
-	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.first_half() and inv.blocks_left() > 0 else "night"), "The squad room"))
+	add_child(Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.daylight() else "night"), "The squad room"))
 	_wall_signs()
 	add_child(Look.title_card("The District", "Robbery Division", host.when(), Look.TEAL, _counts()))
 	_top_signs()
@@ -62,7 +62,7 @@ func _top_signs() -> void:
 		host.signs(self, "Send the file" if arrested else "Close the case", _end_shift, "scales" if arrested else "stop")
 		return
 	var first: bool = inv.first_half()
-	host.signs(self, "Signal 12" if first else "Signal 06", _end_shift, "clock", "Ends First Half" if first else "Ends Second Half")
+	host.signs(self, "Signal 12" if first else "Signal 06", _end_shift, "clock", "Ends the %s" % inv.part_of_day())
 
 
 ## The picture leaves the signs blank, so the letters stay sharp.
@@ -208,7 +208,7 @@ func _end_shift() -> void:
 	if inv.blocks_left() <= 0:
 		host.note("Close the case?", "Nobody is charged. The file goes in a drawer.", [{"text": "Close it", "call": func() -> void: host.send({"type": "close"})}])
 		return
-	var half := "First Half" if inv.first_half() else "Second Half"
+	var half: String = inv.part_of_day()
 	var after := ""
 	if inv.blocks_left() == 1:
 		after = " After that, there's only the night left to make an arrest." if inv.arrest.is_empty() and inv.apb == "" else " After that comes the first appearance." if not inv.arrest.is_empty() else ""
@@ -427,7 +427,7 @@ func _bring(page: VBoxContainer) -> void:
 
 
 func _who_to_bring(page: VBoxContainer, id: String, rank: int) -> void:
-	var half := "First Half" if inv.first_half() else "Second Half"
+	var half: String = inv.part_of_day()
 	match rank:
 		0: _row(page, id, "In a cell downstairs.", [_button("Bring them up", func() -> void:
 			var both := {}
@@ -459,7 +459,7 @@ func _arrest(page: VBoxContainer) -> void:
 		var go := _button("Go and get them", func() -> void: host.note("Arrest %s?" % host.title_of(id), "Both detectives go. %s, and includes the booking. Then you have two half shifts before the first appearance." % ("It takes the night" if evening else "It takes the half shift"),
 			[{"text": "Make the arrest", "call": func() -> void: host.send({"type": "arrest", "person": id, "how": "go"})}]))
 		go.accessibility_name = "Go and get %s" % host.title_of(id)
-		var apb := _button("Put out a BOLO", func() -> void: host.note("Put out a BOLO on %s?" % host.title_of(id), "Every patrol car gets the name. They'll be under arrest by the %s, and it takes none of your time." % ("First Half" if evening else "start of the next half shift"),
+		var apb := _button("Put out a BOLO", func() -> void: host.note("Put out a BOLO on %s?" % host.title_of(id), "Every patrol car gets the name. They'll be under arrest by the %s, and it takes none of your time." % ("morning" if evening else "start of the next half shift"),
 			[{"text": "Put it out", "call": func() -> void: _bulletin(id)}]))
 		apb.accessibility_name = "Put out a BOLO on %s" % host.title_of(id)
 		_row(page, id, "There's a board on them in the Case File." if id in subjects else "", [go, apb])

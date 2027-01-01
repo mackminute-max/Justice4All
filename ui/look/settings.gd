@@ -36,13 +36,18 @@ static func choices(page: VBoxContainer, size: Callable, rebuild: Callable) -> A
 	spots.append_array(sizes)
 	var full := []
 	for on: bool in [false, true]:
-		full.append(_pick("On" if on else "Off", Options.is_full() == on, func() -> void:
-			Options.full_screen(on)
-			# The window changes a moment later.
-			await (Engine.get_main_loop() as SceneTree).create_timer(0.2).timeout
-			rebuild.call(), "Full screen %s" % ("on" if on else "off")))
+		full.append(_pick("On" if on else "Off", Options.is_full() == on, Options.full_screen.bind(on), "Full screen %s" % ("on" if on else "off")))
 	page.add_child(_line("Full screen", full))
 	spots.append_array(full)
+	# The window changes a moment after it's asked to, and F11 or the browser can change it at any time.
+	var shown := Options.is_full()
+	var watch := Timer.new()
+	watch.wait_time = 0.2
+	watch.autostart = true
+	watch.timeout.connect(func() -> void:
+		if Options.is_full() != shown:
+			rebuild.call())
+	page.add_child(watch)
 	var turn := func(step: int, silent: bool) -> void:
 		Options.music(step, silent)
 		rebuild.call()

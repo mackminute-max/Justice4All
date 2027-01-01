@@ -26,7 +26,9 @@ func _build() -> void:
 		child.queue_free()
 	_focus = null
 	_buttons = {}
-	var night: bool = not host.inv.first_half(int(_scene["block"]))
+	var block := int(_scene["block"])
+	# By the end of an afternoon it's dark out.
+	var night: bool = not host.inv.daylight(block) or _scene["at"] == "end" and not host.inv.first_half(block)
 	var when: String = host.inv.name_of_time(int(_scene["block"])).replace(", ", " / ")
 	if _scene["at"] == "car":
 		add_child(Look.backdrop("res://art/panels/open-1-1-district.png", "The street, through the windshield"))

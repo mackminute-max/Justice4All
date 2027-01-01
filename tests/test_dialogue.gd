@@ -325,3 +325,23 @@ func _spoken(from: Variant) -> Array:
 			out.append(["q", reply["say"]])
 			out.append_array(_spoken(reply))
 	return out
+
+
+## From the second day on Park passes down what comes from above: the Major first, then Hale, and then why. Both detectives on the case can answer, whoever they are.
+func test_dialogue_pressure_from_above() -> void:
+	const PAIRS := [["cruz", "price"], ["cruz", "vega"], ["cruz", "bell"], ["price", "vega"], ["price", "bell"], ["vega", "bell"]]
+	for pair: Array in PAIRS:
+		var game := Investigation.new({"case": "starlite", "detectives": pair, "seed": 1})
+		var seen := {}
+		var told := []
+		for block in range(1, 8):
+			var scene := Squad.pick(game, "start", block, seen)
+			if scene.is_empty():
+				continue
+			seen[scene["id"]] = -1
+			if scene["id"].contains("push_"):
+				told.append(scene["id"].get_slice("push_", 1))
+				equal(scene["from"], "park", "it's Park who says it")
+				for id: String in pair:
+					ok(scene["replies"].any(func(reply: Dictionary) -> bool: return reply["by"] == id), "%s can answer in %s" % [id, scene["id"]])
+		equal(told, ["first", "who", "win"], "%s hear it in order" % " and ".join(pair))

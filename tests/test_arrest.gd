@@ -316,6 +316,6 @@ func test_arrest_places_change_with_time() -> void:
 		game.court["searches"] = []
 		game.block = 4 if late else 3
 		game._serve("shop", "")
-		equal("shop" in game.cleaned, late, "changed from Saturday First Half on")
+		equal("shop" in game.cleaned, late, "changed from Saturday morning on")
 		equal(game.court["searches"][0]["warned"], false, "and it's held against nobody")
 		equal(game.is_there("w_lamp"), late, "so what's there goes with it")

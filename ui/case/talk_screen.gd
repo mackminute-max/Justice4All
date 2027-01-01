@@ -57,7 +57,7 @@ func _place() -> Control:
 	if inv.in_room():
 		return Look.backdrop("res://art/rooms/interview-room.png", "")
 	if inv.phoning:
-		return Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.first_half() else "night"), "")
+		return Look.backdrop("res://art/rooms/district_%s.png" % ("day" if inv.daylight() else "night"), "")
 	var at: Array = inv.data["sits"][_person]
 	var room := "res://art/rooms/%s.png" % at[0]
 	# At Lanier's the things in the picture differ from telling to telling, so the searched picture stands in.
@@ -81,7 +81,7 @@ func _the_place() -> void:
 		var ask := Callable()
 		if inv.can_search_now(place):
 			text = "Search it now"
-			ask = func() -> void: host.note("Search %s?" % name_, "They've said you may. It ends the interview, and there's time for it this %s." % ("First Half" if inv.first_half() else "Second Half"), [{"text": "Search it", "call": func() -> void: host.send({"type": "consent_search", "place": place})}])
+			ask = func() -> void: host.note("Search %s?" % name_, "They've said you may. It ends the interview, and there's time for it this %s." % inv.part_of_day(), [{"text": "Search it", "call": func() -> void: host.send({"type": "consent_search", "place": place})}])
 		elif inv.can_secure(place):
 			text = "Get a warrant"
 			ask = func() -> void: host.note("Hold %s?" % name_, "One of you stays and makes sure nothing is moved. The other takes an affidavit to the judge, who answers right away.", [{"text": "Hold it", "call": func() -> void: host.send({"type": "secure", "place": place})}])

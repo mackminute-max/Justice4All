@@ -6,6 +6,8 @@ const Investigation := preload("res://src/investigation/investigation.gd")
 const Pages := preload("res://ui/case/pages.gd")
 const Player := preload("res://tools/investigation_player.gd")
 const Look := preload("res://ui/look/look.gd")
+const Summary := preload("res://src/investigation/summary.gd")
+const Transition := preload("res://ui/look/transition.gd")
 const Trial := preload("res://src/prosecution/trial.gd")
 
 const CASE := "starlite"
@@ -51,16 +53,65 @@ func test_case_a_second_click_does_nothing() -> void:
 	ok(not game.commands.back().has("at"), "the save doesn't keep the count")
 
 
-## A version shows the newest wording, and only what has been said.
-func test_case_versions_follow_the_file() -> void:
+## A summary has the newest wording, and only what has been said.
+func test_case_summaries_follow_the_file() -> void:
 	var game := _at_the_scene()
-	equal(Pages.story(game, "nora"), [], "nothing said, nothing drawn")
+	ok(Summary.is_empty(Summary.whole(game, "nora")), "nothing said, nothing written")
 	_do(game, [_say("ask", "t_robber")])
-	equal(Pages.story(game, "nora").map(func(entry: Array) -> String: return entry[0]), ["s_nora_tall"], "one part")
+	var tall := Summary.sentence(game, "s_nora_tall")
+	equal(Summary.whole(game, "nora")["paragraphs"], [tall], "one sentence")
+	var before := Summary.mark(game, "nora")
 	_do(game, [_say("pin", "t_robber"), _say("ask", "t_robbery")])
-	equal(Pages.story(game, "nora").map(func(entry: Array) -> String: return entry[0]), ["s_nora_robbery", "s_nora_kneeling"], "the changed part is redrawn")
-	for panel: Dictionary in Pages.version(game, Pages.story(game, "nora"), false)[0]["panels"]:
-		ok(panel["who"].begins_with("Nora Pell"), "every panel says whose version it is")
+	var page := Summary.since(game, "nora", before)
+	ok(not " ".join(page["paragraphs"]).contains(tall), "the next page doesn't say it again")
+	ok(" ".join(page["paragraphs"]).contains(Summary.sentence(game, "s_nora_robbery")), "and has what's new")
+	equal(page["by"], ["cruz"], "it says who asked")
+	for id: String in page["learned"]:
+		ok(id in game.case_file or id in game.places, "%s was learned" % id)
+		ok(game.data["cards"].get(id, {}).get("kind", "") != "statement", "%s is no statement" % id)
+	# What they say differently later is put beside what they said first.
+	game.replaced["s_nora_tall"] = "s_nora_robbery"
+	equal(Summary.since(game, "nora", before)["changed"], [{"before": tall, "now": Summary.sentence(game, "s_nora_robbery")}], "before and now")
+	ok(not " ".join(Summary.whole(game, "nora")["paragraphs"]).contains(tall), "the whole story only has the newest")
+	game.replaced.erase("s_nora_tall")
+	game.people["nora"]["broken"].append("s_nora_tall")
+	equal(Summary.since(game, "nora", before)["back"], [tall], "taken back")
+
+
+## Everybody with a summary has one sentence for everything they can say, in every telling.
+func test_case_summaries_are_complete() -> void:
+	var file: Dictionary = Catalog.load_json("res://data/investigation/starlite_summaries.json")
+	equal(file["order"].size(), 8, "eight people have one")
+	for version: String in ["", "b", "m"]:
+		var game := Investigation.new({"case": CASE, "detectives": ["cruz", "price"], "seed": 1, "version": version})
+		for person: String in file["order"]:
+			var order := []
+			for part: Array in file["order"][person]:
+				order.append_array(part)
+			for id: String in game.data["cards"]:
+				var info: Dictionary = game.data["cards"][id]
+				if info["kind"] == "statement" and info.get("by", "") == person:
+					equal(order.count(id), 1, "%s has one place" % id)
+					var words := Summary.sentence(game, id)
+					ok(words.ends_with(".") or words.ends_with("\""), "%s is a sentence" % id)
+					ok(not words.contains("—") and not words.begins_with("I ") and not words.contains(" my "), "%s is in the detectives' words" % id)
+
+
+## The next picture of Miami is never one the player has just seen, until they've all been by.
+func test_case_transitions_take_turns() -> void:
+	Transition._read = true  # leaves the player's own list alone
+	Transition.seen = []
+	var all: Array = Catalog.load_json("res://data/transitions.json")["pictures"]
+	var drawn := []
+	for turn in all.size():
+		drawn.append(Transition.draw_one("day" if turn % 2 else "night")["picture"])
+	drawn.sort()
+	for i in range(1, drawn.size()):
+		ok(drawn[i] != drawn[i - 1], "%s came once" % drawn[i])
+	var last: String = Transition.seen.back()
+	ok(Transition.draw_one("day")["picture"] != last, "and not twice in a row")
+	for one: Dictionary in all:
+		ok(ResourceLoader.exists("res://art/transitions/%s.png" % one["picture"]) and one["light"] in ["day", "night"], "%s is there" % one["picture"])
 
 
 ## The panel rules, checked on the case's own data.
@@ -70,17 +121,6 @@ func test_case_panels_follow_the_rules() -> void:
 	ok(data["intro"].size() == 8, "two pages of four panels")
 	for panel: Dictionary in data["intro"]:
 		ok(banned.search(panel["see"] + " " + panel["words"]) == null, "the intro gives something away: %s" % panel["see"])
-	var names := []
-	for id: String in data["people"]:
-		names.append(str(data["cards"][id]["title"]).get_slice(" ", 1))
-	for person: String in data["versions"]:
-		ok(data["versions"][person].size() in [2, 3], "%s has two or three parts" % person)
-		for part: Array in data["versions"][person]:
-			for entry: Array in part:
-				equal(data["cards"].get(entry[0], {}).get("by", ""), person, "%s is theirs" % entry[0])
-				ok(entry[1].get("see", "") != "" and (entry[1].has("room") or entry[1].has("mood") or entry[1].has("moment") or entry[1].has("prop")), "%s has a picture and says what it is" % entry[0])
-				for name_: String in names:
-					ok(name_ not in entry[1]["see"], "%s names somebody the figure can't be known to be" % entry[0])
 
 
 func test_case_opening_is_complete() -> void:
@@ -112,7 +152,6 @@ func test_case_data_is_complete() -> void:
 		equal(data["rooms"].get(area, []).size(), 2, "%s has a picture" % area)
 	for person: String in data["people"]:
 		equal(data["sits"].get(person, []).size(), 2, "%s sits somewhere" % person)
-		ok(data["versions"].has(person) or data["people"][person].get("minor", false), "%s has a version" % person)
 		for by: String in rules["detectives"]:
 			ok(data["people"][person]["opinions"].has(by), "%s has a view of %s" % [by, person])
 	for later: String in data["later"]:

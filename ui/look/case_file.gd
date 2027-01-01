@@ -130,7 +130,7 @@ func _folder() -> void:
 	if not info.get("panel", {}).is_empty():
 		page.add_child(Panel_.make(info["panel"], Vector2(331, 170)))
 	if info.has("picture"):
-		page.add_child(info["picture"].call(Vector2(331, 170)))
+		page.add_child(info["picture"].call(Vector2(331, 214)))
 	page.add_child(words.call(_open, info["text"]) if words.is_valid() else Look.wrapped(info["text"], 15))
 	for note: String in info.get("notes", []):
 		if note != "":

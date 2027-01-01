@@ -7,6 +7,7 @@ const PauseMenu := preload("res://ui/look/pause_menu.gd")
 const HelpPage := preload("res://ui/look/help_page.gd")
 const SafeSave := preload("res://src/io/safe_save.gd")
 
+const Transition := preload("res://ui/look/transition.gd")
 const Tutorials := preload("res://ui/look/tutorials.gd")
 
 signal left
@@ -199,6 +200,13 @@ func snapshot() -> Dictionary:
 ## A comic page as a whole screen. "after" runs when it ends or is skipped.
 func play(pages: Array, last: String, after: Callable) -> void:
 	var page := ComicPage.new(pages, last)
+	page.finished.connect(after)
+	show_screen(page)
+
+
+## A picture of the county with the new day and time on it. "after" runs when it's clicked away.
+func pass_time(when_: String, below: String, after: Callable) -> void:
+	var page := Transition.new(when_, below)
 	page.finished.connect(after)
 	show_screen(page)
 

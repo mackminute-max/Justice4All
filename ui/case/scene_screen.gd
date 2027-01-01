@@ -36,7 +36,7 @@ func _build() -> void:
 
 ## The half shift, by its name.
 func _half() -> String:
-	return "First Half" if inv.first_half() else "Second Half"
+	return inv.part_of_day()
 
 
 ## The scene is released. Somewhere that was searched is only left.
@@ -205,7 +205,7 @@ func _close_up() -> void:
 		off.get_child(1).autowrap_mode = TextServer.AUTOWRAP_OFF
 		body.add_child(off)
 	if seen:
-		body.add_child(RoomView.photo(inv, _item, host.title_of(_item), Vector2(372, 190)))
+		body.add_child(RoomView.photo(inv, _item, host.title_of(_item), Vector2(372, 214)))
 		body.add_child(Look.wrapped(inv.card(_item)["text"], 17))
 	var ways := HFlowContainer.new()
 	ways.add_theme_constant_override("h_separation", 12)
@@ -348,7 +348,7 @@ func _rush_form() -> void:
 			else:
 				form.add_child(Look.wrapped("No time to examine it. Pick a checked item for the lab.", 15))
 		else:
-			form.add_child(Look.row([RoomView.photo(inv, id, host.title_of(id), Vector2(150, 90)), Look.wrapped(inv.card(id)["text"], 14)]))
+			form.add_child(Look.row([RoomView.photo(inv, id, host.title_of(id), Vector2(150, 104)), Look.wrapped(inv.card(id)["text"], 14)]))
 			if marked and inv.rush_room():
 				_tests(form)
 	page.add_child(Look.scroll(form))
