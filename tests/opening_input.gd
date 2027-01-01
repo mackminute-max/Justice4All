@@ -40,9 +40,16 @@ func _run() -> void:
 		await _use("Skip", how)
 		_check(_where().ends_with("report_screen.gd"), "the report follows the crime by %s" % how)
 		await _use("Send them out", how)
-		_check(_main._screen.inv != null, "two detectives are sent out by %s" % how)
+		_check(_main._screen.inv == null and _main._screen.has_note(), "nobody goes until two are picked, by %s" % how)
+		_main._screen.close_note()
+		await _wait()
+		for name_: String in ["Martin Price", "Elena Cruz", "Elena Cruz, going", "Jo Bell", "Luis Vega"]:
+			await _use(name_, how)
+		_check(_main._screen.screen._picked == ["bell", "vega"], "taken off by a second press, and replaced by a third pick, by %s: %s" % [how, _main._screen.screen._picked])
+		await _use("Send them out", how)
+		_check(_main._screen.inv != null and _main._screen.inv.setup["detectives"] == ["bell", "vega"], "the two who were picked are sent out by %s" % how)
 		if _where().ends_with("squad_screen.gd"):
-			await _use("Skip", how)
+			await _use("Skip" if _find("Skip") != null else "Proceed", how)
 		await _use("Skip", how)
 		_check(_where().ends_with("scene_screen.gd"), "and arrive by %s" % how)
 	var before := JSON.stringify(_main._screen.inv.to_save())
@@ -81,6 +88,12 @@ func _use(words: String, how: String) -> void:
 	_check(button != null, "there is a button for %s by %s" % [words, how])
 	if button == null:
 		return
+	var up := button.get_parent()
+	while up != null and up is not ScrollContainer:
+		up = up.get_parent()
+	if up != null:
+		up.ensure_control_visible(button)
+		await process_frame
 	var at := button.get_global_rect().get_center()
 	_check(Rect2(0, 0, 1280, 720).encloses(button.get_global_rect().grow(-2)), "%s is on the screen" % words)
 	if how == "keyboard":

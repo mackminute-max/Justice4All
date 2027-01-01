@@ -57,5 +57,5 @@
    "The coffee machine upstairs takes dimes. It doesn't give them back."
   ]
  },
- "report": {"lieutenant": "park", "name": "Lt. Ruth Park", "detectives": ["cruz", "price"], "says": "This just came in. {first} and {second}, you're up. You get until you go Signal 06, tonight."}
+ "report": {"lieutenant": "park", "name": "Lt. Ruth Park", "says": ["This just came in, and I can spare two of you until you go Signal 06, tonight. Who am I sending?", "{first}. And who's going with you?", "{first} and {second}, you're up. You get until you go Signal 06, tonight."]}
 }

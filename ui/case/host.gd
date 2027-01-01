@@ -37,7 +37,6 @@ signal to_court(investigation: RefCounted)
 var inv: Investigation  # null until two detectives have been chosen
 var data: Dictionary
 var telling := "any"  # a particular one can be asked for, for testing
-var partners := []  # so can two other detectives. Otherwise it's whoever the report goes to
 var saves := SafeSave.new(CASE)
 ## What the player has open and has already seen. Saved with the case, and never read by the rules.
 var view := {}
@@ -76,15 +75,10 @@ static func _fresh() -> Dictionary:
 	return {"who": "", "area": "", "at": "", "topic": "", "news": -1, "open": "", "board": 0, "versions": {}, "read": {}, "finds": {}, "sorts": {}, "squad": {}}
 
 
-## The two who take the case.
-func taking_it() -> Array:
-	return partners if not partners.is_empty() else opening()["report"]["detectives"]
-
-
 ## Puts the two detectives' last names where something read out at the District has room for them.
 func with_names(words: String, two: Array) -> String:
 	var last := func(id: String) -> String: return str(_rules()["detectives"][id]["name"]).get_slice(" ", 1)
-	return words.format({"first": last.call(two[0]), "second": last.call(two[1])})
+	return words.format({"first": last.call(two[0]), "second": last.call(two[-1])})
 
 
 ## The case begins when two detectives have been picked.
